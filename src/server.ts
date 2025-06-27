@@ -1,11 +1,13 @@
-import express, { Request, Response } from 'express'
+import 'dotenv/config'
+import app from './app'
+import pool from './database'
 
-const app = express()
+pool
+  .query('SELECT 1')
+  .then(() => console.log('✅ Connected to MySQL'))
+  .catch(() => console.log('💥 Failed to connect to MySQL'))
 
-app.get('/', (req: Request, res: Response) => {
-  res.send('Hello, World!')
-})
-
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000')
+const port = process.env.PORT || 3000
+app.listen(port, () => {
+  console.log(`Server is running on http://localhost:${port}`)
 })
