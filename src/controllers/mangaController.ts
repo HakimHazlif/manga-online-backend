@@ -2,10 +2,14 @@ import { Request, Response, NextFunction } from 'express'
 import pool from '../database'
 import { Manga } from '../types/manga'
 import { RowDataPacket } from 'mysql2'
+import { getOffsetByPageParam } from '../utils/helperFuns'
 
 export const getMangas = async (req: Request, res: Response) => {
   try {
-    const offset = Number(req.query.offset) || 0
+    const page =
+      req.query.page && typeof Number(req.query.page) === 'number'
+        ? getOffsetByPageParam(Number(req.query.page))
+        : 0
     const sortParam = req.query.sort
     const sort = sortParam === 'asc' ? 'ASC' : 'DESC'
 
@@ -43,7 +47,7 @@ export const getMangas = async (req: Request, res: Response) => {
       ORDER BY id ${sort}
       LIMIT 20 OFFSET ?;
       `,
-      [...values, offset]
+      [...values, page]
     )
 
     if (!manga || (Array.isArray(manga) && manga.length === 0))
@@ -56,12 +60,13 @@ export const getMangas = async (req: Request, res: Response) => {
       status: 'success',
       data: {
         manga
-      }
+      },
+      page: page === 0 ? 1 : page / 20 + 1
     })
   } catch (err) {
     res.status(500).json({
       status: 'faild',
-      message: `Something went wrong: ${err}`
+      message: err
     })
   }
 }
@@ -122,7 +127,7 @@ export const mostViewedManga = async (req: Request, res: Response) => {
   } catch (err) {
     res.status(500).json({
       status: 'failed',
-      message: `Something went wrong: ${err}`
+      message: err
     })
   }
 }
