@@ -1,5 +1,7 @@
 import { Request, Response, NextFunction } from 'express'
 import pool from '../database'
+import { Manga } from '../types/manga'
+import { RowDataPacket } from 'mysql2'
 
 export const getMangas = async (req: Request, res: Response) => {
   try {
@@ -62,4 +64,33 @@ export const getMangas = async (req: Request, res: Response) => {
       message: 'Something went wrong'
     })
   }
+}
+
+export const getTargetManga = async (req: Request, res: Response) => {
+  const { id } = req.params
+
+  if (!id)
+    res.status(400).json({
+      status: 'failed',
+      message: 'Missing required parameter: id'
+    })
+
+  const [manga] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT * FROM manga
+      WHERE id = ?
+      `,
+    [id]
+  )
+
+  if (!manga)
+    res.status(404).json({
+      status: 'failed',
+      message: 'Manga not found'
+    })
+
+  res.status(200).json({
+    status: 'success',
+    data: manga[0] as Manga | undefined
+  })
 }
