@@ -46,7 +46,7 @@ export const getMangas = async (req: Request, res: Response) => {
       [...values, offset]
     )
 
-    if (!manga)
+    if (!manga || (Array.isArray(manga) && manga.length === 0))
       res.status(404).json({
         status: 'failed',
         message: 'Manga not found'
@@ -58,10 +58,10 @@ export const getMangas = async (req: Request, res: Response) => {
         manga
       }
     })
-  } catch (error) {
+  } catch (err) {
     res.status(500).json({
       status: 'faild',
-      message: 'Something went wrong'
+      message: `Something went wrong: ${err}`
     })
   }
 }
@@ -83,7 +83,7 @@ export const getTargetManga = async (req: Request, res: Response) => {
     [id]
   )
 
-  if (!manga)
+  if (!manga || (Array.isArray(manga) && manga.length === 0))
     res.status(404).json({
       status: 'failed',
       message: 'Manga not found'
@@ -93,4 +93,36 @@ export const getTargetManga = async (req: Request, res: Response) => {
     status: 'success',
     data: manga[0] as Manga | undefined
   })
+}
+
+export const mostViewedManga = async (req: Request, res: Response) => {
+  console.log('start')
+  try {
+    const [manga] = await pool.query(
+      `
+      SELECT * FROM manga
+      ORDER BY views DESC
+      LIMIT 20;
+      `
+    )
+    console.log('data:', manga)
+
+    if (!manga || (Array.isArray(manga) && manga.length === 0))
+      res.status(404).json({
+        status: 'failed',
+        message: 'Manga not found'
+      })
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        manga
+      }
+    })
+  } catch (err) {
+    res.status(500).json({
+      status: 'failed',
+      message: `Something went wrong: ${err}`
+    })
+  }
 }
