@@ -1,6 +1,9 @@
 import express, { Request, Response } from 'express'
+import mangaRouter from './routers/mangaRouter'
 
 const app = express()
+
+app.use('/api/v4/manga', mangaRouter)
 
 app.use((err: Error, req: Request, res: Response) => {
   console.error(err.stack)
