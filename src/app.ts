@@ -3,6 +3,7 @@ import mangaRouter from './routers/mangaRouter'
 import chapterRouter from './routers/chapterRouter'
 
 const app = express()
+app.use(express.json())
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   console.error(err.stack)

@@ -1,9 +1,18 @@
 import express from 'express'
-import { getChapters, getTargetChapter } from '../controllers/chapterController'
+import {
+  addChapter,
+  deleteChapter,
+  deleteTaregtPages,
+  getChapters,
+  getTargetChapter
+} from '../controllers/chapterController'
 
 const router = express.Router()
 
-router.get('/', getChapters)
-router.get('/:id', getTargetChapter)
+router.route('/').get(getChapters).post(addChapter)
+router
+  .route('/:id')
+  .get(getTargetChapter)
+  .delete(deleteTaregtPages, deleteChapter)
 
 export default router

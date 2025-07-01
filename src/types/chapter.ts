@@ -1,11 +1,11 @@
 export type Page = {
-  id: number
+  id?: number
   image: string | null
   slug: number
   external: number
   chapter_id: number
-  created_at: string
-  updated_at: string
+  created_at?: string
+  updated_at?: string
 }
 
 export type Chapter = {
