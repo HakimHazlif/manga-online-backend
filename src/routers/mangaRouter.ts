@@ -2,12 +2,13 @@ import express from 'express'
 import {
   getMangas,
   getTargetManga,
-  mostViewedManga
+  mostViewedManga,
+  addManga
 } from '../controllers/mangaController'
 
 const router = express.Router()
 
-router.get('/', getMangas)
+router.route('/').get(getMangas).post(addManga)
 router.get('/most-viewed', mostViewedManga)
 router.get('/:id', getTargetManga)
 

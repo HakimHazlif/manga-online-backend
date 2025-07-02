@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express'
 import pool from '../database'
 import { Manga } from '../types/manga'
-import { RowDataPacket } from 'mysql2'
+import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { getOffsetByPageParam } from '../utils/helperFuns'
 
 export const getMangas = async (req: Request, res: Response) => {
@@ -128,6 +128,60 @@ export const mostViewedManga = async (req: Request, res: Response) => {
     res.status(500).json({
       status: 'failed',
       message: err
+    })
+  }
+}
+
+export const addManga = async (req: Request, res: Response): Promise<void> => {
+  const {
+    name,
+    slug,
+    status_id,
+    author,
+    otherNames,
+    releaseDate,
+    summary,
+    cover,
+    type_id,
+    user_id
+  } = req.body
+
+  try {
+    const [result] = await pool.query<ResultSetHeader>(
+      `
+      INSERT INTO manga (name, slug, status_id, author, otherNames, releaseDate, summary, cover, type_id, user_id)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `,
+      [
+        name,
+        slug,
+        status_id,
+        author,
+        otherNames,
+        releaseDate,
+        summary,
+        cover,
+        type_id,
+        user_id
+      ]
+    )
+
+    if (!result.insertId)
+      res.status(400).json({
+        status: 'failed',
+        message: 'Manga not added'
+      })
+
+    res.status(201).json({
+      status: 'success',
+      data: {
+        mangaId: result.insertId
+      }
+    })
+  } catch (error) {
+    res.status(500).json({
+      status: 'failed',
+      message: `Something went wrong: ${error}`
     })
   }
 }
