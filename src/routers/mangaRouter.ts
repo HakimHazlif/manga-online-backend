@@ -12,7 +12,7 @@ const router = express.Router()
 
 router.route('/').get(getMangas).post(addManga)
 router.get('/most-viewed', getMostViewedManga)
-router.route('/:id').get(getTargetManga).delete(deleteManga)
 router.get('/:id/chapters', getChaptersOfManga)
+router.route('/:id').get(getTargetManga).delete(deleteManga)
 
 export default router
