@@ -1,8 +1,5 @@
 import { Request, Response, NextFunction } from 'express'
 import pool from '../database'
-import { Manga } from '../types/manga'
-import { ResultSetHeader, RowDataPacket } from 'mysql2'
-import { getOffsetByPageParam } from '../utils/helperFuns'
 import { addOne, deleteOne, getAll, getOne } from './handleFactory'
 
 export const getMangas = getAll('manga')

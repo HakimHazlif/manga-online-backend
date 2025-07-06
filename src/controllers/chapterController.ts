@@ -1,6 +1,3 @@
-import { NextFunction, Request, Response } from 'express'
-import pool from '../database'
-import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { addOne, deleteOne, getAll, getOne } from './handleFactory'
 
 export const getChapters = getAll('chapter')
