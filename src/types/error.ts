@@ -1,5 +1,5 @@
 export default interface HttpError extends Error {
-  statusCode?: number
-  status?: string
+  statusCode: number
+  status: string
   isOperational?: boolean
 }
