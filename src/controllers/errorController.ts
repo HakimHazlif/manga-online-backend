@@ -1,5 +1,26 @@
 import { Request, Response, NextFunction } from 'express'
 import HttpError from '../types/error'
+import AppError from '../utils/appError'
+
+const handleDuplicateEntryDB = (err: HttpError) => {
+  if (!err.sqlMessage) {
+    return new AppError('Database duplicate entry error', 401)
+  }
+
+  const regex = /Duplicate entry '(.+?)' for key '(.+?)'/
+  const match = err.sqlMessage.match(regex)
+
+  if (!match) {
+    return new AppError('Database duplicate entry error', 401)
+  }
+
+  const [_, duplicateValue, keyName] = match
+
+  return new AppError(
+    `Duplicate field value: ${duplicateValue}. Please use another value!`,
+    401
+  )
+}
 
 const sendErrorDev = (err: HttpError, res: Response) => {
   res.status(err.statusCode).json({
@@ -35,6 +56,13 @@ export default (
   err.statusCode = err.statusCode || 500
   err.status = err.status || 'error'
 
-  if (process.env.NODE_ENV === 'development') sendErrorDev(err, res)
-  else if (process.env.NODE_ENV === 'production') sendErrorProd(err, res)
+  if (process.env.NODE_ENV === 'development') {
+    sendErrorDev(err, res)
+  } else if (process.env.NODE_ENV === 'production') {
+    let error = { ...err }
+
+    if (error.code === 'ER_DUP_ENTRY') error = handleDuplicateEntryDB(error)
+
+    sendErrorProd(error, res)
+  }
 }
