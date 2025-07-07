@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.ts",
     "start": "node dist/server.js",
-    "start:prod": "set NODE_ENV=production && nodemon src/server.ts",
+    "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts",
     "build": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "prettier --write .",
@@ -25,6 +25,7 @@
     "@eslint/js": "^9.29.0",
     "@types/express": "^5.0.3",
     "@types/node": "^24.0.4",
+    "cross-env": "^7.0.3",
     "eslint": "^9.29.0",
     "nodemon": "^3.1.10",
     "prettier": "^3.6.1",
