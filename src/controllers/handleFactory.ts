@@ -77,30 +77,39 @@ export const getOne = (
   childWhereClause: string = ''
 ) =>
   catchAsync(async (req, res, next) => {
-    const { id } = req.params
+    const { id, slug } = req.params
 
-    if (!id) return next(new AppError('Missing required parameter: id', 400))
+    const value = table === 'manga' ? slug : id
+
+    if (!value)
+      return next(
+        new AppError(
+          `Missing required parameter: ${table === 'manga' ? 'slug' : 'id'}`,
+          400
+        )
+      )
 
     const [targetRow] = await pool.query<RowDataPacket[]>(
       `
-          SELECT * FROM ${table}
-          ${whereClause}
-          LIMIT 1;
-        `,
-      [id]
+        SELECT * FROM ${table}
+        ${whereClause}
+        LIMIT 1;
+      `,
+      [value]
     )
 
     if (!targetRow || (Array.isArray(targetRow) && targetRow.length === 0))
       return next(new AppError(`No ${table} data found`, 404))
 
+    const childValue = table === 'manga' ? targetRow[0].id : id
     let data
     if (childTable) {
       const [childrenRows] = await pool.query<RowDataPacket[]>(
         `
-            SELECT * FROM ${childTable} 
-            ${childWhereClause};
-          `,
-        [id]
+          SELECT * FROM ${childTable} 
+          ${childWhereClause};
+        `,
+        [childValue]
       )
 
       if (
