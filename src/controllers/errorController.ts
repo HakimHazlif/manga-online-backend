@@ -22,6 +22,19 @@ const handleDuplicateEntryDB = (err: HttpError) => {
   )
 }
 
+const handleRequiredFields = (err: HttpError) => {
+  const regex = /Field '(.+?)' doesn't have a default value/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('Missing required field', 400)
+  }
+
+  const [_, field] = match
+
+  return new AppError(`Missing required field: ${field}`, 400)
+}
+
 const sendErrorDev = (err: HttpError, res: Response) => {
   res.status(err.statusCode).json({
     status: err.status,
@@ -62,6 +75,8 @@ export default (
     let error = { ...err }
 
     if (error.code === 'ER_DUP_ENTRY') error = handleDuplicateEntryDB(error)
+    if (error.code === 'ER_NO_DEFAULT_FOR_FIELD')
+      error = handleRequiredFields(error)
 
     sendErrorProd(error, res)
   }
