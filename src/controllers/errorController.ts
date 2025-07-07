@@ -3,22 +3,18 @@ import HttpError from '../types/error'
 import AppError from '../utils/appError'
 
 const handleDuplicateEntryDB = (err: HttpError) => {
-  if (!err.sqlMessage) {
-    return new AppError('Database duplicate entry error', 401)
-  }
-
   const regex = /Duplicate entry '(.+?)' for key '(.+?)'/
-  const match = err.sqlMessage.match(regex)
+  const match = err.message.match(regex)
 
   if (!match) {
     return new AppError('Database duplicate entry error', 401)
   }
 
-  const [_, duplicateValue, keyName] = match
+  const [_, duplicateValue] = match
 
   return new AppError(
     `Duplicate field value: ${duplicateValue}. Please use another value!`,
-    401
+    400
   )
 }
 
@@ -33,6 +29,38 @@ const handleRequiredFields = (err: HttpError) => {
   const [_, field] = match
 
   return new AppError(`Missing required field: ${field}`, 400)
+}
+
+const handleUnknownColumnDB = (err: HttpError) => {
+  const regex = /Unknown column '(.+?)' in '(.+?)'/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('A such field does not exist in the database', 400)
+  }
+
+  const [_, wrongColumn] = match
+
+  return new AppError(
+    `Invalid field: '${wrongColumn}' does not exist in the database.`,
+    401
+  )
+}
+
+const handleNullEntryDB = (err: HttpError) => {
+  const regex = /Column '(.+?)' cannot be null/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('A such field cannot be null', 400)
+  }
+
+  const [_, column] = match
+
+  return new AppError(
+    `Invalid filed: ${column} cannot be null. please enter a valid value!`,
+    400
+  )
 }
 
 const sendErrorDev = (err: HttpError, res: Response) => {
@@ -77,6 +105,9 @@ export default (
     if (error.code === 'ER_DUP_ENTRY') error = handleDuplicateEntryDB(error)
     if (error.code === 'ER_NO_DEFAULT_FOR_FIELD')
       error = handleRequiredFields(error)
+    if (error.code === 'ER_BAD_FIELD_ERROR')
+      error = handleUnknownColumnDB(error)
+    if (error.code === 'ER_BAD_NULL_ERROR') error = handleNullEntryDB(error)
 
     sendErrorProd(error, res)
   }
