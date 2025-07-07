@@ -13,7 +13,7 @@ const handleDuplicateEntryDB = (err: HttpError) => {
   const [_, duplicateValue] = match
 
   return new AppError(
-    `Duplicate field value: ${duplicateValue}. Please use another value!`,
+    `Duplicate value: ${duplicateValue}. Please use another value!`,
     400
   )
 }
@@ -36,7 +36,10 @@ const handleUnknownColumnDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('A such field does not exist in the database', 400)
+    return new AppError(
+      'Invalid filed: A such field does not exist in the database',
+      400
+    )
   }
 
   const [_, wrongColumn] = match
@@ -52,13 +55,29 @@ const handleNullEntryDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('A such field cannot be null', 400)
+    return new AppError('Invalid value: A such field cannot be null', 400)
   }
 
   const [_, column] = match
 
   return new AppError(
-    `Invalid filed: ${column} cannot be null. please enter a valid value!`,
+    `Invalid value: ${column} cannot be null. please enter a valid value!`,
+    400
+  )
+}
+
+const handleLongEntryDB = (err: HttpError) => {
+  const regex = /Data too long for column '(.+?)' at row 1/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('Invalid value: Too long data', 400)
+  }
+
+  const [_, column] = match
+
+  return new AppError(
+    `Invalid value: The value for "${column}" exceeds the maximum allowed length`,
     400
   )
 }
@@ -102,12 +121,35 @@ export default (
   } else if (process.env.NODE_ENV === 'production') {
     let error = { ...err }
 
-    if (error.code === 'ER_DUP_ENTRY') error = handleDuplicateEntryDB(error)
-    if (error.code === 'ER_NO_DEFAULT_FOR_FIELD')
-      error = handleRequiredFields(error)
-    if (error.code === 'ER_BAD_FIELD_ERROR')
-      error = handleUnknownColumnDB(error)
-    if (error.code === 'ER_BAD_NULL_ERROR') error = handleNullEntryDB(error)
+    switch (error.code) {
+      case 'ER_DUP_ENTRY':
+        error = handleDuplicateEntryDB(error)
+        break
+      case 'ER_NO_DEFAULT_FOR_FIELD':
+        error = handleRequiredFields(error)
+        break
+      case 'ER_BAD_FIELD_ERROR':
+        error = handleUnknownColumnDB(error)
+        break
+      case 'ER_BAD_NULL_ERROR':
+        error = handleNullEntryDB(error)
+        break
+      case 'ER_DATA_TOO_LONG':
+        error = handleLongEntryDB(error)
+        break
+      case 'ER_ROW_IS_REFERENCED_2':
+        error = new AppError(
+          'Invalid reference: This item cannot be deleted because it is referenced in other records.',
+          409
+        )
+        break
+      case 'ER_NO_REFERENCED_ROW_2':
+        error = new AppError(
+          'Invalid reference: the related item does not exist.',
+          400
+        )
+        break
+    }
 
     sendErrorProd(error, res)
   }

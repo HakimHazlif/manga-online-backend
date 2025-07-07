@@ -19,7 +19,6 @@ pool
     await conn.query(
       "SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION';"
     )
-    console.log('✅ SQL mode set to STRICT_TRANS_TABLES')
 
     await conn.query('SELECT 1')
     console.log('✅ Connected to MySQL')
