@@ -18,6 +18,22 @@ const handleDuplicateEntryDB = (err: HttpError) => {
   )
 }
 
+const handleInvalidValueTypeDB = (err: HttpError) => {
+  const regex = /'(.+?)' for column '(.+?)'/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('Invalid value: Please check your data.', 400)
+  }
+
+  const [_, incorrectValue, column] = match
+
+  return new AppError(
+    `Invalid value: The value '${incorrectValue}' is not valid for '${column.replace('_', ' ')}'. Please enter a valid value.`,
+    400
+  )
+}
+
 const handleRequiredFields = (err: HttpError) => {
   const regex = /Field '(.+?)' doesn't have a default value/
   const match = err.message.match(regex)
@@ -67,7 +83,7 @@ const handleNullEntryDB = (err: HttpError) => {
 }
 
 const handleLongEntryDB = (err: HttpError) => {
-  const regex = /Data too long for column '(.+?)' at row 1/
+  const regex = /Data too long for column '(.+?)'/
   const match = err.message.match(regex)
 
   if (!match) {
@@ -125,6 +141,9 @@ export default (
       case 'ER_DUP_ENTRY':
         error = handleDuplicateEntryDB(error)
         break
+      case 'ER_TRUNCATED_WRONG_VALUE_FOR_FIELD':
+        error = handleInvalidValueTypeDB(error)
+        break
       case 'ER_NO_DEFAULT_FOR_FIELD':
         error = handleRequiredFields(error)
         break
@@ -137,6 +156,7 @@ export default (
       case 'ER_DATA_TOO_LONG':
         error = handleLongEntryDB(error)
         break
+
       case 'ER_ROW_IS_REFERENCED_2':
         error = new AppError(
           'Invalid reference: This item cannot be deleted because it is referenced in other records.',
