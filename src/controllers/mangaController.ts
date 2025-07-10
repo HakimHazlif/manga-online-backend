@@ -1,55 +1,30 @@
 import pool from '../database'
-import { addOne, deleteOne, getAll, getOne } from './handleFactory'
+import {
+  addOne,
+  deleteOne,
+  getAll,
+  getOne,
+  populateRelatedIds
+} from './handleFactory'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
-import { getOffsetByPageParam } from '../utils/helperFuns'
-import { RowDataPacket } from 'mysql2'
 
 export const getMangas = getAll('manga')
-export const getMangaBySlug = getOne('manga', 'WHERE slug = ?', true)
-export const getMangaById = getOne('manga', 'WHERE id = ?')
+export const getMangaBySlug = getOne(
+  'manga',
+  'WHERE slug = ?',
+  'No manga found',
+  true
+)
+export const getMangaById = getOne('manga', 'WHERE id = ?', 'No manga found')
 
-export const getMangaByCategory = catchAsync(async (req, res, next) => {
-  const { categoryId } = req.params
-  const page = Number(req.query.page)
-  const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-  const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
-
-  const [rows] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT * FROM category_manga
-      WHERE category_id = ?
-      ORDER BY manga_id ${order}
-      LIMIT 20 OFFSET ?;
-    `,
-    [categoryId, offset]
-  )
-
-  if (!rows || (Array.isArray(rows) && rows.length === 0))
-    return next(new AppError(`No manga found in this category`, 404))
-
-  const mangaIds = rows.map((row) => row.manga_id)
-  const placeholders = mangaIds.map(() => '?').join(', ')
-  console.log(mangaIds, placeholders)
-
-  const [manga] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT * FROM manga
-      WHERE id IN (${placeholders})
-    `,
-    mangaIds
-  )
-
-  if (!manga || (Array.isArray(manga) && manga.length === 0))
-    return next(new AppError(`No manga found in this category`, 404))
-
-  res.status(200).json({
-    status: 'success',
-    data: manga,
-    page: offset === 0 ? 1 : offset / 20 + 1,
-    results: manga?.length || 0
-  })
-})
+export const getMangaByCategory = populateRelatedIds(
+  'category_manga',
+  'WHERE category_id = ?',
+  'manga',
+  'manga_id',
+  'No manga found in this category'
+)
 
 export const getMostViewedManga = catchAsync(async (req, res, next) => {
   const [manga] = await pool.query(

@@ -5,9 +5,11 @@ export const getChaptersOfManga = getAll('chapter', 'WHERE manga_id = ?', true)
 export const getTargetChapter = getOne(
   'chapter',
   'WHERE id = ?',
+  'No chapter found',
   false,
   'page',
-  'WHERE chapter_id = ? ORDER BY slug ASC'
+  'WHERE chapter_id = ? ORDER BY slug ASC',
+  'No page found for this chapter'
 )
 
 export const addChapter = addOne('chapter', 'page', 'pages', 'chapter_id')

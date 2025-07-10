@@ -17,7 +17,7 @@ router.get('/most-viewed', getMostViewedManga)
 router.get('/:id/chapters', getChaptersOfManga)
 router.get('/id/:id', getMangaById)
 router.get('/slug/:slug', getMangaBySlug)
-router.get('/category/:categoryId', getMangaByCategory)
+router.get('/category/:id', getMangaByCategory)
 router.delete('/:id', deleteManga)
 
 export default router

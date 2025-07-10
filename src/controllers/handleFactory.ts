@@ -7,7 +7,7 @@ import AppError from '../utils/appError'
 export const getAll = (
   table: string,
   whereClause: string = '',
-  setByParent: boolean = false
+  isParentId: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
@@ -19,7 +19,7 @@ export const getAll = (
     const filters = []
     const values = []
 
-    if (id && setByParent) values.push(id) // we don't push into filter here because we have already whereClause in this case
+    if (id && isParentId) values.push(id) // we don't push into filter here because we have already whereClause in this case // that's for get chapters that related to manga id, maybe this will usefull for other related tables
     if (req.query.author && table === 'manga') {
       filters.push('author = ?')
       const authorQuery = req.query.author
@@ -70,12 +70,66 @@ export const getAll = (
     })
   })
 
+export const populateRelatedIds = (
+  relationTable: string,
+  whereClause: string,
+  requiredTable: string,
+  mainProperty: string,
+  errorMessage: string
+) =>
+  catchAsync(async (req, res, next) => {
+    const { id, type } = req.params
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+    const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
+
+    const values: (string | number)[] = [id]
+    if (type) values.push(type)
+    values.push(offset)
+
+    const [rows] = await pool.query<RowDataPacket[]>(
+      `
+      SELECT * FROM ${relationTable}
+      ${whereClause}
+      ORDER BY ${mainProperty} ${order}
+      LIMIT 20 OFFSET ?;
+    `,
+      values
+    )
+
+    if (!rows || (Array.isArray(rows) && rows.length === 0))
+      return next(new AppError(errorMessage, 404))
+
+    const ids = rows.map((row) => row[mainProperty])
+    const placeholders = ids.map(() => '?').join(', ')
+
+    const [results] = await pool.query<RowDataPacket[]>(
+      `
+        SELECT * FROM ${requiredTable}
+        WHERE id IN (${placeholders})
+      `,
+      ids
+    )
+
+    if (!results || (Array.isArray(results) && results.length === 0))
+      return next(new AppError(errorMessage, 404))
+
+    res.status(200).json({
+      status: 'success',
+      data: results,
+      page: offset === 0 ? 1 : offset / 20 + 1,
+      results: results?.length || 0
+    })
+  })
+
 export const getOne = (
   table: string,
   whereClause: string,
+  errorMessage: string,
   bySlug: boolean = false,
   childTable: string = '',
-  childWhereClause: string = ''
+  childWhereClause: string = '',
+  childErrorMessage: string = ''
 ) =>
   catchAsync(async (req, res, next) => {
     const { id, slug } = req.params
@@ -100,7 +154,7 @@ export const getOne = (
     )
 
     if (!targetRow || (Array.isArray(targetRow) && targetRow.length === 0))
-      return next(new AppError(`No ${table} data found`, 404))
+      return next(new AppError(errorMessage, 404))
 
     const childValue = bySlug ? targetRow[0].id : id
     let data
@@ -117,7 +171,7 @@ export const getOne = (
         !childrenRows ||
         (Array.isArray(childrenRows) && childrenRows.length === 0)
       )
-        return next(new AppError(`No ${childTable}s data found`, 404))
+        return next(new AppError(childErrorMessage, 404))
 
       data = {
         ...targetRow[0],
