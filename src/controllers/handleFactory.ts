@@ -187,6 +187,7 @@ export const getOne = (
 
 export const addOne = (
   table: string,
+  tableLabel: string,
   childTable: string = '',
   childKey: string = '',
   childColumn: string = ''
@@ -207,7 +208,7 @@ export const addOne = (
     )
 
     if (!result.insertId)
-      return next(new AppError(`No ${table} data found`, 400))
+      return next(new AppError(`No ${tableLabel} found`, 400))
 
     const failedChildrenRows: string[] = []
     const addedChildrenIds: number[] = []
@@ -252,6 +253,7 @@ export const addOne = (
 
 export const deleteOne = (
   table: string,
+  tableLabel: string,
   whereClause: string,
   isMiddleware: boolean = false
 ) =>
@@ -274,14 +276,14 @@ export const deleteOne = (
     }
 
     if (result.affectedRows === 0)
-      return next(new AppError(`${table} with id ${id} not found`, 404))
+      return next(new AppError(`${tableLabel} with id ${id} not found`, 404))
 
     const extraMessage = res.locals.message
-      ? `, and ${res.locals.message} belonging to the ${table} were also deleted`
+      ? `, and ${res.locals.message} belonging to the ${tableLabel} were also deleted`
       : ''
 
     res.status(200).json({
       status: 'success',
-      message: `${table} with id ${id} was deleted successfully${extraMessage}.`
+      message: `${tableLabel} with id ${id} was deleted successfully${extraMessage}.`
     })
   })

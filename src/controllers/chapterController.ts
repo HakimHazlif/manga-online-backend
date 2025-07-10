@@ -12,7 +12,18 @@ export const getTargetChapter = getOne(
   'No page found for this chapter'
 )
 
-export const addChapter = addOne('chapter', 'page', 'pages', 'chapter_id')
+export const addChapter = addOne(
+  'chapter',
+  'chapter',
+  'page',
+  'pages',
+  'chapter_id'
+)
 
-export const deleteTaregtPages = deleteOne('page', 'WHERE chapter_id = ?', true)
-export const deleteChapter = deleteOne('chapter', 'WHERE id = ?')
+export const deleteTaregtPages = deleteOne(
+  'page',
+  'page',
+  'WHERE chapter_id = ?',
+  true
+)
+export const deleteChapter = deleteOne('chapter', 'chapter', 'WHERE id = ?')

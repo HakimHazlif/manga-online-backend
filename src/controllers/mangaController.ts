@@ -46,5 +46,5 @@ export const getMostViewedManga = catchAsync(async (req, res, next) => {
   })
 })
 
-export const addManga = addOne('manga')
-export const deleteManga = deleteOne('manga', 'WHERE id = ?', false)
+export const addManga = addOne('manga', 'manga')
+export const deleteManga = deleteOne('manga', 'manga', 'WHERE id = ?', false)
