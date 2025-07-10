@@ -199,9 +199,7 @@ export const addOne = (
 export const deleteOne = (
   table: string,
   whereClause: string,
-  isMiddleware: boolean = false,
-  relatedTables: string[] = [],
-  relatedColumn: string = ''
+  isMiddleware: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
@@ -222,18 +220,7 @@ export const deleteOne = (
     }
 
     if (result.affectedRows === 0)
-      return next(new AppError(`data with id ${id} not found`, 404))
-
-    const deletePromises = relatedTables.map((table) =>
-      pool.query(
-        `
-          DELETE FROM ${table}
-          WHERE ${relatedColumn} = ?
-        `,
-        [id]
-      )
-    )
-    await Promise.all(deletePromises)
+      return next(new AppError(`${table} with id ${id} not found`, 404))
 
     const extraMessage = res.locals.message
       ? `, and ${res.locals.message} belonging to the ${table} were also deleted`
