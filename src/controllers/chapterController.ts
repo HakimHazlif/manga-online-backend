@@ -5,6 +5,7 @@ export const getChaptersOfManga = getAll('chapter', 'WHERE manga_id = ?', true)
 export const getTargetChapter = getOne(
   'chapter',
   'WHERE id = ?',
+  false,
   'page',
   'WHERE chapter_id = ? ORDER BY slug ASC'
 )

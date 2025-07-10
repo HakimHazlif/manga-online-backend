@@ -4,7 +4,8 @@ import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
 export const getMangas = getAll('manga')
-export const getTargetManga = getOne('manga', 'WHERE slug = ?')
+export const getMangaBySlug = getOne('manga', 'WHERE slug = ?', true)
+export const getMangaById = getOne('manga', 'WHERE id = ?')
 
 export const getMostViewedManga = catchAsync(async (req, res, next) => {
   const [manga] = await pool.query(

@@ -73,18 +73,19 @@ export const getAll = (
 export const getOne = (
   table: string,
   whereClause: string,
+  bySlug: boolean = false,
   childTable: string = '',
   childWhereClause: string = ''
 ) =>
   catchAsync(async (req, res, next) => {
     const { id, slug } = req.params
 
-    const value = table === 'manga' ? slug : id
+    const value = bySlug ? slug : id
 
     if (!value)
       return next(
         new AppError(
-          `Missing required parameter: ${table === 'manga' ? 'slug' : 'id'}`,
+          `Missing required parameter: ${bySlug ? 'slug' : 'id'}`,
           400
         )
       )
@@ -101,7 +102,7 @@ export const getOne = (
     if (!targetRow || (Array.isArray(targetRow) && targetRow.length === 0))
       return next(new AppError(`No ${table} data found`, 404))
 
-    const childValue = table === 'manga' ? targetRow[0].id : id
+    const childValue = bySlug ? targetRow[0].id : id
     let data
     if (childTable) {
       const [childrenRows] = await pool.query<RowDataPacket[]>(

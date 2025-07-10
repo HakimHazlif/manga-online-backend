@@ -2,16 +2,6 @@ import 'dotenv/config'
 import app from './app'
 import pool from './database'
 
-// pool
-//   .query(
-//     `
-//     SET SESSION sql_mode = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION';
-//     SELECT 1;
-//     `
-//   )
-//   .then(() => console.log('✅ Connected to MySQL'))
-//   .catch(() => console.log('💥 Failed to connect to MySQL'))
-
 pool
   .getConnection()
   .then(async (conn) => {
