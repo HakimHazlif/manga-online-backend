@@ -10,15 +10,19 @@ import {
   updateManga
 } from '../controllers/mangaController'
 import { getChaptersOfManga } from '../controllers/chapterController'
+import { sanitizeBodyFields } from '../controllers/handleFactory'
 
 const router = express.Router()
 
-router.route('/').get(getMangas).post(addManga)
+router.route('/').get(getMangas).post(sanitizeBodyFields('add'), addManga)
 router.get('/most-viewed', getMostViewedManga)
 router.get('/:id/chapters', getChaptersOfManga)
 router.get('/id/:id', getMangaById)
 router.get('/slug/:slug', getMangaBySlug)
 router.get('/category/:id', getMangaByCategory)
-router.route('/:id').patch(updateManga).delete(deleteManga)
+router
+  .route('/:id')
+  .patch(sanitizeBodyFields('update', ['user_id']), updateManga)
+  .delete(deleteManga)
 
 export default router

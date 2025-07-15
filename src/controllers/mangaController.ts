@@ -9,8 +9,6 @@ import {
 } from './handleFactory'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
-import HttpError from '../types/error'
-import { QueryResult, ResultSetHeader } from 'mysql2'
 
 export const getMangas = getAll('manga')
 export const getMangaBySlug = getOne(

@@ -4,6 +4,31 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
+export const sanitizeBodyFields = (
+  state: string = 'update',
+  unwantedFields: string[] = []
+) =>
+  catchAsync(async (req, res, next) => {
+    const defaulFields = ['id', 'created_at', 'updated_at']
+
+    // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
+    const fields = Object.fromEntries(
+      Object.entries(req.body).filter(
+        ([key]) => ![...defaulFields, ...unwantedFields].includes(key)
+      )
+    )
+    req.fieldsQuery =
+      state === 'update'
+        ? Object.keys(fields)
+            .map((key) => `${key} = ?`)
+            .join(', ') // if update: slug = ?, image = ?, ... for UPDATE STATEMENT
+        : Object.keys(fields).join(', ') // if add: slug, image, ... for INSERT STATEMENT
+
+    req.valuesQuery = Object.values(fields) || []
+
+    next()
+  })
+
 export const getAll = (
   table: string,
   whereClause: string = '',
@@ -188,15 +213,12 @@ export const getOne = (
 export const addOne = (
   table: string,
   tableLabel: string,
-  isMiddleware: boolean = false,
-  expectedProperty: string = ''
+  isMiddleware: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
-    const { [expectedProperty]: children, ...parentKeys } = req.body
-
-    const keys = Object.keys(parentKeys).join(', ')
-    const values = Object.values(parentKeys)
-    const placeholders = values.map(() => '?').join(', ')
+    const keys = req.fieldsQuery
+    const values = req.valuesQuery
+    const placeholders = values?.map(() => '?').join(', ')
 
     const [result] = await pool.query<ResultSetHeader>(
       `
@@ -236,10 +258,17 @@ export const addAll = (
     const addedIds: number[] = []
 
     for (const row of rows) {
-      const keys = Object.keys(row)
+      // Explanation: skip 'id', 'created_at', and 'updated_at' when inserting data
+      const fields = Object.fromEntries(
+        Object.entries(row).filter(
+          ([key]) => !['id', 'created_at', 'updated_at'].includes(key)
+        )
+      )
+
+      const keys = Object.keys(fields)
       if (areChildren && insertId) keys.push(parentColumn)
 
-      const values = Object.values(row)
+      const values = Object.values(fields)
       if (areChildren && insertId) values.push(insertId)
 
       const placeholders = values.map(() => '?').join(', ')
@@ -276,23 +305,14 @@ export const addAll = (
     })
   })
 
-export const updateOne = (
-  table: string,
-  tableLabel: string,
-  unwantedUpdates: string[] = ['id', 'created_at', 'updated_at']
-) =>
+export const updateOne = (table: string, tableLabel: string) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
 
     if (!id) return next(new AppError('Missing required parameter: id', 400))
 
-    const fields = Object.fromEntries(
-      Object.entries(req.body).filter(([key]) => !unwantedUpdates.includes(key))
-    )
-    const keys = Object.keys(fields)
-      .map((key) => `${key} = ?`)
-      .join(', ')
-    const values = Object.values(fields)
+    const keys = req.fieldsQuery
+    const values = req?.valuesQuery ?? []
 
     const [result] = await pool.query<ResultSetHeader>(
       `

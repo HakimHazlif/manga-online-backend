@@ -5,10 +5,15 @@ import {
   getPage,
   updateOnePage
 } from '../controllers/pageController'
+import { sanitizeBodyFields } from '../controllers/handleFactory'
 
 const router = express.Router()
 
-router.post('/', addOnePage)
-router.route('/:id').get(getPage).patch(updateOnePage).delete(deleteOnePage)
+router.post('/', sanitizeBodyFields('add'), addOnePage)
+router
+  .route('/:id')
+  .get(getPage)
+  .patch(sanitizeBodyFields('update', ['chapter_id']), updateOnePage)
+  .delete(deleteOnePage)
 
 export default router

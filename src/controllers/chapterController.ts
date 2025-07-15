@@ -11,6 +11,6 @@ export const getTargetChapter = getOne(
   'WHERE chapter_id = ? ORDER BY slug ASC',
   'No page found for this chapter'
 )
-export const addChapter = addOne('chapter', 'chapter', true, 'pages')
+export const addChapter = addOne('chapter', 'chapter', true)
 export const updateChapter = updateOne('chapter', 'chapter')
 export const deleteChapter = deleteOne('chapter', 'chapter', 'WHERE id = ?')
