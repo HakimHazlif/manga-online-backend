@@ -251,6 +251,36 @@ export const addOne = (
     })
   })
 
+export const updateOne = (table: string, tableLabel: string) =>
+  catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    if (!id) return next(new AppError('Missing required parameter: id', 400))
+
+    const { id: tableId, ...fields } = req.body
+
+    const keys = Object.keys(fields)
+      .map((key) => `${key} = ?`)
+      .join(', ')
+    const values = Object.values(fields)
+
+    const [result] = await pool.query<ResultSetHeader>(
+      `
+        UPDATE ${table} 
+        SET ${keys}
+        WHERE id = ?;
+      `,
+      [...values, id]
+    )
+    if (result.affectedRows === 0)
+      return next(new AppError(`No ${tableLabel} found with this ID`, 404))
+
+    res.status(200).json({
+      status: 'success',
+      message: `The ${tableLabel} has been updated successfully`
+    })
+  })
+
 export const deleteOne = (
   table: string,
   tableLabel: string,
