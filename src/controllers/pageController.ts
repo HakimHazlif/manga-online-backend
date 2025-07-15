@@ -1,6 +1,12 @@
-import { addAll, deleteOne } from './handleFactory'
+import { addAll, deleteOne, updateOne } from './handleFactory'
 
 export const addPages = addAll('page', 'pages', 'image', true, 'chapter_id')
+export const updateOnePage = updateOne('page', 'page', [
+  'id',
+  'created_at',
+  'updated_at',
+  'chapter_id'
+])
 export const deleteTaregtPages = deleteOne(
   'page',
   'page',

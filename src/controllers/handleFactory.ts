@@ -276,14 +276,19 @@ export const addAll = (
     })
   })
 
-export const updateOne = (table: string, tableLabel: string) =>
+export const updateOne = (
+  table: string,
+  tableLabel: string,
+  unwantedUpdates: string[] = ['id', 'created_at', 'updated_at']
+) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
 
     if (!id) return next(new AppError('Missing required parameter: id', 400))
 
-    const { id: tableId, ...fields } = req.body
-
+    const fields = Object.fromEntries(
+      Object.entries(req.body).filter(([key]) => !unwantedUpdates.includes(key))
+    )
     const keys = Object.keys(fields)
       .map((key) => `${key} = ?`)
       .join(', ')
