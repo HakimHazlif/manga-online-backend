@@ -6,7 +6,8 @@ import {
   getMostViewedManga,
   addManga,
   deleteManga,
-  getMangaByCategory
+  getMangaByCategory,
+  updateManga
 } from '../controllers/mangaController'
 import { getChaptersOfManga } from '../controllers/chapterController'
 
@@ -18,6 +19,6 @@ router.get('/:id/chapters', getChaptersOfManga)
 router.get('/id/:id', getMangaById)
 router.get('/slug/:slug', getMangaBySlug)
 router.get('/category/:id', getMangaByCategory)
-router.delete('/:id', deleteManga)
+router.route('/:id').patch(updateManga).delete(deleteManga)
 
 export default router
