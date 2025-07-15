@@ -1,8 +1,8 @@
 import express from 'express'
-import { updateOnePage } from '../controllers/pageController'
+import { getPage, updateOnePage } from '../controllers/pageController'
 
 const router = express.Router()
 
-router.route('/:id').patch(updateOnePage)
+router.route('/:id').get(getPage).patch(updateOnePage)
 
 export default router
