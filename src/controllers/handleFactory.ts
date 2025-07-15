@@ -4,43 +4,13 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
-export const sanitizeBodyFields = (
-  state: string = 'update',
-  unwantedFields: string[] = []
-) =>
-  catchAsync(async (req, res, next) => {
-    const defaulFields = ['id', 'created_at', 'updated_at']
-
-    // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
-    const fields = Object.fromEntries(
-      Object.entries(req.body).filter(
-        ([key]) => ![...defaulFields, ...unwantedFields].includes(key)
-      )
-    )
-    req.fieldsQuery =
-      state === 'update'
-        ? Object.keys(fields)
-            .map((key) => `${key} = ?`)
-            .join(', ') // if update: slug = ?, image = ?, ... for UPDATE STATEMENT
-        : Object.keys(fields).join(', ') // if add: slug, image, ... for INSERT STATEMENT
-
-    req.valuesQuery = Object.values(fields) || []
-
-    next()
-  })
-
-export const getAll = (
+export const extractQueryFilters = (
   table: string,
   whereClause: string = '',
   isParentId: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const page = Number(req.query.page)
-    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-    const sort = req.query.sort || 'id'
-    const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
-
     const filters = []
     const values = []
 
@@ -66,13 +36,54 @@ export const getAll = (
       values.push(req.query.releaseYear)
     }
 
-    const whereClauses = !whereClause
+    req.filtersClause = !whereClause
       ? filters.length > 0
         ? `WHERE ${filters.join('AND ')}`
         : ''
       : filters.length > 0
         ? whereClause + ` AND ${filters.join('AND ')}`
         : whereClause
+
+    req.filtingVlaues = values
+
+    next()
+  })
+
+export const sanitizeBodyFields = (
+  state: string = 'update',
+  unwantedFields: string[] = []
+) =>
+  catchAsync(async (req, res, next) => {
+    const defaulFields = ['id', 'created_at', 'updated_at']
+
+    // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
+    const fields = Object.fromEntries(
+      Object.entries(req.body).filter(
+        ([key]) => ![...defaulFields, ...unwantedFields].includes(key)
+      )
+    )
+    req.fieldsQuery =
+      state === 'update'
+        ? Object.keys(fields)
+            .map((key) => `${key} = ?`)
+            .join(', ') // if update: slug = ?, image = ?, ... for UPDATE STATEMENT
+        : Object.keys(fields).join(', ') // if add: slug, image, ... for INSERT STATEMENT
+
+    req.valuesQuery = Object.values(fields) || []
+
+    next()
+  })
+
+export const getAll = (table: string) =>
+  catchAsync(async (req, res, next) => {
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+
+    const sort = req.query.sort || 'id'
+    const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
+
+    const whereClauses = req.filtersClause ?? ''
+    const values = req.filtingVlaues ?? []
 
     const [rows] = await pool.query<RowDataPacket[]>(
       `
@@ -103,23 +114,23 @@ export const populateRelatedIds = (
   errorMessage: string
 ) =>
   catchAsync(async (req, res, next) => {
-    const { id, type } = req.params
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
     const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
 
+    const { id, type } = req.params // type for author table whether are they author or artist
     const values: (string | number)[] = [id]
     if (type) values.push(type)
-    values.push(offset)
+    // values.push(offset)
 
     const [rows] = await pool.query<RowDataPacket[]>(
       `
-      SELECT * FROM ${relationTable}
-      ${whereClause}
-      ORDER BY ${mainProperty} ${order}
-      LIMIT 20 OFFSET ?;
-    `,
-      values
+        SELECT * FROM ${relationTable}
+        ${whereClause}
+        ORDER BY ${mainProperty} ${order}
+        LIMIT 20 OFFSET ?;
+      `,
+      [...values, offset]
     )
 
     if (!rows || (Array.isArray(rows) && rows.length === 0))
