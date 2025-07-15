@@ -188,12 +188,11 @@ export const getOne = (
 export const addOne = (
   table: string,
   tableLabel: string,
-  childTable: string = '',
-  childKey: string = '',
-  childColumn: string = ''
+  isMiddleware: boolean = false,
+  expectedProperty: string = ''
 ) =>
   catchAsync(async (req, res, next) => {
-    const { [childKey]: extracted, ...parentKeys } = req.body
+    const { [expectedProperty]: children, ...parentKeys } = req.body
 
     const keys = Object.keys(parentKeys).join(', ')
     const values = Object.values(parentKeys)
@@ -210,43 +209,69 @@ export const addOne = (
     if (!result.insertId)
       return next(new AppError(`No ${tableLabel} found`, 400))
 
-    const failedChildrenRows: string[] = []
-    const addedChildrenIds: number[] = []
-
-    if (childKey && childTable) {
-      for (const row of extracted) {
-        const childKeys = Object.keys(row)
-        childKeys.push(childColumn)
-        const childValues = Object.values(row)
-        childValues.push(result.insertId)
-        const childPlaceholders = childValues.map(() => '?').join(', ')
-
-        const [childResult] = await pool.query<ResultSetHeader>(
-          `
-            INSERT INTO ${childTable} (${childKeys.join(', ')})
-            VALUES (${childPlaceholders})
-          `,
-          childValues
-        )
-
-        if (!childResult.insertId)
-          failedChildrenRows.push(row?.image ?? String(row.slug))
-        else addedChildrenIds.push(childResult.insertId)
-      }
+    if (isMiddleware) {
+      res.locals.insertId = result.insertId
+      return next()
     }
-
-    if (failedChildrenRows.length > 0)
-      return next(
-        new AppError(
-          `Some ${childKey} were not added: ${failedChildrenRows.join(', ')}`,
-          400
-        )
-      )
 
     res.status(201).json({
       status: 'success',
       newId: result.insertId,
-      childrenIds: childKey ? addedChildrenIds : null,
+      message: `${tableLabel} has added successfully`
+    })
+  })
+
+export const addAll = (
+  table: string,
+  tableLabel: string,
+  mainColumm: string,
+  areChildren: boolean = false,
+  parentColumn: string = ''
+) =>
+  catchAsync(async (req, res, next) => {
+    const { [tableLabel]: rows } = req.body
+    const { insertId } = res.locals
+
+    const failedRows: string[] = []
+    const addedIds: number[] = []
+
+    for (const row of rows) {
+      const keys = Object.keys(row)
+      if (areChildren && insertId) keys.push(parentColumn)
+
+      const values = Object.values(row)
+      if (areChildren && insertId) values.push(insertId)
+
+      const placeholders = values.map(() => '?').join(', ')
+
+      const [result] = await pool.query<ResultSetHeader>(
+        `
+          INSERT INTO ${table} (${keys.join(', ')})
+          VALUES (${placeholders})
+        `,
+        values
+      )
+
+      if (!result.insertId) failedRows.push(row?.[mainColumm])
+      else addedIds.push(result.insertId)
+    }
+
+    if (failedRows.length > 0)
+      return next(
+        new AppError(
+          `Some ${tableLabel} were not added: ${failedRows.join(', ')}`,
+          400
+        )
+      )
+
+    const insetedIdsName = areChildren ? 'childrenIDs' : 'newIDs'
+
+    res.status(201).json({
+      status: 'success',
+      data: {
+        newID: areChildren ? insertId : null,
+        [insetedIdsName]: addedIds
+      },
       message: 'Data has added successfully'
     })
   })
