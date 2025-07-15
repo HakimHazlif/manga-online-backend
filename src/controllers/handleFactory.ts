@@ -243,7 +243,7 @@ export const addOne = (
       return next(new AppError(`No ${tableLabel} found`, 400))
 
     if (isMiddleware) {
-      res.locals.insertId = result.insertId
+      res.locals.insertId = result.insertId // after the data has beed added then we pass its inseted id into other handler to make related table
       return next()
     }
 

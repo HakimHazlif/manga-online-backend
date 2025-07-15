@@ -12,7 +12,7 @@ app.use(express.json())
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
 app.use('/api/v4/pages', pageRouter)
-app.use('/api/v4/author', authorRouter)
+app.use('/api/v4/authors', authorRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
