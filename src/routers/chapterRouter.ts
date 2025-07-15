@@ -6,7 +6,7 @@ import {
   getTargetChapter,
   updateChapter
 } from '../controllers/chapterController'
-import { addPages, deleteTaregtPages } from '../controllers/pageController'
+import { addPages, deleteChapterPages } from '../controllers/pageController'
 
 const router = express.Router()
 
@@ -15,6 +15,6 @@ router
   .route('/:id')
   .get(getTargetChapter)
   .patch(updateChapter)
-  .delete(deleteTaregtPages, deleteChapter)
+  .delete(deleteChapterPages, deleteChapter)
 
 export default router
