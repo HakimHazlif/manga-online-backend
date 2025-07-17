@@ -10,6 +10,7 @@ import 'dotenv/config'
 import { promisify } from 'util'
 import { resolve } from 'path'
 import { rejects } from 'assert'
+import RequestHttp from '../types/request'
 
 const signAccessToken = (id: number, next: NextFunction) => {
   const secret = process.env.JWT_SECRET as string
@@ -61,7 +62,7 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const hashedPassword = await bcrypt.hash(password, 12)
   const username = `${firstName} ${lastName}`
-  const safeRole = !role ? 'user' : role
+  const safeRole = !role ? 'user' : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
   const [result] = await pool.query<ResultSetHeader>(
     `
@@ -177,3 +178,17 @@ export const authProtect = catchAsync(async (req, res, next) => {
   res.locals.user = userRow[0] as UserType
   next()
 })
+
+export const restrictTo =
+  (...roles: string[]) =>
+  (req: RequestHttp, res: Response, next: NextFunction) => {
+    const user = req.user as UserType
+
+    if (!user.role || !roles.includes(user.role)) {
+      return next(
+        new AppError('You do not have permission to perform this action', 403)
+      )
+    }
+
+    next()
+  }

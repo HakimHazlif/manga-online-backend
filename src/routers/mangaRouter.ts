@@ -14,14 +14,14 @@ import {
   extractQueryFilters,
   sanitizeBodyFields
 } from '../controllers/handleFactory'
-import { authProtect } from '../controllers/AuthController'
+import { authProtect, restrictTo } from '../controllers/AuthController'
 
 const router = express.Router()
 
 router
   .route('/')
   .get(extractQueryFilters('manga'), getMangas)
-  .post(authProtect, sanitizeBodyFields('add'), addManga)
+  .post(authProtect, restrictTo('admin'), sanitizeBodyFields('add'), addManga)
 router.get('/most-viewed', getMostViewedManga)
 router.get(
   '/:id/chapters',
@@ -33,7 +33,12 @@ router.get('/slug/:slug', getMangaBySlug)
 router.get('/category/:id', getMangaByCategory)
 router
   .route('/:id')
-  .patch(authProtect, sanitizeBodyFields('update', ['user_id']), updateManga)
-  .delete(authProtect, deleteManga)
+  .patch(
+    authProtect,
+    restrictTo('admin'),
+    sanitizeBodyFields('update', ['user_id']),
+    updateManga
+  )
+  .delete(authProtect, restrictTo('admin'), deleteManga)
 
 export default router

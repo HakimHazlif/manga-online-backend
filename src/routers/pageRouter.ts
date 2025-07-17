@@ -6,19 +6,26 @@ import {
   updateOnePage
 } from '../controllers/pageController'
 import { sanitizeBodyFields } from '../controllers/handleFactory'
-import { authProtect } from '../controllers/AuthController'
+import { authProtect, restrictTo } from '../controllers/AuthController'
 
 const router = express.Router()
 
-router.post('/', authProtect, sanitizeBodyFields('add'), addOnePage)
+router.post(
+  '/',
+  authProtect,
+  restrictTo('admin'),
+  sanitizeBodyFields('add'),
+  addOnePage
+)
 router
   .route('/:id')
   .get(getPage)
   .patch(
     authProtect,
+    restrictTo('admin'),
     sanitizeBodyFields('update', ['chapter_id']),
     updateOnePage
   )
-  .delete(authProtect, deleteOnePage)
+  .delete(authProtect, restrictTo('admin'), deleteOnePage)
 
 export default router
