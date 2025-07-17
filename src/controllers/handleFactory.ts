@@ -49,6 +49,7 @@ export const extractQueryFilters = (
     next()
   })
 
+// this middleware basically works only with update and create handler
 export const sanitizeBodyFields = (
   state: string = 'update',
   unwantedFields: string[] = []
@@ -74,7 +75,11 @@ export const sanitizeBodyFields = (
     next()
   })
 
-export const getAll = (table: string) =>
+export const getAll = (
+  table: string,
+  tableLabel: string,
+  sanitizedColumns: string = '*'
+) =>
   catchAsync(async (req, res, next) => {
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
@@ -87,7 +92,7 @@ export const getAll = (table: string) =>
 
     const [rows] = await pool.query<RowDataPacket[]>(
       `
-          SELECT * FROM ${table}
+          SELECT ${sanitizedColumns} FROM ${table}
           ${whereClauses}
           ORDER BY ${sort} ${order}
           LIMIT 20 OFFSET ?;
@@ -96,11 +101,13 @@ export const getAll = (table: string) =>
     )
 
     if (!rows || (Array.isArray(rows) && rows.length === 0))
-      return next(new AppError(`No ${table}s data found`, 404))
+      return next(new AppError(`No ${tableLabel} data found`, 404))
 
     res.status(200).json({
       status: 'success',
-      data: rows,
+      data: {
+        [tableLabel]: rows
+      },
       page: offset === 0 ? 1 : offset / 20 + 1,
       results: rows?.length || 0
     })
@@ -217,7 +224,9 @@ export const getOne = (
 
     res.status(200).json({
       status: 'success',
-      data: data ? data : targetRow[0]
+      data: {
+        [table]: data ? data : targetRow[0]
+      }
     })
   })
 

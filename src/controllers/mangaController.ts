@@ -10,7 +10,7 @@ import {
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
-export const getMangas = getAll('manga')
+export const getMangas = getAll('manga', 'manga')
 export const getMangaBySlug = getOne(
   'manga',
   'WHERE slug = ?',

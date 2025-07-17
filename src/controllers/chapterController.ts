@@ -1,7 +1,7 @@
 import { addOne, deleteOne, getAll, getOne, updateOne } from './handleFactory'
 
-export const getChapters = getAll('chapter')
-export const getChaptersOfManga = getAll('chapter')
+export const getChapters = getAll('chapter', 'chapters')
+export const getChaptersOfManga = getAll('chapter', 'chapters')
 export const getTargetChapter = getOne(
   'chapter',
   'WHERE id = ?',
