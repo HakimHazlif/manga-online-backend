@@ -22,7 +22,12 @@ const signAccessToken = (id: number, next: NextFunction) => {
   })
 }
 
-const createSendToken = (user: UserType, res: Response, next: NextFunction) => {
+const createSendToken = (
+  user: UserType,
+  codeStatus: number,
+  res: Response,
+  next: NextFunction
+) => {
   const token = signAccessToken(user.id, next)
   res.cookie('jwt', token, {
     httpOnly: true,
@@ -31,7 +36,7 @@ const createSendToken = (user: UserType, res: Response, next: NextFunction) => {
     )
   })
 
-  res.status(201).json({
+  res.status(codeStatus).json({
     status: 'success',
     accessToken: token,
     data: {
@@ -44,7 +49,12 @@ export const signup = catchAsync(async (req, res, next) => {
   const { firstName, lastName, email, password, role } = req.body
 
   if (!password || !firstName || !lastName || !email)
-    return next(new AppError('Missing required fields', 400))
+    return next(
+      new AppError(
+        'Missing required fields: first name, last name, email, password',
+        400
+      )
+    )
 
   const hashedPassword = await bcrypt.hash(password, 12)
   const username = `${firstName} ${lastName}`
@@ -78,5 +88,36 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const newUser = userRows[0] as UserType
 
-  createSendToken(newUser, res, next)
+  createSendToken(newUser, 201, res, next)
+})
+
+export const login = catchAsync(async (req, res, next) => {
+  const { email, password } = req.body
+
+  if (!email || !password) {
+    return next(
+      new AppError('Missing required fields: email and password', 400)
+    )
+  }
+
+  const [userRow] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, username, email, password, bio, avatar, role, status, theme, created_at, updated_at FROM users
+      WHERE email = ?;
+    `,
+    [email]
+  )
+  const user = userRow[0] as UserType
+
+  if (!user) return next(new AppError('User not found', 404))
+
+  const correctPassword = user.password
+    ? await bcrypt.compare(password, user.password)
+    : false
+
+  if (!correctPassword) return next(new AppError('Invalid cerdintial', 401))
+
+  user.password = undefined
+
+  createSendToken(user, 200, res, next)
 })

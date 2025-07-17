@@ -2,8 +2,8 @@ export type UserType = {
   id: number
   username: string
   email: string
-  bio?: string | null
-  password?: string | null
+  bio?: string
+  password?: string
   avatar?: string
   theme?: string
   notify?: number
