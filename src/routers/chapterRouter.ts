@@ -8,17 +8,22 @@ import {
 } from '../controllers/chapterController'
 import { addPages, deleteChapterPages } from '../controllers/pageController'
 import { sanitizeBodyFields } from '../controllers/handleFactory'
+import { authProtect } from '../controllers/AuthController'
 
 const router = express.Router()
 
 router
   .route('/')
   .get(getChapters)
-  .post(sanitizeBodyFields('add', ['pages']), addChapter, addPages)
+  .post(authProtect, sanitizeBodyFields('add', ['pages']), addChapter, addPages)
 router
   .route('/:id')
   .get(getTargetChapter)
-  .patch(sanitizeBodyFields('update', ['manga_id', 'user_id']), updateChapter)
-  .delete(deleteChapterPages, deleteChapter)
+  .patch(
+    authProtect,
+    sanitizeBodyFields('update', ['manga_id', 'user_id']),
+    updateChapter
+  )
+  .delete(authProtect, deleteChapterPages, deleteChapter)
 
 export default router

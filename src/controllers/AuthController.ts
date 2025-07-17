@@ -7,6 +7,9 @@ import pool from '../database'
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user'
 import 'dotenv/config'
+import { promisify } from 'util'
+import { resolve } from 'path'
+import { rejects } from 'assert'
 
 const signAccessToken = (id: number, next: NextFunction) => {
   const secret = process.env.JWT_SECRET as string
@@ -120,4 +123,57 @@ export const login = catchAsync(async (req, res, next) => {
   user.password = undefined
 
   createSendToken(user, 200, res, next)
+})
+
+export const verifyToken = (token: string): Promise<any> => {
+  return new Promise((resolve, rejects) => {
+    jwt.verify(token, process.env.JWT_SECRET as string, (err, decode) => {
+      if (err) return rejects(err)
+      resolve(decode)
+    })
+  })
+}
+
+export const authProtect = catchAsync(async (req, res, next) => {
+  let token
+
+  if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith('Bearer')
+  ) {
+    token = req.headers.authorization.split(' ')[1]
+  } else if (req.cookies?.jwt) {
+    token = req.cookies.jwt
+  }
+
+  if (!token)
+    return next(
+      new AppError('You are not logged in! Please log in to get access', 401)
+    )
+
+  const decoded = await verifyToken(token)
+
+  const [userRow] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, username, email, bio, avatar, role, status, theme, created_at, updated_at FROM users
+      WHERE id = ?
+    `,
+    [decoded.id]
+  )
+
+  if (
+    !userRow ||
+    (Array.isArray(userRow) && userRow.length === 0) ||
+    !userRow[0]
+  )
+    return next(
+      new AppError(
+        'The user belonging to this token does no longer exist!',
+        401
+      )
+    )
+
+  req.user = userRow[0] as UserType
+  res.locals.user = userRow[0] as UserType
+  next()
 })
