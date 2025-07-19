@@ -1,16 +1,18 @@
 import { addOne, deleteOne, getAll, getOne, updateOne } from './handleFactory'
 
-export const getChapters = getAll('chapter', 'chapters')
-export const getChaptersOfManga = getAll('chapter', 'chapters')
-export const getTargetChapter = getOne(
-  'chapter',
-  'WHERE id = ?',
-  'No chapter found',
-  false,
-  'page',
-  'WHERE chapter_id = ? ORDER BY slug ASC',
-  'No page found for this chapter'
-)
+export const getChapters = getAll({ table: 'chapter', tableLabel: 'chapters' })
+export const getChaptersOfManga = getAll({
+  table: 'chapter',
+  tableLabel: 'chapters'
+})
+export const getTargetChapter = getOne({
+  table: 'chapter',
+  whereClause: 'WHERE id = ?',
+  errorMessage: 'No chapter found',
+  childTable: 'page',
+  childWhereClause: 'WHERE chapter_id = ? ORDER BY slug ASC',
+  childErrorMessage: 'No page found for this chapter'
+})
 export const addChapter = addOne('chapter', 'chapter', true)
 export const updateChapter = updateOne('chapter', 'chapter')
 export const deleteChapter = deleteOne('chapter', 'chapter', 'WHERE id = ?')

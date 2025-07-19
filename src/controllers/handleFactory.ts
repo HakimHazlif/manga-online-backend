@@ -75,11 +75,15 @@ export const sanitizeBodyFields = (
     next()
   })
 
-export const getAll = (
-  table: string,
-  tableLabel: string,
-  sanitizedColumns: string = '*'
-) =>
+export const getAll = ({
+  table,
+  tableLabel,
+  sanitizedColumns = '*'
+}: {
+  table: string
+  tableLabel: string
+  sanitizedColumns?: string
+}) =>
   catchAsync(async (req, res, next) => {
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
@@ -113,13 +117,19 @@ export const getAll = (
     })
   })
 
-export const populateRelatedIds = (
-  relationTable: string,
-  whereClause: string,
-  requiredTable: string,
-  mainProperty: string,
+export const populateRelatedIds = ({
+  relationTable,
+  whereClause,
+  requiredTable,
+  mainProperty,
+  errorMessage
+}: {
+  relationTable: string
+  whereClause: string
+  requiredTable: string
+  mainProperty: string
   errorMessage: string
-) =>
+}) =>
   catchAsync(async (req, res, next) => {
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
@@ -165,15 +175,25 @@ export const populateRelatedIds = (
     })
   })
 
-export const getOne = (
-  table: string,
-  whereClause: string,
-  errorMessage: string,
-  bySlug: boolean = false,
-  childTable: string = '',
-  childWhereClause: string = '',
-  childErrorMessage: string = ''
-) =>
+export const getOne = ({
+  table,
+  whereClause,
+  errorMessage,
+  bySlug = false,
+  childTable = '',
+  childWhereClause = '',
+  childErrorMessage = '',
+  sanitizedColumns = '*'
+}: {
+  table: string
+  whereClause: string
+  errorMessage: string
+  bySlug?: boolean
+  childTable?: string
+  childWhereClause?: string
+  childErrorMessage?: string
+  sanitizedColumns?: string
+}) =>
   catchAsync(async (req, res, next) => {
     const { id, slug } = req.params
 
@@ -189,7 +209,7 @@ export const getOne = (
 
     const [targetRow] = await pool.query<RowDataPacket[]>(
       `
-        SELECT * FROM ${table}
+        SELECT ${sanitizedColumns} FROM ${table}
         ${whereClause}
         LIMIT 1;
       `,

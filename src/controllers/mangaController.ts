@@ -10,22 +10,26 @@ import {
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
-export const getMangas = getAll('manga', 'manga')
-export const getMangaBySlug = getOne(
-  'manga',
-  'WHERE slug = ?',
-  'No manga found',
-  true
-)
-export const getMangaById = getOne('manga', 'WHERE id = ?', 'No manga found')
+export const getMangas = getAll({ table: 'manga', tableLabel: 'manga' })
+export const getMangaBySlug = getOne({
+  table: 'manga',
+  whereClause: 'WHERE slug = ?',
+  errorMessage: 'No manga found',
+  bySlug: true
+})
+export const getMangaById = getOne({
+  table: 'manga',
+  whereClause: 'WHERE id = ?',
+  errorMessage: 'No manga found'
+})
 
-export const getMangaByCategory = populateRelatedIds(
-  'category_manga',
-  'WHERE category_id = ?',
-  'manga',
-  'manga_id',
-  'No manga found in this category'
-)
+export const getMangaByCategory = populateRelatedIds({
+  relationTable: 'category_manga',
+  whereClause: 'WHERE category_id = ?',
+  requiredTable: 'manga',
+  mainProperty: 'manga_id',
+  errorMessage: 'No manga found in this category'
+})
 
 export const getMostViewedManga = catchAsync(async (req, res, next) => {
   const [manga] = await pool.query(

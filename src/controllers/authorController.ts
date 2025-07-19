@@ -9,13 +9,13 @@ import catchAsync from '../utils/catchAsync'
 import { addOne, populateRelatedIds } from './handleFactory'
 import AppError from '../utils/appError'
 
-export const getAuthorManga = populateRelatedIds(
-  'author_manga',
-  'where author_id = ? AND type = ?',
-  'manga',
-  'manga_id',
-  'No manga found for this author'
-)
+export const getAuthorManga = populateRelatedIds({
+  relationTable: 'author_manga',
+  whereClause: 'where author_id = ? AND type = ?',
+  requiredTable: 'manga',
+  mainProperty: 'manga_id',
+  errorMessage: 'No manga found for this author'
+})
 
 export const addAuthor = addOne('author', 'author')
 export const linkAuthorToManga = catchAsync(async (req, res, next) => {
