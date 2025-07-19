@@ -77,12 +77,13 @@ export const signup = catchAsync(async (req, res, next) => {
       new AppError('Failed to create new user. Please try again later.', 500)
     )
 
+  // remember to get rid of role from select statement
   const [userRows] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, bio, avatar, role, status, theme, created_at FROM users
-      WHERE id = ?;
+      SELECT id, username, email, bio, avatar, role, theme, created_at FROM users
+      WHERE id = ? AND status = ?;
     `,
-    [result.insertId]
+    [result.insertId, 'active']
   )
 
   if (!userRows || (Array.isArray(userRows) && userRows.length === 0))
@@ -104,12 +105,13 @@ export const login = catchAsync(async (req, res, next) => {
     )
   }
 
+  // remember to get rid of role from select statement
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, password, bio, avatar, role, status, theme, created_at, updated_at FROM users
-      WHERE email = ?;
+      SELECT id, username, email, password, bio, avatar, role, theme, created_at, updated_at FROM users
+      WHERE email = ? AND status = ?;
     `,
-    [email]
+    [email, 'active']
   )
   const user = userRow[0] as UserType
 
@@ -154,12 +156,13 @@ export const authProtect = catchAsync(async (req, res, next) => {
 
   const decoded = await verifyToken(token)
 
+  // remember to get rid of role from select statement
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, bio, avatar, role, status, theme, created_at, updated_at FROM users
-      WHERE id = ?
+      SELECT id, username, email, bio, avatar, role, theme, created_at, updated_at FROM users
+      WHERE id = ? AND status = ?;
     `,
-    [decoded.id]
+    [decoded.id, 'active']
   )
 
   if (
