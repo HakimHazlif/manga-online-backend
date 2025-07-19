@@ -175,6 +175,25 @@ export const populateRelatedIds = ({
     })
   })
 
+export const validRequiredParams = (requiredParams: string[] = ['id']) =>
+  catchAsync(async (req, res, next) => {
+    requiredParams.forEach((paramKey) => {
+      const param = req.params[paramKey]
+
+      if ((paramKey === 'id' || paramKey === 'type') && isNaN(Number(param)))
+        return next(
+          new AppError(`Invalid value: ${paramKey} must be a number`, 400)
+        )
+
+      if (!param)
+        return next(
+          new AppError(`Missing required parameter: ${paramKey}`, 400)
+        )
+    })
+
+    next()
+  })
+
 export const getOne = ({
   table,
   whereClause,
@@ -198,14 +217,6 @@ export const getOne = ({
     const { id, slug } = req.params
 
     const value = bySlug ? slug : id
-
-    if (!value)
-      return next(
-        new AppError(
-          `Missing required parameter: ${bySlug ? 'slug' : 'id'}`,
-          400
-        )
-      )
 
     const [targetRow] = await pool.query<RowDataPacket[]>(
       `
@@ -349,8 +360,6 @@ export const updateOne = (table: string, tableLabel: string) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    if (!id) return next(new AppError('Missing required parameter: id', 400))
-
     const keys = req.fieldsQuery
     const values = req?.valuesQuery ?? []
 
@@ -379,8 +388,6 @@ export const deleteOne = (
 ) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
-
-    if (!id) return next(new AppError('Missing required parameter: id', 400))
 
     const [result] = await pool.query<ResultSetHeader>(
       `
