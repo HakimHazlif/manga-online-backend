@@ -14,8 +14,8 @@ export const getMangas = getAll({ table: 'manga', tableLabel: 'manga' })
 export const getMangaBySlug = getOne({
   table: 'manga',
   whereClause: 'WHERE slug = ?',
-  errorMessage: 'No manga found',
-  bySlug: true
+  bySlug: true,
+  errorMessage: 'No manga found'
 })
 export const getMangaById = getOne({
   table: 'manga',

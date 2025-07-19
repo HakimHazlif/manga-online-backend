@@ -1,9 +1,4 @@
-import {
-  FieldPacket,
-  QueryResult,
-  ResultSetHeader,
-  RowDataPacket
-} from 'mysql2'
+import { ResultSetHeader } from 'mysql2'
 import pool from '../database'
 import catchAsync from '../utils/catchAsync'
 import { addOne, populateRelatedIds } from './handleFactory'
@@ -19,7 +14,7 @@ export const getAuthorManga = populateRelatedIds({
 
 export const addAuthor = addOne('author', 'author')
 export const linkAuthorToManga = catchAsync(async (req, res, next) => {
-  const { authorId } = req.params
+  const authorId = req.params.id
   const { mangaId, type } = req.body
 
   const [result] = await pool.query<ResultSetHeader>(
