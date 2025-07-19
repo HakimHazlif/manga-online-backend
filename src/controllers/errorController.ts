@@ -66,6 +66,22 @@ const handleUnknownColumnDB = (err: HttpError) => {
   )
 }
 
+const handleTruncatedValueDB = (err: HttpError) => {
+  const regex = /Truncated incorrect DOUBLE value: '(.+?)'/
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('Invalid value: A such field cannot be null', 400)
+  }
+
+  const [_, wrongValue] = match
+
+  return new AppError(
+    `Invalid Value: '${wrongValue}' is not valid. Please enter a valid value.`,
+    401
+  )
+}
+
 const handleNullEntryDB = (err: HttpError) => {
   const regex = /Column '(.+?)' cannot be null/
   const match = err.message.match(regex)
@@ -144,6 +160,8 @@ export default (
       case 'ER_TRUNCATED_WRONG_VALUE_FOR_FIELD':
         error = handleInvalidValueTypeDB(error)
         break
+      case 'ER_TRUNCATED_WRONG_VALUE':
+        error = handleTruncatedValueDB(error)
       case 'ER_NO_DEFAULT_FOR_FIELD':
         error = handleRequiredFields(error)
         break
@@ -156,7 +174,6 @@ export default (
       case 'ER_DATA_TOO_LONG':
         error = handleLongEntryDB(error)
         break
-
       case 'ER_ROW_IS_REFERENCED_2':
         error = new AppError(
           'Invalid reference: This item cannot be deleted because it is referenced in other records.',
@@ -169,6 +186,13 @@ export default (
           400
         )
         break
+    }
+
+    if (error.message === 'jwt expired') {
+      error = new AppError(
+        'Your session has expired. Please log in again.',
+        401
+      )
     }
 
     sendErrorProd(error, res)
