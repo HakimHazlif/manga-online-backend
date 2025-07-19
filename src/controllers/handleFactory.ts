@@ -4,6 +4,25 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 
+export const validRequiredParams = (requiredParams: string[] = ['id']) =>
+  catchAsync(async (req, res, next) => {
+    requiredParams.forEach((paramKey) => {
+      const param = req.params[paramKey]
+
+      if ((paramKey === 'id' || paramKey === 'type') && isNaN(Number(param)))
+        return next(
+          new AppError(`Invalid value: ${paramKey} must be a number`, 400)
+        )
+
+      if (!param)
+        return next(
+          new AppError(`Missing required parameter: ${paramKey}`, 400)
+        )
+    })
+
+    next()
+  })
+
 export const extractQueryFilters = (
   table: string,
   whereClause: string = '',
@@ -173,25 +192,6 @@ export const populateRelatedIds = ({
       page: offset === 0 ? 1 : offset / 20 + 1,
       results: results?.length || 0
     })
-  })
-
-export const validRequiredParams = (requiredParams: string[] = ['id']) =>
-  catchAsync(async (req, res, next) => {
-    requiredParams.forEach((paramKey) => {
-      const param = req.params[paramKey]
-
-      if ((paramKey === 'id' || paramKey === 'type') && isNaN(Number(param)))
-        return next(
-          new AppError(`Invalid value: ${paramKey} must be a number`, 400)
-        )
-
-      if (!param)
-        return next(
-          new AppError(`Missing required parameter: ${paramKey}`, 400)
-        )
-    })
-
-    next()
   })
 
 export const getOne = ({

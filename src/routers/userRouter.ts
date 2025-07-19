@@ -1,5 +1,10 @@
 import express from 'express'
-import { login, signup } from '../controllers/AuthController'
+import {
+  authProtect,
+  login,
+  restrictTo,
+  signup
+} from '../controllers/AuthController'
 import { getAllUser, getUser } from '../controllers/userController'
 import { validRequiredParams } from '../controllers/handleFactory'
 
@@ -8,6 +13,7 @@ const router = express.Router()
 router.post('/signup', signup)
 router.post('/login', login)
 
+router.use(authProtect, restrictTo('admin'))
 router.get('/', getAllUser)
 router.get('/:id', validRequiredParams(), getUser)
 
