@@ -12,7 +12,8 @@ import {
 import { getChaptersOfManga } from '../controllers/chapterController'
 import {
   extractQueryFilters,
-  sanitizeBodyFields
+  sanitizeBodyFields,
+  validRequiredParams
 } from '../controllers/handleFactory'
 import { authProtect, restrictTo } from '../controllers/AuthController'
 
@@ -25,20 +26,22 @@ router
 router.get('/most-viewed', getMostViewedManga)
 router.get(
   '/:id/chapters',
+  validRequiredParams(),
   extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
   getChaptersOfManga
 )
-router.get('/id/:id', getMangaById)
-router.get('/slug/:slug', getMangaBySlug)
-router.get('/category/:id', getMangaByCategory)
+router.get('/id/:id', validRequiredParams(), getMangaById)
+router.get('/slug/:slug', validRequiredParams(['slug']), getMangaBySlug)
+router.get('/category/:id', validRequiredParams(), getMangaByCategory)
 router
   .route('/:id')
   .patch(
     authProtect,
     restrictTo('admin'),
+    validRequiredParams(),
     sanitizeBodyFields('update', ['user_id']),
     updateManga
   )
-  .delete(authProtect, restrictTo('admin'), deleteManga)
+  .delete(authProtect, restrictTo('admin'), validRequiredParams(), deleteManga)
 
 export default router

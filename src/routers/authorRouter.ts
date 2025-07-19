@@ -4,7 +4,10 @@ import {
   getAuthorManga,
   linkAuthorToManga
 } from '../controllers/authorController'
-import { sanitizeBodyFields } from '../controllers/handleFactory'
+import {
+  sanitizeBodyFields,
+  validRequiredParams
+} from '../controllers/handleFactory'
 import { authProtect, restrictTo } from '../controllers/AuthController'
 
 const router = express.Router()
@@ -16,7 +19,17 @@ router.post(
   sanitizeBodyFields('add'),
   addAuthor
 )
-router.post('/:authorId', authProtect, restrictTo('admin'), linkAuthorToManga)
-router.get('/:id/type/:type/manga', getAuthorManga)
+router.post(
+  '/:id',
+  authProtect,
+  restrictTo('admin'),
+  validRequiredParams(),
+  linkAuthorToManga
+)
+router.get(
+  '/:id/type/:type/manga',
+  validRequiredParams(['id', 'type']),
+  getAuthorManga
+)
 
 export default router

@@ -7,7 +7,10 @@ import {
   updateChapter
 } from '../controllers/chapterController'
 import { addPages, deleteChapterPages } from '../controllers/pageController'
-import { sanitizeBodyFields } from '../controllers/handleFactory'
+import {
+  sanitizeBodyFields,
+  validRequiredParams
+} from '../controllers/handleFactory'
 import { authProtect, restrictTo } from '../controllers/AuthController'
 
 const router = express.Router()
@@ -24,13 +27,20 @@ router
   )
 router
   .route('/:id')
-  .get(getTargetChapter)
+  .get(validRequiredParams(), getTargetChapter)
   .patch(
     authProtect,
     restrictTo('admin'),
+    validRequiredParams(),
     sanitizeBodyFields('update', ['manga_id', 'user_id']),
     updateChapter
   )
-  .delete(authProtect, restrictTo('admin'), deleteChapterPages, deleteChapter)
+  .delete(
+    authProtect,
+    restrictTo('admin'),
+    validRequiredParams(),
+    deleteChapterPages,
+    deleteChapter
+  )
 
 export default router
