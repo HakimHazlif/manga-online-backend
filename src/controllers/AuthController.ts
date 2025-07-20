@@ -1,13 +1,13 @@
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import { NextFunction, Response } from 'express'
+import RequestHttp from '../types/request'
 import AppError from '../utils/appError'
 import catchAsync from '../utils/catchAsync'
 import pool from '../database'
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user'
 import 'dotenv/config'
-import RequestHttp from '../types/request'
 
 const signToken = (user: UserType, isRefresh: boolean) => {
   const secret = isRefresh
@@ -201,3 +201,11 @@ export const restrictTo =
 
     next()
   }
+
+export const logout = (req: RequestHttp, res: Response) => {
+  res.cookie('jwt', 'loggedout', {
+    expires: new Date(Date.now() + 10 + 1000),
+    httpOnly: true
+  })
+  res.status(200).json({ status: 'success' })
+}

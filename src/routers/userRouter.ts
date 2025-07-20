@@ -2,6 +2,7 @@ import express from 'express'
 import {
   authProtect,
   login,
+  logout,
   restrictTo,
   signup
 } from '../controllers/authController'
@@ -12,6 +13,7 @@ const router = express.Router()
 
 router.post('/signup', signup)
 router.post('/login', login)
+router.get('/logout', logout)
 
 router.use(authProtect, restrictTo('admin'))
 router.get('/', getAllUser)
