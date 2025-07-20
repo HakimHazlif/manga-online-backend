@@ -4,7 +4,7 @@ import {
   login,
   restrictTo,
   signup
-} from '../controllers/AuthController'
+} from '../controllers/authController'
 import { getAllUser, getUser } from '../controllers/userController'
 import { validRequiredParams } from '../controllers/handleFactory'
 

@@ -7,23 +7,26 @@ import pool from '../database'
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user'
 import 'dotenv/config'
-import { promisify } from 'util'
-import { resolve } from 'path'
-import { rejects } from 'assert'
 import RequestHttp from '../types/request'
 
-const signAccessToken = (id: number, next: NextFunction) => {
-  const secret = process.env.JWT_SECRET as string
+const signToken = (user: UserType, isRefresh: boolean) => {
+  const secret = isRefresh
+    ? (process.env.JWT_REFRESH_SECRET as string)
+    : (process.env.JWT_ACCESS_SECRET as string)
 
-  if (!secret) {
-    return next(new AppError('Something went wrong', 500))
-  }
+  const expiresIn = isRefresh
+    ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
+    : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
 
-  const expiresIn = parseInt(process.env.JWT_EXPIRATION || '1', 10)
+  const unit = isRefresh ? 'd' : 'm'
 
-  return jwt.sign({ id }, secret, {
-    expiresIn: `${expiresIn}d`
-  })
+  return jwt.sign(
+    { id: user.id, username: user.username, email: user.email },
+    secret,
+    {
+      expiresIn: `${expiresIn}${unit}`
+    }
+  )
 }
 
 const createSendToken = (
@@ -32,17 +35,19 @@ const createSendToken = (
   res: Response,
   next: NextFunction
 ) => {
-  const token = signAccessToken(user.id, next)
-  res.cookie('jwt', token, {
+  const accessToken = signToken(user, false)
+  const refreshToken = signToken(user, true)
+
+  res.cookie('jwt', refreshToken, {
     httpOnly: true,
-    expires: new Date(
-      Date.now() + Number(process.env.JWT_EXPIRES_IN) * 24 * 60 * 60 * 1000
-    )
+    maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
   })
 
   res.status(codeStatus).json({
     status: 'success',
-    accessToken: token,
+    accessToken,
+    refreshToken:
+      process.env.NODE_ENV === 'production' ? undefined : refreshToken,
     data: {
       user
     }
@@ -128,10 +133,14 @@ export const login = catchAsync(async (req, res, next) => {
 
 export const verifyToken = (token: string): Promise<any> => {
   return new Promise((resolve, rejects) => {
-    jwt.verify(token, process.env.JWT_SECRET as string, (err, decode) => {
-      if (err) return rejects(err)
-      resolve(decode)
-    })
+    jwt.verify(
+      token,
+      process.env.JWT_REFRESH_SECRET as string,
+      (err, decode) => {
+        if (err) return rejects(err)
+        resolve(decode)
+      }
+    )
   })
 }
 
@@ -175,7 +184,7 @@ export const authProtect = catchAsync(async (req, res, next) => {
     )
 
   req.user = userRow[0] as UserType
-  res.locals.user = userRow[0] as UserType
+  // res.locals.user = userRow[0] as UserType
   next()
 })
 

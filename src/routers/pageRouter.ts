@@ -9,7 +9,7 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/AuthController'
+import { authProtect, restrictTo } from '../controllers/authController'
 
 const router = express.Router()
 
