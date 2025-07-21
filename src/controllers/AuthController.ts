@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
+import crypto from 'crypto'
 import { NextFunction, Response } from 'express'
 import RequestHttp from '../types/request'
 import AppError from '../utils/appError'
@@ -8,6 +9,7 @@ import pool from '../database'
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user'
 import 'dotenv/config'
+import Email from '../utils/email'
 
 const signToken = (user: UserType, isRefresh: boolean) => {
   const secret = isRefresh
@@ -209,3 +211,95 @@ export const logout = (req: RequestHttp, res: Response) => {
   })
   res.status(200).json({ status: 'success' })
 }
+
+export const forgetPassword = catchAsync(async (req, res, next) => {
+  const [userResult] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, username, email FROM users
+      WHERE email = ?
+    `,
+    [req.body.email]
+  )
+
+  if (
+    !userResult ||
+    (Array.isArray(userResult) && userResult.length === 0) ||
+    !userResult[0]
+  )
+    return next(new AppError('There is no user with email address.', 404))
+
+  const user = userResult[0] as UserType
+
+  const resetToken = crypto.randomBytes(32).toString('hex')
+
+  const hashedResetToken = crypto
+    .createHash('sha256')
+    .update(resetToken)
+    .digest('hex')
+
+  await pool.query(
+    `
+      UPDATE users
+      SET password_reset_token = ?, password_reset_expires = ?
+      WHERE id = ?
+    `,
+    [hashedResetToken, Date.now() + 10 * 60 * 1000, user.id]
+  )
+
+  try {
+    const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${resetToken}`
+
+    await new Email(user, resetURL).sendPasswordReset()
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Token sent to email!'
+    })
+  } catch (error) {
+    console.log(error)
+    return next(
+      new AppError(
+        'There was an error sending the email. Try again later!',
+        500
+      )
+    )
+  }
+})
+
+export const resetPassword = catchAsync(async (req, res, next) => {
+  const { password } = req.body
+
+  const hashedToken = crypto
+    .createHash('sha256')
+    .update(req.params.token)
+    .digest('hex')
+
+  const [userResult] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, username, email FROM users
+      WHERE password_reset_token = ? AND password_reset_expires > ?
+    `,
+    [hashedToken, Date.now()]
+  )
+
+  if (
+    !userResult ||
+    (Array.isArray(userResult) && userResult.length === 0) ||
+    !userResult[0]
+  )
+    return next(new AppError('Token is invalid or has expired', 400))
+
+  const user = userResult[0] as UserType
+  const hashedPassword = await bcrypt.hash(password, 12)
+
+  await pool.query(
+    `
+      UPDATE users
+      SET password = ?, password_reset_token = ?, password_reset_expires = ?
+      WHERE id = ?
+    `,
+    [hashedPassword, undefined, undefined, user.id]
+  )
+
+  createSendToken(user, 200, res, next)
+})

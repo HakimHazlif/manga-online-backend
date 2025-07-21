@@ -20,15 +20,21 @@
     "bcrypt": "^6.0.0",
     "dotenv": "^16.6.0",
     "express": "^5.1.0",
+    "html-to-text": "^9.0.5",
     "jsonwebtoken": "^9.0.2",
-    "mysql2": "^3.14.1"
+    "mysql2": "^3.14.1",
+    "nodemailer": "^7.0.5",
+    "pug": "^3.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.29.0",
     "@types/bcrypt": "^5.0.2",
     "@types/express": "^5.0.3",
+    "@types/html-to-text": "^9.0.4",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.0.4",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pug": "^2.0.10",
     "cross-env": "^7.0.3",
     "eslint": "^9.29.0",
     "nodemon": "^3.1.10",
