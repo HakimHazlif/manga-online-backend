@@ -347,3 +347,48 @@ export const resetPassword = catchAsync(async (req, res, next) => {
 
   createSendToken(user, 200, res, next)
 })
+
+export const updatePassword = catchAsync(async (req, res, next) => {
+  const currentPassword = req.body?.currentPassword
+  const newPassword = req.body?.newPassword
+
+  if (!currentPassword || !newPassword)
+    return next(
+      new AppError(
+        'Missing required fields: old password or new password!',
+        401
+      )
+    )
+
+  const [userResult] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, username, email, password, bio, avatar, role, theme FROM users
+      WHERE id = ?
+    `,
+    [req.user?.id]
+  )
+
+  const user = userResult[0] as UserType
+
+  const correctPassword = user.password
+    ? await bcrypt.compare(currentPassword, user.password)
+    : false
+
+  if (!correctPassword)
+    return next(new AppError('You current password is wrong!', 401))
+
+  const hashedPassword = await bcrypt.hash(newPassword, 12)
+
+  await pool.query(
+    `
+      UPDATE users
+      SET password = ?
+      WHERE id = ?
+    `,
+    [hashedPassword, req.user?.id]
+  )
+
+  user.password = undefined
+
+  createSendToken(user, 200, res, next)
+})

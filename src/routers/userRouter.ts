@@ -7,7 +7,8 @@ import {
   logout,
   resetPassword,
   restrictTo,
-  signup
+  signup,
+  updatePassword
 } from '../controllers/authController'
 import { getAllUser, getUser } from '../controllers/userController'
 import { validRequiredParams } from '../controllers/handleFactory'
@@ -23,7 +24,12 @@ router.patch('/confirm-signup/:token', confirmSignupToken)
 router.post('/forget-password', forgetPassword)
 router.patch('/reset-password/:token', resetPassword)
 
-router.use(authProtect, restrictTo('admin'))
+router.use(authProtect)
+
+router.patch('/update-password', updatePassword)
+
+router.use(restrictTo('admin'))
+
 router.get('/', getAllUser)
 router.get('/:id', validRequiredParams(), getUser)
 
