@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt'
-import jwt from 'jsonwebtoken'
+import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
 import { NextFunction, Response } from 'express'
 import RequestHttp from '../types/request'
@@ -86,10 +86,10 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const [userRows] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, bio, avatar, role, theme, created_at FROM users
-      WHERE id = ? AND status = ?;
+      SELECT id, username, email FROM users
+      WHERE id = ?;
     `,
-    [result.insertId, 'active']
+    [result.insertId]
   )
 
   if (!userRows || (Array.isArray(userRows) && userRows.length === 0))
@@ -98,8 +98,52 @@ export const signup = catchAsync(async (req, res, next) => {
     )
 
   const newUser = userRows[0] as UserType
+  const token = signToken(newUser, false)
+  const url = `${req.protocol}://${req.get('host')}/api/v4/users/confirm-signup/${token}`
 
-  createSendToken(newUser, 201, res, next)
+  await new Email(newUser, url).sendConfirmSignup()
+
+  res.status(200).json({
+    status: 'success',
+    message: 'Check your email to confirm your account'
+  })
+})
+
+export const confirmSignupToken = catchAsync(async (req, res, next) => {
+  const { token } = req.params
+
+  const decode = jwt.verify(
+    token,
+    process.env.JWT_ACCESS_SECRET as string
+  ) as JwtPayload
+
+  const [userResult] = await pool.query<RowDataPacket[]>(
+    `
+        SELECT id, username, email, bio, avatar, role, theme, created_at FROM users
+        WHERE id = ?
+      `,
+    [decode.id]
+  )
+
+  if (
+    !userResult ||
+    (Array.isArray(userResult) && userResult.length === 0) ||
+    !userResult[0]
+  )
+    return next(new AppError('User not found.', 404))
+
+  const user = userResult[0] as UserType
+
+  await pool.query(
+    `
+      UPDATE users
+      SET is_verified = ?
+      WHERE id = ?
+      `,
+    [1, user.id]
+  )
+
+  createSendToken(user, 200, res, next) // remember to redirct user to another route
 })
 
 export const login = catchAsync(async (req, res, next) => {
@@ -114,9 +158,9 @@ export const login = catchAsync(async (req, res, next) => {
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
       SELECT id, username, email, password, bio, avatar, role, theme, created_at, updated_at FROM users
-      WHERE email = ? AND status = ?;
+      WHERE email = ? AND status = ? AND is_verified = ?;
     `,
-    [email, 'active']
+    [email, 'active', 1]
   )
   const user = userRow[0] as UserType
 

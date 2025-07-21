@@ -39,13 +39,6 @@ class Email {
     })
   }
 
-  async sendPasswordReset() {
-    await this.send(
-      'passwordReset',
-      'Your password reset token (valid for only 10 minutes'
-    )
-  }
-
   async send(template: string, subject: string) {
     const html = pug.renderFile(`${__dirname}/../view/email/${template}.pug`, {
       firstName: this.firstName,
@@ -62,6 +55,17 @@ class Email {
     }
 
     await this.newTransport().sendMail(mailOptions)
+  }
+
+  async sendPasswordReset() {
+    await this.send(
+      'passwordReset',
+      'Your password reset token (valid for only 10 minutes'
+    )
+  }
+
+  async sendConfirmSignup() {
+    await this.send('confirmSignup', 'Please confirm your sign up')
   }
 }
 
