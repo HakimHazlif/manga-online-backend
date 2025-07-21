@@ -5,6 +5,7 @@ import {
   forgetPassword,
   login,
   logout,
+  refreshAccessToken,
   resetPassword,
   restrictTo,
   signup,
@@ -26,6 +27,7 @@ router.patch('/reset-password/:token', resetPassword)
 
 router.use(authProtect)
 
+router.get('/refresh-token', refreshAccessToken)
 router.patch('/update-password', updatePassword)
 
 router.use(restrictTo('admin'))
