@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express'
-import HttpError from '../types/error'
+import HttpError from '../types/error.types'
 import AppError from '../utils/appError'
 
 const handleDuplicateEntryDB = (err: HttpError) => {

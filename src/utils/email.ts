@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer'
 import pug from 'pug'
 import { htmlToText } from 'html-to-text'
-import { UserType } from '../types/user'
+import { UserType } from '../types/user.types'
 
 class Email {
   to: string

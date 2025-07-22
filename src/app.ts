@@ -1,11 +1,11 @@
 import express, { NextFunction, Request, Response } from 'express'
-import mangaRouter from './routers/mangaRouter'
-import chapterRouter from './routers/chapterRouter'
-import pageRouter from './routers/pageRouter'
-import authorRouter from './routers/authorRouter'
-import userRouter from './routers/userRouter'
-import authRouter from './routers/authRouter'
-import globalErrorHandler from './controllers/errorController'
+import mangaRouter from './routers/manga.route'
+import chapterRouter from './routers/chapter.route'
+import pageRouter from './routers/page.route'
+import authorRouter from './routers/author.route'
+import userRouter from './routers/user.route'
+import authRouter from './routers/auth.route'
+import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError'
 
 const app = express()

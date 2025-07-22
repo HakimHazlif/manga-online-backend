@@ -3,12 +3,12 @@ import {
   addAuthor,
   getAuthorManga,
   linkAuthorToManga
-} from '../controllers/authorController'
+} from '../controllers/author.controller'
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/authController'
+import { authProtect, restrictTo } from '../controllers/auth.controller'
 
 const router = express.Router()
 

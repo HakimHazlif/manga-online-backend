@@ -8,14 +8,14 @@ import {
   deleteManga,
   getMangaByCategory,
   updateManga
-} from '../controllers/mangaController'
-import { getChaptersOfManga } from '../controllers/chapterController'
+} from '../controllers/manga.controller'
+import { getChaptersOfManga } from '../controllers/chapter.controller'
 import {
   extractQueryFilters,
   sanitizeBodyFields,
   validRequiredParams
 } from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/authController'
+import { authProtect, restrictTo } from '../controllers/auth.controller'
 
 const router = express.Router()
 

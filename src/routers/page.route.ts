@@ -4,12 +4,12 @@ import {
   deleteOnePage,
   getPage,
   updateOnePage
-} from '../controllers/pageController'
+} from '../controllers/page.controller'
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/authController'
+import { authProtect, restrictTo } from '../controllers/auth.controller'
 
 const router = express.Router()
 

@@ -5,13 +5,13 @@ import {
   getChapters,
   getTargetChapter,
   updateChapter
-} from '../controllers/chapterController'
-import { addPages, deleteChapterPages } from '../controllers/pageController'
+} from '../controllers/chapter.controller'
+import { addPages, deleteChapterPages } from '../controllers/page.controller'
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/authController'
+import { authProtect, restrictTo } from '../controllers/auth.controller'
 
 const router = express.Router()
 

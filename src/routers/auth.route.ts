@@ -9,7 +9,7 @@ import {
   resetPassword,
   signup,
   updatePassword
-} from '../controllers/authController'
+} from '../controllers/auth.controller'
 
 const router = express.Router()
 

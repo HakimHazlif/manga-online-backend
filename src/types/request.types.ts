@@ -1,5 +1,5 @@
 import { Request } from 'express'
-import { UserType } from './user'
+import { UserType } from './user.types'
 
 export default interface RequestHttp extends Request {
   user?: UserType
