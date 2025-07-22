@@ -7,7 +7,8 @@ import {
   addManga,
   deleteManga,
   getMangaByCategory,
-  updateManga
+  updateManga,
+  getSearchedManga
 } from '../controllers/manga.controller'
 import { getChaptersOfManga } from '../controllers/chapter.controller'
 import {
@@ -24,6 +25,8 @@ router
   .get(extractQueryFilters('manga'), getMangas)
   .post(authProtect, restrictTo('admin'), sanitizeBodyFields('add'), addManga)
 router.get('/most-viewed', getMostViewedManga)
+router.post('/search', getSearchedManga)
+
 router.get(
   '/:id/chapters',
   validRequiredParams(),

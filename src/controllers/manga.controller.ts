@@ -9,6 +9,7 @@ import {
 } from './handleFactory'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
+import { RowDataPacket } from 'mysql2'
 
 export const getMangas = getAll({ table: 'manga', tableLabel: 'manga' })
 export const getMangaBySlug = getOne({
@@ -48,6 +49,27 @@ export const getMostViewedManga = catchAsync(async (req, res, next) => {
     data: {
       manga
     }
+  })
+})
+
+export const getSearchedManga = catchAsync(async (req, res, next) => {
+  const { search } = req.body
+
+  const [results] = await pool.query<RowDataPacket[]>(
+    `
+      SELECT id, slug, name, releaseDate, otherNames, cover FROM manga
+      WHERE name LIKE ? OR otherNames LIKE ?
+      LIMIT 20 OFFSET 0
+    `,
+    [`%${search}%`, `%${search}%`]
+  )
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      manga: results ?? []
+    },
+    results: results?.length || 0
   })
 })
 
