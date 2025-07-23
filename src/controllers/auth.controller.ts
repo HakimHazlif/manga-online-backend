@@ -112,7 +112,7 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const newUser = userRows[0] as UserType
   const token = signToken(newUser, false)
-  const url = `${req.protocol}://${req.get('host')}/api/v4/users/confirm-signup/${token}`
+  const url = `${req.protocol}://${req.get('host')}/confirm-email/${token}`
 
   await new Email(newUser, url).sendConfirmSignup()
 
@@ -132,7 +132,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
 
   const [userResult] = await pool.query<RowDataPacket[]>(
     `
-        SELECT id, username, email, bio, avatar, role, theme, created_at FROM users
+        SELECT id, username, email, bio, avatar, role, theme, created_at, updated_at, last_login FROM users
         WHERE id = ?
       `,
     [decode.id]
@@ -156,7 +156,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
     [1, user.id]
   )
 
-  createSendToken(user, 200, res, next) // remember to redirct user to another route
+  createSendToken(user, 200, res, next)
 })
 
 export const login = catchAsync(async (req, res, next) => {
@@ -170,7 +170,7 @@ export const login = catchAsync(async (req, res, next) => {
 
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, password, bio, avatar, role, theme, created_at, updated_at FROM users
+      SELECT id, username, email, password, bio, avatar, role, theme, created_at, updated_at, last_login FROM users
       WHERE email = ? AND status = ? AND is_verified = ?;
     `,
     [email, 'active', 1]
