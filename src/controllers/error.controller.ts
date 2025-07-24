@@ -112,10 +112,10 @@ const handleLongEntryDB = (err: HttpError) => {
 }
 
 const handleJWTError = () =>
-  new AppError('رمز مميز غير صالح: رجاء سجل الدخول مجددا', 401)
+  new AppError('الرمز المميز غير صالح: رجاء سجل دخولك مجددا', 401)
 
 const handleJWTExpiredError = () =>
-  new AppError('رمزك المميز انتهت صلاحيته. سجل الدخول مجددا', 401)
+  new AppError('رمزك المميز انتهت صلاحيته. سجل دخولك مجددا', 401)
 
 const sendErrorDev = (err: HttpError, res: Response) => {
   res.status(err.statusCode).json({
