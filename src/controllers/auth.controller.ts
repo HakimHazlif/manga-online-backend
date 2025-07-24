@@ -75,7 +75,7 @@ export const signup = catchAsync(async (req, res, next) => {
   if (!password || !firstName || !lastName || !email)
     return next(
       new AppError(
-        'Missing required fields: first name, last name, email, password',
+        'أحد الحقول المطلوبة مفقود: الاسم الأول، الاسم الثاني، البريد الالكتروني، كلمة المرور',
         400
       )
     )
@@ -93,9 +93,7 @@ export const signup = catchAsync(async (req, res, next) => {
   )
 
   if (!result.insertId)
-    return next(
-      new AppError('Failed to create new user. Please try again later.', 500)
-    )
+    return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
 
   const [userRows] = await pool.query<RowDataPacket[]>(
     `
@@ -106,9 +104,7 @@ export const signup = catchAsync(async (req, res, next) => {
   )
 
   if (!userRows || (Array.isArray(userRows) && userRows.length === 0))
-    return next(
-      new AppError('Failed to create new user. Please try again later.', 500)
-    )
+    return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
 
   const newUser = userRows[0] as UserType
   const token = signToken(newUser, false)
@@ -118,7 +114,7 @@ export const signup = catchAsync(async (req, res, next) => {
 
   res.status(200).json({
     status: 'success',
-    message: 'Check your email to confirm your account'
+    message: 'تحقق من بريدك الالكتروني لتأكيد حسابك'
   })
 })
 
@@ -143,7 +139,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
     (Array.isArray(userResult) && userResult.length === 0) ||
     !userResult[0]
   )
-    return next(new AppError('User not found.', 404))
+    return next(new AppError('لم يعثر على المستخدم', 404))
 
   const user = userResult[0] as UserType
 
@@ -164,7 +160,10 @@ export const login = catchAsync(async (req, res, next) => {
 
   if (!email || !password) {
     return next(
-      new AppError('Missing required fields: email and password', 400)
+      new AppError(
+        'أحد الحقول المطلوبة مفقود: البريد الالكتروني أو كلمة المرور',
+        400
+      )
     )
   }
 
@@ -177,13 +176,14 @@ export const login = catchAsync(async (req, res, next) => {
   )
   const user = userRow[0] as UserType
 
-  if (!user) return next(new AppError('User not found', 404))
+  if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
 
   const correctPassword = user.password
     ? await bcrypt.compare(password, user.password)
     : false
 
-  if (!correctPassword) return next(new AppError('Invalid cerdintial', 401))
+  if (!correctPassword)
+    return next(new AppError('بيانات اعتماد غير صالحة', 401))
 
   user.password = undefined
 
@@ -217,7 +217,7 @@ export const authProtect = catchAsync(async (req, res, next) => {
 
   if (!token)
     return next(
-      new AppError('You are not logged in! Please log in to get access', 401)
+      new AppError('أنت لست مسجلا الدخول! رجاء سجل دخولك لتتمكن من الوصول', 401)
     )
 
   const decoded = await verifyToken(token)
@@ -236,10 +236,7 @@ export const authProtect = catchAsync(async (req, res, next) => {
     !userRow[0]
   )
     return next(
-      new AppError(
-        'The user belonging to this token does no longer exist!',
-        401
-      )
+      new AppError('لم يعد المستخدم المنتمي إلى هذا الرمز المميز موجودا!', 401)
     )
 
   req.user = userRow[0] as UserType
@@ -253,9 +250,7 @@ export const restrictTo =
     const user = req.user as UserType
 
     if (!user.role || !roles.includes(user.role)) {
-      return next(
-        new AppError('You do not have permission to perform this action', 403)
-      )
+      return next(new AppError('ليس لديك الإذن للقيام بهذا الإجراء', 403))
     }
 
     next()
@@ -283,7 +278,9 @@ export const forgetPassword = catchAsync(async (req, res, next) => {
     (Array.isArray(userResult) && userResult.length === 0) ||
     !userResult[0]
   )
-    return next(new AppError('There is no user with email address.', 404))
+    return next(
+      new AppError('لا يوجد مستخدم ينتمي لهذا البريد الالكتروني', 404)
+    )
 
   const user = userResult[0] as UserType
 
@@ -310,13 +307,13 @@ export const forgetPassword = catchAsync(async (req, res, next) => {
 
     res.status(200).json({
       status: 'success',
-      message: 'Token sent to email!'
+      message: 'الرمز المميز أرسل إلى البريد الالكتروني'
     })
   } catch (error) {
     console.log(error)
     return next(
       new AppError(
-        'There was an error sending the email. Try again later!',
+        'هناك خطأ وقع خلال إرسال البريد الالكتروني. رجاء حاول مرة أخرى',
         500
       )
     )
@@ -344,7 +341,7 @@ export const resetPassword = catchAsync(async (req, res, next) => {
     (Array.isArray(userResult) && userResult.length === 0) ||
     !userResult[0]
   )
-    return next(new AppError('Token is invalid or has expired', 400))
+    return next(new AppError('الرمز المميز غير صالح أو انتهت صلاحيته', 400))
 
   const user = userResult[0] as UserType
   const hashedPassword = await bcrypt.hash(password, 12)
@@ -368,7 +365,7 @@ export const updatePassword = catchAsync(async (req, res, next) => {
   if (!currentPassword || !newPassword)
     return next(
       new AppError(
-        'Missing required fields: old password or new password!',
+        'أحد الحقول المطلوبة مفقود: كلمة المرور الحالية أو كلمة المرور الجديدة',
         401
       )
     )
@@ -388,7 +385,7 @@ export const updatePassword = catchAsync(async (req, res, next) => {
     : false
 
   if (!correctPassword)
-    return next(new AppError('You current password is wrong!', 401))
+    return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
   const hashedPassword = await bcrypt.hash(newPassword, 12)
 

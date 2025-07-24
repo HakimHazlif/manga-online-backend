@@ -7,13 +7,13 @@ const handleDuplicateEntryDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Database duplicate entry error', 401)
+    return new AppError('إدخال مكرر', 401)
   }
 
   const [_, duplicateValue] = match
 
   return new AppError(
-    `Duplicate value: ${duplicateValue}. Please use another value!`,
+    `إدخال مكرر: '${duplicateValue}'. رجاء استعمل قيمة أخرى`,
     400
   )
 }
@@ -23,13 +23,13 @@ const handleInvalidValueTypeDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Invalid value: Please check your data.', 400)
+    return new AppError('قيمة غير صالحة: رجاء تحقق من بياناتك', 400)
   }
 
   const [_, incorrectValue, column] = match
 
   return new AppError(
-    `Invalid value: The value '${incorrectValue}' is not valid for '${column.replace('_', ' ')}'. Please enter a valid value.`,
+    `قيمة غير صالحة: '${incorrectValue}' غير صالح ل '${column.replace('_', ' ')}'. رجاء أدخل قيمة صالحة`,
     400
   )
 }
@@ -39,12 +39,12 @@ const handleRequiredFields = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Missing required field', 400)
+    return new AppError('أحد الحقول المطلوبة مفقود', 400)
   }
 
   const [_, field] = match
 
-  return new AppError(`Missing required field: ${field}`, 400)
+  return new AppError(`أحد الحقول المطلوبة مفقود: '${field}'`, 400)
 }
 
 const handleUnknownColumnDB = (err: HttpError) => {
@@ -53,7 +53,7 @@ const handleUnknownColumnDB = (err: HttpError) => {
 
   if (!match) {
     return new AppError(
-      'Invalid filed: A such field does not exist in the database',
+      'إدخال غير صالح: ثمة حقل غير موجود في قاعدة البيانات',
       400
     )
   }
@@ -61,7 +61,7 @@ const handleUnknownColumnDB = (err: HttpError) => {
   const [_, wrongColumn] = match
 
   return new AppError(
-    `Invalid field: '${wrongColumn}' does not exist in the database.`,
+    `إدخال غير صالح: '${wrongColumn}' غير موجود في قاعدة البيانات`,
     401
   )
 }
@@ -71,13 +71,13 @@ const handleTruncatedValueDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Invalid value: A such field cannot be null', 400)
+    return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
   }
 
   const [_, wrongValue] = match
 
   return new AppError(
-    `Invalid Value: '${wrongValue}' is not valid. Please enter a valid value.`,
+    `قيمة غير صالحة: '${wrongValue}' غير صالح. رجاء أدخل قيمة صالحة`,
     401
   )
 }
@@ -87,15 +87,12 @@ const handleNullEntryDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Invalid value: A such field cannot be null', 400)
+    return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
   }
 
   const [_, column] = match
 
-  return new AppError(
-    `Invalid value: ${column} cannot be null. please enter a valid value!`,
-    400
-  )
+  return new AppError(`قيمة غير صالحة: '${column}' لا يمكن أن يكون فارغا`, 400)
 }
 
 const handleLongEntryDB = (err: HttpError) => {
@@ -103,22 +100,22 @@ const handleLongEntryDB = (err: HttpError) => {
   const match = err.message.match(regex)
 
   if (!match) {
-    return new AppError('Invalid value: Too long data', 400)
+    return new AppError('قيمة غير صالحة: بيانات طويلة للغاية', 400)
   }
 
   const [_, column] = match
 
   return new AppError(
-    `Invalid value: The value for "${column}" exceeds the maximum allowed length`,
+    `قيمة غير صالحة: القيمة في "${column}" تجاوزت الحد المسموح به`,
     400
   )
 }
 
 const handleJWTError = () =>
-  new AppError('Invalid token. Please log in again!', 401)
+  new AppError('رمز مميز غير صالح: رجاء سجل الدخول مجددا', 401)
 
 const handleJWTExpiredError = () =>
-  new AppError('Your token has expired!. Please log in again!', 401)
+  new AppError('رمزك المميز انتهت صلاحيته. سجل الدخول مجددا', 401)
 
 const sendErrorDev = (err: HttpError, res: Response) => {
   res.status(err.statusCode).json({
@@ -140,7 +137,7 @@ const sendErrorProd = (err: HttpError, res: Response) => {
 
     res.status(500).json({
       status: 'error',
-      message: 'Something went wrong!'
+      message: '=ثمة خطأ وقع'
     })
   }
 }
@@ -182,23 +179,17 @@ export default (
         break
       case 'ER_ROW_IS_REFERENCED_2':
         error = new AppError(
-          'Invalid reference: This item cannot be deleted because it is referenced in other records.',
+          'مرجع غير صالح: لا يمكن لهذا العنصر أن يحذف لأنه مرجعي لسجل آخر',
           409
         )
         break
       case 'ER_NO_REFERENCED_ROW_2':
-        error = new AppError(
-          'Invalid reference: the related item does not exist.',
-          400
-        )
+        error = new AppError('مرجع غير صالح: لا وجود للعنصر المرتبط', 400)
         break
     }
 
     if (error.message === 'jwt expired') {
-      error = new AppError(
-        'Your session has expired. Please log in again.',
-        401
-      )
+      error = new AppError('جلستك انتهت. رجاء سجل دخولك مجددا', 401)
     }
     if (error.name === 'JsonWebTokenError') error = handleJWTError()
     if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
