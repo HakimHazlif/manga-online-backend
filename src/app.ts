@@ -7,9 +7,18 @@ import userRouter from './routers/user.route'
 import authRouter from './routers/auth.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError'
+import cors from 'cors'
 
 const app = express()
 app.use(express.json())
+
+app.use(
+  cors({
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    credentials: true
+  })
+)
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)

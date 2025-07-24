@@ -112,7 +112,7 @@ export const signup = catchAsync(async (req, res, next) => {
 
   const newUser = userRows[0] as UserType
   const token = signToken(newUser, false)
-  const url = `${req.protocol}://${req.get('host')}/confirm-email/${token}`
+  const url = `http://localhost:3000/confirm-email/${token}`
 
   await new Email(newUser, url).sendConfirmSignup()
 
