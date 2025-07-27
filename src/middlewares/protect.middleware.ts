@@ -19,7 +19,7 @@ export const authProtect = catchAsync(async (req, res, next) => {
 
   if (!token)
     return next(
-      new AppError('أنت لست مسجلا الدخول! رجاء سجل دخولك لتتمكن من الوصول', 401)
+      new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
     )
 
   const decoded = await verifyToken(token)
@@ -38,7 +38,10 @@ export const authProtect = catchAsync(async (req, res, next) => {
     !userRow[0]
   )
     return next(
-      new AppError('لم يعد المستخدم المنتمي إلى هذا الرمز المميز موجودا!', 401)
+      new AppError(
+        'لم يتم العثور على حساب المستخدم المرتبط. قد تكون الجلسة منتهية الصلاحية.',
+        401
+      )
     )
 
   req.user = userRow[0] as UserType
