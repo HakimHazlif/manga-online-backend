@@ -1,0 +1,13 @@
+export type TableName =
+  | 'users'
+  | 'author'
+  | 'manga'
+  | 'chapter'
+  | 'category'
+  | 'author_manga'
+  | 'category_manga'
+  | 'comictype'
+  | 'manga_tag'
+  | 'page'
+  | 'status'
+  | 'tag'

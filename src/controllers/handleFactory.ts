@@ -3,13 +3,14 @@ import { getOffsetByPageParam } from '../utils/helperFuns'
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
+import { TableName } from '../types/table.types'
 
 export const getAll = ({
   table,
   tableLabel,
   sanitizedColumns = '*'
 }: {
-  table: string
+  table: TableName
   tableLabel: string
   sanitizedColumns?: string
 }) =>
@@ -53,9 +54,9 @@ export const populateRelatedIds = ({
   mainProperty,
   errorMessage
 }: {
-  relationTable: string
+  relationTable: TableName
   whereClause: string
-  requiredTable: string
+  requiredTable: TableName
   mainProperty: string
   errorMessage: string
 }) =>
@@ -114,11 +115,11 @@ export const getOne = ({
   childErrorMessage = '',
   sanitizedColumns = '*'
 }: {
-  table: string
+  table: TableName
   whereClause: string
   errorMessage: string
   bySlug?: boolean
-  childTable?: string
+  childTable?: TableName | ''
   childWhereClause?: string
   childErrorMessage?: string
   sanitizedColumns?: string
@@ -172,7 +173,7 @@ export const getOne = ({
   })
 
 export const addOne = (
-  table: string,
+  table: TableName,
   tableLabel: string,
   isMiddleware: boolean = false
 ) =>
@@ -205,7 +206,7 @@ export const addOne = (
   })
 
 export const addAll = (
-  table: string,
+  table: TableName,
   tableLabel: string,
   mainColumm: string,
   areChildren: boolean = false,
@@ -266,7 +267,7 @@ export const addAll = (
     })
   })
 
-export const updateOne = (table: string, tableLabel: string) =>
+export const updateOne = (table: TableName, tableLabel: string) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
 
@@ -291,7 +292,7 @@ export const updateOne = (table: string, tableLabel: string) =>
   })
 
 export const deleteOne = (
-  table: string,
+  table: TableName,
   tableLabel: string,
   whereClause: string,
   isMiddleware: boolean = false
