@@ -137,7 +137,7 @@ const sendErrorProd = (err: HttpError, res: Response) => {
 
     res.status(500).json({
       status: 'error',
-      message: '=ثمة خطأ وقع'
+      message: 'ثمة خطأ وقع'
     })
   }
 }

@@ -1,7 +1,8 @@
 import express from 'express'
-import { authProtect, restrictTo } from '../controllers/auth.controller'
+import { restrictTo } from '../controllers/auth.controller'
 import { getAllUser, getUser } from '../controllers/user.controller'
-import { validRequiredParams } from '../controllers/handleFactory'
+import { validRequiredParams } from '../middlewares/request.middleware'
+import { authProtect } from '../middlewares/protect.middleware'
 
 const router = express.Router()
 

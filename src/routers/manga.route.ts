@@ -15,8 +15,9 @@ import {
   extractQueryFilters,
   sanitizeBodyFields,
   validRequiredParams
-} from '../controllers/handleFactory'
-import { authProtect, restrictTo } from '../controllers/auth.controller'
+} from '../middlewares/request.middleware'
+import { restrictTo } from '../controllers/auth.controller'
+import { authProtect } from '../middlewares/protect.middleware'
 
 const router = express.Router()
 

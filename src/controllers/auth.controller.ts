@@ -10,33 +10,9 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user.types'
 import 'dotenv/config'
 import Email from '../utils/email'
+import { signToken, verifyToken } from '../utils/token'
 
-const signToken = (user: UserType, isRefresh: boolean) => {
-  const secret = isRefresh
-    ? (process.env.JWT_REFRESH_SECRET as string)
-    : (process.env.JWT_ACCESS_SECRET as string)
-
-  const expiresIn = isRefresh
-    ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
-    : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
-
-  const unit = isRefresh ? 'd' : 'm'
-
-  return jwt.sign(
-    { id: user.id, username: user.username, email: user.email },
-    secret,
-    {
-      expiresIn: `${expiresIn}${unit}`
-    }
-  )
-}
-
-const createSendToken = (
-  user: UserType,
-  codeStatus: number,
-  res: Response,
-  next: NextFunction
-) => {
+const createSendToken = (user: UserType, codeStatus: number, res: Response) => {
   const accessToken = signToken(user, false)
   const refreshToken = signToken(user, true)
 
@@ -152,7 +128,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
     [1, user.id]
   )
 
-  createSendToken(user, 200, res, next)
+  createSendToken(user, 200, res)
 })
 
 export const login = catchAsync(async (req, res, next) => {
@@ -187,61 +163,7 @@ export const login = catchAsync(async (req, res, next) => {
 
   user.password = undefined
 
-  createSendToken(user, 200, res, next)
-})
-
-export const verifyToken = (token: string): Promise<any> => {
-  return new Promise((resolve, rejects) => {
-    jwt.verify(
-      token,
-      process.env.JWT_REFRESH_SECRET as string,
-      (err, decode) => {
-        if (err) return rejects(err)
-        resolve(decode)
-      }
-    )
-  })
-}
-
-export const authProtect = catchAsync(async (req, res, next) => {
-  let token
-
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith('Bearer')
-  ) {
-    token = req.headers.authorization.split(' ')[1]
-  } else if (req.cookies?.jwt) {
-    token = req.cookies.jwt
-  }
-
-  if (!token)
-    return next(
-      new AppError('أنت لست مسجلا الدخول! رجاء سجل دخولك لتتمكن من الوصول', 401)
-    )
-
-  const decoded = await verifyToken(token)
-
-  const [userRow] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email, bio, avatar, role, theme, created_at, updated_at FROM users
-      WHERE id = ? AND status = ?;
-    `,
-    [decoded.id, 'active']
-  )
-
-  if (
-    !userRow ||
-    (Array.isArray(userRow) && userRow.length === 0) ||
-    !userRow[0]
-  )
-    return next(
-      new AppError('لم يعد المستخدم المنتمي إلى هذا الرمز المميز موجودا!', 401)
-    )
-
-  req.user = userRow[0] as UserType
-  // res.locals.user = userRow[0] as UserType
-  next()
+  createSendToken(user, 200, res)
 })
 
 export const restrictTo =
@@ -355,7 +277,7 @@ export const resetPassword = catchAsync(async (req, res, next) => {
     [hashedPassword, undefined, undefined, user.id]
   )
 
-  createSendToken(user, 200, res, next)
+  createSendToken(user, 200, res)
 })
 
 export const updatePassword = catchAsync(async (req, res, next) => {
@@ -400,5 +322,5 @@ export const updatePassword = catchAsync(async (req, res, next) => {
 
   user.password = undefined
 
-  createSendToken(user, 200, res, next)
+  createSendToken(user, 200, res)
 })

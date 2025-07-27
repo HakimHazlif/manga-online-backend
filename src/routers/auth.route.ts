@@ -1,6 +1,5 @@
 import express from 'express'
 import {
-  authProtect,
   confirmSignupToken,
   forgetPassword,
   login,
@@ -10,6 +9,7 @@ import {
   signup,
   updatePassword
 } from '../controllers/auth.controller'
+import { authProtect } from '../middlewares/protect.middleware'
 
 const router = express.Router()
 
