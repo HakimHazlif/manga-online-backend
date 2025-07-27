@@ -46,18 +46,17 @@ export const refreshAccessToken = catchAsync(async (req, res, next) => {
 })
 
 export const signup = catchAsync(async (req, res, next) => {
-  const { firstName, lastName, email, password, role } = req.body
+  const { username, email, password, role } = req.body
 
-  if (!password || !firstName || !lastName || !email)
+  if (!password || !username || !email)
     return next(
       new AppError(
-        'أحد الحقول المطلوبة مفقود: الاسم الأول، الاسم الثاني، البريد الالكتروني، كلمة المرور',
+        'أحد الحقول المطلوبة مفقود: الاسم المستخدم، البريد الالكتروني، كلمة المرور',
         400
       )
     )
 
   const hashedPassword = await bcrypt.hash(password, 12)
-  const username = `${firstName} ${lastName}`
   const safeRole = !role ? 'user' : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
   const [result] = await pool.query<ResultSetHeader>(

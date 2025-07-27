@@ -10,10 +10,18 @@ const handleDuplicateEntryDB = (err: HttpError) => {
     return new AppError('إدخال مكرر', 401)
   }
 
-  const [_, duplicateValue] = match
+  const [_, duplicateValue, key] = match
+
+  if (key === 'users.users_username_unique')
+    return new AppError('اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر', 400)
+  if (key === 'users.users_email_unique')
+    return new AppError(
+      'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
+      400
+    )
 
   return new AppError(
-    `إدخال مكرر: '${duplicateValue}'. رجاء استعمل قيمة أخرى`,
+    `إدخال مكرر: '${duplicateValue}'. يرجى استعمال قيمة أخرى`,
     400
   )
 }
