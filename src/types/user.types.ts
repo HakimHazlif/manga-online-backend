@@ -7,7 +7,7 @@ export type UserType = {
   avatar?: string
   theme?: string
   notify?: number
-  role?: string
+  role_id?: string
   status?: string
   created_at?: string
   updated_at?: string

@@ -9,15 +9,14 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { restrictTo } from '../controllers/auth.controller'
-import { authProtect } from '../middlewares/protect.middleware'
+import { authProtect, restrictTo } from '../middlewares/protect.middleware'
 
 const router = express.Router()
 
 router.post(
   '/',
   authProtect,
-  restrictTo('admin'),
+  restrictTo('edit_chapter'),
   sanitizeBodyFields('add'),
   addOnePage
 )
@@ -26,14 +25,14 @@ router
   .get(validRequiredParams(), getPage)
   .patch(
     authProtect,
-    restrictTo('admin'),
+    restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['chapter_id']),
     updateOnePage
   )
   .delete(
     authProtect,
-    restrictTo('admin'),
+    restrictTo('edit_chapter'),
     validRequiredParams(),
     deleteOnePage
   )

@@ -48,3 +48,29 @@ export const authProtect = catchAsync(async (req, res, next) => {
   // res.locals.user = userRow[0] as UserType
   next()
 })
+
+export const restrictTo = (...permissionName: string[]) =>
+  catchAsync(async (req, res, next) => {
+    const roleId = Number(req?.user?.role_id) ?? 4
+
+    if (roleId === 1) return next()
+
+    const [permissionRows] = await pool.query<RowDataPacket[]>(
+      `
+        SELECT permissions.name FROM permissions
+        JOIN permission_role ON permissions.id = permission_role.permission_id
+        WHERE permission_role.role_id = ? AND permissions.name IN (?)
+      `,
+      [roleId, permissionName]
+    )
+
+    if (
+      !permissionRows ||
+      (Array.isArray(permissionRows) && permissionRows.length === 0) ||
+      !permissionRows[0]
+    ) {
+      return next(new AppError('ليس لديك الإذن للقيام بهذا الإجراء', 403))
+    }
+
+    next()
+  })

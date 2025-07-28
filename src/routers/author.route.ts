@@ -4,8 +4,7 @@ import {
   getAuthorManga,
   linkAuthorToManga
 } from '../controllers/author.controller'
-import { restrictTo } from '../controllers/auth.controller'
-import { authProtect } from '../middlewares/protect.middleware'
+import { authProtect, restrictTo } from '../middlewares/protect.middleware'
 import {
   sanitizeBodyFields,
   validRequiredParams
@@ -16,14 +15,14 @@ const router = express.Router()
 router.post(
   '/',
   authProtect,
-  restrictTo('admin'),
+  restrictTo('create_author'),
   sanitizeBodyFields('add'),
   addAuthor
 )
 router.post(
   '/:id',
   authProtect,
-  restrictTo('admin'),
+  restrictTo('edit_author'),
   validRequiredParams(),
   linkAuthorToManga
 )

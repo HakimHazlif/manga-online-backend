@@ -11,8 +11,7 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { restrictTo } from '../controllers/auth.controller'
-import { authProtect } from '../middlewares/protect.middleware'
+import { authProtect, restrictTo } from '../middlewares/protect.middleware'
 
 const router = express.Router()
 
@@ -21,7 +20,7 @@ router
   .get(getChapters)
   .post(
     authProtect,
-    restrictTo('admin'),
+    restrictTo('add_chapter'),
     sanitizeBodyFields('add', ['pages']),
     addChapter,
     addPages
@@ -31,14 +30,14 @@ router
   .get(validRequiredParams(), getTargetChapter)
   .patch(
     authProtect,
-    restrictTo('admin'),
+    restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['manga_id', 'user_id']),
     updateChapter
   )
   .delete(
     authProtect,
-    restrictTo('admin'),
+    restrictTo('delete_chapter'),
     validRequiredParams(),
     deleteChapterPages,
     deleteChapter
