@@ -52,6 +52,28 @@ export const getMostViewedManga = catchAsync(async (req, res, next) => {
   })
 })
 
+export const getHotManga = catchAsync(async (req, res, next) => {
+  const [manga] = await pool.query(
+    `
+      SELECT * FROM manga
+      WHERE hot = ?
+      ORDER BY updated_at DESC
+      LIMIT 20;
+    `,
+    [1]
+  )
+
+  if (!manga || (Array.isArray(manga) && manga.length === 0))
+    return next(new AppError('Manga data not found', 404))
+
+  res.status(200).json({
+    status: 'success',
+    data: {
+      manga
+    }
+  })
+})
+
 export const getSearchedManga = catchAsync(async (req, res, next) => {
   const { search } = req.body
 

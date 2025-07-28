@@ -8,7 +8,8 @@ import {
   deleteManga,
   getMangaByCategory,
   updateManga,
-  getSearchedManga
+  getSearchedManga,
+  getHotManga
 } from '../controllers/manga.controller'
 import { getChaptersOfManga } from '../controllers/chapter.controller'
 import {
@@ -30,6 +31,7 @@ router
     addManga
   )
 router.get('/most-viewed', getMostViewedManga)
+router.get('/hot', getHotManga)
 router.post('/search', getSearchedManga)
 
 router.get(
