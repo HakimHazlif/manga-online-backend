@@ -1,4 +1,9 @@
-import { addOne, getAll, updateOne } from '../controllers/handleFactory'
+import {
+  addOne,
+  deleteOne,
+  getAll,
+  updateOne
+} from '../controllers/handleFactory'
 
 export const getAllCategories = getAll({
   table: 'category',
@@ -6,3 +11,4 @@ export const getAllCategories = getAll({
 })
 export const createCategory = addOne('category', 'category')
 export const updateCategory = updateOne('category', 'category')
+export const deleteCategory = deleteOne('category', 'category', 'WHERE id = ?')

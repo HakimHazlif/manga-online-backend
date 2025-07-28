@@ -294,7 +294,7 @@ export const updateOne = (table: TableName, tableLabel: string) =>
 export const deleteOne = (
   table: TableName,
   tableLabel: string,
-  whereClause: string,
+  whereClause: string = 'WHERE id = ?',
   isMiddleware: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {

@@ -5,6 +5,7 @@ import {
 } from '../middlewares/request.middleware'
 import {
   createCategory,
+  deleteCategory,
   getAllCategories,
   updateCategory
 } from '../controllers/category.controller'
@@ -22,12 +23,15 @@ router
     createCategory
   )
 
-router.route('/:id').patch(
-  // authProtect,
-  // restrictTo('edit_category'),
-  validRequiredParams(),
-  sanitizeBodyFields('update'),
-  updateCategory
-)
+router.use(authProtect)
+router
+  .route('/:id')
+  .patch(
+    restrictTo('edit_category'),
+    validRequiredParams(),
+    sanitizeBodyFields('update'),
+    updateCategory
+  )
+  .delete(restrictTo('delete_category'), validRequiredParams(), deleteCategory)
 
 export default router
