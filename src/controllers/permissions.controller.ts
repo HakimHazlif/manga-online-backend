@@ -11,7 +11,6 @@ export const validRoleParam = catchAsync(async (req, res, next) => {
     `)
 
   const roles = rolesRows.map((row) => row.slug)
-  console.log(roles, role)
   if (!roles.includes(role))
     return next(
       new AppError(
@@ -50,7 +49,7 @@ export const getPermissionsByRole = catchAsync(async (req, res, next) => {
   })
 })
 
-export const addPermissionForRole = catchAsync(async (req, res, next) => {
+export const addPermissionToRole = catchAsync(async (req, res, next) => {
   const { roleId } = res.locals
   const { role } = req.params
   const { permissionId, permission } = req.body
@@ -65,8 +64,33 @@ export const addPermissionForRole = catchAsync(async (req, res, next) => {
 
   if (!rows.insertId)
     return next(
+      new AppError(`Adding ${permission} permission to ${role} has failed`, 400)
+    )
+
+  res.status(201).json({
+    status: 'success',
+    new_id: rows.insertId,
+    message: `${permission} has added successfully to ${role}`
+  })
+})
+
+export const deletePermissionFromRole = catchAsync(async (req, res, next) => {
+  const { roleId } = res.locals
+  const { role } = req.params
+  const { permissionId, permission } = req.body
+
+  const [rows] = await pool.query<ResultSetHeader>(
+    `
+      DELETE FROM permission_role
+      WHERE permission_id = ? AND role_id = ?
+    `,
+    [permissionId, roleId]
+  )
+
+  if (rows.affectedRows === 0)
+    return next(
       new AppError(
-        `Adding ${permission} permission for ${role} has failed`,
+        `Deleting ${permission} permission from ${role} has failed`,
         400
       )
     )
@@ -74,6 +98,6 @@ export const addPermissionForRole = catchAsync(async (req, res, next) => {
   res.status(201).json({
     status: 'success',
     new_id: rows.insertId,
-    message: `${permission} has added successfully for ${role}`
+    message: `${permission} has deleted successfully from ${role}`
   })
 })
