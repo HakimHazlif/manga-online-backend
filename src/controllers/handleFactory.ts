@@ -200,7 +200,7 @@ export const addOne = (
 
     res.status(201).json({
       status: 'success',
-      newId: result.insertId,
+      new_id: result.insertId,
       message: `${tableLabel} has added successfully`
     })
   })

@@ -1,8 +1,15 @@
 import express from 'express'
-import { getPermissionByRole } from '../controllers/permissions.controller'
+import {
+  addPermissionForRole,
+  getPermissionsByRole,
+  validRoleParam
+} from '../controllers/permissions.controller'
 
 const router = express.Router()
 
-router.get('/role/:role', getPermissionByRole)
+router
+  .route('/role/:role')
+  .get(validRoleParam, getPermissionsByRole)
+  .post(validRoleParam, addPermissionForRole)
 
 export default router
