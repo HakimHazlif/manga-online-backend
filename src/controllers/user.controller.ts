@@ -4,7 +4,7 @@ export const getAllUser = getAll({
   table: 'users',
   tableLabel: 'users',
   sanitizedColumns:
-    'id, username, email, bio, avatar, role, status, created_at, updated_at, last_login'
+    'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
 })
 
 export const getUser = getOne({
@@ -12,5 +12,5 @@ export const getUser = getOne({
   whereClause: 'WHERE id = ?',
   errorMessage: 'User with this id not found',
   sanitizedColumns:
-    'id, username, email, bio, avatar, role, status, created_at, updated_at, last_login'
+    'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
 })

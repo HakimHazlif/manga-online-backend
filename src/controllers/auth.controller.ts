@@ -57,11 +57,11 @@ export const signup = catchAsync(async (req, res, next) => {
     )
 
   const hashedPassword = await bcrypt.hash(password, 12)
-  const safeRole = !role ? 'user' : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
+  const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
   const [result] = await pool.query<ResultSetHeader>(
     `
-      INSERT INTO users (username, email, password, role)
+      INSERT INTO users (username, email, password, role_id)
       VALUES (?, ?, ?, ?)
     `,
     [username, email, hashedPassword, safeRole]
@@ -82,15 +82,16 @@ export const signup = catchAsync(async (req, res, next) => {
     return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
 
   const newUser = userRows[0] as UserType
-  const token = signToken(newUser, false)
-  const url = `http://localhost:3000/confirm-email/${token}`
+  // const token = signToken(newUser, false)
+  // const url = `http://localhost:3000/confirm-email/${token}`
 
-  await new Email(newUser, url).sendConfirmSignup()
+  // await new Email(newUser, url).sendConfirmSignup()
 
-  res.status(200).json({
-    status: 'success',
-    message: 'تحقق من بريدك الالكتروني لتأكيد حسابك'
-  })
+  // res.status(200).json({
+  //   status: 'success',
+  //   message: 'تحقق من بريدك الالكتروني لتأكيد حسابك'
+  // })
+  createSendToken(newUser, 200, res)
 })
 
 export const confirmSignupToken = catchAsync(async (req, res, next) => {
@@ -103,7 +104,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
 
   const [userResult] = await pool.query<RowDataPacket[]>(
     `
-        SELECT id, username, email, bio, avatar, role, theme, created_at, updated_at, last_login FROM users
+        SELECT id, username, email, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
         WHERE id = ?
       `,
     [decode.id]
@@ -144,7 +145,7 @@ export const login = catchAsync(async (req, res, next) => {
 
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, password, bio, avatar, role, theme, created_at, updated_at, last_login FROM users
+      SELECT id, username, email, password, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
       WHERE email = ? AND status = ? AND is_verified = ?;
     `,
     [email, 'active', 1]
@@ -166,11 +167,26 @@ export const login = catchAsync(async (req, res, next) => {
 })
 
 export const restrictTo =
-  (...roles: string[]) =>
-  (req: RequestHttp, res: Response, next: NextFunction) => {
+  (permissionName: string) =>
+  async (req: RequestHttp, res: Response, next: NextFunction) => {
     const user = req.user as UserType
 
-    if (!user.role || !roles.includes(user.role)) {
+    const roleId = user?.role_id ?? 4
+
+    const [permissionRows] = await pool.query<RowDataPacket[]>(
+      `
+        SELECT permissions.name FROM permissions
+        JOIN permission_role ON permissions.id = permission_role.permission_id
+        WHERE permission_role.role_id = ? AND permissions.name = ?
+      `,
+      [roleId, permissionName]
+    )
+
+    if (
+      !permissionRows ||
+      (Array.isArray(permissionRows) && permissionRows.length === 0) ||
+      !permissionRows[0]
+    ) {
       return next(new AppError('ليس لديك الإذن للقيام بهذا الإجراء', 403))
     }
 
@@ -293,7 +309,7 @@ export const updatePassword = catchAsync(async (req, res, next) => {
 
   const [userResult] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, password, bio, avatar, role, theme FROM users
+      SELECT id, username, email, password, bio, avatar, role_id, theme FROM users
       WHERE id = ?
     `,
     [req.user?.id]

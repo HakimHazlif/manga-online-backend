@@ -26,7 +26,7 @@ export const authProtect = catchAsync(async (req, res, next) => {
 
   const [userRow] = await pool.query<RowDataPacket[]>(
     `
-      SELECT id, username, email, bio, avatar, role, theme, created_at, updated_at FROM users
+      SELECT id, username, email, bio, avatar, role_id, theme, created_at, updated_at FROM users
       WHERE id = ? AND status = ?;
     `,
     [decoded.id, 'active']
