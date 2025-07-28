@@ -1,4 +1,4 @@
-import { getAll, getOne } from './handleFactory'
+import { deleteOne, getAll, getOne, updateOne } from './handleFactory'
 
 export const getAllUser = getAll({
   table: 'users',
@@ -14,3 +14,6 @@ export const getUser = getOne({
   sanitizedColumns:
     'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
 })
+
+export const updateUser = updateOne('users', 'user')
+export const deleteUser = deleteOne('users', 'user', 'WHERE id = ?')

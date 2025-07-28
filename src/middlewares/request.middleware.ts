@@ -71,14 +71,21 @@ export const sanitizeBodyFields = (
   unwantedFields: string[] = []
 ) =>
   catchAsync(async (req, res, next) => {
-    const defaulFields = ['id', 'created_at', 'updated_at']
+    if (Object.keys(req.body).length === 0)
+      return next(
+        new AppError(`طلب سيء: طلبك فارغ. يرجى تقديم الحقول المناسبة`, 400)
+      )
+
+    const defaulFields = ['id', 'created_at', 'updated_at', ...unwantedFields]
 
     // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
     const fields = Object.fromEntries(
-      Object.entries(req.body).filter(
-        ([key]) => ![...defaulFields, ...unwantedFields].includes(key)
-      )
+      Object.entries(req.body).filter(([key]) => !defaulFields.includes(key))
     )
+
+    if (Object.keys(fields).length === 0 && Object.keys(req.body).length > 0)
+      return next(new AppError(`غير مسموح لك بتحديث أو إضافة بعض الحقول`, 400))
+
     req.fieldsQuery =
       state === 'update'
         ? Object.keys(fields)

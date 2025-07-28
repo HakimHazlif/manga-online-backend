@@ -69,7 +69,7 @@ export const restrictTo = (...permissionName: string[]) =>
       (Array.isArray(permissionRows) && permissionRows.length === 0) ||
       !permissionRows[0]
     ) {
-      return next(new AppError('ليس لديك الإذن للقيام بهذا الإجراء', 403))
+      return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
     }
 
     next()
