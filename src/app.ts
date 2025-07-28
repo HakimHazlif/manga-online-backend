@@ -5,6 +5,7 @@ import pageRouter from './routers/page.route'
 import authorRouter from './routers/author.route'
 import userRouter from './routers/user.route'
 import categoryRouter from './routers/category.route'
+import permissionRouter from './routers/permission.route'
 import authRouter from './routers/auth.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError'
@@ -28,6 +29,7 @@ app.use('/api/v4/authors', authorRouter)
 app.use('/api/v4/auth', authRouter)
 app.use('/api/v4/users', userRouter)
 app.use('/api/v4/categories', categoryRouter)
+app.use('/api/v4/permissions', permissionRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
