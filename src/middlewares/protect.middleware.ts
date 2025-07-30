@@ -49,11 +49,14 @@ export const authProtect = catchAsync(async (req, res, next) => {
   next()
 })
 
-export const restrictTo = (...permissionName: string[]) =>
+export const restrictTo = (...permissionNames: string[]) =>
   catchAsync(async (req, res, next) => {
     const roleId = Number(req?.user?.role_id) ?? 4
 
     if (roleId === 1) return next()
+
+    if (roleId !== 4 || permissionNames.length > 0)
+      return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 
     const [permissionRows] = await pool.query<RowDataPacket[]>(
       `
@@ -61,7 +64,7 @@ export const restrictTo = (...permissionName: string[]) =>
         JOIN permission_role ON permissions.id = permission_role.permission_id
         WHERE permission_role.role_id = ? AND permissions.name IN (?)
       `,
-      [roleId, permissionName]
+      [roleId, permissionNames]
     )
 
     if (

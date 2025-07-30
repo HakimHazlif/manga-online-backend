@@ -90,7 +90,7 @@ export const deletePermissionFromRole = catchAsync(async (req, res, next) => {
   if (rows.affectedRows === 0)
     return next(
       new AppError(
-        `Deleting ${permission} permission from ${role} has failed`,
+        `Deleting '${permission}' permission from ${role} has failed`,
         400
       )
     )
@@ -98,6 +98,6 @@ export const deletePermissionFromRole = catchAsync(async (req, res, next) => {
   res.status(201).json({
     status: 'success',
     new_id: rows.insertId,
-    message: `${permission} has deleted successfully from ${role}`
+    message: `'${permission}' permission has deleted successfully from ${role}`
   })
 })
