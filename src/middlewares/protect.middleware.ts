@@ -55,7 +55,7 @@ export const restrictTo = (...permissionNames: string[]) =>
 
     if (roleId === 1) return next()
 
-    if (roleId !== 4 || permissionNames.length > 0)
+    if (roleId === 4 || permissionNames.length === 0)
       return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 
     const [permissionRows] = await pool.query<RowDataPacket[]>(
