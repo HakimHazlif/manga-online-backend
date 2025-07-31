@@ -12,6 +12,10 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import {
+  createChapterReview,
+  getChapterReviews
+} from '../controllers/reviews.controller'
 
 const router = express.Router()
 
@@ -25,6 +29,12 @@ router
     addChapter,
     addPages
   )
+
+router
+  .route('/:id/reviews')
+  .get(validRequiredParams(), getChapterReviews)
+  .post(authProtect, restrictTo('add_comment'), createChapterReview)
+
 router
   .route('/:id')
   .get(validRequiredParams(), getTargetChapter)
