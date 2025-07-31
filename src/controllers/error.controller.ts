@@ -26,6 +26,22 @@ const handleDuplicateEntryDB = (err: HttpError) => {
   )
 }
 
+const handleCheckViolatedDB = (err: HttpError) => {
+  const regex = /Check constraint '(.+?)' is violated./
+  const match = err.message.match(regex)
+
+  if (!match) {
+    return new AppError('قيمة غير صالحة: قمت بخرق أحد الشروط الضرورية ', 400)
+  }
+
+  const [_, incorrectValue] = match
+
+  if (incorrectValue === 'reviews_chk_1')
+    return new AppError('لا بد أن يكون التقييم أقل من 10 وأكبر من 0', 400)
+
+  return new AppError(`يجب أن يتحقق شرط ${incorrectValue}`, 400)
+}
+
 const handleInvalidValueTypeDB = (err: HttpError) => {
   const regex = /'(.+?)' for column '(.+?)'/
   const match = err.message.match(regex)
@@ -193,6 +209,9 @@ export default (
         break
       case 'ER_NO_REFERENCED_ROW_2':
         error = new AppError('مرجع غير صالح: لا وجود للعنصر المرتبط', 400)
+        break
+      case 'ER_CHECK_CONSTRAINT_VIOLATED':
+        error = handleCheckViolatedDB(error)
         break
     }
 
