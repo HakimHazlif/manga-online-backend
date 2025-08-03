@@ -1,0 +1,289 @@
+import {
+  Pool,
+  PoolConnection,
+  ResultSetHeader,
+  RowDataPacket
+} from 'mysql2/promise'
+import { Filter, InsertBody, Operator, Value } from '../types/filter.type'
+import { getOffsetByPageParam } from '../utils/helperFuns'
+import AppError from './appError'
+
+class Query<T> {
+  excludedFields = ['page', 'sort', 'limit']
+  operatorsMap = {
+    eq: '=',
+    ne: '!=',
+    lt: '<',
+    lte: '<=',
+    gt: '>',
+    gte: '>=',
+    contains: 'LIKE',
+    in: 'IN'
+  }
+  sqlQuery = ''
+  queryStrings: Filter & { sort?: string; page?: Value; limit?: Value } = {}
+  selectClause = '*'
+  sortClause = 'Order BY created_at DESC'
+  whereClause = ''
+  orClause = ''
+  limitClause = 'LIMIT 20'
+  offsetClause = 'OFFSET 0'
+  values: (Value | Value[])[] = []
+  isOne = false
+
+  constructor(
+    private table: string,
+    private db: Pool | PoolConnection
+  ) {}
+
+  select(fields: string) {
+    if (fields) this.selectClause = fields
+    return this
+  }
+
+  where(filters: Filter) {
+    this.queryStrings = { ...filters }
+    this.buildWhereClause()
+    return this
+  }
+
+  or(filters: Filter[]) {
+    // or([{ color: 'red' }, { status: { contains: 'emergency' }]).or([id: {in: [1,2,3,4]}])
+    const conditions: Value[] = []
+
+    filters.forEach((flt) => {
+      const key = Object.keys(flt)[0]
+      if (!this.excludedFields.includes(key)) {
+        if (typeof flt === 'object') {
+          for (const op in flt) {
+            const value = flt[op] as Value | Value[]
+            const sqlOp = this.operatorsMap[op as Operator]
+
+            if (!sqlOp) continue
+
+            if (op === 'contains') {
+              conditions.push(`${key} LIKE ?`)
+              this.values.push(`%${value}%`)
+            } else if (op === 'in' && Array.isArray(value)) {
+              conditions.push(`${key} IN (?)`)
+              this.values.push(value)
+            } else {
+              conditions.push(`${key} ${sqlOp || '='} ?`)
+              this.values.push(value)
+            }
+          }
+        } else {
+          conditions.push(`${key} = ?`)
+          this.values.push(flt)
+        }
+      }
+    })
+
+    this.orClause =
+      this.whereClause && conditions.length
+        ? ` OR (${conditions.join(' AND ')})`
+        : ''
+
+    return this
+  } // it must use or method after where or filter method or /find/ methods
+  // use or as many as you want
+
+  private buildWhereClause() {
+    const queriesObj = { ...this.queryStrings }
+    this.excludedFields.forEach((el) => delete queriesObj[el])
+
+    const conditions = []
+
+    for (const field in queriesObj) {
+      const condition = queriesObj[field] as Value | { [key: string]: Value }
+
+      if (typeof condition === 'object') {
+        for (const op in condition) {
+          const value = condition[op]
+          const sqlOp = this.operatorsMap[op as Operator]
+
+          if (!sqlOp) continue
+
+          if (op === 'contains') {
+            conditions.push(`${field} LIKE ?`)
+            this.values.push(`%${value}%`)
+          } else if (op === 'in' && Array.isArray(value)) {
+            conditions.push(`${field} IN (?)`)
+            this.values.push(value)
+          } else {
+            conditions.push(`${field} ${sqlOp || '='} ?`)
+            this.values.push(value)
+          }
+        }
+      } else {
+        conditions.push(`${field} = ?`)
+        this.values.push(condition)
+      }
+    }
+
+    this.whereClause = conditions.length
+      ? `WHERE ${conditions.join(' AND ')}`
+      : ''
+  }
+
+  filter(filters: Filter) {
+    // ?name[ne]=jhon&release[gt]=2010&release[lt]=2020
+    this.queryStrings = { ...filters }
+    this.buildWhereClause()
+
+    return this
+  }
+
+  sort(sort?: string) {
+    // name:asc,release:desc
+    // ?sort=name:asc,release:desc
+
+    if (sort || this.queryStrings.sort) {
+      const sortBy = sort || (this.queryStrings.sort as string)
+      const sortParts = sortBy.split(',').map((part: string) => {
+        const [field, order] = part.split(':')
+        return `${field} ${order?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC'}`
+      })
+
+      this.sortClause = `ORDER BY ${sortParts.join(', ')}`
+    } else {
+      this.sortClause = `ORDER BY created_at DESC`
+    }
+
+    return this
+  }
+
+  paginate(pagination?: number) {
+    const page = pagination || Number(this.queryStrings.page) || 1
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+
+    this.offsetClause = `OFFSET ?`
+    this.values.push(offset)
+
+    return this
+  }
+
+  limit(limitation?: number) {
+    const limit =
+      limitation || this.queryStrings.limit
+        ? Number(this.queryStrings.limit)
+        : 20
+
+    this.limitClause = `LIMIT ?`
+    this.values.push(limit)
+
+    return this
+  }
+
+  findAll(filters = {} as Filter) {
+    // filter { name = { in: ['jhon', 'jack', 'smith']}, { job: 'developer'}, title: { contains: 'one' }, sort: 'name:asc,release:desc', page: 1, limit: 20}
+    this.queryStrings = { ...filters }
+    this.buildWhereClause()
+    this.sort()
+    this.paginate()
+    this.limit()
+
+    this.sqlQuery = `
+      SELECT ${this.selectClause} FROM ${this.table}
+      ${this.whereClause} ${this.orClause}
+      ${this.sortClause}
+      ${this.limitClause} ${this.offsetClause}
+    `
+    this.isOne = false
+    return this
+  }
+
+  findById(id: number) {
+    this.sqlQuery = `
+        SELECT ${this.selectClause} FROM ${this.table}
+        WHERE id = ?
+        LIMIT 1
+      `
+    this.values.push(id)
+
+    this.isOne = true
+    return this
+  }
+
+  findOne(filters: Filter) {
+    this.queryStrings = { ...filters }
+    this.buildWhereClause()
+
+    this.sqlQuery = `
+        SELECT ${this.selectClause} FROM ${this.table}
+        ${this.whereClause} ${this.orClause}
+        LIMIT 1
+      `
+    this.isOne = true
+
+    return this
+  }
+
+  async create(body: InsertBody) {
+    const keys = Object.keys(body)
+    const values = Object.values(body)
+
+    const sqlQuery = `
+      INSERT INTO ${this.table} (${keys.join(', ')})
+      VALUES (${keys.map(() => '?').join(', ')})
+    `
+
+    const [result] = await this.db.execute<ResultSetHeader>(sqlQuery, [
+      ...values
+    ])
+
+    if (!result.insertId) return null
+
+    this.findById(result.insertId)
+    return this
+  }
+
+  private reset() {
+    this.sqlQuery = ''
+    this.queryStrings = {}
+    this.selectClause = '*'
+    this.sortClause = 'Order BY created_at DESC'
+    this.whereClause = ''
+    this.orClause = ''
+    this.limitClause = 'LIMIT 20'
+    this.offsetClause = 'OFFSET 0'
+    this.values = []
+    this.isOne = false
+  }
+
+  async exec(): Promise<T | T[] | null> {
+    try {
+      const [rows] = await this.db.execute<RowDataPacket[]>(
+        this.sqlQuery,
+        this.values
+      )
+
+      if (rows && Array.isArray(rows))
+        if (this.isOne) {
+          this.reset()
+          return rows[0] as T
+        } else {
+          return rows as T[]
+        }
+      else return null
+    } catch (err) {
+      throw new AppError(
+        `Database query failed: ${(err as Error).message}`,
+        500
+      )
+    } finally {
+      this.reset()
+    }
+  }
+
+  then<TResult1 = T | T[] | null, TResult2 = never>(
+    onFulfilled:
+      | ((value: T | T[] | null) => TResult1 | PromiseLike<TResult1>)
+      | null,
+    onRejected: (reason?: any) => TResult2 | PromiseLike<TResult2>
+  ): Promise<TResult1 | TResult2> {
+    return this.exec().then(onFulfilled, onRejected)
+  }
+}
+
+export default Query
