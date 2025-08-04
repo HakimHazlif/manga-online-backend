@@ -28,6 +28,7 @@ class Query<T> {
   orClause = ''
   limitClause = 'LIMIT 20'
   offsetClause = 'OFFSET 0'
+  valuesMap = new Map()
   values: (Value | Value[])[] = []
   isOne = false
 
@@ -50,6 +51,7 @@ class Query<T> {
   or(filters: Filter[]) {
     // or([{ color: 'red' }, { status: { contains: 'emergency' }]).or([id: {in: [1,2,3,4]}])
     const conditions: Value[] = []
+    const orValues: (Value | Value[])[] = []
 
     filters.forEach((flt) => {
       const key = Object.keys(flt)[0]
@@ -61,20 +63,13 @@ class Query<T> {
 
             if (!sqlOp) continue
 
-            if (op === 'contains') {
-              conditions.push(`${key} LIKE ?`)
-              this.values.push(`%${value}%`)
-            } else if (op === 'in' && Array.isArray(value)) {
-              conditions.push(`${key} IN (?)`)
-              this.values.push(value)
-            } else {
-              conditions.push(`${key} ${sqlOp || '='} ?`)
-              this.values.push(value)
-            }
+            const operation = this.handleOperation(op, key, value)
+            conditions.push(operation.condition)
+            orValues.push(operation.valueCluase)
           }
         } else {
           conditions.push(`${key} = ?`)
-          this.values.push(flt)
+          orValues.push(flt)
         }
       }
     })
@@ -83,16 +78,47 @@ class Query<T> {
       this.whereClause && conditions.length
         ? ` OR (${conditions.join(' AND ')})`
         : ''
+    this.valuesMap.set('or', orValues)
 
     return this
   } // it must use or method after where or filter method or /find/ methods
   // use or as many as you want
+
+  private handleOperation(
+    op: string,
+    field: string,
+    value: Value | Value[]
+  ): { condition: string; valueCluase: Value | Value[] } {
+    const sqlOp = this.operatorsMap[op as Operator]
+
+    let condition: string
+    let valueCluase: Value | Value[]
+
+    if (op === 'contains') {
+      condition = `${field} LIKE ?`
+      valueCluase = `%${value}%`
+    } else if (op === 'in') {
+      const arr = Array.isArray(value)
+        ? value
+        : typeof value === 'string'
+          ? value.split(',')
+          : []
+      condition = `${field} IN (?)`
+      valueCluase = arr
+    } else {
+      condition = `${field} ${sqlOp || '='} ?`
+      valueCluase = value
+    }
+
+    return { condition, valueCluase }
+  }
 
   private buildWhereClause() {
     const queriesObj = { ...this.queryStrings }
     this.excludedFields.forEach((el) => delete queriesObj[el])
 
     const conditions = []
+    const whereValues = []
 
     for (const field in queriesObj) {
       const condition = queriesObj[field] as Value | { [key: string]: Value }
@@ -100,30 +126,32 @@ class Query<T> {
       if (typeof condition === 'object') {
         for (const op in condition) {
           const value = condition[op]
-          const sqlOp = this.operatorsMap[op as Operator]
 
-          if (!sqlOp) continue
-
-          if (op === 'contains') {
-            conditions.push(`${field} LIKE ?`)
-            this.values.push(`%${value}%`)
-          } else if (op === 'in' && Array.isArray(value)) {
-            conditions.push(`${field} IN (?)`)
-            this.values.push(value)
-          } else {
-            conditions.push(`${field} ${sqlOp || '='} ?`)
-            this.values.push(value)
-          }
+          const operation = this.handleOperation(op, field, value)
+          conditions.push(operation.condition)
+          whereValues.push(operation.valueCluase)
         }
       } else {
-        conditions.push(`${field} = ?`)
-        this.values.push(condition)
+        const match = field.match(/^([^\[]+)\[([^\]]+)\]$/)
+
+        if (match) {
+          const fieldName = match[1]
+          const op = match[2]
+
+          const operation = this.handleOperation(op, fieldName, condition)
+          conditions.push(operation.condition)
+          whereValues.push(operation.valueCluase)
+        } else {
+          conditions.push(`${field} = ?`)
+          whereValues.push(condition)
+        }
       }
     }
 
     this.whereClause = conditions.length
       ? `WHERE ${conditions.join(' AND ')}`
       : ''
+    this.valuesMap.set('where', whereValues)
 
     return this
   }
@@ -160,7 +188,7 @@ class Query<T> {
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
 
     this.offsetClause = `OFFSET ?`
-    this.values.push(offset)
+    this.valuesMap.set('page', offset)
 
     return this
   }
@@ -172,7 +200,7 @@ class Query<T> {
         : 20
 
     this.limitClause = `LIMIT ?`
-    this.values.push(limit)
+    this.valuesMap.set('limit', limit)
 
     return this
   }
@@ -180,10 +208,8 @@ class Query<T> {
   findAll(filters = {} as Filter) {
     // filter { name = { in: ['jhon', 'jack', 'smith']}, { job: 'developer'}, title: { contains: 'one' }, sort: 'name:asc,release:desc', page: 1, limit: 20}
     // it's necessary to know:
-    // filter() comes before limit(), and then paginate() because we push values respectively into this.values
-    // if you use filter(), don't use where() and vice versa. or() comes after them both
-    // if you use filters paramter in findAll(filters) don't use filter() or where() but you could use or()
-    // I don't have time for make this class flexible.
+    // if you use filter(), it's not necessary to use where() and vice versa. or() could comes after them both
+    // as the previous advice, if you use filters paramter in findAll(filters) don't use filter() or where() but you could use or()
 
     this.queryStrings = { ...filters }
     if (Object.values(filters).length > 0) this.buildWhereClause()
@@ -194,6 +220,15 @@ class Query<T> {
       ${this.sortClause}
       ${this.limitClause} ${this.offsetClause}
     `
+    const whereArr = this.valuesMap.get('where') || []
+    const orArr = this.valuesMap.get('or') || []
+
+    this.values = [
+      ...whereArr,
+      ...orArr,
+      this.valuesMap.get('limit'),
+      this.valuesMap.get('page')
+    ]
     this.isOne = false
     return this
   }
@@ -204,8 +239,7 @@ class Query<T> {
         WHERE id = ?
         LIMIT 1
       `
-    this.values.push(id)
-
+    this.values = [id]
     this.isOne = true
     return this
   }
@@ -219,8 +253,8 @@ class Query<T> {
         ${this.whereClause} ${this.orClause}
         LIMIT 1
       `
+    this.values = [...this.valuesMap.get('where'), this.valuesMap.get('or')]
     this.isOne = true
-
     return this
   }
 
@@ -252,12 +286,12 @@ class Query<T> {
     this.orClause = ''
     this.limitClause = 'LIMIT 20'
     this.offsetClause = 'OFFSET 0'
-    this.values = []
+    this.valuesMap.clear()
     this.isOne = false
   }
 
   async exec(): Promise<T | T[] | null> {
-    console.log(this.selectQuery, this.values)
+    console.log(this.selectQuery, this.valuesMap)
     try {
       const [rows] = await this.db.query<RowDataPacket[]>(
         this.selectQuery,

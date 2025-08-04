@@ -41,8 +41,8 @@ export const getAll = ({
     const data = (await Model.select(sanitizedColumns)
       .filter(req.query as Filter)
       .sort(req.query.sort as string)
-      .limit(Number(req.query.limit))
       .paginate(page)
+      .limit(Number(req.query.limit))
       .findAll()) as Models[]
 
     if (!data) return next(new AppError(`No ${tableLabel} data found`, 404))
