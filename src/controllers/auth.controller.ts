@@ -11,6 +11,7 @@ import { UserType } from '../types/user.types'
 import 'dotenv/config'
 import Email from '../utils/email'
 import { signToken, verifyToken } from '../utils/token'
+import User from '../models/user.model'
 
 const createSendToken = (user: UserType, codeStatus: number, res: Response) => {
   const accessToken = signToken(user, false)
@@ -59,39 +60,16 @@ export const signup = catchAsync(async (req, res, next) => {
   const hashedPassword = await bcrypt.hash(password, 12)
   const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
-  const [result] = await pool.query<ResultSetHeader>(
-    `
-      INSERT INTO users (username, email, password, role_id)
-      VALUES (?, ?, ?, ?)
-    `,
-    [username, email, hashedPassword, safeRole]
-  )
+  const newUser = (await User.select('id, username, email').create({
+    username,
+    email,
+    password: hashedPassword,
+    role_id: safeRole
+  })) as UserType | null
 
-  if (!result.insertId)
+  if (!newUser)
     return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
 
-  const [userRows] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email FROM users
-      WHERE id = ?;
-    `,
-    [result.insertId]
-  )
-
-  if (!userRows || (Array.isArray(userRows) && userRows.length === 0))
-    return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
-
-  const newUser = userRows[0] as UserType
-  // temprary comment
-  // const token = signToken(newUser, false)
-  // const url = `http://localhost:3000/confirm-email/${token}`
-
-  // await new Email(newUser, url).sendConfirmSignup()
-
-  // res.status(200).json({
-  //   status: 'success',
-  //   message: 'تحقق من بريدك الالكتروني لتأكيد حسابك'
-  // })
   createSendToken(newUser, 200, res)
 })
 

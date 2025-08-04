@@ -20,7 +20,7 @@ class Query<T> {
     contains: 'LIKE',
     in: 'IN'
   }
-  sqlQuery = ''
+  selectQuery = ''
   queryStrings: Filter & { sort?: string; page?: Value; limit?: Value } = {}
   selectClause = '*'
   sortClause = 'Order BY created_at DESC'
@@ -124,9 +124,11 @@ class Query<T> {
     this.whereClause = conditions.length
       ? `WHERE ${conditions.join(' AND ')}`
       : ''
+
+    return this
   }
 
-  filter(filters: Filter) {
+  filter(filters?: Filter) {
     // ?name[ne]=jhon&release[gt]=2010&release[lt]=2020
     this.queryStrings = { ...filters }
     this.buildWhereClause()
@@ -142,7 +144,7 @@ class Query<T> {
       const sortBy = sort || (this.queryStrings.sort as string)
       const sortParts = sortBy.split(',').map((part: string) => {
         const [field, order] = part.split(':')
-        return `${field} ${order?.toUpperCase() === 'DESC' ? 'DESC' : 'ASC'}`
+        return `${field} ${order?.toUpperCase() === 'ASC' ? 'ASC' : 'DESC'}`
       })
 
       this.sortClause = `ORDER BY ${sortParts.join(', ')}`
@@ -177,13 +179,16 @@ class Query<T> {
 
   findAll(filters = {} as Filter) {
     // filter { name = { in: ['jhon', 'jack', 'smith']}, { job: 'developer'}, title: { contains: 'one' }, sort: 'name:asc,release:desc', page: 1, limit: 20}
-    this.queryStrings = { ...filters }
-    this.buildWhereClause()
-    this.sort()
-    this.paginate()
-    this.limit()
+    // it's necessary to know:
+    // filter() comes before limit(), and then paginate() because we push values respectively into this.values
+    // if you use filter(), don't use where() and vice versa. or() comes after them both
+    // if you use filters paramter in findAll(filters) don't use filter() or where() but you could use or()
+    // I don't have time for make this class flexible.
 
-    this.sqlQuery = `
+    this.queryStrings = { ...filters }
+    if (Object.values(filters).length > 0) this.buildWhereClause()
+
+    this.selectQuery = `
       SELECT ${this.selectClause} FROM ${this.table}
       ${this.whereClause} ${this.orClause}
       ${this.sortClause}
@@ -194,7 +199,7 @@ class Query<T> {
   }
 
   findById(id: number) {
-    this.sqlQuery = `
+    this.selectQuery = `
         SELECT ${this.selectClause} FROM ${this.table}
         WHERE id = ?
         LIMIT 1
@@ -209,7 +214,7 @@ class Query<T> {
     this.queryStrings = { ...filters }
     this.buildWhereClause()
 
-    this.sqlQuery = `
+    this.selectQuery = `
         SELECT ${this.selectClause} FROM ${this.table}
         ${this.whereClause} ${this.orClause}
         LIMIT 1
@@ -239,7 +244,7 @@ class Query<T> {
   }
 
   private reset() {
-    this.sqlQuery = ''
+    this.selectQuery = ''
     this.queryStrings = {}
     this.selectClause = '*'
     this.sortClause = 'Order BY created_at DESC'
@@ -252,9 +257,10 @@ class Query<T> {
   }
 
   async exec(): Promise<T | T[] | null> {
+    console.log(this.selectQuery, this.values)
     try {
-      const [rows] = await this.db.execute<RowDataPacket[]>(
-        this.sqlQuery,
+      const [rows] = await this.db.query<RowDataPacket[]>(
+        this.selectQuery,
         this.values
       )
 

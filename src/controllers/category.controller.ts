@@ -4,9 +4,10 @@ import {
   getAll,
   updateOne
 } from '../controllers/handleFactory'
+import Category from '../models/category.model'
 
 export const getAllCategories = getAll({
-  table: 'category',
+  Model: Category,
   tableLabel: 'category'
 })
 export const createCategory = addOne('category', 'category')

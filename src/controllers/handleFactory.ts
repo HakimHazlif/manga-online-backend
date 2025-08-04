@@ -4,13 +4,18 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 import { TableName } from '../types/table.types'
+import Query from '../utils/query'
+import { UserType } from '../models/user.model'
+import { Filter } from '../types/filter.type'
+import { MangaType } from '../models/manga.model'
+import { Models } from '../types/models.types'
 
 export const getAll = ({
-  table,
+  Model,
   tableLabel,
   sanitizedColumns = '*'
 }: {
-  table: TableName
+  Model: Query<Models>
   tableLabel: string
   sanitizedColumns?: string
 }) =>
@@ -18,32 +23,37 @@ export const getAll = ({
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
 
-    const sort = req.query.sort || 'id'
-    const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
+    // const sort = req.query.sort || 'id'
+    // const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
 
-    const whereClauses = req.filtersClause ?? ''
-    const values = req.filtingVlaues ?? []
+    // const whereClauses = req.filtersClause ?? ''
+    // const values = req.filtingVlaues ?? []
 
-    const [rows] = await pool.query<RowDataPacket[]>(
-      `
-          SELECT ${sanitizedColumns} FROM ${table}
-          ${whereClauses}
-          ORDER BY ${sort} ${order}
-          LIMIT 20 OFFSET ?;
-        `,
-      [...values, offset]
-    )
+    // const [rows] = await pool.query<RowDataPacket[]>(
+    //   `
+    //       SELECT ${sanitizedColumns} FROM ${table}
+    //       ${whereClauses}
+    //       ORDER BY ${sort} ${order}
+    //       LIMIT 20 OFFSET ?;
+    //     `,
+    //   [...values, offset]
+    // )
+    const data = (await Model.select(sanitizedColumns)
+      .filter(req.query as Filter)
+      .sort(req.query.sort as string)
+      .limit(Number(req.query.limit))
+      .paginate(page)
+      .findAll()) as Models[]
 
-    if (!rows || (Array.isArray(rows) && rows.length === 0))
-      return next(new AppError(`No ${tableLabel} data found`, 404))
+    if (!data) return next(new AppError(`No ${tableLabel} data found`, 404))
 
     res.status(200).json({
       status: 'success',
       data: {
-        [tableLabel]: rows
+        [tableLabel]: data
       },
       page: offset === 0 ? 1 : offset / 20 + 1,
-      results: rows?.length || 0
+      results: data?.length || 0
     })
   })
 

@@ -1,8 +1,9 @@
+import Chapter from '../models/chapter.model'
 import { addOne, deleteOne, getAll, getOne, updateOne } from './handleFactory'
 
-export const getChapters = getAll({ table: 'chapter', tableLabel: 'chapters' })
+export const getChapters = getAll({ Model: Chapter, tableLabel: 'chapters' })
 export const getChaptersOfManga = getAll({
-  table: 'chapter',
+  Model: Chapter,
   tableLabel: 'chapters'
 })
 export const getTargetChapter = getOne({

@@ -17,7 +17,7 @@ export const getChapterReviews = catchAsync(async (req, res, next) => {
         reviews.has_spoiler,
         reviews.created_at,
         reviews.updated_at,
-        -- reviews.comments_count, 
+        reviews.comments_count, 
         users.id AS user_id,
         users.username,
         users.avatar
@@ -67,3 +67,19 @@ export const createChapterReview = catchAsync(async (req, res, next) => {
     data: result.insertId
   })
 })
+
+// export const updateUserReview = catchAsync(async (req, res, next) => {
+//   const id = req.user?.id
+//   const reviewId = req.params.id
+
+//   const keys = req.fieldsQuery
+//   const values = req?.valuesQuery ?? []
+
+//   const [result] = await pool.query(
+//     `
+//       UPDATE reviews
+//       SET ${keys}
+//       WHERE id = ? reviewId AND user_id = ?
+//     `[...values, reviewId, id]
+//   )
+// })

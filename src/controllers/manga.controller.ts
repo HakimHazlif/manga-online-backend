@@ -10,8 +10,9 @@ import {
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 import { RowDataPacket } from 'mysql2'
+import Manga from '../models/manga.model'
 
-export const getMangas = getAll({ table: 'manga', tableLabel: 'manga' })
+export const getMangas = getAll({ Model: Manga, tableLabel: 'manga' })
 export const getMangaBySlug = getOne({
   table: 'manga',
   whereClause: 'WHERE slug = ?',
