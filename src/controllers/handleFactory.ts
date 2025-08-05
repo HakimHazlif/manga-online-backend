@@ -119,39 +119,7 @@ export const getOne = ({
 
     const row = (await Model.findOne(value).select(sanitizedColumns)) as Models
 
-    // const [targetRow] = await pool.query<RowDataPacket[]>(
-    //   `
-    //     SELECT ${sanitizedColumns} FROM ${table}
-    //     ${whereClause}
-    //     LIMIT 1;
-    //   `,
-    //   [value]
-    // )
-
     if (!row) return next(new AppError('Not found', 404))
-
-    // const childValue = byId ? id : row.id
-    // let data
-    // if (childTable) {
-    //   const [childrenRows] = await pool.query<RowDataPacket[]>(
-    //     `
-    //       SELECT * FROM ${childTable}
-    //       ${childWhereClause};
-    //     `,
-    //     [childValue]
-    //   )
-
-    //   if (
-    //     !childrenRows ||
-    //     (Array.isArray(childrenRows) && childrenRows.length === 0)
-    //   )
-    //     return next(new AppError(childErrorMessage, 404))
-
-    //   data = {
-    //     ...targetRow[0],
-    //     [`${childTable}s`]: childrenRows
-    //   }
-    // }
 
     res.status(200).json({
       status: 'success',
@@ -263,44 +231,6 @@ export const addManyToOne = (
 
     const newRows = (await Model.createMany(addRelatedRow)) as Models
     const parentData = await ParentModel.findById(insertId)
-
-    // for (const row of rows) {
-    //   // Explanation: skip 'id', 'created_at', and 'updated_at' when inserting data
-    //   const fields = Object.fromEntries(
-    //     Object.entries(row).filter(
-    //       ([key]) => !['id', 'created_at', 'updated_at'].includes(key)
-    //     )
-    //   )
-
-    //   const keys = Object.keys(fields)
-    //   if (areChildren && insertId) keys.push(parentColumn)
-
-    //   const values = Object.values(fields)
-    //   if (areChildren && insertId) values.push(insertId)
-
-    //   // const placeholders = values.map(() => '?').join(', ')
-
-    //   // const [result] = await pool.query<ResultSetHeader>(
-    //   //   `
-    //   //     INSERT INTO ${table} (${keys.join(', ')})
-    //   //     VALUES (${placeholders})
-    //   //   `,
-    //   //   values
-    //   // )
-
-    //   // if (!result.insertId) failedRows.push(row?.[mainColumm])
-    //   // else addedIds.push(result.insertId)
-    // }
-
-    // if (failedRows.length > 0)
-    //   return next(
-    //     new AppError(
-    //       `Some ${tableLabel} were not added: ${failedRows.join(', ')}`,
-    //       400
-    //     )
-    //   )
-
-    // const insetedIdsName = areChildren ? 'childrenIDs' : 'newIDs'
 
     res.status(201).json({
       status: 'success',
