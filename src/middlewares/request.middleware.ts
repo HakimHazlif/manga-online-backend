@@ -1,3 +1,4 @@
+import { InsertBody } from '../types/filter.type'
 import AppError from '../utils/appError'
 import catchAsync from '../utils/catchAsync'
 
@@ -80,7 +81,9 @@ export const sanitizeBodyFields = (
 
     // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
     const fields = Object.fromEntries(
-      Object.entries(req.body).filter(([key]) => !defaulFields.includes(key))
+      Object.entries(req.body).filter(
+        ([key, value]) => !defaulFields.includes(key) || !value
+      )
     )
 
     if (Object.keys(fields).length === 0 && Object.keys(req.body).length > 0)
@@ -94,6 +97,8 @@ export const sanitizeBodyFields = (
         : Object.keys(fields).join(', ') // if add: slug, image, ... for INSERT STATEMENT
 
     req.valuesQuery = Object.values(fields) || []
+
+    req.sanitizedBody = fields as InsertBody
 
     next()
   })

@@ -1,12 +1,18 @@
-import { addAll, addOne, deleteOne, getOne, updateOne } from './handleFactory'
+import Chapter from '../models/chapter.model'
+import Page from '../models/page.model'
+import {
+  addManyToOne,
+  addOne,
+  deleteOne,
+  getOne,
+  updateOne
+} from './handleFactory'
 
 export const getPage = getOne({
-  table: 'page',
-  whereClause: 'WHERE id = ?',
-  errorMessage: 'No page found'
+  Model: Page
 })
-export const addPages = addAll('page', 'pages', 'image', true, 'chapter_id')
-export const addOnePage = addOne('page', 'page')
+export const addPages = addManyToOne(Page, Chapter, 'pages', 'chapter_id')
+export const addOnePage = addOne(Page, 'page')
 export const updateOnePage = updateOne('page', 'page')
 export const deleteOnePage = deleteOne('page', 'page', 'WHERE id = ?')
 export const deleteChapterPages = deleteOne(

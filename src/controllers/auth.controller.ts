@@ -60,12 +60,12 @@ export const signup = catchAsync(async (req, res, next) => {
   const hashedPassword = await bcrypt.hash(password, 12)
   const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
-  const newUser = (await User.select('id, username, email').create({
+  const newUser = (await User.create({
     username,
     email,
     password: hashedPassword,
     role_id: safeRole
-  })) as UserType | null
+  }).select('id, username, email')) as UserType | null
 
   if (!newUser)
     return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))

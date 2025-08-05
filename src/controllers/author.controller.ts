@@ -3,6 +3,7 @@ import pool from '../database'
 import catchAsync from '../utils/catchAsync'
 import { addOne, populateRelatedIds } from './handleFactory'
 import AppError from '../utils/appError'
+import Author from '../models/author.model'
 
 export const getAuthorManga = populateRelatedIds({
   relationTable: 'author_manga',
@@ -12,7 +13,7 @@ export const getAuthorManga = populateRelatedIds({
   errorMessage: 'No manga found for this author'
 })
 
-export const addAuthor = addOne('author', 'author')
+export const addAuthor = addOne(Author, 'author')
 export const linkAuthorToManga = catchAsync(async (req, res, next) => {
   const authorId = req.params.id
   const { mangaId, type } = req.body

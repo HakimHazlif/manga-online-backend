@@ -10,9 +10,7 @@ export const getAllUser = getAll({
 })
 
 export const getUser = getOne({
-  table: 'users',
-  whereClause: 'WHERE id = ?',
-  errorMessage: 'User with this id not found',
+  Model: User,
   sanitizedColumns:
     'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
 })

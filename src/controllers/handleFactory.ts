@@ -6,9 +6,10 @@ import AppError from '../utils/appError'
 import { TableName } from '../types/table.types'
 import Query from '../utils/query'
 import { UserType } from '../models/user.model'
-import { Filter } from '../types/filter.type'
+import { Filter, Value } from '../types/filter.type'
 import { MangaType } from '../models/manga.model'
 import { Models } from '../types/models.types'
+import { table } from 'console'
 
 export const getAll = ({
   Model,
@@ -23,27 +24,12 @@ export const getAll = ({
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
 
-    // const sort = req.query.sort || 'id'
-    // const order = req.query.order === 'asc' ? 'ASC' : 'DESC'
-
-    // const whereClauses = req.filtersClause ?? ''
-    // const values = req.filtingVlaues ?? []
-
-    // const [rows] = await pool.query<RowDataPacket[]>(
-    //   `
-    //       SELECT ${sanitizedColumns} FROM ${table}
-    //       ${whereClauses}
-    //       ORDER BY ${sort} ${order}
-    //       LIMIT 20 OFFSET ?;
-    //     `,
-    //   [...values, offset]
-    // )
-    const data = (await Model.select(sanitizedColumns)
+    const data = (await Model.findAll()
+      .select(sanitizedColumns)
       .filter(req.query as Filter)
       .sort(req.query.sort as string)
       .paginate(page)
-      .limit(Number(req.query.limit))
-      .findAll()) as Models[]
+      .limit(Number(req.query.limit))) as Models[]
 
     if (!data) return next(new AppError(`No ${tableLabel} data found`, 404))
 
@@ -116,162 +102,211 @@ export const populateRelatedIds = ({
   })
 
 export const getOne = ({
-  table,
-  whereClause,
-  errorMessage,
-  bySlug = false,
-  childTable = '',
-  childWhereClause = '',
-  childErrorMessage = '',
+  Model,
+  byId = true,
   sanitizedColumns = '*'
 }: {
-  table: TableName
-  whereClause: string
-  errorMessage: string
-  bySlug?: boolean
-  childTable?: TableName | ''
-  childWhereClause?: string
-  childErrorMessage?: string
+  Model: Query<Models>
+  byId?: boolean
   sanitizedColumns?: string
 }) =>
   catchAsync(async (req, res, next) => {
     const { id, slug } = req.params
 
-    const value = bySlug ? slug : id
+    const value: { [key: string]: Value } = byId
+      ? { id: Number(id) }
+      : { slug: slug }
 
-    const [targetRow] = await pool.query<RowDataPacket[]>(
-      `
-        SELECT ${sanitizedColumns} FROM ${table}
-        ${whereClause}
-        LIMIT 1;
-      `,
-      [value]
-    )
+    const row = (await Model.findOne(value).select(sanitizedColumns)) as Models
 
-    if (!targetRow || (Array.isArray(targetRow) && targetRow.length === 0))
-      return next(new AppError(errorMessage, 404))
+    // const [targetRow] = await pool.query<RowDataPacket[]>(
+    //   `
+    //     SELECT ${sanitizedColumns} FROM ${table}
+    //     ${whereClause}
+    //     LIMIT 1;
+    //   `,
+    //   [value]
+    // )
 
-    const childValue = bySlug ? targetRow[0].id : id
-    let data
-    if (childTable) {
-      const [childrenRows] = await pool.query<RowDataPacket[]>(
-        `
-          SELECT * FROM ${childTable} 
-          ${childWhereClause};
-        `,
-        [childValue]
-      )
+    if (!row) return next(new AppError('Not found', 404))
 
-      if (
-        !childrenRows ||
-        (Array.isArray(childrenRows) && childrenRows.length === 0)
-      )
-        return next(new AppError(childErrorMessage, 404))
+    // const childValue = byId ? id : row.id
+    // let data
+    // if (childTable) {
+    //   const [childrenRows] = await pool.query<RowDataPacket[]>(
+    //     `
+    //       SELECT * FROM ${childTable}
+    //       ${childWhereClause};
+    //     `,
+    //     [childValue]
+    //   )
 
-      data = {
-        ...targetRow[0],
-        [`${childTable}s`]: childrenRows
-      }
-    }
+    //   if (
+    //     !childrenRows ||
+    //     (Array.isArray(childrenRows) && childrenRows.length === 0)
+    //   )
+    //     return next(new AppError(childErrorMessage, 404))
+
+    //   data = {
+    //     ...targetRow[0],
+    //     [`${childTable}s`]: childrenRows
+    //   }
+    // }
 
     res.status(200).json({
       status: 'success',
-      data: {
-        [table]: data ? data : targetRow[0]
-      }
+      data: row
+    })
+  })
+
+export const getOneToMany = ({
+  Model,
+  otherTable,
+  joinOn,
+  byId = true,
+  modelCols = '*',
+  joinedCols = ''
+}: {
+  Model: Query<Models>
+  otherTable: string
+  joinOn: string
+  byId?: boolean
+  modelCols?: string
+  joinedCols?: string
+}) =>
+  catchAsync(async (req, res, next) => {
+    const { id, slug } = req.params
+
+    const value: { [key: string]: Value } = byId
+      ? { id: Number(id) }
+      : { slug: slug }
+
+    const rows = (await Model.join({
+      table: otherTable,
+      on: joinOn
+    })
+      .findOne(value)
+      .select(modelCols, joinedCols)) as Models[]
+
+    if (!rows) return next(new AppError('Not found', 404))
+
+    const embeddedData: Record<
+      string,
+      string | number | { [keyChild: string]: string | number }[]
+    > = {
+      [`${otherTable}s`]: []
+    }
+    const arr: { [keyChild: string]: string | number }[] = []
+
+    rows.forEach((row) => {
+      const child: { [keyChild: string]: string | number } = {}
+
+      Object.entries(row).forEach(([key, value]) => {
+        if (key.startsWith(`${otherTable}_`)) {
+          child[`${key.slice(otherTable.length + 1)}`] = value
+        } else {
+          embeddedData[key] = value
+        }
+      })
+
+      arr.push(child)
+    })
+
+    embeddedData[`${otherTable}s`] = arr
+
+    res.status(200).json({
+      status: 'success',
+      data: embeddedData
     })
   })
 
 export const addOne = (
-  table: TableName,
+  Model: Query<Models>,
   tableLabel: string,
   isMiddleware: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
-    const keys = req.fieldsQuery
-    const values = req.valuesQuery
-    const placeholders = values?.map(() => '?').join(', ')
+    const data = req.sanitizedBody ?? {}
 
-    const [result] = await pool.query<ResultSetHeader>(
-      `
-        INSERT INTO ${table} (${keys})
-        VALUES (${placeholders})
-      `,
-      values
-    )
+    const row = (await Model.create(data)) as Models
 
-    if (!result.insertId)
+    if (!row && !row[0])
       return next(new AppError(`No ${tableLabel} found`, 400))
 
     if (isMiddleware) {
-      res.locals.insertId = result.insertId // after the data has beed added then we pass its inseted id into other handler to make related table
+      res.locals.insertId = row.id // after the data has beed added then we pass its inseted id into other handler to make related table
+      console.log(row)
       return next()
     }
 
     res.status(201).json({
       status: 'success',
-      new_id: result.insertId,
+      data: row,
       message: `${tableLabel} has added successfully`
     })
   })
 
-export const addAll = (
-  table: TableName,
+export const addManyToOne = (
+  Model: Query<Models>,
+  ParentModel: Query<Models>,
   tableLabel: string,
-  mainColumm: string,
-  areChildren: boolean = false,
   parentColumn: string = ''
 ) =>
   catchAsync(async (req, res, next) => {
     const { [tableLabel]: rows } = req.body
     const { insertId } = res.locals
 
-    const failedRows: string[] = []
-    const addedIds: number[] = []
+    const addRelatedRow = rows.map((row: Filter) => ({
+      ...row,
+      [parentColumn]: insertId
+    }))
 
-    for (const row of rows) {
-      // Explanation: skip 'id', 'created_at', and 'updated_at' when inserting data
-      const fields = Object.fromEntries(
-        Object.entries(row).filter(
-          ([key]) => !['id', 'created_at', 'updated_at'].includes(key)
-        )
-      )
+    const newRows = (await Model.createMany(addRelatedRow)) as Models
+    const parentData = await ParentModel.findById(insertId)
 
-      const keys = Object.keys(fields)
-      if (areChildren && insertId) keys.push(parentColumn)
+    // for (const row of rows) {
+    //   // Explanation: skip 'id', 'created_at', and 'updated_at' when inserting data
+    //   const fields = Object.fromEntries(
+    //     Object.entries(row).filter(
+    //       ([key]) => !['id', 'created_at', 'updated_at'].includes(key)
+    //     )
+    //   )
 
-      const values = Object.values(fields)
-      if (areChildren && insertId) values.push(insertId)
+    //   const keys = Object.keys(fields)
+    //   if (areChildren && insertId) keys.push(parentColumn)
 
-      const placeholders = values.map(() => '?').join(', ')
+    //   const values = Object.values(fields)
+    //   if (areChildren && insertId) values.push(insertId)
 
-      const [result] = await pool.query<ResultSetHeader>(
-        `
-          INSERT INTO ${table} (${keys.join(', ')})
-          VALUES (${placeholders})
-        `,
-        values
-      )
+    //   // const placeholders = values.map(() => '?').join(', ')
 
-      if (!result.insertId) failedRows.push(row?.[mainColumm])
-      else addedIds.push(result.insertId)
-    }
+    //   // const [result] = await pool.query<ResultSetHeader>(
+    //   //   `
+    //   //     INSERT INTO ${table} (${keys.join(', ')})
+    //   //     VALUES (${placeholders})
+    //   //   `,
+    //   //   values
+    //   // )
 
-    if (failedRows.length > 0)
-      return next(
-        new AppError(
-          `Some ${tableLabel} were not added: ${failedRows.join(', ')}`,
-          400
-        )
-      )
+    //   // if (!result.insertId) failedRows.push(row?.[mainColumm])
+    //   // else addedIds.push(result.insertId)
+    // }
 
-    const insetedIdsName = areChildren ? 'childrenIDs' : 'newIDs'
+    // if (failedRows.length > 0)
+    //   return next(
+    //     new AppError(
+    //       `Some ${tableLabel} were not added: ${failedRows.join(', ')}`,
+    //       400
+    //     )
+    //   )
+
+    // const insetedIdsName = areChildren ? 'childrenIDs' : 'newIDs'
 
     res.status(201).json({
       status: 'success',
       data: {
-        newID: areChildren ? insertId : null,
-        [insetedIdsName]: addedIds
+        ...parentData,
+        [tableLabel]: newRows
       },
       message: 'Data has added successfully'
     })

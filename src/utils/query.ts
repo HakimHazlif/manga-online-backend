@@ -8,7 +8,7 @@ import { Filter, InsertBody, Operator, Value } from '../types/filter.type'
 import { getOffsetByPageParam } from '../utils/helperFuns'
 import AppError from './appError'
 
-class Query<T> {
+class Query<T> implements PromiseLike<T | T[] | null> {
   excludedFields = ['page', 'sort', 'limit']
   operatorsMap = {
     eq: '=',
@@ -20,65 +20,134 @@ class Query<T> {
     contains: 'LIKE',
     in: 'IN'
   }
-  selectQuery = ''
+  queryMethod = ''
+  sqlQuery = ''
   queryStrings: Filter & { sort?: string; page?: Value; limit?: Value } = {}
-  selectClause = '*'
-  sortClause = 'Order BY created_at DESC'
-  whereClause = ''
-  orClause = ''
-  limitClause = 'LIMIT 20'
-  offsetClause = 'OFFSET 0'
+  // orQueryStrings: Filter[] = []
+  clausesMap = new Map([
+    ['select', '*'],
+    ['where', ''],
+    ['or', ''],
+    ['join', ''],
+    ['sort', 'Order BY created_at DESC'],
+    ['limit', 'LIMIT 20'],
+    ['offset', 'OFFSET 0']
+  ])
   valuesMap = new Map()
   values: (Value | Value[])[] = []
+  joinedTabel = ''
   isOne = false
+  isJoin = false
+  howManyCreated = 0
 
   constructor(
     private table: string,
     private db: Pool | PoolConnection
   ) {}
 
-  select(fields: string) {
-    if (fields) this.selectClause = fields
+  select(fields: string, joinedFields?: string) {
+    // you can add first param like: 'chapter.id, chapter.name', it's not useful to add joinedFields param then.
+    // if you like add joinedFields it's important to add join(), rather than it won't be consider
+    // write your joinedFields as normal as you do with fields: 'id, slug', which specifies the fields of table that will be joined
+    if (
+      this.isJoin &&
+      fields &&
+      fields !== '*' &&
+      joinedFields &&
+      joinedFields !== '*'
+    ) {
+      const firstFields = fields
+        .split(',')
+        .map((field) => {
+          const newField = field.trim()
+          return `${this.table}.${newField}`
+        })
+        .join(', ')
+      const secondFields = joinedFields
+        .split(',')
+        .map((field) => {
+          const newField = field.trim()
+          return `${this.joinedTabel}.${newField} AS ${this.joinedTabel}_${newField}`
+        })
+        .join(', ')
+
+      this.clausesMap.set('select', `${firstFields}, ${secondFields}`)
+      return this
+    }
+
+    if (fields) this.clausesMap.set('select', fields)
     return this
   }
 
-  where(filters: Filter) {
-    this.queryStrings = { ...filters }
+  where(filters: Filter = {}, joinedFilters: Filter) {
+    // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
+    if (
+      this.isJoin &&
+      Object.keys(filters).length > 0 &&
+      joinedFilters &&
+      Object.keys(joinedFilters).length > 0
+    ) {
+      this.specifyTableToFilter(filters, joinedFilters)
+    } else {
+      this.queryStrings = { ...filters }
+    }
+
     this.buildWhereClause()
     return this
   }
 
-  or(filters: Filter[]) {
+  or(filters: Filter[] = [], joinedFilter?: Filter[]) {
     // or([{ color: 'red' }, { status: { contains: 'emergency' }]).or([id: {in: [1,2,3,4]}])
+    // this.orQueryStrings = { ...filters }
+    // if you want specify just joind table's field for or clause, you could assign first argument as empty array []
+    const newFilters: Filter[] | undefined =
+      this.isJoin && filters
+        ? filters.map((flt) => {
+            const key = Object.keys(flt) as Value[]
+            return { [`${this.table}.${key[0]}`]: flt }
+          })
+        : filters
+    const newJoinedFilters: Filter[] | undefined =
+      this.isJoin && joinedFilter
+        ? joinedFilter.map((flt) => {
+            const key = Object.keys(flt) as Value[]
+            return { [`${this.joinedTabel}.${key[0]}`]: flt }
+          })
+        : filters
+
     const conditions: Value[] = []
     const orValues: (Value | Value[])[] = []
 
-    filters.forEach((flt) => {
-      const key = Object.keys(flt)[0]
-      if (!this.excludedFields.includes(key)) {
-        if (typeof flt === 'object') {
-          for (const op in flt) {
-            const value = flt[op] as Value | Value[]
-            const sqlOp = this.operatorsMap[op as Operator]
+    let combinedFilters = newFilters && [...newFilters]
+    combinedFilters = newJoinedFilters &&
+      combinedFilters && [...combinedFilters, ...newJoinedFilters]
 
-            if (!sqlOp) continue
+    combinedFilters &&
+      combinedFilters.forEach((flt) => {
+        const key = Object.keys(flt)[0]
+        if (!this.excludedFields.includes(key)) {
+          if (typeof flt === 'object') {
+            for (const op in flt) {
+              const value = flt[op] as Value | Value[]
+              const sqlOp = this.operatorsMap[op as Operator]
 
-            const operation = this.handleOperation(op, key, value)
-            conditions.push(operation.condition)
-            orValues.push(operation.valueCluase)
+              if (!sqlOp) continue
+
+              const operation = this.handleOperation(op, key, value)
+              conditions.push(operation.condition)
+              orValues.push(operation.valueCluase)
+            }
+          } else {
+            conditions.push(`${key} = ?`)
+            orValues.push(flt)
           }
-        } else {
-          conditions.push(`${key} = ?`)
-          orValues.push(flt)
         }
-      }
-    })
+      })
 
-    this.orClause =
-      this.whereClause && conditions.length
-        ? ` OR (${conditions.join(' AND ')})`
-        : ''
-    this.valuesMap.set('or', orValues)
+    if (this.clausesMap.get('where') && conditions.length) {
+      this.clausesMap.set('or', ` OR (${conditions.join(' AND ')})`)
+      this.valuesMap.set('or', orValues)
+    }
 
     return this
   } // it must use or method after where or filter method or /find/ methods
@@ -148,25 +217,39 @@ class Query<T> {
       }
     }
 
-    this.whereClause = conditions.length
-      ? `WHERE ${conditions.join(' AND ')}`
-      : ''
-    this.valuesMap.set('where', whereValues)
+    if (conditions.length) {
+      this.clausesMap.set('where', `WHERE ${conditions.join(' AND ')}`)
+      this.valuesMap.set('where', whereValues)
+    }
 
     return this
   }
 
-  filter(filters?: Filter) {
+  filter(filters: Filter = {}, joinedFilter?: Filter) {
     // ?name[ne]=jhon&release[gt]=2010&release[lt]=2020
-    this.queryStrings = { ...filters }
-    this.buildWhereClause()
+    // you can add filters and joinedFilter like: { id: 12, release: { gt: 2000 }}
+    // if you like add joinedFilter it's important to add join() before, rather than it won't be consider
+    // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
 
+    if (
+      this.isJoin &&
+      Object.keys(filters).length > 0 &&
+      joinedFilter &&
+      Object.keys(joinedFilter).length > 0
+    ) {
+      this.specifyTableToFilter(filters, joinedFilter)
+    } else {
+      this.queryStrings = { ...filters }
+    }
+
+    this.buildWhereClause()
     return this
   }
 
   sort(sort?: string) {
     // name:asc,release:desc
     // ?sort=name:asc,release:desc
+    // for join table you could write: chapter.name:asc,page.releaseDate:desc
 
     if (sort || this.queryStrings.sort) {
       const sortBy = sort || (this.queryStrings.sort as string)
@@ -175,9 +258,9 @@ class Query<T> {
         return `${field} ${order?.toUpperCase() === 'ASC' ? 'ASC' : 'DESC'}`
       })
 
-      this.sortClause = `ORDER BY ${sortParts.join(', ')}`
+      this.clausesMap.set('sort', `ORDER BY ${sortParts.join(', ')}`)
     } else {
-      this.sortClause = `ORDER BY created_at DESC`
+      this.clausesMap.set('sort', 'ORDER BY created_at DESC')
     }
 
     return this
@@ -187,7 +270,7 @@ class Query<T> {
     const page = pagination || Number(this.queryStrings.page) || 1
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
 
-    this.offsetClause = `OFFSET ?`
+    this.clausesMap.set('offset', 'OFFSET ?')
     this.valuesMap.set('page', offset)
 
     return this
@@ -199,113 +282,219 @@ class Query<T> {
         ? Number(this.queryStrings.limit)
         : 20
 
-    this.limitClause = `LIMIT ?`
+    this.clausesMap.set('limit', 'LIMIT ?')
     this.valuesMap.set('limit', limit)
 
     return this
   }
 
-  findAll(filters = {} as Filter) {
+  private specifyTableToFilter(filters: Filter, joinedFilter?: Filter) {
+    const newFilters: Filter = {}
+    Object.entries(filters).forEach(([key, value]) => {
+      newFilters[`${this.table}.${key}`] = value
+    })
+
+    const newJoinedFilter: Filter = {}
+    joinedFilter &&
+      Object.entries(joinedFilter).forEach(([key, value]) => {
+        newJoinedFilter[`${this.joinedTabel}.${key}`] = value
+      })
+
+    this.queryStrings = { ...newFilters, ...newJoinedFilter }
+  }
+
+  findAll(filters: Filter = {}, joinedFilter?: Filter) {
     // filter { name = { in: ['jhon', 'jack', 'smith']}, { job: 'developer'}, title: { contains: 'one' }, sort: 'name:asc,release:desc', page: 1, limit: 20}
     // it's necessary to know:
     // if you use filter(), it's not necessary to use where() and vice versa. or() could comes after them both
     // as the previous advice, if you use filters paramter in findAll(filters) don't use filter() or where() but you could use or()
+    // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
+    const filterLength = Object.values(filters).length
+    if (
+      this.isJoin &&
+      filterLength > 0 &&
+      joinedFilter &&
+      Object.values(joinedFilter).length > 0
+    ) {
+      this.specifyTableToFilter(filters, joinedFilter)
+    } else {
+      this.queryStrings = { ...filters }
+    }
+    if (filterLength > 0) this.buildWhereClause()
 
-    this.queryStrings = { ...filters }
-    if (Object.values(filters).length > 0) this.buildWhereClause()
-
-    this.selectQuery = `
-      SELECT ${this.selectClause} FROM ${this.table}
-      ${this.whereClause} ${this.orClause}
-      ${this.sortClause}
-      ${this.limitClause} ${this.offsetClause}
-    `
-    const whereArr = this.valuesMap.get('where') || []
-    const orArr = this.valuesMap.get('or') || []
-
-    this.values = [
-      ...whereArr,
-      ...orArr,
-      this.valuesMap.get('limit'),
-      this.valuesMap.get('page')
-    ]
     this.isOne = false
+    this.queryMethod = 'findAll'
     return this
   }
 
   findById(id: number) {
-    this.selectQuery = `
-        SELECT ${this.selectClause} FROM ${this.table}
-        WHERE id = ?
-        LIMIT 1
-      `
+    this.queryMethod = 'findById'
+    const whereClause = this.isJoin
+      ? `WHERE ${this.table}.id = ?`
+      : 'WHERE id = ?'
+
+    this.clausesMap.set('where', whereClause)
     this.values = [id]
-    this.isOne = true
+    this.isOne = !this.isJoin
     return this
   }
 
-  findOne(filters: Filter) {
-    this.queryStrings = { ...filters }
+  findOne(filters: Filter = {}, joinedFilter?: Filter) {
+    // you could use select() and or(), but don't use filter(). other methods are meaningless and aren't have any effect
+    if (this.isJoin && Object.values(filters).length > 0) {
+      this.specifyTableToFilter(filters, joinedFilter)
+    } else {
+      this.queryStrings = { ...filters }
+    }
+
     this.buildWhereClause()
-
-    this.selectQuery = `
-        SELECT ${this.selectClause} FROM ${this.table}
-        ${this.whereClause} ${this.orClause}
-        LIMIT 1
-      `
-    this.values = [...this.valuesMap.get('where'), this.valuesMap.get('or')]
-    this.isOne = true
+    this.isOne = !this.isJoin
+    this.queryMethod = 'findOne'
     return this
   }
 
-  async create(body: InsertBody) {
-    const keys = Object.keys(body)
-    const values = Object.values(body)
+  join({ on, table }: { on: string; table: string }) {
+    // join() method have to be added first like join().findOne(filters).select() or join().findAll().select().sort().limit().page()
+    // It's important to add .join() first
+    // if you add select() you have to add sql syntax like this: 'chapter.id, chapter.name, page.slug, page.id AS page_id', or let default one '*'
+    // on property have to be sql syntax as well like: 'chapter.id = page.chapter.id
 
-    const sqlQuery = `
+    this.clausesMap.set('join', `JOIN ${table} ON ${on}`)
+    this.isJoin = true
+    this.joinedTabel = table
+    return this
+  }
+
+  create(body: InsertBody) {
+    const keys = Object.keys(body)
+    this.values = Object.values(body)
+
+    this.queryMethod = 'create'
+    this.sqlQuery = `
       INSERT INTO ${this.table} (${keys.join(', ')})
       VALUES (${keys.map(() => '?').join(', ')})
     `
 
-    const [result] = await this.db.execute<ResultSetHeader>(sqlQuery, [
-      ...values
-    ])
+    this.isOne = true
+    return this
+  }
 
-    if (!result.insertId) return null
+  createMany(body: InsertBody[]) {
+    const keys = Object.keys(body[0])
+    const placeholders: string[] = []
+    this.values = []
 
-    this.findById(result.insertId)
+    body.forEach((row) => {
+      const rowValues = Object.values(row)
+      placeholders.push(`(${keys.map(() => '?').join(', ')})`)
+      this.values = [...this.values, ...rowValues]
+    })
+
+    this.sqlQuery = `
+      INSERT INTO ${this.table} (${keys.join(', ')})
+      VALUES ${placeholders.join(', ')}
+    `
+
+    this.howManyCreated = body.length
+    this.queryMethod = 'create'
+    this.isOne = false
     return this
   }
 
   private reset() {
-    this.selectQuery = ''
+    this.sqlQuery = ''
     this.queryStrings = {}
-    this.selectClause = '*'
-    this.sortClause = 'Order BY created_at DESC'
-    this.whereClause = ''
-    this.orClause = ''
-    this.limitClause = 'LIMIT 20'
-    this.offsetClause = 'OFFSET 0'
+    this.clausesMap.set('select', '*')
+    this.clausesMap.set('sort', 'Order BY created_at DESC')
+    this.clausesMap.set('where', '')
+    this.clausesMap.set('or', '')
+    this.clausesMap.set('limit', 'LIMIT 20')
+    this.clausesMap.set('offset', 'OFFSET 0')
+    this.clausesMap.set('join', '')
     this.valuesMap.clear()
     this.isOne = false
   }
 
-  async exec(): Promise<T | T[] | null> {
-    console.log(this.selectQuery, this.valuesMap)
-    try {
-      const [rows] = await this.db.query<RowDataPacket[]>(
-        this.selectQuery,
-        this.values
-      )
+  private setQueryString() {
+    const whereArr = this.valuesMap.get('where') || []
+    const orArr = this.valuesMap.get('or') || []
+    switch (this.queryMethod) {
+      case 'findAll':
+        this.sqlQuery = `
+            SELECT ${this.clausesMap.get('select')} FROM ${this.table}
+            ${this.clausesMap.get('join')}
+            ${this.clausesMap.get('where')} ${this.clausesMap.get('or')}
+            ${this.clausesMap.get('sort')}
+            ${this.clausesMap.get('limit')} ${this.clausesMap.get('offset')}
+          `
+        this.values = [
+          ...whereArr,
+          ...orArr,
+          this.valuesMap.get('limit'),
+          this.valuesMap.get('page')
+        ]
+        break
+      case 'findById':
+        this.sqlQuery = `
+            SELECT ${this.clausesMap.get('select')} FROM ${this.table}
+            ${this.clausesMap.get('join')}
+            ${this.clausesMap.get('where')}
+          `
+        break
+      case 'findOne':
+        this.sqlQuery = `
+            SELECT ${this.clausesMap.get('select')} FROM ${this.table}
+            ${this.clausesMap.get('join')}
+            ${this.clausesMap.get('where')} ${this.clausesMap.get('or')}
+          `
+        this.values = [...whereArr, ...orArr]
+        break
+    }
+  }
 
-      if (rows && Array.isArray(rows))
-        if (this.isOne) {
-          this.reset()
-          return rows[0] as T
-        } else {
-          return rows as T[]
+  async exec(): Promise<T | T[] | null> {
+    this.setQueryString()
+
+    // console.log({
+    //   selectQuery: this.sqlQuery,
+    //   values: this.values,
+    //   valuesMap: this.valuesMap,
+    //   isOne: this.isOne
+    // })
+    try {
+      if (this.queryMethod === 'create') {
+        const [insertRow] = await this.db.query<ResultSetHeader>(
+          this.sqlQuery,
+          this.values
+        )
+
+        if (!insertRow.insertId) return null
+
+        if (this.isOne) return await this.findById(insertRow.insertId)
+        else {
+          const insertIds = Array.from(
+            {
+              length: insertRow.insertId + this.howManyCreated
+            },
+            (_, i) => insertRow.insertId + i
+          )
+
+          return await this.findAll({ id: { in: insertIds } })
         }
-      else return null
+      } else {
+        const [rows] = await this.db.query<RowDataPacket[]>(
+          this.sqlQuery,
+          this.values
+        )
+
+        if (rows && Array.isArray(rows))
+          if (this.isOne) {
+            return rows[0] as T
+          } else {
+            return rows as T[]
+          }
+        else return null
+      }
     } catch (err) {
       throw new AppError(
         `Database query failed: ${(err as Error).message}`,

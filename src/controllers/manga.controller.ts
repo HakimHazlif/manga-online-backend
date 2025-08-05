@@ -14,15 +14,11 @@ import Manga from '../models/manga.model'
 
 export const getMangas = getAll({ Model: Manga, tableLabel: 'manga' })
 export const getMangaBySlug = getOne({
-  table: 'manga',
-  whereClause: 'WHERE slug = ?',
-  bySlug: true,
-  errorMessage: 'No manga found'
+  Model: Manga,
+  byId: false
 })
 export const getMangaById = getOne({
-  table: 'manga',
-  whereClause: 'WHERE id = ?',
-  errorMessage: 'No manga found'
+  Model: Manga
 })
 
 export const getMangaByCategory = populateRelatedIds({
@@ -96,6 +92,6 @@ export const getSearchedManga = catchAsync(async (req, res, next) => {
   })
 })
 
-export const addManga = addOne('manga', 'manga')
+export const addManga = addOne(Manga, 'manga')
 export const updateManga = updateOne('manga', 'manga')
 export const deleteManga = deleteOne('manga', 'manga', 'WHERE id = ?', false)
