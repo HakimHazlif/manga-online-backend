@@ -4,10 +4,12 @@ import catchAsync from '../utils/catchAsync'
 
 export const validRequiredParams = (requiredParams: string[] = ['id']) =>
   catchAsync(async (req, res, next) => {
+    const numricParams = ['id', 'type', 'author_id', 'category_id']
+
     requiredParams.forEach((paramKey) => {
       const param = req.params[paramKey]
 
-      if ((paramKey === 'id' || paramKey === 'type') && isNaN(Number(param)))
+      if (numricParams.includes(paramKey) && isNaN(Number(param)))
         return next(
           new AppError(`Invalid value: ${paramKey} must be a number`, 400)
         )

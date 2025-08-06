@@ -22,14 +22,14 @@ class Query<T> implements PromiseLike<T | T[] | null> {
   }
   queryMethod = ''
   sqlQuery = ''
-  queryStrings: Filter & { sort?: string; page?: Value; limit?: Value } = {}
+  queryStrings: Filter = {}
   // orQueryStrings: Filter[] = []
   clausesMap = new Map([
     ['select', '*'],
     ['where', ''],
     ['or', ''],
     ['join', ''],
-    ['sort', 'Order BY created_at DESC'],
+    ['sort', 'Order BY id DESC'],
     ['limit', 'LIMIT 20'],
     ['offset', 'OFFSET 0']
   ])
@@ -50,8 +50,16 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // if you like add joinedFields it's important to add join(), rather than it won't be consider
     // write your joinedFields as normal as you do with fields: 'id, slug', which specifies the fields of table that will be joined
     // you could simply add select('*', 'name, age') for sql syntax: 'SELECT table1.*, table2.name, table2.age' and vice versa. in case if you used select('*', '*'), it's not necessary because you able to just do select('*')
+    // if you want to not consider in your selection syntax for one table you can pass empty string as for example first table argument which will be like: 'SELECT table2.* FROM '.
+    // it's not make sense to pass two arguments as empty string
     if (this.isJoin) {
-      let firstFields, secondFields
+      let firstFields = `${this.table}.*`,
+        secondFields = `${this.joinedTabel}.*`
+
+      if (fields && fields === '*' && joinedFields && joinedFields === '*') {
+        this.clausesMap.set('select', '*')
+        return this
+      }
 
       if (fields && fields !== '*') {
         firstFields = fields
@@ -61,8 +69,8 @@ class Query<T> implements PromiseLike<T | T[] | null> {
             return `${this.table}.${newField}`
           })
           .join(', ')
-      } else {
-        firstFields = `${this.table}.*`
+      } else if (fields === '') {
+        firstFields = ''
       }
 
       if (joinedFields && joinedFields !== '*') {
@@ -73,11 +81,14 @@ class Query<T> implements PromiseLike<T | T[] | null> {
             return `${this.joinedTabel}.${newField} AS ${this.joinedTabel}_${newField}`
           })
           .join(', ')
-      } else {
-        firstFields = `${this.joinedTabel}.*`
+      } else if (joinedFields === '') {
+        secondFields = ''
       }
 
-      this.clausesMap.set('select', `${firstFields}, ${secondFields}`)
+      this.clausesMap.set(
+        'select',
+        `${firstFields}${firstFields && secondFields && ', '} ${secondFields}`
+      )
       return this
     }
 
@@ -87,13 +98,10 @@ class Query<T> implements PromiseLike<T | T[] | null> {
 
   where(filters: Filter = {}, joinedFilters: Filter) {
     // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
-    if (
-      this.isJoin &&
-      Object.keys(filters).length > 0 &&
-      joinedFilters &&
-      Object.keys(joinedFilters).length > 0
-    ) {
-      this.specifyTableToFilter(filters, joinedFilters)
+    if (this.isJoin && Object.keys(filters).length > 0) {
+      this.specifyTableToFilter(filters)
+    } else if (joinedFilters && Object.keys(joinedFilters).length > 0) {
+      this.specifyTableToFilter(joinedFilters)
     } else {
       this.queryStrings = { ...filters }
     }
@@ -106,6 +114,17 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // or([{ color: 'red' }, { status: { contains: 'emergency' }]).or([id: {in: [1,2,3,4]}])
     // this.orQueryStrings = { ...filters }
     // if you want specify just joind table's field for or clause, you could assign first argument as empty array []
+    filters = filters.filter((el) => {
+      const key = Object.keys(el)[0]
+      !this.excludedFields.includes(key)
+    })
+    joinedFilter = joinedFilter
+      ? joinedFilter.filter((el) => {
+          const key = Object.keys(el)[0]
+          !this.excludedFields.includes(key)
+        })
+      : []
+
     const newFilters: Filter[] | undefined =
       this.isJoin && filters
         ? filters.map((flt) => {
@@ -236,14 +255,13 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // you can add filters and joinedFilter like: { id: 12, release: { gt: 2000 }}
     // if you like add joinedFilter it's important to add join() before, rather than it won't be consider
     // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
+    this.excludedFields.forEach((el) => delete filters[el])
+    joinedFilter && this.excludedFields.forEach((el) => delete joinedFilter[el])
 
-    if (
-      this.isJoin &&
-      Object.keys(filters).length > 0 &&
-      joinedFilter &&
-      Object.keys(joinedFilter).length > 0
-    ) {
-      this.specifyTableToFilter(filters, joinedFilter)
+    if (this.isJoin && Object.keys(filters).length > 0) {
+      this.specifyTableToFilter(filters)
+    } else if (joinedFilter && Object.keys(joinedFilter).length > 0) {
+      this.specifyTableToFilter(joinedFilter)
     } else {
       this.queryStrings = { ...filters }
     }
@@ -256,8 +274,9 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // name:asc,release:desc
     // ?sort=name:asc,release:desc
     // for join table you could write: chapter.name:asc,page.releaseDate:desc
+    // sort() by defaul is id, if you want other order you can specify it
 
-    if (sort || this.queryStrings.sort) {
+    if (!!sort || !!this.queryStrings.sort) {
       const sortBy = sort || (this.queryStrings.sort as string)
       const sortParts = sortBy.split(',').map((part: string) => {
         const [field, order] = part.split(':')
@@ -266,7 +285,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
 
       this.clausesMap.set('sort', `ORDER BY ${sortParts.join(', ')}`)
     } else {
-      this.clausesMap.set('sort', 'ORDER BY created_at DESC')
+      this.clausesMap.set('sort', 'ORDER BY id DESC')
     }
 
     return this
@@ -294,19 +313,19 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     return this
   }
 
-  private specifyTableToFilter(filters: Filter, joinedFilter?: Filter) {
+  private specifyTableToFilter(filters: Filter) {
     const newFilters: Filter = {}
     Object.entries(filters).forEach(([key, value]) => {
       newFilters[`${this.table}.${key}`] = value
     })
 
-    const newJoinedFilter: Filter = {}
-    joinedFilter &&
-      Object.entries(joinedFilter).forEach(([key, value]) => {
-        newJoinedFilter[`${this.joinedTabel}.${key}`] = value
-      })
+    // const newJoinedFilter: Filter = {}
+    // joinedFilter &&
+    //   Object.entries(joinedFilter).forEach(([key, value]) => {
+    //     newJoinedFilter[`${this.joinedTabel}.${key}`] = value
+    //   })
 
-    this.queryStrings = { ...newFilters, ...newJoinedFilter }
+    this.queryStrings = { ...newFilters }
   }
 
   findAll(filters: Filter = {}, joinedFilter?: Filter) {
@@ -315,14 +334,14 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // if you use filter(), it's not necessary to use where() and vice versa. or() could comes after them both
     // as the previous advice, if you use filters paramter in findAll(filters) don't use filter() or where() but you could use or()
     // if you want specify just joind table's field for where clause, you could assign first argument as empty object {}
+    this.excludedFields.forEach((el) => delete filters[el])
+    joinedFilter && this.excludedFields.forEach((el) => delete joinedFilter[el])
+
     const filterLength = Object.values(filters).length
-    if (
-      this.isJoin &&
-      filterLength > 0 &&
-      joinedFilter &&
-      Object.values(joinedFilter).length > 0
-    ) {
-      this.specifyTableToFilter(filters, joinedFilter)
+    if (this.isJoin && filterLength > 0) {
+      this.specifyTableToFilter(filters)
+    } else if (joinedFilter && Object.values(joinedFilter).length > 0) {
+      this.specifyTableToFilter(joinedFilter)
     } else {
       this.queryStrings = { ...filters }
     }
@@ -347,8 +366,17 @@ class Query<T> implements PromiseLike<T | T[] | null> {
 
   findOne(filters: Filter = {}, joinedFilter?: Filter) {
     // you could use select() and or(), but don't use filter(). other methods are meaningless and aren't have any effect
+    this.excludedFields.forEach((el) => delete filters[el])
+    joinedFilter && this.excludedFields.forEach((el) => delete joinedFilter[el])
+
     if (this.isJoin && Object.values(filters).length > 0) {
-      this.specifyTableToFilter(filters, joinedFilter)
+      this.specifyTableToFilter(filters)
+    } else if (
+      this.isJoin &&
+      joinedFilter &&
+      Object.values(joinedFilter).length > 0
+    ) {
+      this.specifyTableToFilter(joinedFilter)
     } else {
       this.queryStrings = { ...filters }
     }
@@ -461,12 +489,12 @@ class Query<T> implements PromiseLike<T | T[] | null> {
   async exec(): Promise<T | T[] | null> {
     this.setQueryString()
 
-    // console.log({
-    //   selectQuery: this.sqlQuery,
-    //   values: this.values,
-    //   valuesMap: this.valuesMap,
-    //   isOne: this.isOne
-    // })
+    console.log({
+      selectQuery: this.sqlQuery,
+      values: this.values,
+      valuesMap: this.valuesMap,
+      isOne: this.isOne
+    })
     try {
       if (this.queryMethod === 'create') {
         const [insertRow] = await this.db.query<ResultSetHeader>(

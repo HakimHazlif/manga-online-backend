@@ -42,7 +42,11 @@ router.get(
 )
 router.get('/id/:id', validRequiredParams(), getMangaById)
 router.get('/slug/:slug', validRequiredParams(['slug']), getMangaBySlug)
-router.get('/category/:id', validRequiredParams(), getMangaByCategory)
+router.get(
+  '/category/:category_id',
+  validRequiredParams(['category_id']),
+  getMangaByCategory
+)
 router
   .route('/:id')
   .patch(

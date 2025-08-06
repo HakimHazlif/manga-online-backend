@@ -10,6 +10,7 @@ import { Filter, Value } from '../types/filter.type'
 import { MangaType } from '../models/manga.model'
 import { Models } from '../types/models.types'
 import { table } from 'console'
+import { AuthorMangaType } from '../models/authorManga.model'
 
 export const getAll = ({
   Model,
@@ -124,6 +125,60 @@ export const getOne = ({
     res.status(200).json({
       status: 'success',
       data: row
+    })
+  })
+
+export const getOneToOne = ({
+  Model,
+  otherTable,
+  joinOn,
+  modelCols = '*',
+  joinedCols = '',
+  sortBy = ''
+}: {
+  Model: Query<Models>
+  otherTable: string
+  joinOn: string
+  modelCols?: string
+  joinedCols?: string
+  sortBy?: string
+}) =>
+  catchAsync(async (req, res, next) => {
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+
+    const { id, author_id, type, category_id } = req.params
+    const filter: { [key: string]: string | number } = {
+      id,
+      ...req.query
+    }
+    if (type && author_id) {
+      // that's only for get author's manga
+      filter.type = type
+      filter.author_id = author_id
+      delete filter.id
+    } else if (category_id) {
+      filter.category_id = category_id
+      delete filter.id
+    }
+
+    const data = (await Model.join({ on: joinOn, table: otherTable })
+      .findAll()
+      .select(modelCols, joinedCols)
+      .filter(filter)
+      .sort(
+        sortBy ? (sortBy as string) : (req.query.sort as string | undefined)
+      )
+      .paginate(page)
+      .limit(Number(req.query.limit))) as Models[]
+
+    if (!data) return next(new AppError('Not found', 404))
+
+    res.status(200).json({
+      status: 'success',
+      data,
+      page: offset === 0 ? 1 : offset / 20 + 1,
+      results: data?.length || 0
     })
   })
 

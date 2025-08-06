@@ -27,8 +27,8 @@ router.post(
   linkAuthorToManga
 )
 router.get(
-  '/:id/type/:type/manga',
-  validRequiredParams(['id', 'type']),
+  '/:author_id/type/:type/manga',
+  validRequiredParams(['author_id', 'type']),
   getAuthorManga
 )
 

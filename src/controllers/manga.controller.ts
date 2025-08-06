@@ -4,6 +4,7 @@ import {
   deleteOne,
   getAll,
   getOne,
+  getOneToOne,
   populateRelatedIds,
   updateOne
 } from './handleFactory'
@@ -11,6 +12,7 @@ import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 import { RowDataPacket } from 'mysql2'
 import Manga from '../models/manga.model'
+import CategoryMangaReference from '../models/categoryManga.model'
 
 export const getMangas = getAll({ Model: Manga, tableLabel: 'manga' })
 export const getMangaBySlug = getOne({
@@ -21,12 +23,21 @@ export const getMangaById = getOne({
   Model: Manga
 })
 
-export const getMangaByCategory = populateRelatedIds({
-  relationTable: 'category_manga',
-  whereClause: 'WHERE category_id = ?',
-  requiredTable: 'manga',
-  mainProperty: 'manga_id',
-  errorMessage: 'No manga found in this category'
+// export const getMangaByCategory = populateRelatedIds({
+//   relationTable: 'category_manga',
+//   whereClause: 'WHERE category_id = ?',
+//   requiredTable: 'manga',
+//   mainProperty: 'manga_id',
+//   errorMessage: 'No manga found in this category'
+// })
+
+export const getMangaByCategory = getOneToOne({
+  Model: CategoryMangaReference,
+  otherTable: 'manga',
+  joinOn: 'manga.id = category_manga.manga_id',
+  modelCols: '',
+  joinedCols: '*',
+  sortBy: 'manga.id'
 })
 
 export const getMostViewedManga = catchAsync(async (req, res, next) => {
