@@ -49,7 +49,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // you can add first param like: 'chapter.id, chapter.name', it's not useful to add joinedFields param then.
     // if you like add joinedFields it's important to add join(), rather than it won't be consider
     // write your joinedFields as normal as you do with fields: 'id, slug', which specifies the fields of table that will be joined
-    // you could simply add select('*', 'name, age') for sql syntax: 'SELECT table1.*, table2.name, table2.age' and vice versa. in case use select('*', '*'), it's not necessary, because you able to just do select('*')
+    // you could simply add select('*', 'name, age') for sql syntax: 'SELECT table1.*, table2.name, table2.age' and vice versa. in case if you used select('*', '*'), it's not necessary because you able to just do select('*')
     if (this.isJoin) {
       let firstFields, secondFields
 
@@ -79,10 +79,9 @@ class Query<T> implements PromiseLike<T | T[] | null> {
 
       this.clausesMap.set('select', `${firstFields}, ${secondFields}`)
       return this
-    } else if (!this.isJoin && fields) {
-      this.clausesMap.set('select', fields)
     }
 
+    this.clausesMap.set('select', fields)
     return this
   }
 
