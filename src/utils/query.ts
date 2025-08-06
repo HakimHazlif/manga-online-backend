@@ -49,33 +49,40 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     // you can add first param like: 'chapter.id, chapter.name', it's not useful to add joinedFields param then.
     // if you like add joinedFields it's important to add join(), rather than it won't be consider
     // write your joinedFields as normal as you do with fields: 'id, slug', which specifies the fields of table that will be joined
-    if (
-      this.isJoin &&
-      fields &&
-      fields !== '*' &&
-      joinedFields &&
-      joinedFields !== '*'
-    ) {
-      const firstFields = fields
-        .split(',')
-        .map((field) => {
-          const newField = field.trim()
-          return `${this.table}.${newField}`
-        })
-        .join(', ')
-      const secondFields = joinedFields
-        .split(',')
-        .map((field) => {
-          const newField = field.trim()
-          return `${this.joinedTabel}.${newField} AS ${this.joinedTabel}_${newField}`
-        })
-        .join(', ')
+    // you could simply add select('*', 'name, age') for sql syntax: 'SELECT table1.*, table2.name, table2.age' and vice versa. in case use select('*', '*'), it's not necessary, because you able to just do select('*')
+    if (this.isJoin) {
+      let firstFields, secondFields
+
+      if (fields && fields !== '*') {
+        firstFields = fields
+          .split(',')
+          .map((field) => {
+            const newField = field.trim()
+            return `${this.table}.${newField}`
+          })
+          .join(', ')
+      } else {
+        firstFields = `${this.table}.*`
+      }
+
+      if (joinedFields && joinedFields !== '*') {
+        secondFields = joinedFields
+          .split(',')
+          .map((field) => {
+            const newField = field.trim()
+            return `${this.joinedTabel}.${newField} AS ${this.joinedTabel}_${newField}`
+          })
+          .join(', ')
+      } else {
+        firstFields = `${this.joinedTabel}.*`
+      }
 
       this.clausesMap.set('select', `${firstFields}, ${secondFields}`)
       return this
+    } else if (!this.isJoin && fields) {
+      this.clausesMap.set('select', fields)
     }
 
-    if (fields) this.clausesMap.set('select', fields)
     return this
   }
 
