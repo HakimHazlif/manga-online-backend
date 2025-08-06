@@ -454,6 +454,20 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     this.isOne = true
     return this
   }
+  async findByIdAndDelete(id: number | string, targetColumn: string = 'id') {
+    const data = await this.findById(id)
+
+    if (!data) throw new AppError(`No ${this.table} found with this ID`, 404)
+
+    this.values.push(id)
+
+    this.queryMethod = 'delete'
+    this.sqlQuery = `
+      DELETE FROM ${this.table} 
+      WHERE ${targetColumn || 'id'} = ?
+    `
+    return this
+  }
 
   private reset() {
     this.sqlQuery = ''
@@ -506,7 +520,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     }
   }
 
-  async exec(): Promise<T | T[] | null> {
+  async exec(): Promise<T | T[] | ResultSetHeader | null> {
     this.setQueryString()
 
     console.log({
@@ -544,6 +558,13 @@ class Query<T> implements PromiseLike<T | T[] | null> {
         if (updatedRow.affectedRows === 0) return null
 
         return await this.findById(this.values[this.values.length - 1] as Value)
+      } else if (this.queryMethod === 'delete') {
+        const [updatedRow] = await this.db.query<ResultSetHeader>(
+          this.sqlQuery,
+          this.values
+        )
+
+        return updatedRow
       } else {
         const [rows] = await this.db.query<RowDataPacket[]>(
           this.sqlQuery,
@@ -568,9 +589,11 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     }
   }
 
-  then<TResult1 = T | T[] | null, TResult2 = never>(
+  then<TResult1 = T | T[] | ResultSetHeader | null, TResult2 = never>(
     onFulfilled:
-      | ((value: T | T[] | null) => TResult1 | PromiseLike<TResult1>)
+      | ((
+          value: T | T[] | ResultSetHeader | null
+        ) => TResult1 | PromiseLike<TResult1>)
       | null,
     onRejected: (reason?: any) => TResult2 | PromiseLike<TResult2>
   ): Promise<TResult1 | TResult2> {

@@ -105,4 +105,4 @@ export const getSearchedManga = catchAsync(async (req, res, next) => {
 
 export const addManga = addOne(Manga, 'manga')
 export const updateManga = updateOne(Manga, 'manga')
-export const deleteManga = deleteOne('manga', 'manga', 'WHERE id = ?', false)
+export const deleteManga = deleteOne(Manga, 'manga')

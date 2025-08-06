@@ -12,4 +12,4 @@ export const getAllCategories = getAll({
 })
 export const createCategory = addOne(Category, 'category')
 export const updateCategory = updateOne(Category, 'category')
-export const deleteCategory = deleteOne('category', 'category', 'WHERE id = ?')
+export const deleteCategory = deleteOne(Category, 'category')

@@ -315,36 +315,33 @@ export const updateOne = (Model: Query<Models>, tableLabel: string) =>
   })
 
 export const deleteOne = (
-  table: TableName,
-  tableLabel: string,
-  whereClause: string = 'WHERE id = ?',
+  Model: Query<Models>,
+  table: string,
+  targetColumn: string = 'id',
   isMiddleware: boolean = false
 ) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const [result] = await pool.query<ResultSetHeader>(
-      `
-        DELETE FROM ${table}
-        ${whereClause};
-      `,
-      [id]
-    )
+    const data = (await Model.findByIdAndDelete(
+      id,
+      targetColumn
+    )) as ResultSetHeader
+
+    if (data.affectedRows === 0)
+      return next(new AppError(`${table} with id ${id} not found`, 404))
 
     if (isMiddleware) {
-      res.locals.message = `${result.affectedRows} rows from ${table} table`
+      res.locals.message = `${data.affectedRows} rows from ${table} table`
       return next()
     }
 
-    if (result.affectedRows === 0)
-      return next(new AppError(`${tableLabel} with id ${id} not found`, 404))
-
     const extraMessage = res.locals.message
-      ? `, and ${res.locals.message} belonging to the ${tableLabel} were also deleted`
+      ? `, and ${res.locals.message} with ${targetColumn} in ${table} were also deleted`
       : ''
 
     res.status(200).json({
       status: 'success',
-      message: `${tableLabel} with id ${id} was deleted successfully${extraMessage}.`
+      message: `${table} with id ${id} was deleted successfully${extraMessage}.`
     })
   })

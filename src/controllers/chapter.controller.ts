@@ -23,4 +23,4 @@ export const getTargetChapter = getOneToMany({
 })
 export const addChapter = addOne(Chapter, 'chapter', true)
 export const updateChapter = updateOne(Chapter, 'chapter')
-export const deleteChapter = deleteOne('chapter', 'chapter', 'WHERE id = ?')
+export const deleteChapter = deleteOne(Chapter, 'chapter')

@@ -14,10 +14,5 @@ export const getPage = getOne({
 export const addPages = addManyToOne(Page, Chapter, 'pages', 'chapter_id')
 export const addOnePage = addOne(Page, 'page')
 export const updateOnePage = updateOne(Page, 'page')
-export const deleteOnePage = deleteOne('page', 'page', 'WHERE id = ?')
-export const deleteChapterPages = deleteOne(
-  'page',
-  'page',
-  'WHERE chapter_id = ?',
-  true
-)
+export const deleteOnePage = deleteOne(Page, 'page')
+export const deleteChapterPages = deleteOne(Page, 'page', 'chapter_id', true)
