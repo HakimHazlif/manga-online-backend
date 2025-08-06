@@ -297,26 +297,19 @@ export const addManyToOne = (
     })
   })
 
-export const updateOne = (table: TableName, tableLabel: string) =>
+export const updateOne = (Model: Query<Models>, tableLabel: string) =>
   catchAsync(async (req, res, next) => {
     const { id } = req.params
+    const updatedData = req.sanitizedBody ?? {}
 
-    const keys = req.fieldsQuery
-    const values = req?.valuesQuery ?? []
+    const data = await Model.findByIdAndUpdate(id, updatedData)
 
-    const [result] = await pool.query<ResultSetHeader>(
-      `
-        UPDATE ${table} 
-        SET ${keys}
-        WHERE id = ?;
-      `,
-      [...values, id]
-    )
-    if (result.affectedRows === 0)
+    if (!data)
       return next(new AppError(`No ${tableLabel} found with this ID`, 404))
 
     res.status(200).json({
       status: 'success',
+      data,
       message: `The ${tableLabel} has been updated successfully`
     })
   })

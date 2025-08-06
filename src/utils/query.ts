@@ -4,7 +4,7 @@ import {
   ResultSetHeader,
   RowDataPacket
 } from 'mysql2/promise'
-import { Filter, InsertBody, Operator, Value } from '../types/filter.type'
+import { Filter, Operator, RequestBody, Value } from '../types/filter.type'
 import { getOffsetByPageParam } from '../utils/helperFuns'
 import AppError from './appError'
 
@@ -23,7 +23,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
   queryMethod = ''
   sqlQuery = ''
   queryStrings: Filter = {}
-  // orQueryStrings: Filter[] = []
+  id: number | string | null = null
   clausesMap = new Map([
     ['select', '*'],
     ['where', ''],
@@ -352,7 +352,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     return this
   }
 
-  findById(id: number) {
+  findById(id: number | string) {
     this.queryMethod = 'findById'
     const whereClause = this.isJoin
       ? `WHERE ${this.table}.id = ?`
@@ -399,7 +399,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     return this
   }
 
-  create(body: InsertBody) {
+  create(body: RequestBody) {
     const keys = Object.keys(body)
     this.values = Object.values(body)
 
@@ -413,7 +413,7 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     return this
   }
 
-  createMany(body: InsertBody[]) {
+  createMany(body: RequestBody[]) {
     const keys = Object.keys(body[0])
     const placeholders: string[] = []
     this.values = []
@@ -432,6 +432,26 @@ class Query<T> implements PromiseLike<T | T[] | null> {
     this.howManyCreated = body.length
     this.queryMethod = 'create'
     this.isOne = false
+    return this
+  }
+
+  async findByIdAndUpdate(id: number | string, body: RequestBody) {
+    const data = await this.findById(id)
+
+    if (!data) throw new AppError(`No ${this.table} found with this ID`, 404)
+
+    const keys = Object.keys(body).map((key) => `${key} = ?`)
+    this.values = Object.values(body)
+    this.values.push(id)
+
+    this.queryMethod = 'update'
+    this.sqlQuery = `
+      UPDATE ${this.table} 
+      SET ${keys.join(', ')}
+      WHERE id = ?
+    `
+
+    this.isOne = true
     return this
   }
 
@@ -515,6 +535,15 @@ class Query<T> implements PromiseLike<T | T[] | null> {
 
           return await this.findAll({ id: { in: insertIds } })
         }
+      } else if (this.queryMethod === 'update') {
+        const [updatedRow] = await this.db.query<ResultSetHeader>(
+          this.sqlQuery,
+          this.values
+        )
+
+        if (updatedRow.affectedRows === 0) return null
+
+        return await this.findById(this.values[this.values.length - 1] as Value)
       } else {
         const [rows] = await this.db.query<RowDataPacket[]>(
           this.sqlQuery,

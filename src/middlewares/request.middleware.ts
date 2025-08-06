@@ -1,4 +1,4 @@
-import { InsertBody } from '../types/filter.type'
+import { RequestBody } from '../types/filter.type'
 import AppError from '../utils/appError'
 import catchAsync from '../utils/catchAsync'
 
@@ -100,7 +100,7 @@ export const sanitizeBodyFields = (
 
     req.valuesQuery = Object.values(fields) || []
 
-    req.sanitizedBody = fields as InsertBody
+    req.sanitizedBody = fields as RequestBody
 
     next()
   })

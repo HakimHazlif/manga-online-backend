@@ -19,7 +19,7 @@ export type Filter = {
       }
 }
 
-export type InsertBody = {
+export type RequestBody = {
   [field: string]: Value
 }
 

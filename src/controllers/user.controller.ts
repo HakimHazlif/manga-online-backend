@@ -15,5 +15,5 @@ export const getUser = getOne({
     'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
 })
 
-export const updateUser = updateOne('users', 'user')
+export const updateUser = updateOne(User, 'user')
 export const deleteUser = deleteOne('users', 'user', 'WHERE id = ?')

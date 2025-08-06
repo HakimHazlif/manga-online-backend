@@ -22,5 +22,5 @@ export const getTargetChapter = getOneToMany({
   joinedCols: 'id, image, slug,created_at, updated_at'
 })
 export const addChapter = addOne(Chapter, 'chapter', true)
-export const updateChapter = updateOne('chapter', 'chapter')
+export const updateChapter = updateOne(Chapter, 'chapter')
 export const deleteChapter = deleteOne('chapter', 'chapter', 'WHERE id = ?')
