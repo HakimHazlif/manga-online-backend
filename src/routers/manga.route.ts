@@ -18,6 +18,7 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { createReview } from '../controllers/reviews.controller'
 
 const router = express.Router()
 
@@ -62,5 +63,9 @@ router
     validRequiredParams(),
     deleteManga
   )
+
+router
+  .route('/:id/reviews')
+  .post(authProtect, restrictTo('add_comment'), createReview)
 
 export default router

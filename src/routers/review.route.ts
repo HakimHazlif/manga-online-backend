@@ -1,16 +1,14 @@
 import express from 'express'
 import { authProtect, restrictTo } from '../middlewares/protect.middleware'
 import {
-  createComment,
-  getReviewCommments
+  createComment
+  // getReviewCommments
 } from '../controllers/comment.controller'
-import { validRequiredParams } from '../middlewares/request.middleware'
+import commentRouter from './comment.route'
 
 const router = express.Router()
 
-router
-  .route('/:id/comments')
-  .get(validRequiredParams(), getReviewCommments)
-  .post(authProtect, restrictTo('add_comment'), createComment)
+router.use('/:id/comments', commentRouter)
+// .get(validRequiredParams(), getReviewCommments)
 
 export default router

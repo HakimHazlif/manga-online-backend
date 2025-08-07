@@ -13,12 +13,6 @@ import {
 } from '../middlewares/request.middleware'
 import { authProtect, restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
-import {
-  createChapterReview,
-  getChapterReviews
-} from '../controllers/reviews.controller'
-import { createComment } from '../controllers/comment.controller'
-import { CommentableTypes } from '../models/comment.model'
 
 const router = express.Router()
 

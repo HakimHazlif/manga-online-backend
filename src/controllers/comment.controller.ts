@@ -54,12 +54,10 @@ export const createComment = catchAsync(async (req, res, next) => {
   const commentId = req.params.commentId
   const { content, has_spoiler } = req.body
 
-  console.log(req.body)
-
   const data: RequestBody = {
     content,
-    has_spoiler,
-    commentable_type: type === 'chapters' ? 'chapter' : type,
+    has_spoiler: has_spoiler ?? 0,
+    commentable_type: type,
     user_id
   }
   if (commentId) data.parent_id = Number(commentId)
