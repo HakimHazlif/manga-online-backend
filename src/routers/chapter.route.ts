@@ -12,10 +12,13 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import commentRouter from './comment.route'
 import {
   createChapterReview,
   getChapterReviews
 } from '../controllers/reviews.controller'
+import { createComment } from '../controllers/comment.controller'
+import { CommentableTypes } from '../models/comment.model'
 
 const router = express.Router()
 
@@ -29,11 +32,6 @@ router
     addChapter,
     addPages
   )
-
-router
-  .route('/:id/reviews')
-  .get(validRequiredParams(), getChapterReviews)
-  .post(authProtect, restrictTo('add_comment'), createChapterReview)
 
 router
   .route('/:id')
@@ -52,5 +50,16 @@ router
     deleteChapterPages,
     deleteChapter
   )
+
+// router
+// .route('/:id/reviews')
+// .get(validRequiredParams(), getChapterReviews)
+// .post(
+//   authProtect,
+//   restrictTo('add_comment'),
+//   createComment(CommentableTypes.chapter)
+// )
+
+router.use('/:id/comments', commentRouter)
 
 export default router
