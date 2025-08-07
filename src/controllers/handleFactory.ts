@@ -5,12 +5,8 @@ import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
 import { TableName } from '../types/table.types'
 import Query from '../utils/query'
-import { UserType } from '../models/user.model'
 import { Filter, Value } from '../types/filter.type'
-import { MangaType } from '../models/manga.model'
 import { Models } from '../types/models.types'
-import { table } from 'console'
-import { AuthorMangaType } from '../models/authorManga.model'
 
 export const getAll = ({
   Model,
