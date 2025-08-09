@@ -2,45 +2,50 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import pool from '../database'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
-import Comment from '../models/comment.model'
+import Comment, { CommentableTypes } from '../models/comment.model'
 import { RequestBody } from '../types/filter.type'
 
-export const getCommments = catchAsync(async (req, res, next) => {
-  const { id } = req.params
-  const type = req.originalUrl.split('/')[3]
+// export const getReviewCommments = catchAsync(async (req, res, next) => {
+//   const { id } = req.params
 
-  const [comments] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT
-        comments.*,
-        users.id AS user_id,
-        users.username AS user_username,
-        users.avatar AS user_avatar
-      FROM comments
-      JOIN users ON users.id = comments.user_id
-      WHERE commentable_id = ? AND commentable_type = ?
-      LIMIT 10 OFFSET 0
-    `,
-    [id, type]
-  )
+//   const [comments] = await pool.query<RowDataPacket[]>(
+//     `
+//       SELECT
+//         comments.id,
+//         comments.comment,
+//         comments.likes,
+//         comments.has_spoiler,
+//         comments.review_id,
+//         comments.created_at,
+//         comments.updated_at,
+//         users.id AS user_id,
+//         users.username,
+//         users.avatar
+//       FROM comments
+//       JOIN users ON comments.user_id = users.id
+//       WHERE review_id = ?
+//       LIMIT 10 OFFSET 0
+//     `,
+//     [id]
+//   )
 
-  if (!comments || (Array.isArray(comments) && comments.length === 0))
-    return next(new AppError(`لا يوجد تعليقات خاصة بالفصل ${id}`, 404))
+//   if (!comments || (Array.isArray(comments) && comments.length === 0))
+//     return next(new AppError(`لا يوجد تعليقات خاصة بالفصل ${id}`, 404))
 
-  const modifiedComments = comments.map((el) => ({
-    ...el,
-    user: {
-      id: el.user_id,
-      username: el.user_username,
-      avatar: el.user_avatar
-    }
-  }))
+//   // const modifiedComments = comments.map((el) => ({
+//   //   ...el,
+//   //   user: {
+//   //     id: el.user_id,
+//   //     username: el.username,
+//   //     avatar: el.avatar
+//   //   }
+//   // })) as Comment[]
 
-  res.status(200).json({
-    status: 'success',
-    data: modifiedComments
-  })
-})
+//   res.status(200).json({
+//     status: 'success',
+//     data: modifiedComments
+//   })
+// })
 
 export const createComment = catchAsync(async (req, res, next) => {
   const type = req.originalUrl.split('/')[3]

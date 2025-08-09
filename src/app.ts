@@ -1,5 +1,4 @@
 import express, { NextFunction, Request, Response } from 'express'
-import 'reflect-metadata'
 import mangaRouter from './routers/manga.route'
 import chapterRouter from './routers/chapter.route'
 import pageRouter from './routers/page.route'
