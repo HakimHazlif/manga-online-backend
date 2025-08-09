@@ -12,26 +12,81 @@ import 'dotenv/config'
 import Email from '../utils/email'
 import { signToken, verifyToken } from '../utils/token'
 import User from '../models/user.model'
+import { UserService } from '../services/user.service'
+import { CreateUserDto } from '../dtos/user/create-user.dto'
+import { UserResponseDto } from '../dtos/user/user-response.dto'
 
-const createSendToken = (user: UserType, codeStatus: number, res: Response) => {
-  const accessToken = signToken(user, false)
-  const refreshToken = signToken(user, true)
+export class UserContoller {
+  private userService = new UserService()
 
-  res.cookie('jwt', refreshToken, {
-    httpOnly: true,
-    maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
+  singup = catchAsync(async (req, res, next) => {
+    const createUserDto: CreateUserDto = req.body
+    const user = await this.userService.createUser(createUserDto)
+    console.log(user)
+
+    this.createSendToken(user, 201, res)
   })
 
-  res.status(codeStatus).json({
-    status: 'success',
-    accessToken,
-    refreshToken:
-      process.env.NODE_ENV === 'production' ? undefined : refreshToken,
-    data: {
-      user
-    }
-  })
+  createSendToken(user: UserResponseDto, codeStatus: number, res: Response) {
+    const accessToken = this.signToken(user, false)
+    const refreshToken = this.signToken(user, true)
+
+    res.cookie('jwt', refreshToken, {
+      httpOnly: true,
+      maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
+    })
+
+    res.status(codeStatus).json({
+      status: 'success',
+      accessToken,
+      refreshToken:
+        process.env.NODE_ENV === 'production' ? undefined : refreshToken,
+      data: {
+        user
+      }
+    })
+  }
+
+  signToken(user: UserResponseDto, isRefresh: boolean) {
+    const secret = isRefresh
+      ? (process.env.JWT_REFRESH_SECRET as string)
+      : (process.env.JWT_ACCESS_SECRET as string)
+
+    const expiresIn = isRefresh
+      ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
+      : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
+
+    const unit = isRefresh ? 'd' : 'm'
+
+    return jwt.sign(
+      { id: user.id, username: user.username, email: user.email },
+      secret,
+      {
+        expiresIn: `${expiresIn}${unit}`
+      }
+    )
+  }
 }
+
+// const createSendToken = (user: UserType, codeStatus: number, res: Response) => {
+//   const accessToken = signToken(user, false)
+//   const refreshToken = signToken(user, true)
+
+//   res.cookie('jwt', refreshToken, {
+//     httpOnly: true,
+//     maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
+//   })
+
+//   res.status(codeStatus).json({
+//     status: 'success',
+//     accessToken,
+//     refreshToken:
+//       process.env.NODE_ENV === 'production' ? undefined : refreshToken,
+//     data: {
+//       user
+//     }
+//   })
+// }
 
 export const refreshAccessToken = catchAsync(async (req, res, next) => {
   const user = req.user as UserType // from authProtect middleware
@@ -46,32 +101,32 @@ export const refreshAccessToken = catchAsync(async (req, res, next) => {
   })
 })
 
-export const signup = catchAsync(async (req, res, next) => {
-  const { username, email, password, role } = req.body
+// export const signup = catchAsync(async (req, res, next) => {
+//   const { username, email, password, role } = req.body
 
-  if (!password || !username || !email)
-    return next(
-      new AppError(
-        'أحد الحقول المطلوبة مفقود: الاسم المستخدم، البريد الالكتروني، كلمة المرور',
-        400
-      )
-    )
+//   if (!password || !username || !email)
+//     return next(
+//       new AppError(
+//         'أحد الحقول المطلوبة مفقود: الاسم المستخدم، البريد الالكتروني، كلمة المرور',
+//         400
+//       )
+//     )
 
-  const hashedPassword = await bcrypt.hash(password, 12)
-  const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
+//   const hashedPassword = await bcrypt.hash(password, 12)
+//   const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
 
-  const newUser = (await User.create({
-    username,
-    email,
-    password: hashedPassword,
-    role_id: safeRole
-  }).select('id, username, email')) as UserType | null
+//   const newUser = (await User.create({
+//     username,
+//     email,
+//     password: hashedPassword,
+//     role_id: safeRole
+//   }).select('id, username, email')) as UserType | null
 
-  if (!newUser)
-    return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
+//   if (!newUser)
+//     return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
 
-  createSendToken(newUser, 200, res)
-})
+//   createSendToken(newUser, 200, res)
+// })
 
 export const confirmSignupToken = catchAsync(async (req, res, next) => {
   const { token } = req.params
@@ -107,7 +162,7 @@ export const confirmSignupToken = catchAsync(async (req, res, next) => {
     [1, user.id]
   )
 
-  createSendToken(user, 200, res)
+  // createSendToken(user, 200, res)
 })
 
 export const login = catchAsync(async (req, res, next) => {
@@ -142,7 +197,7 @@ export const login = catchAsync(async (req, res, next) => {
 
   user.password = undefined
 
-  createSendToken(user, 200, res)
+  // createSendToken(user, 200, res)
 })
 
 export const logout = (req: RequestHttp, res: Response) => {
@@ -244,7 +299,7 @@ export const resetPassword = catchAsync(async (req, res, next) => {
     [hashedPassword, undefined, undefined, user.id]
   )
 
-  createSendToken(user, 200, res)
+  // createSendToken(user, 200, res)
 })
 
 export const updatePassword = catchAsync(async (req, res, next) => {
@@ -289,5 +344,5 @@ export const updatePassword = catchAsync(async (req, res, next) => {
 
   user.password = undefined
 
-  createSendToken(user, 200, res)
+  // createSendToken(user, 200, res)
 })
