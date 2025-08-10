@@ -2,13 +2,14 @@ import nodemailer from 'nodemailer'
 import pug from 'pug'
 import { htmlToText } from 'html-to-text'
 import { UserType } from '../types/user.types'
+import { UserResponseDto } from '../dtos/user/user-response.dto'
 
 class Email {
   to: string
   firstName: string
   url: string
   from: string
-  constructor(user: UserType, url: string) {
+  constructor(user: UserResponseDto, url: string) {
     this.to = user.email
     this.firstName = user.username.split(' ')[0]
     this.url = url

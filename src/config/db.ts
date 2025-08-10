@@ -1,6 +1,5 @@
 import { DataSource } from 'typeorm'
 import 'dotenv/config'
-import { User } from '../entities/user.entity'
 
 const AppDataSource = new DataSource({
   type: 'mysql',
@@ -10,7 +9,8 @@ const AppDataSource = new DataSource({
   password: process.env.MYSQL_PASSWORD,
   database: process.env.MYSQL_DATABASE,
   synchronize: process.env.NODE_ENV === 'development',
-  entities: [User]
+  logging: false,
+  entities: [__dirname + '/entities/*.{ts}']
 })
 
 export default AppDataSource

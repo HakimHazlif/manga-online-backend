@@ -1,0 +1,81 @@
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn
+} from 'typeorm'
+import { CommentLikes } from './commentLikes.entity'
+import { CommentReactions } from './commentReactions.entity'
+import { Users } from './users.entity'
+
+@Index('fk_comment_user', ['userId'], {})
+@Entity('comments', { schema: 'manga_online' })
+export class Comments {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  id: number
+
+  @Column('longtext', { name: 'content' })
+  content: string
+
+  @Column('enum', {
+    name: 'commentable_type',
+    enum: ['reviews', 'chapters', 'posts'],
+    default: () => "'reviews'"
+  })
+  commentableType: 'reviews' | 'chapters' | 'posts'
+
+  @Column('int', { name: 'commentable_id', nullable: true, unsigned: true })
+  commentableId: number | null
+
+  @Column('int', { name: 'parent_id', nullable: true, unsigned: true })
+  parentId: number | null
+
+  @Column('tinyint', {
+    name: 'has_spoiler',
+    nullable: true,
+    width: 1,
+    default: () => "'0'"
+  })
+  hasSpoiler: boolean | null
+
+  @Column('enum', {
+    name: 'status',
+    enum: ['active', 'deleted', 'hidden'],
+    default: () => "'active'"
+  })
+  status: 'active' | 'deleted' | 'hidden'
+
+  @Column('int', { name: 'user_id', unsigned: true })
+  userId: number
+
+  @Column('timestamp', {
+    name: 'created_at',
+    default: () => 'CURRENT_TIMESTAMP'
+  })
+  createdAt: Date
+
+  @Column('timestamp', {
+    name: 'updated_at',
+    default: () => 'CURRENT_TIMESTAMP'
+  })
+  updatedAt: Date
+
+  @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.comment)
+  commentLikes: CommentLikes[]
+
+  @OneToMany(
+    () => CommentReactions,
+    (commentReactions) => commentReactions.comment
+  )
+  commentReactions: CommentReactions[]
+
+  @ManyToOne(() => Users, (users) => users.comments, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  user: Users
+}

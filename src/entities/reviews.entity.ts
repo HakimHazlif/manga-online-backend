@@ -1,0 +1,78 @@
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn
+} from 'typeorm'
+import { ReviewReactions } from './reviewReactions.entity'
+import { Manga } from './manga.entity'
+import { Users } from './users.entity'
+
+@Index('fk_review_user', ['userId'], {})
+@Index('fk_review_manga', ['mangaId'], {})
+@Entity('reviews', { schema: 'manga_online' })
+export class Reviews {
+  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  id: number
+
+  @Column('longtext', { name: 'review', nullable: true })
+  review: string | null
+
+  @Column('tinyint', { name: 'rating', nullable: true, width: 1 })
+  rating: boolean | null
+
+  @Column('tinyint', {
+    name: 'has_spoiler',
+    nullable: true,
+    width: 1,
+    default: () => "'0'"
+  })
+  hasSpoiler: boolean | null
+
+  @Column('enum', {
+    name: 'status',
+    enum: ['active', 'deleted', 'hidden'],
+    default: () => "'active'"
+  })
+  status: 'active' | 'deleted' | 'hidden'
+
+  @Column('int', { name: 'user_id', unsigned: true })
+  userId: number
+
+  @Column('int', { name: 'manga_id', unsigned: true })
+  mangaId: number
+
+  @Column('timestamp', {
+    name: 'created_at',
+    nullable: true,
+    default: () => 'CURRENT_TIMESTAMP'
+  })
+  createdAt: Date | null
+
+  @Column('timestamp', {
+    name: 'updated_at',
+    nullable: true,
+    default: () => 'CURRENT_TIMESTAMP'
+  })
+  updatedAt: Date | null
+
+  @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.review)
+  reviewReactions: ReviewReactions[]
+
+  @ManyToOne(() => Manga, (manga) => manga.reviews, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  manga: Manga
+
+  @ManyToOne(() => Users, (users) => users.reviews, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  user: Users
+}

@@ -22,9 +22,36 @@ export class UserContoller {
   singup = catchAsync(async (req, res, next) => {
     const createUserDto: CreateUserDto = req.body
     const user = await this.userService.createUser(createUserDto)
-    console.log(user)
 
-    this.createSendToken(user, 201, res)
+    const token = this.signToken(user, false)
+    const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
+
+    await new Email(user, url).sendConfirmSignup()
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Check your email to confirm your account'
+    })
+    // this.createSendToken(user, 201, res)
+  })
+
+  confirmSignupToken = catchAsync(async (req, res, next) => {
+    const { token } = req.params
+
+    const decode = jwt.verify(
+      token,
+      process.env.JWT_ACCESS_SECRET as string
+    ) as JwtPayload
+
+    const user = await this.userService.findUserById(decode.id)
+
+    if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
+
+    const verifiedUser = await this.userService.updateUser(user, {
+      is_verified: 1
+    })
+
+    this.createSendToken(verifiedUser, 200, res)
   })
 
   createSendToken(user: UserResponseDto, codeStatus: number, res: Response) {
@@ -128,42 +155,42 @@ export const refreshAccessToken = catchAsync(async (req, res, next) => {
 //   createSendToken(newUser, 200, res)
 // })
 
-export const confirmSignupToken = catchAsync(async (req, res, next) => {
-  const { token } = req.params
+// export const confirmSignupToken = catchAsync(async (req, res, next) => {
+//   const { token } = req.params
 
-  const decode = jwt.verify(
-    token,
-    process.env.JWT_ACCESS_SECRET as string
-  ) as JwtPayload
+//   const decode = jwt.verify(
+//     token,
+//     process.env.JWT_ACCESS_SECRET as string
+//   ) as JwtPayload
 
-  const [userResult] = await pool.query<RowDataPacket[]>(
-    `
-        SELECT id, username, email, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
-        WHERE id = ?
-      `,
-    [decode.id]
-  )
+//   const [userResult] = await pool.query<RowDataPacket[]>(
+//     `
+//         SELECT id, username, email, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
+//         WHERE id = ?
+//       `,
+//     [decode.id]
+//   )
 
-  if (
-    !userResult ||
-    (Array.isArray(userResult) && userResult.length === 0) ||
-    !userResult[0]
-  )
-    return next(new AppError('لم يعثر على المستخدم', 404))
+//   if (
+//     !userResult ||
+//     (Array.isArray(userResult) && userResult.length === 0) ||
+//     !userResult[0]
+//   )
+//     return next(new AppError('لم يعثر على المستخدم', 404))
 
-  const user = userResult[0] as UserType
+//   const user = userResult[0] as UserType
 
-  await pool.query(
-    `
-      UPDATE users
-      SET is_verified = ?
-      WHERE id = ?
-      `,
-    [1, user.id]
-  )
+//   await pool.query(
+//     `
+//       UPDATE users
+//       SET is_verified = ?
+//       WHERE id = ?
+//       `,
+//     [1, user.id]
+//   )
 
-  // createSendToken(user, 200, res)
-})
+//   // createSendToken(user, 200, res)
+// })
 
 export const login = catchAsync(async (req, res, next) => {
   const { email, password } = req.body
@@ -247,7 +274,7 @@ export const forgetPassword = catchAsync(async (req, res, next) => {
   try {
     const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${resetToken}`
 
-    await new Email(user, resetURL).sendPasswordReset()
+    // await new Email(user, resetURL).sendPasswordReset()
 
     res.status(200).json({
       status: 'success',

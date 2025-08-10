@@ -1,6 +1,5 @@
 import express from 'express'
 import {
-  confirmSignupToken,
   forgetPassword,
   login,
   logout,
@@ -18,7 +17,7 @@ router.post('/login', login)
 router.get('/logout', logout)
 
 router.post('/signup', userController.singup)
-router.patch('/confirm-signup/:token', confirmSignupToken)
+router.patch('/confirm-signup/:token', userController.confirmSignupToken)
 
 router.post('/forget-password', forgetPassword)
 router.patch('/reset-password/:token', resetPassword)

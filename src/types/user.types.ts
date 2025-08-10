@@ -1,3 +1,13 @@
+export enum Theme {
+  dark = 'dark',
+  light = 'light'
+}
+
+export enum UserStatus {
+  active = 'active',
+  unactive = 'inactive'
+}
+
 export type UserType = {
   id: number
   username: string

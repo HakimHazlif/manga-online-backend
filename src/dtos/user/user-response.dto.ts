@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsDateString,
   IsEmail,
   IsEnum,
@@ -7,7 +8,8 @@ import {
   IsOptional,
   IsString
 } from 'class-validator'
-import { Theme, User } from '../../entities/user.entity'
+import { Users } from '../../entities/users.entity'
+import { Theme } from '../../types/user.types'
 
 export class UserResponseDto {
   @IsNumber()
@@ -23,30 +25,30 @@ export class UserResponseDto {
   email: string
 
   @IsOptional()
-  bio: string
+  bio: string | null
 
   @IsOptional()
-  avatar: string
+  avatar: string | null
 
   @IsEnum(Theme)
   theme: Theme
 
-  @IsNumber()
-  notify: number
+  @IsBoolean()
+  notify: boolean | null
 
   @IsNumber()
-  role_id: number
+  roleId: number | null
 
   @IsDateString()
-  created_at: Date
+  createdAt: Date
 
   @IsDateString()
-  updated_at: Date
+  updatedAt: Date
 
   @IsDateString()
-  last_login: Date
+  lastLogin: Date | null
 
-  constructor(user: User) {
+  constructor(user: Users) {
     this.id = user.id
     this.username = user.username
     this.email = user.email
@@ -54,9 +56,9 @@ export class UserResponseDto {
     this.avatar = user.avatar
     this.theme = user.theme
     this.notify = user.notify
-    this.role_id = user.role_id
-    this.created_at = user.created_at
-    this.updated_at = user.updated_at
-    this.last_login = user.last_login
+    this.roleId = user.roleId
+    this.createdAt = user.createdAt
+    this.updatedAt = user.updatedAt
+    this.lastLogin = user.lastLogin
   }
 }

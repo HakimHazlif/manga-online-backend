@@ -1,17 +1,18 @@
 import bcrypt from 'bcrypt'
 import AppDataSource from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { User } from '../entities/user.entity'
+import { Users } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
+import { UpdateUserDto } from '../dtos/user/update-user.dto'
+import { UserStatus } from '../types/user.types'
 
 export class UserService {
-  private userRepository = AppDataSource.getRepository(User)
+  private userRepository = AppDataSource.getRepository(Users)
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
       where: { email: createUserDto.email }
     })
-    console.log(existingUser)
 
     if (existingUser) {
       throw new Error('المستخدم موجود مسبقا')
@@ -26,5 +27,26 @@ export class UserService {
     const savedUser = await this.userRepository.save(user)
 
     return new UserResponseDto(savedUser)
+  }
+
+  async findUserById(id: number): Promise<UserResponseDto | null> {
+    const user = await this.userRepository.findOne({
+      where: { id, status: UserStatus.active }
+    })
+
+    if (!user) {
+      return null
+    }
+
+    return new UserResponseDto(user)
+  }
+
+  async updateUser(
+    user: UserResponseDto,
+    updatedUserDto: UpdateUserDto
+  ): Promise<UserResponseDto> {
+    Object.assign(user, updatedUserDto)
+    const updatedUser = await this.userRepository.save(user)
+    return new UserResponseDto(updatedUser)
   }
 }
