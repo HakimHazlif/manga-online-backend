@@ -17,7 +17,7 @@ export class UpdateUserDto {
   email?: string
 
   @IsNumber()
-  is_verified?: number
+  isVerified?: number
 
   @IsString()
   bio?: string

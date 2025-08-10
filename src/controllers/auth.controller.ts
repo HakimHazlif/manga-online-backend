@@ -1,17 +1,16 @@
 import bcrypt from 'bcrypt'
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
-import { NextFunction, Response } from 'express'
+import { Response } from 'express'
 import RequestHttp from '../types/request.types'
 import AppError from '../utils/appError'
 import catchAsync from '../utils/catchAsync'
 import pool from '../database'
-import { ResultSetHeader, RowDataPacket } from 'mysql2'
+import { RowDataPacket } from 'mysql2'
 import { UserType } from '../types/user.types'
 import 'dotenv/config'
 import Email from '../utils/email'
-import { signToken, verifyToken } from '../utils/token'
-import User from '../models/user.model'
+import { signToken } from '../utils/token'
 import { UserService } from '../services/user.service'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
@@ -48,7 +47,7 @@ export class UserContoller {
     if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
 
     const verifiedUser = await this.userService.updateUser(user, {
-      is_verified: 1
+      isVerified: 1
     })
 
     this.createSendToken(verifiedUser, 200, res)
