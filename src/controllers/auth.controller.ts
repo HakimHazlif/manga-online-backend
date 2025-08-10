@@ -53,7 +53,44 @@ export class UserContoller {
     this.createSendToken(verifiedUser, 200, res)
   })
 
-  createSendToken(user: UserResponseDto, codeStatus: number, res: Response) {
+  login = catchAsync(async (req, res, next) => {
+    const { email, password } = req.body
+
+    if (!email || !password) {
+      return next(
+        new AppError(
+          'أحد الحقول المطلوبة مفقود: البريد الالكتروني أو كلمة المرور',
+          400
+        )
+      )
+    }
+
+    const user = await this.userService.validateLogin(email, password)
+
+    if (!user)
+      return next(
+        new AppError(
+          'بيانات اعتماد غير صالحة. رجاء أدخل بريد الكتروني وكلمة مرور صالحة',
+          401
+        )
+      )
+
+    this.createSendToken(user, 200, res)
+  })
+
+  logout = (req: RequestHttp, res: Response) => {
+    res.cookie('jwt', 'loggedout', {
+      expires: new Date(Date.now() + 10 + 1000),
+      httpOnly: true
+    })
+    res.status(200).json({ status: 'success', message: 'تسجيل الخروج نجح' })
+  }
+
+  private createSendToken(
+    user: UserResponseDto,
+    codeStatus: number,
+    res: Response
+  ) {
     const accessToken = this.signToken(user, false)
     const refreshToken = this.signToken(user, true)
 
@@ -73,7 +110,7 @@ export class UserContoller {
     })
   }
 
-  signToken(user: UserResponseDto, isRefresh: boolean) {
+  private signToken(user: UserResponseDto, isRefresh: boolean) {
     const secret = isRefresh
       ? (process.env.JWT_REFRESH_SECRET as string)
       : (process.env.JWT_ACCESS_SECRET as string)
@@ -125,105 +162,6 @@ export const refreshAccessToken = catchAsync(async (req, res, next) => {
     },
     accessToken
   })
-})
-
-// export const signup = catchAsync(async (req, res, next) => {
-//   const { username, email, password, role } = req.body
-
-//   if (!password || !username || !email)
-//     return next(
-//       new AppError(
-//         'أحد الحقول المطلوبة مفقود: الاسم المستخدم، البريد الالكتروني، كلمة المرور',
-//         400
-//       )
-//     )
-
-//   const hashedPassword = await bcrypt.hash(password, 12)
-//   const safeRole = !role ? 3 : role // remember to sanitize body from role.. That's for only create admin account with access token for owner
-
-//   const newUser = (await User.create({
-//     username,
-//     email,
-//     password: hashedPassword,
-//     role_id: safeRole
-//   }).select('id, username, email')) as UserType | null
-
-//   if (!newUser)
-//     return next(new AppError('فشل إنشاء حساب جديد. رجاء حاول مرة أخرى', 500))
-
-//   createSendToken(newUser, 200, res)
-// })
-
-// export const confirmSignupToken = catchAsync(async (req, res, next) => {
-//   const { token } = req.params
-
-//   const decode = jwt.verify(
-//     token,
-//     process.env.JWT_ACCESS_SECRET as string
-//   ) as JwtPayload
-
-//   const [userResult] = await pool.query<RowDataPacket[]>(
-//     `
-//         SELECT id, username, email, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
-//         WHERE id = ?
-//       `,
-//     [decode.id]
-//   )
-
-//   if (
-//     !userResult ||
-//     (Array.isArray(userResult) && userResult.length === 0) ||
-//     !userResult[0]
-//   )
-//     return next(new AppError('لم يعثر على المستخدم', 404))
-
-//   const user = userResult[0] as UserType
-
-//   await pool.query(
-//     `
-//       UPDATE users
-//       SET is_verified = ?
-//       WHERE id = ?
-//       `,
-//     [1, user.id]
-//   )
-
-//   // createSendToken(user, 200, res)
-// })
-
-export const login = catchAsync(async (req, res, next) => {
-  const { email, password } = req.body
-
-  if (!email || !password) {
-    return next(
-      new AppError(
-        'أحد الحقول المطلوبة مفقود: البريد الالكتروني أو كلمة المرور',
-        400
-      )
-    )
-  }
-
-  const [userRow] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email, password, bio, avatar, role_id, theme, created_at, updated_at, last_login FROM users
-      WHERE (email = ? OR username = ?) AND status = ? AND is_verified = ?;
-    `,
-    [email, email, 'active', 1]
-  )
-  const user = userRow[0] as UserType
-
-  if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
-
-  const correctPassword = user.password
-    ? await bcrypt.compare(password, user.password)
-    : false
-
-  if (!correctPassword)
-    return next(new AppError('بيانات اعتماد غير صالحة', 401))
-
-  user.password = undefined
-
-  // createSendToken(user, 200, res)
 })
 
 export const logout = (req: RequestHttp, res: Response) => {

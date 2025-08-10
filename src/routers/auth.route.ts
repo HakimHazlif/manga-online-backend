@@ -1,8 +1,6 @@
 import express from 'express'
 import {
   forgetPassword,
-  login,
-  logout,
   refreshAccessToken,
   resetPassword,
   updatePassword,
@@ -13,8 +11,8 @@ import { authProtect } from '../middlewares/protect.middleware'
 const router = express.Router()
 const userController = new UserContoller()
 
-router.post('/login', login)
-router.get('/logout', logout)
+router.post('/login', userController.login)
+router.get('/logout', userController.logout)
 
 router.post('/signup', userController.singup)
 router.patch('/confirm-signup/:token', userController.confirmSignupToken)
