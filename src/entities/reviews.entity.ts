@@ -10,12 +10,13 @@ import {
 import { ReviewReactions } from './reviewReactions.entity'
 import { Manga } from './manga.entity'
 import { Users } from './users.entity'
+import { CommentStatus } from '../types/review-comment.type'
 
 @Index('fk_review_user', ['userId'], {})
 @Index('fk_review_manga', ['mangaId'], {})
 @Entity('reviews', { schema: 'manga_online' })
 export class Reviews {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', { type: 'int', name: 'id', unsigned: true })
   id: number
 
   @Column('longtext', { name: 'review', nullable: true })
@@ -34,10 +35,10 @@ export class Reviews {
 
   @Column('enum', {
     name: 'status',
-    enum: ['active', 'deleted', 'hidden'],
-    default: () => "'active'"
+    enum: CommentStatus,
+    default: CommentStatus.active
   })
-  status: 'active' | 'deleted' | 'hidden'
+  status: CommentStatus
 
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
@@ -59,20 +60,20 @@ export class Reviews {
   })
   updatedAt: Date | null
 
-  @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.review)
-  reviewReactions: ReviewReactions[]
+  // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.review)
+  // reviewReactions: ReviewReactions[]
 
-  @ManyToOne(() => Manga, (manga) => manga.reviews, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
-  manga: Manga
+  // @ManyToOne(() => Manga, (manga) => manga.reviews, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  // manga: Manga
 
-  @ManyToOne(() => Users, (users) => users.reviews, {
-    onDelete: 'NO ACTION',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  user: Users
+  // @ManyToOne(() => Users, (users) => users.reviews, {
+  //   onDelete: 'NO ACTION',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  // user: Users
 }

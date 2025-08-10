@@ -15,7 +15,11 @@ import { Page } from './page.entity'
 @Index('fk_chapter_users', ['userId'], {})
 @Entity('chapter', { schema: 'manga_online' })
 export class Chapter {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'slug', nullable: true, length: 250 })
@@ -55,20 +59,20 @@ export class Chapter {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Manga, (manga) => manga.chapters, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
-  manga: Manga
+  // @ManyToOne(() => Manga, (manga) => manga.chapters, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  // manga: Manga
 
-  @ManyToOne(() => Users, (users) => users.chapters, {
-    onDelete: 'NO ACTION',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  user: Users
+  // @ManyToOne(() => Users, (users) => users.chapters, {
+  //   onDelete: 'NO ACTION',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  // user: Users
 
-  @OneToMany(() => Page, (page) => page.chapter)
-  pages: Page[]
+  // @OneToMany(() => Page, (page) => page.chapter)
+  // pages: Page[]
 }

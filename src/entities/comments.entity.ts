@@ -10,11 +10,16 @@ import {
 import { CommentLikes } from './commentLikes.entity'
 import { CommentReactions } from './commentReactions.entity'
 import { Users } from './users.entity'
+import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 
 @Index('fk_comment_user', ['userId'], {})
 @Entity('comments', { schema: 'manga_online' })
 export class Comments {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('longtext', { name: 'content' })
@@ -22,10 +27,10 @@ export class Comments {
 
   @Column('enum', {
     name: 'commentable_type',
-    enum: ['reviews', 'chapters', 'posts'],
-    default: () => "'reviews'"
+    enum: CommentableTypes,
+    default: CommentableTypes.reviews
   })
-  commentableType: 'reviews' | 'chapters' | 'posts'
+  commentableType: CommentableTypes
 
   @Column('int', { name: 'commentable_id', nullable: true, unsigned: true })
   commentableId: number | null
@@ -43,10 +48,10 @@ export class Comments {
 
   @Column('enum', {
     name: 'status',
-    enum: ['active', 'deleted', 'hidden'],
-    default: () => "'active'"
+    enum: CommentStatus,
+    default: CommentStatus.active
   })
-  status: 'active' | 'deleted' | 'hidden'
+  status: CommentStatus
 
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
@@ -63,19 +68,19 @@ export class Comments {
   })
   updatedAt: Date
 
-  @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.comment)
-  commentLikes: CommentLikes[]
+  // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.comment)
+  // commentLikes: CommentLikes[]
 
-  @OneToMany(
-    () => CommentReactions,
-    (commentReactions) => commentReactions.comment
-  )
-  commentReactions: CommentReactions[]
+  // @OneToMany(
+  //   () => CommentReactions,
+  //   (commentReactions) => commentReactions.comment
+  // )
+  // commentReactions: CommentReactions[]
 
-  @ManyToOne(() => Users, (users) => users.comments, {
-    onDelete: 'NO ACTION',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  user: Users
+  // @ManyToOne(() => Users, (users) => users.comments, {
+  //   onDelete: 'NO ACTION',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  // user: Users
 }

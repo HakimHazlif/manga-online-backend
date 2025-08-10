@@ -3,7 +3,11 @@ import { Manga } from './manga.entity'
 
 @Entity('comictype', { schema: 'manga_online' })
 export class Comictype {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'label', length: 250 })
@@ -21,6 +25,6 @@ export class Comictype {
   })
   updatedAt: Date
 
-  @OneToMany(() => Manga, (manga) => manga.type)
-  manga: Manga[]
+  // @OneToMany(() => Manga, (manga) => manga.type)
+  // manga: Manga[]
 }

@@ -13,7 +13,11 @@ import { Roles } from './roles.entity'
 @Index('fk_role_permission_role', ['roleId'], {})
 @Entity('permission_role', { schema: 'manga_online' })
 export class PermissionRole {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('int', { name: 'permission_id', unsigned: true })
@@ -22,17 +26,17 @@ export class PermissionRole {
   @Column('int', { name: 'role_id', unsigned: true })
   roleId: number
 
-  @ManyToOne(() => Permissions, (permissions) => permissions.permissionRoles, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'permission_id', referencedColumnName: 'id' }])
-  permission: Permissions
+  // @ManyToOne(() => Permissions, (permissions) => permissions.permissionRoles, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'permission_id', referencedColumnName: 'id' }])
+  // permission: Permissions
 
-  @ManyToOne(() => Roles, (roles) => roles.permissionRoles, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'role_id', referencedColumnName: 'id' }])
-  role: Roles
+  // @ManyToOne(() => Roles, (roles) => roles.permissionRoles, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'role_id', referencedColumnName: 'id' }])
+  // role: Roles
 }

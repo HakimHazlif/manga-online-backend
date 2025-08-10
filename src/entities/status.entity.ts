@@ -3,7 +3,7 @@ import { Manga } from './manga.entity'
 
 @Entity('status', { schema: 'manga_online' })
 export class Status {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id' })
+  @PrimaryGeneratedColumn('increment', { type: 'int', name: 'id' })
   id: number
 
   @Column('varchar', { name: 'label', length: 250 })
@@ -21,6 +21,6 @@ export class Status {
   })
   updatedAt: Date
 
-  @OneToMany(() => Manga, (manga) => manga.status)
-  manga: Manga[]
+  // @OneToMany(() => Manga, (manga) => manga.status)
+  // manga: Manga[]
 }

@@ -11,7 +11,11 @@ import { Chapter } from './chapter.entity'
 @Index('fk_page_chapter', ['chapterId'], {})
 @Entity('page', { schema: 'manga_online' })
 export class Page {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'image', nullable: true, length: 250 })
@@ -38,10 +42,10 @@ export class Page {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Chapter, (chapter) => chapter.pages, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'chapter_id', referencedColumnName: 'id' }])
-  chapter: Chapter
+  // @ManyToOne(() => Chapter, (chapter) => chapter.pages, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'chapter_id', referencedColumnName: 'id' }])
+  // chapter: Chapter
 }

@@ -24,6 +24,6 @@ export class Tag {
   })
   updatedAt: Date
 
-  @ManyToMany(() => Manga, (manga) => manga.tags)
-  manga: Manga[]
+  // @ManyToMany(() => Manga, (manga) => manga.tags)
+  // manga: Manga[]
 }

@@ -8,12 +8,17 @@ import {
 } from 'typeorm'
 import { Comments } from './comments.entity'
 import { Users } from './users.entity'
+import { ReactionTypes } from '../types/review-comment.type'
 
 @Index('fk_user_comment_reaction', ['userId'], {})
 @Index('fk_comment_reaction', ['commentId'], {})
 @Entity('comment_reactions', { schema: 'manga_online' })
 export class CommentReactions {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('int', { name: 'user_id', unsigned: true })
@@ -24,11 +29,10 @@ export class CommentReactions {
 
   @Column('enum', {
     name: 'reaction_type',
-    nullable: true,
-    enum: ['like', 'love', 'haha', 'wow', 'sad', 'angry'],
-    default: () => "'like'"
+    enum: ReactionTypes,
+    default: ReactionTypes.like
   })
-  reactionType: 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry' | null
+  reactionType: ReactionTypes
 
   @Column('timestamp', {
     name: 'created_at',
@@ -42,17 +46,17 @@ export class CommentReactions {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Comments, (comments) => comments.commentReactions, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'comment_id', referencedColumnName: 'id' }])
-  comment: Comments
+  // @ManyToOne(() => Comments, (comments) => comments.commentReactions, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'comment_id', referencedColumnName: 'id' }])
+  // comment: Comments
 
-  @ManyToOne(() => Users, (users) => users.commentReactions, {
-    onDelete: 'NO ACTION',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  user: Users
+  // @ManyToOne(() => Users, (users) => users.commentReactions, {
+  //   onDelete: 'NO ACTION',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  // user: Users
 }

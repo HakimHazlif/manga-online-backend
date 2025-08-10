@@ -11,7 +11,11 @@ import { PermissionRole } from './permissionRole.entity'
 @Index('roles_slug_unique', ['slug'], { unique: true })
 @Entity('roles', { schema: 'manga_online' })
 export class Roles {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'name', unique: true, length: 255 })
@@ -32,6 +36,6 @@ export class Roles {
   })
   updatedAt: Date
 
-  @OneToMany(() => PermissionRole, (permissionRole) => permissionRole.role)
-  permissionRoles: PermissionRole[]
+  // @OneToMany(() => PermissionRole, (permissionRole) => permissionRole.role)
+  // permissionRoles: PermissionRole[]
 }

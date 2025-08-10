@@ -9,7 +9,11 @@ import { Manga } from './manga.entity'
 
 @Entity('category', { schema: 'manga_online' })
 export class Category {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'name', length: 50 })
@@ -30,12 +34,12 @@ export class Category {
   })
   updatedAt: Date
 
-  @ManyToMany(() => Manga, (manga) => manga.categories)
-  @JoinTable({
-    name: 'category_manga',
-    joinColumns: [{ name: 'category_id', referencedColumnName: 'id' }],
-    inverseJoinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
-    schema: 'manga_online'
-  })
-  manga: Manga[]
+  // @ManyToMany(() => Manga, (manga) => manga.categories)
+  // @JoinTable({
+  //   name: 'category_manga',
+  //   joinColumns: [{ name: 'category_id', referencedColumnName: 'id' }],
+  //   inverseJoinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
+  //   schema: 'manga_online'
+  // })
+  // manga: Manga[]
 }

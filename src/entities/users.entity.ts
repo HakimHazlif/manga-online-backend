@@ -10,7 +10,11 @@ import { Theme, UserStatus } from '../types/user.types'
 
 @Entity('users', { schema: 'manga_online' })
 export class Users {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'username', length: 255 })
@@ -81,27 +85,27 @@ export class Users {
   @Column('bigint', { name: 'password_reset_expires', nullable: true })
   passwordResetExpires: string | null
 
-  @OneToMany(() => Chapter, (chapter) => chapter.user)
-  chapters: Chapter[]
+  // @OneToMany(() => Chapter, (chapter) => chapter.user)
+  // chapters: Chapter[]
 
-  @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
-  commentLikes: CommentLikes[]
+  // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
+  // commentLikes: CommentLikes[]
 
-  @OneToMany(
-    () => CommentReactions,
-    (commentReactions) => commentReactions.user
-  )
-  commentReactions: CommentReactions[]
+  // @OneToMany(
+  //   () => CommentReactions,
+  //   (commentReactions) => commentReactions.user
+  // )
+  // commentReactions: CommentReactions[]
 
-  @OneToMany(() => Comments, (comments) => comments.user)
-  comments: Comments[]
+  // @OneToMany(() => Comments, (comments) => comments.user)
+  // comments: Comments[]
 
-  @OneToMany(() => Manga, (manga) => manga.user)
-  manga: Manga[]
+  // @OneToMany(() => Manga, (manga) => manga.user)
+  // manga: Manga[]
 
-  @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.user)
-  reviewReactions: ReviewReactions[]
+  // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.user)
+  // reviewReactions: ReviewReactions[]
 
-  @OneToMany(() => Reviews, (reviews) => reviews.user)
-  reviews: Reviews[]
+  // @OneToMany(() => Reviews, (reviews) => reviews.user)
+  // reviews: Reviews[]
 }

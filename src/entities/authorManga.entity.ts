@@ -19,17 +19,17 @@ export class AuthorManga {
   })
   type: boolean
 
-  @ManyToOne(() => Author, (author) => author.authorMangas, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'author_id', referencedColumnName: 'id' }])
-  author: Author
+  // @ManyToOne(() => Author, (author) => author.authorMangas, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'author_id', referencedColumnName: 'id' }])
+  // author: Author
 
-  @ManyToOne(() => Manga, (manga) => manga.authorMangas, {
-    onDelete: 'CASCADE',
-    onUpdate: 'NO ACTION'
-  })
-  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
-  manga: Manga
+  // @ManyToOne(() => Manga, (manga) => manga.authorMangas, {
+  //   onDelete: 'CASCADE',
+  //   onUpdate: 'NO ACTION'
+  // })
+  // @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  // manga: Manga
 }

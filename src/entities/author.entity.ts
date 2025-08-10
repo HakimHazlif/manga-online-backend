@@ -3,7 +3,11 @@ import { AuthorManga } from './authorManga.entity'
 
 @Entity('author', { schema: 'manga_online' })
 export class Author {
-  @PrimaryGeneratedColumn({ type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('varchar', { name: 'name', length: 255 })
@@ -15,6 +19,6 @@ export class Author {
   @Column('timestamp', { name: 'updated_at', nullable: true })
   updatedAt: Date | null
 
-  @OneToMany(() => AuthorManga, (authorManga) => authorManga.author)
-  authorMangas: AuthorManga[]
+  // @OneToMany(() => AuthorManga, (authorManga) => authorManga.author)
+  // authorMangas: AuthorManga[]
 }
