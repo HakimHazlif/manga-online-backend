@@ -46,9 +46,13 @@ export class UserResponseDto {
   updatedAt: Date
 
   @IsDateString()
-  lastLogin: Date | null
+  lastLogin: Date
 
-  constructor(user: Users) {
+  @IsString()
+  @IsOptional()
+  password: string | null | undefined
+
+  constructor(user: Users, addPassword: boolean = false) {
     this.id = user.id
     this.username = user.username
     this.email = user.email
@@ -60,5 +64,6 @@ export class UserResponseDto {
     this.createdAt = user.createdAt
     this.updatedAt = user.updatedAt
     this.lastLogin = user.lastLogin
+    this.password = addPassword ? user.password : undefined
   }
 }

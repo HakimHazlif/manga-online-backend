@@ -1,16 +1,11 @@
-import bcrypt from 'bcrypt'
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
 import { Response } from 'express'
 import RequestHttp from '../types/request.types'
 import AppError from '../utils/appError'
 import catchAsync from '../utils/catchAsync'
-import pool from '../database'
-import { RowDataPacket } from 'mysql2'
-import { UserType } from '../types/user.types'
 import 'dotenv/config'
 import Email from '../utils/email'
-import { signToken } from '../utils/token'
 import { UserService } from '../services/user.service'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
@@ -22,7 +17,7 @@ export class UserContoller {
     const createUserDto: CreateUserDto = req.body
     const user = await this.userService.createUser(createUserDto)
 
-    const token = this.signToken(user, false)
+    const token = this.userService.signToken(user, false)
     const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
 
     await new Email(user, url).sendConfirmSignup()
@@ -42,7 +37,10 @@ export class UserContoller {
       process.env.JWT_ACCESS_SECRET as string
     ) as JwtPayload
 
-    const user = await this.userService.findUserById(decode.id)
+    const user = await this.userService.findUserById({
+      id: decode.id,
+      isSignup: true
+    })
 
     if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
 
@@ -78,6 +76,19 @@ export class UserContoller {
     this.createSendToken(user, 200, res)
   })
 
+  refreshAccessToken = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const accessToken = user && this.userService.signToken(user, false)
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        user
+      },
+      accessToken
+    })
+  })
+
   logout = (req: RequestHttp, res: Response) => {
     res.cookie('jwt', 'loggedout', {
       expires: new Date(Date.now() + 10 + 1000),
@@ -86,13 +97,83 @@ export class UserContoller {
     res.status(200).json({ status: 'success', message: 'تسجيل الخروج نجح' })
   }
 
+  forgetPassword = catchAsync(async (req, res, next) => {
+    const user = await this.userService.findUserByEmailOrUsername(
+      req.body.email
+    )
+
+    const resetToken = await this.userService.createPasswordResetToken(user)
+
+    try {
+      const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${resetToken}`
+
+      await new Email(user, resetURL).sendPasswordReset()
+
+      res.status(200).json({
+        status: 'success',
+        message: 'تم إرسال الرمز المميز إلى البريد الالكتروني'
+      })
+    } catch (error) {
+      console.log(error)
+      return next(
+        new AppError(
+          'ثمة خطأ وقع خلال إرسال البريد الالكتروني. رجاء حاول مرة أخرى',
+          500
+        )
+      )
+    }
+  })
+
+  resetPassword = catchAsync(async (req, res, next) => {
+    const { password } = req.body
+
+    const hashedToken = crypto
+      .createHash('sha256')
+      .update(req.params.token)
+      .digest('hex')
+
+    const user = await this.userService.findUserByResetToken(hashedToken)
+
+    if (!user)
+      return next(new AppError('الرمز المميز غير صالح أو انتهت صلاحيته', 400))
+
+    const updatedUser = await this.userService.updatePassword(user, password)
+
+    this.createSendToken(updatedUser, 200, res)
+  })
+
+  updatePassword = catchAsync(async (req, res, next) => {
+    const id = req.user?.id
+    const { currentPassword, newPassword } = req.body
+
+    const user = id
+      ? await this.userService.findUserById({ id, addPassword: true })
+      : null
+
+    if (!user)
+      return next(
+        new AppError('جلستك منتهية الصلاحية. رجاء سجل الدخول مرة أخرى', 404)
+      )
+
+    const correctPassword = user.password
+      ? this.userService.correctPassword(currentPassword, user.password)
+      : false
+
+    if (!correctPassword)
+      return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
+
+    const updatedUser = await this.userService.updatePassword(user, newPassword)
+
+    this.createSendToken(updatedUser, 200, res)
+  })
+
   private createSendToken(
     user: UserResponseDto,
     codeStatus: number,
     res: Response
   ) {
-    const accessToken = this.signToken(user, false)
-    const refreshToken = this.signToken(user, true)
+    const accessToken = this.userService.signToken(user, false)
+    const refreshToken = this.userService.signToken(user, true)
 
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
@@ -110,203 +191,55 @@ export class UserContoller {
     })
   }
 
-  private signToken(user: UserResponseDto, isRefresh: boolean) {
-    const secret = isRefresh
-      ? (process.env.JWT_REFRESH_SECRET as string)
-      : (process.env.JWT_ACCESS_SECRET as string)
+  authProtect = catchAsync(async (req, res, next) => {
+    let token
 
-    const expiresIn = isRefresh
-      ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
-      : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
+    if (
+      req.headers.authorization &&
+      req.headers.authorization.startsWith('Bearer')
+    ) {
+      token = req.headers.authorization.split(' ')[1]
+    } else if (req.cookies?.jwt) {
+      token = req.cookies.jwt
+    }
 
-    const unit = isRefresh ? 'd' : 'm'
-
-    return jwt.sign(
-      { id: user.id, username: user.username, email: user.email },
-      secret,
-      {
-        expiresIn: `${expiresIn}${unit}`
-      }
-    )
-  }
-}
-
-// const createSendToken = (user: UserType, codeStatus: number, res: Response) => {
-//   const accessToken = signToken(user, false)
-//   const refreshToken = signToken(user, true)
-
-//   res.cookie('jwt', refreshToken, {
-//     httpOnly: true,
-//     maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
-//   })
-
-//   res.status(codeStatus).json({
-//     status: 'success',
-//     accessToken,
-//     refreshToken:
-//       process.env.NODE_ENV === 'production' ? undefined : refreshToken,
-//     data: {
-//       user
-//     }
-//   })
-// }
-
-export const refreshAccessToken = catchAsync(async (req, res, next) => {
-  const user = req.user as UserType // from authProtect middleware
-  const accessToken = signToken(user, false)
-
-  res.status(200).json({
-    status: 'success',
-    data: {
-      user
-    },
-    accessToken
-  })
-})
-
-export const logout = (req: RequestHttp, res: Response) => {
-  res.cookie('jwt', 'loggedout', {
-    expires: new Date(Date.now() + 10 + 1000),
-    httpOnly: true
-  })
-  res.status(200).json({ status: 'success' })
-}
-
-export const forgetPassword = catchAsync(async (req, res, next) => {
-  const [userResult] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email FROM users
-      WHERE email = ?
-    `,
-    [req.body.email]
-  )
-
-  if (
-    !userResult ||
-    (Array.isArray(userResult) && userResult.length === 0) ||
-    !userResult[0]
-  )
-    return next(
-      new AppError('لا يوجد مستخدم ينتمي لهذا البريد الالكتروني', 404)
-    )
-
-  const user = userResult[0] as UserType
-
-  const resetToken = crypto.randomBytes(32).toString('hex')
-
-  const hashedResetToken = crypto
-    .createHash('sha256')
-    .update(resetToken)
-    .digest('hex')
-
-  await pool.query(
-    `
-      UPDATE users
-      SET password_reset_token = ?, password_reset_expires = ?
-      WHERE id = ?
-    `,
-    [hashedResetToken, Date.now() + 10 * 60 * 1000, user.id]
-  )
-
-  try {
-    const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${resetToken}`
-
-    // await new Email(user, resetURL).sendPasswordReset()
-
-    res.status(200).json({
-      status: 'success',
-      message: 'الرمز المميز أرسل إلى البريد الالكتروني'
-    })
-  } catch (error) {
-    console.log(error)
-    return next(
-      new AppError(
-        'هناك خطأ وقع خلال إرسال البريد الالكتروني. رجاء حاول مرة أخرى',
-        500
+    if (!token)
+      return next(
+        new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
       )
-    )
-  }
-})
 
-export const resetPassword = catchAsync(async (req, res, next) => {
-  const { password } = req.body
+    const decoded = await this.userService.verifyToken(token)
 
-  const hashedToken = crypto
-    .createHash('sha256')
-    .update(req.params.token)
-    .digest('hex')
+    const user = await this.userService.findUserById({ id: decoded.id })
 
-  const [userResult] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email FROM users
-      WHERE password_reset_token = ? AND password_reset_expires > ?
-    `,
-    [hashedToken, Date.now()]
-  )
-
-  if (
-    !userResult ||
-    (Array.isArray(userResult) && userResult.length === 0) ||
-    !userResult[0]
-  )
-    return next(new AppError('الرمز المميز غير صالح أو انتهت صلاحيته', 400))
-
-  const user = userResult[0] as UserType
-  const hashedPassword = await bcrypt.hash(password, 12)
-
-  await pool.query(
-    `
-      UPDATE users
-      SET password = ?, password_reset_token = ?, password_reset_expires = ?
-      WHERE id = ?
-    `,
-    [hashedPassword, undefined, undefined, user.id]
-  )
-
-  // createSendToken(user, 200, res)
-})
-
-export const updatePassword = catchAsync(async (req, res, next) => {
-  const currentPassword = req.body?.currentPassword
-  const newPassword = req.body?.newPassword
-
-  if (!currentPassword || !newPassword)
-    return next(
-      new AppError(
-        'أحد الحقول المطلوبة مفقود: كلمة المرور الحالية أو كلمة المرور الجديدة',
-        401
+    if (!user)
+      return next(
+        new AppError(
+          'تعذر العثور على المستخدم. قد تكون الجلسة منتهية الصلاحية.',
+          401
+        )
       )
-    )
 
-  const [userResult] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, username, email, password, bio, avatar, role_id, theme FROM users
-      WHERE id = ?
-    `,
-    [req.user?.id]
-  )
+    req.user = user
+    next()
+  })
 
-  const user = userResult[0] as UserType
+  checkRequirePasswordFields = catchAsync(async (req, res, next) => {
+    const { currentPassword, newPassword } = req.body
 
-  const correctPassword = user.password
-    ? await bcrypt.compare(currentPassword, user.password)
-    : false
+    if (!currentPassword || !newPassword)
+      return next(
+        new AppError(
+          'أحد الحقول المطلوبة مفقود: كلمة المرور الحالية أو كلمة المرور الجديدة',
+          401
+        )
+      )
 
-  if (!correctPassword)
-    return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
+    if (currentPassword === newPassword)
+      return next(
+        new AppError('كلمتا المرور متطابقان. قدم كلمة مرور جديدة', 400)
+      )
 
-  const hashedPassword = await bcrypt.hash(newPassword, 12)
-
-  await pool.query(
-    `
-      UPDATE users
-      SET password = ?
-      WHERE id = ?
-    `,
-    [hashedPassword, req.user?.id]
-  )
-
-  user.password = undefined
-
-  // createSendToken(user, 200, res)
-})
+    next()
+  })
+}

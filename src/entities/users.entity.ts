@@ -1,11 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
-import { Chapter } from './chapter.entity'
-import { CommentLikes } from './commentLikes.entity'
-import { CommentReactions } from './commentReactions.entity'
-import { Comments } from './comments.entity'
-import { Manga } from './manga.entity'
-import { ReviewReactions } from './reviewReactions.entity'
-import { Reviews } from './reviews.entity'
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
+} from 'typeorm'
 import { Theme, UserStatus } from '../types/user.types'
 
 @Entity('users', { schema: 'manga_online' })
@@ -60,20 +59,24 @@ export class Users {
   @Column('tinyint', { name: 'is_verified', width: 1, default: () => "'0'" })
   isVerified: boolean
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 
-  @Column('timestamp', { name: 'last_login', nullable: true })
-  lastLogin: Date | null
+  @Column('timestamp', {
+    name: 'last_login',
+    nullable: true,
+    default: () => 'CURRENT_TIMESTAMP'
+  })
+  lastLogin: Date
 
   @Column('varchar', {
     name: 'password_reset_token',
@@ -82,8 +85,11 @@ export class Users {
   })
   passwordResetToken: string | null
 
-  @Column('bigint', { name: 'password_reset_expires', nullable: true })
-  passwordResetExpires: string | null
+  @Column('timestamp', { name: 'password_reset_expires', nullable: true })
+  passwordResetExpires: Date | null
+
+  @Column('timestamp', { name: 'password_changed_at', nullable: true })
+  passwordChangedAt: Date | null
 
   // @OneToMany(() => Chapter, (chapter) => chapter.user)
   // chapters: Chapter[]

@@ -9,7 +9,10 @@ import {
   getAllCategories,
   updateCategory
 } from '../controllers/category.controller'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router()
 
@@ -17,13 +20,13 @@ router
   .route('/')
   .get(getAllCategories)
   .post(
-    authProtect,
+    userController.authProtect,
     restrictTo('add_category'),
     sanitizeBodyFields('add'),
     createCategory
   )
 
-router.use(authProtect)
+router.use(userController.authProtect)
 router
   .route('/:id')
   .patch(

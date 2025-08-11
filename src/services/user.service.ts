@@ -1,4 +1,7 @@
 import bcrypt from 'bcrypt'
+import crypto from 'crypto'
+import jwt from 'jsonwebtoken'
+import 'dotenv/config'
 import AppDataSource from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { Users } from '../entities/users.entity'
@@ -6,6 +9,7 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.types'
 import AppError from '../utils/appError'
+import { FindOptionsWhere, MoreThan } from 'typeorm'
 
 export class UserService {
   private userRepository = AppDataSource.getRepository(Users)
@@ -30,37 +34,93 @@ export class UserService {
     return new UserResponseDto(savedUser)
   }
 
-  async findUserById(id: number): Promise<UserResponseDto | null> {
+  async validateLogin(
+    email: string,
+    password: string
+  ): Promise<UserResponseDto | null> {
+    const where = [
+      { email, status: UserStatus.active, isVerified: true },
+      { username: email, status: UserStatus.active, isVerified: true }
+      // user can input their email or username only in one field called email by defaul
+    ]
+
+    const user = await this.findUserOrFail(where)
+
+    if (
+      !user.password ||
+      (user.password && !this.correctPassword(password, user.password))
+    )
+      return null
+
+    return this.updateUser(user, { lastLogin: new Date(Date.now()) })
+  }
+
+  async findUserById({
+    id,
+    isSignup = false,
+    addPassword = false
+  }: {
+    id: number
+    isSignup?: boolean
+    addPassword?: boolean
+  }): Promise<UserResponseDto | null> {
+    const where: { id: number; status: UserStatus; isVerified?: boolean } = {
+      id,
+      status: UserStatus.active
+    }
+    if (!isSignup) where.isVerified = true
+
     const user = await this.userRepository.findOne({
-      where: { id, status: UserStatus.active }
+      where
     })
 
     if (!user) {
       return null
     }
 
+    return new UserResponseDto(user, addPassword)
+  }
+
+  async findUserByEmailOrUsername(
+    emailOrUsername: string
+  ): Promise<UserResponseDto> {
+    const where = [
+      { email: emailOrUsername, status: UserStatus.active, isVerified: true },
+      { username: emailOrUsername, status: UserStatus.active, isVerified: true }
+      // user can input their email or username only in one field called email by defaul
+    ]
+
+    const user = await this.findUserOrFail(where)
     return new UserResponseDto(user)
   }
 
-  async validateLogin(
-    email: string,
-    password: string
-  ): Promise<UserResponseDto | null> {
-    const user = await this.userRepository.findOne({
-      where: [
-        { email, status: UserStatus.active, isVerified: true },
-        { username: email, status: UserStatus.active, isVerified: true }
-        // user can input their email or username only in one field called email by defaul
-      ]
+  async updatePassword(
+    user: UserResponseDto,
+    newPassword: string
+  ): Promise<UserResponseDto> {
+    const hashedPassword = await bcrypt.hash(newPassword, 12)
+
+    Object.assign(user, {
+      password: hashedPassword,
+      passwordResetToken: null,
+      passwordResetExpires: null,
+      passwordChangedAt: new Date(Date.now() - 1000)
     })
+    const updatedUser = await this.userRepository.save(user)
+    return new UserResponseDto(updatedUser)
+  }
 
-    if (!user) throw new AppError('ليس لديك حساب مسجل', 404)
+  async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
+    const where = {
+      passwordResetToken: token,
+      passwordResetExpires: MoreThan(new Date(Date.now() - 1000)),
+      status: UserStatus.active,
+      isVerified: true
+    }
 
-    if (
-      !user.password ||
-      (user.password && !this.isPasswordCorrect(password, user.password))
-    )
-      return null
+    const user = await this.userRepository.findOne({ where })
+
+    if (!user) return null
 
     return new UserResponseDto(user)
   }
@@ -74,10 +134,78 @@ export class UserService {
     return new UserResponseDto(updatedUser)
   }
 
-  private async isPasswordCorrect(
+  correctPassword(
     password: string,
     candidatePassword: string
   ): Promise<boolean> {
     return bcrypt.compare(password, candidatePassword)
+  }
+
+  async createPasswordResetToken(user: UserResponseDto) {
+    const resetToken = crypto.randomBytes(32).toString('hex')
+
+    const hashedResetToken = crypto
+      .createHash('sha256')
+      .update(resetToken)
+      .digest('hex')
+
+    const passwordResetExpires = new Date(Date.now() + 10 * 60 * 1000)
+
+    Object.assign(user, {
+      passwordResetToken: hashedResetToken,
+      passwordResetExpires
+    })
+
+    await this.userRepository.save(user)
+    return resetToken
+  }
+
+  private async findUserOrFail(
+    where: FindOptionsWhere<Users> | FindOptionsWhere<Users>[]
+  ): Promise<Users> {
+    const user = await this.userRepository.findOne({
+      where
+    })
+
+    if (!user)
+      throw new AppError(
+        'لا يوجد حساب مسجل بهذا الاسم أو بالبريد الالكتروني',
+        404
+      )
+
+    return user
+  }
+
+  signToken(user: UserResponseDto, isRefresh: boolean) {
+    const secret = isRefresh
+      ? (process.env.JWT_REFRESH_SECRET as string)
+      : (process.env.JWT_ACCESS_SECRET as string)
+
+    const expiresIn = isRefresh
+      ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
+      : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
+
+    const unit = isRefresh ? 'd' : 'm'
+
+    return jwt.sign(
+      { id: user.id, username: user.username, email: user.email },
+      secret,
+      {
+        expiresIn: `${expiresIn}${unit}`
+      }
+    )
+  }
+
+  verifyToken = (token: string): Promise<any> => {
+    return new Promise((resolve, rejects) => {
+      jwt.verify(
+        token,
+        process.env.JWT_REFRESH_SECRET as string,
+        (err, decode) => {
+          if (err) return rejects(err)
+          resolve(decode)
+        }
+      )
+    })
   }
 }

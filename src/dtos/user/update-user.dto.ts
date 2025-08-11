@@ -1,4 +1,5 @@
 import {
+  IsDateString,
   IsEmail,
   IsEnum,
   IsNotEmpty,
@@ -30,4 +31,7 @@ export class UpdateUserDto {
 
   @IsNumber()
   notify?: number
+
+  @IsDateString()
+  lastLogin?: Date
 }

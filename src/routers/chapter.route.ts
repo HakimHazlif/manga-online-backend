@@ -11,8 +11,11 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router()
 
@@ -20,7 +23,7 @@ router
   .route('/')
   .get(getChapters)
   .post(
-    authProtect,
+    userController.authProtect,
     restrictTo('add_chapter'),
     sanitizeBodyFields('add', ['pages']),
     addChapter,
@@ -31,14 +34,14 @@ router
   .route('/:id')
   .get(validRequiredParams(), getTargetChapter)
   .patch(
-    authProtect,
+    userController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['manga_id', 'user_id']),
     updateChapter
   )
   .delete(
-    authProtect,
+    userController.authProtect,
     restrictTo('delete_chapter'),
     validRequiredParams(),
     deleteChapterPages,

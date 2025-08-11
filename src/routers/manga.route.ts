@@ -17,8 +17,11 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
 import { createReview } from '../controllers/reviews.controller'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router()
 
@@ -26,7 +29,7 @@ router
   .route('/')
   .get(extractQueryFilters('manga'), getMangas)
   .post(
-    authProtect,
+    userController.authProtect,
     restrictTo('add_manga'),
     sanitizeBodyFields('add'),
     addManga
@@ -51,14 +54,14 @@ router.get(
 router
   .route('/:id')
   .patch(
-    authProtect,
+    userController.authProtect,
     restrictTo('edit_manga'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['user_id']),
     updateManga
   )
   .delete(
-    authProtect,
+    userController.authProtect,
     restrictTo('delete_manga'),
     validRequiredParams(),
     deleteManga
@@ -66,6 +69,6 @@ router
 
 router
   .route('/:id/reviews')
-  .post(authProtect, restrictTo('add_comment'), createReview)
+  .post(userController.authProtect, restrictTo('add_comment'), createReview)
 
 export default router

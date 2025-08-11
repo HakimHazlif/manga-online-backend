@@ -5,11 +5,14 @@ import {
   getPermissionsByRole,
   validRoleParam
 } from '../controllers/permissions.controller'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router()
 
-router.use(authProtect, restrictTo())
+router.use(userController.authProtect, restrictTo())
 router
   .route('/role/:role')
   .get(validRoleParam, getPermissionsByRole)

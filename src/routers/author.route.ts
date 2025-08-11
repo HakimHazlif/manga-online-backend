@@ -4,24 +4,27 @@ import {
   getAuthorManga,
   linkAuthorToManga
 } from '../controllers/author.controller'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router()
 
 router.post(
   '/',
-  authProtect,
+  userController.authProtect,
   restrictTo('create_author'),
   sanitizeBodyFields('add'),
   addAuthor
 )
 router.post(
   '/:id',
-  authProtect,
+  userController.authProtect,
   restrictTo('edit_author'),
   validRequiredParams(),
   linkAuthorToManga

@@ -1,9 +1,17 @@
 import express from 'express'
-import { authProtect, restrictTo } from '../middlewares/protect.middleware'
+import { restrictTo } from '../middlewares/protect.middleware'
 import { createComment } from '../controllers/comment.controller'
+import { UserContoller } from '../controllers/auth.controller'
+
+const userController = new UserContoller()
 
 const router = express.Router({ mergeParams: true })
 
-router.post('/', authProtect, restrictTo('add_comment'), createComment)
+router.post(
+  '/',
+  userController.authProtect,
+  restrictTo('add_comment'),
+  createComment
+)
 
 export default router
