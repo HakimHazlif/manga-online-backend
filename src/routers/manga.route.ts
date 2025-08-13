@@ -1,6 +1,5 @@
 import express from 'express'
 import {
-  getMangas,
   getMangaBySlug,
   getMangaById,
   getMostViewedManga,
@@ -9,7 +8,8 @@ import {
   getMangaByCategory,
   updateManga,
   getSearchedManga,
-  getHotManga
+  getHotManga,
+  MangaController
 } from '../controllers/manga.controller'
 import { getChaptersOfManga } from '../controllers/chapter.controller'
 import {
@@ -22,12 +22,13 @@ import { createReview } from '../controllers/reviews.controller'
 import { UserContoller } from '../controllers/auth.controller'
 
 const userController = new UserContoller()
+const mangaController = new MangaController()
 
 const router = express.Router()
 
 router
   .route('/')
-  .get(extractQueryFilters('manga'), getMangas)
+  .get(extractQueryFilters('manga'), mangaController.getMang)
   .post(
     userController.authProtect,
     restrictTo('add_manga'),

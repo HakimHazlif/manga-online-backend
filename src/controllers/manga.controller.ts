@@ -13,8 +13,53 @@ import AppError from '../utils/appError'
 import { RowDataPacket } from 'mysql2'
 import Manga from '../models/manga.model'
 import CategoryMangaReference from '../models/categoryManga.model'
+import { MangaServive } from '../services/manga.service'
+import { getOffsetByPageParam } from '../utils/helperFuns'
+import { FindMangaParams } from '../dtos/manga/find-manga.params'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 
-export const getMangas = getAll({ Model: Manga, tableLabel: 'manga' })
+export class MangaController {
+  mangaService = new MangaServive()
+
+  getMang = catchAsync(async (req, res, next) => {
+    const filters = req.query
+    const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
+    excludedFields.forEach((field) => delete filters[field])
+
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+    const pagination: PaginationParams = {
+      offset,
+      limit: req.query.limit ? Number(req.query.limit) : 20
+    }
+    const sortation: SortationParams = {
+      sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
+      sortOrder:
+        req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
+          ? req.query.sortOrder
+          : 'DESC'
+    }
+
+    const [manga, total] = await this.mangaService.findAll(
+      filters,
+      pagination,
+      sortation,
+      req.query.search as string
+    )
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        manga,
+        page: offset === 0 ? 1 : offset / 20 + 1,
+        results: manga?.length || 0,
+        total
+      }
+    })
+  })
+}
+
 export const getMangaBySlug = getOne({
   Model: Manga,
   byId: false
