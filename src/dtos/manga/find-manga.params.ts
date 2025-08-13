@@ -1,0 +1,47 @@
+import { IsIn, IsOptional, IsString, MinLength } from 'class-validator'
+
+export class FindMangaParams {
+  @IsOptional()
+  @IsString()
+  name?: string
+
+  @IsOptional()
+  @IsString()
+  slug?: string
+
+  @IsOptional()
+  @IsString()
+  statusId?: string
+
+  @IsOptional()
+  @IsString()
+  author?: string
+
+  @IsOptional()
+  @IsString()
+  artist?: string
+
+  @IsOptional()
+  @IsString()
+  userId?: string
+
+  @IsOptional()
+  @IsString()
+  cover?: string
+
+  @IsOptional()
+  @IsString()
+  hot?: string
+
+  @IsOptional()
+  @IsString()
+  caution?: string
+
+  @IsOptional()
+  releaseDate?: string
+
+  @IsOptional()
+  @MinLength(3)
+  @IsString()
+  search?: string
+}
