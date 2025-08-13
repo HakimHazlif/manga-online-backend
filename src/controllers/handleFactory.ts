@@ -7,38 +7,68 @@ import { TableName } from '../types/table.types'
 import Query from '../utils/query'
 import { Filter, Value } from '../types/filter.type'
 import { Models } from '../types/models.types'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 
-export const getAll = ({
-  Model,
-  tableLabel,
-  sanitizedColumns = '*'
-}: {
-  Model: Query<Models>
-  tableLabel: string
-  sanitizedColumns?: string
-}) =>
-  catchAsync(async (req, res, next) => {
+interface IFindAllService<TEntity, TFilterParams> {
+  findAll(
+    filters: TFilterParams,
+    pagination: PaginationParams,
+    sortation: SortationParams,
+    search?: string | null
+  ): Promise<[TEntity[], number]>
+}
+
+export abstract class BaseController<
+  TEntity,
+  TService extends IFindAllService<TEntity, TFilterParams>,
+  TFilterParams extends object
+> {
+  protected service: TService
+
+  constructor(service: TService) {
+    this.service = service
+  }
+
+  getAll = catchAsync(async (req, res, next) => {
+    const filters = req.query
+    const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
+    excludedFields.forEach((field) => delete filters[field])
+    const filterParams = { ...filters } as TFilterParams
+
     const page = Number(req.query.page)
     const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+    const pagination: PaginationParams = {
+      offset,
+      limit: req.query.limit ? Number(req.query.limit) : 20
+    }
+    const sortation: SortationParams = {
+      sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
+      sortOrder:
+        req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
+          ? req.query.sortOrder
+          : 'DESC'
+    }
 
-    const data = (await Model.findAll()
-      .select(sanitizedColumns)
-      .filter(req.query as Filter)
-      .sort(req.query.sort as string)
-      .paginate(page)
-      .limit(Number(req.query.limit))) as Models[]
-
-    if (!data) return next(new AppError(`No ${tableLabel} data found`, 404))
+    const [items, total] = await this.service.findAll(
+      filterParams,
+      pagination,
+      sortation,
+      req.query.search as string
+    )
 
     res.status(200).json({
       status: 'success',
       data: {
-        [tableLabel]: data
-      },
-      page: offset === 0 ? 1 : offset / 20 + 1,
-      results: data?.length || 0
+        items,
+        page: offset === 0 ? 1 : offset / 20 + 1,
+        results: items?.length || 0,
+        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
+        total
+      }
     })
   })
+}
 
 export const populateRelatedIds = ({
   relationTable,

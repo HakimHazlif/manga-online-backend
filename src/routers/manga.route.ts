@@ -1,14 +1,14 @@
 import express from 'express'
 import {
-  getMangaBySlug,
-  getMangaById,
-  getMostViewedManga,
-  addManga,
-  deleteManga,
-  getMangaByCategory,
-  updateManga,
-  getSearchedManga,
-  getHotManga,
+  // getMangaBySlug,
+  // getMangaById,
+  // getMostViewedManga,
+  // addManga,
+  // deleteManga,
+  // getMangaByCategory,
+  // updateManga,
+  // getSearchedManga,
+  // getHotManga,
   MangaController
 } from '../controllers/manga.controller'
 import { getChaptersOfManga } from '../controllers/chapter.controller'
@@ -26,18 +26,16 @@ const mangaController = new MangaController()
 
 const router = express.Router()
 
-router
-  .route('/')
-  .get(extractQueryFilters('manga'), mangaController.getMang)
-  .post(
-    userController.authProtect,
-    restrictTo('add_manga'),
-    sanitizeBodyFields('add'),
-    addManga
-  )
-router.get('/most-viewed', getMostViewedManga)
-router.get('/hot', getHotManga)
-router.post('/search', getSearchedManga)
+router.route('/').get(extractQueryFilters('manga'), mangaController.getAll)
+// .post(
+//   userController.authProtect,
+//   restrictTo('add_manga'),
+//   sanitizeBodyFields('add'),
+//   addManga
+// )
+// router.get('/most-viewed', getMostViewedManga)
+// router.get('/hot', getHotManga)
+// router.post('/search', getSearchedManga)
 
 router.get(
   '/:id/chapters',
@@ -45,28 +43,28 @@ router.get(
   extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
   getChaptersOfManga
 )
-router.get('/id/:id', validRequiredParams(), getMangaById)
-router.get('/slug/:slug', validRequiredParams(['slug']), getMangaBySlug)
-router.get(
-  '/category/:category_id',
-  validRequiredParams(['category_id']),
-  getMangaByCategory
-)
-router
-  .route('/:id')
-  .patch(
-    userController.authProtect,
-    restrictTo('edit_manga'),
-    validRequiredParams(),
-    sanitizeBodyFields('update', ['user_id']),
-    updateManga
-  )
-  .delete(
-    userController.authProtect,
-    restrictTo('delete_manga'),
-    validRequiredParams(),
-    deleteManga
-  )
+// router.get('/id/:id', validRequiredParams(), getMangaById)
+// router.get('/slug/:slug', validRequiredParams(['slug']), getMangaBySlug)
+// router.get(
+//   '/category/:category_id',
+//   validRequiredParams(['category_id']),
+//   getMangaByCategory
+// )
+// router
+//   .route('/:id')
+//   .patch(
+//     userController.authProtect,
+//     restrictTo('edit_manga'),
+//     validRequiredParams(),
+//     sanitizeBodyFields('update', ['user_id']),
+//     updateManga
+//   )
+//   .delete(
+//     userController.authProtect,
+//     restrictTo('delete_manga'),
+//     validRequiredParams(),
+//     deleteManga
+//   )
 
 router
   .route('/:id/reviews')

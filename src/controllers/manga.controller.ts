@@ -1,153 +1,106 @@
-import pool from '../database'
-import {
-  addOne,
-  deleteOne,
-  getAll,
-  getOne,
-  getOneToOne,
-  populateRelatedIds,
-  updateOne
-} from './handleFactory'
-import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError'
-import { RowDataPacket } from 'mysql2'
-import Manga from '../models/manga.model'
-import CategoryMangaReference from '../models/categoryManga.model'
-import { MangaServive } from '../services/manga.service'
-import { getOffsetByPageParam } from '../utils/helperFuns'
+import { BaseController } from './handleFactory'
+import { MangaService } from '../services/manga.service'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
-import { PaginationParams } from '../common/pagination.params'
-import { SortationParams } from '../common/sortation.params'
+import { Manga } from '../entities/manga.entity'
 
-export class MangaController {
-  mangaService = new MangaServive()
-
-  getMang = catchAsync(async (req, res, next) => {
-    const filters = req.query
-    const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
-    excludedFields.forEach((field) => delete filters[field])
-
-    const page = Number(req.query.page)
-    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-    const pagination: PaginationParams = {
-      offset,
-      limit: req.query.limit ? Number(req.query.limit) : 20
-    }
-    const sortation: SortationParams = {
-      sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
-      sortOrder:
-        req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
-          ? req.query.sortOrder
-          : 'DESC'
-    }
-
-    const [manga, total] = await this.mangaService.findAll(
-      filters,
-      pagination,
-      sortation,
-      req.query.search as string
-    )
-
-    res.status(200).json({
-      status: 'success',
-      data: {
-        manga,
-        page: offset === 0 ? 1 : offset / 20 + 1,
-        results: manga?.length || 0,
-        total
-      }
-    })
-  })
+export class MangaController extends BaseController<
+  Manga,
+  MangaService,
+  FindMangaParams
+> {
+  constructor() {
+    super(new MangaService())
+  }
 }
 
-export const getMangaBySlug = getOne({
-  Model: Manga,
-  byId: false
-})
-export const getMangaById = getOne({
-  Model: Manga
-})
-
-// export const getMangaByCategory = populateRelatedIds({
-//   relationTable: 'category_manga',
-//   whereClause: 'WHERE category_id = ?',
-//   requiredTable: 'manga',
-//   mainProperty: 'manga_id',
-//   errorMessage: 'No manga found in this category'
+// export const getMangaBySlug = getOne({
+//   Model: Manga,
+//   byId: false
+// })
+// export const getMangaById = getOne({
+//   Model: Manga
 // })
 
-export const getMangaByCategory = getOneToOne({
-  Model: CategoryMangaReference,
-  otherTable: 'manga',
-  joinOn: 'manga.id = category_manga.manga_id',
-  modelCols: '',
-  joinedCols: '*',
-  sortBy: 'manga.id'
-})
+// // export const getMangaByCategory = populateRelatedIds({
+// //   relationTable: 'category_manga',
+// //   whereClause: 'WHERE category_id = ?',
+// //   requiredTable: 'manga',
+// //   mainProperty: 'manga_id',
+// //   errorMessage: 'No manga found in this category'
+// // })
 
-export const getMostViewedManga = catchAsync(async (req, res, next) => {
-  const [manga] = await pool.query(
-    `
-      SELECT * FROM manga
-      ORDER BY views DESC
-      LIMIT 20;
-    `
-  )
+// export const getMangaByCategory = getOneToOne({
+//   Model: CategoryMangaReference,
+//   otherTable: 'manga',
+//   joinOn: 'manga.id = category_manga.manga_id',
+//   modelCols: '',
+//   joinedCols: '*',
+//   sortBy: 'manga.id'
+// })
 
-  if (!manga || (Array.isArray(manga) && manga.length === 0))
-    return next(new AppError('Manga data not found', 404))
+// export const getMostViewedManga = catchAsync(async (req, res, next) => {
+//   const [manga] = await pool.query(
+//     `
+//       SELECT * FROM manga
+//       ORDER BY views DESC
+//       LIMIT 20;
+//     `
+//   )
 
-  res.status(200).json({
-    status: 'success',
-    data: {
-      manga
-    }
-  })
-})
+//   if (!manga || (Array.isArray(manga) && manga.length === 0))
+//     return next(new AppError('Manga data not found', 404))
 
-export const getHotManga = catchAsync(async (req, res, next) => {
-  const [manga] = await pool.query(
-    `
-      SELECT * FROM manga
-      WHERE hot = ?
-      ORDER BY updated_at DESC
-      LIMIT 20;
-    `,
-    [1]
-  )
+//   res.status(200).json({
+//     status: 'success',
+//     data: {
+//       manga
+//     }
+//   })
+// })
 
-  if (!manga || (Array.isArray(manga) && manga.length === 0))
-    return next(new AppError('Manga data not found', 404))
+// export const getHotManga = catchAsync(async (req, res, next) => {
+//   const [manga] = await pool.query(
+//     `
+//       SELECT * FROM manga
+//       WHERE hot = ?
+//       ORDER BY updated_at DESC
+//       LIMIT 20;
+//     `,
+//     [1]
+//   )
 
-  res.status(200).json({
-    status: 'success',
-    data: {
-      manga
-    }
-  })
-})
+//   if (!manga || (Array.isArray(manga) && manga.length === 0))
+//     return next(new AppError('Manga data not found', 404))
 
-export const getSearchedManga = catchAsync(async (req, res, next) => {
-  const { search } = req.body
+//   res.status(200).json({
+//     status: 'success',
+//     data: {
+//       manga
+//     }
+//   })
+// })
 
-  const [results] = await pool.query<RowDataPacket[]>(
-    `
-      SELECT id, slug, name, releaseDate, otherNames, cover FROM manga
-      WHERE name LIKE ? OR otherNames LIKE ?
-      LIMIT 20 OFFSET 0
-    `,
-    [`%${search}%`, `%${search}%`]
-  )
+// export const getSearchedManga = catchAsync(async (req, res, next) => {
+//   const { search } = req.body
 
-  res.status(200).json({
-    status: 'success',
-    data: {
-      manga: results ?? []
-    },
-    results: results?.length || 0
-  })
-})
+//   const [results] = await pool.query<RowDataPacket[]>(
+//     `
+//       SELECT id, slug, name, releaseDate, otherNames, cover FROM manga
+//       WHERE name LIKE ? OR otherNames LIKE ?
+//       LIMIT 20 OFFSET 0
+//     `,
+//     [`%${search}%`, `%${search}%`]
+//   )
 
-export const addManga = addOne(Manga, 'manga')
-export const updateManga = updateOne(Manga, 'manga')
-export const deleteManga = deleteOne(Manga, 'manga')
+//   res.status(200).json({
+//     status: 'success',
+//     data: {
+//       manga: results ?? []
+//     },
+//     results: results?.length || 0
+//   })
+// })
+
+// export const addManga = addOne(Manga, 'manga')
+// export const updateManga = updateOne(Manga, 'manga')
+// export const deleteManga = deleteOne(Manga, 'manga')

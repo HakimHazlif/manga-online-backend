@@ -58,7 +58,7 @@ export abstract class BaseService<TEntity, TFilterParams extends object> {
     })
 
     // search
-    if (search?.trim()) {
+    if (search?.trim() && this.table === 'manga') {
       query.andWhere(
         'manga.name LIKE :search OR manga.otherNames LIKE :search',
         { search: `%${search}%` }
