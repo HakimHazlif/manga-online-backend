@@ -1,5 +1,4 @@
 import User from '../models/user.model'
-import { UserType } from '../types/user.types'
 import { deleteOne, getAll, getOne, updateOne } from './handleFactory'
 
 export const getAllUser = getAll({

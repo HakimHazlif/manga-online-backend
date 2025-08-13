@@ -7,9 +7,6 @@ import {
   OneToMany,
   PrimaryGeneratedColumn
 } from 'typeorm'
-import { Manga } from './manga.entity'
-import { Users } from './users.entity'
-import { Page } from './page.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
 @Index('fk_chapter_users', ['userId'], {})

@@ -38,7 +38,7 @@ export class UserService {
     email: string,
     password: string
   ): Promise<UserResponseDto | null> {
-    const where = [
+    const where: FindOptionsWhere<Users>[] = [
       { email, status: UserStatus.active, isVerified: true },
       { username: email, status: UserStatus.active, isVerified: true }
       // user can input their email or username only in one field called email by defaul
@@ -84,7 +84,7 @@ export class UserService {
   async findUserByEmailOrUsername(
     emailOrUsername: string
   ): Promise<UserResponseDto> {
-    const where = [
+    const where: FindOptionsWhere<Users>[] = [
       { email: emailOrUsername, status: UserStatus.active, isVerified: true },
       { username: emailOrUsername, status: UserStatus.active, isVerified: true }
       // user can input their email or username only in one field called email by defaul
