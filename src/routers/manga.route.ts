@@ -43,8 +43,12 @@ router.get(
   extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
   getChaptersOfManga
 )
-// router.get('/id/:id', validRequiredParams(), getMangaById)
-// router.get('/slug/:slug', validRequiredParams(['slug']), getMangaBySlug)
+router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
+router.get(
+  '/slug/:slug',
+  validRequiredParams(['slug']),
+  mangaController.getOneBySlug
+)
 // router.get(
 //   '/category/:category_id',
 //   validRequiredParams(['category_id']),

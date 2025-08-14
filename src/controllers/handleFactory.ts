@@ -17,6 +17,7 @@ interface IFindAllService<TEntity, TFilterParams> {
     sortation: SortationParams,
     search?: string | null
   ): Promise<[TEntity[], number]>
+  findOneById(id: number): Promise<TEntity | null>
 }
 
 export abstract class BaseController<
@@ -50,7 +51,7 @@ export abstract class BaseController<
           : 'DESC'
     }
 
-    const [items, total] = await this.service.findAll(
+    const [results, total] = await this.service.findAll(
       filterParams,
       pagination,
       sortation,
@@ -60,15 +61,63 @@ export abstract class BaseController<
     res.status(200).json({
       status: 'success',
       data: {
-        items,
+        results,
         page: offset === 0 ? 1 : offset / 20 + 1,
-        results: items?.length || 0,
+        resultsNumber: results?.length || 0,
         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
         total
       }
     })
   })
+
+  findOneById = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    const result = await this.service.findOneById(Number(id))
+
+    if (!result)
+      return next(new AppError(`The item with ID ${id} not found`, 404))
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        result
+      }
+    })
+  })
 }
+
+export const getAll = ({
+  Model,
+  tableLabel,
+  sanitizedColumns = '*'
+}: {
+  Model: Query<Models>
+  tableLabel: string
+  sanitizedColumns?: string
+}) =>
+  catchAsync(async (req, res, next) => {
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+
+    const data = (await Model.findAll()
+      .select(sanitizedColumns)
+      .filter(req.query as Filter)
+      .sort(req.query.sort as string)
+      .paginate(page)
+      .limit(Number(req.query.limit))) as Models[]
+
+    if (!data) return next(new AppError(`No ${tableLabel} data found`, 404))
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        [tableLabel]: data
+      },
+      page: offset === 0 ? 1 : offset / 20 + 1,
+      results: data?.length || 0
+    })
+  })
 
 export const populateRelatedIds = ({
   relationTable,

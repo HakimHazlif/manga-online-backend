@@ -1,9 +1,18 @@
+import {
+  EntityTarget,
+  FindOptionsWhere,
+  ObjectLiteral,
+  Repository
+} from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
 
-export abstract class BaseService<TEntity, TFilterParams extends object> {
-  protected repository
+export abstract class BaseService<
+  TEntity extends { id: number } & ObjectLiteral,
+  TFilterParams extends object
+> {
+  protected repository: Repository<TEntity>
   private operatorsMap = new Map(
     Object.entries({
       eq: '=',
@@ -24,7 +33,7 @@ export abstract class BaseService<TEntity, TFilterParams extends object> {
     this.repository = AppDataSource.getRepository(entity)
   }
 
-  findAll(
+  async findAll(
     filters: TFilterParams,
     pagination: PaginationParams,
     sortation: SortationParams,
@@ -72,5 +81,15 @@ export abstract class BaseService<TEntity, TFilterParams extends object> {
     query.skip(pagination.offset).take(pagination.limit)
 
     return query.getManyAndCount() as Promise<[TEntity[], number]>
+  }
+
+  async findOneById(id: number): Promise<TEntity | null> {
+    const item = await this.repository.findOneBy({
+      id
+    } as FindOptionsWhere<TEntity>)
+
+    if (!item) return null
+
+    return item
   }
 }
