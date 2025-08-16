@@ -1,5 +1,6 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
@@ -7,7 +8,8 @@ import {
   ManyToMany,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { AuthorManga } from './authorManga.entity'
 import { Category } from './category.entity'
@@ -78,26 +80,26 @@ export class Manga {
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   updatedAt: Date
 
   // @OneToMany(() => AuthorManga, (authorManga) => authorManga.manga)
   // authorMangas: AuthorManga[]
 
-  // @ManyToMany(() => Category, (category) => category.manga)
-  // categories: Category[]
+  @ManyToMany(() => Category, (category) => category.manga)
+  categories: Category[]
 
-  // @OneToMany(() => Chapter, (chapter) => chapter.manga)
-  // chapters: Chapter[]
+  @OneToMany(() => Chapter, (chapter) => chapter.manga)
+  chapters: Chapter[]
 
   // @ManyToOne(() => Status, (status) => status.manga, {
   //   onDelete: 'NO ACTION',

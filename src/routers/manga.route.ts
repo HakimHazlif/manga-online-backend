@@ -20,6 +20,7 @@ import {
 import { restrictTo } from '../middlewares/protect.middleware'
 import { createReview } from '../controllers/reviews.controller'
 import { UserContoller } from '../controllers/auth.controller'
+import { setPaginationSortation } from '../middlewares/query.middleware'
 
 const userController = new UserContoller()
 const mangaController = new MangaController()
@@ -46,14 +47,15 @@ router.get(
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(
   '/slug/:slug',
+
   validRequiredParams(['slug']),
-  mangaController.getOneBySlug
+  mangaController.getMangaBySlug
 )
-// router.get(
-//   '/category/:category_id',
-//   validRequiredParams(['category_id']),
-//   getMangaByCategory
-// )
+router.get(
+  '/category/:categoryId',
+  validRequiredParams(['categoryId']),
+  mangaController.getMangaByCategory
+)
 // router
 //   .route('/:id')
 //   .patch(

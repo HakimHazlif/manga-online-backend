@@ -4,6 +4,9 @@ import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
+import { getOffsetByPageParam } from '../utils/helperFuns'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 
 export class MangaController extends BaseController<
   Manga,
@@ -16,10 +19,10 @@ export class MangaController extends BaseController<
     super(new MangaService())
   }
 
-  getOneBySlug = catchAsync(async (req, res, next) => {
+  getMangaBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.mangaService.findOneBySlug(slug)
+    const manga = await this.mangaService.findMangaBySlug(slug)
 
     if (!manga)
       return next(new AppError(`The item with slug ${slug} not found`, 404))
@@ -27,19 +30,45 @@ export class MangaController extends BaseController<
     res.status(200).json({
       status: 'success',
       data: {
-        item: manga
+        result: manga
+      }
+    })
+  })
+
+  getMangaByCategory = catchAsync(async (req, res, next) => {
+    const { categoryId } = req.params
+
+    const page = Number(req.query.page)
+    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+    const pagination: PaginationParams = {
+      offset,
+      limit: req.query.limit ? Number(req.query.limit) : 20
+    }
+    const { sortBy, sortOrder } = req.query
+    const sortation: SortationParams = {
+      sortBy: sortBy ? String(sortBy) : 'createdAt',
+      sortOrder:
+        sortOrder === 'ASC' || sortOrder === 'DESC' ? sortOrder : 'DESC'
+    }
+
+    const [results, total] = await this.mangaService.findMangaByGategory(
+      Number(categoryId),
+      pagination,
+      sortation
+    )
+
+    res.status(200).json({
+      status: 'success',
+      data: {
+        results,
+        page: offset === 0 ? 1 : offset / 20 + 1,
+        resultsNumber: results?.length || 0,
+        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
+        total
       }
     })
   })
 }
-
-// export const getMangaBySlug = getOne({
-//   Model: Manga,
-//   byId: false
-// })
-// export const getMangaById = getOne({
-//   Model: Manga
-// })
 
 // // export const getMangaByCategory = populateRelatedIds({
 // //   relationTable: 'category_manga',

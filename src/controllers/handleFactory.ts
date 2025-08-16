@@ -17,7 +17,7 @@ interface IFindAllService<TEntity, TFilterParams> {
     sortation: SortationParams,
     search?: string | null
   ): Promise<[TEntity[], number]>
-  findOneById(id: number): Promise<TEntity | null>
+  findOneById(id: number, joinedTable?: string): Promise<TEntity | null>
 }
 
 export abstract class BaseController<
@@ -26,9 +26,11 @@ export abstract class BaseController<
   TFilterParams extends object
 > {
   protected service: TService
+  private joinedTable: string
 
-  constructor(service: TService) {
+  constructor(service: TService, joinedTable: string = '') {
     this.service = service
+    this.joinedTable = joinedTable
   }
 
   getAll = catchAsync(async (req, res, next) => {
@@ -73,7 +75,7 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const result = await this.service.findOneById(Number(id))
+    const result = await this.service.findOneById(Number(id), this.joinedTable)
 
     if (!result)
       return next(new AppError(`The item with ID ${id} not found`, 404))

@@ -1,9 +1,11 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   JoinTable,
   ManyToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
 
@@ -22,24 +24,24 @@ export class Category {
   @Column('varchar', { name: 'slug', length: 50 })
   slug: string
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   updatedAt: Date
 
-  // @ManyToMany(() => Manga, (manga) => manga.categories)
-  // @JoinTable({
-  //   name: 'category_manga',
-  //   joinColumns: [{ name: 'category_id', referencedColumnName: 'id' }],
-  //   inverseJoinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
-  //   schema: 'manga_online'
-  // })
-  // manga: Manga[]
+  @ManyToMany(() => Manga, (manga) => manga.categories)
+  @JoinTable({
+    name: 'category_manga',
+    joinColumns: [{ name: 'category_id', referencedColumnName: 'id' }],
+    inverseJoinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
+    schema: 'manga_online'
+  })
+  manga: Manga[]
 }

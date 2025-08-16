@@ -1,0 +1,32 @@
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
+import catchAsync from '../utils/catchAsync'
+import { getOffsetByPageParam } from '../utils/helperFuns'
+
+export const setFilter = catchAsync(async (req, res, next) => {
+  const filters = req.query
+  const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
+  excludedFields.forEach((field) => delete filters[field])
+  req.filterQueries = { ...filters }
+
+  next()
+})
+
+export const setPaginationSortation = catchAsync(async (req, res, next) => {
+  const page = Number(req.query.page)
+  const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+  const pagination: PaginationParams = {
+    offset,
+    limit: req.query.limit ? Number(req.query.limit) : 20
+  }
+  const sortation: SortationParams = {
+    sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
+    sortOrder:
+      req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
+        ? req.query.sortOrder
+        : 'DESC'
+  }
+
+  req.pagination = pagination
+  req.sortation = sortation
+})

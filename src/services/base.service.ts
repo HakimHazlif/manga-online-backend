@@ -1,5 +1,6 @@
 import {
   EntityTarget,
+  FindOneOptions,
   FindOptionsWhere,
   ObjectLiteral,
   Repository
@@ -83,10 +84,16 @@ export abstract class BaseService<
     return query.getManyAndCount() as Promise<[TEntity[], number]>
   }
 
-  async findOneById(id: number): Promise<TEntity | null> {
-    const item = await this.repository.findOneBy({
-      id
-    } as FindOptionsWhere<TEntity>)
+  async findOneById(
+    id: number,
+    joinedTable: string | null = null
+  ): Promise<TEntity | null> {
+    const options = {
+      where: { id } as FindOptionsWhere<TEntity>,
+      relations: joinedTable ? [joinedTable] : []
+    }
+
+    const item = await this.repository.findOne(options)
 
     if (!item) return null
 

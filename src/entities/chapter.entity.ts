@@ -7,6 +7,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn
 } from 'typeorm'
+import { Manga } from './manga.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
 @Index('fk_chapter_users', ['userId'], {})
@@ -56,12 +57,12 @@ export class Chapter {
   })
   updatedAt: Date
 
-  // @ManyToOne(() => Manga, (manga) => manga.chapters, {
-  //   onDelete: 'CASCADE',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
-  // manga: Manga
+  @ManyToOne(() => Manga, (manga) => manga.chapters, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  manga: Manga
 
   // @ManyToOne(() => Users, (users) => users.chapters, {
   //   onDelete: 'NO ACTION',
