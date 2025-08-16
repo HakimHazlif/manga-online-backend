@@ -1,11 +1,11 @@
 import express from 'express'
-import {
-  addChapter,
-  deleteChapter,
-  getChapters,
-  getTargetChapter,
-  updateChapter
-} from '../controllers/chapter.controller'
+// import {
+//   addChapter,
+//   deleteChapter,
+//   getChapters,
+//   getTargetChapter,
+//   updateChapter
+// } from '../controllers/chapter.controller'
 import { addPages, deleteChapterPages } from '../controllers/page.controller'
 import {
   sanitizeBodyFields,
@@ -14,39 +14,37 @@ import {
 import { restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
 import { UserContoller } from '../controllers/auth.controller'
+import { ChapterController } from '../controllers/chapter.controller'
 
 const userController = new UserContoller()
 
 const router = express.Router()
+const chapterController = new ChapterController()
 
-router
-  .route('/')
-  .get(getChapters)
-  .post(
-    userController.authProtect,
-    restrictTo('add_chapter'),
-    sanitizeBodyFields('add', ['pages']),
-    addChapter,
-    addPages
-  )
+router.route('/').get(chapterController.findAll)
+//   .post(
+//     userController.authProtect,
+//     restrictTo('add_chapter'),
+//     sanitizeBodyFields('add', ['pages']),
+//     addChapter,
+//     addPages
+//   )
 
-router
-  .route('/:id')
-  .get(validRequiredParams(), getTargetChapter)
-  .patch(
-    userController.authProtect,
-    restrictTo('edit_chapter'),
-    validRequiredParams(),
-    sanitizeBodyFields('update', ['manga_id', 'user_id']),
-    updateChapter
-  )
-  .delete(
-    userController.authProtect,
-    restrictTo('delete_chapter'),
-    validRequiredParams(),
-    deleteChapterPages,
-    deleteChapter
-  )
+router.route('/:id').get(validRequiredParams(), chapterController.findOneById)
+//   .patch(
+//     userController.authProtect,
+//     restrictTo('edit_chapter'),
+//     validRequiredParams(),
+//     sanitizeBodyFields('update', ['manga_id', 'user_id']),
+//     updateChapter
+//   )
+//   .delete(
+//     userController.authProtect,
+//     restrictTo('delete_chapter'),
+//     validRequiredParams(),
+//     deleteChapterPages,
+//     deleteChapter
+//   )
 
 // router
 // .route('/:id/reviews')

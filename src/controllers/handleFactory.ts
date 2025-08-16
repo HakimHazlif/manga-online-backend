@@ -33,7 +33,7 @@ export abstract class BaseController<
     this.joinedTable = joinedTable
   }
 
-  getAll = catchAsync(async (req, res, next) => {
+  findAll = catchAsync(async (req, res, next) => {
     const filters = req.query
     const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
     excludedFields.forEach((field) => delete filters[field])

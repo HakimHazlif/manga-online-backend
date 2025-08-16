@@ -14,7 +14,7 @@ export abstract class BaseService<
   TFilterParams extends object
 > {
   protected repository: Repository<TEntity>
-  private operatorsMap = new Map(
+  public operatorsMap = new Map(
     Object.entries({
       eq: '=',
       ne: '!=',
@@ -29,7 +29,7 @@ export abstract class BaseService<
 
   constructor(
     entity: { new (): TEntity },
-    private table: string
+    public table: string
   ) {
     this.repository = AppDataSource.getRepository(entity)
   }
@@ -53,30 +53,37 @@ export abstract class BaseService<
       const op = match ? this.operatorsMap.get(match[2]) : '='
 
       if (op === 'IN') {
-        query.andWhere(`manga.${realKey} ${op} (:...${realKey})`, {
+        query.andWhere(`${this.table}.${realKey} ${op} (:...${realKey})`, {
           [realKey]: value.split(',')
         })
       } else if (op === 'LIKE') {
-        query.andWhere(`manga.${realKey} ${op} :${realKey}`, {
+        query.andWhere(`${this.table}.${realKey} ${op} :${realKey}`, {
           [realKey]: `%${value}%`
         })
       } else {
-        query.andWhere(`manga.${realKey} ${op} :${realKey}`, {
+        query.andWhere(`${this.table}.${realKey} ${op} :${realKey}`, {
           [realKey]: value
         })
       }
     })
 
     // search
-    if (search?.trim() && this.table === 'manga') {
+    if (
+      (search?.trim() && this.table === 'manga') ||
+      (search?.trim() && this.table === 'chapter')
+    ) {
       query.andWhere(
-        'manga.name LIKE :search OR manga.otherNames LIKE :search',
+        `${this.table}.name LIKE :search ${
+          this.table === 'manga'
+            ? `OR ${this.table}.otherNames LIKE :search`
+            : ''
+        }`,
         { search: `%${search}%` }
       )
     }
 
     // orderBy
-    query.orderBy(`manga.${sortation.sortBy}`, sortation.sortOrder)
+    query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
 
     // pagination
     query.skip(pagination.offset).take(pagination.limit)
@@ -96,6 +103,13 @@ export abstract class BaseService<
     const item = await this.repository.findOne(options)
 
     if (!item) return null
+
+    if (this.table === 'manga' || this.table === 'chapter')
+      await this.repository.increment(
+        { id } as FindOptionsWhere<TEntity>,
+        'views',
+        1
+      )
 
     return item
   }

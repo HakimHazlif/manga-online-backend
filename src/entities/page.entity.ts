@@ -42,10 +42,10 @@ export class Page {
   })
   updatedAt: Date
 
-  // @ManyToOne(() => Chapter, (chapter) => chapter.pages, {
-  //   onDelete: 'CASCADE',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'chapter_id', referencedColumnName: 'id' }])
-  // chapter: Chapter
+  @ManyToOne(() => Chapter, (chapter) => chapter.pages, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'chapter_id', referencedColumnName: 'id' }])
+  chapter: Chapter
 }

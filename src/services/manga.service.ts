@@ -5,6 +5,7 @@ import AppDataSource from '../config/db'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Manga } from '../entities/manga.entity'
 import { BaseService } from './base.service'
+import { Chapter } from '../entities/chapter.entity'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   mangaRepository = AppDataSource.getRepository(Manga)

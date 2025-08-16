@@ -29,4 +29,6 @@ export const setPaginationSortation = catchAsync(async (req, res, next) => {
 
   req.pagination = pagination
   req.sortation = sortation
+
+  next()
 })

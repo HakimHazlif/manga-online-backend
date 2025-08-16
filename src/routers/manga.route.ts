@@ -11,7 +11,7 @@ import {
   // getHotManga,
   MangaController
 } from '../controllers/manga.controller'
-import { getChaptersOfManga } from '../controllers/chapter.controller'
+// import { getChaptersOfManga } from '../controllers/chapter.controller'
 import {
   extractQueryFilters,
   sanitizeBodyFields,
@@ -20,14 +20,19 @@ import {
 import { restrictTo } from '../middlewares/protect.middleware'
 import { createReview } from '../controllers/reviews.controller'
 import { UserContoller } from '../controllers/auth.controller'
-import { setPaginationSortation } from '../middlewares/query.middleware'
+import {
+  setFilter,
+  setPaginationSortation
+} from '../middlewares/query.middleware'
+import { ChapterController } from '../controllers/chapter.controller'
 
 const userController = new UserContoller()
 const mangaController = new MangaController()
+const chapterController = new ChapterController()
 
 const router = express.Router()
 
-router.route('/').get(extractQueryFilters('manga'), mangaController.getAll)
+router.route('/').get(extractQueryFilters('manga'), mangaController.findAll)
 // .post(
 //   userController.authProtect,
 //   restrictTo('add_manga'),
@@ -35,12 +40,14 @@ router.route('/').get(extractQueryFilters('manga'), mangaController.getAll)
 //   addManga
 // )
 
-router.get(
-  '/:id/chapters',
-  validRequiredParams(),
-  extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
-  getChaptersOfManga
-)
+// router.get(
+//   '/:id/chapters',
+//   validRequiredParams(),
+//   // extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
+//   setFilter,
+//   setPaginationSortation,
+//   chapterController.findManyByMangaId
+// )
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(
   '/slug/:slug',

@@ -8,6 +8,7 @@ import {
   PrimaryGeneratedColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
+import { Page } from './page.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
 @Index('fk_chapter_users', ['userId'], {})
@@ -38,6 +39,9 @@ export class Chapter {
     default: () => "'0'"
   })
   reviewsCount: number | null
+
+  @Column('int', { name: 'views', nullable: true, default: () => "'0'" })
+  views: number | null
 
   @Column('int', { name: 'manga_id', unsigned: true })
   mangaId: number
@@ -71,6 +75,6 @@ export class Chapter {
   // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
   // user: Users
 
-  // @OneToMany(() => Page, (page) => page.chapter)
-  // pages: Page[]
+  @OneToMany(() => Page, (page) => page.chapter)
+  pages: Page[]
 }
