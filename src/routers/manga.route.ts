@@ -34,9 +34,6 @@ router.route('/').get(extractQueryFilters('manga'), mangaController.getAll)
 //   sanitizeBodyFields('add'),
 //   addManga
 // )
-// router.get('/most-viewed', getMostViewedManga)
-// router.get('/hot', getHotManga)
-// router.post('/search', getSearchedManga)
 
 router.get(
   '/:id/chapters',

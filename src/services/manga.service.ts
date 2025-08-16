@@ -13,14 +13,6 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     super(Manga, 'manga')
   }
 
-  async findMangaBySlug(slug: string): Promise<Manga | null> {
-    const manga = await this.mangaRepository.findOneBy({ slug })
-
-    if (!manga) return null
-
-    return manga
-  }
-
   async findMangaByGategory(
     categoryId: number,
     pagination: PaginationParams,

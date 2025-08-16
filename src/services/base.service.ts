@@ -99,4 +99,20 @@ export abstract class BaseService<
 
     return item
   }
+
+  async findOneBy(
+    where: FindOptionsWhere<TEntity>,
+    joinedTable: string | null = null
+  ) {
+    const options = {
+      where,
+      relations: joinedTable ? [joinedTable] : []
+    }
+
+    const item = await this.repository.findOne(options)
+
+    if (!item) return null
+
+    return item
+  }
 }
