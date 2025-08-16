@@ -88,7 +88,7 @@ export class Manga {
 
   @UpdateDateColumn({
     type: 'timestamp',
-    name: 'created_at'
+    name: 'updated_at'
   })
   updatedAt: Date
 

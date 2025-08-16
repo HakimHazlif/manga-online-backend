@@ -35,12 +35,12 @@ const router = express.Router()
 router
   .route('/')
   .get(setFilter, setPaginationSortation, mangaController.findAll)
-// .post(
-//   userController.authProtect,
-//   restrictTo('add_manga'),
-//   sanitizeBodyFields('add'),
-//   addManga
-// )
+  .post(
+    userController.authProtect,
+    restrictTo('add_manga'),
+    sanitizeBodyFields('add'),
+    mangaController.creatOne
+  )
 
 // router.get(
 //   '/:id/chapters',

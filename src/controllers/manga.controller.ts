@@ -29,9 +29,7 @@ export class MangaController extends BaseController<
 
     res.status(200).json({
       status: 'success',
-      data: {
-        result: manga
-      }
+      data: manga
     })
   })
 
@@ -55,8 +53,8 @@ export class MangaController extends BaseController<
 
     res.status(200).json({
       status: 'success',
-      data: {
-        results,
+      data: results,
+      metadata: {
         page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
         resultsNumber: results?.length || 0,
         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,

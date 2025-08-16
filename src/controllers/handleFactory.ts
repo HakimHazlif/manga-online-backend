@@ -9,6 +9,7 @@ import { Filter, Value } from '../types/filter.type'
 import { Models } from '../types/models.types'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
+import { DeepPartial } from 'typeorm'
 
 interface IFindAllService<TEntity, TFilterParams> {
   findAll(
@@ -18,6 +19,7 @@ interface IFindAllService<TEntity, TFilterParams> {
     search?: string | null
   ): Promise<[TEntity[], number]>
   findOneById(id: number, joinedTable?: string): Promise<TEntity | null>
+  createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
 }
 
 export abstract class BaseController<
@@ -54,8 +56,8 @@ export abstract class BaseController<
 
     res.status(200).json({
       status: 'success',
-      data: {
-        results,
+      data: results,
+      metadata: {
         page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
         resultsNumber: results?.length || 0,
         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
@@ -74,9 +76,18 @@ export abstract class BaseController<
 
     res.status(200).json({
       status: 'success',
-      data: {
-        result
-      }
+      data: result
+    })
+  })
+
+  creatOne = catchAsync(async (req, res, next) => {
+    const newItem = req.body as DeepPartial<TEntity>
+
+    const item = await this.service.createOne(newItem)
+
+    res.status(200).json({
+      status: 'success',
+      data: item
     })
   })
 }
