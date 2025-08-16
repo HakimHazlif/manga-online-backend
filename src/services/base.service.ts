@@ -1,4 +1,5 @@
 import {
+  DeepPartial,
   EntityTarget,
   FindOneOptions,
   FindOptionsWhere,
@@ -117,7 +118,7 @@ export abstract class BaseService<
   async findOneBy(
     where: FindOptionsWhere<TEntity>,
     joinedTable: string | null = null
-  ) {
+  ): Promise<TEntity | null> {
     const options = {
       where,
       relations: joinedTable ? [joinedTable] : []
@@ -128,5 +129,9 @@ export abstract class BaseService<
     if (!item) return null
 
     return item
+  }
+
+  async createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity> {
+    return await this.repository.save(createItemDto)
   }
 }
