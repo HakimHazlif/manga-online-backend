@@ -39,7 +39,7 @@ router
     userController.authProtect,
     restrictTo('add_manga'),
     sanitizeBodyFields('add'),
-    mangaController.creatOne
+    mangaController.creat
   )
 
 // router.get(

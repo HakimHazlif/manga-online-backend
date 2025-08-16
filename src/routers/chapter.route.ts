@@ -28,13 +28,12 @@ const chapterController = new ChapterController()
 router
   .route('/')
   .get(setFilter, setPaginationSortation, chapterController.findAll)
-//   .post(
-//     userController.authProtect,
-//     restrictTo('add_chapter'),
-//     sanitizeBodyFields('add', ['pages']),
-//     addChapter,
-//     addPages
-//   )
+  .post(
+    userController.authProtect,
+    restrictTo('add_chapter'),
+    sanitizeBodyFields('add', ['pages']),
+    chapterController.creat
+  )
 
 router.route('/:id').get(validRequiredParams(), chapterController.findOneById)
 //   .patch(

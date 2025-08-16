@@ -19,7 +19,7 @@ interface IFindAllService<TEntity, TFilterParams> {
     search?: string | null
   ): Promise<[TEntity[], number]>
   findOneById(id: number, joinedTable?: string): Promise<TEntity | null>
-  createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
+  create(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
 }
 
 export abstract class BaseController<
@@ -80,10 +80,10 @@ export abstract class BaseController<
     })
   })
 
-  creatOne = catchAsync(async (req, res, next) => {
+  creat = catchAsync(async (req, res, next) => {
     const newItem = req.body as DeepPartial<TEntity>
 
-    const item = await this.service.createOne(newItem)
+    const item = await this.service.create(newItem)
 
     res.status(200).json({
       status: 'success',

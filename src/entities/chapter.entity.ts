@@ -75,6 +75,6 @@ export class Chapter {
   // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
   // user: Users
 
-  @OneToMany(() => Page, (page) => page.chapter)
+  @OneToMany(() => Page, (page) => page.chapter, { cascade: true })
   pages: Page[]
 }
