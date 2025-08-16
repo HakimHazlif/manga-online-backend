@@ -34,27 +34,19 @@ export abstract class BaseController<
   }
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters = req.query
-    const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
-    excludedFields.forEach((field) => delete filters[field])
-    const filterParams = { ...filters } as TFilterParams
-
-    const page = Number(req.query.page)
-    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-    const pagination: PaginationParams = {
-      offset,
+    const filters = (req.filterQueries as TFilterParams) ?? {}
+    const pagination: PaginationParams = req.pagination ?? {
+      offset: 0,
       limit: req.query.limit ? Number(req.query.limit) : 20
     }
-    const sortation: SortationParams = {
-      sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
-      sortOrder:
-        req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
-          ? req.query.sortOrder
-          : 'DESC'
+
+    const sortation: SortationParams = req.sortation ?? {
+      sortBy: 'createdAt',
+      sortOrder: 'DESC'
     }
 
     const [results, total] = await this.service.findAll(
-      filterParams,
+      filters,
       pagination,
       sortation,
       req.query.search as string
@@ -64,7 +56,7 @@ export abstract class BaseController<
       status: 'success',
       data: {
         results,
-        page: offset === 0 ? 1 : offset / 20 + 1,
+        page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
         resultsNumber: results?.length || 0,
         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
         total

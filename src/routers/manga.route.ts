@@ -32,7 +32,9 @@ const chapterController = new ChapterController()
 
 const router = express.Router()
 
-router.route('/').get(extractQueryFilters('manga'), mangaController.findAll)
+router
+  .route('/')
+  .get(setFilter, setPaginationSortation, mangaController.findAll)
 // .post(
 //   userController.authProtect,
 //   restrictTo('add_manga'),
@@ -51,13 +53,13 @@ router.route('/').get(extractQueryFilters('manga'), mangaController.findAll)
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(
   '/slug/:slug',
-
   validRequiredParams(['slug']),
   mangaController.getMangaBySlug
 )
 router.get(
   '/category/:categoryId',
   validRequiredParams(['categoryId']),
+  setPaginationSortation,
   mangaController.getMangaByCategory
 )
 // router

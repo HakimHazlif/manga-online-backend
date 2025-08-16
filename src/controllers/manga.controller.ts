@@ -38,17 +38,13 @@ export class MangaController extends BaseController<
   getMangaByCategory = catchAsync(async (req, res, next) => {
     const { categoryId } = req.params
 
-    const page = Number(req.query.page)
-    const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-    const pagination: PaginationParams = {
-      offset,
-      limit: req.query.limit ? Number(req.query.limit) : 20
+    const pagination: PaginationParams = req.pagination ?? {
+      offset: 0,
+      limit: 20
     }
-    const { sortBy, sortOrder } = req.query
-    const sortation: SortationParams = {
-      sortBy: sortBy ? String(sortBy) : 'createdAt',
-      sortOrder:
-        sortOrder === 'ASC' || sortOrder === 'DESC' ? sortOrder : 'DESC'
+    const sortation: SortationParams = req.sortation ?? {
+      sortBy: 'createdAt',
+      sortOrder: 'DESC'
     }
 
     const [results, total] = await this.mangaService.findMangaByGategory(
@@ -61,7 +57,7 @@ export class MangaController extends BaseController<
       status: 'success',
       data: {
         results,
-        page: offset === 0 ? 1 : offset / 20 + 1,
+        page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
         resultsNumber: results?.length || 0,
         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
         total

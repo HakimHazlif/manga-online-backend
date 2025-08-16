@@ -15,13 +15,19 @@ import { restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
 import { UserContoller } from '../controllers/auth.controller'
 import { ChapterController } from '../controllers/chapter.controller'
+import {
+  setFilter,
+  setPaginationSortation
+} from '../middlewares/query.middleware'
 
 const userController = new UserContoller()
 
 const router = express.Router()
 const chapterController = new ChapterController()
 
-router.route('/').get(chapterController.findAll)
+router
+  .route('/')
+  .get(setFilter, setPaginationSortation, chapterController.findAll)
 //   .post(
 //     userController.authProtect,
 //     restrictTo('add_chapter'),
