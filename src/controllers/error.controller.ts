@@ -4,13 +4,14 @@ import AppError from '../utils/appError'
 
 const handleDuplicateEntryDB = (err: HttpError) => {
   const regex = /Duplicate entry '(.+?)' for key '(.+?)'/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('إدخال مكرر', 401)
   }
 
   const [_, duplicateValue, key] = match
+  console.log(err)
 
   if (key === 'users.users_username_unique')
     return new AppError('اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر', 400)
@@ -28,7 +29,7 @@ const handleDuplicateEntryDB = (err: HttpError) => {
 
 const handleCheckViolatedDB = (err: HttpError) => {
   const regex = /Check constraint '(.+?)' is violated./
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('قيمة غير صالحة: قمت بخرق أحد الشروط الضرورية ', 400)
@@ -44,7 +45,7 @@ const handleCheckViolatedDB = (err: HttpError) => {
 
 const handleInvalidValueTypeDB = (err: HttpError) => {
   const regex = /'(.+?)' for column '(.+?)'/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('قيمة غير صالحة: رجاء تحقق من بياناتك', 400)
@@ -60,7 +61,7 @@ const handleInvalidValueTypeDB = (err: HttpError) => {
 
 const handleRequiredFields = (err: HttpError) => {
   const regex = /Field '(.+?)' doesn't have a default value/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('أحد الحقول المطلوبة مفقود', 400)
@@ -73,7 +74,7 @@ const handleRequiredFields = (err: HttpError) => {
 
 const handleUnknownColumnDB = (err: HttpError) => {
   const regex = /Unknown column '(.+?)' in '(.+?)'/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError(
@@ -92,7 +93,7 @@ const handleUnknownColumnDB = (err: HttpError) => {
 
 const handleTruncatedValueDB = (err: HttpError) => {
   const regex = /Truncated incorrect DOUBLE value: '(.+?)'/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
@@ -108,7 +109,7 @@ const handleTruncatedValueDB = (err: HttpError) => {
 
 const handleNullEntryDB = (err: HttpError) => {
   const regex = /Column '(.+?)' cannot be null/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
@@ -121,7 +122,7 @@ const handleNullEntryDB = (err: HttpError) => {
 
 const handleLongEntryDB = (err: HttpError) => {
   const regex = /Data too long for column '(.+?)'/
-  const match = err.message.match(regex)
+  const match = err.sqlMessage?.match(regex)
 
   if (!match) {
     return new AppError('قيمة غير صالحة: بيانات طويلة للغاية', 400)
@@ -179,6 +180,7 @@ export default (
     sendErrorDev(err, res)
   } else if (process.env.NODE_ENV === 'production') {
     let error = { ...err }
+    error.message = err.message // I have to add this because I send error from userService
 
     switch (error.code) {
       case 'ER_DUP_ENTRY':
