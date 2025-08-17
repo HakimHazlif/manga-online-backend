@@ -1,4 +1,4 @@
-import { IsIn, IsOptional, IsString, MinLength } from 'class-validator'
+import { IsBoolean, IsOptional, IsString, MinLength } from 'class-validator'
 
 export class FindMangaParams {
   @IsOptional()
@@ -26,11 +26,11 @@ export class FindMangaParams {
   userId?: string
 
   @IsOptional()
-  @IsString()
+  @IsBoolean()
   cover?: string
 
   @IsOptional()
-  @IsString()
+  @IsBoolean()
   hot?: string
 
   @IsOptional()

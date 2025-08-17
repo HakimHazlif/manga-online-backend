@@ -21,37 +21,6 @@ export class ChapterController extends BaseController<
   constructor() {
     super(new ChapterService(), 'pages')
   }
-
-  // findManyByMangaId = catchAsync(async (req, res, next) => {
-  //   const mangaId = req.params.id
-
-  //   const filters = req.filterQueries ?? {}
-  //   const pagination = req.pagination ?? { limit: 20, offset: 0 }
-  //   const sortation = req.sortation ?? {
-  //     sortBy: 'createdAt',
-  //     sortOrder: 'DESC'
-  //   }
-  //   const page = Number(req.query.page)
-  //   const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
-
-  //   const [chapters, total] = await this.service.findManyByMangaId(
-  //     Number(mangaId),
-  //     filters,
-  //     pagination,
-  //     sortation
-  //   )
-
-  //   res.status(200).json({
-  //     status: 'success',
-  //     data: {
-  //       results: chapters,
-  //       page: pagination?.offset === 0 ? 1 : offset / 20 + 1,
-  //       resultsNumber: chapters?.length || 0,
-  //       pages: pagination?.limit > 0 ? Math.ceil(total / pagination?.limit) : 0,
-  //       total
-  //     }
-  //   })
-  // })
 }
 
 // export const getChapters = getAll({ Model: Chapter, tableLabel: 'chapters' })

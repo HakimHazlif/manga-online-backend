@@ -35,9 +35,9 @@ export class Permissions {
   })
   updatedAt: Date
 
-  // @OneToMany(
-  //   () => PermissionRole,
-  //   (permissionRole) => permissionRole.permission
-  // )
-  // permissionRoles: PermissionRole[]
+  @OneToMany(
+    () => PermissionRole,
+    (permissionRole) => permissionRole.permission
+  )
+  permissionRoles: PermissionRole[]
 }

@@ -3,6 +3,7 @@ import { Author } from './author.entity'
 import { Manga } from './manga.entity'
 
 @Index('fk_author_manga', ['authorId'], {})
+@Index('fk_manga_author', ['mangaId'], {})
 @Entity('author_manga', { schema: 'manga_online' })
 export class AuthorManga {
   @Column('int', { primary: true, name: 'manga_id', unsigned: true })
@@ -19,14 +20,14 @@ export class AuthorManga {
   })
   type: boolean
 
-  // @ManyToOne(() => Author, (author) => author.authorMangas, {
-  //   onDelete: 'CASCADE',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'author_id', referencedColumnName: 'id' }])
-  // author: Author
+  @ManyToOne(() => Author, (author) => author.authorManga, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'author_id', referencedColumnName: 'id' }])
+  author: Author
 
-  // @ManyToOne(() => Manga, (manga) => manga.authorMangas, {
+  // @ManyToOne(() => Manga, (manga) => manga.authorManga, {
   //   onDelete: 'CASCADE',
   //   onUpdate: 'NO ACTION'
   // })

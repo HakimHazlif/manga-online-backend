@@ -1,4 +1,11 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
+} from 'typeorm'
 import { Manga } from './manga.entity'
 
 @Entity('status', { schema: 'manga_online' })
@@ -9,18 +16,18 @@ export class Status {
   @Column('varchar', { name: 'label', length: 250 })
   label: string
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 
-  // @OneToMany(() => Manga, (manga) => manga.status)
-  // manga: Manga[]
+  @OneToMany(() => Manga, (manga) => manga.status)
+  manga: Manga[]
 }

@@ -1,10 +1,12 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { Chapter } from './chapter.entity'
 
@@ -30,15 +32,15 @@ export class Page {
   @Column('int', { name: 'chapter_id', unsigned: true })
   chapterId: number
 
-  @Column('datetime', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('datetime', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 

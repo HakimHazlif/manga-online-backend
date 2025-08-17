@@ -93,7 +93,7 @@ export class Manga {
   updatedAt: Date
 
   // @OneToMany(() => AuthorManga, (authorManga) => authorManga.manga)
-  // authorMangas: AuthorManga[]
+  // authorManga: AuthorManga[]
 
   @ManyToMany(() => Category, (category) => category.manga)
   categories: Category[]
@@ -101,35 +101,35 @@ export class Manga {
   @OneToMany(() => Chapter, (chapter) => chapter.manga)
   chapters: Chapter[]
 
-  // @ManyToOne(() => Status, (status) => status.manga, {
-  //   onDelete: 'NO ACTION',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'status_id', referencedColumnName: 'id' }])
-  // status: Status
+  @ManyToOne(() => Status, (status) => status.manga, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'status_id', referencedColumnName: 'id' }])
+  status: Status
 
-  // @ManyToOne(() => Comictype, (comictype) => comictype.manga, {
-  //   onDelete: 'NO ACTION',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'type_id', referencedColumnName: 'id' }])
-  // type: Comictype
+  @ManyToOne(() => Comictype, (comictype) => comictype.manga, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'type_id', referencedColumnName: 'id' }])
+  type: Comictype
 
-  // @ManyToOne(() => Users, (users) => users.manga, {
-  //   onDelete: 'NO ACTION',
-  //   onUpdate: 'NO ACTION'
-  // })
+  @ManyToOne(() => Users, (users) => users.manga, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
   // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  // user: Users
+  user: Users
 
-  // @ManyToMany(() => Tag, (tag) => tag.manga)
-  // @JoinTable({
-  //   name: 'manga_tag',
-  //   joinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
-  //   inverseJoinColumns: [{ name: 'tag_id', referencedColumnName: 'id' }],
-  //   schema: 'manga_online'
-  // })
-  // tags: Tag[]
+  @ManyToMany(() => Tag, (tag) => tag.manga)
+  @JoinTable({
+    name: 'manga_tag',
+    joinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
+    inverseJoinColumns: [{ name: 'tag_id', referencedColumnName: 'id' }],
+    schema: 'manga_online'
+  })
+  tags: Tag[]
 
   // @OneToMany(() => Reviews, (reviews) => reviews.manga)
   // reviews: Reviews[]

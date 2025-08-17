@@ -1,9 +1,11 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   OneToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
 
@@ -24,18 +26,18 @@ export class Roles {
   @Column('varchar', { name: 'slug', unique: true, length: 255 })
   slug: string
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 
-  // @OneToMany(() => PermissionRole, (permissionRole) => permissionRole.role)
-  // permissionRoles: PermissionRole[]
+  @OneToMany(() => PermissionRole, (permissionRole) => permissionRole.role)
+  permissionRoles: PermissionRole[]
 }

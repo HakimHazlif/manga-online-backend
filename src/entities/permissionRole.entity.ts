@@ -26,17 +26,17 @@ export class PermissionRole {
   @Column('int', { name: 'role_id', unsigned: true })
   roleId: number
 
-  // @ManyToOne(() => Permissions, (permissions) => permissions.permissionRoles, {
-  //   onDelete: 'CASCADE',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'permission_id', referencedColumnName: 'id' }])
-  // permission: Permissions
+  @ManyToOne(() => Permissions, (permissions) => permissions.permissionRoles, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'permission_id', referencedColumnName: 'id' }])
+  permission: Permissions
 
-  // @ManyToOne(() => Roles, (roles) => roles.permissionRoles, {
-  //   onDelete: 'CASCADE',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'role_id', referencedColumnName: 'id' }])
-  // role: Roles
+  @ManyToOne(() => Roles, (roles) => roles.permissionRoles, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([{ name: 'role_id', referencedColumnName: 'id' }])
+  role: Roles
 }

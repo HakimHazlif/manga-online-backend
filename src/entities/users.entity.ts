@@ -3,11 +3,14 @@ import {
   CreateDateColumn,
   Entity,
   Index,
+  OneToMany,
   PrimaryGeneratedColumn,
   Unique,
   UpdateDateColumn
 } from 'typeorm'
 import { Theme, UserStatus } from '../types/user.types'
+import { Chapter } from './chapter.entity'
+import { Manga } from './manga.entity'
 
 @Entity('users', { schema: 'manga_online' })
 @Unique('users_username_unique', ['username'])
@@ -95,8 +98,8 @@ export class Users {
   @Column('timestamp', { name: 'password_changed_at', nullable: true })
   passwordChangedAt: Date | null
 
-  // @OneToMany(() => Chapter, (chapter) => chapter.user)
-  // chapters: Chapter[]
+  @OneToMany(() => Chapter, (chapter) => chapter.user)
+  chapters: Chapter[]
 
   // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
   // commentLikes: CommentLikes[]
@@ -110,8 +113,8 @@ export class Users {
   // @OneToMany(() => Comments, (comments) => comments.user)
   // comments: Comments[]
 
-  // @OneToMany(() => Manga, (manga) => manga.user)
-  // manga: Manga[]
+  @OneToMany(() => Manga, (manga) => manga.user)
+  manga: Manga[]
 
   // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.user)
   // reviewReactions: ReviewReactions[]

@@ -1,14 +1,17 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { Page } from './page.entity'
+import { Users } from './users.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
 @Index('fk_chapter_users', ['userId'], {})
@@ -49,15 +52,15 @@ export class Chapter {
   @Column('int', { name: 'user_id', unsigned: true, default: () => "'1'" })
   userId: number
 
-  @Column('datetime', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('datetime', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 
@@ -68,12 +71,18 @@ export class Chapter {
   @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
   manga: Manga
 
-  // @ManyToOne(() => Users, (users) => users.chapters, {
-  //   onDelete: 'NO ACTION',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  // user: Users
+  @ManyToOne(() => Users, (users) => users.chapters, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  // @JoinColumn([
+  //   {
+  //     name: 'user_id',
+  //     referencedColumnName: 'id',
+  //     foreignKeyConstraintName: 'fk_chapter_users'
+  //   }
+  // ])
+  user: Users
 
   @OneToMany(() => Page, (page) => page.chapter, { cascade: true })
   pages: Page[]

@@ -1,4 +1,10 @@
-import { Column, Entity, ManyToMany } from 'typeorm'
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  ManyToMany,
+  UpdateDateColumn
+} from 'typeorm'
 import { Manga } from './manga.entity'
 
 @Entity('tag', { schema: 'manga_online' })
@@ -12,18 +18,18 @@ export class Tag {
   @Column('varchar', { name: 'slug', length: 255 })
   slug: string
 
-  @Column('timestamp', {
-    name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at'
   })
   createdAt: Date
 
-  @Column('timestamp', {
-    name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at'
   })
   updatedAt: Date
 
-  // @ManyToMany(() => Manga, (manga) => manga.tags)
-  // manga: Manga[]
+  @ManyToMany(() => Manga, (manga) => manga.tags)
+  manga: Manga[]
 }
