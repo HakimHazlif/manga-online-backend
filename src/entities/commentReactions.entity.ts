@@ -1,10 +1,12 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { Comments } from './comments.entity'
 import { Users } from './users.entity'
@@ -34,15 +36,19 @@ export class CommentReactions {
   })
   reactionType: ReactionTypes
 
-  @Column('timestamp', {
+  @CreateDateColumn({
+    type: 'timestamp',
     name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
   createdAt: Date
 
-  @Column('timestamp', {
+  @UpdateDateColumn({
+    type: 'timestamp',
     name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
   updatedAt: Date
 

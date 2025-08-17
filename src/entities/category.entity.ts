@@ -26,13 +26,17 @@ export class Category {
 
   @CreateDateColumn({
     type: 'timestamp',
-    name: 'created_at'
+    name: 'created_at',
+    insert: false,
+    update: false
   })
   createdAt: Date
 
   @UpdateDateColumn({
     type: 'timestamp',
-    name: 'updated_at'
+    name: 'updated_at',
+    insert: false,
+    update: false
   })
   updatedAt: Date
 

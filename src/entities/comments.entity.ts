@@ -1,11 +1,13 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { CommentLikes } from './commentLikes.entity'
 import { CommentReactions } from './commentReactions.entity'
@@ -56,15 +58,19 @@ export class Comments {
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
 
-  @Column('timestamp', {
+  @CreateDateColumn({
+    type: 'timestamp',
     name: 'created_at',
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
   createdAt: Date
 
-  @Column('timestamp', {
+  @UpdateDateColumn({
+    type: 'timestamp',
     name: 'updated_at',
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
   updatedAt: Date
 

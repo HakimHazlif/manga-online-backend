@@ -1,11 +1,13 @@
 import {
   Column,
+  CreateDateColumn,
   Entity,
   Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
 } from 'typeorm'
 import { ReviewReactions } from './reviewReactions.entity'
 import { Manga } from './manga.entity'
@@ -16,7 +18,11 @@ import { CommentStatus } from '../types/review-comment.type'
 @Index('fk_review_manga', ['mangaId'], {})
 @Entity('reviews', { schema: 'manga_online' })
 export class Reviews {
-  @PrimaryGeneratedColumn('increment', { type: 'int', name: 'id', unsigned: true })
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
   id: number
 
   @Column('longtext', { name: 'review', nullable: true })
@@ -46,19 +52,21 @@ export class Reviews {
   @Column('int', { name: 'manga_id', unsigned: true })
   mangaId: number
 
-  @Column('timestamp', {
+  @CreateDateColumn({
+    type: 'timestamp',
     name: 'created_at',
-    nullable: true,
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
-  createdAt: Date | null
+  createdAt: Date
 
-  @Column('timestamp', {
+  @UpdateDateColumn({
+    type: 'timestamp',
     name: 'updated_at',
-    nullable: true,
-    default: () => 'CURRENT_TIMESTAMP'
+    insert: false,
+    update: false
   })
-  updatedAt: Date | null
+  updatedAt: Date
 
   // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.review)
   // reviewReactions: ReviewReactions[]

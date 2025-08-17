@@ -136,4 +136,9 @@ export abstract class BaseService<
 
     return await this.repository.save(newItem)
   }
+
+  async update(user: TEntity, updateItemDto: DeepPartial<TEntity>) {
+    const item = Object.assign(user, updateItemDto)
+    return await this.repository.save(item)
+  }
 }
