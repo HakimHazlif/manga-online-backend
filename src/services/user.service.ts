@@ -16,11 +16,24 @@ export class UserService {
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
-      where: { email: createUserDto.email }
+      where: [
+        { email: createUserDto.email },
+        { username: createUserDto.username }
+      ]
     })
 
+    // I was using MySql unique index for this handling, but now the TypeORM only returns table.IDX_444..., even when I tried to use custom index by decoration, so I had to create this method here
     if (existingUser) {
-      throw new Error('المستخدم موجود مسبقا')
+      if (createUserDto.username === existingUser.username) {
+        throw new AppError(
+          'اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر',
+          400
+        )
+      } else
+        throw new AppError(
+          'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
+          400
+        )
     }
 
     const hashedPassword = await bcrypt.hash(createUserDto.password, 12)
