@@ -3,38 +3,40 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import {
-  createCategory,
-  deleteCategory,
-  getAllCategories,
-  updateCategory
-} from '../controllers/category.controller'
+
 import { restrictTo } from '../middlewares/protect.middleware'
 import { UserContoller } from '../controllers/auth.controller'
+import { CategoryController } from '../controllers/category.controller'
+import { MangaController } from '../controllers/manga.controller'
 
 const userController = new UserContoller()
+const categoryController = new CategoryController()
+const mangaController = new MangaController()
 
 const router = express.Router()
 
-router
-  .route('/')
-  .get(getAllCategories)
-  .post(
-    userController.authProtect,
-    restrictTo('add_category'),
-    sanitizeBodyFields('add'),
-    createCategory
-  )
+// router
+//   .route('/')
+//   .get(getAllCategories)
+//   .post(
+//     userController.authProtect,
+//     restrictTo('add_category'),
+//     sanitizeBodyFields('add'),
+//     createCategory
+//   )
 
-router.use(userController.authProtect)
-router
-  .route('/:id')
-  .patch(
-    restrictTo('edit_category'),
-    validRequiredParams(),
-    sanitizeBodyFields('update'),
-    updateCategory
-  )
-  .delete(restrictTo('delete_category'), validRequiredParams(), deleteCategory)
+router.get('/:id/manga', categoryController.findOneById)
+// router.get('/:id/manga', mangaController.getMangaByCategory)
+
+// router.use(userController.authProtect)
+// router
+//   .route('/:id')
+//   .patch(
+//     restrictTo('edit_category'),
+//     validRequiredParams(),
+//     sanitizeBodyFields('update'),
+//     updateCategory
+//   )
+//   .delete(restrictTo('delete_category'), validRequiredParams(), deleteCategory)
 
 export default router
