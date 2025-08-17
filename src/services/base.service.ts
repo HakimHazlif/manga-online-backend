@@ -136,17 +136,4 @@ export abstract class BaseService<
 
     return await this.repository.save(newItem)
   }
-
-  async createManyByInsetedId(
-    insertId: number,
-    instedCol: string,
-    createItemDtos: DeepPartial<TEntity>[]
-  ): Promise<TEntity[]> {
-    const items = createItemDtos.map((item) => ({
-      [instedCol]: insertId,
-      ...item
-    }))
-
-    return await this.repository.save(items)
-  }
 }
