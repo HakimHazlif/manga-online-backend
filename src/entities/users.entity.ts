@@ -2,12 +2,18 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn
 } from 'typeorm'
 import { Theme, UserStatus } from '../types/user.types'
 
+// @Unique('users_username_unique', ['username'])
+// @Unique('users_email_unique', ['email'])
 @Entity('users', { schema: 'manga_online' })
+@Unique('users_username_unique', ['username'])
+@Unique('users_email_unique', ['email'])
 export class Users {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -16,10 +22,12 @@ export class Users {
   })
   id: number
 
-  @Column('varchar', { name: 'username', length: 255 })
+  // @Index('users_username_unique', { unique: true })
+  @Column('varchar', { name: 'username', length: 255, unique: true })
   username: string
 
-  @Column('varchar', { name: 'email', length: 255 })
+  // @Index('users_email_unique', { unique: true })
+  @Column('varchar', { name: 'email', length: 255, unique: true })
   email: string
 
   @Column('varchar', { name: 'bio', nullable: true, length: 400 })
