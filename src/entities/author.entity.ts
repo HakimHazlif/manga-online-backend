@@ -2,11 +2,13 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinTable,
+  ManyToMany,
   OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from 'typeorm'
-import { AuthorManga } from './authorManga.entity'
+import { Manga } from './manga.entity'
 
 @Entity('author', { schema: 'manga_online' })
 export class Author {
@@ -36,6 +38,13 @@ export class Author {
   })
   updatedAt: Date
 
-  @OneToMany(() => AuthorManga, (authorManga) => authorManga.author)
-  authorManga: AuthorManga[]
+  @ManyToMany(() => Manga, (Manga) => Manga.authors)
+  @JoinTable()
+  // @JoinTable({
+  //   name: 'author_manga',
+  //   joinColumns: [{ name: 'author_id', referencedColumnName: 'id' }],
+  //   inverseJoinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
+  //   schema: 'manga_online'
+  // })
+  manga: Manga[]
 }

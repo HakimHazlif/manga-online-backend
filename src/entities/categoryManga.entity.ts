@@ -1,6 +1,9 @@
-import { Column, Entity, Unique } from 'typeorm'
+import { Column, Entity, Index, Unique } from 'typeorm'
 
-@Unique(['manga_id', 'category_id'])
+// @Unique(['manga_id', 'category_id'])
+@Index('unique_manga_category', ['mangaId', 'categoryId'], {
+  unique: true
+})
 @Entity()
 export class categoryManga {
   @Column({

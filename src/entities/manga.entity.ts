@@ -11,7 +11,6 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from 'typeorm'
-import { AuthorManga } from './authorManga.entity'
 import { Category } from './category.entity'
 import { Chapter } from './chapter.entity'
 import { Status } from './status.entity'
@@ -19,6 +18,7 @@ import { Comictype } from './comictype.entity'
 import { Users } from './users.entity'
 import { Tag } from './tag.entity'
 import { Reviews } from './reviews.entity'
+import { Author } from './author.entity'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
@@ -96,8 +96,8 @@ export class Manga {
   })
   updatedAt: Date
 
-  // @OneToMany(() => AuthorManga, (authorManga) => authorManga.manga)
-  // authorManga: AuthorManga[]
+  @ManyToMany(() => Author, (author) => author.manga)
+  authors: Author[]
 
   @ManyToMany(() => Category, (category) => category.manga)
   categories: Category[]
