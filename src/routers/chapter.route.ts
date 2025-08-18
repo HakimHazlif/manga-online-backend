@@ -35,21 +35,22 @@ router
     chapterController.creat
   )
 
-router.route('/:id').get(validRequiredParams(), chapterController.findOneById)
-//   .patch(
-//     userController.authProtect,
-//     restrictTo('edit_chapter'),
-//     validRequiredParams(),
-//     sanitizeBodyFields('update', ['manga_id', 'user_id']),
-//     updateChapter
-//   )
-//   .delete(
-//     userController.authProtect,
-//     restrictTo('delete_chapter'),
-//     validRequiredParams(),
-//     deleteChapterPages,
-//     deleteChapter
-//   )
+router
+  .route('/:id')
+  .get(validRequiredParams(), chapterController.findOneById)
+  //   .patch(
+  //     userController.authProtect,
+  //     restrictTo('edit_chapter'),
+  //     validRequiredParams(),
+  //     sanitizeBodyFields('update', ['manga_id', 'user_id']),
+  //     updateChapter
+  //   )
+  .delete(
+    userController.authProtect,
+    restrictTo('delete_chapter'),
+    validRequiredParams(),
+    chapterController.delete
+  )
 
 // router
 // .route('/:id/reviews')

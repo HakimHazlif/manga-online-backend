@@ -71,12 +71,12 @@ router
     sanitizeBodyFields('update', ['userId']),
     mangaController.update
   )
-//   .delete(
-//     userController.authProtect,
-//     restrictTo('delete_manga'),
-//     validRequiredParams(),
-//     deleteManga
-//   )
+  .delete(
+    userController.authProtect,
+    restrictTo('delete_manga'),
+    validRequiredParams(),
+    mangaController.delete
+  )
 
 router
   .route('/:id/reviews')

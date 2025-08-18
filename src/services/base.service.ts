@@ -45,11 +45,8 @@ export abstract class BaseService<
   ): Promise<[TEntity[], number]> {
     const query = this.repository.createQueryBuilder(this.table)
 
-    // excludes search and sort params from filters
-    const filtersQuery = { ...filters }
-
     // addWhere for each filter
-    Object.entries(filtersQuery).forEach(([key, value]) => {
+    Object.entries(filters).forEach(([key, value]) => {
       const match = key.match(/^([^\[]+)\[([^\]]+)\]$/) // from query like name[ne], releaseDate=[gte]2010
 
       const realKey = match ? match[1] : key
@@ -101,7 +98,7 @@ export abstract class BaseService<
     const options = {
       where: { id } as FindOptionsWhere<TEntity>,
       relations: joinedTable ? [joinedTable] : []
-    }
+    } as FindOneOptions<TEntity>
 
     const item = await this.findOneOrFail(options)
 
@@ -115,7 +112,7 @@ export abstract class BaseService<
     const options = {
       where,
       relations: joinedTable ? [joinedTable] : []
-    }
+    } as FindOneOptions<TEntity>
 
     const item = await this.findOneOrFail(options)
 
@@ -134,10 +131,14 @@ export abstract class BaseService<
   ): Promise<TEntity> {
     const oldItem = await this.findOneOrFail({
       where: { id }
-    } as FindOneOptions)
+    } as FindOneOptions<TEntity>)
 
     const item = Object.assign(oldItem, updateItemDto)
     return await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+  }
+
+  async deleteOne(id: number): Promise<void> {
+    await this.repository.delete(id)
   }
 
   private async findOneOrFail(
@@ -147,7 +148,7 @@ export abstract class BaseService<
 
     if (!item)
       throw new AppError(
-        `${this.table.endsWith('s') ? this.table.slice(0, -1) : this.table} not found`,
+        `${this.table.endsWith('s') ? this.table.slice(0, -1) : this.table} not found. Make sure you pass a correct params`,
         404
       )
 

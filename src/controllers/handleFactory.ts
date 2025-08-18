@@ -25,6 +25,7 @@ interface IFindAllService<TEntity, TFilterParams> {
   ): Promise<TEntity>
   create(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
   update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
+  deleteOne(id: number): Promise<void>
 }
 
 export abstract class BaseController<
@@ -105,6 +106,14 @@ export abstract class BaseController<
       status: 'success',
       data: item
     })
+  })
+
+  delete = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    await this.service.deleteOne(Number(id))
+
+    res.sendStatus(204)
   })
 }
 
