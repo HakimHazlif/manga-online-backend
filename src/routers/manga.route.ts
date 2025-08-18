@@ -62,15 +62,15 @@ router.get(
   setPaginationSortation,
   mangaController.getMangaByCategory
 )
-// router
-//   .route('/:id')
-//   .patch(
-//     userController.authProtect,
-//     restrictTo('edit_manga'),
-//     validRequiredParams(),
-//     sanitizeBodyFields('update', ['user_id']),
-//     updateManga
-//   )
+router
+  .route('/:id')
+  .patch(
+    userController.authProtect,
+    restrictTo('edit_manga'),
+    validRequiredParams(),
+    sanitizeBodyFields('update', ['userId']),
+    mangaController.update
+  )
 //   .delete(
 //     userController.authProtect,
 //     restrictTo('delete_manga'),

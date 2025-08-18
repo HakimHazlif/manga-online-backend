@@ -9,7 +9,7 @@ import { Filter, Value } from '../types/filter.type'
 import { Models } from '../types/models.types'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
-import { DeepPartial } from 'typeorm'
+import { DeepPartial, FindOptionsWhere } from 'typeorm'
 
 interface IFindAllService<TEntity, TFilterParams> {
   findAll(
@@ -18,8 +18,13 @@ interface IFindAllService<TEntity, TFilterParams> {
     sortation: SortationParams,
     search?: string | null
   ): Promise<[TEntity[], number]>
-  findOneById(id: number, joinedTable?: string): Promise<TEntity | null>
+  findOneById(id: number, joinedTable?: string): Promise<TEntity>
+  findOneBy(
+    where: FindOptionsWhere<TEntity>,
+    joinedTable: string | null
+  ): Promise<TEntity>
   create(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
+  update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
 }
 
 export abstract class BaseController<
@@ -84,6 +89,17 @@ export abstract class BaseController<
     const newItem = req.body as DeepPartial<TEntity>
 
     const item = await this.service.create(newItem)
+
+    res.status(200).json({
+      status: 'success',
+      data: item
+    })
+  })
+
+  update = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+    const updatedItem = req.sanitizedBody as DeepPartial<TEntity>
+    const item = await this.service.update(Number(id), updatedItem)
 
     res.status(200).json({
       status: 'success',

@@ -4,11 +4,13 @@ import {
   FindOneOptions,
   FindOptionsWhere,
   ObjectLiteral,
-  Repository
+  Repository,
+  WhereExpressionBuilder
 } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
+import AppError from '../utils/appError'
 
 export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral,
@@ -95,22 +97,13 @@ export abstract class BaseService<
   async findOneById(
     id: number,
     joinedTable: string | null = null
-  ): Promise<TEntity | null> {
+  ): Promise<TEntity> {
     const options = {
       where: { id } as FindOptionsWhere<TEntity>,
       relations: joinedTable ? [joinedTable] : []
     }
 
-    const item = await this.repository.findOne(options)
-
-    if (!item) return null
-
-    if (this.table === 'manga' || this.table === 'chapter')
-      await this.repository.increment(
-        { id } as FindOptionsWhere<TEntity>,
-        'views',
-        1
-      )
+    const item = await this.findOneOrFail(options)
 
     return item
   }
@@ -118,15 +111,13 @@ export abstract class BaseService<
   async findOneBy(
     where: FindOptionsWhere<TEntity>,
     joinedTable: string | null = null
-  ): Promise<TEntity | null> {
+  ): Promise<TEntity> {
     const options = {
       where,
       relations: joinedTable ? [joinedTable] : []
     }
 
-    const item = await this.repository.findOne(options)
-
-    if (!item) return null
+    const item = await this.findOneOrFail(options)
 
     return item
   }
@@ -137,8 +128,39 @@ export abstract class BaseService<
     return await this.repository.save(newItem)
   }
 
-  async update(user: TEntity, updateItemDto: DeepPartial<TEntity>) {
-    const item = Object.assign(user, updateItemDto)
-    return await this.repository.save(item)
+  async update(
+    id: number,
+    updateItemDto: DeepPartial<TEntity>
+  ): Promise<TEntity> {
+    const oldItem = await this.findOneOrFail({
+      where: { id }
+    } as FindOneOptions)
+
+    const item = Object.assign(oldItem, updateItemDto)
+    return await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+  }
+
+  private async findOneOrFail(
+    where: FindOneOptions<TEntity>
+  ): Promise<TEntity> {
+    const item = await this.repository.findOne(where)
+
+    if (!item)
+      throw new AppError(
+        `${this.table.endsWith('s') ? this.table.slice(0, -1) : this.table} not found`,
+        404
+      )
+
+    this.increaseViews(item.id)
+    return item
+  }
+
+  private async increaseViews(id: number): Promise<void> {
+    if (this.table === 'manga' || this.table === 'chapter')
+      await this.repository.increment(
+        { id } as FindOptionsWhere<TEntity>,
+        'views',
+        1
+      )
   }
 }

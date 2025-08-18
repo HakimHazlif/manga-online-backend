@@ -79,9 +79,9 @@ export const sanitizeBodyFields = (
         new AppError(`طلب سيء: طلبك فارغ. يرجى تقديم الحقول المناسبة`, 400)
       )
 
-    const defaulFields = ['id', 'created_at', 'updated_at', ...unwantedFields]
+    const defaulFields = ['id', 'createdAt', 'updatedAt', ...unwantedFields]
 
-    // Explanation: skip 'id', 'created_at', 'updated_at', and other property in next handler
+    // Explanation: skip 'id', 'created_at', 'updated_at', and other property in the next handler
     const fields = Object.fromEntries(
       Object.entries(req.body).filter(
         ([key, value]) => !defaulFields.includes(key) || !value
