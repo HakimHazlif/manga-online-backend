@@ -14,7 +14,6 @@ import { Page } from './page.entity'
 import { Users } from './users.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
-@Index('fk_chapter_users', ['userId'], {})
 @Entity('chapter', { schema: 'manga_online' })
 export class Chapter {
   @PrimaryGeneratedColumn('increment', {
@@ -35,13 +34,6 @@ export class Chapter {
 
   @Column('int', { name: 'volume', nullable: true })
   volume: number | null
-
-  @Column('int', {
-    name: 'reviews_count',
-    nullable: true,
-    default: () => "'0'"
-  })
-  reviewsCount: number | null
 
   @Column('int', { name: 'views', nullable: true, default: () => "'0'" })
   views: number | null
@@ -79,13 +71,13 @@ export class Chapter {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  // @JoinColumn([
-  //   {
-  //     name: 'user_id',
-  //     referencedColumnName: 'id',
-  //     foreignKeyConstraintName: 'fk_chapter_users'
-  //   }
-  // ])
+  @JoinColumn([
+    {
+      name: 'user_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_chapter_users'
+    }
+  ])
   user: Users
 
   @OneToMany(() => Page, (page) => page.chapter, { cascade: true })

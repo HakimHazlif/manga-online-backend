@@ -21,6 +21,8 @@ export const restrictTo = (...permissionNames: string[]) =>
       [roleId, permissionNames]
     )
 
+    console.log(permissionNames, permissionRows, roleId)
+
     if (
       !permissionRows ||
       (Array.isArray(permissionRows) && permissionRows.length === 0) ||

@@ -1,4 +1,14 @@
-import { Column, Entity, Index, Unique } from 'typeorm'
+import {
+  Column,
+  Entity,
+  Index,
+  JoinColumn,
+  ManyToOne,
+  PrimaryColumn,
+  Unique
+} from 'typeorm'
+import { Manga } from './manga.entity'
+import { Category } from './category.entity'
 
 // @Unique(['manga_id', 'category_id'])
 @Index('unique_manga_category', ['mangaId', 'categoryId'], {
@@ -6,19 +16,19 @@ import { Column, Entity, Index, Unique } from 'typeorm'
 })
 @Entity()
 export class categoryManga {
-  @Column({
-    name: 'manga_id',
-    type: 'int',
-    unsigned: true,
-    primary: true
-  })
+  @PrimaryColumn({ name: 'manga_id', type: 'int', unsigned: true })
   mangaId: number
 
-  @Column({
-    name: 'category_id',
-    type: 'int',
-    unsigned: true,
-    primary: true
-  })
+  @PrimaryColumn({ name: 'category_id', type: 'int', unsigned: true })
   categoryId: number
+
+  @ManyToOne(() => Manga, (manga) => manga.categories, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'manga_id', referencedColumnName: 'id' })
+  manga: Manga
+
+  @ManyToOne(() => Category, (category) => category.manga, {
+    onDelete: 'CASCADE'
+  })
+  @JoinColumn({ name: 'category_id', referencedColumnName: 'id' })
+  category: Category
 }

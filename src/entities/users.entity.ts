@@ -13,8 +13,6 @@ import { Chapter } from './chapter.entity'
 import { Manga } from './manga.entity'
 
 @Entity('users', { schema: 'manga_online' })
-@Unique('users_username_unique', ['username'])
-@Unique('users_email_unique', ['email'])
 export class Users {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -23,19 +21,36 @@ export class Users {
   })
   id: number
 
-  @Column('varchar', { name: 'username', length: 255, unique: true })
+  @Column('varchar', { name: 'username', length: 255 })
+  @Unique('users_username_unique', ['username'])
   username: string
 
-  @Column('varchar', { name: 'email', length: 255, unique: true })
+  @Column('varchar', { name: 'email', length: 255 })
+  @Unique('users_email_unique', ['username'])
   email: string
 
-  @Column('varchar', { name: 'bio', nullable: true, length: 400 })
-  bio: string | null
-
-  @Column('varchar', { name: 'password', nullable: true, length: 255 })
+  @Column('varchar', {
+    name: 'password',
+    nullable: true,
+    length: 255,
+    default: null
+  })
   password: string | null
 
-  @Column('varchar', { name: 'avatar', nullable: true, length: 255 })
+  @Column('varchar', {
+    name: 'bio',
+    nullable: true,
+    length: 400,
+    default: null
+  })
+  bio: string | null
+
+  @Column('varchar', {
+    name: 'avatar',
+    nullable: true,
+    length: 255,
+    default: null
+  })
   avatar: string | null
 
   @Column({ type: 'enum', enum: Theme, default: Theme.dark })
@@ -43,27 +58,31 @@ export class Users {
 
   @Column('tinyint', {
     name: 'notify',
-    nullable: true,
     width: 1,
-    default: () => "'0'"
+    default: 0
   })
-  notify: boolean | null
+  notify: boolean
 
-  @Column('tinyint', {
+  @Column('int', {
     name: 'role_id',
-    nullable: true,
+    width: 10,
     unsigned: true,
-    default: () => "'3'"
+    default: 3
   })
-  roleId: number | null
+  roleId: number
 
   @Column({ type: 'enum', enum: UserStatus, default: UserStatus.active })
   status: UserStatus
 
-  @Column('varchar', { name: 'refresh_token', nullable: true, length: 255 })
+  @Column('varchar', {
+    name: 'refresh_token',
+    nullable: true,
+    length: 255,
+    default: null
+  })
   refreshToken: string | null
 
-  @Column('tinyint', { name: 'is_verified', width: 1, default: () => "'0'" })
+  @Column('tinyint', { name: 'is_verified', width: 1, default: 0 })
   isVerified: boolean
 
   @CreateDateColumn({
@@ -84,8 +103,7 @@ export class Users {
 
   @Column('timestamp', {
     name: 'last_login',
-    nullable: true,
-    default: () => 'CURRENT_TIMESTAMP'
+    default: 'CURRENT_TIMESTAMP'
   })
   lastLogin: Date
 
@@ -105,6 +123,9 @@ export class Users {
   @OneToMany(() => Chapter, (chapter) => chapter.user)
   chapters: Chapter[]
 
+  @OneToMany(() => Manga, (manga) => manga.user)
+  manga: Manga[]
+
   // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
   // commentLikes: CommentLikes[]
 
@@ -116,9 +137,6 @@ export class Users {
 
   // @OneToMany(() => Comments, (comments) => comments.user)
   // comments: Comments[]
-
-  @OneToMany(() => Manga, (manga) => manga.user)
-  manga: Manga[]
 
   // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.user)
   // reviewReactions: ReviewReactions[]

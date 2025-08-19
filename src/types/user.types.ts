@@ -5,7 +5,8 @@ export enum Theme {
 
 export enum UserStatus {
   active = 'active',
-  unactive = 'inactive'
+  unactive = 'inactive',
+  banned = 'banned'
 }
 
 export type UserType = {

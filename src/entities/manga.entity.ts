@@ -16,7 +16,6 @@ import { Chapter } from './chapter.entity'
 import { Status } from './status.entity'
 import { Comictype } from './comictype.entity'
 import { Users } from './users.entity'
-import { Tag } from './tag.entity'
 import { Reviews } from './reviews.entity'
 import { Author } from './author.entity'
 
@@ -123,17 +122,15 @@ export class Manga {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
+  @JoinColumn()
+  // @JoinColumn([
+  //   {
+  //     name: 'user_id',
+  //     referencedColumnName: 'id',
+  //     foreignKeyConstraintName: 'fk_manga_users'
+  //   }
+  // ])
   user: Users
-
-  @ManyToMany(() => Tag, (tag) => tag.manga)
-  @JoinTable({
-    name: 'manga_tag',
-    joinColumns: [{ name: 'manga_id', referencedColumnName: 'id' }],
-    inverseJoinColumns: [{ name: 'tag_id', referencedColumnName: 'id' }],
-    schema: 'manga_online'
-  })
-  tags: Tag[]
 
   // @OneToMany(() => Reviews, (reviews) => reviews.manga)
   // reviews: Reviews[]

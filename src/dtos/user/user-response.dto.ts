@@ -34,10 +34,10 @@ export class UserResponseDto {
   theme: Theme
 
   @IsBoolean()
-  notify: boolean | null
+  notify: boolean
 
   @IsNumber()
-  roleId: number | null
+  roleId: number
 
   @IsDateString()
   createdAt: Date
