@@ -14,13 +14,13 @@ const authorController = new AuthorController()
 
 const router = express.Router()
 
-// router.post(
-//   '/',
-//   userController.authProtect,
-//   restrictTo('create_author'),
-//   sanitizeBodyFields('add'),
-//   addAuthor
-// )
+router.post(
+  '/',
+  userController.authProtect,
+  restrictTo('create_author'),
+  sanitizeBodyFields('add'),
+  authorController.creat
+)
 // router.post(
 //   '/:id',
 //   userController.authProtect,
