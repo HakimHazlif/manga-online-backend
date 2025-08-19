@@ -6,6 +6,7 @@ import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Manga } from '../entities/manga.entity'
 import { BaseService } from './base.service'
 import { Chapter } from '../entities/chapter.entity'
+import { toSnakeCase } from '../utils/helperFuns'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   mangaRepository = AppDataSource.getRepository(Manga)
@@ -19,13 +20,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     pagination: PaginationParams,
     sortation: SortationParams
   ): Promise<[Manga[], number]> {
-    sortation.sortBy = sortation.sortBy
-      .split('')
-      .map((letter) => {
-        if (isUppercase(letter)) return `_${letter.toLowerCase()}`
-        else return letter
-      })
-      .join('')
+    sortation.sortBy = toSnakeCase(sortation.sortBy)
 
     const rawData = (await AppDataSource.query(
       `
