@@ -4,7 +4,6 @@ import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError'
-import { getOffsetByPageParam } from '../utils/helperFuns'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 

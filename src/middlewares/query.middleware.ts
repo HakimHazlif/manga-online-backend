@@ -13,8 +13,9 @@ export const setFilter = catchAsync(async (req, res, next) => {
 })
 
 export const setPaginationSortation = catchAsync(async (req, res, next) => {
-  const page = Number(req.query.page)
-  const offset = !isNaN(page) ? getOffsetByPageParam(page) : 0
+  const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
+  const limit = !isNaN(Number(req.query?.limit)) ? Number(req.query?.limit) : 20
+  const offset = getOffsetByPageParam(page, limit) ?? 0
   const pagination: PaginationParams = {
     offset,
     limit: req.query.limit ? Number(req.query.limit) : 20

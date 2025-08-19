@@ -1,9 +1,9 @@
 import { isUppercase } from 'class-validator'
 
-export function getOffsetByPageParam(page: number): number {
+export function getOffsetByPageParam(page: number, limit: number = 20): number {
   if (page <= 0) return 0
 
-  return page * 20 - 20
+  return page * limit - limit
 }
 
 export function toSnakeCase(str: string): string {

@@ -2,7 +2,6 @@ import { FindChapterParams } from '../dtos/chapter/find-chapter.params'
 import { Chapter } from '../entities/chapter.entity'
 import { ChapterService } from '../services/chapter.service'
 import catchAsync from '../utils/catchAsync'
-import { getOffsetByPageParam } from '../utils/helperFuns'
 import {
   addOne,
   BaseController,
