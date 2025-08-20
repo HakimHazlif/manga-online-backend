@@ -119,11 +119,13 @@ export abstract class BaseService<
     return item
   }
 
-  async create(createItemDto: DeepPartial<TEntity>): Promise<TEntity> {
+  async createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity> {
     const newItem = this.repository.create(createItemDto)
 
     return await this.repository.save(newItem)
   }
+
+  // I'm still not sure to add method for createMany, because I must to refactor sanitizeBodyFields middleware to sanitize objects through array as well
 
   async update(
     id: number,

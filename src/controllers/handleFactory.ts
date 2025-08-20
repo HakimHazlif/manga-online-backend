@@ -23,7 +23,8 @@ interface IFindAllService<TEntity, TFilterParams> {
     where: FindOptionsWhere<TEntity>,
     joinedTable: string | null
   ): Promise<TEntity>
-  create(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
+  createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
+  // createMany(createItemDto: DeepPartial<TEntity[]>): Promise<TEntity[]>
   update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
   deleteOne(id: number): Promise<void>
 }
@@ -130,7 +131,9 @@ export abstract class BaseController<
   creat = catchAsync(async (req, res, next) => {
     const newItem = req.sanitizedBody as DeepPartial<TEntity>
 
-    const item = await this.service.create(newItem)
+    console.log(newItem)
+
+    const item = await this.service.createOne(newItem)
 
     res.status(200).json({
       status: 'success',
