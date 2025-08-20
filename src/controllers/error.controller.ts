@@ -1,17 +1,16 @@
 import { Request, Response, NextFunction } from 'express'
 import HttpError from '../types/error.types'
 import AppError from '../utils/appError'
+import { matchRexegError } from '../utils/helperFuns'
 
 const handleDuplicateEntryDB = (err: HttpError) => {
   const regex = /Duplicate entry '(.+?)' for key '(.+?)'/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('إدخال مكرر', 401)
-  }
-
-  const [_, duplicateValue, key] = match
-  console.log(err)
+  const [_, duplicateValue, key] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'إدخال مكرر'
+  )
 
   if (key === 'users.users_username_unique')
     return new AppError('اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر', 400)
@@ -29,13 +28,12 @@ const handleDuplicateEntryDB = (err: HttpError) => {
 
 const handleCheckViolatedDB = (err: HttpError) => {
   const regex = /Check constraint '(.+?)' is violated./
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('قيمة غير صالحة: قمت بخرق أحد الشروط الضرورية ', 400)
-  }
-
-  const [_, incorrectValue] = match
+  const [_, incorrectValue] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: قمت بخرق أحد الشروط الضرورية'
+  )
 
   if (incorrectValue === 'reviews_chk_1')
     return new AppError('لا بد أن يكون التقييم أقل من 10 وأكبر من 0', 400)
@@ -45,13 +43,12 @@ const handleCheckViolatedDB = (err: HttpError) => {
 
 const handleInvalidValueTypeDB = (err: HttpError) => {
   const regex = /'(.+?)' for column '(.+?)'/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('قيمة غير صالحة: رجاء تحقق من بياناتك', 400)
-  }
-
-  const [_, incorrectValue, column] = match
+  const [_, incorrectValue, column] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: رجاء تحقق من بياناتك'
+  )
 
   return new AppError(
     `قيمة غير صالحة: '${incorrectValue}' غير صالح ل '${column.replace('_', ' ')}'. رجاء أدخل قيمة صالحة`,
@@ -61,29 +58,24 @@ const handleInvalidValueTypeDB = (err: HttpError) => {
 
 const handleRequiredFields = (err: HttpError) => {
   const regex = /Field '(.+?)' doesn't have a default value/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('أحد الحقول المطلوبة مفقود', 400)
-  }
-
-  const [_, field] = match
+  const [_, field] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'أحد الحقول المطلوبة مفقود'
+  )
 
   return new AppError(`أحد الحقول المطلوبة مفقود: '${field}'`, 400)
 }
 
 const handleUnknownColumnDB = (err: HttpError) => {
   const regex = /Unknown column '(.+?)' in '(.+?)'/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError(
-      'إدخال غير صالح: ثمة حقل غير موجود في قاعدة البيانات',
-      400
-    )
-  }
-
-  const [_, wrongColumn] = match
+  const [_, wrongColumn] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'إدخال غير صالح: ثمة حقل غير موجود في قاعدة البيانات'
+  )
 
   return new AppError(
     `إدخال غير صالح: '${wrongColumn}' غير موجود في قاعدة البيانات`,
@@ -93,13 +85,12 @@ const handleUnknownColumnDB = (err: HttpError) => {
 
 const handleTruncatedValueDB = (err: HttpError) => {
   const regex = /Truncated incorrect DOUBLE value: '(.+?)'/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
-  }
-
-  const [_, wrongValue] = match
+  const [_, wrongValue] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ'
+  )
 
   return new AppError(
     `قيمة غير صالحة: '${wrongValue}' غير صالح. رجاء أدخل قيمة صالحة`,
@@ -109,32 +100,31 @@ const handleTruncatedValueDB = (err: HttpError) => {
 
 const handleNullEntryDB = (err: HttpError) => {
   const regex = /Column '(.+?)' cannot be null/
-  const match = err.sqlMessage?.match(regex)
-
-  if (!match) {
-    return new AppError('قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ', 400)
-  }
-
-  const [_, column] = match
+  const [_, column] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ'
+  )
 
   return new AppError(`قيمة غير صالحة: '${column}' لا يمكن أن يكون فارغا`, 400)
 }
 
 const handleLongEntryDB = (err: HttpError) => {
   const regex = /Data too long for column '(.+?)'/
-  const match = err.sqlMessage?.match(regex)
 
-  if (!match) {
-    return new AppError('قيمة غير صالحة: بيانات طويلة للغاية', 400)
-  }
-
-  const [_, column] = match
+  const [_, column] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: بيانات طويلة للغاية'
+  )
 
   return new AppError(
     `قيمة غير صالحة: القيمة في "${column}" تجاوزت الحد المسموح به`,
     400
   )
 }
+
+const handleDataTruncatedDB = (err: HttpError) => {}
 
 const handleJWTError = () =>
   new AppError('الرمز المميز غير صالح: رجاء سجل دخولك مجددا', 401)
@@ -205,12 +195,15 @@ export default (
         break
       case 'ER_ROW_IS_REFERENCED_2':
         error = new AppError(
-          'مرجع غير صالح: لا يمكن لهذا العنصر أن يحذف لأنه مرجعي لسجل آخر',
+          'مرجع غير صالح: لا يمكن لهذا العنصر أن يحذف لأنه مرجع لسجل آخر',
           409
         )
         break
       case 'ER_NO_REFERENCED_ROW_2':
-        error = new AppError('مرجع غير صالح: لا وجود للعنصر المرتبط', 400)
+        error = new AppError(
+          'مرجع غير صالح: لعلك تريد إدخال بيانات غير ذا صلة وبدون مرجع سليم',
+          400
+        )
         break
       case 'ER_CHECK_CONSTRAINT_VIOLATED':
         error = handleCheckViolatedDB(error)
