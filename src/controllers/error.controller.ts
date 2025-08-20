@@ -124,7 +124,19 @@ const handleLongEntryDB = (err: HttpError) => {
   )
 }
 
-const handleDataTruncatedDB = (err: HttpError) => {}
+const handleDataTruncatedDB = (err: HttpError) => {
+  const regex = /column '(.+?)' at/
+
+  const [_, column] = matchRexegError(
+    regex,
+    err.sqlMessage,
+    'قيمة غير صالحة: لقد أدخلت قيمة غير مصنفة كقيمة صالحة'
+  )
+  return new AppError(
+    `قيمة غير صالحة: لقد أدخلت قيمة غير مصنفة كقيمة صالحة ل${column}`,
+    400
+  )
+}
 
 const handleJWTError = () =>
   new AppError('الرمز المميز غير صالح: رجاء سجل دخولك مجددا', 401)
@@ -208,6 +220,8 @@ export default (
       case 'ER_CHECK_CONSTRAINT_VIOLATED':
         error = handleCheckViolatedDB(error)
         break
+      case 'WARN_DATA_TRUNCATED':
+        error = handleDataTruncatedDB(error)
     }
 
     if (error.message === 'jwt expired') {

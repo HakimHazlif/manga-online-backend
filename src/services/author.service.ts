@@ -7,6 +7,7 @@ import { Manga } from '../entities/manga.entity'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
+import AppError from '../utils/appError'
 
 export class AuthorService extends BaseService<Author, FindAuthorParams> {
   constructor() {
@@ -19,7 +20,7 @@ export class AuthorService extends BaseService<Author, FindAuthorParams> {
     pagination: PaginationParams,
     sortation: SortationParams
   ): Promise<[Manga[], number]> {
-    // because we cannot create author_manga entity that for soem reason don't accept type column as primary key, we cannot use these comment lines. instead, we used the pure SQL query that shown below
+    // because we cannot create author_manga entity that for some reason that don't accept type column as primary key, we cannot use these createQueryBuilder. instead, we used the pure SQL query that shown below
     // const query = AppDataSource.createQueryBuilder()
     //   .select('*')
     //   .from('author_manga', 'am')
@@ -54,11 +55,28 @@ export class AuthorService extends BaseService<Author, FindAuthorParams> {
 
     return [manga, total]
   }
-}
-/*
-`SELECT * FROM author_manga AS author
-JOIN manga ON manga.id = author.manga_id
-WHERE author_id = ? AND type = ?
 
-`
-*/
+  async sepecifyAuthorOfManga(
+    authorId: number,
+    mangaId: number,
+    type: string
+  ): Promise<void> {
+    const result = await AppDataSource.query(
+      `
+      INSERT INTO author_manga (manga_id, author_id, type)
+      VALUES (?, ?, ?)
+      `,
+      [mangaId, authorId, type]
+    )
+  }
+}
+//   const authorId = req.params.id
+//   const { mangaId, type } = req.body
+
+//   const [result] = await pool.query<ResultSetHeader>(
+//     `
+//       INSERT INTO author_manga (manga_id, author_id, type)
+//       VALUES (?, ?, ?)
+//     `,
+//     [mangaId, authorId, type]
+//   )

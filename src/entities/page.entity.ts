@@ -10,7 +10,7 @@ import {
 } from 'typeorm'
 import { Chapter } from './chapter.entity'
 
-@Index('fk_page_chapter', ['chapterId'], {})
+// @Index('fk_page_chapter', ['chapterId'], {})
 @Entity('page', { schema: 'manga_online' })
 export class Page {
   @PrimaryGeneratedColumn('increment', {
@@ -52,6 +52,12 @@ export class Page {
     onDelete: 'CASCADE',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([{ name: 'chapter_id', referencedColumnName: 'id' }])
+  @JoinColumn([
+    {
+      name: 'chapter_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_page_chapter'
+    }
+  ])
   chapter: Chapter
 }
