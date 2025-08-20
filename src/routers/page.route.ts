@@ -1,18 +1,15 @@
 import express from 'express'
-import {
-  addOnePage,
-  deleteOnePage,
-  getPage,
-  updateOnePage
-} from '../controllers/page.controller'
+
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
 import { UserContoller } from '../controllers/auth.controller'
+import { PageContoller } from '../controllers/page.controller'
 
 const userController = new UserContoller()
+const pageContoller = new PageContoller()
 
 const router = express.Router()
 
@@ -21,23 +18,23 @@ router.post(
   userController.authProtect,
   restrictTo('edit_chapter'),
   sanitizeBodyFields('add'),
-  addOnePage
+  pageContoller.creat
 )
 router
   .route('/:id')
-  .get(validRequiredParams(), getPage)
+  .get(validRequiredParams(), pageContoller.findOneById)
   .patch(
     userController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['chapter_id']),
-    updateOnePage
+    pageContoller.update
   )
   .delete(
     userController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    deleteOnePage
+    pageContoller.delete
   )
 
 export default router
