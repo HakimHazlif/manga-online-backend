@@ -22,25 +22,25 @@ const router = express.Router()
 router
   .route('/')
   .get(setFilter, setPaginationSortation, categoryController.findAll)
-//   .post(
-//     userController.authProtect,
-//     restrictTo('add_category'),
-//     sanitizeBodyFields('add'),
-//     createCategory
-//   )
+  .post(
+    userController.authProtect,
+    restrictTo('add_category'),
+    sanitizeBodyFields('add'),
+    categoryController.creat
+  )
 
 router.get('/:id/manga', categoryController.findOneById)
 // router.get('/:id/manga', mangaController.getMangaByCategory)
 
-// router.use(userController.authProtect)
-// router
-//   .route('/:id')
-//   .patch(
-//     restrictTo('edit_category'),
-//     validRequiredParams(),
-//     sanitizeBodyFields('update'),
-//     updateCategory
-//   )
+router.use(userController.authProtect)
+router
+  .route('/:id')
+  .patch(
+    restrictTo('edit_category'),
+    validRequiredParams(),
+    sanitizeBodyFields('update'),
+    categoryController.update
+  )
 //   .delete(restrictTo('delete_category'), validRequiredParams(), deleteCategory)
 
 export default router

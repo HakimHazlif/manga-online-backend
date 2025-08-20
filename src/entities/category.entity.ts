@@ -5,10 +5,13 @@ import {
   JoinTable,
   ManyToMany,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
 
+@Unique(['name'])
+@Unique(['slug'])
 @Entity('category', { schema: 'manga_online' })
 export class Category {
   @PrimaryGeneratedColumn('increment', {
