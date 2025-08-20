@@ -41,6 +41,10 @@ router
     sanitizeBodyFields('update'),
     categoryController.update
   )
-//   .delete(restrictTo('delete_category'), validRequiredParams(), deleteCategory)
+  .delete(
+    restrictTo('delete_category'),
+    validRequiredParams(),
+    categoryController.delete
+  )
 
 export default router
