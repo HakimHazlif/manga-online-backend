@@ -6,7 +6,6 @@ import express from 'express'
 //   getTargetChapter,
 //   updateChapter
 // } from '../controllers/chapter.controller'
-import { addPages, deleteChapterPages } from '../controllers/page.controller'
 import {
   sanitizeBodyFields,
   validRequiredParams
@@ -31,20 +30,20 @@ router
   .post(
     userController.authProtect,
     restrictTo('add_chapter'),
-    sanitizeBodyFields('add', ['pages']),
+    sanitizeBodyFields('add'),
     chapterController.creat
   )
 
 router
   .route('/:id')
   .get(validRequiredParams(), chapterController.findOneById)
-  //   .patch(
-  //     userController.authProtect,
-  //     restrictTo('edit_chapter'),
-  //     validRequiredParams(),
-  //     sanitizeBodyFields('update', ['manga_id', 'user_id']),
-  //     updateChapter
-  //   )
+  .patch(
+    userController.authProtect,
+    restrictTo('edit_chapter'),
+    validRequiredParams(),
+    sanitizeBodyFields('update', ['manga_id', 'user_id', 'pages']),
+    chapterController.update
+  )
   .delete(
     userController.authProtect,
     restrictTo('delete_chapter'),

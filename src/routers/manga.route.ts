@@ -41,14 +41,6 @@ router
     mangaController.creat
   )
 
-// router.get(
-//   '/:id/chapters',
-//   validRequiredParams(),
-//   // extractQueryFilters('chapter', 'WHERE manga_id = ?', true),
-//   setFilter,
-//   setPaginationSortation,
-//   chapterController.findManyByMangaId
-// )
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(
   '/slug/:slug',

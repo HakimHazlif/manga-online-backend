@@ -38,7 +38,9 @@ export abstract class BaseController<
 
   constructor(service: TService, joinedTable: string = '') {
     this.service = service
-    this.joinedTable = joinedTable
+    this.joinedTable = joinedTable // if you pass it joinedTable argument to class don't forget to add joinedTable string argument array of sanitizeBodyFields middleware before update and create endpoints
+    // or you have to decide if useful if whether pass it or not. for example I don't use it to create a new chapter with its own pages
+    // maybe I have to use DTO instead of this middleware. so I leaved this futural task here
   }
 
   findAll = catchAsync(async (req, res, next) => {
@@ -75,6 +77,42 @@ export abstract class BaseController<
     })
   })
 
+  // findManyByForeignId = (foreignIdName: string) =>
+  //   catchAsync(async (req, res, next) => {
+  //     const params = { [foreignIdName]: req.params.id }
+  //     const filters = { ...params, ...req.filterQueries } as TFilterParams
+  //     const pagination: PaginationParams = req.pagination ?? {
+  //       offset: 0,
+  //       limit: req.query.limit ? Number(req.query.limit) : 20
+  //     }
+
+  //     const sortation: SortationParams = req.sortation ?? {
+  //       sortBy: 'createdAt',
+  //       sortOrder: 'DESC'
+  //     }
+
+  //     const [results, total] = await this.service.findAll(
+  //       filters,
+  //       pagination,
+  //       sortation,
+  //       req.query.search as string
+  //     )
+
+  //     res.status(200).json({
+  //       status: 'success',
+  //       data: results,
+  //       metadata: {
+  //         page:
+  //           pagination.offset === 0
+  //             ? 1
+  //             : pagination.offset / pagination.limit + 1,
+  //         resultsNumber: results?.length || 0,
+  //         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
+  //         total
+  //       }
+  //     })
+  //   })
+
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
@@ -90,7 +128,7 @@ export abstract class BaseController<
   })
 
   creat = catchAsync(async (req, res, next) => {
-    const newItem = req.body as DeepPartial<TEntity>
+    const newItem = req.sanitizedBody as DeepPartial<TEntity>
 
     const item = await this.service.create(newItem)
 
