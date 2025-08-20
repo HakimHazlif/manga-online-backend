@@ -5,7 +5,6 @@ import {
   // getMostViewedManga,
   // addManga,
   // deleteManga,
-  // getMangaByCategory,
   // updateManga,
   // getSearchedManga,
   // getHotManga,
@@ -56,12 +55,7 @@ router.get(
   validRequiredParams(['slug']),
   mangaController.getMangaBySlug
 )
-router.get(
-  '/category/:categoryId',
-  validRequiredParams(['categoryId']),
-  setPaginationSortation,
-  mangaController.getMangaByCategory
-)
+
 router
   .route('/:id')
   .patch(

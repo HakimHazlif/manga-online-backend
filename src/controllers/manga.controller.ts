@@ -31,36 +31,6 @@ export class MangaController extends BaseController<
       data: manga
     })
   })
-
-  getMangaByCategory = catchAsync(async (req, res, next) => {
-    const { categoryId } = req.params
-
-    const pagination: PaginationParams = req.pagination ?? {
-      offset: 0,
-      limit: 20
-    }
-    const sortation: SortationParams = req.sortation ?? {
-      sortBy: 'createdAt',
-      sortOrder: 'DESC'
-    }
-
-    const [results, total] = await this.mangaService.findMangaByGategory(
-      Number(categoryId),
-      pagination,
-      sortation
-    )
-
-    res.status(200).json({
-      status: 'success',
-      data: results,
-      metadata: {
-        page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
-        resultsNumber: results?.length || 0,
-        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
-        total
-      }
-    })
-  })
 }
 
 // // export const getMangaByCategory = populateRelatedIds({

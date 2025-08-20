@@ -29,8 +29,7 @@ router
     categoryController.creat
   )
 
-router.get('/:id/manga', categoryController.findOneById)
-// router.get('/:id/manga', mangaController.getMangaByCategory)
+router.get('/:id/manga', validRequiredParams(), categoryController.findOneById)
 
 router.use(userController.authProtect)
 router
