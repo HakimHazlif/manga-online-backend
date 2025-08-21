@@ -10,14 +10,14 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
-import { UserContoller } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/auth.controller'
 
-const userController = new UserContoller()
+const authController = new AuthController()
 
 const router = express.Router()
 
 router.use(
-  userController.authProtect,
+  authController.authProtect,
   restrictTo('view_users', 'edit_users', 'delete_users')
 )
 

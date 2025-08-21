@@ -32,6 +32,18 @@ export class UpdateUserDto {
   @IsNumber()
   notify?: number
 
+  @IsString()
+  passwordResetToken?: string | null
+
+  @IsDateString()
+  passwordResetExpires?: Date | null
+
+  @IsDateString()
+  passwordChangedAt?: Date | null
+
+  @IsDateString()
+  updatedAt?: Date
+
   @IsDateString()
   lastLogin?: Date
 }

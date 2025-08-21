@@ -1,25 +1,27 @@
 import express from 'express'
-import { UserContoller } from '../controllers/auth.controller'
+
+import { validePasswordFields } from '../middlewares/protect.middleware'
+import { AuthController } from '../controllers/auth.controller'
 
 const router = express.Router()
-const userController = new UserContoller()
+const authController = new AuthController()
 
-router.post('/login', userController.login)
-router.get('/logout', userController.logout)
+router.post('/login', authController.login)
+router.get('/logout', authController.logout)
 
-router.post('/signup', userController.singup)
-router.patch('/confirm-signup/:token', userController.confirmSignupToken)
+router.post('/signup', authController.singup)
+router.patch('/confirm-signup/:token', authController.confirmSignupToken)
 
-router.post('/forget-password', userController.forgetPassword)
-router.patch('/reset-password/:token', userController.resetPassword)
+router.post('/forget-password', authController.forgetPassword)
+router.patch('/reset-password/:token', authController.resetPassword)
 
-router.use(userController.authProtect)
+router.use(authController.authProtect)
 
-router.get('/refresh-token', userController.refreshAccessToken)
+router.get('/refresh-token', authController.refreshAccessToken)
 router.patch(
   '/update-password',
-  userController.checkRequirePasswordFields,
-  userController.updatePassword
+  validePasswordFields,
+  authController.updatePassword
 )
 
 export default router

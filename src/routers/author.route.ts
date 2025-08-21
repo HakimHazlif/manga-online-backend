@@ -5,14 +5,14 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { UserContoller } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/auth.controller'
 import { AuthorController } from '../controllers/author.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
 
-const userController = new UserContoller()
+const authController = new AuthController()
 const authorController = new AuthorController()
 
 const router = express.Router()
@@ -21,14 +21,14 @@ router
   .route('/')
   .get(setFilter, setPaginationSortation, authorController.findAll)
   .post(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('create_author'),
     sanitizeBodyFields('add'),
     authorController.creat
   )
 router.post(
   '/:id',
-  userController.authProtect,
+  authController.authProtect,
   restrictTo('edit_author'),
   validRequiredParams(),
   authorController.specifyAuthorOfManga

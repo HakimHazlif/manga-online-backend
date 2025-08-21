@@ -1,31 +1,19 @@
 import express from 'express'
+import { MangaController } from '../controllers/manga.controller'
 import {
-  // getMangaBySlug,
-  // getMangaById,
-  // getMostViewedManga,
-  // addManga,
-  // deleteManga,
-  // updateManga,
-  // getSearchedManga,
-  // getHotManga,
-  MangaController
-} from '../controllers/manga.controller'
-// import { getChaptersOfManga } from '../controllers/chapter.controller'
-import {
-  extractQueryFilters,
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
 import { createReview } from '../controllers/reviews.controller'
-import { UserContoller } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/auth.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
 import { ChapterController } from '../controllers/chapter.controller'
 
-const userController = new UserContoller()
+const authController = new AuthController()
 const mangaController = new MangaController()
 const chapterController = new ChapterController()
 
@@ -35,7 +23,7 @@ router
   .route('/')
   .get(setFilter, setPaginationSortation, mangaController.findAll)
   .post(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('add_manga'),
     sanitizeBodyFields('add'),
     mangaController.creat
@@ -51,14 +39,14 @@ router.get(
 router
   .route('/:id')
   .patch(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('edit_manga'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['userId']),
     mangaController.update
   )
   .delete(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('delete_manga'),
     validRequiredParams(),
     mangaController.delete
@@ -66,6 +54,6 @@ router
 
 router
   .route('/:id/reviews')
-  .post(userController.authProtect, restrictTo('add_comment'), createReview)
+  .post(authController.authProtect, restrictTo('add_comment'), createReview)
 
 export default router

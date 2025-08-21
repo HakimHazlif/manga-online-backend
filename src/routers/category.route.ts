@@ -5,7 +5,7 @@ import {
 } from '../middlewares/request.middleware'
 
 import { restrictTo } from '../middlewares/protect.middleware'
-import { UserContoller } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/auth.controller'
 import { CategoryController } from '../controllers/category.controller'
 import { MangaController } from '../controllers/manga.controller'
 import {
@@ -13,7 +13,7 @@ import {
   setPaginationSortation
 } from '../middlewares/query.middleware'
 
-const userController = new UserContoller()
+const authController = new AuthController()
 const categoryController = new CategoryController()
 const mangaController = new MangaController()
 
@@ -23,7 +23,7 @@ router
   .route('/')
   .get(setFilter, setPaginationSortation, categoryController.findAll)
   .post(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('add_category'),
     sanitizeBodyFields('add', ['manga']),
     categoryController.creat
@@ -31,7 +31,7 @@ router
 
 router.get('/:id/manga', validRequiredParams(), categoryController.findOneById)
 
-router.use(userController.authProtect)
+router.use(authController.authProtect)
 router
   .route('/:id')
   .patch(

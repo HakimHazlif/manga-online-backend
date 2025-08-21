@@ -12,14 +12,14 @@ import {
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
-import { UserContoller } from '../controllers/auth.controller'
+import { AuthController } from '../controllers/auth.controller'
 import { ChapterController } from '../controllers/chapter.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
 
-const userController = new UserContoller()
+const authController = new AuthController()
 
 const router = express.Router()
 const chapterController = new ChapterController()
@@ -28,7 +28,7 @@ router
   .route('/')
   .get(setFilter, setPaginationSortation, chapterController.findAll)
   .post(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('add_chapter'),
     sanitizeBodyFields('add'),
     chapterController.creat
@@ -38,14 +38,14 @@ router
   .route('/:id')
   .get(validRequiredParams(), chapterController.findOneById)
   .patch(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['manga_id', 'user_id', 'pages']),
     chapterController.update
   )
   .delete(
-    userController.authProtect,
+    authController.authProtect,
     restrictTo('delete_chapter'),
     validRequiredParams(),
     chapterController.delete

@@ -1,27 +1,46 @@
-import jwt, { JwtPayload } from 'jsonwebtoken'
-import crypto from 'crypto'
+import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
 import RequestHttp from '../types/request.types'
-import AppError from '../utils/appError'
+import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import 'dotenv/config'
-import Email from '../utils/email'
+import Email from '../utils/email.class'
 import { UserService } from '../services/user.service'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
+import { Password } from '../utils/password.class'
+import { Token } from '../utils/token.class'
+import { AuthService } from '../services/auth.service'
 
-export class UserContoller {
-  private userService = new UserService()
+export class AuthController {
+  private readonly userService = new UserService()
+  private readonly authService = new AuthService()
+  private readonly password = new Password()
+  private readonly token = new Token()
 
   singup = catchAsync(async (req, res, next) => {
-    const createUserDto: CreateUserDto = req.body
+    let createUserDto: CreateUserDto = req.body
+
+    // hashed password
+    const hashedPassword: string = await this.password.hashPassword(
+      createUserDto.password
+    )
+
+    createUserDto = {
+      ...createUserDto,
+      password: hashedPassword
+    }
+
+    // create new user
     const user = await this.userService.createUser(createUserDto)
 
-    const token = this.userService.signToken(user, false)
+    // send verified token to email
+    const token = this.token.signToken(user, false)
     const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
 
     await new Email(user, url).sendConfirmSignup()
 
+    // response
     res.status(200).json({
       status: 'success',
       message: 'Check your email to confirm your account'
@@ -32,28 +51,36 @@ export class UserContoller {
   confirmSignupToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
 
-    const decode = jwt.verify(
+    // verifies token
+    const decoded: JwtPayload | undefined = this.token.verifyToken(
       token,
-      process.env.JWT_ACCESS_SECRET as string
-    ) as JwtPayload
+      String(process.env.JWT_ACCESS_SECRET)
+    ) as JwtPayload | undefined
 
+    if (!decoded) return next(new Error('Invalid token'))
+
+    // returns user if token is correct
     const user = await this.userService.findUserById({
-      id: decode.id,
+      id: decoded.id,
       isSignup: true
     })
 
+    // if returns null
     if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
 
+    // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.userService.updateUser(user, {
       isVerified: 1
     })
 
+    // send cookies and response
     this.createSendToken(verifiedUser, 200, res)
   })
 
   login = catchAsync(async (req, res, next) => {
     const { email, password } = req.body
 
+    // must put this check in middleware instead here
     if (!email || !password) {
       return next(
         new AppError(
@@ -63,12 +90,12 @@ export class UserContoller {
       )
     }
 
-    const user = await this.userService.validateLogin(email, password)
+    const user = await this.authService.validateLogin(email, password)
 
     if (!user)
       return next(
         new AppError(
-          'بيانات اعتماد غير صالحة. رجاء أدخل بريد الكتروني وكلمة مرور صالحة',
+          'بيانات اعتماد غير صالحة. رجاء أدخل بريد الكتروني وكلمة مرور صالحين',
           401
         )
       )
@@ -78,7 +105,7 @@ export class UserContoller {
 
   refreshAccessToken = catchAsync(async (req, res, next) => {
     const user = req.user
-    const accessToken = user && this.userService.signToken(user, false)
+    const accessToken = user && this.token.signToken(user, false)
 
     res.status(200).json({
       status: 'success',
@@ -98,14 +125,19 @@ export class UserContoller {
   }
 
   forgetPassword = catchAsync(async (req, res, next) => {
-    const user = await this.userService.findUserByEmailOrUsername(
-      req.body.email
-    )
-
-    const resetToken = await this.userService.createPasswordResetToken(user)
-
     try {
-      const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${resetToken}`
+      const user = await this.userService.findUserByEmailOrUsername(
+        req.body.email
+      )
+
+      const newToken = await this.token.generatePasswordResetToken()
+
+      await this.userService.updateUser(user, {
+        passwordResetToken: newToken.hashedResetToken,
+        passwordResetExpires: newToken.passwordResetExpires
+      })
+
+      const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${newToken.resetToken}`
 
       await new Email(user, resetURL).sendPasswordReset()
 
@@ -127,17 +159,14 @@ export class UserContoller {
   resetPassword = catchAsync(async (req, res, next) => {
     const { password } = req.body
 
-    const hashedToken = crypto
-      .createHash('sha256')
-      .update(req.params.token)
-      .digest('hex')
+    const hashedToken = this.token.tokenHash(req.params.token)
 
-    const user = await this.userService.findUserByResetToken(hashedToken)
+    const user = await this.authService.findUserByResetToken(hashedToken)
 
     if (!user)
       return next(new AppError('الرمز المميز غير صالح أو انتهت صلاحيته', 400))
 
-    const updatedUser = await this.userService.updatePassword(user, password)
+    const updatedUser = await this.authService.updatePassword(user, password)
 
     this.createSendToken(updatedUser, 200, res)
   })
@@ -156,13 +185,13 @@ export class UserContoller {
       )
 
     const correctPassword = user.password
-      ? this.userService.correctPassword(currentPassword, user.password)
+      ? this.password.correctPassword(currentPassword, user.password)
       : false
 
     if (!correctPassword)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
-    const updatedUser = await this.userService.updatePassword(user, newPassword)
+    const updatedUser = await this.authService.updatePassword(user, newPassword)
 
     this.createSendToken(updatedUser, 200, res)
   })
@@ -172,8 +201,8 @@ export class UserContoller {
     codeStatus: number,
     res: Response
   ) {
-    const accessToken = this.userService.signToken(user, false)
-    const refreshToken = this.userService.signToken(user, true)
+    const accessToken = this.token.signToken(user, false)
+    const refreshToken = this.token.signToken(user, true)
 
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
@@ -208,7 +237,11 @@ export class UserContoller {
         new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
       )
 
-    const decoded = await this.userService.verifyToken(token)
+    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
+      token
+    )) as JwtPayload | undefined
+
+    if (!decoded) return next(new Error('Invalid token'))
 
     const user = await this.userService.findUserById({ id: decoded.id })
 
@@ -221,25 +254,6 @@ export class UserContoller {
       )
 
     req.user = user
-    next()
-  })
-
-  checkRequirePasswordFields = catchAsync(async (req, res, next) => {
-    const { currentPassword, newPassword } = req.body
-
-    if (!currentPassword || !newPassword)
-      return next(
-        new AppError(
-          'أحد الحقول المطلوبة مفقود: كلمة المرور الحالية أو كلمة المرور الجديدة',
-          401
-        )
-      )
-
-    if (currentPassword === newPassword)
-      return next(
-        new AppError('كلمتا المرور متطابقان. قدم كلمة مرور جديدة', 400)
-      )
-
     next()
   })
 }
