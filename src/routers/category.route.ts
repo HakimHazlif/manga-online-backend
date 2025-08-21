@@ -5,17 +5,11 @@ import {
 } from '../middlewares/request.middleware'
 
 import { restrictTo } from '../middlewares/protect.middleware'
-import { AuthController } from '../controllers/auth.controller'
-import { CategoryController } from '../controllers/category.controller'
-import { MangaController } from '../controllers/manga.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-
-const authController = new AuthController()
-const categoryController = new CategoryController()
-const mangaController = new MangaController()
+import { authController, categoryController } from '../config/instances'
 
 const router = express.Router()
 

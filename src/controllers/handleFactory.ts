@@ -131,8 +131,6 @@ export abstract class BaseController<
   creat = catchAsync(async (req, res, next) => {
     const newItem = req.sanitizedBody as DeepPartial<TEntity>
 
-    console.log(newItem)
-
     const item = await this.service.createOne(newItem)
 
     res.status(200).json({

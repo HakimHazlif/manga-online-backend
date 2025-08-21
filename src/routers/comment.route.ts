@@ -1,9 +1,7 @@
 import express from 'express'
 import { restrictTo } from '../middlewares/protect.middleware'
 import { createComment } from '../controllers/comment.controller'
-import { AuthController } from '../controllers/auth.controller'
-
-const authController = new AuthController()
+import { authController } from '../config/instances'
 
 const router = express.Router({ mergeParams: true })
 

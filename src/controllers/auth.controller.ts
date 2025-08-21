@@ -13,10 +13,12 @@ import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
 
 export class AuthController {
-  private readonly userService = new UserService()
-  private readonly authService = new AuthService()
-  private readonly password = new Password()
-  private readonly token = new Token()
+  constructor(
+    private readonly userService: UserService,
+    private readonly authService: AuthService,
+    private readonly password: Password,
+    private readonly token: Token
+  ) {}
 
   singup = catchAsync(async (req, res, next) => {
     let createUserDto: CreateUserDto = req.body
@@ -52,10 +54,10 @@ export class AuthController {
     const { token } = req.params
 
     // verifies token
-    const decoded: JwtPayload | undefined = this.token.verifyToken(
+    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
       token,
       String(process.env.JWT_ACCESS_SECRET)
-    ) as JwtPayload | undefined
+    )) as JwtPayload | undefined
 
     if (!decoded) return next(new Error('Invalid token'))
 
@@ -179,14 +181,15 @@ export class AuthController {
       ? await this.userService.findUserById({ id, addPassword: true })
       : null
 
-    if (!user)
+    if (!user || !user.password)
       return next(
         new AppError('جلستك منتهية الصلاحية. رجاء سجل الدخول مرة أخرى', 404)
       )
 
-    const correctPassword = user.password
-      ? this.password.correctPassword(currentPassword, user.password)
-      : false
+    const correctPassword = this.password.correctPassword(
+      currentPassword,
+      user.password
+    )
 
     if (!correctPassword)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))

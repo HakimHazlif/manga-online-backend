@@ -12,17 +12,13 @@ import {
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
 import commentRouter from './comment.route'
-import { AuthController } from '../controllers/auth.controller'
-import { ChapterController } from '../controllers/chapter.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-
-const authController = new AuthController()
+import { authController, chapterController } from '../config/instances'
 
 const router = express.Router()
-const chapterController = new ChapterController()
 
 router
   .route('/')

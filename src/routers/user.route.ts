@@ -10,9 +10,7 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
-import { AuthController } from '../controllers/auth.controller'
-
-const authController = new AuthController()
+import { authController } from '../config/instances'
 
 const router = express.Router()
 

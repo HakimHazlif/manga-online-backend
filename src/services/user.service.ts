@@ -49,6 +49,8 @@ export class UserService {
     isSignup?: boolean
     addPassword?: boolean
   }): Promise<UserResponseDto | null> {
+    if (!id) return null
+
     const where: { id: number; status: UserStatus; isVerified?: boolean } = {
       id,
       status: UserStatus.active

@@ -1,0 +1,40 @@
+import { AuthController } from '../controllers/auth.controller'
+import { AuthorController } from '../controllers/author.controller'
+import { CategoryController } from '../controllers/category.controller'
+import { ChapterController } from '../controllers/chapter.controller'
+import { MangaController } from '../controllers/manga.controller'
+import { PageContoller } from '../controllers/page.controller'
+import { AuthService } from '../services/auth.service'
+import { AuthorService } from '../services/author.service'
+import { CategoryService } from '../services/category.service'
+import { ChapterService } from '../services/chapter.service'
+import { MangaService } from '../services/manga.service'
+import { PageService } from '../services/page.service'
+import { UserService } from '../services/user.service'
+import { Password } from '../utils/password.class'
+import { Token } from '../utils/token.class'
+
+export const passwordController = new Password()
+export const tokenController = new Token()
+
+// services
+export const userService = new UserService()
+export const authService = new AuthService(userService, passwordController)
+export const authorService = new AuthorService()
+export const mangaService = new MangaService()
+export const chapterService = new ChapterService()
+export const pageService = new PageService()
+export const categoryService = new CategoryService()
+
+// contollers
+export const authController = new AuthController(
+  userService,
+  authService,
+  passwordController,
+  tokenController
+)
+export const mangaController = new MangaController()
+export const chapterController = new ChapterController()
+export const pageController = new PageContoller()
+export const categoryController = new CategoryController()
+export const authorController = new AuthorController()

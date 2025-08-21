@@ -8,8 +8,11 @@ import { UserStatus } from '../types/user.types'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(Users)
-  private readonly userService = new UserService()
-  private readonly password = new Password()
+
+  constructor(
+    private readonly userService: UserService,
+    private readonly password: Password
+  ) {}
 
   async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
     const where = {
@@ -55,13 +58,15 @@ export class AuthService {
 
     const user = await this.userRepository.findOne({ where })
 
-    if (!user) return null
+    if (!user || !user.password) return null
 
-    if (
-      !user.password ||
-      (user.password && !this.password.correctPassword(password, user.password))
+    const isPasswordCorrect = await this.password.correctPassword(
+      password,
+      user.password
     )
-      return null
+
+    console.log(isPasswordCorrect)
+    if (!isPasswordCorrect) return null
 
     return this.userService.updateUser(user, {
       updatedAt: user.updatedAt, // pervious date

@@ -5,11 +5,8 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
-import { AuthController } from '../controllers/auth.controller'
-import { PageContoller } from '../controllers/page.controller'
 
-const authController = new AuthController()
-const pageContoller = new PageContoller()
+import { authController, pageController } from '../config/instances'
 
 const router = express.Router()
 
@@ -18,23 +15,23 @@ router.post(
   authController.authProtect,
   restrictTo('edit_chapter'),
   sanitizeBodyFields('add'),
-  pageContoller.creat
+  pageController.creat
 )
 router
   .route('/:id')
-  .get(validRequiredParams(), pageContoller.findOneById)
+  .get(validRequiredParams(), pageController.findOneById)
   .patch(
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
     sanitizeBodyFields('update', ['chapter_id']),
-    pageContoller.update
+    pageController.update
   )
   .delete(
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    pageContoller.delete
+    pageController.delete
   )
 
 export default router

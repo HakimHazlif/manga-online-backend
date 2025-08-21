@@ -5,14 +5,13 @@ import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { AuthController } from '../controllers/auth.controller'
 import { AuthorController } from '../controllers/author.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
+import { authController } from '../config/instances'
 
-const authController = new AuthController()
 const authorController = new AuthorController()
 
 const router = express.Router()

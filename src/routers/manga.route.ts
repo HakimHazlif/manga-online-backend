@@ -1,21 +1,15 @@
 import express from 'express'
-import { MangaController } from '../controllers/manga.controller'
 import {
   sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
 import { createReview } from '../controllers/reviews.controller'
-import { AuthController } from '../controllers/auth.controller'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import { ChapterController } from '../controllers/chapter.controller'
-
-const authController = new AuthController()
-const mangaController = new MangaController()
-const chapterController = new ChapterController()
+import { authController, mangaController } from '../config/instances'
 
 const router = express.Router()
 
