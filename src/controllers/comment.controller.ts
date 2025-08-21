@@ -1,8 +1,6 @@
-import { ResultSetHeader, RowDataPacket } from 'mysql2'
-import pool from '../database'
 import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError'
-import Comment, { CommentableTypes } from '../models/comment.model'
+import AppError from '../utils/appError.class'
+import Comment from '../models/comment.model'
 import { RequestBody } from '../types/filter.type'
 
 // export const getReviewCommments = catchAsync(async (req, res, next) => {

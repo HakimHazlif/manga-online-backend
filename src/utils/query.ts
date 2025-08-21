@@ -6,7 +6,7 @@ import {
 } from 'mysql2/promise'
 import { Filter, Operator, RequestBody, Value } from '../types/filter.type'
 import { getOffsetByPageParam } from '../utils/helperFuns'
-import AppError from './appError'
+import AppError from './appError.class'
 
 class Query<T> implements PromiseLike<T | T[] | null> {
   excludedFields = ['page', 'sort', 'limit']

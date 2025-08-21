@@ -1,7 +1,7 @@
 import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import pool from '../database'
 import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError'
+import AppError from '../utils/appError.class'
 
 export const validRoleParam = catchAsync(async (req, res, next) => {
   const { role } = req.params

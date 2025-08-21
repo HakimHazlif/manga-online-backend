@@ -3,9 +3,7 @@ import { MangaService } from '../services/manga.service'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError'
-import { PaginationParams } from '../common/pagination.params'
-import { SortationParams } from '../common/sortation.params'
+import AppError from '../utils/appError.class'
 
 export class MangaController extends BaseController<
   Manga,

@@ -10,7 +10,7 @@ import {
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
-import AppError from '../utils/appError'
+import AppError from '../utils/appError.class'
 
 export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral,

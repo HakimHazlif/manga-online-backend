@@ -1,5 +1,5 @@
 import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError'
+import AppError from '../utils/appError.class'
 // import { Comment, Review } from '../types/review.type'
 import Review from '../models/review.model'
 

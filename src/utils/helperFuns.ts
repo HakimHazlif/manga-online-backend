@@ -1,5 +1,5 @@
 import { isUppercase } from 'class-validator'
-import AppError from './appError'
+import AppError from './appError.class'
 
 export function getOffsetByPageParam(page: number, limit: number = 20): number {
   if (page <= 0) return 0

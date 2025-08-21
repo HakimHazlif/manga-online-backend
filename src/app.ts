@@ -11,7 +11,7 @@ import reviewRouter from './routers/review.route'
 import commentRouter from './routers/comment.route'
 import authRouter from './routers/auth.route'
 import globalErrorHandler from './controllers/error.controller'
-import AppError from './utils/appError'
+import AppError from './utils/appError.class'
 import cors from 'cors'
 
 const app = express()

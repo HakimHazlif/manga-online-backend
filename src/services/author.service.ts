@@ -7,7 +7,6 @@ import { Manga } from '../entities/manga.entity'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
-import AppError from '../utils/appError'
 
 export class AuthorService extends BaseService<Author, FindAuthorParams> {
   constructor() {

@@ -1,5 +1,5 @@
 import { RequestBody } from '../types/filter.type'
-import AppError from '../utils/appError'
+import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 
 export const validRequiredParams = (requiredParams: string[] = ['id']) =>
