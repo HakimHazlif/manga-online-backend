@@ -9,7 +9,6 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
 import AppError from '../utils/appError.class'
-import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 
 export abstract class BaseService<
@@ -28,26 +27,13 @@ export abstract class BaseService<
   async findAll(
     filters: TFilterParams,
     pagination: PaginationParams,
-    sortation: SortationParams,
-    search: string | null = null
+    sortation: SortationParams
   ): Promise<[TEntity[], number]> {
     const query = this.repository.createQueryBuilder(this.table)
 
     // addWhere for each filter
     const filterCluase = new Filter(this.table, filters).giveWhereClause()
     filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
-
-    // search
-    // if (
-    //   (search?.trim() && this.table === 'manga') ||
-    //   (search?.trim() && this.table === 'chapter')
-    // ) {
-    //   const searchClause = new SearchClause(
-    //     this.table,
-    //     search
-    //   ).giveWhereClause()
-    //   query.andWhere(searchClause.andWhere, searchClause.value)
-    // }
 
     // orderBy
     query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
