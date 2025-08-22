@@ -1,42 +1,22 @@
 import {
   DeepPartial,
-  EntityTarget,
   FindOneOptions,
   FindOptionsWhere,
   ObjectLiteral,
-  Repository,
-  WhereExpressionBuilder
+  Repository
 } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
 import AppError from '../utils/appError.class'
-import {
-  InClause,
-  LikeClause,
-  SearchClause,
-  WhereClause
-} from '../utils/clause.class'
-import { Filter, filterQuery } from '../utils/filter.class'
+import { SearchClause } from '../utils/clause.class'
+import { Filter } from '../utils/filter.class'
 
 export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral,
   TFilterParams extends Object
 > {
   protected repository: Repository<TEntity>
-  public operatorsMap = new Map(
-    Object.entries({
-      eq: '=',
-      ne: '!=',
-      lt: '<',
-      lte: '<=',
-      gt: '>',
-      gte: '>=',
-      contains: 'LIKE',
-      in: 'IN'
-    })
-  )
-  private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
 
   constructor(
     entity: { new (): TEntity },
@@ -58,16 +38,16 @@ export abstract class BaseService<
     filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
 
     // search
-    if (
-      (search?.trim() && this.table === 'manga') ||
-      (search?.trim() && this.table === 'chapter')
-    ) {
-      const searchClause = new SearchClause(
-        this.table,
-        search
-      ).giveWhereClause()
-      query.andWhere(searchClause.andWhere, searchClause.value)
-    }
+    // if (
+    //   (search?.trim() && this.table === 'manga') ||
+    //   (search?.trim() && this.table === 'chapter')
+    // ) {
+    //   const searchClause = new SearchClause(
+    //     this.table,
+    //     search
+    //   ).giveWhereClause()
+    //   query.andWhere(searchClause.andWhere, searchClause.value)
+    // }
 
     // orderBy
     query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
