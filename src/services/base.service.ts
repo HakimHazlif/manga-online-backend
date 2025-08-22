@@ -11,10 +11,17 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
 import AppError from '../utils/appError.class'
+import {
+  InClause,
+  LikeClause,
+  SearchClause,
+  WhereClause
+} from '../utils/clause.class'
+import { Filter, filterQuery } from '../utils/filter.class'
 
 export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral,
-  TFilterParams extends object
+  TFilterParams extends Object
 > {
   protected repository: Repository<TEntity>
   public operatorsMap = new Map(
@@ -29,6 +36,7 @@ export abstract class BaseService<
       in: 'IN'
     })
   )
+  private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
 
   constructor(
     entity: { new (): TEntity },
@@ -46,40 +54,19 @@ export abstract class BaseService<
     const query = this.repository.createQueryBuilder(this.table)
 
     // addWhere for each filter
-    Object.entries(filters).forEach(([key, value]) => {
-      const match = key.match(/^([^\[]+)\[([^\]]+)\]$/) // from query like name[ne], releaseDate=[gte]2010
-
-      const realKey = match ? match[1] : key
-      const op = match ? this.operatorsMap.get(match[2]) : '='
-
-      if (op === 'IN') {
-        query.andWhere(`${this.table}.${realKey} ${op} (:...${realKey})`, {
-          [realKey]: value.split(',')
-        })
-      } else if (op === 'LIKE') {
-        query.andWhere(`${this.table}.${realKey} ${op} :${realKey}`, {
-          [realKey]: `%${value}%`
-        })
-      } else {
-        query.andWhere(`${this.table}.${realKey} ${op} :${realKey}`, {
-          [realKey]: value
-        })
-      }
-    })
+    const filterCluase = new Filter(this.table, filters).giveWhereClause()
+    filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
 
     // search
     if (
       (search?.trim() && this.table === 'manga') ||
       (search?.trim() && this.table === 'chapter')
     ) {
-      query.andWhere(
-        `${this.table}.name LIKE :search ${
-          this.table === 'manga'
-            ? `OR ${this.table}.otherNames LIKE :search`
-            : ''
-        }`,
-        { search: `%${search}%` }
-      )
+      const searchClause = new SearchClause(
+        this.table,
+        search
+      ).giveWhereClause()
+      query.andWhere(searchClause.andWhere, searchClause.value)
     }
 
     // orderBy
@@ -88,7 +75,7 @@ export abstract class BaseService<
     // pagination
     query.skip(pagination.offset).take(pagination.limit)
 
-    return query.getManyAndCount() as Promise<[TEntity[], number]>
+    return query.getManyAndCount()
   }
 
   async findOneById(
