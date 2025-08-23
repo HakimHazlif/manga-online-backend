@@ -25,4 +25,13 @@ export class PermissionRoleController extends BaseController<
       data: permissionResult
     })
   })
+
+  deletePermissionFromRole = catchAsync(async (req, res, next) => {
+    const { roleId } = res.locals
+    const { permissionId } = req.body
+
+    await this.service.deleteBy({ permissionId, roleId })
+
+    res.sendStatus(204)
+  })
 }

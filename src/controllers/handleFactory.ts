@@ -92,7 +92,7 @@ export abstract class BaseController<
   delete = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    await this.service.deleteOne(Number(id))
+    await this.service.deleteById(Number(id))
 
     res.sendStatus(204)
   })

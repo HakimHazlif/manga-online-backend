@@ -28,5 +28,7 @@ export interface AllService<TEntity> {
 
   update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
 
-  deleteOne(id: number): Promise<void>
+  deleteById(id: number): Promise<void>
+
+  deleteBy(where: FindOptionsWhere<TEntity>): Promise<void>
 }

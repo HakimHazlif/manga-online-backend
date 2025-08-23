@@ -37,31 +37,6 @@ export class PermissionController extends BaseController<
   })
 }
 
-export const addPermissionToRole = catchAsync(async (req, res, next) => {
-  const { roleId } = res.locals
-  const { role } = req.params
-  const { permissionId, permission } = req.body
-
-  const [rows] = await pool.query<ResultSetHeader>(
-    `
-      INSERT INTO permission_role (permission_id, role_id)
-      VALUES (?, ?)
-    `,
-    [permissionId, roleId]
-  )
-
-  if (!rows.insertId)
-    return next(
-      new AppError(`Adding ${permission} permission to ${role} has failed`, 400)
-    )
-
-  res.status(201).json({
-    status: 'success',
-    new_id: rows.insertId,
-    message: `${permission} has added successfully to ${role}`
-  })
-})
-
 export const deletePermissionFromRole = catchAsync(async (req, res, next) => {
   const { roleId } = res.locals
   const { role } = req.params

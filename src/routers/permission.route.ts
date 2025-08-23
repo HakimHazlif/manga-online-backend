@@ -1,8 +1,5 @@
 import express from 'express'
-import {
-  addPermissionToRole,
-  deletePermissionFromRole
-} from '../controllers/permissions.controller'
+import { deletePermissionFromRole } from '../controllers/permissions.controller'
 import { restrictTo } from '../middlewares/protect.middleware'
 import {
   authController,
@@ -24,6 +21,9 @@ router
     rolesController.validRoleParam,
     permissionRoleController.addPermissionToRole
   )
-  .delete(rolesController.validRoleParam, deletePermissionFromRole)
+  .delete(
+    rolesController.validRoleParam,
+    permissionRoleController.deletePermissionFromRole
+  )
 
 export default router

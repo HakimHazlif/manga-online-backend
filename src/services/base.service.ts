@@ -112,8 +112,12 @@ export abstract class BaseService<
     return await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
   }
 
-  async deleteOne(id: number): Promise<void> {
+  async deleteById(id: number): Promise<void> {
     await this.repository.delete(id)
+  }
+
+  async deleteBy(where: FindOptionsWhere<TEntity>) {
+    await this.repository.delete(where)
   }
 
   private async findOneOrFail(
