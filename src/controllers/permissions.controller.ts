@@ -1,5 +1,3 @@
-import { ResultSetHeader, RowDataPacket } from 'mysql2'
-import pool from '../database'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
 import { BaseController } from './handleFactory'
@@ -36,31 +34,3 @@ export class PermissionController extends BaseController<
     })
   })
 }
-
-export const deletePermissionFromRole = catchAsync(async (req, res, next) => {
-  const { roleId } = res.locals
-  const { role } = req.params
-  const { permissionId, permission } = req.body
-
-  const [rows] = await pool.query<ResultSetHeader>(
-    `
-      DELETE FROM permission_role
-      WHERE permission_id = ? AND role_id = ?
-    `,
-    [permissionId, roleId]
-  )
-
-  if (rows.affectedRows === 0)
-    return next(
-      new AppError(
-        `Deleting '${permission}' permission from ${role} has failed`,
-        400
-      )
-    )
-
-  res.status(201).json({
-    status: 'success',
-    new_id: rows.insertId,
-    message: `'${permission}' permission has deleted successfully from ${role}`
-  })
-})

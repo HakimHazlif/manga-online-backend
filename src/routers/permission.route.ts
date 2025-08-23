@@ -1,5 +1,4 @@
 import express from 'express'
-import { deletePermissionFromRole } from '../controllers/permissions.controller'
 import { restrictTo } from '../middlewares/protect.middleware'
 import {
   authController,
