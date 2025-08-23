@@ -10,6 +10,7 @@ import permissionRouter from './routers/permission.route'
 import reviewRouter from './routers/review.route'
 import commentRouter from './routers/comment.route'
 import authRouter from './routers/auth.route'
+import comictypeRouter from './routers/comictype.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError.class'
 import cors from 'cors'
@@ -35,6 +36,7 @@ app.use('/api/v4/categories', categoryRouter)
 app.use('/api/v4/permissions', permissionRouter)
 app.use('/api/v4/reviews', reviewRouter)
 app.use('/api/v4/comments', commentRouter)
+app.use('/api/v4/comictypes', comictypeRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
