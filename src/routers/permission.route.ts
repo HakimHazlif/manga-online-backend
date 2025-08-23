@@ -6,6 +6,7 @@ import {
 import { restrictTo } from '../middlewares/protect.middleware'
 import {
   authController,
+  permissionRoleController,
   permissionsController,
   rolesController
 } from '../config/instances'
@@ -19,7 +20,10 @@ router
     rolesController.validRoleParam,
     permissionsController.findPermissionsByRole
   )
-  .post(rolesController.validRoleParam, addPermissionToRole)
+  .post(
+    rolesController.validRoleParam,
+    permissionRoleController.addPermissionToRole
+  )
   .delete(rolesController.validRoleParam, deletePermissionFromRole)
 
 export default router

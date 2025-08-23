@@ -1,0 +1,28 @@
+import { PermissionRole } from '../entities/permissionRole.entity'
+import { PermissionRoleService } from '../services/permissionRole.service'
+import catchAsync from '../utils/catchAsync'
+import { BaseController } from './handleFactory'
+
+export class PermissionRoleController extends BaseController<
+  PermissionRole,
+  PermissionRoleService
+> {
+  constructor() {
+    super(new PermissionRoleService())
+  }
+
+  addPermissionToRole = catchAsync(async (req, res, next) => {
+    const { roleId } = res.locals
+    const { permissionId } = req.body
+
+    const permissionResult = await this.service.createOne({
+      permissionId,
+      roleId
+    })
+
+    res.status(201).json({
+      status: 'success',
+      data: permissionResult
+    })
+  })
+}

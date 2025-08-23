@@ -4,6 +4,7 @@ import { CategoryController } from '../controllers/category.controller'
 import { ChapterController } from '../controllers/chapter.controller'
 import { MangaController } from '../controllers/manga.controller'
 import { PageContoller } from '../controllers/page.controller'
+import { PermissionRoleController } from '../controllers/permissionRole.controller'
 import { PermissionController } from '../controllers/permissions.controller'
 import { RolesController } from '../controllers/role.controller'
 import { AuthService } from '../services/auth.service'
@@ -12,6 +13,7 @@ import { CategoryService } from '../services/category.service'
 import { ChapterService } from '../services/chapter.service'
 import { MangaService } from '../services/manga.service'
 import { PageService } from '../services/page.service'
+import { PermissionRoleService } from '../services/permissionRole.service'
 import { PermissionsService } from '../services/permissions.service'
 import { RolesService } from '../services/role.service'
 import { UserService } from '../services/user.service'
@@ -31,6 +33,7 @@ export const pageService = new PageService()
 export const categoryService = new CategoryService()
 export const permissionsService = new PermissionsService()
 export const rolesService = new RolesService()
+export const permissionRoleService = new PermissionRoleService()
 
 // contollers
 export const authController = new AuthController(
@@ -46,3 +49,4 @@ export const categoryController = new CategoryController()
 export const authorController = new AuthorController()
 export const permissionsController = new PermissionController()
 export const rolesController = new RolesController()
+export const permissionRoleController = new PermissionRoleController()

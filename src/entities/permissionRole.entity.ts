@@ -4,13 +4,13 @@ import {
   Index,
   JoinColumn,
   ManyToOne,
-  PrimaryGeneratedColumn
+  PrimaryGeneratedColumn,
+  Unique
 } from 'typeorm'
 import { Permissions } from './permissions.entity'
 import { Roles } from './roles.entity'
 
-// @Index('fk_permission_permission_role', ['permissionId'], {})
-// @Index('fk_role_permission_role', ['roleId'], {})
+@Unique(['permissionId', 'roleId'])
 @Entity('permission_role', { schema: 'manga_online' })
 export class PermissionRole {
   @PrimaryGeneratedColumn('increment', {
