@@ -2,7 +2,6 @@ import catchAsync from '../utils/catchAsync'
 import { BaseController } from './handleFactory'
 import { Author } from '../entities/author.entity'
 import { AuthorService } from '../services/author.service'
-import { FindAuthorParams } from '../dtos/author/find-author.params'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 
