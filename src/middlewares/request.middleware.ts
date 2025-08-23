@@ -55,16 +55,6 @@ export const extractQueryFilters = (
       values.push(req.query.releaseYear)
     }
 
-    req.filtersClause = !whereClause
-      ? filters.length > 0
-        ? `WHERE ${filters.join('AND ')}`
-        : ''
-      : filters.length > 0
-        ? whereClause + ` AND ${filters.join('AND ')}`
-        : whereClause
-
-    req.filtingVlaues = values
-
     next()
   })
 
@@ -90,15 +80,6 @@ export const sanitizeBodyFields = (
 
     if (Object.keys(fields).length === 0 && Object.keys(req.body).length > 0)
       return next(new AppError(`غير مسموح لك بتحديث أو إضافة بعض الحقول`, 400))
-
-    req.fieldsQuery =
-      state === 'update'
-        ? Object.keys(fields)
-            .map((key) => `${key} = ?`)
-            .join(', ') // if update: slug = ?, image = ?, ... for UPDATE STATEMENT
-        : Object.keys(fields).join(', ') // if add: slug, image, ... for INSERT STATEMENT
-
-    req.valuesQuery = Object.values(fields) || []
 
     req.sanitizedBody = fields as RequestBody
 

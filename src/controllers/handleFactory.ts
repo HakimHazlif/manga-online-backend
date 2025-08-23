@@ -15,8 +15,7 @@ interface IFindAllService<TEntity, TFilterParams> {
   findAll(
     filters: TFilterParams,
     pagination: PaginationParams,
-    sortation: SortationParams,
-    search?: string | null
+    sortation: SortationParams
   ): Promise<[TEntity[], number]>
   findOneById(id: number, joinedTable?: string): Promise<TEntity>
   findOneBy(
@@ -45,22 +44,14 @@ export abstract class BaseController<
   }
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters = (req.filterQueries as TFilterParams) ?? {}
-    const pagination: PaginationParams = req.pagination ?? {
-      offset: 0,
-      limit: req.query.limit ? Number(req.query.limit) : 20
-    }
-
-    const sortation: SortationParams = req.sortation ?? {
-      sortBy: 'createdAt',
-      sortOrder: 'DESC'
-    }
+    const filters: TFilterParams = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sortation: SortationParams = res.locals.sortation
 
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sortation,
-      req.query.search as string
+      sortation
     )
 
     res.status(200).json({
@@ -77,42 +68,6 @@ export abstract class BaseController<
       }
     })
   })
-
-  // findManyByForeignId = (foreignIdName: string) =>
-  //   catchAsync(async (req, res, next) => {
-  //     const params = { [foreignIdName]: req.params.id }
-  //     const filters = { ...params, ...req.filterQueries } as TFilterParams
-  //     const pagination: PaginationParams = req.pagination ?? {
-  //       offset: 0,
-  //       limit: req.query.limit ? Number(req.query.limit) : 20
-  //     }
-
-  //     const sortation: SortationParams = req.sortation ?? {
-  //       sortBy: 'createdAt',
-  //       sortOrder: 'DESC'
-  //     }
-
-  //     const [results, total] = await this.service.findAll(
-  //       filters,
-  //       pagination,
-  //       sortation,
-  //       req.query.search as string
-  //     )
-
-  //     res.status(200).json({
-  //       status: 'success',
-  //       data: results,
-  //       metadata: {
-  //         page:
-  //           pagination.offset === 0
-  //             ? 1
-  //             : pagination.offset / pagination.limit + 1,
-  //         resultsNumber: results?.length || 0,
-  //         pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
-  //         total
-  //       }
-  //     })
-  //   })
 
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params

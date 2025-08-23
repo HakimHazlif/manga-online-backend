@@ -7,8 +7,10 @@ export const restrictTo = (...permissionNames: string[]) =>
   catchAsync(async (req, res, next) => {
     const roleId = Number(req?.user?.roleId) ?? 4
 
+    // admin has all permissions
     if (roleId === 1) return next()
 
+    // guest have no permission
     if (roleId === 4 || permissionNames.length === 0)
       return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 

@@ -7,7 +7,7 @@ export const setFilter = catchAsync(async (req, res, next) => {
   const filters = req.query
   const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
   excludedFields.forEach((field) => delete filters[field])
-  req.filterQueries = { ...filters }
+  res.locals.filterQueries = { ...filters }
 
   next()
 })
@@ -28,8 +28,8 @@ export const setPaginationSortation = catchAsync(async (req, res, next) => {
         : 'DESC'
   }
 
-  req.pagination = pagination
-  req.sortation = sortation
+  res.locals.pagination = pagination
+  res.locals.sortation = sortation
 
   next()
 })
