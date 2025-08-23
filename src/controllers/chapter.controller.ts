@@ -12,11 +12,7 @@ import {
   updateOne
 } from './handleFactory'
 
-export class ChapterController extends BaseController<
-  Chapter,
-  ChapterService,
-  FindChapterParams
-> {
+export class ChapterController extends BaseController<Chapter, ChapterService> {
   constructor() {
     super(new ChapterService(), 'pages')
   }

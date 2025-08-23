@@ -10,28 +10,12 @@ import { Models } from '../types/models.types'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { DeepPartial, FindOptionsWhere } from 'typeorm'
-
-interface IFindAllService<TEntity, TFilterParams> {
-  findAll(
-    filters: TFilterParams,
-    pagination: PaginationParams,
-    sortation: SortationParams
-  ): Promise<[TEntity[], number]>
-  findOneById(id: number, joinedTable?: string): Promise<TEntity>
-  findOneBy(
-    where: FindOptionsWhere<TEntity>,
-    joinedTable: string | null
-  ): Promise<TEntity>
-  createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
-  // createMany(createItemDto: DeepPartial<TEntity[]>): Promise<TEntity[]>
-  update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
-  deleteOne(id: number): Promise<void>
-}
+import { TFilterParams } from '../common/filter.params'
+import { AllService } from '../common/allService.interface'
 
 export abstract class BaseController<
   TEntity,
-  TService extends IFindAllService<TEntity, TFilterParams>,
-  TFilterParams extends object
+  TService extends AllService<TEntity>
 > {
   protected service: TService
   private joinedTable: string

@@ -6,11 +6,7 @@ import { FindAuthorParams } from '../dtos/author/find-author.params'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 
-export class AuthorController extends BaseController<
-  Author,
-  AuthorService,
-  FindAuthorParams
-> {
+export class AuthorController extends BaseController<Author, AuthorService> {
   constructor() {
     super(new AuthorService())
   }

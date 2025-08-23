@@ -7,7 +7,7 @@ import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from './base.service'
 
-export class ChapterService extends BaseService<Chapter, FindMangaParams> {
+export class ChapterService extends BaseService<Chapter> {
   constructor() {
     super(Chapter, 'chapter')
   }

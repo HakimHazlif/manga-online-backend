@@ -12,11 +12,7 @@ import {
   updateOne
 } from './handleFactory'
 
-export class PageContoller extends BaseController<
-  Page,
-  PageService,
-  FindPageParams
-> {
+export class PageContoller extends BaseController<Page, PageService> {
   constructor() {
     super(new PageService())
   }

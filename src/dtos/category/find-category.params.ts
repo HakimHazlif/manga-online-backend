@@ -1,6 +1,11 @@
 import { IsOptional, IsString } from 'class-validator'
+import { TFilterParams } from '../../controllers/handleFactory'
 
-export class FindCategoryParams {
+export class FindCategoryParams implements TFilterParams {
+  @IsOptional()
+  @IsString()
+  id?: string
+
   @IsOptional()
   @IsString()
   name?: string

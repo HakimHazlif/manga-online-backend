@@ -10,7 +10,7 @@ import { toSnakeCase } from '../utils/helperFuns'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
 
-export class MangaService extends BaseService<Manga, FindMangaParams> {
+export class MangaService extends BaseService<Manga> {
   mangaRepository = AppDataSource.getRepository(Manga)
 
   constructor() {

@@ -10,11 +10,13 @@ import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
 import AppError from '../utils/appError.class'
 import { Filter } from '../utils/filter.class'
+import { TFilterParams } from '../common/filter.params'
+import { AllService } from '../common/allService.interface'
 
 export abstract class BaseService<
-  TEntity extends { id: number } & ObjectLiteral,
-  TFilterParams extends Object
-> {
+  TEntity extends { id: number } & ObjectLiteral
+> implements AllService<TEntity>
+{
   protected repository: Repository<TEntity>
 
   constructor(

@@ -11,8 +11,7 @@ import { CategoryService } from '../services/category.service'
 
 export class CategoryController extends BaseController<
   Category,
-  CategoryService,
-  FindCategoryParams
+  CategoryService
 > {
   constructor() {
     super(new CategoryService(), 'manga')

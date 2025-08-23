@@ -1,6 +1,11 @@
-import { IsBoolean, IsNumber, IsOptional } from 'class-validator'
+import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator'
+import { TFilterParams } from '../../controllers/handleFactory'
 
-export class FindPageParams {
+export class FindPageParams implements TFilterParams {
+  @IsOptional()
+  @IsString()
+  id?: string
+
   @IsOptional()
   image?: string | null
 

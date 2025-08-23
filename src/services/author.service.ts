@@ -8,7 +8,7 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
 
-export class AuthorService extends BaseService<Author, FindAuthorParams> {
+export class AuthorService extends BaseService<Author> {
   constructor() {
     super(Author, 'author')
   }
