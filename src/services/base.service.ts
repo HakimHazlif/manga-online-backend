@@ -1,6 +1,7 @@
 import {
   DeepPartial,
   FindOneOptions,
+  FindOptions,
   FindOptionsWhere,
   ObjectLiteral,
   Repository
@@ -27,21 +28,24 @@ export abstract class BaseService<
   }
 
   async findAll(
-    filters: TFilterParams,
-    pagination: PaginationParams,
-    sortation: SortationParams
+    filters?: TFilterParams,
+    pagination?: PaginationParams,
+    sortation?: SortationParams
   ): Promise<[TEntity[], number]> {
     const query = this.repository.createQueryBuilder(this.table)
 
     // addWhere for each filter
-    const filterCluase = new Filter(this.table, filters).giveWhereClause()
-    filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
+    if (filters) {
+      const filterCluase = new Filter(this.table, filters).giveWhereClause()
+      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
+    }
 
     // orderBy
-    query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+    if (sortation)
+      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
 
     // pagination
-    query.skip(pagination.offset).take(pagination.limit)
+    if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
     return query.getManyAndCount()
   }
@@ -70,6 +74,20 @@ export abstract class BaseService<
     } as FindOneOptions<TEntity>
 
     const item = await this.findOneOrFail(options)
+
+    return item
+  }
+
+  async findManyBy(
+    where: FindOptionsWhere<TEntity>,
+    joinedTable: string | null = null
+  ): Promise<TEntity[]> {
+    const options = {
+      where,
+      relations: joinedTable ? [joinedTable] : []
+    }
+
+    const item = await this.repository.find(options)
 
     return item
   }

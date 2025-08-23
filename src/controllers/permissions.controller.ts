@@ -2,52 +2,40 @@ import { ResultSetHeader, RowDataPacket } from 'mysql2'
 import pool from '../database'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
+import { BaseController } from './handleFactory'
+import { Permissions } from '../entities/permissions.entity'
+import { PermissionsService } from '../services/permissions.service'
 
-export const validRoleParam = catchAsync(async (req, res, next) => {
-  const { role } = req.params
+export class PermissionController extends BaseController<
+  Permissions,
+  PermissionsService
+> {
+  constructor() {
+    super(new PermissionsService(), 'permissionRoles')
+  }
 
-  const [rolesRows] = await pool.query<RowDataPacket[]>(`
-      SELECT slug, id FROM roles
-    `)
+  findPermissionsByRole = catchAsync(async (req, res, next) => {
+    const { roleId } = res.locals
+    const { role } = req.params
 
-  const roles = rolesRows.map((row) => row.slug)
-  if (!roles.includes(role))
-    return next(
-      new AppError(
-        `Bad request: role must be one of these values (${roles.join(', ')})`,
-        400
-      )
+    const permissions = await this.service.findManyBy({
+      permissionRoles: { roleId }
+    })
+
+    if (
+      !permissions ||
+      (Array.isArray(permissions) && permissions.length === 0)
     )
+      return next(new AppError(`No permission for ${role} found`, 404))
 
-  const roleId = rolesRows.find((row) => row.slug === role)?.id ?? 4
-
-  res.locals.roleId = roleId
-  next()
-})
-
-export const getPermissionsByRole = catchAsync(async (req, res, next) => {
-  const { roleId } = res.locals
-  const { role } = req.params
-
-  const [permissions] = await pool.query(
-    `
-      SELECT permission_role.permission_id, permissions.name, permissions.display_name FROM permissions
-      JOIN permission_role ON permissions.id = permission_role.permission_id
-      WHERE permission_role.role_id = ?
-    `,
-    [roleId]
-  )
-
-  if (!permissions || (Array.isArray(permissions) && permissions.length === 0))
-    return next(new AppError(`No permission for ${role} found`, 404))
-
-  res.status(200).json({
-    status: 'success',
-    data: {
-      permissions
-    }
+    res.status(200).json({
+      status: 'success',
+      data: {
+        permissions
+      }
+    })
   })
-})
+}
 
 export const addPermissionToRole = catchAsync(async (req, res, next) => {
   const { roleId } = res.locals

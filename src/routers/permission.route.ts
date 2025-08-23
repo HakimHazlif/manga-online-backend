@@ -1,20 +1,25 @@
 import express from 'express'
 import {
   addPermissionToRole,
-  deletePermissionFromRole,
-  getPermissionsByRole,
-  validRoleParam
+  deletePermissionFromRole
 } from '../controllers/permissions.controller'
 import { restrictTo } from '../middlewares/protect.middleware'
-import { authController } from '../config/instances'
+import {
+  authController,
+  permissionsController,
+  rolesController
+} from '../config/instances'
 
 const router = express.Router()
 
 router.use(authController.authProtect, restrictTo())
 router
   .route('/role/:role')
-  .get(validRoleParam, getPermissionsByRole)
-  .post(validRoleParam, addPermissionToRole)
-  .delete(validRoleParam, deletePermissionFromRole)
+  .get(
+    rolesController.validRoleParam,
+    permissionsController.findPermissionsByRole
+  )
+  .post(rolesController.validRoleParam, addPermissionToRole)
+  .delete(rolesController.validRoleParam, deletePermissionFromRole)
 
 export default router
