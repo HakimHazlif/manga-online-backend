@@ -23,41 +23,6 @@ export const validRequiredParams = (requiredParams: string[] = ['id']) =>
     next()
   })
 
-export const extractQueryFilters = (
-  table: string,
-  whereClause: string = '',
-  isParentId: boolean = false
-) =>
-  catchAsync(async (req, res, next) => {
-    const { id } = req.params
-    const filters = []
-    const values = []
-
-    if (id && isParentId) values.push(id) // we don't push into filter here because we have already whereClause in this case // that's for get chapters that related to manga id, maybe this will usefull for other related tables
-    if (req.query.author && table === 'manga') {
-      filters.push('author = ?')
-      const authorQuery = req.query.author
-      let author = ''
-
-      if (typeof authorQuery === 'string') {
-        author = authorQuery
-          .split('_')
-          .map(
-            (name: string) => name.charAt(0).toUpperCase() + name.substring(1)
-          )
-          .join(' ')
-      }
-
-      values.push(author)
-    }
-    if (req.query.releaseYear && table === 'manga') {
-      filters.push('releaseDate = ?')
-      values.push(req.query.releaseYear)
-    }
-
-    next()
-  })
-
 // this middleware basically works only with update and create handler
 export const sanitizeBodyFields = (
   state: string = 'update',

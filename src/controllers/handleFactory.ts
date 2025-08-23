@@ -9,7 +9,7 @@ import { Filter, Value } from '../types/filter.type'
 import { Models } from '../types/models.types'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
-import { DeepPartial, FindOptionsWhere } from 'typeorm'
+import { DeepPartial } from 'typeorm'
 import { TFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
 
