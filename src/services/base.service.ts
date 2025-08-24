@@ -53,7 +53,7 @@ export abstract class BaseService<
   async findOneById(
     id: number,
     joinedTable: string | null = null
-  ): Promise<TEntity | null> {
+  ): Promise<TEntity> {
     const options = {
       where: { id } as FindOptionsWhere<TEntity>,
       relations: joinedTable ? [joinedTable] : []

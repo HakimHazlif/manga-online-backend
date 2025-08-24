@@ -2,6 +2,7 @@ import { AuthController } from '../controllers/auth.controller'
 import { AuthorController } from '../controllers/author.controller'
 import { CategoryController } from '../controllers/category.controller'
 import { ChapterController } from '../controllers/chapter.controller'
+import { ComictypeController } from '../controllers/comictype.controller'
 import { MangaController } from '../controllers/manga.controller'
 import { PageContoller } from '../controllers/page.controller'
 import { PermissionRoleController } from '../controllers/permissionRole.controller'
@@ -50,3 +51,4 @@ export const authorController = new AuthorController()
 export const permissionsController = new PermissionController()
 export const rolesController = new RolesController()
 export const permissionRoleController = new PermissionRoleController()
+export const comictypeController = new ComictypeController()
