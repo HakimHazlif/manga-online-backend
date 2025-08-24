@@ -1,4 +1,4 @@
-import { ObjectLiteral } from 'typeorm'
+import { ObjectLiteral, Repository } from 'typeorm'
 import AppDataSource from '../config/db'
 import { Author } from '../entities/author.entity'
 import { BaseService } from '../core/base.service'
@@ -6,10 +6,10 @@ import { Manga } from '../entities/manga.entity'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
-import { authorRepository } from '../config/instances'
+import { FindAuthorParams } from '../dtos/author/find-author.params'
 
-export class AuthorService extends BaseService<Author> {
-  constructor() {
+export class AuthorService extends BaseService<Author, FindAuthorParams> {
+  constructor(authorRepository: Repository<Author>) {
     super(authorRepository, 'author')
   }
 

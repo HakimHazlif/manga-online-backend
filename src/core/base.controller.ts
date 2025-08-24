@@ -10,12 +10,13 @@ import { Models } from '../types/models.types'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { DeepPartial } from 'typeorm'
-import { TFilterParams } from '../common/filter.params'
+import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
 
 export abstract class BaseController<
   TEntity,
-  TService extends AllService<TEntity>
+  TService extends AllService<TEntity>,
+  TFilterParams extends BaseFilterParams = BaseFilterParams
 > {
   constructor(
     protected readonly service: TService,

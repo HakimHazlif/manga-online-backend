@@ -1,11 +1,7 @@
 import { IsBoolean, IsOptional, IsString, MinLength } from 'class-validator'
-import { TFilterParams } from '../../core/base.controller'
+import { BaseFilterParams } from '../../common/filter.params'
 
-export class FindMangaParams implements TFilterParams {
-  @IsOptional()
-  @IsString()
-  id?: string
-
+export class FindMangaParams implements Partial<BaseFilterParams> {
   @IsOptional()
   @IsString()
   name?: string

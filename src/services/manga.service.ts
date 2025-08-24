@@ -9,24 +9,26 @@ import { Chapter } from '../entities/chapter.entity'
 import { toSnakeCase } from '../utils/helperFuns'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
-import { mangaRepository } from '../config/instances'
+import { Repository } from 'typeorm'
 
-export class MangaService extends BaseService<Manga> {
-  constructor() {
+export class MangaService extends BaseService<Manga, FindMangaParams> {
+  constructor(mangaRepository: Repository<Manga>) {
     super(mangaRepository, 'manga')
   }
 
   async findAll(
-    filters: FindMangaParams,
-    pagination: PaginationParams,
-    sortation: SortationParams,
-    search: string | null = null
+    filters?: FindMangaParams,
+    pagination?: PaginationParams,
+    sortation?: SortationParams,
+    search?: string
   ): Promise<[Manga[], number]> {
     const query = this.repository.createQueryBuilder(this.table)
 
     // addWhere for each filter
-    const filterCluase = new Filter(this.table, filters).giveWhereClause()
-    filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
+    if (filters) {
+      const filterCluase = new Filter(this.table, filters).giveWhereClause()
+      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
+    }
 
     // search
     if (search?.trim()) {
@@ -38,10 +40,11 @@ export class MangaService extends BaseService<Manga> {
     }
 
     // orderBy
-    query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+    if (sortation)
+      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
 
     // pagination
-    query.skip(pagination.offset).take(pagination.limit)
+    if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
     return query.getManyAndCount()
   }

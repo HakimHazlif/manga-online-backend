@@ -22,6 +22,7 @@ import { AuthService } from '../services/auth.service'
 import { AuthorService } from '../services/author.service'
 import { CategoryService } from '../services/category.service'
 import { ChapterService } from '../services/chapter.service'
+import { ComictypeService } from '../services/comictype.service'
 import { MangaService } from '../services/manga.service'
 import { PageService } from '../services/page.service'
 import { PermissionRoleService } from '../services/permissionRole.service'
@@ -52,14 +53,17 @@ export const tokenController = new Token()
 // services
 export const userService = new UserService()
 export const authService = new AuthService(userService, passwordController)
-export const authorService = new AuthorService()
-export const mangaService = new MangaService()
-export const chapterService = new ChapterService()
-export const pageService = new PageService()
-export const categoryService = new CategoryService()
-export const permissionsService = new PermissionsService()
-export const rolesService = new RolesService()
-export const permissionRoleService = new PermissionRoleService()
+export const authorService = new AuthorService(authorRepository)
+export const mangaService = new MangaService(mangaRepository)
+export const chapterService = new ChapterService(chapterRepository)
+export const pageService = new PageService(pageRepository)
+export const categoryService = new CategoryService(categoryRepository)
+export const permissionsService = new PermissionsService(permissionsRepository)
+export const rolesService = new RolesService(roleRepository)
+export const permissionRoleService = new PermissionRoleService(
+  permissionRoleRepository
+)
+export const comictypeService = new ComictypeService(comictypeRepository)
 
 // contollers
 export const authController = new AuthController(

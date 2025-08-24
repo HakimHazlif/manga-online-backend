@@ -4,8 +4,13 @@ import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
 import { mangaService } from '../config/instances'
+import { FindMangaParams } from '../dtos/manga/find-manga.params'
 
-export class MangaController extends BaseController<Manga, MangaService> {
+export class MangaController extends BaseController<
+  Manga,
+  MangaService,
+  FindMangaParams
+> {
   constructor() {
     super(mangaService)
   }

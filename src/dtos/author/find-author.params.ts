@@ -1,11 +1,7 @@
 import { IsBoolean, IsOptional, IsString, MinLength } from 'class-validator'
-import { TFilterParams } from '../../core/base.controller'
+import { BaseFilterParams } from '../../common/filter.params'
 
-export class FindAuthorParams implements TFilterParams {
-  @IsOptional()
-  @IsString()
-  id?: string
-
+export class FindAuthorParams implements Partial<BaseFilterParams> {
   @IsOptional()
   @IsString()
   name?: string

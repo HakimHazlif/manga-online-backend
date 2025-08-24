@@ -10,11 +10,12 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
 import { Filter } from '../utils/filter.class'
-import { TFilterParams } from '../common/filter.params'
+import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
 
 export abstract class BaseService<
-  TEntity extends { id: number } & ObjectLiteral
+  TEntity extends { id: number } & ObjectLiteral,
+  TFilterParams extends BaseFilterParams = BaseFilterParams
 > implements AllService<TEntity>
 {
   constructor(

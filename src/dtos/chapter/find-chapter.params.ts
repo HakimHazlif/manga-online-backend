@@ -1,11 +1,7 @@
 import { IsOptional, IsString } from 'class-validator'
-import { TFilterParams } from '../../core/base.controller'
+import { BaseFilterParams } from '../../common/filter.params'
 
-export class FindChapterParams implements TFilterParams {
-  @IsOptional()
-  @IsString()
-  id?: string
-
+export class FindChapterParams implements Partial<BaseFilterParams> {
   @IsOptional()
   slug?: string
 
