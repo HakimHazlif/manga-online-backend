@@ -1,3 +1,4 @@
+import { rolesService } from '../config/instances'
 import { Roles } from '../entities/roles.entity'
 import { RolesService } from '../services/role.service'
 import AppError from '../utils/appError.class'
@@ -6,7 +7,7 @@ import { BaseController } from './handleFactory'
 
 export class RolesController extends BaseController<Roles, RolesService> {
   constructor() {
-    super(new RolesService())
+    super(rolesService)
   }
 
   validRoleParam = catchAsync(async (req, res, next) => {

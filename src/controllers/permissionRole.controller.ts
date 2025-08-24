@@ -1,3 +1,4 @@
+import { permissionRoleService } from '../config/instances'
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { PermissionRoleService } from '../services/permissionRole.service'
 import catchAsync from '../utils/catchAsync'
@@ -8,7 +9,7 @@ export class PermissionRoleController extends BaseController<
   PermissionRoleService
 > {
   constructor() {
-    super(new PermissionRoleService())
+    super(permissionRoleService)
   }
 
   addPermissionToRole = catchAsync(async (req, res, next) => {

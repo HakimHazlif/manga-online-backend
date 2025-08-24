@@ -3,13 +3,14 @@ import AppError from '../utils/appError.class'
 import { BaseController } from './handleFactory'
 import { Permissions } from '../entities/permissions.entity'
 import { PermissionsService } from '../services/permissions.service'
+import { permissionsService } from '../config/instances'
 
 export class PermissionController extends BaseController<
   Permissions,
   PermissionsService
 > {
   constructor() {
-    super(new PermissionsService(), 'permissionRoles')
+    super(permissionsService, 'permissionRoles')
   }
 
   findPermissionsByRole = catchAsync(async (req, res, next) => {

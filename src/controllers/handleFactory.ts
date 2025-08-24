@@ -17,14 +17,13 @@ export abstract class BaseController<
   TEntity,
   TService extends AllService<TEntity>
 > {
-  protected service: TService
-  private joinedTable: string
-
-  constructor(service: TService, joinedTable: string = '') {
-    this.service = service
-    this.joinedTable = joinedTable // if you pass it joinedTable argument to class don't forget to add joinedTable string argument array of sanitizeBodyFields middleware before update and create endpoints
-    // or you have to decide if useful if whether pass it or not. for example I don't use it to create a new chapter with its own pages
-    // maybe I have to use DTO instead of this middleware. so I leaved this futural task here
+  constructor(
+    protected readonly service: TService,
+    private readonly joinedTable: string = ''
+  ) {
+    // if you pass joinedTable argument to class don't forget to add joinedTable string to argument array of sanitizeBodyFields middleware before update and create endpoints
+    // or you have to decide it useful if whether pass it or not. for example I don't use it to create a new chapter with its own pages
+    // maybe I have to use DTO instead of this middleware. so I leaved this to futural task here
   }
 
   findAll = catchAsync(async (req, res, next) => {

@@ -3,18 +3,17 @@ import { MangaService } from '../services/manga.service'
 import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
+import { mangaService } from '../config/instances'
 
 export class MangaController extends BaseController<Manga, MangaService> {
-  mangaService = new MangaService()
-
   constructor() {
-    super(new MangaService())
+    super(mangaService)
   }
 
   getMangaBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.mangaService.findOneBy({ slug })
+    const manga = await this.service.findOneBy({ slug })
 
     if (!manga)
       return next(new AppError(`The item with slug ${slug} not found`, 404))

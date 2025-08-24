@@ -4,10 +4,11 @@ import { Author } from '../entities/author.entity'
 import { AuthorService } from '../services/author.service'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
+import { authorService } from '../config/instances'
 
 export class AuthorController extends BaseController<Author, AuthorService> {
   constructor() {
-    super(new AuthorService())
+    super(authorService)
   }
 
   findOwnManga = catchAsync(async (req, res, next) => {

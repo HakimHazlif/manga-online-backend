@@ -1,3 +1,4 @@
+import { pageService } from '../config/instances'
 import { Page } from '../entities/page.entity'
 import { PageService } from '../services/page.service'
 import {
@@ -11,6 +12,6 @@ import {
 
 export class PageContoller extends BaseController<Page, PageService> {
   constructor() {
-    super(new PageService())
+    super(pageService)
   }
 }

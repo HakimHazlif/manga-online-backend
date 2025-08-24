@@ -21,7 +21,7 @@ export abstract class BaseService<
   protected repository: Repository<TEntity>
 
   constructor(
-    entity: { new (): TEntity },
+    protected entity: { new (): TEntity },
     public table: string
   ) {
     this.repository = AppDataSource.getRepository(entity)
@@ -53,7 +53,7 @@ export abstract class BaseService<
   async findOneById(
     id: number,
     joinedTable: string | null = null
-  ): Promise<TEntity> {
+  ): Promise<TEntity | null> {
     const options = {
       where: { id } as FindOptionsWhere<TEntity>,
       relations: joinedTable ? [joinedTable] : []
