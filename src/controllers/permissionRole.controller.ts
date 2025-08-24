@@ -2,7 +2,7 @@ import { permissionRoleService } from '../config/instances'
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { PermissionRoleService } from '../services/permissionRole.service'
 import catchAsync from '../utils/catchAsync'
-import { BaseController } from './handleFactory'
+import { BaseController } from '../core/base.controller'
 
 export class PermissionRoleController extends BaseController<
   PermissionRole,

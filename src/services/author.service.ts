@@ -1,7 +1,7 @@
 import { ObjectLiteral } from 'typeorm'
 import AppDataSource from '../config/db'
 import { Author } from '../entities/author.entity'
-import { BaseService } from './base.service'
+import { BaseService } from '../core/base.service'
 import { Manga } from '../entities/manga.entity'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'

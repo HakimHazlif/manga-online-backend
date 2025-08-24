@@ -6,7 +6,7 @@ import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Chapter } from '../entities/chapter.entity'
 import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
-import { BaseService } from './base.service'
+import { BaseService } from '../core/base.service'
 
 export class ChapterService extends BaseService<Chapter> {
   constructor() {

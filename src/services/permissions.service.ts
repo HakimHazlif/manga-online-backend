@@ -1,4 +1,4 @@
-import { BaseService } from './base.service'
+import { BaseService } from '../core/base.service'
 import { Permissions } from '../entities/permissions.entity'
 import { permissionsRepository } from '../config/instances'
 

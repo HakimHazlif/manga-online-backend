@@ -1,5 +1,5 @@
 import { IsBoolean, IsNumber, IsOptional, IsString } from 'class-validator'
-import { TFilterParams } from '../../controllers/handleFactory'
+import { TFilterParams } from '../../core/base.controller'
 
 export class FindPageParams implements TFilterParams {
   @IsOptional()

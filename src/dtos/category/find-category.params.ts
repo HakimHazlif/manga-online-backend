@@ -1,5 +1,5 @@
 import { IsOptional, IsString } from 'class-validator'
-import { TFilterParams } from '../../controllers/handleFactory'
+import { TFilterParams } from '../../core/base.controller'
 
 export class FindCategoryParams implements TFilterParams {
   @IsOptional()

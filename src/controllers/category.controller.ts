@@ -1,5 +1,5 @@
 import { categoryService } from '../config/instances'
-import { BaseController } from '../controllers/handleFactory'
+import { BaseController } from '../core/base.controller'
 import { Category } from '../entities/category.entity'
 import { CategoryService } from '../services/category.service'
 

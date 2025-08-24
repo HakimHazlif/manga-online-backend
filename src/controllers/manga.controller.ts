@@ -1,4 +1,4 @@
-import { BaseController } from './handleFactory'
+import { BaseController } from '../core/base.controller'
 import { MangaService } from '../services/manga.service'
 import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'

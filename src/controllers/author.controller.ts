@@ -1,5 +1,5 @@
 import catchAsync from '../utils/catchAsync'
-import { BaseController } from './handleFactory'
+import { BaseController } from '../core/base.controller'
 import { Author } from '../entities/author.entity'
 import { AuthorService } from '../services/author.service'
 import { PaginationParams } from '../common/pagination.params'

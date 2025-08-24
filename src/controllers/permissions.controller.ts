@@ -1,6 +1,6 @@
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
-import { BaseController } from './handleFactory'
+import { BaseController } from '../core/base.controller'
 import { Permissions } from '../entities/permissions.entity'
 import { PermissionsService } from '../services/permissions.service'
 import { permissionsService } from '../config/instances'

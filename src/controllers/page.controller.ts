@@ -8,7 +8,7 @@ import {
   deleteOne,
   getOne,
   updateOne
-} from './handleFactory'
+} from '../core/base.controller'
 
 export class PageContoller extends BaseController<Page, PageService> {
   constructor() {

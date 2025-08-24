@@ -1,5 +1,5 @@
 import User from '../models/user.model'
-import { deleteOne, getAll, getOne, updateOne } from './handleFactory'
+import { deleteOne, getAll, getOne, updateOne } from '../core/base.controller'
 
 export const getAllUser = getAll({
   Model: User,

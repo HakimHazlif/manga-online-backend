@@ -5,7 +5,7 @@ import { comictypeRepository } from '../config/instances'
 import { Comictype } from '../entities/comictype.entity'
 import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'
-import { BaseService } from './base.service'
+import { BaseService } from '../core/base.service'
 
 export class ComictypeService extends BaseService<Comictype> {
   constructor() {
