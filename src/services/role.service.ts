@@ -5,6 +5,6 @@ import { roleRepository } from '../config/instances'
 
 export class RolesService extends BaseService<Roles> {
   constructor() {
-    super(roleRepository, Roles, 'roles')
+    super(roleRepository, 'roles')
   }
 }

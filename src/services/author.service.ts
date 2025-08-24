@@ -10,7 +10,7 @@ import { authorRepository } from '../config/instances'
 
 export class AuthorService extends BaseService<Author> {
   constructor() {
-    super(authorRepository, Author, 'author')
+    super(authorRepository, 'author')
   }
 
   async findMangaByAuthorAndType(

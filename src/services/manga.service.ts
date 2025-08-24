@@ -13,7 +13,7 @@ import { mangaRepository } from '../config/instances'
 
 export class MangaService extends BaseService<Manga> {
   constructor() {
-    super(mangaRepository, Manga, 'manga')
+    super(mangaRepository, 'manga')
   }
 
   async findAll(

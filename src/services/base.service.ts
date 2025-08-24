@@ -8,7 +8,6 @@ import {
 } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
-import AppDataSource from '../config/db'
 import AppError from '../utils/appError.class'
 import { Filter } from '../utils/filter.class'
 import { TFilterParams } from '../common/filter.params'
@@ -18,15 +17,10 @@ export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral
 > implements AllService<TEntity>
 {
-  // protected repository: Repository<TEntity>
-
   constructor(
     protected repository: Repository<TEntity>,
-    protected entity: { new (): TEntity },
     public table: string
-  ) {
-    // this.repository = AppDataSource.getRepository(entity)
-  }
+  ) {}
 
   async findAll(
     filters?: TFilterParams,

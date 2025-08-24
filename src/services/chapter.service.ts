@@ -10,7 +10,7 @@ import { BaseService } from './base.service'
 
 export class ChapterService extends BaseService<Chapter> {
   constructor() {
-    super(chapterRepository, Chapter, 'chapter')
+    super(chapterRepository, 'chapter')
   }
 
   async findAll(

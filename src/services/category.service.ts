@@ -5,6 +5,6 @@ import { BaseService } from './base.service'
 
 export class CategoryService extends BaseService<Category> {
   constructor() {
-    super(categoryRepository, Category, 'category')
+    super(categoryRepository, 'category')
   }
 }

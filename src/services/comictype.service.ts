@@ -9,7 +9,7 @@ import { BaseService } from './base.service'
 
 export class ComictypeService extends BaseService<Comictype> {
   constructor() {
-    super(comictypeRepository, Comictype, 'comictype')
+    super(comictypeRepository, 'comictype')
   }
 
   async findComictypeAndManga(

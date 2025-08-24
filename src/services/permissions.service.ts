@@ -4,6 +4,6 @@ import { permissionsRepository } from '../config/instances'
 
 export class PermissionsService extends BaseService<Permissions> {
   constructor() {
-    super(permissionsRepository, Permissions, 'permissions')
+    super(permissionsRepository, 'permissions')
   }
 }
