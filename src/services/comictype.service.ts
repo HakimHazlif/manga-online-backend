@@ -1,6 +1,7 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppDataSource from '../config/db'
+import { comictypeRepository } from '../config/instances'
 import { Comictype } from '../entities/comictype.entity'
 import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'
@@ -8,7 +9,7 @@ import { BaseService } from './base.service'
 
 export class ComictypeService extends BaseService<Comictype> {
   constructor() {
-    super(Comictype, 'comictype')
+    super(comictypeRepository, Comictype, 'comictype')
   }
 
   async findComictypeAndManga(

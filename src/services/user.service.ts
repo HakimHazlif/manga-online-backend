@@ -7,7 +7,6 @@ import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.types'
 import AppError from '../utils/appError.class'
 import { FindOptionsWhere, MoreThan } from 'typeorm'
-import { Password } from '../utils/password.class'
 
 export class UserService {
   private userRepository = AppDataSource.getRepository(Users)

@@ -9,12 +9,11 @@ import { Chapter } from '../entities/chapter.entity'
 import { toSnakeCase } from '../utils/helperFuns'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
+import { mangaRepository } from '../config/instances'
 
 export class MangaService extends BaseService<Manga> {
-  mangaRepository = AppDataSource.getRepository(Manga)
-
   constructor() {
-    super(Manga, 'manga')
+    super(mangaRepository, Manga, 'manga')
   }
 
   async findAll(

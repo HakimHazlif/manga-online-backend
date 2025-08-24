@@ -8,6 +8,16 @@ import { PageContoller } from '../controllers/page.controller'
 import { PermissionRoleController } from '../controllers/permissionRole.controller'
 import { PermissionController } from '../controllers/permissions.controller'
 import { RolesController } from '../controllers/role.controller'
+import { Author } from '../entities/author.entity'
+import { Category } from '../entities/category.entity'
+import { Chapter } from '../entities/chapter.entity'
+import { Comictype } from '../entities/comictype.entity'
+import { Manga } from '../entities/manga.entity'
+import { Page } from '../entities/page.entity'
+import { PermissionRole } from '../entities/permissionRole.entity'
+import { Permissions } from '../entities/permissions.entity'
+import { Roles } from '../entities/roles.entity'
+import { Users } from '../entities/users.entity'
 import { AuthService } from '../services/auth.service'
 import { AuthorService } from '../services/author.service'
 import { CategoryService } from '../services/category.service'
@@ -20,7 +30,22 @@ import { RolesService } from '../services/role.service'
 import { UserService } from '../services/user.service'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
+import AppDataSource from './db'
 
+// repositories
+export const userRepository = AppDataSource.getRepository(Users)
+export const authorRepository = AppDataSource.getRepository(Author)
+export const mangaRepository = AppDataSource.getRepository(Manga)
+export const chapterRepository = AppDataSource.getRepository(Chapter)
+export const pageRepository = AppDataSource.getRepository(Page)
+export const categoryRepository = AppDataSource.getRepository(Category)
+export const permissionsRepository = AppDataSource.getRepository(Permissions)
+export const permissionRoleRepository =
+  AppDataSource.getRepository(PermissionRole)
+export const roleRepository = AppDataSource.getRepository(Roles)
+export const comictypeRepository = AppDataSource.getRepository(Comictype)
+
+// utils
 export const passwordController = new Password()
 export const tokenController = new Token()
 
@@ -44,10 +69,10 @@ export const authController = new AuthController(
   tokenController
 )
 export const mangaController = new MangaController()
+export const authorController = new AuthorController()
 export const chapterController = new ChapterController()
 export const pageController = new PageContoller()
 export const categoryController = new CategoryController()
-export const authorController = new AuthorController()
 export const permissionsController = new PermissionController()
 export const rolesController = new RolesController()
 export const permissionRoleController = new PermissionRoleController()

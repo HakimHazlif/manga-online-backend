@@ -18,13 +18,14 @@ export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral
 > implements AllService<TEntity>
 {
-  protected repository: Repository<TEntity>
+  // protected repository: Repository<TEntity>
 
   constructor(
+    protected repository: Repository<TEntity>,
     protected entity: { new (): TEntity },
     public table: string
   ) {
-    this.repository = AppDataSource.getRepository(entity)
+    // this.repository = AppDataSource.getRepository(entity)
   }
 
   async findAll(

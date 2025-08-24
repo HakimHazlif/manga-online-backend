@@ -32,7 +32,6 @@ export class Filter {
       where: andWhere,
       value
     })
-    console.log(this.obj)
   }
 
   giveWhereClause(): { where: string; value: filterQuery }[] {
@@ -41,7 +40,6 @@ export class Filter {
 
       const realKey = match ? match[1] : key
       const n = match ? match[2] : ''
-      console.log(match)
       const op: string = match ? (this.operatorsMap.get(match[2]) ?? '=') : '='
 
       if (op === 'IN') {

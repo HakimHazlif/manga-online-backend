@@ -343,7 +343,6 @@ export const addOne = (
 
     if (isMiddleware) {
       res.locals.insertId = row.id // after the data has beed added then we pass its inseted id into other handler to make related table
-      console.log(row)
       return next()
     }
 
