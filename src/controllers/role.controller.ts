@@ -6,7 +6,7 @@ import catchAsync from '../utils/catchAsync'
 import { BaseController } from '../core/base.controller'
 
 export class RolesController extends BaseController<Roles, RolesService> {
-  constructor() {
+  constructor(roleService: RolesService) {
     super(rolesService)
   }
 

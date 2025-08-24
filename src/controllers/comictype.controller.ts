@@ -2,17 +2,15 @@ import { Comictype } from '../entities/comictype.entity'
 import { ComictypeService } from '../services/comictype.service'
 import { BaseController } from '../core/base.controller'
 import catchAsync from '../utils/catchAsync'
-import AppError from '../utils/appError.class'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
-import { comictypeService } from '../config/instances'
 
 export class ComictypeController extends BaseController<
   Comictype,
   ComictypeService
 > {
-  constructor() {
+  constructor(comictypeService: ComictypeService) {
     super(comictypeService, 'manga')
   }
 

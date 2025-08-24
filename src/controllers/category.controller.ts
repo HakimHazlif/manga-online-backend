@@ -1,4 +1,3 @@
-import { categoryService } from '../config/instances'
 import { BaseController } from '../core/base.controller'
 import { FindCategoryParams } from '../dtos/category/find-category.params'
 import { Category } from '../entities/category.entity'
@@ -9,7 +8,7 @@ export class CategoryController extends BaseController<
   CategoryService,
   FindCategoryParams
 > {
-  constructor() {
+  constructor(categoryService: CategoryService) {
     super(categoryService, 'manga')
   }
 }

@@ -72,12 +72,16 @@ export const authController = new AuthController(
   passwordController,
   tokenController
 )
-export const mangaController = new MangaController()
-export const authorController = new AuthorController()
-export const chapterController = new ChapterController()
-export const pageController = new PageContoller()
-export const categoryController = new CategoryController()
-export const permissionsController = new PermissionController()
-export const rolesController = new RolesController()
-export const permissionRoleController = new PermissionRoleController()
-export const comictypeController = new ComictypeController()
+export const mangaController = new MangaController(mangaService)
+export const authorController = new AuthorController(authorService)
+export const chapterController = new ChapterController(chapterService)
+export const pageController = new PageContoller(pageService)
+export const categoryController = new CategoryController(categoryService)
+export const permissionsController = new PermissionController(
+  permissionsService
+)
+export const rolesController = new RolesController(rolesService)
+export const permissionRoleController = new PermissionRoleController(
+  permissionRoleService
+)
+export const comictypeController = new ComictypeController(comictypeService)

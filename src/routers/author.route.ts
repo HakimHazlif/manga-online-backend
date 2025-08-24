@@ -10,9 +10,7 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import { authController } from '../config/instances'
-
-const authorController = new AuthorController()
+import { authController, authorController } from '../config/instances'
 
 const router = express.Router()
 

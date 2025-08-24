@@ -3,13 +3,12 @@ import AppError from '../utils/appError.class'
 import { BaseController } from '../core/base.controller'
 import { Permissions } from '../entities/permissions.entity'
 import { PermissionsService } from '../services/permissions.service'
-import { permissionsService } from '../config/instances'
 
 export class PermissionController extends BaseController<
   Permissions,
   PermissionsService
 > {
-  constructor() {
+  constructor(permissionsService: PermissionsService) {
     super(permissionsService, 'permissionRoles')
   }
 
