@@ -3,10 +3,10 @@
 If you want to apply synchronously your changes on entities go to _/src/config/db.ts_ and assing true to synchronize property
 
 ```/src/config/db.ts
-  const AppDataSource = new DataSource({
-    ...,
-    synchronize: true,
-  })
+const AppDataSource = new DataSource({
+  ...,
+  synchronize: true,
+})
 ```
 
 # Layered Architecture
@@ -16,43 +16,43 @@ If you want to apply synchronously your changes on entities go to _/src/config/d
 1. Create a new entity in the _/src/entities/_ directory
 
 ```/src/entities/category.entity.ts
-  @Entity('category', { schema: 'manga_online' })
-  export class Category {
-    @PrimaryGeneratedColumn('increment', {
-      type: 'int',
-      name: 'id',
-      unsigned: true
-    })
-    id: number
+@Entity('category', { schema: 'manga_online' })
+export class Category {
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
+  id: number
 
-    @Column('varchar', { name: 'name', length: 50 })
-    name: string
+  @Column('varchar', { name: 'name', length: 50 })
+  name: string
 
-    ... rest Columns
-  }
+  ... rest Columns
+}
 ```
 
 2. Create an instance of repository in the _/src/config/instances_ file using **AppDataSource.getRepository()** method, and pass your new Entity as an argument
 
 ```/src/config/instances.ts
-  import { Category } from '../entities/category.entity'
+import { Category } from '../entities/category.entity'
 
-  export const categoryRepository = AppDataSource.getRepository(Category)
+export const categoryRepository = AppDataSource.getRepository(Category)
 ```
 
 3. Create a new service that extends **BaseService** class in the _/src/services/_ directory
 
 ```/src/services/category.service.ts
-  import { FindCategoryParams } from '../dtos/category/find-category.params'
-  import { Category } from '../entities/category.entity'
-  import { BaseService } from '../core/base.service'
-  import { Repository } from 'typeorm'
+import { FindCategoryParams } from '../dtos/category/find-category.params'
+import { Category } from '../entities/category.entity'
+import { BaseService } from '../core/base.service'
+import { Repository } from 'typeorm'
 
-  export class CategoryService extends BaseService<Category, FindCategoryParams> {
-    constructor(categoryRepository: Repository<Category>) {
-      super(categoryRepository, 'category')
-    }
+export class CategoryService extends BaseService<Category, FindCategoryParams> {
+  constructor(categoryRepository: Repository<Category>) {
+    super(categoryRepository, 'category')
   }
+}
 ```
 
 - Use dependency injection to inject your new repository into **BaseService**
@@ -61,14 +61,14 @@ If you want to apply synchronously your changes on entities go to _/src/config/d
 - Generic type **FindCategoryParams** is an optional argument, but as long as you are using the `findAll()` method directely from `BaseService`, pass it. You can create one by generating a new folder has the same table name in the _/src/dtos/_ directory, and then create a new file in it:
 
 ```/src/dtos/category/find-category.params.ts
-  import { IsOptional, IsString } from 'class-validator'
-  import { BaseFilterParams } from '../../common/filter.params'
+import { IsOptional, IsString } from 'class-validator'
+import { BaseFilterParams } from '../../common/filter.params'
 
-  export class FindCategoryParams implements Partial<BaseFilterParams> {
-    @IsOptional()
-    @IsString()
-    name?: string
-  }
+export class FindCategoryParams implements Partial<BaseFilterParams> {
+  @IsOptional()
+  @IsString()
+  name?: string
+}
 ```
 
 - Of course, you have choice to implement your new class using **Partial<BaseFilterParams>**
@@ -77,30 +77,30 @@ If you want to apply synchronously your changes on entities go to _/src/config/d
 4. Create an instance of the service class in _/src/config/instances_ and pass your entity's repository into it
 
 ```/src/config/instances.ts
-  import { Category } from '../entities/category.entity'
-  import { CategoryService } from '../services/category.service' // a new line
+import { Category } from '../entities/category.entity'
+import { CategoryService } from '../services/category.service' // a new line
 
-  export const categoryRepository = AppDataSource.getRepository(Category)
-  export const categoryService = new CategoryService(categoryRepository) // a new line
+export const categoryRepository = AppDataSource.getRepository(Category)
+export const categoryService = new CategoryService(categoryRepository) // a new line
 ```
 
 5. Generate a new contoller layer in the _/src/controllers/_ directory
 
 ```/src/controllers/category.controller.ts
-  import { BaseController } from '../core/base.controller'
-  import { FindCategoryParams } from '../dtos/category/find-category.params'
-  import { Category } from '../entities/category.entity'
-  import { CategoryService } from '../services/category.service'
+import { BaseController } from '../core/base.controller'
+import { FindCategoryParams } from '../dtos/category/find-category.params'
+import { Category } from '../entities/category.entity'
+import { CategoryService } from '../services/category.service'
 
-  export class CategoryController extends BaseController<
-    Category,
-    CategoryService,
-    FindCategoryParams
-  > {
-    constructor(categoryService: CategoryService) {
-      super(categoryService, 'manga')
-    }
+export class CategoryController extends BaseController<
+  Category,
+  CategoryService,
+  FindCategoryParams
+> {
+  constructor(categoryService: CategoryService) {
+    super(categoryService, 'manga')
   }
+}
 ```
 
 - Again, inject the service dependency into **BaseController**
@@ -110,29 +110,29 @@ If you want to apply synchronously your changes on entities go to _/src/config/d
 6.  Generate an instance of the contoller class in _/src/config/instances.ts_ and pass your entity's repository into it
 
 ```/src/config/instances.ts
-  import { Category } from '../entities/category.entity'
-  import { CategoryService } from '../services/category.service'
-  import { CategoryController } from '../controllers/category.controller' // a new line
+import { Category } from '../entities/category.entity'
+import { CategoryService } from '../services/category.service'
+import { CategoryController } from '../controllers/category.controller' // a new line
 
-  export const categoryRepository = AppDataSource.getRepository(Category)
-  export const categoryService = new CategoryService(categoryRepository)
-  export const categoryController = new CategoryController(categoryService) // a new line
+export const categoryRepository = AppDataSource.getRepository(Category)
+export const categoryService = new CategoryService(categoryRepository)
+export const categoryController = new CategoryController(categoryService) // a new line
 ```
 
 7. Now, you are ready to use the new contoller's methods for your routes
 
 ```/backend/src/routers/category.route.ts
-  const router = express.Router()
+const router = express.Router()
 
-  router
-    .route('/')
-    .get(setFilter, setPaginationSortation, categoryController.findAll)
-    .post(
-      authController.authProtect,
-      restrictTo('add_category'),
-      sanitizeBodyFields('add', ['manga']),
-      categoryController.creat
-    )
+router
+  .route('/')
+  .get(setFilter, setPaginationSortation, categoryController.findAll)
+  .post(
+    authController.authProtect,
+    restrictTo('add_category'),
+    sanitizeBodyFields('add', ['manga']),
+    categoryController.creat
+  )
 ```
 
 To know how to use different middlewares, see **The middlewares section**
@@ -146,10 +146,10 @@ To know how to use different middlewares, see **The middlewares section**
 To restrict accessibility and actions to registered users.
 
 ```
-  router.post('/',
-    authController.authProtect,
-    mangaController.creat
-  )
+router.post('/',
+  authController.authProtect,
+  mangaController.creat
+)
 ```
 
 ### Restrict Roles
@@ -157,13 +157,11 @@ To restrict accessibility and actions to registered users.
 To restrict to performing certain actions in HTTP requests to certain roles.
 
 ```
-
- router.post('/',
-    authController.authProtect,
-    restrictTo('add_manga'),
-    mangaController.creat
- )
-
+router.post('/',
+  authController.authProtect,
+  restrictTo('add_manga'),
+  mangaController.creat
+)
 ```
 
 #### Considerations:
@@ -178,12 +176,12 @@ To restrict to performing certain actions in HTTP requests to certain roles.
 Every time you would use an update or create action, you must first pass **sanitizeBodyFields** middleware to remove unnecessary fields and protect your database.
 
 ```
-  router.post('/',
-    authController.authProtect,
-    restrictTo('add_category'),
-    sanitizeBodyFields(['manga']),
-    categoryController.creat
-  )
+router.post('/',
+  authController.authProtect,
+  restrictTo('add_category'),
+  sanitizeBodyFields(['manga']),
+  categoryController.creat
+)
 ```
 
 #### Considerations:
@@ -192,34 +190,34 @@ Every time you would use an update or create action, you must first pass **sanit
 2. if there any other fields you don't need to consider, simply pass nothing
 
 ```
-    sanitizeBodyFields(),
+  sanitizeBodyFields(),
 ```
 
 3. If you have a Many-to-One relationship within your entity
 
 ```
-  @Entity()
-  class Category {
-    ... category columns
+@Entity()
+class Category {
+  ... category columns
 
-    @ManyToOne(() => Manga, (manga) => manga.categories, { onDelete: 'CASCADE' })
-    @JoinColumn({ name: 'manga_id', referencedColumnName: 'id' })
-    manga: Manga
-  }
+  @ManyToOne(() => Manga, (manga) => manga.categories, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'manga_id', referencedColumnName: 'id' })
+  manga: Manga
+}
 ```
 
 And you've used it through its controller
 
 ```
-  export class CategoryController extends BaseController<
-    Category,
-    CategoryService,
-    FindCategoryParams
-  > {
-    constructor(categoryService: CategoryService) {
-      super(categoryService, 'manga') // you've passed 'manga' property to be considered while read operations
-    }
+export class CategoryController extends BaseController<
+  Category,
+  CategoryService,
+  FindCategoryParams
+> {
+  constructor(categoryService: CategoryService) {
+    super(categoryService, 'manga') // you've passed 'manga' property to be considered while read operations
   }
+}
 ```
 
 then you must skip this property during write operations. Unless you intend to update the associated data as well—in that case, you need to be very careful.
@@ -233,14 +231,14 @@ then you must skip this property during write operations. Unless you intend to u
 As long as you use params within your URL, add this middleware to check if they are valid.
 
 ```
-  router.get(
-    '/:authorId/type/:type/manga',
-    validRequiredParams([
-      { param: 'authorId', isNumric: true },
-      { param: 'type', isNumric: true }
-    ]),
-    authorController.findOwnManga
-  )
+router.get(
+  '/:authorId/type/:type/manga',
+  validRequiredParams([
+    { param: 'authorId', isNumric: true },
+    { param: 'type', isNumric: true }
+  ]),
+  authorController.findOwnManga
+)
 ```
 
 Pass an array contains objects, where each has two properties:
@@ -257,9 +255,9 @@ But if you have additional parameters along with :id, you must pass something li
 every time you would use findAll method like _categoryController.findAll_ you must first pass **setFilter** and **setPaginationSortation** middlewares.
 
 ```
-  router
-    .route('/')
-    .get(setFilter, setPaginationSortation, mangaController.findAll)
+router
+  .route('/')
+  .get(setFilter, setPaginationSortation, mangaController.findAll)
 ```
 
 - every time you use update or create methods
