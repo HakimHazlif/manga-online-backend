@@ -19,7 +19,7 @@ router
   .post(
     authController.authProtect,
     restrictTo('add_manga'),
-    sanitizeBodyFields('add'),
+    sanitizeBodyFields(),
     mangaController.creat
   )
 
@@ -36,7 +36,7 @@ router
     authController.authProtect,
     restrictTo('edit_manga'),
     validRequiredParams(),
-    sanitizeBodyFields('update', ['userId']),
+    sanitizeBodyFields(['userId']),
     mangaController.update
   )
   .delete(

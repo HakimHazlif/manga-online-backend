@@ -20,9 +20,10 @@ router
   .post(
     authController.authProtect,
     restrictTo('create_author'),
-    sanitizeBodyFields('add'),
+    sanitizeBodyFields(),
     authorController.creat
   )
+
 router.post(
   '/:id',
   authController.authProtect,

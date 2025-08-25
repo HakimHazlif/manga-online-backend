@@ -14,7 +14,7 @@ router.post(
   '/',
   authController.authProtect,
   restrictTo('edit_chapter'),
-  sanitizeBodyFields('add'),
+  sanitizeBodyFields(),
   pageController.creat
 )
 router
@@ -24,7 +24,7 @@ router
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    sanitizeBodyFields('update', ['chapter_id']),
+    sanitizeBodyFields(['chapter_id']),
     pageController.update
   )
   .delete(

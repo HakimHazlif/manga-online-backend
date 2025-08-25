@@ -19,7 +19,7 @@ router
   .post(
     authController.authProtect,
     restrictTo('add_category'),
-    sanitizeBodyFields('add', ['manga']),
+    sanitizeBodyFields(['manga']),
     categoryController.creat
   )
 
@@ -31,7 +31,7 @@ router
   .patch(
     restrictTo('edit_category'),
     validRequiredParams(),
-    sanitizeBodyFields('update', ['manga']),
+    sanitizeBodyFields(['manga']),
     categoryController.update
   )
   .delete(

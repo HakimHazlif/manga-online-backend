@@ -24,10 +24,7 @@ export const validRequiredParams = (requiredParams: string[] = ['id']) =>
   })
 
 // this middleware basically works only with update and create handler
-export const sanitizeBodyFields = (
-  state: string = 'update',
-  unwantedFields: string[] = []
-) =>
+export const sanitizeBodyFields = (unwantedFields: string[] = []) =>
   catchAsync(async (req, res, next) => {
     if (Object.keys(req.body).length === 0)
       return next(

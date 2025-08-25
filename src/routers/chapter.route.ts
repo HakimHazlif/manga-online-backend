@@ -26,7 +26,7 @@ router
   .post(
     authController.authProtect,
     restrictTo('add_chapter'),
-    sanitizeBodyFields('add'),
+    sanitizeBodyFields(),
     chapterController.creat
   )
 
@@ -37,7 +37,7 @@ router
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    sanitizeBodyFields('update', ['manga_id', 'user_id', 'pages']),
+    sanitizeBodyFields(['manga_id', 'user_id', 'pages']),
     chapterController.update
   )
   .delete(
