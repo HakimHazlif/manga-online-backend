@@ -23,7 +23,7 @@ router.get('/', getAllUser)
 router
   .route('/:id')
   .get(validRequiredParams(), getUser)
-  .patch(validRequiredParams(), sanitizeBodyFields(['last_login']), updateUser)
+  .patch(validRequiredParams(), sanitizeBodyFields(['last_login']), updateUser) // make sure the last_login must be camallCase or not
   .delete(validRequiredParams(), deleteUser)
 
 export default router

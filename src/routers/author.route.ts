@@ -33,7 +33,10 @@ router.post(
 )
 router.get(
   '/:authorId/type/:type/manga',
-  validRequiredParams(['authorId', 'type']),
+  validRequiredParams([
+    { param: 'authorId', isNumric: true },
+    { param: 'type', isNumric: true }
+  ]),
   setPaginationSortation,
   authorController.findOwnManga
 )

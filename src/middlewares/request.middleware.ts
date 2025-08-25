@@ -2,22 +2,27 @@ import { RequestBody } from '../types/filter.type'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 
-export const validRequiredParams = (requiredParams: string[] = ['id']) =>
+type ReqParams = {
+  param: string
+  isNumric: boolean
+}
+
+export const validRequiredParams = (
+  requiredParams: ReqParams[] = [{ param: 'id', isNumric: true }]
+) =>
   catchAsync(async (req, res, next) => {
     const numricParams = ['id', 'type', 'author_id', 'category_id']
 
-    requiredParams.forEach((paramKey) => {
-      const param = req.params[paramKey]
+    requiredParams.forEach((r) => {
+      const param = req.params[r.param]
 
-      if (numricParams.includes(paramKey) && isNaN(Number(param)))
+      if (r.isNumric && isNaN(Number(param)))
         return next(
-          new AppError(`Invalid value: ${paramKey} must be a number`, 400)
+          new AppError(`Invalid value: ${r.param} must be a number`, 400)
         )
 
       if (!param)
-        return next(
-          new AppError(`Missing required parameter: ${paramKey}`, 400)
-        )
+        return next(new AppError(`Missing required parameter: ${r.param}`, 400))
     })
 
     next()

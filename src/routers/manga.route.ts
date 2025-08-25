@@ -26,7 +26,7 @@ router
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(
   '/slug/:slug',
-  validRequiredParams(['slug']),
+  validRequiredParams([{ param: 'slug', isNumric: false }]),
   mangaController.getMangaBySlug
 )
 

@@ -24,7 +24,7 @@ router
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    sanitizeBodyFields(['chapter_id']),
+    sanitizeBodyFields(['chapter_id']), // make sure the chapter_id must be camallCase or not
     pageController.update
   )
   .delete(
