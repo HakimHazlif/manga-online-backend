@@ -11,8 +11,6 @@ export const validRequiredParams = (
   requiredParams: ReqParams[] = [{ param: 'id', isNumric: true }]
 ) =>
   catchAsync(async (req, res, next) => {
-    const numricParams = ['id', 'type', 'author_id', 'category_id']
-
     requiredParams.forEach((r) => {
       const param = req.params[r.param]
 
