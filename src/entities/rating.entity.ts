@@ -10,13 +10,9 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
-import { CommentStatus } from '../types/review-comment.type'
 
 @Entity('ratings', { schema: 'manga_online' })
 @Check(`'rating' >= 1 AND 'rating' <= 10`)
-// @Check(
-//   `(review IS NOT NULL AND rating IS NULL) OR (review IS NULL AND rating IS NOT NULL) OR (review IS NOT NULL AND rating IS NOT NULL)`
-// )
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -25,26 +21,8 @@ export class Rating {
   })
   id: number
 
-  // @Column('longtext', { name: 'review', nullable: true })
-  // review: string | null
-
   @Column('tinyint', { name: 'rating', width: 1, default: 10 })
   rating: boolean
-
-  // @Column('tinyint', {
-  //   name: 'has_spoiler',
-  //   nullable: true,
-  //   width: 1,
-  //   default: () => "'0'"
-  // })
-  // hasSpoiler: boolean | null
-
-  // @Column('enum', {
-  //   name: 'status',
-  //   enum: CommentStatus,
-  //   default: CommentStatus.active
-  // })
-  // status: CommentStatus
 
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
@@ -67,9 +45,6 @@ export class Rating {
     update: false
   })
   updatedAt: Date
-
-  // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.review)
-  // reviewReactions: ReviewReactions[]
 
   @ManyToOne(() => Manga, (manga) => manga.reviews, {
     onDelete: 'CASCADE',
