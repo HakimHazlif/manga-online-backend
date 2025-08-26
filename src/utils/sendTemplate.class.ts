@@ -1,6 +1,4 @@
 import pug from 'pug'
-import { htmlToText } from 'html-to-text'
-import { MailOptions } from 'nodemailer/lib/sendmail-transport'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Email } from './email.class'
 

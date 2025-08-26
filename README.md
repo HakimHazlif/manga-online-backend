@@ -11,7 +11,7 @@ const AppDataSource = new DataSource({
 
 # Layered Architecture
 
-## How to create a new layer in the architecture:
+**How to create a new layer in the architecture**
 
 1. Create a new entity in the _/src/entities/_ directory
 
@@ -139,7 +139,7 @@ To know how to use different middlewares, see **The middlewares section**
 
 # Middlewares
 
-## How to you use different middleware in routes?
+**How to you use different middleware in routes?**
 
 ### Auth Protect
 
@@ -261,3 +261,82 @@ router
 ```
 
 - every time you use update or create methods
+
+# STMP server
+
+How to add a new mail template:
+
+1. Go to the _/src/view/email/_ directory, create a new `pug file`, and put this template in it
+
+```
+extends baseEmail
+
+block content
+  p مرحبا #{firstName},
+  p ضع عنوانا فرعيا:
+  table.btn.btn-primary(role='presentation', border='0', cellpadding='0', cellspacing='0')
+    tbody
+      tr
+        td(align='right')
+          table(role='presentation', border='0', cellpadding='0', cellspacing='0')
+            tbody
+              tr
+                td
+                  a(href=`${url}`, target='_blank') ضع هنا صيغة مناسبة للإجراء
+  p توصية بتجاهل الرسالة إن لم تكن من المستخدم نفسه
+```
+
+2. save a `pug file` name, and open _/src/utils/sendTemplate.class.ts/_. in the bottom, generate a new class like this:
+
+```
+export class SendCustomTemplate implements SendTemplate {
+  template = 'pugFileName' // change it to the new pug file name
+  subject = 'Mail subject' // change it to mail subject
+
+  constructor(
+    private readonly emailInstance: Email,
+    private readonly user: UserResponseDto,
+    private readonly url: string
+  ) {}
+
+  public async send() {
+    const html = pug.renderFile(
+      `${__dirname}/../view/email/${this.template}.pug`,
+      {
+        firstName: this.user.username.split(' ')[0],
+        url: this.url,
+        subject: this.subject
+      }
+    )
+
+    await this.emailInstance.send(html, this.user.email, this.subject)
+  }
+}
+```
+
+The only changes you have to do:
+
+- A class's appropriate name
+- Its template propety that must have the same `pug file` name
+- An alignment subject for mail in subject property.
+
+3. Now, You are ready to use the `class` in your request handlers
+
+```
+import { emailController } from '../config/instances'
+
+requestHanlder = catchAsync((req, res, next) => {
+  const user = await this.userService.findUserByEmailOrUsername(
+      req.body.email
+    )
+
+  const url = `${req.protocol}://${req.get('host')}/users/custom-route`
+
+  await new SendPasswordReset(emailController, user, url).send()
+
+  // ... response
+})
+
+```
+
+you must import emailController as shown above
