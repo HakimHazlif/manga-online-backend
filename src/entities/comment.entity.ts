@@ -2,21 +2,18 @@ import {
   Column,
   CreateDateColumn,
   Entity,
-  Index,
   JoinColumn,
   ManyToOne,
   OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from 'typeorm'
-import { CommentLikes } from './commentLikes.entity'
-import { CommentReactions } from './commentReactions.entity'
-import { Users } from './users.entity'
+import { User } from './users.entity'
 import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
+import { Reply } from './reply.entity'
 
-@Index('fk_comment_user', ['userId'], {})
-@Entity('comments', { schema: 'manga_online' })
-export class Comments {
+@Entity('comment', { schema: 'manga_online' })
+export class Comment {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',
@@ -30,23 +27,12 @@ export class Comments {
   @Column('enum', {
     name: 'commentable_type',
     enum: CommentableTypes,
-    default: CommentableTypes.reviews
+    default: CommentableTypes.manga
   })
   commentableType: CommentableTypes
 
-  @Column('int', { name: 'commentable_id', nullable: true, unsigned: true })
-  commentableId: number | null
-
-  @Column('int', { name: 'parent_id', nullable: true, unsigned: true })
-  parentId: number | null
-
-  @Column('tinyint', {
-    name: 'has_spoiler',
-    nullable: true,
-    width: 1,
-    default: () => "'0'"
-  })
-  hasSpoiler: boolean | null
+  @Column('int', { name: 'commentable_id', nullable: true })
+  commentableId: number
 
   @Column('enum', {
     name: 'status',
@@ -83,10 +69,19 @@ export class Comments {
   // )
   // commentReactions: CommentReactions[]
 
-  // @ManyToOne(() => Users, (users) => users.comments, {
-  //   onDelete: 'NO ACTION',
-  //   onUpdate: 'NO ACTION'
-  // })
-  // @JoinColumn([{ name: 'user_id', referencedColumnName: 'id' }])
-  // user: Users
+  @ManyToOne(() => User, (user) => user.comments, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([
+    {
+      name: 'user_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_comment_user'
+    }
+  ])
+  user: User
+
+  @OneToMany(() => Reply, (reply) => reply.comment)
+  replies: Reply[]
 }

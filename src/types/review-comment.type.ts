@@ -9,12 +9,11 @@ export enum ReactionTypes {
 
 export enum CommentStatus {
   active = 'active',
-  deleted = 'deleted',
   hidden = 'hidden'
 }
 
 export enum CommentableTypes {
-  reviews = 'reviews',
+  manga = 'manga',
   chapters = 'chapters',
   posts = 'posts'
 }

@@ -11,9 +11,12 @@ import {
 import { Theme, UserStatus } from '../types/user.types'
 import { Chapter } from './chapter.entity'
 import { Manga } from './manga.entity'
+import { Rating } from './rating.entity'
+import { Comment } from './comment.entity'
+import { Reaction } from './reaction.entity'
 
 @Entity('users', { schema: 'manga_online' })
-export class Users {
+export class User {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',
@@ -129,18 +132,15 @@ export class Users {
   // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
   // commentLikes: CommentLikes[]
 
-  // @OneToMany(
-  //   () => CommentReactions,
-  //   (commentReactions) => commentReactions.user
-  // )
-  // commentReactions: CommentReactions[]
+  @OneToMany(() => Reaction, (reaction) => reaction.user)
+  reactions: Reaction[]
 
-  // @OneToMany(() => Comments, (comments) => comments.user)
-  // comments: Comments[]
+  @OneToMany(() => Comment, (comments) => comments.user)
+  comments: Comment[]
 
   // @OneToMany(() => ReviewReactions, (reviewReactions) => reviewReactions.user)
   // reviewReactions: ReviewReactions[]
 
-  // @OneToMany(() => Reviews, (reviews) => reviews.user)
-  // reviews: Reviews[]
+  @OneToMany(() => Rating, (rating) => rating.user)
+  reviews: Rating[]
 }

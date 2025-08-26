@@ -15,8 +15,8 @@ import { Category } from './category.entity'
 import { Chapter } from './chapter.entity'
 import { Status } from './status.entity'
 import { Comictype } from './comictype.entity'
-import { Users } from './users.entity'
-import { Reviews } from './reviews.entity'
+import { User } from './users.entity'
+import { Rating } from './rating.entity'
 import { Author } from './author.entity'
 
 @Index('unique_slug', ['slug'], { unique: true })
@@ -118,7 +118,7 @@ export class Manga {
   @JoinColumn([{ name: 'type_id', referencedColumnName: 'id' }])
   type: Comictype
 
-  @ManyToOne(() => Users, (users) => users.manga, {
+  @ManyToOne(() => User, (user) => user.manga, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
@@ -130,8 +130,8 @@ export class Manga {
   //     foreignKeyConstraintName: 'fk_manga_users'
   //   }
   // ])
-  user: Users
+  user: User
 
-  // @OneToMany(() => Reviews, (reviews) => reviews.manga)
-  // reviews: Reviews[]
+  @OneToMany(() => Rating, (rating) => rating.manga)
+  reviews: Rating[]
 }
