@@ -25,7 +25,7 @@ export class Reply {
   @Column('longtext', { name: 'content' })
   content: string
 
-  @Column('int', { name: 'comment_id', nullable: true })
+  @Column('int', { name: 'comment_id', unsigned: true })
   commentId: number
 
   @Column('enum', {
@@ -62,7 +62,7 @@ export class Reply {
     {
       name: 'user_id',
       referencedColumnName: 'id',
-      foreignKeyConstraintName: 'fk_comment_user'
+      foreignKeyConstraintName: 'fk_reply_user'
     }
   ])
   user: User

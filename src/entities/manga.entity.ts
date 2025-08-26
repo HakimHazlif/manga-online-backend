@@ -22,9 +22,6 @@ import { Author } from './author.entity'
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
 @Index('indx_otherNames', ['otherNames'], {})
-@Index('fk_manga_status', ['statusId'], {})
-@Index('fk_manga_users', ['userId'], {})
-@Index('fk_manga_types', ['typeId'], {})
 @Entity('manga', { schema: 'manga_online' })
 export class Manga {
   @PrimaryGeneratedColumn('increment', {
@@ -108,27 +105,33 @@ export class Manga {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([{ name: 'status_id', referencedColumnName: 'id' }])
+  @JoinColumn([
+    {
+      name: 'status_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_manga_status'
+    }
+  ])
   status: Status
 
   @ManyToOne(() => Comictype, (comictype) => comictype.manga, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([{ name: 'type_id', referencedColumnName: 'id' }])
+  @JoinColumn([
+    {
+      name: 'type_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_manga_types'
+    }
+  ])
   type: Comictype
 
   @ManyToOne(() => User, (user) => user.manga, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([
-    {
-      name: 'user_id',
-      referencedColumnName: 'id',
-      foreignKeyConstraintName: 'fk_manga_users'
-    }
-  ])
+  @JoinColumn()
   user: User
 
   @OneToMany(() => Rating, (rating) => rating.manga)
