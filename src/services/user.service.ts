@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import AppDataSource from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { Users } from '../entities/users.entity'
+import { User } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.types'
@@ -9,7 +9,7 @@ import AppError from '../utils/appError.class'
 import { FindOptionsWhere, MoreThan } from 'typeorm'
 
 export class UserService {
-  private userRepository = AppDataSource.getRepository(Users)
+  private userRepository = AppDataSource.getRepository(User)
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
@@ -64,7 +64,7 @@ export class UserService {
   async findUserByEmailOrUsername(
     emailOrUsername: string
   ): Promise<UserResponseDto> {
-    const where: FindOptionsWhere<Users>[] = [
+    const where: FindOptionsWhere<User>[] = [
       { email: emailOrUsername, status: UserStatus.active, isVerified: true },
       { username: emailOrUsername, status: UserStatus.active, isVerified: true }
       // user can input their email or username only in one field called email by defaul
@@ -75,7 +75,7 @@ export class UserService {
   }
 
   async findUser(
-    where: FindOptionsWhere<Users> | FindOptionsWhere<Users>[]
+    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -92,8 +92,8 @@ export class UserService {
   }
 
   private async findUserOrFail(
-    where: FindOptionsWhere<Users> | FindOptionsWhere<Users>[]
-  ): Promise<Users> {
+    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+  ): Promise<User> {
     const user = await this.userRepository.findOne({
       where
     })

@@ -11,7 +11,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { Page } from './page.entity'
-import { Users } from './users.entity'
+import { User } from './users.entity'
 
 @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })
@@ -67,7 +67,7 @@ export class Chapter {
   @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
   manga: Manga
 
-  @ManyToOne(() => Users, (users) => users.chapters, {
+  @ManyToOne(() => User, (user) => user.chapters, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
@@ -78,7 +78,7 @@ export class Chapter {
       foreignKeyConstraintName: 'fk_chapter_users'
     }
   ])
-  user: Users
+  user: User
 
   @OneToMany(() => Page, (page) => page.chapter, { cascade: true })
   pages: Page[]

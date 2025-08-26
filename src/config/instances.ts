@@ -17,7 +17,7 @@ import { Page } from '../entities/page.entity'
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { Permissions } from '../entities/permissions.entity'
 import { Roles } from '../entities/roles.entity'
-import { Users } from '../entities/users.entity'
+import { User } from '../entities/users.entity'
 import { AuthService } from '../services/auth.service'
 import { AuthorService } from '../services/author.service'
 import { CategoryService } from '../services/category.service'
@@ -35,7 +35,7 @@ import { Token } from '../utils/token.class'
 import AppDataSource from './db'
 
 // repositories
-export const userRepository = AppDataSource.getRepository(Users)
+export const userRepository = AppDataSource.getRepository(User)
 export const authorRepository = AppDataSource.getRepository(Author)
 export const mangaRepository = AppDataSource.getRepository(Manga)
 export const chapterRepository = AppDataSource.getRepository(Chapter)

@@ -122,14 +122,13 @@ export class Manga {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn()
-  // @JoinColumn([
-  //   {
-  //     name: 'user_id',
-  //     referencedColumnName: 'id',
-  //     foreignKeyConstraintName: 'fk_manga_users'
-  //   }
-  // ])
+  @JoinColumn([
+    {
+      name: 'user_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_manga_users'
+    }
+  ])
   user: User
 
   @OneToMany(() => Rating, (rating) => rating.manga)

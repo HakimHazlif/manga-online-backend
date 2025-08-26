@@ -8,7 +8,7 @@ import {
   IsOptional,
   IsString
 } from 'class-validator'
-import { Users } from '../../entities/users.entity'
+import { User } from '../../entities/users.entity'
 import { Theme } from '../../types/user.types'
 
 export class UserResponseDto {
@@ -52,7 +52,7 @@ export class UserResponseDto {
   @IsOptional()
   password: string | null | undefined
 
-  constructor(user: Users, addPassword: boolean = false) {
+  constructor(user: User, addPassword: boolean = false) {
     this.id = user.id
     this.username = user.username
     this.email = user.email

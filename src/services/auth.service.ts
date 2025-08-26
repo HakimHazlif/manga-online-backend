@@ -2,12 +2,12 @@ import { FindOptionsWhere, MoreThan } from 'typeorm'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UserService } from './user.service'
 import { Password } from '../utils/password.class'
-import { Users } from '../entities/users.entity'
+import { User } from '../entities/users.entity'
 import AppDataSource from '../config/db'
 import { UserStatus } from '../types/user.types'
 
 export class AuthService {
-  private readonly userRepository = AppDataSource.getRepository(Users)
+  private readonly userRepository = AppDataSource.getRepository(User)
 
   constructor(
     private readonly userService: UserService,
@@ -50,7 +50,7 @@ export class AuthService {
     email: string,
     password: string
   ): Promise<UserResponseDto | null> {
-    const where: FindOptionsWhere<Users>[] = [
+    const where: FindOptionsWhere<User>[] = [
       { email, status: UserStatus.active, isVerified: true },
       { username: email, status: UserStatus.active, isVerified: true }
       // user can input their email or username only in one field input called email by defaul
