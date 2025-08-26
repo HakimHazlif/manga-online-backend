@@ -1,4 +1,3 @@
-import { rolesService } from '../config/instances'
 import { Roles } from '../entities/roles.entity'
 import { RolesService } from '../services/role.service'
 import AppError from '../utils/appError.class'
@@ -6,7 +5,7 @@ import catchAsync from '../utils/catchAsync'
 import { BaseController } from '../core/base.controller'
 
 export class RolesController extends BaseController<Roles, RolesService> {
-  constructor(roleService: RolesService) {
+  constructor(rolesService: RolesService) {
     super(rolesService)
   }
 
