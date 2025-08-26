@@ -4,13 +4,17 @@ import RequestHttp from '../types/request.types'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import 'dotenv/config'
-import Email from '../utils/email.class'
 import { UserService } from '../services/user.service'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
+import { emailController } from '../config/instances'
+import {
+  SendConfirmSignup,
+  SendPasswordReset
+} from '../utils/sendTemplate.class'
 
 export class AuthController {
   constructor(
@@ -40,7 +44,7 @@ export class AuthController {
     const token = this.token.signToken(user, false)
     const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
 
-    await new Email(user, url).sendConfirmSignup()
+    await new SendConfirmSignup(emailController, user, url).send()
 
     // response
     res.status(200).json({
@@ -141,7 +145,7 @@ export class AuthController {
 
       const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${newToken.resetToken}`
 
-      await new Email(user, resetURL).sendPasswordReset()
+      await new SendPasswordReset(emailController, user, resetURL).send()
 
       res.status(200).json({
         status: 'success',

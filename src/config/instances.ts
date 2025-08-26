@@ -29,6 +29,7 @@ import { PermissionRoleService } from '../services/permissionRole.service'
 import { PermissionsService } from '../services/permissions.service'
 import { RolesService } from '../services/role.service'
 import { UserService } from '../services/user.service'
+import { Email } from '../utils/email.class'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import AppDataSource from './db'
@@ -49,6 +50,7 @@ export const comictypeRepository = AppDataSource.getRepository(Comictype)
 // utils
 export const passwordController = new Password()
 export const tokenController = new Token()
+export const emailController = Email.getInstance()
 
 // services
 export const userService = new UserService()
