@@ -10,6 +10,7 @@ import {
   setPaginationSortation
 } from '../middlewares/query.middleware'
 import { authController, mangaController } from '../config/instances'
+import commentRouter from './comment.route'
 
 const router = express.Router()
 
@@ -49,5 +50,7 @@ router
 router
   .route('/:id/reviews')
   .post(authController.authProtect, restrictTo('add_comment'), createReview)
+
+router.use('/:id/comments', commentRouter)
 
 export default router

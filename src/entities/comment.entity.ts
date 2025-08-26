@@ -31,7 +31,7 @@ export class Comment {
   })
   commentableType: CommentableTypes
 
-  @Column('int', { name: 'commentable_id', nullable: true })
+  @Column('int', { name: 'commentable_id' })
   commentableId: number
 
   @Column('enum', {

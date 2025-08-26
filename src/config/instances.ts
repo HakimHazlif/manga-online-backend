@@ -3,6 +3,7 @@ import { AuthorController } from '../controllers/author.controller'
 import { CategoryController } from '../controllers/category.controller'
 import { ChapterController } from '../controllers/chapter.controller'
 import { ComictypeController } from '../controllers/comictype.controller'
+import { CommentController } from '../controllers/comment.controller'
 import { MangaController } from '../controllers/manga.controller'
 import { PageContoller } from '../controllers/page.controller'
 import { PermissionRoleController } from '../controllers/permissionRole.controller'
@@ -12,6 +13,7 @@ import { Author } from '../entities/author.entity'
 import { Category } from '../entities/category.entity'
 import { Chapter } from '../entities/chapter.entity'
 import { Comictype } from '../entities/comictype.entity'
+import { Comment } from '../entities/comment.entity'
 import { Manga } from '../entities/manga.entity'
 import { Page } from '../entities/page.entity'
 import { PermissionRole } from '../entities/permissionRole.entity'
@@ -23,6 +25,7 @@ import { AuthorService } from '../services/author.service'
 import { CategoryService } from '../services/category.service'
 import { ChapterService } from '../services/chapter.service'
 import { ComictypeService } from '../services/comictype.service'
+import { CommentService } from '../services/comment.service'
 import { MangaService } from '../services/manga.service'
 import { PageService } from '../services/page.service'
 import { PermissionRoleService } from '../services/permissionRole.service'
@@ -46,6 +49,7 @@ export const permissionRoleRepository =
   AppDataSource.getRepository(PermissionRole)
 export const roleRepository = AppDataSource.getRepository(Roles)
 export const comictypeRepository = AppDataSource.getRepository(Comictype)
+export const commentRepository = AppDataSource.getRepository(Comment)
 
 // utils
 export const passwordController = new Password()
@@ -66,6 +70,7 @@ export const permissionRoleService = new PermissionRoleService(
   permissionRoleRepository
 )
 export const comictypeService = new ComictypeService(comictypeRepository)
+export const commentService = new CommentService(commentRepository)
 
 // contollers
 export const authController = new AuthController(
@@ -87,3 +92,4 @@ export const permissionRoleController = new PermissionRoleController(
   permissionRoleService
 )
 export const comictypeController = new ComictypeController(comictypeService)
+export const commentController = new CommentController(commentService)
