@@ -19,15 +19,26 @@ router
     commentController.create
   )
 
-router.route('/:commentId').patch(
-  authController.authProtect,
-  validRequiredParams([
-    { param: 'id', isNumric: true },
-    { param: 'commentId', isNumric: true }
-  ]),
-  restrictTo('edit_comment'),
-  sanitizeBodyFields(['commentableType', 'commentableId', 'userId']),
-  commentController.updateOwnComment
-)
+router
+  .route('/:commentId')
+  .patch(
+    authController.authProtect,
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    restrictTo('edit_comment'),
+    sanitizeBodyFields(['commentableType', 'commentableId', 'userId']),
+    commentController.updateOwnComment
+  )
+  .delete(
+    authController.authProtect,
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    restrictTo('edit_comment'),
+    commentController.deleteOwnComment
+  )
 
 export default router

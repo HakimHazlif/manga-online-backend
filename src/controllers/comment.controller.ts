@@ -65,6 +65,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
+    const type = req.originalUrl.split('/')[3]
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
@@ -74,11 +75,14 @@ export class CommentController extends BaseController<Comment, CommentService> {
       return next(new AppError(`You can't leave content empty`, 400))
     if (data.status && !Object.values(CommentStatus).includes(data.status))
       return next(new AppError('Invalid status', 400))
+    if (!Object.values(CommentableTypes).includes(type as CommentableTypes))
+      return next(new AppError('Invalid commentable type', 400))
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
       Number(commentId),
       Number(commentableId),
+      type as CommentableTypes,
       data
     )
 
@@ -86,6 +90,27 @@ export class CommentController extends BaseController<Comment, CommentService> {
       status: 'success',
       data: updatedComment
     })
+  })
+
+  deleteOwnComment = catchAsync(async (req, res, next) => {
+    const type = req.originalUrl.split('/')[3]
+    const { commentId } = req.params
+    const commentableId = req.params.id
+    const userId = Number(req.user?.id)
+
+    if (!Object.values(CommentableTypes).includes(type as CommentableTypes))
+      return next(new AppError('Invalid commentable type', 400))
+
+    await this.service.updateOwnComment(
+      Number(userId),
+      Number(commentId),
+      Number(commentableId),
+      type as CommentableTypes,
+      { status: CommentStatus.deleted },
+      true
+    )
+
+    res.sendStatus(204)
   })
 }
 

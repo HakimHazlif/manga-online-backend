@@ -1,5 +1,5 @@
 import { BaseService } from '../core/base.service'
-import { DeepPartial, Repository } from 'typeorm'
+import { DeepPartial, Not, Repository } from 'typeorm'
 import { Comment } from '../entities/comment.entity'
 import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
@@ -43,19 +43,23 @@ export class CommentService extends BaseService<Comment> {
     userId: number,
     commentId: number,
     commentableId: number,
-    commentData: DeepPartial<Comment>
+    commentableType: CommentableTypes,
+    commentData: DeepPartial<Comment>,
+    isDelete: boolean = false
   ) {
     const comment = await this.repository.findOne({
       where: {
         id: commentId,
         userId,
-        commentableId
+        commentableId,
+        commentableType,
+        status: Not(CommentStatus.deleted)
       }
     })
 
     if (!comment)
       throw new AppError(
-        'Comment not found or you are not authorized to update this comment',
+        `You are not authorized to ${isDelete ? 'delete' : 'update'} this comment`,
         404
       )
 
