@@ -1,9 +1,12 @@
 import {
   DeepPartial,
   FindOneOptions,
+  FindOptionsSelect,
+  FindOptionsSelectProperty,
   FindOptionsWhere,
   ObjectLiteral,
-  Repository
+  Repository,
+  SelectQueryBuilder
 } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
@@ -54,6 +57,12 @@ export abstract class BaseService<
       relations: joinedTable ? [joinedTable] : []
     } as FindOneOptions<TEntity>
 
+    if (joinedTable === 'user' || joinedTable === 'users') {
+      options.select = {
+        [joinedTable]: { id: true, username: true, avatar: true }
+      } as FindOptionsSelect<TEntity>
+    }
+
     const item = await this.findOneOrFail(options)
 
     return item
@@ -68,6 +77,12 @@ export abstract class BaseService<
       relations: joinedTable ? [joinedTable] : []
     } as FindOneOptions<TEntity>
 
+    if (joinedTable === 'user' || joinedTable === 'users') {
+      options.select = {
+        [joinedTable]: { id: true, username: true, avatar: true }
+      } as FindOptionsSelect<TEntity>
+    }
+
     const item = await this.findOneOrFail(options)
 
     return item
@@ -80,6 +95,12 @@ export abstract class BaseService<
     const options = {
       where,
       relations: joinedTable ? [joinedTable] : []
+    } as FindOneOptions<TEntity>
+
+    if (joinedTable === 'user' || joinedTable === 'users') {
+      options.select = {
+        [joinedTable]: { id: true, username: true, avatar: true }
+      } as FindOptionsSelect<TEntity>
     }
 
     const item = await this.repository.find(options)
