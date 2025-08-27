@@ -38,4 +38,28 @@ export class CommentService extends BaseService<Comment> {
 
     return [comments, total]
   }
+
+  async updateOwnComment(
+    userId: number,
+    commentId: number,
+    commentableId: number,
+    commentData: DeepPartial<Comment>
+  ) {
+    const comment = await this.repository.findOne({
+      where: {
+        id: commentId,
+        userId,
+        commentableId
+      }
+    })
+
+    if (!comment)
+      throw new AppError(
+        'Comment not found or you are not authorized to update this comment',
+        404
+      )
+
+    const updatedComment = Object.assign(comment, commentData)
+    return await this.repository.save(updatedComment)
+  }
 }

@@ -2,16 +2,32 @@ import express from 'express'
 import { authController, commentController } from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
+import {
+  sanitizeBodyFields,
+  validRequiredParams
+} from '../middlewares/request.middleware'
 
 const router = express.Router({ mergeParams: true })
 
-router.post(
-  '/',
-  authController.authProtect,
-  restrictTo('add_comment'),
-  commentController.create
-)
+router
+  .route('/')
+  .get(setPaginationSortation, commentController.getCommentsByMergedId)
+  .post(
+    authController.authProtect,
+    validRequiredParams(),
+    restrictTo('add_comment'),
+    commentController.create
+  )
 
-router.get('/', setPaginationSortation, commentController.getCommentsByMergedId)
+router.route('/:commentId').patch(
+  authController.authProtect,
+  validRequiredParams([
+    { param: 'id', isNumric: true },
+    { param: 'commentId', isNumric: true }
+  ]),
+  restrictTo('edit_comment'),
+  sanitizeBodyFields(['commentableType', 'commentableId', 'userId']),
+  commentController.updateOwnComment
+)
 
 export default router

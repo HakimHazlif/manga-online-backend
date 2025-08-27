@@ -2,9 +2,11 @@ import { Comment } from '../entities/comment.entity'
 import { CommentService } from '../services/comment.service'
 import { BaseController } from '../core/base.controller'
 import catchAsync from '../utils/catchAsync'
-import { CommentableTypes } from '../types/review-comment.type'
+import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
+import { Response, NextFunction } from 'express'
+import RequestHttp from '../types/request.types'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(commentService: CommentService) {
@@ -59,6 +61,30 @@ export class CommentController extends BaseController<Comment, CommentService> {
         pages: Math.ceil(total / 10),
         total
       }
+    })
+  })
+
+  updateOwnComment = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+    const commentableId = req.params.id
+    const userId = Number(req.user?.id)
+    const data: Partial<Comment> = req.sanitizedBody as Partial<Comment>
+
+    if (data.content && !data.content.trim())
+      return next(new AppError(`You can't leave content empty`, 400))
+    if (data.status && !Object.values(CommentStatus).includes(data.status))
+      return next(new AppError('Invalid status', 400))
+
+    const updatedComment = await this.service.updateOwnComment(
+      Number(userId),
+      Number(commentId),
+      Number(commentableId),
+      data
+    )
+
+    res.status(200).json({
+      status: 'success',
+      data: updatedComment
     })
   })
 }
