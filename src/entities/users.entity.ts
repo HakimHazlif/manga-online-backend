@@ -14,6 +14,7 @@ import { Manga } from './manga.entity'
 import { Rating } from './rating.entity'
 import { Comment } from './comment.entity'
 import { Reaction } from './reaction.entity'
+import { Post } from './post.entity'
 
 @Entity('users', { schema: 'manga_online' })
 export class User {
@@ -143,4 +144,7 @@ export class User {
 
   @OneToMany(() => Rating, (rating) => rating.user)
   reviews: Rating[]
+
+  @OneToMany(() => Post, (post) => post.user)
+  posts: Post[]
 }

@@ -18,6 +18,7 @@ import { Comictype } from './comictype.entity'
 import { User } from './users.entity'
 import { Rating } from './rating.entity'
 import { Author } from './author.entity'
+import { Post } from './post.entity'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
@@ -136,4 +137,7 @@ export class Manga {
 
   @OneToMany(() => Rating, (rating) => rating.manga)
   reviews: Rating[]
+
+  @OneToMany(() => Post, (post) => post.manga)
+  posts: Post[]
 }
