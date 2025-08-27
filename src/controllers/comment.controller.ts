@@ -5,6 +5,8 @@ import catchAsync from '../utils/catchAsync'
 import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
+import { Response, NextFunction } from 'express'
+import RequestHttp from '../types/request.types'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(commentService: CommentService) {
@@ -34,15 +36,18 @@ export class CommentController extends BaseController<Comment, CommentService> {
     })
   })
 
-  getCommentsByMergedId = catchAsync(async (req, res, next) => {
+  getCommentsByEntityId = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const type = req.originalUrl.split('/')[3]
+    const splitedUrl = req.originalUrl.split('/')
+    const type = splitedUrl[3]
+    const isAdmin = splitedUrl?.[6] ?? false
     const pagination: PaginationParams = res.locals.pagination
 
-    const [comments, total] = await this.service.getCommentsByMergedId(
+    const [comments, total] = await this.service.findCommentsByEntityId(
       Number(id),
       type as CommentableTypes,
-      pagination
+      pagination,
+      !!isAdmin || isAdmin === 'admin'
     )
 
     if (!comments)
@@ -61,7 +66,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
-    const type = req.originalUrl.split('/')[3]
+    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
@@ -76,8 +81,8 @@ export class CommentController extends BaseController<Comment, CommentService> {
       Number(userId),
       Number(commentId),
       Number(commentableId),
-      type as CommentableTypes,
-      data
+      type,
+      { content: data.content, status: data.status }
     )
 
     res.status(200).json({
@@ -87,7 +92,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
-    const type = req.originalUrl.split('/')[3]
+    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
@@ -100,6 +105,51 @@ export class CommentController extends BaseController<Comment, CommentService> {
       { status: CommentStatus.deleted },
       true
     )
+
+    res.sendStatus(204)
+  })
+
+  updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl[7]
+    const { commentId } = req.params
+    const { status } = req.body
+
+    const commentStatus = Object.values(CommentStatus)
+    if (!commentStatus.includes(status))
+      return next(
+        new AppError(`Status must be one of: ${commentStatus.join(', ')}`, 400)
+      )
+
+    if (!isAdmin)
+      // aditional layer of security
+      return next(
+        new AppError(`You don't have a permission for this action`, 403)
+      )
+
+    const updatedComment = await this.service.updateCommentStatusByAdmin(
+      Number(commentId),
+      status
+    )
+
+    res.status(200).json({
+      status: 'success',
+      data: updatedComment
+    })
+  })
+
+  deleteCommentByAdmin = catchAsync(async (req, res, next) => {
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl[7]
+    const { commentId } = req.params
+
+    if (!isAdmin)
+      // aditional layer of security
+      return next(
+        new AppError(`You don't have a permission for this action`, 403)
+      )
+
+    await this.service.deleteById(Number(commentId))
 
     res.sendStatus(204)
   })

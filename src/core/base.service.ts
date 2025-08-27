@@ -1,7 +1,6 @@
 import {
   DeepPartial,
   FindOneOptions,
-  FindOptions,
   FindOptionsWhere,
   ObjectLiteral,
   Repository

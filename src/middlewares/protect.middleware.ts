@@ -8,7 +8,7 @@ export const restrictTo = (...permissionNames: string[]) =>
     const roleId = Number(req?.user?.roleId) ?? 4
 
     // admin has all permissions
-    if (roleId === 1) return next()
+    if (roleId === 1) return next() // of course he can't create a comment or rely on behalf of someone else
 
     // guest have no permission
     if (roleId === 4 || permissionNames.length === 0)
@@ -33,6 +33,15 @@ export const restrictTo = (...permissionNames: string[]) =>
 
     next()
   })
+
+export const restrictToUser = catchAsync(async (req, res, next) => {
+  const roleId = Number(req?.user?.roleId) ?? 4
+
+  if (roleId === 3 || roleId === 4)
+    return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
+
+  next()
+})
 
 export const validePasswordFields = catchAsync(async (req, res, next) => {
   const { currentPassword, newPassword } = req.body
