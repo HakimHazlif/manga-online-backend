@@ -5,8 +5,6 @@ import catchAsync from '../utils/catchAsync'
 import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
-import { Response, NextFunction } from 'express'
-import RequestHttp from '../types/request.types'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(commentService: CommentService) {
@@ -41,9 +39,6 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const type = req.originalUrl.split('/')[3]
     const pagination: PaginationParams = res.locals.pagination
 
-    if (!Object.values(CommentableTypes).includes(type as CommentableTypes))
-      return next(new AppError('Invalid commentable type', 400))
-
     const [comments, total] = await this.service.getCommentsByMergedId(
       Number(id),
       type as CommentableTypes,
@@ -52,6 +47,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     if (!comments)
       return next(new AppError(`No comments found for the ID ${id}`, 404))
+
     res.status(200).json({
       status: 'success',
       data: comments,
@@ -71,12 +67,10 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const userId = Number(req.user?.id)
     const data: Partial<Comment> = req.sanitizedBody as Partial<Comment>
 
-    if (data.content && !data.content.trim())
+    if (data['content'] && !data.content.trim())
       return next(new AppError(`You can't leave content empty`, 400))
     if (data.status && !Object.values(CommentStatus).includes(data.status))
       return next(new AppError('Invalid status', 400))
-    if (!Object.values(CommentableTypes).includes(type as CommentableTypes))
-      return next(new AppError('Invalid commentable type', 400))
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
@@ -97,9 +91,6 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
-
-    if (!Object.values(CommentableTypes).includes(type as CommentableTypes))
-      return next(new AppError('Invalid commentable type', 400))
 
     await this.service.updateOwnComment(
       Number(userId),

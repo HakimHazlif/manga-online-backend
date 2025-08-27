@@ -1,4 +1,5 @@
 import { RequestBody } from '../types/filter.type'
+import { CommentableTypes } from '../types/review-comment.type'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 
