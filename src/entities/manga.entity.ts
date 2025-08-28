@@ -137,7 +137,4 @@ export class Manga {
 
   @OneToMany(() => Rating, (rating) => rating.manga)
   reviews: Rating[]
-
-  @OneToMany(() => Post, (post) => post.manga)
-  posts: Post[]
 }

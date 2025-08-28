@@ -13,7 +13,7 @@ import { Manga } from './manga.entity'
 import { Page } from './page.entity'
 import { User } from './users.entity'
 
-@Index('fk_chapter_manga', ['mangaId'], {})
+// @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })
 export class Chapter {
   @PrimaryGeneratedColumn('increment', {
@@ -64,7 +64,13 @@ export class Chapter {
     onDelete: 'CASCADE',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([{ name: 'manga_id', referencedColumnName: 'id' }])
+  @JoinColumn([
+    {
+      name: 'manga_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_chapter_manga'
+    }
+  ])
   manga: Manga
 
   @ManyToOne(() => User, (user) => user.chapters, {

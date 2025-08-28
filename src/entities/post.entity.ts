@@ -31,8 +31,8 @@ export class Post {
   @Column('longtext', { name: 'content' })
   content: string
 
-  @Column('int', { name: 'manga_id', unsigned: true })
-  mangaId: number
+  @Column('int', { name: 'manga_id', unsigned: true, nullable: true })
+  mangaId: number | null
 
   @CreateDateColumn({
     type: 'timestamp',
@@ -50,22 +50,9 @@ export class Post {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Manga, (manga) => manga.posts, {
-    onUpdate: 'CASCADE',
-    onDelete: 'NO ACTION'
-  })
-  @JoinColumn([
-    {
-      name: 'manga_id',
-      referencedColumnName: 'id',
-      foreignKeyConstraintName: 'fk_posts_manga'
-    }
-  ])
-  manga: Manga
-
   @ManyToOne(() => User, (user) => user.posts, {
-    onUpdate: 'CASCADE',
-    onDelete: 'NO ACTION'
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
   })
   @JoinColumn([
     {
