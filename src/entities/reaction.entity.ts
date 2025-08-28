@@ -11,7 +11,7 @@ import {
 import { User } from './users.entity'
 import { ReactionTypes } from '../types/review-comment.type'
 
-@Entity('reactions', { schema: 'manga_online' })
+@Entity('reaction', { schema: 'manga_online' })
 export class Reaction {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
