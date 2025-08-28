@@ -21,6 +21,7 @@ router.post(
   authController.authProtect,
   restrictTo('manage_posts'),
   sanitizeBodyFields(['user']),
+  validDto(CreatePostDto),
   postController.creat
 )
 

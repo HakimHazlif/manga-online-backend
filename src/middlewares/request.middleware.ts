@@ -1,7 +1,9 @@
+import { plainToInstance } from 'class-transformer'
 import { RequestBody } from '../types/filter.type'
 import { CommentableTypes } from '../types/review-comment.type'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
+import { validate } from 'class-validator'
 
 type ReqParams = {
   param: string
@@ -23,6 +25,23 @@ export const validRequiredParams = (
       if (!param)
         return next(new AppError(`Missing required parameter: ${r.param}`, 400))
     })
+
+    next()
+  })
+
+export const validDto = (dtoClass: any) =>
+  catchAsync(async (req, res, next) => {
+    const dtoObj = plainToInstance(dtoClass, req.body)
+    const errors = await validate(dtoObj)
+
+    if (errors.length > 0) {
+      const formatted = errors.map((err) => {
+        const error = err.constraints && Object.values(err.constraints)
+        return `The ${error?.join(' + ')}`
+      })
+
+      return next(new AppError(formatted.join(' + '), 404))
+    }
 
     next()
   })
