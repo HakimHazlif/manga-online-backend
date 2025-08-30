@@ -2,7 +2,8 @@ import express from 'express'
 
 import { restrictTo } from '../middlewares/protect.middleware'
 import {
-  sanitizeBodyFields,
+  validateBodyDto,
+  // sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { AuthorController } from '../controllers/author.controller'
@@ -11,6 +12,7 @@ import {
   setPaginationSortation
 } from '../middlewares/query.middleware'
 import { authController, authorController } from '../config/instances'
+import { CreateAuthorDto } from '../dtos/author/create-author.dto'
 
 const router = express.Router()
 
@@ -20,7 +22,8 @@ router
   .post(
     authController.authProtect,
     restrictTo('create_author'),
-    sanitizeBodyFields(),
+    validateBodyDto(CreateAuthorDto),
+    // sanitizeBodyFields(),
     authorController.creat
   )
 
