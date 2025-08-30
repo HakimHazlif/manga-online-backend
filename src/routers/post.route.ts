@@ -6,7 +6,7 @@ import {
 import { authController, postController } from '../config/instances'
 import {
   sanitizeBodyFields,
-  validDto,
+  validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
@@ -21,7 +21,7 @@ router.post(
   authController.authProtect,
   restrictTo('manage_posts'),
   sanitizeBodyFields(['user']),
-  validDto(CreatePostDto),
+  validateBodyDto(CreatePostDto),
   postController.creat
 )
 

@@ -4,6 +4,7 @@ import { CommentableTypes } from '../types/review-comment.type'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import { validate } from 'class-validator'
+import { getAllConstraints } from '../utils/helperFuns'
 
 type ReqParams = {
   param: string
@@ -29,19 +30,37 @@ export const validRequiredParams = (
     next()
   })
 
-export const validDto = (dtoClass: any) =>
+export const validateBodyDto = (dtoClass: any) =>
   catchAsync(async (req, res, next) => {
-    const dtoObj = plainToInstance(dtoClass, req.body)
+    if (Object.keys(req.body).length === 0)
+      return next(
+        new AppError(
+          'Bad request: Your request is empty. Please provide the require fields',
+          400
+        )
+      )
+
+    const dtoObj = plainToInstance(dtoClass, req.body, {
+      excludeExtraneousValues: true,
+      enableImplicitConversion: true,
+      exposeDefaultValues: true
+    })
+
+    // if (Object.keys(dtoObj).length === 0 && Object.keys(req.body).length > 0)
+    //   return next(new AppError(`You are not allowed to  غير مسموح لك بتحديث أو إضافة بعض الحقول`, 400))
+
     const errors = await validate(dtoObj)
 
     if (errors.length > 0) {
       const formatted = errors.map((err) => {
-        const error = err.constraints && Object.values(err.constraints)
-        return `The ${error?.join(' + ')}`
+        const constraints = getAllConstraints(err)
+        return constraints ? Object.values(constraints).join(' + ') : ''
       })
 
       return next(new AppError(formatted.join(' + '), 404))
     }
+
+    req.body = dtoObj
 
     next()
   })
