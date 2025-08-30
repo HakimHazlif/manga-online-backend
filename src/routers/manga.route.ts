@@ -1,6 +1,7 @@
 import express from 'express'
 import {
   sanitizeBodyFields,
+  validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
@@ -11,6 +12,8 @@ import {
 } from '../middlewares/query.middleware'
 import { authController, mangaController } from '../config/instances'
 import commentRouter from './comment.route'
+import { CreateMangaDto } from '../dtos/manga/create-manga.dto'
+import { UpdateMangaDto } from '../dtos/manga/update-manga.dto'
 
 const router = express.Router()
 
@@ -20,7 +23,8 @@ router
   .post(
     authController.authProtect,
     restrictTo('add_manga'),
-    sanitizeBodyFields(),
+    validateBodyDto(CreateMangaDto),
+    // sanitizeBodyFields(),
     mangaController.creat
   )
 
@@ -37,7 +41,8 @@ router
     authController.authProtect,
     restrictTo('edit_manga'),
     validRequiredParams(),
-    sanitizeBodyFields(['userId']),
+    validateBodyDto(UpdateMangaDto),
+    // sanitizeBodyFields(['userId']),
     mangaController.update
   )
   .delete(
