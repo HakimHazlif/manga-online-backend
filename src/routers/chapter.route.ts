@@ -7,7 +7,8 @@ import express from 'express'
 //   updateChapter
 // } from '../controllers/chapter.controller'
 import {
-  sanitizeBodyFields,
+  validateBodyDto,
+  // sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
@@ -17,6 +18,8 @@ import {
   setPaginationSortation
 } from '../middlewares/query.middleware'
 import { authController, chapterController } from '../config/instances'
+import { CreateChapterDto } from '../dtos/chapter/create-chapter.dto'
+import { UpdateChapterDto } from '../dtos/chapter/update-chapter.dto'
 
 const router = express.Router()
 
@@ -25,8 +28,9 @@ router
   .get(setFilter, setPaginationSortation, chapterController.findAll)
   .post(
     authController.authProtect,
+    validateBodyDto(CreateChapterDto),
     restrictTo('add_chapter'),
-    sanitizeBodyFields(),
+    // sanitizeBodyFields(),
     chapterController.creat
   )
 
@@ -37,7 +41,8 @@ router
     authController.authProtect,
     restrictTo('edit_chapter'),
     validRequiredParams(),
-    sanitizeBodyFields(['manga_id', 'user_id', 'pages']),
+    validateBodyDto(UpdateChapterDto),
+    // sanitizeBodyFields(['manga_id', 'user_id', 'pages']),
     chapterController.update
   )
   .delete(

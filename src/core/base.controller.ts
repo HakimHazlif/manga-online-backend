@@ -68,7 +68,8 @@ export abstract class BaseController<
   })
 
   creat = catchAsync(async (req, res, next) => {
-    const newItem = req.sanitizedBody as DeepPartial<TEntity>
+    // const newItem = req.sanitizedBody as DeepPartial<TEntity>
+    const newItem = req.body
 
     const item = await this.service.createOne(newItem)
 
@@ -80,7 +81,8 @@ export abstract class BaseController<
 
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const updatedItem = req.sanitizedBody as DeepPartial<TEntity>
+    // const updatedItem = req.sanitizedBody as DeepPartial<TEntity>
+    const updatedItem = req.body
     const item = await this.service.update(Number(id), updatedItem)
 
     res.status(200).json({

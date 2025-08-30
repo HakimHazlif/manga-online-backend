@@ -1,4 +1,4 @@
-import { isUppercase } from 'class-validator'
+import { isUppercase, ValidationError } from 'class-validator'
 import AppError from './appError.class'
 
 export function getOffsetByPageParam(page: number, limit: number = 20): number {
@@ -29,4 +29,24 @@ export function matchRexegError(
   }
 
   return match
+}
+
+export const getAllConstraints = (obj: ValidationError) => {
+  if (obj?.constraints) return obj.constraints
+
+  if (obj?.children?.length) {
+    for (const child of obj.children) {
+      if (child?.constraints) return child.constraints
+    }
+
+    for (const child of obj.children) {
+      if (child?.children?.length) {
+        for (const grandchild of child.children) {
+          if (grandchild?.constraints) return grandchild.constraints
+        }
+      }
+    }
+  }
+
+  return null
 }
