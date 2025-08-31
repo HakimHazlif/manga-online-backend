@@ -86,7 +86,7 @@ export class CreateMangaDto {
   userId: number
 
   static createUpdateDto() {
-    class UpdateChapterDto extends CreateMangaDto {
+    class UpdateMangaDto extends CreateMangaDto {
       @Expose()
       @Length(2, 250)
       @IsOptional()
@@ -109,6 +109,6 @@ export class CreateMangaDto {
       @IsOptional() // that's why I added this optional decorator
       userId: number
     }
-    return UpdateChapterDto
+    return UpdateMangaDto
   }
 }

@@ -1,4 +1,4 @@
-import { Expose, Transform, Type } from 'class-transformer'
+import { Exclude, Expose, Transform, Type } from 'class-transformer'
 import {
   IsArray,
   IsInt,
@@ -55,4 +55,29 @@ export class CreateChapterDto {
   @Type(() => CreatePageDto)
   @IsArray()
   pages: CreatePageDto[]
+
+  static createUpdateDto() {
+    class UpdateChapterDto extends CreateChapterDto {
+      @Expose()
+      @IsPositive()
+      @IsInt()
+      @IsOptional()
+      number: number
+
+      @Expose()
+      @IsPositive()
+      @IsInt()
+      @IsOptional()
+      mangaId: number
+
+      @Expose()
+      @IsOptional()
+      userId: number
+
+      @Exclude()
+      pages: CreatePageDto[]
+    }
+
+    return UpdateChapterDto
+  }
 }
