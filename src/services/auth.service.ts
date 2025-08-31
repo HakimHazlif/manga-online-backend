@@ -5,6 +5,7 @@ import { Password } from '../utils/password.class'
 import { User } from '../entities/users.entity'
 import AppDataSource from '../config/db'
 import { UserStatus } from '../types/user.types'
+import { UpdatedAuthDto } from '../dtos/user/update-user.dto'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)
@@ -65,12 +66,20 @@ export class AuthService {
       user.password
     )
 
-    console.log(isPasswordCorrect)
     if (!isPasswordCorrect) return null
 
-    return this.userService.updateUser(user, {
+    return await this.updateAuth(user, {
       updatedAt: user.updatedAt, // pervious date
       lastLogin: new Date(Date.now())
     })
+  }
+
+  async updateAuth(
+    user: UserResponseDto,
+    updatedAuthDto: UpdatedAuthDto
+  ): Promise<UserResponseDto> {
+    Object.assign(user, updatedAuthDto)
+    const updatedUser = await this.userRepository.save(user)
+    return new UserResponseDto(updatedUser)
   }
 }

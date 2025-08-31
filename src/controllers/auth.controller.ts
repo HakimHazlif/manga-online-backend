@@ -75,7 +75,7 @@ export class AuthController {
     if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
 
     // update user's acount that email verifaction has succeeded
-    const verifiedUser = await this.userService.updateAuth(user, {
+    const verifiedUser = await this.authService.updateAuth(user, {
       isVerified: 1
     })
 
@@ -138,7 +138,7 @@ export class AuthController {
 
       const newToken = await this.token.generatePasswordResetToken()
 
-      await this.userService.updateAuth(user, {
+      await this.authService.updateAuth(user, {
         passwordResetToken: newToken.hashedResetToken,
         passwordResetExpires: newToken.passwordResetExpires
       })
