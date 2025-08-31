@@ -1,20 +1,27 @@
 import { Expose } from 'class-transformer'
-import { IsEmail, IsNotEmpty, IsString, Min } from 'class-validator'
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsString,
+  Length,
+  MinLength
+} from 'class-validator'
 
 export class CreateUserDto {
   @Expose()
-  @IsNotEmpty()
   @IsString()
+  @Length(2, 150)
+  @IsNotEmpty()
   username: string
 
   @Expose()
-  @IsNotEmpty()
   @IsEmail()
+  @IsNotEmpty()
   email: string
 
   @Expose()
-  @IsNotEmpty()
+  @MinLength(8)
   @IsString()
-  @Min(8)
+  @IsNotEmpty()
   password: string
 }

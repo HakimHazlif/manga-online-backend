@@ -42,20 +42,3 @@ export const restrictToUser = catchAsync(async (req, res, next) => {
 
   next()
 })
-
-export const validePasswordFields = catchAsync(async (req, res, next) => {
-  const { currentPassword, newPassword } = req.body
-
-  if (!currentPassword || !newPassword)
-    return next(
-      new AppError(
-        'أحد الحقول المطلوبة مفقود: كلمة المرور الحالية أو كلمة المرور الجديدة',
-        401
-      )
-    )
-
-  if (currentPassword === newPassword)
-    return next(new AppError('كلمتا المرور متطابقان. قدم كلمة مرور جديدة', 400))
-
-  next()
-})
