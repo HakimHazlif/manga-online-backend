@@ -70,19 +70,14 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
-    const data: Partial<Comment> = req.sanitizedBody as Partial<Comment>
-
-    if (data['content'] && !data.content.trim())
-      return next(new AppError(`You can't leave content empty`, 400))
-    if (data.status && !Object.values(CommentStatus).includes(data.status))
-      return next(new AppError('Invalid status', 400))
+    const data: Partial<Comment> = req.body as Partial<Comment>
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
       Number(commentId),
       Number(commentableId),
       type,
-      { content: data.content, status: data.status }
+      data
     )
 
     res.status(200).json({

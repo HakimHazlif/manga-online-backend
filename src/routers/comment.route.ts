@@ -3,9 +3,11 @@ import { authController, commentController } from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
 import { restrictTo, restrictToUser } from '../middlewares/protect.middleware'
 import {
-  sanitizeBodyFields,
+  validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
+import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
+import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
 
 const router = express.Router({ mergeParams: true })
 
@@ -19,6 +21,7 @@ router
   .post(
     authController.authProtect,
     validRequiredParams(),
+    validateBodyDto(CreateCommentDto),
     restrictTo('add_comment'),
     commentController.create
   )
@@ -31,8 +34,8 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
+    validateBodyDto(UpdateCommentDto),
     restrictTo('edit_comment'),
-    sanitizeBodyFields(['commentableType', 'commentableId', 'userId']),
     commentController.updateOwnComment
   )
   .delete(
