@@ -50,6 +50,30 @@ export class UserController {
     })
   })
 
+  deleteUser = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    const user = await this.userService.findUserById({ id: Number(id) })
+
+    if (!user) return next(new AppError('Cannot find this account', 404))
+
+    await this.userService.deleteUser(user)
+
+    res.sendStatus(204)
+  })
+
+  deleteUserCompletely = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    const user = await this.userService.findUser({ id: Number(id) })
+
+    if (!user) return next(new AppError('Cannot find this account', 404))
+
+    await this.userService.deleteUserFromDatabase(user.id)
+
+    res.sendStatus(204)
+  })
+
   findOwnAccount = catchAsync(async (req, res, next) => {
     const userId = req.user?.id
 

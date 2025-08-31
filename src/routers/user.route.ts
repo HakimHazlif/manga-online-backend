@@ -35,7 +35,11 @@ router.get(
   setPaginationSortation,
   userController.findAllUser
 )
-router.route('/:id').get(validRequiredParams(), userController.findUser)
-//   .delete(validRequiredParams(), deleteUser)
+
+router
+  .route('/:id')
+  .get(validRequiredParams(), userController.findUser)
+  .patch(validRequiredParams(), userController.deleteUser)
+  .delete(validRequiredParams(), userController.deleteUserCompletely)
 
 export default router

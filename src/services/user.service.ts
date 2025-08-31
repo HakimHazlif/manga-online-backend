@@ -149,6 +149,10 @@ export class UserService {
     await this.userRepository.save(deleteMe)
   }
 
+  async deleteUserFromDatabase(id: number): Promise<void> {
+    await this.userRepository.delete(id)
+  }
+
   private async findUserOrFail(
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<User> {
