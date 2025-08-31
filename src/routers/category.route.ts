@@ -1,6 +1,6 @@
 import express from 'express'
 import {
-  sanitizeBodyFields,
+  validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
 
@@ -10,6 +10,8 @@ import {
   setPaginationSortation
 } from '../middlewares/query.middleware'
 import { authController, categoryController } from '../config/instances'
+import { CreateCategoryDto } from '../dtos/category/create-category.dto'
+import { UpdateCategoryDto } from '../dtos/category/update-category.dto'
 
 const router = express.Router()
 
@@ -18,8 +20,8 @@ router
   .get(setFilter, setPaginationSortation, categoryController.findAll)
   .post(
     authController.authProtect,
+    validateBodyDto(CreateCategoryDto),
     restrictTo('add_category'),
-    sanitizeBodyFields(['manga']),
     categoryController.creat
   )
 
@@ -31,7 +33,7 @@ router
   .patch(
     restrictTo('edit_category'),
     validRequiredParams(),
-    sanitizeBodyFields(['manga']),
+    validateBodyDto(UpdateCategoryDto),
     categoryController.update
   )
   .delete(
