@@ -1,14 +1,6 @@
 import express from 'express'
-// import {
-//   addChapter,
-//   deleteChapter,
-//   getChapters,
-//   getTargetChapter,
-//   updateChapter
-// } from '../controllers/chapter.controller'
 import {
   validateBodyDto,
-  // sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
@@ -30,7 +22,6 @@ router
     authController.authProtect,
     validateBodyDto(CreateChapterDto),
     restrictTo('add_chapter'),
-    // sanitizeBodyFields(),
     chapterController.creat
   )
 
@@ -42,7 +33,6 @@ router
     restrictTo('edit_chapter'),
     validRequiredParams(),
     validateBodyDto(UpdateChapterDto),
-    // sanitizeBodyFields(['manga_id', 'user_id', 'pages']),
     chapterController.update
   )
   .delete(
@@ -51,15 +41,6 @@ router
     validRequiredParams(),
     chapterController.delete
   )
-
-// router
-// .route('/:id/reviews')
-// .get(validRequiredParams(), getChapterReviews)
-// .post(
-//   authProtect,
-//   restrictTo('add_comment'),
-//   createComment(CommentableTypes.chapter)
-// )
 
 router.use('/:id/comments', commentRouter)
 

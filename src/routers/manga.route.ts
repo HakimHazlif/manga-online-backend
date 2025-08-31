@@ -1,6 +1,5 @@
 import express from 'express'
 import {
-  sanitizeBodyFields,
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
@@ -24,7 +23,6 @@ router
     authController.authProtect,
     restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
-    // sanitizeBodyFields(),
     mangaController.creat
   )
 
@@ -42,7 +40,6 @@ router
     restrictTo('edit_manga'),
     validRequiredParams(),
     validateBodyDto(UpdateMangaDto),
-    // sanitizeBodyFields(['userId']),
     mangaController.update
   )
   .delete(

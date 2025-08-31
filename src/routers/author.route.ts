@@ -1,12 +1,9 @@
 import express from 'express'
-
 import { restrictTo } from '../middlewares/protect.middleware'
 import {
   validateBodyDto,
-  // sanitizeBodyFields,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { AuthorController } from '../controllers/author.controller'
 import {
   setFilter,
   setPaginationSortation
@@ -23,7 +20,6 @@ router
     authController.authProtect,
     restrictTo('create_author'),
     validateBodyDto(CreateAuthorDto),
-    // sanitizeBodyFields(),
     authorController.creat
   )
 
