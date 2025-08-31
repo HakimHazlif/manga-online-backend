@@ -3,10 +3,14 @@ import AppDataSource from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { User } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { UpdatedAuthDto, UpdateUserDto } from '../dtos/user/update-user.dto'
+import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.types'
 import AppError from '../utils/appError.class'
 import { FindOptionsWhere, MoreThan } from 'typeorm'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
+import { Filter } from '../utils/filter.class'
+import { FindUserParams } from '../dtos/user/find-user.params'
 
 export class UserService {
   private userRepository = AppDataSource.getRepository(User)
@@ -37,6 +41,51 @@ export class UserService {
     const savedUser = await this.userRepository.save(user)
 
     return new UserResponseDto(savedUser)
+  }
+
+  async findAll(
+    userFilters: FindUserParams,
+    pagination: PaginationParams,
+    sortation: SortationParams,
+    userId: number
+    // byAdmin: boolean = fasle
+  ): Promise<[User[], number]> {
+    const query = this.userRepository
+      .createQueryBuilder('users')
+      .select([
+        'users.id',
+        'users.username',
+        'users.email',
+        'users.avatar',
+        'users.roleId',
+        'users.status',
+        'users.createdAt',
+        'users.updatedAt',
+        'users.lastLogin'
+      ])
+      .where('users.id != :userId', { userId })
+    // if (!byAdmin)
+    //   query.where('users.status = :status AND users.isVerified = :isVerified', {
+    //     status: UserStatus.active,
+    //     isVerified: 1
+    //   })
+    // else
+    //   query.where('users.isVerified IN (...:isVerified)', {
+    //     isVerified: [0, 1]
+    //   })
+
+    // addWhere for each filter
+    if (userFilters) {
+      const filterCluase = new Filter('users', userFilters).giveWhereClause()
+      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
+    }
+    // orderBy
+    if (sortation)
+      query.orderBy(`users.${sortation.sortBy}`, sortation.sortOrder)
+    // pagination
+    if (pagination) query.skip(pagination.offset).take(pagination.limit)
+
+    return await query.getManyAndCount()
   }
 
   async findUserById({
@@ -82,15 +131,6 @@ export class UserService {
     return new UserResponseDto(user)
   }
 
-  async updateAuth(
-    user: UserResponseDto,
-    updatedAuthDto: UpdatedAuthDto
-  ): Promise<UserResponseDto> {
-    Object.assign(user, updatedAuthDto)
-    const updatedUser = await this.userRepository.save(user)
-    return new UserResponseDto(updatedUser)
-  }
-
   async updateUser(
     user: UserResponseDto,
     updateUserDto: UpdateUserDto
@@ -104,6 +144,11 @@ export class UserService {
     return new UserResponseDto(updatedUser)
   }
 
+  async deleteUser(user: UserResponseDto): Promise<void> {
+    const deleteMe = Object.assign(user, { status: UserStatus.unactive })
+    await this.userRepository.save(deleteMe)
+  }
+
   private async findUserOrFail(
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<User> {
@@ -111,8 +156,7 @@ export class UserService {
       where
     })
 
-    if (!user)
-      throw new AppError('There is no account with this email or username', 404)
+    if (!user) throw new AppError('Cannot find this account', 404)
 
     return user
   }

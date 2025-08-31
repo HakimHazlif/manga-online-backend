@@ -10,6 +10,7 @@ import { PermissionRoleController } from '../controllers/permissionRole.controll
 import { PermissionController } from '../controllers/permissions.controller'
 import { PostController } from '../controllers/post.controller'
 import { RolesController } from '../controllers/role.controller'
+import { UserController } from '../controllers/user.controller'
 import { Author } from '../entities/author.entity'
 import { Category } from '../entities/category.entity'
 import { Chapter } from '../entities/chapter.entity'
@@ -84,6 +85,7 @@ export const authController = new AuthController(
   passwordController,
   tokenController
 )
+export const userController = new UserController(userService)
 export const mangaController = new MangaController(mangaService)
 export const authorController = new AuthorController(authorService)
 export const chapterController = new ChapterController(chapterService)

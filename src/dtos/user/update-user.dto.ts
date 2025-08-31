@@ -2,42 +2,48 @@ import {
   IsDateString,
   IsEmail,
   IsEnum,
+  IsIn,
+  IsInt,
   IsNotEmpty,
   IsNumber,
-  IsString
+  IsOptional,
+  IsString,
+  Length
 } from 'class-validator'
 import { Theme } from '../../types/user.types'
 import { Expose } from 'class-transformer'
 
 export class UpdateUserDto {
   @Expose()
-  @IsNotEmpty()
+  @IsOptional()
+  @Length(4, 150)
   @IsString()
   username?: string
 
   @Expose()
-  @IsNotEmpty()
-  @IsEmail()
-  email?: string
-
-  @Expose()
+  @IsOptional()
+  @Length(5, 2000)
   @IsString()
   bio?: string
 
   @Expose()
+  @IsOptional()
   @IsString()
   avatar?: string
 
   @Expose()
+  @IsOptional()
   @IsEnum(Theme)
   theme?: Theme
 
   @Expose()
-  @IsNumber()
+  @IsOptional()
+  @IsIn([0, 1])
+  @IsInt()
   notify?: number
 }
 
-export class UpdatedAuthDto {
+export class UpdateAuthDto {
   @Expose()
   @IsNumber()
   isVerified?: number
