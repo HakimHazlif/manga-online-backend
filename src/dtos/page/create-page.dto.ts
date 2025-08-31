@@ -1,7 +1,5 @@
 import { Expose, Transform } from 'class-transformer'
 import {
-  IsBoolean,
-  IsEnum,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -28,9 +26,28 @@ export class CreatePageDto {
   @IsIn([0, 1])
   external: number
 
-  // @Expose()
-  // @IsPositive()
-  // @IsInt()
-  // @IsNotEmpty()
-  // chapterId: number
+  static createUpdateDto() {
+    class UpdateDto extends CreatePageDto {
+      @Expose()
+      @IsOptional()
+      @IsString()
+      slug: string
+
+      @Expose()
+      @Length(2, 250)
+      @IsOptional()
+      @IsString()
+      image: string
+    }
+
+    return UpdateDto
+  }
+}
+
+export class CreateSinglePageDto extends CreatePageDto {
+  @Expose()
+  @IsPositive()
+  @IsInt()
+  @IsNotEmpty()
+  chapterId: number
 }
