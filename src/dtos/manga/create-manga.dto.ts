@@ -1,4 +1,4 @@
-import { Expose } from 'class-transformer'
+import { Exclude, Expose } from 'class-transformer'
 import {
   IsIn,
   IsInt,
@@ -84,4 +84,31 @@ export class CreateMangaDto {
   @IsInt()
   @IsPositive()
   userId: number
+
+  static createUpdateDto() {
+    class UpdateChapterDto extends CreateMangaDto {
+      @Expose()
+      @Length(2, 250)
+      @IsOptional()
+      @IsString()
+      name: string
+
+      @Expose()
+      @IsOptional()
+      @IsString()
+      @Length(2, 250)
+      slug: string
+
+      @Expose()
+      @IsOptional()
+      @IsInt()
+      @IsPositive()
+      statusId: number
+
+      @Exclude() // even when we added @Exclude, the validate function still check it
+      @IsOptional() // that's why I added this optional decorator
+      userId: number
+    }
+    return UpdateChapterDto
+  }
 }

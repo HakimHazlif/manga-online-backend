@@ -41,9 +41,7 @@ export const validateBodyDto = (dtoClass: any) =>
       )
 
     const dtoObj = plainToInstance(dtoClass, req.body, {
-      excludeExtraneousValues: true,
-      enableImplicitConversion: true,
-      exposeDefaultValues: true
+      excludeExtraneousValues: true
     })
 
     // if (Object.keys(dtoObj).length === 0 && Object.keys(req.body).length > 0)

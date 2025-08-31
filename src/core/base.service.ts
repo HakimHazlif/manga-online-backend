@@ -124,8 +124,16 @@ export abstract class BaseService<
       where: { id }
     } as FindOneOptions<TEntity>)
 
+    for (const key in updateItemDto) {
+      if (updateItemDto[key] === undefined) {
+        delete updateItemDto[key]
+      }
+    }
+
     const item = Object.assign(oldItem, updateItemDto)
-    return await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+
+    const updatedItem = await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    return updatedItem
   }
 
   async deleteById(id: number): Promise<void> {
