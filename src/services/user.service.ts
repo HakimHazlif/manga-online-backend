@@ -3,7 +3,7 @@ import AppDataSource from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { User } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { UpdateUserDto } from '../dtos/user/update-user.dto'
+import { UpdatedAuthDto, UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.types'
 import AppError from '../utils/appError.class'
 import { FindOptionsWhere, MoreThan } from 'typeorm'
@@ -82,11 +82,24 @@ export class UserService {
     return new UserResponseDto(user)
   }
 
+  async updateAuth(
+    user: UserResponseDto,
+    updatedAuthDto: UpdatedAuthDto
+  ): Promise<UserResponseDto> {
+    Object.assign(user, updatedAuthDto)
+    const updatedUser = await this.userRepository.save(user)
+    return new UserResponseDto(updatedUser)
+  }
+
   async updateUser(
     user: UserResponseDto,
-    updatedUserDto: UpdateUserDto
+    updateUserDto: UpdateUserDto
   ): Promise<UserResponseDto> {
-    Object.assign(user, updatedUserDto)
+    for (let key in updateUserDto) {
+      if (key === undefined) delete updateUserDto[key]
+    }
+
+    Object.assign(user, updateUserDto)
     const updatedUser = await this.userRepository.save(user)
     return new UserResponseDto(updatedUser)
   }
@@ -99,10 +112,7 @@ export class UserService {
     })
 
     if (!user)
-      throw new AppError(
-        'لا يوجد حساب مسجل بهذا الاسم أو بالبريد الالكتروني',
-        404
-      )
+      throw new AppError('There is no account with this email or username', 404)
 
     return user
   }
