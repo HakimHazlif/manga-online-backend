@@ -14,6 +14,7 @@ import postRouter from './routers/post.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError.class'
 import cors from 'cors'
+import rateLimit from 'express-rate-limit'
 
 const app = express()
 app.use(express.json())
@@ -25,6 +26,15 @@ app.use(
     credentials: true
   })
 )
+
+const limiter = rateLimit({
+  max: 100,
+  windowMs: 60 * 60 * 1000,
+  // allow 100 requests from the same IP in one hour
+  message: 'Too many requests from this IP, please try again in an hour!'
+})
+
+app.use('/api', limiter) // use limiter only if /api
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
