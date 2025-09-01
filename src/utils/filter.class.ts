@@ -1,8 +1,6 @@
-import { ObjectLiteral, SelectQueryBuilder } from 'typeorm'
 import { InClause, LikeClause, WhereClause } from './clause.class'
 import { sqlOperators } from './constants'
-
-export interface filterQuery extends Object {}
+import { filterQuery } from '../types/filterQuery'
 
 export class Filter {
   private readonly operatorsMap = new Map(Object.entries(sqlOperators))
