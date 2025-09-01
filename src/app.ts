@@ -15,6 +15,7 @@ import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError.class'
 import cors from 'cors'
 import rateLimit from 'express-rate-limit'
+import cookieParser from 'cookie-parser'
 
 const app = express()
 
@@ -37,6 +38,8 @@ app.use('/api', limiter) // use limiter only if /api
 
 app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true, limit: '10kb' }))
+
+app.use(cookieParser())
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
