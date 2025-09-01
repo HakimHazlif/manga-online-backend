@@ -19,6 +19,7 @@ import cookieParser from 'cookie-parser'
 import createDOMPurify from 'dompurify'
 import { JSDOM } from 'jsdom'
 import hpp from 'hpp'
+import compression from 'compression'
 
 const app = express()
 
@@ -68,6 +69,8 @@ app.use((req, res, next) => {
 })
 
 app.use(hpp())
+
+app.use(compression())
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
