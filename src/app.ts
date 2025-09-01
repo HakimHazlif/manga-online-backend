@@ -7,7 +7,6 @@ import authorRouter from './routers/author.route'
 import userRouter from './routers/user.route'
 import categoryRouter from './routers/category.route'
 import permissionRouter from './routers/permission.route'
-import reviewRouter from './routers/review.route'
 import commentRouter from './routers/comment.route'
 import authRouter from './routers/auth.route'
 import comictypeRouter from './routers/comictype.route'
@@ -36,7 +35,6 @@ app.use('/api/v4/users', userRouter)
 app.use('/api/v4/categories', categoryRouter)
 app.use('/api/v4/permissions', permissionRouter)
 app.use('/api/v4/posts', postRouter)
-app.use('/api/v4/reviews', reviewRouter)
 app.use('/api/v4/comments', commentRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 

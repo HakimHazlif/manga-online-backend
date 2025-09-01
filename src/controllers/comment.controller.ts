@@ -5,8 +5,6 @@ import catchAsync from '../utils/catchAsync'
 import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
-import { Response, NextFunction } from 'express'
-import RequestHttp from '../types/request.types'
 import {
   CreatedResponse,
   OkResponse,

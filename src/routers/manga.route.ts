@@ -4,7 +4,6 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { restrictTo } from '../middlewares/protect.middleware'
-import { createReview } from '../controllers/reviews.controller'
 import {
   setFilter,
   setPaginationSortation
@@ -48,10 +47,6 @@ router
     validRequiredParams(),
     mangaController.delete
   )
-
-router
-  .route('/:id/reviews')
-  .post(authController.authProtect, restrictTo('add_comment'), createReview)
 
 router.use('/:id/comments', commentRouter)
 

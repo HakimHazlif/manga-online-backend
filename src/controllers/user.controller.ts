@@ -1,12 +1,9 @@
-import User from '../models/user.model'
-import { deleteOne, getAll, getOne, updateOne } from '../core/base.controller'
 import { UserService } from '../services/user.service'
 import catchAsync from '../utils/catchAsync'
 import { FindUserParams } from '../dtos/user/find-user.params'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
-import { UserStatus } from '../types/user.types'
 import {
   OkResponse,
   OkResponseWithMetadata
@@ -108,19 +105,3 @@ export class UserController {
     res.sendStatus(204)
   })
 }
-
-export const getAllUser = getAll({
-  Model: User,
-  tableLabel: 'users',
-  sanitizedColumns:
-    'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
-})
-
-export const getUser = getOne({
-  Model: User,
-  sanitizedColumns:
-    'id, username, email, bio, avatar, role_id, status, created_at, updated_at, last_login'
-})
-
-export const updateUser = updateOne(User, 'user')
-export const deleteUser = deleteOne(User, 'user')
