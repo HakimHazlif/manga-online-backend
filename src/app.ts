@@ -18,6 +18,7 @@ import rateLimit from 'express-rate-limit'
 import cookieParser from 'cookie-parser'
 import createDOMPurify from 'dompurify'
 import { JSDOM } from 'jsdom'
+import hpp from 'hpp'
 
 const app = express()
 
@@ -65,6 +66,8 @@ app.use((req, res, next) => {
 
   next()
 })
+
+app.use(hpp())
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
