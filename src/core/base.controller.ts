@@ -12,6 +12,11 @@ import { SortationParams } from '../common/sortation.params'
 import { DeepPartial } from 'typeorm'
 import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
+import {
+  CreatedResponse,
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export abstract class BaseController<
   TEntity,
@@ -38,19 +43,13 @@ export abstract class BaseController<
       sortation
     )
 
-    res.status(200).json({
-      status: 'success',
-      data: results,
-      metadata: {
-        page:
-          pagination.offset === 0
-            ? 1
-            : pagination.offset / pagination.limit + 1,
-        resultsNumber: results?.length || 0,
-        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
-        total
-      }
-    })
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   findOneById = catchAsync(async (req, res, next) => {
@@ -61,10 +60,7 @@ export abstract class BaseController<
     if (!result)
       return next(new AppError(`The item with ID ${id} not found`, 404))
 
-    res.status(200).json({
-      status: 'success',
-      data: result
-    })
+    new OkResponse(res, result).send()
   })
 
   creat = catchAsync(async (req, res, next) => {
@@ -73,10 +69,7 @@ export abstract class BaseController<
 
     const item = await this.service.createOne(newItem)
 
-    res.status(200).json({
-      status: 'success',
-      data: item
-    })
+    new CreatedResponse(res, item).send()
   })
 
   update = catchAsync(async (req, res, next) => {
@@ -85,10 +78,7 @@ export abstract class BaseController<
     const updatedItem = req.body
     const item = await this.service.update(Number(id), updatedItem)
 
-    res.status(200).json({
-      status: 'success',
-      data: item
-    })
+    new OkResponse(res, item).send()
   })
 
   delete = catchAsync(async (req, res, next) => {

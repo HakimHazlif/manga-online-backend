@@ -2,6 +2,7 @@ import { PermissionRole } from '../entities/permissionRole.entity'
 import { PermissionRoleService } from '../services/permissionRole.service'
 import catchAsync from '../utils/catchAsync'
 import { BaseController } from '../core/base.controller'
+import { CreatedResponse } from '../utils/successfulResponse.class'
 
 export class PermissionRoleController extends BaseController<
   PermissionRole,
@@ -20,10 +21,7 @@ export class PermissionRoleController extends BaseController<
       roleId
     })
 
-    res.status(201).json({
-      status: 'success',
-      data: permissionResult
-    })
+    new CreatedResponse(res, permissionResult)
   })
 
   deletePermissionFromRole = catchAsync(async (req, res, next) => {

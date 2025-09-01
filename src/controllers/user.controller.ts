@@ -7,6 +7,10 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
 import { UserStatus } from '../types/user.types'
+import {
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -24,19 +28,13 @@ export class UserController {
       Number(userId)
     )
 
-    res.status(200).json({
-      status: 'success',
-      data: results,
-      metadata: {
-        page:
-          pagination.offset === 0
-            ? 1
-            : pagination.offset / pagination.limit + 1,
-        resultsNumber: results?.length || 0,
-        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
-        total
-      }
-    })
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   findUser = catchAsync(async (req, res, next) => {
@@ -44,10 +42,7 @@ export class UserController {
 
     const user = await this.userService.findUserById({ id: Number(id) })
 
-    res.status(200).json({
-      status: 'success',
-      data: user
-    })
+    new OkResponse(res, user).send()
   })
 
   deleteUser = catchAsync(async (req, res, next) => {

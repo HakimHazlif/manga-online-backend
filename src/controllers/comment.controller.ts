@@ -7,6 +7,11 @@ import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import { Response, NextFunction } from 'express'
 import RequestHttp from '../types/request.types'
+import {
+  CreatedResponse,
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(commentService: CommentService) {
@@ -30,10 +35,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     const newComment = await this.service.createOne(data)
 
-    res.status(201).json({
-      status: 'success',
-      data: newComment
-    })
+    new CreatedResponse(res, newComment).send()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
@@ -53,16 +55,13 @@ export class CommentController extends BaseController<Comment, CommentService> {
     if (!comments)
       return next(new AppError(`No comments found for the ID ${id}`, 404))
 
-    res.status(200).json({
-      status: 'success',
-      data: comments,
-      metadata: {
-        page: pagination.offset === 0 ? 1 : pagination.offset / 11,
-        resultsNumber: comments?.length || 0,
-        pages: Math.ceil(total / 10),
-        total
-      }
-    })
+    new OkResponseWithMetadata(
+      res,
+      comments,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
@@ -80,10 +79,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       data
     )
 
-    res.status(200).json({
-      status: 'success',
-      data: updatedComment
-    })
+    new OkResponse(res, updatedComment).send()
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
@@ -127,10 +123,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       status
     )
 
-    res.status(200).json({
-      status: 'success',
-      data: updatedComment
-    })
+    new OkResponse(res, updatedComment)
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {

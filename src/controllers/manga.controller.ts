@@ -4,6 +4,7 @@ import { Manga } from '../entities/manga.entity'
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
+import { OkResponse } from '../utils/successfulResponse.class'
 
 export class MangaController extends BaseController<
   Manga,
@@ -22,9 +23,6 @@ export class MangaController extends BaseController<
     if (!manga)
       return next(new AppError(`The item with slug ${slug} not found`, 404))
 
-    res.status(200).json({
-      status: 'success',
-      data: manga
-    })
+    new OkResponse(res, manga)
   })
 }

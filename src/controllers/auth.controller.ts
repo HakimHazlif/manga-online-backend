@@ -15,6 +15,7 @@ import {
   SendConfirmSignup,
   SendPasswordReset
 } from '../utils/sendTemplate.class'
+import { AcceptedResponse, OkResponse } from '../utils/successfulResponse.class'
 
 export class AuthController {
   constructor(
@@ -46,12 +47,7 @@ export class AuthController {
 
     await new SendConfirmSignup(emailController, user, url).send()
 
-    // response
-    res.status(200).json({
-      status: 'success',
-      message: 'Check your email to confirm your account'
-    })
-    // this.createSendToken(user, 201, res)
+    new AcceptedResponse(res, 'Check your email to confirm your account').send()
   })
 
   confirmSignupToken = catchAsync(async (req, res, next) => {
@@ -72,7 +68,7 @@ export class AuthController {
     })
 
     // if returns null
-    if (!user) return next(new AppError('لم يعثر على المستخدم', 404))
+    if (!user) return next(new AppError('Not find a user', 404))
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {
@@ -80,7 +76,7 @@ export class AuthController {
     })
 
     // send cookies and response
-    this.createSendToken(verifiedUser, 200, res)
+    this.createSendToken(verifiedUser, 201, res)
   })
 
   login = catchAsync(async (req, res, next) => {
@@ -127,7 +123,8 @@ export class AuthController {
       expires: new Date(Date.now() + 10 + 1000),
       httpOnly: true
     })
-    res.status(200).json({ status: 'success', message: 'تسجيل الخروج نجح' })
+
+    new OkResponse(res, 'Logout is succeeded').send()
   }
 
   forgetPassword = catchAsync(async (req, res, next) => {
@@ -147,15 +144,15 @@ export class AuthController {
 
       await new SendPasswordReset(emailController, user, resetURL).send()
 
-      res.status(200).json({
-        status: 'success',
-        message: 'تم إرسال الرمز المميز إلى البريد الالكتروني'
-      })
+      new AcceptedResponse(
+        res,
+        'The Token is sended. Please Check your email'
+      ).send()
     } catch (error) {
       console.log(error)
       return next(
         new AppError(
-          'ثمة خطأ وقع خلال إرسال البريد الالكتروني. رجاء حاول مرة أخرى',
+          'Something happened during send token to email. Please retry again',
           500
         )
       )

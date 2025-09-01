@@ -3,6 +3,7 @@ import AppError from '../utils/appError.class'
 import { BaseController } from '../core/base.controller'
 import { Permissions } from '../entities/permissions.entity'
 import { PermissionsService } from '../services/permissions.service'
+import { OkResponse } from '../utils/successfulResponse.class'
 
 export class PermissionController extends BaseController<
   Permissions,
@@ -26,11 +27,6 @@ export class PermissionController extends BaseController<
     )
       return next(new AppError(`No permission for ${role} found`, 404))
 
-    res.status(200).json({
-      status: 'success',
-      data: {
-        permissions
-      }
-    })
+    new OkResponse(res, permissions)
   })
 }

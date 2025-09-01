@@ -5,6 +5,10 @@ import { AuthorService } from '../services/author.service'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
+import {
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export class AuthorController extends BaseController<
   Author,
@@ -27,16 +31,13 @@ export class AuthorController extends BaseController<
       sortation
     )
 
-    res.status(200).json({
-      status: 'seccuss',
-      data: manga,
-      metadata: {
-        page: pagination.offset === 0 ? 1 : pagination.offset / 20 + 1,
-        resultsNumber: manga?.length || 0,
-        pages: pagination.limit > 0 ? Math.ceil(total / pagination.limit) : 0,
-        total
-      }
-    })
+    new OkResponseWithMetadata(
+      res,
+      manga,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   specifyAuthorOfManga = catchAsync(async (req, res, next) => {
@@ -52,9 +53,6 @@ export class AuthorController extends BaseController<
       type
     )
 
-    res.status(201).json({
-      status: 'success',
-      message: 'the author with manga has been sepecified'
-    })
+    new OkResponse(res, undefined, 'the author with manga has been sepecified')
   })
 }
