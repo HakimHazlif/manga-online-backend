@@ -69,13 +69,3 @@ export class AuthorService extends BaseService<Author, FindAuthorParams> {
     )
   }
 }
-//   const authorId = req.params.id
-//   const { mangaId, type } = req.body
-
-//   const [result] = await pool.query<ResultSetHeader>(
-//     `
-//       INSERT INTO author_manga (manga_id, author_id, type)
-//       VALUES (?, ?, ?)
-//     `,
-//     [mangaId, authorId, type]
-//   )
