@@ -3,12 +3,15 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { restrictTo } from '../middlewares/protect.middleware'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import { authController, mangaController } from '../config/instances'
+import {
+  authController,
+  mangaController,
+  permissionsController
+} from '../config/instances'
 import commentRouter from './comment.route'
 import { CreateMangaDto } from '../dtos/manga/create-manga.dto'
 import { UpdateMangaDto } from '../dtos/manga/update-manga.dto'
@@ -20,7 +23,7 @@ router
   .get(setFilter, setPaginationSortation, mangaController.findAll)
   .post(
     authController.authProtect,
-    restrictTo('add_manga'),
+    permissionsController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
     mangaController.creat
   )
@@ -36,14 +39,14 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    restrictTo('edit_manga'),
+    permissionsController.restrictTo('edit_manga'),
     validRequiredParams(),
     validateBodyDto(UpdateMangaDto),
     mangaController.update
   )
   .delete(
     authController.authProtect,
-    restrictTo('delete_manga'),
+    permissionsController.restrictTo('delete_manga'),
     validRequiredParams(),
     mangaController.delete
   )

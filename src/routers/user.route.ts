@@ -3,10 +3,12 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { restrictTo } from '../middlewares/protect.middleware'
-import { authController, userController } from '../config/instances'
 import {
-  setFilter,
+  authController,
+  permissionsController,
+  userController
+} from '../config/instances'
+import {
   setPaginationSortation,
   setUserFilter
 } from '../middlewares/query.middleware'
@@ -25,7 +27,9 @@ router.patch(
 )
 router.delete('/my-account/delete', userController.deleteOwnAccount)
 
-router.use(restrictTo('view_users', 'edit_users', 'delete_users'))
+router.use(
+  permissionsController.restrictTo('view_users', 'edit_users', 'delete_users')
+)
 
 router.get(
   '/',

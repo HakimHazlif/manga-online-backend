@@ -3,8 +3,11 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { restrictTo } from '../middlewares/protect.middleware'
-import { authController, pageController } from '../config/instances'
+import {
+  authController,
+  pageController,
+  permissionsController
+} from '../config/instances'
 import { UpdatePageDto } from '../dtos/page/update-page.dto'
 import { CreateSinglePageDto } from '../dtos/page/create-page.dto'
 
@@ -13,7 +16,7 @@ const router = express.Router()
 router.post(
   '/',
   authController.authProtect,
-  restrictTo('edit_chapter'),
+  permissionsController.restrictTo('edit_chapter'),
   validateBodyDto(CreateSinglePageDto),
   pageController.creat
 )
@@ -22,14 +25,14 @@ router
   .get(validRequiredParams(), pageController.findOneById)
   .patch(
     authController.authProtect,
-    restrictTo('edit_chapter'),
+    permissionsController.restrictTo('edit_chapter'),
     validRequiredParams(),
     validateBodyDto(UpdatePageDto),
     pageController.update
   )
   .delete(
     authController.authProtect,
-    restrictTo('edit_chapter'),
+    permissionsController.restrictTo('edit_chapter'),
     validRequiredParams(),
     pageController.delete
   )

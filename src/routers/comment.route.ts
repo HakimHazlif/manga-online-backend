@@ -1,7 +1,11 @@
 import express from 'express'
-import { authController, commentController } from '../config/instances'
+import {
+  authController,
+  commentController,
+  permissionsController
+} from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
-import { restrictTo, restrictToUser } from '../middlewares/protect.middleware'
+import { restrictToUser } from '../middlewares/protect.middleware'
 import {
   validateBodyDto,
   validRequiredParams
@@ -22,7 +26,7 @@ router
     authController.authProtect,
     validRequiredParams(),
     validateBodyDto(CreateCommentDto),
-    restrictTo('add_comment'),
+    permissionsController.restrictTo('add_comment'),
     commentController.create
   )
 
@@ -35,7 +39,7 @@ router
       { param: 'commentId', isNumric: true }
     ]),
     validateBodyDto(UpdateCommentDto),
-    restrictTo('edit_comment'),
+    permissionsController.restrictTo('edit_comment'),
     commentController.updateOwnComment
   )
   .delete(
@@ -44,7 +48,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    restrictTo('edit_comment'),
+    permissionsController.restrictTo('edit_comment'),
     commentController.deleteOwnComment
   )
 
@@ -54,7 +58,7 @@ router
   .get(
     authController.authProtect,
     validRequiredParams(),
-    restrictTo('view_all_comments'),
+    permissionsController.restrictTo('view_all_comments'),
     restrictToUser,
     setPaginationSortation,
     commentController.getCommentsByEntityId
@@ -68,7 +72,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    restrictTo('edit_comment'),
+    permissionsController.restrictTo('edit_comment'),
     restrictToUser,
     commentController.updateCommentStatusByAdmin
   )
@@ -78,7 +82,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    restrictTo('delete_comment'),
+    permissionsController.restrictTo('delete_comment'),
     restrictToUser,
     commentController.deleteCommentByAdmin
   )

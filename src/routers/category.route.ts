@@ -3,13 +3,15 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-
-import { restrictTo } from '../middlewares/protect.middleware'
 import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import { authController, categoryController } from '../config/instances'
+import {
+  authController,
+  categoryController,
+  permissionsController
+} from '../config/instances'
 import { CreateCategoryDto } from '../dtos/category/create-category.dto'
 import { UpdateCategoryDto } from '../dtos/category/update-category.dto'
 
@@ -21,7 +23,7 @@ router
   .post(
     authController.authProtect,
     validateBodyDto(CreateCategoryDto),
-    restrictTo('add_category'),
+    permissionsController.restrictTo('add_category'),
     categoryController.creat
   )
 
@@ -31,13 +33,13 @@ router.use(authController.authProtect)
 router
   .route('/:id')
   .patch(
-    restrictTo('edit_category'),
+    permissionsController.restrictTo('edit_category'),
     validRequiredParams(),
     validateBodyDto(UpdateCategoryDto),
     categoryController.update
   )
   .delete(
-    restrictTo('delete_category'),
+    permissionsController.restrictTo('delete_category'),
     validRequiredParams(),
     categoryController.delete
   )

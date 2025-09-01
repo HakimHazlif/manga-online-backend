@@ -29,4 +29,32 @@ export class PermissionController extends BaseController<
 
     new OkResponse(res, permissions)
   })
+
+  restrictTo = (...permissionNames: string[]) =>
+    catchAsync(async (req, res, next) => {
+      const roleId = Number(req?.user?.roleId) ?? 4
+
+      // admin has all permissions
+      if (roleId === 1) return next() // of course he can't create a comment or rely on behalf of someone else
+
+      // guest have no permission
+      if (roleId === 4 || permissionNames.length === 0)
+        return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
+
+      const permissionRows = await this.service.findPermissionByRoleId(
+        roleId,
+        permissionNames
+      )
+
+      if (!permissionRows) {
+        return next(
+          new AppError(
+            `You don't have a permission to accomplish this action`,
+            403
+          )
+        )
+      }
+
+      next()
+    })
 }

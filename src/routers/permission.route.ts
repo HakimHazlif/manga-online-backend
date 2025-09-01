@@ -1,5 +1,4 @@
 import express from 'express'
-import { restrictTo } from '../middlewares/protect.middleware'
 import {
   authController,
   permissionRoleController,
@@ -9,7 +8,7 @@ import {
 
 const router = express.Router()
 
-router.use(authController.authProtect, restrictTo())
+router.use(authController.authProtect, permissionsController.restrictTo())
 router
   .route('/role/:role')
   .get(
