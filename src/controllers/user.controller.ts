@@ -37,7 +37,10 @@ export class UserController {
   findUser = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const user = await this.userService.findUserById({ id: Number(id) })
+    const user = await this.userService.findUserById({
+      id: Number(id),
+      isSignup: true // to find unverified-signup user as well
+    })
 
     new OkResponse(res, user).send()
   })

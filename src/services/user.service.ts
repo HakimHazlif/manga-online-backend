@@ -59,6 +59,7 @@ export class UserService {
         'users.avatar',
         'users.roleId',
         'users.status',
+        'users.isVerified',
         'users.createdAt',
         'users.updatedAt',
         'users.lastLogin'
