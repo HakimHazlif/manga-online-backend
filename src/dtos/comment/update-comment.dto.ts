@@ -1,5 +1,5 @@
 import { IsEnum, IsOptional, IsString, Length } from 'class-validator'
-import { CommentStatus } from '../../types/review-comment.type'
+import { CommentStatus } from '../../types/commentStatus.enum'
 import { Expose } from 'class-transformer'
 
 export class UpdateCommentDto {

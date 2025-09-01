@@ -1,6 +1,5 @@
 import { plainToInstance } from 'class-transformer'
-import { RequestBody } from '../types/filter.type'
-import { CommentableTypes } from '../types/review-comment.type'
+import { RequestBody } from '../types/filter'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import { validate } from 'class-validator'

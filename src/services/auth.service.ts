@@ -4,7 +4,7 @@ import { UserService } from './user.service'
 import { Password } from '../utils/password.class'
 import { User } from '../entities/users.entity'
 import AppDataSource from '../config/db'
-import { UserStatus } from '../types/user.types'
+import { UserStatus } from '../types/user.enum'
 import { UpdateAuthDto } from '../dtos/user/update-user.dto'
 
 export class AuthService {

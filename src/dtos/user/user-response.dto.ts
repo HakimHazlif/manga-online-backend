@@ -9,7 +9,7 @@ import {
   IsString
 } from 'class-validator'
 import { User } from '../../entities/users.entity'
-import { Theme } from '../../types/user.types'
+import { Theme } from '../../types/user.enum'
 
 export class UserResponseDto {
   @IsNumber()

@@ -2,7 +2,6 @@ import { Comment } from '../entities/comment.entity'
 import { CommentService } from '../services/comment.service'
 import { BaseController } from '../core/base.controller'
 import catchAsync from '../utils/catchAsync'
-import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import {
@@ -10,6 +9,8 @@ import {
   OkResponse,
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
+import { CommentableTypes } from '../types/commentableTypes.enum'
+import { CommentStatus } from '../types/commentStatus.enum'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(commentService: CommentService) {

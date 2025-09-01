@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express'
-import HttpError from '../types/error.types'
+import HttpError from '../types/error'
 import AppError from '../utils/appError.class'
 import { matchRexegError } from '../utils/helperFuns'
 

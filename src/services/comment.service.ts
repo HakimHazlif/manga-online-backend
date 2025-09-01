@@ -1,9 +1,10 @@
 import { BaseService } from '../core/base.service'
 import { DeepPartial, Not, Repository } from 'typeorm'
 import { Comment } from '../entities/comment.entity'
-import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
+import { CommentableTypes } from '../types/commentableTypes.enum'
+import { CommentStatus } from '../types/commentStatus.enum'
 
 export class CommentService extends BaseService<Comment> {
   constructor(commentRepository: Repository<Comment>) {

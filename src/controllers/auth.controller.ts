@@ -1,6 +1,6 @@
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
-import RequestHttp from '../types/request.types'
+import RequestHttp from '../types/request'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import 'dotenv/config'

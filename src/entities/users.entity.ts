@@ -8,7 +8,7 @@ import {
   Unique,
   UpdateDateColumn
 } from 'typeorm'
-import { Theme, UserStatus } from '../types/user.types'
+import { Theme, UserStatus } from '../types/user.enum'
 import { Chapter } from './chapter.entity'
 import { Manga } from './manga.entity'
 import { Rating } from './rating.entity'

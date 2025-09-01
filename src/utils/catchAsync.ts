@@ -1,5 +1,5 @@
 import { NextFunction, Response } from 'express'
-import RequestHttp from '../types/request.types'
+import RequestHttp from '../types/request'
 
 export default (
     fn: (req: RequestHttp, res: Response, next: NextFunction) => Promise<void>

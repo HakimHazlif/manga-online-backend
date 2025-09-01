@@ -10,7 +10,7 @@ import {
   IsString,
   Length
 } from 'class-validator'
-import { Theme } from '../../types/user.types'
+import { Theme } from '../../types/user.enum'
 import { Expose } from 'class-transformer'
 
 export class UpdateUserDto {

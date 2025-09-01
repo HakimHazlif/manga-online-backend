@@ -9,10 +9,9 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { CommentableTypes, CommentStatus } from '../types/review-comment.type'
 import { Reply } from './reply.entity'
-import { RelationCountAttribute } from 'typeorm/query-builder/relation-count/RelationCountAttribute'
-import { RelationCountMetadata } from 'typeorm/metadata/RelationCountMetadata'
+import { CommentableTypes } from '../types/commentableTypes.enum'
+import { CommentStatus } from '../types/commentStatus.enum'
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment {

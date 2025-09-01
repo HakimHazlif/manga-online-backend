@@ -9,7 +9,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { ReactionTypes } from '../types/review-comment.type'
+import { ReactionTypes } from '../types/reactionType.enum'
 
 @Entity('reaction', { schema: 'manga_online' })
 export class Reaction {

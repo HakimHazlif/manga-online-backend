@@ -10,8 +10,8 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { CommentStatus } from '../types/review-comment.type'
 import { Comment } from './comment.entity'
+import { CommentStatus } from '../types/commentStatus.enum'
 
 @Entity('reply', { schema: 'manga_online' })
 export class Reply {
