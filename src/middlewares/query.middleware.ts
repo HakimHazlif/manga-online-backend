@@ -1,12 +1,12 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import catchAsync from '../utils/catchAsync'
+import { sqlOperators } from '../utils/constants'
 import { getOffsetByPageParam } from '../utils/helperFuns'
 
 export const setUserFilter = catchAsync(async (req, res, next) => {
   const filters = req.query
   const excludedFields = [
-    'id',
     'password',
     'bio',
     'refreshToken',
@@ -18,12 +18,17 @@ export const setUserFilter = catchAsync(async (req, res, next) => {
     'limit',
     'page'
   ]
-  // because id[lt] for example isn't excluded, then I must to use another way
+  // for skipp password[eq], password[lt], password[gt], password[in], and password[contains] etc.
+  // time complexity O(8 + 6 * 8)= 56n. It won't grow because excludedFields and sqlOperators having stable elements
+  // everytime you would add a sensetive field to excludedFields array, pop it at first or it won't be included by slice method.
+  excludedFields.slice(0, -4).forEach((field) => {
+    Object.keys(sqlOperators).forEach((key) => {
+      excludedFields.push(`${field}[${key}]`)
+    })
+  })
 
   excludedFields.forEach((field) => delete filters[field])
   res.locals.filterQueries = { ...filters }
-
-  console.log(filters)
 
   next()
 })

@@ -1,24 +1,12 @@
 import { ObjectLiteral, SelectQueryBuilder } from 'typeorm'
 import { InClause, LikeClause, WhereClause } from './clause.class'
+import { sqlOperators } from './constants'
 
 export interface filterQuery extends Object {}
 
 export class Filter {
-  private readonly operatorsMap = new Map(
-    Object.entries({
-      eq: '=',
-      ne: '!=',
-      lt: '<',
-      lte: '<=',
-      gt: '>',
-      gte: '>=',
-      contains: 'LIKE',
-      in: 'IN'
-    })
-  )
+  private readonly operatorsMap = new Map(Object.entries(sqlOperators))
   obj: { where: string; value: filterQuery }[] = []
-  // whereClause: string[] = []
-  // values: filterQuery[] = []
 
   private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
 
