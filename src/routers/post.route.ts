@@ -5,7 +5,6 @@ import {
 } from '../middlewares/query.middleware'
 import { authController, postController } from '../config/instances'
 import {
-  sanitizeBodyFields,
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
@@ -19,9 +18,8 @@ router.get('/:id', validRequiredParams(), postController.findOneById)
 router.post(
   '/',
   authController.authProtect,
-  restrictTo('manage_posts'),
-  sanitizeBodyFields(['user']),
   validateBodyDto(CreatePostDto),
+  restrictTo('manage_posts'),
   postController.creat
 )
 

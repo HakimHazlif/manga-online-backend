@@ -1,7 +1,5 @@
 import express from 'express'
-
 import {
-  sanitizeBodyFields,
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
