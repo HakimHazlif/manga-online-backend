@@ -16,8 +16,13 @@ import AppError from './utils/appError.class'
 import cors from 'cors'
 import rateLimit from 'express-rate-limit'
 import cookieParser from 'cookie-parser'
+import createDOMPurify from 'dompurify'
+import { JSDOM } from 'jsdom'
 
 const app = express()
+
+const { window } = new JSDOM('')
+const DOMPurify = createDOMPurify(window)
 
 app.use(
   cors({
@@ -40,6 +45,26 @@ app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true, limit: '10kb' }))
 
 app.use(cookieParser())
+
+app.use((req, res, next) => {
+  const sanitize = (obj: any) => {
+    if (typeof obj !== 'object' || obj === null) return
+
+    Object.entries(obj).forEach(([key, value]) => {
+      if (typeof value === 'string') {
+        obj[key] = DOMPurify.sanitize(value)
+      } else if (typeof value === 'object') {
+        sanitize(value)
+      }
+    })
+  }
+
+  if (req.body) sanitize(req.body)
+  if (req.query) sanitize(req.query)
+  if (req.params) sanitize(req.params)
+
+  next()
+})
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
