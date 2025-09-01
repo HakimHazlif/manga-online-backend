@@ -17,7 +17,6 @@ import cors from 'cors'
 import rateLimit from 'express-rate-limit'
 
 const app = express()
-app.use(express.json())
 
 app.use(
   cors({
@@ -35,6 +34,8 @@ const limiter = rateLimit({
 })
 
 app.use('/api', limiter) // use limiter only if /api
+
+app.use(express.json({ limit: '10kb' }))
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
