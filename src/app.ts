@@ -48,7 +48,7 @@ app.use(express.urlencoded({ extended: true, limit: '10kb' }))
 
 app.use(cookieParser())
 
-app.use((req, res, next) => {
+app.use((req: Request, res: Response, next: NextFunction) => {
   const sanitize = (obj: any) => {
     if (typeof obj !== 'object' || obj === null) return
 
@@ -84,16 +84,9 @@ app.use('/api/v4/posts', postRouter)
 app.use('/api/v4/comments', commentRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 
-app.all('*', (req, res, next) => {
+app.all('*', (req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
 })
-
-app.use((req: Request, res: Response, next: NextFunction) => {
-  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
-})
-// app.all('*',(req: Request, res: Response, next: NextFunction) => {
-//  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
-// })
 
 app.use(globalErrorHandler)
 
