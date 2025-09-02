@@ -25,6 +25,8 @@ export abstract class BaseController<
     const pagination: PaginationParams = res.locals.pagination
     const sortation: SortationParams = res.locals.sortation
 
+    // I may use redis here to cache the data, but I must discuss with owner first
+
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
