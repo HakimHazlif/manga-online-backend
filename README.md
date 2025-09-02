@@ -1,6 +1,6 @@
-# Database development:
+# Database Development:
 
-If you want to apply synchronously your changes on entities go to _/src/config/db.ts_ and assing true to synchronize property
+Set `synchronize: true` in _/src/config/db.ts_ if you want to apply entity changes, or add a new one, synchronously.
 
 ```/src/config/db.ts
 const AppDataSource = new DataSource({
@@ -8,6 +8,8 @@ const AppDataSource = new DataSource({
   synchronize: true,
 })
 ```
+
+- Be aware that this should be set to `true` only in the development environment, and once you finish, turn it back to `false`
 
 # Layered Architecture
 
