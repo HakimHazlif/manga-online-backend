@@ -21,7 +21,7 @@ export class PermissionRoleController extends BaseController<
       roleId
     })
 
-    new CreatedResponse(res, permissionResult)
+    new CreatedResponse(res, permissionResult).send()
   })
 
   deletePermissionFromRole = catchAsync(async (req, res, next) => {
