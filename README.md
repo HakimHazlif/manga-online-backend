@@ -615,10 +615,10 @@ export class DeleteResponse implements CustomResponse {
 
 3. If you want to add another group of responses such as `3**`, `4**`, or `5**`, create a new file in the _/src/utils/_ directory and follow the same approach as in step 2
 
-## Why don't you need to generate a `DeleteResponse` class?
+### Why don't you need to generate a `DeleteResponse` class?
 
 The current `204` response is simple; It doesn't warrant creating a class for it. However, if you later need to send a JSON body, you could create one
 
-## Why isn't it worth to generate `Error  Repsonse` classes?
+### Why isn't it worth to generate `Error  Repsonse` classes?
 
 The responsibility of error responses is currently lies with the global error handler with the `AppError` class.
