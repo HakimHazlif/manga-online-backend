@@ -8,7 +8,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/server.ts"
-  // ... other properties
+  /* ... other properties */
 }
 ```
 
@@ -24,12 +24,12 @@
   "main": "src/server.ts",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/server.js", // start compiled JS
-    "dev": "nodemon src/server.ts", // development with TS
+    "start": "node dist/server.js" /* start compiled JS */,
+    "dev": "nodemon src/server.ts" /* development with TS */,
     "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts"
-    // ... other scripts
+    /* ... other scripts */
   }
-  // ... rest properties
+  /* ... rest properties */
 }
 ```
 
