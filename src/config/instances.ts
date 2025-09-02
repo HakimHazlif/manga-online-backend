@@ -40,6 +40,7 @@ import { Email } from '../utils/email.class'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import AppDataSource from './db'
+import { Config } from './envVariables'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -57,9 +58,11 @@ export const commentRepository = AppDataSource.getRepository(Comment)
 export const postRepository = AppDataSource.getRepository(Post)
 
 // utils
+
 export const passwordController = new Password()
 export const tokenController = new Token()
 export const emailController = Email.getInstance()
+export const configController = Config.getInstance()
 
 // services
 export const userService = new UserService()

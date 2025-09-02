@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express'
 import HttpError from '../types/error'
 import AppError from '../utils/appError.class'
 import { matchRexegError } from '../utils/helperFuns'
+import { configController } from '../config/instances'
 
 const handleDuplicateEntryDB = (err: HttpError) => {
   const regex = /Duplicate entry '(.+?)' for key '(.+?)'/
@@ -178,9 +179,9 @@ export default (
   err.statusCode = err.statusCode || 500
   err.status = err.status || 'error'
 
-  if (process.env.NODE_ENV === 'development') {
+  if (configController.nodeEnv === 'development') {
     sendErrorDev(err, res)
-  } else if (process.env.NODE_ENV === 'production') {
+  } else if (configController.nodeEnv === 'production') {
     let error = { ...err }
     error.message = err.message // I have to add this because I send error from userService
 

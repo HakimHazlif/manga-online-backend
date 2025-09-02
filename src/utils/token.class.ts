@@ -1,16 +1,17 @@
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
+import { configController } from '../config/instances'
 
 export class Token {
   signToken(user: UserResponseDto, isRefresh: boolean) {
     const secret = isRefresh
-      ? (process.env.JWT_REFRESH_SECRET as string)
-      : (process.env.JWT_ACCESS_SECRET as string)
+      ? (configController.jwtRefreshSecret as string)
+      : (configController.jwtAccessSecret as string)
 
     const expiresIn = isRefresh
-      ? parseInt(process.env.JWT_REFRESH_EXPIRATION || '90', 10)
-      : parseInt(process.env.JWT_ACCESS_EXPIRATION || '15', 10)
+      ? configController.jwtRefreshExpiration
+      : configController.jwtAccessExpiration
 
     const unit = isRefresh ? 'd' : 'm'
 
@@ -25,18 +26,13 @@ export class Token {
 
   verifyToken = (
     token: string,
-    jwtSecret: string = String(process.env.JWT_REFRESH_SECRET)
+    jwtSecret: string = configController.jwtRefreshSecret
   ): Promise<JwtPayload | undefined | string> => {
     return new Promise((resolve, rejects) => {
-      jwt.verify(
-        token,
-        jwtSecret,
-        // process.env.JWT_REFRESH_SECRET as string,
-        (err, decode) => {
-          if (err) return rejects(err)
-          resolve(decode)
-        }
-      )
+      jwt.verify(token, jwtSecret, (err, decode) => {
+        if (err) return rejects(err)
+        resolve(decode)
+      })
     })
   }
 

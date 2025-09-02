@@ -10,7 +10,7 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
-import { emailController } from '../config/instances'
+import { configController, emailController } from '../config/instances'
 import {
   SendConfirmSignup,
   SendPasswordReset
@@ -56,7 +56,7 @@ export class AuthController {
     // verifies token
     const decoded: JwtPayload | undefined = (await this.token.verifyToken(
       token,
-      String(process.env.JWT_ACCESS_SECRET)
+      String(configController.jwtAccessSecret)
     )) as JwtPayload | undefined
 
     if (!decoded) return next(new Error('Invalid token'))
@@ -210,14 +210,15 @@ export class AuthController {
 
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
-      maxAge: Number(process.env.JWT_REFRESH_EXPIRATION) * 24 * 60 * 60 * 1000
+      maxAge:
+        Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
     })
 
     res.status(codeStatus).json({
       status: 'success',
       accessToken,
       refreshToken:
-        process.env.NODE_ENV === 'production' ? undefined : refreshToken,
+        configController.nodeEnv === 'production' ? undefined : refreshToken,
       data: {
         user
       }
