@@ -40,7 +40,7 @@ import { Email } from '../utils/email.class'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import AppDataSource from './db'
-import { Config } from './envVariables'
+import { Config } from './config'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
