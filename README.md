@@ -57,8 +57,8 @@ export class CategoryService extends BaseService<Category, FindCategoryParams> {
 
 - Use dependency injection to inject your new repository into **BaseService**
 - The second argument in `super` function refers to the table name in the database.
-- `Category` is the entity of the category table in the database
-- Generic type **FindCategoryParams** is an optional argument, but as long as you are using the `findAll()` method directely from `BaseService`, pass it. You can create one by generating a new folder has the same table name in the _/src/dtos/_ directory, and then create a new file in it:
+- Generic type argument `Category` is the entity of the category table in the database
+- Generic type **FindCategoryParams** is an optional argument, but as long as you are using the `findAll()` method directly from `BaseService`, pass it. You can create one by generating a new folder has the same table name in the _/src/dtos/_ directory, and then create a new file in it:
 
 ```/src/dtos/category/find-category.params.ts
 import { IsOptional, IsString } from 'class-validator'
@@ -72,7 +72,7 @@ export class FindCategoryParams implements Partial<BaseFilterParams> {
 ```
 
 - Of course, you have choice to implement your new class using **Partial<BaseFilterParams>**
-- Use, if you want, the injections from the `class-validator` package.
+- Use, if you want, the decorators from the `class-validator` package.
 
 4. Create an instance of the service class in _/src/config/instances_ and pass your entity's repository into it
 
@@ -129,8 +129,8 @@ router
   .get(setFilter, setPaginationSortation, categoryController.findAll)
   .post(
     authController.authProtect,
-    restrictTo('add_category'),
-    sanitizeBodyFields('add', ['manga']),
+    validateBodyDto(CreateCategoryDto),
+    permissionsController.restrictTo('add_category'),
     categoryController.creat
   )
 ```
@@ -159,7 +159,7 @@ To restrict to performing certain actions in HTTP requests to certain roles.
 ```
 router.post('/',
   authController.authProtect,
-  restrictTo('add_manga'),
+  permissionsController.restrictTo('add_manga'),
   mangaController.creat
 )
 ```
@@ -170,60 +170,110 @@ router.post('/',
 2. if the permission not there, and you want to restrict to a new action, you must create manually a new permission with the admin aggreement in the table itself
 3. if you want this middleware to work well, you must ensure whether a specific role has the required permission before adding or removing it from the permission_role table. The admin has the full control over this, but as a developer, once you have the admin’s permission, you should take that into account.
 4. make sure to add authProtect middleware first; otherwise, the restrictTo middleware will be useless
+5. If yu want admin-only you haven't to add any argument. and so, nothing to insert into permissions table
 
 ### Sanitize Body Fields
 
-Every time you would use an update or create action, you must first pass **sanitizeBodyFields** middleware to remove unnecessary fields and protect your database.
+Every time you would use request body (usually for create or update actions), you must first generate a DTO class for each specific action in _/src/dtos/[tableName]/_.
 
 ```
-router.post('/',
-  authController.authProtect,
-  restrictTo('add_category'),
-  sanitizeBodyFields(['manga']),
-  categoryController.creat
-)
-```
+import { IsNotEmpty, IsString, Length } from 'class-validator'
 
-#### Considerations:
+export class CreateCategoryDto {
+  @Expose()
+  @Length(2, 50)
+  @IsNotEmpty()
+  @IsString()
+  name: string
 
-1. You don't need to add 'id', 'createdAt', and 'updatedAt' because they are handled by the middleware itself.
-2. if there any other fields you don't need to consider, simply pass nothing
-
-```
-  sanitizeBodyFields(),
-```
-
-3. If you have a Many-to-One relationship within your entity
-
-```
-@Entity()
-class Category {
-  ... category columns
-
-  @ManyToOne(() => Manga, (manga) => manga.categories, { onDelete: 'CASCADE' })
-  @JoinColumn({ name: 'manga_id', referencedColumnName: 'id' })
-  manga: Manga
+  @Expose()
+  @Length(2, 50)
+  @IsNotEmpty()
+  @IsString()
+  slug: string
 }
 ```
 
-And you've used it through its controller
+use **class-validator** package to add some decorators.
+
+- You can add as many decorators as you need, but most one is the **@Expose**. If you forget it, the middleware is going to sanitize it.
+- You can create other DTO class for update request, or use `Factory Pattern` to create a static method that returns class. this class inherits all parent class properties with its decorators
 
 ```
-export class CategoryController extends BaseController<
-  Category,
-  CategoryService,
-  FindCategoryParams
-> {
-  constructor(categoryService: CategoryService) {
-    super(categoryService, 'manga') // you've passed 'manga' property to be considered while read operations
+export class CreateCategoryDto {
+  @Expose()
+  @Length(2, 50)
+  @IsNotEmpty()
+  @IsString()
+  name: string
+
+  @Expose()
+  @Length(2, 50)
+  @IsOptional()
+  @IsString()
+  slug: string
+
+  static createUpdateDto() {
+    class UpdateCategoryDto extends CreateCategoryDto {
+        @Expose()
+        @Length(2, 50)
+        @IsOptional()
+        @IsString()
+        name: string
+    }
   }
 }
 ```
 
-then you must skip this property during write operations. Unless you intend to update the associated data as well—in that case, you need to be very careful.
+- That would be enough if all properties are having **@IsOptional()**, but because some property have **@IsNotEmpty()** decorator you must change it to **@IsOptional()**.
+- If you want to exclude a property from DTO update class, you have two cases:
+
+1. if this property has **@IsNotEmpty()**: modify it to **@IsOptional()** first, and then add **@Exclude()**.
 
 ```
-  sanitizeBodyFields(['manga']),
+  static createUpdateDto() {
+    class UpdateCategoryDto extends CreateCategoryDto {
+        @Exclude()
+        @IsOptional()
+        name: string
+    }
+  }
+```
+
+2. if the property already has **@IsOptional()** decorator, just add **@Exclude()**
+
+```
+  static createUpdateDto() {
+    class UpdateCategoryDto extends CreateCategoryDto {
+        @Exclude()
+        slug: string
+    }
+  }
+```
+
+Now, you are ready to create a new file for DTO update class in _/src/dtos/[tableName]/_ directory
+
+```
+import { CreateCategoryDto } from './create-category.dto'
+
+export const UpdateCategoryDto = CreateCategoryDto.createUpdateDto()
+```
+
+Next, add **validateBodyDto** middleware to check if body fields meet requirements and drop down unessencial ones to protect your database.
+
+```
+router.post('/',
+  authController.authProtect,
+  permissionsController.restrictTo('add_category'),
+  validateBodyDto(CreateCategoryDto),
+  categoryController.creat
+)
+router.patch('/:id',
+  authController.authProtect,
+  permissionsController.restrictTo('edit_category'),
+  validateBodyDto(UpdateCategoryDto),
+  categoryController.update
+)
 ```
 
 ### Valid Required Params
@@ -252,7 +302,7 @@ But if you have additional parameters along with :id, you must pass something li
 
 ### Filter + Pagination + Sortation
 
-every time you would use findAll method like _categoryController.findAll_ you must first pass **setFilter** and **setPaginationSortation** middlewares.
+every time you would use findAll method like `categoryController.findAll` you must first pass **setFilter** and **setPaginationSortation** middlewares.
 
 ```
 router
@@ -261,6 +311,39 @@ router
 ```
 
 - every time you use update or create methods
+
+## User Middlewares
+
+### Prevent Users and Guests
+
+At the very least, prevent users and guests from performing admin-only actions. I said 'at least' because the admin can grant permissions to any role, but for security reasons this middleware must still block users and guests, even if the admin assigns such permissions to them.
+
+```
+.delete(
+  authController.authProtect,
+  validRequiredParams([
+    { param: 'id', isNumric: true },
+    { param: 'commentId', isNumric: true }
+  ]),
+  permissionsController.restrictTo('delete_comment'),
+  restrictToUser,
+  commentController.deleteCommentByAdmin
+)
+```
+
+### Set User Filter
+
+this middleware is more specialized than regular `setFilter`. It's more advanced and essentially sanitizes queries to prevent exposing sensitive data.
+(I thought about adding another table, `profiles`, to seperate sensetive data from the regular data. But that needs more study-case)
+
+```
+router.get(
+  '/',
+  setUserFilter,
+  setPaginationSortation,
+  userController.findAllUser
+)
+```
 
 # STMP server
 
@@ -340,3 +423,83 @@ requestHanlder = catchAsync((req, res, next) => {
 ```
 
 you must import emailController as shown above
+
+# Response Classes
+
+There already usefull response class you can use
+
+### OkResponse:
+
+for `200` responses, it is essencial to pass `res` argument and optionally either `data` or a `message`
+
+```
+new OkResponse(res, data).send()
+
+```
+
+If there is no data to return, you can send a `message` instead
+
+```
+new OkResponse(res, undefined, 'Logout is succeeded').send()
+
+```
+
+### OkResponseWithMetadata
+
+It is `200` response that used along with `pagination`. So, it needs more optional arguments such as `offset`, `limit`, and the `count` of corresponding rows.
+
+```
+new OkResponseWithMetadata(
+  res,
+  manga,
+  pagination.offset,
+  pagination.limit,
+  total
+).send()
+```
+
+- There is no `message` argument
+- The `offset`, `limit`, and `count` arguments are optional, with defaul values of `0`, `20`, and `data.lengeth`, respectively
+
+### CreatedResponse
+
+It's for `201` response. It accepts `res` and `new data` arguments
+
+```
+new CreatedResponse(res, newComment).send()
+```
+
+### AcceptedResponse
+
+It's for `202`. It accespts `res` and `message` arguments
+
+```
+new AcceptedResponse(res, 'Check your email to confirm your account').send()
+```
+
+## How to create other response class
+
+1. If the response is for a `2**`, go to the _/src/utils/successfulResponse.class.ts_ file
+2. create a new class that implements **CustomResponse** interface
+
+```
+export class DeleteResponse implements CustomResponse {
+  constructor(
+    private readonly res: Response
+  ) {}
+
+  send(): void {
+    this.res.sendStatus(204)
+  }
+}
+```
+
+3. If you want to add another group of responses such as `3**`, `4**`, or `5**`, create a new file in the _/src/utils/_ directory and follow the same approach as in step 2
+
+## Why don't you need to generate a `DeleteResponse` class?
+
+The current `204` response is simple; It doesn't warrant creating a class for it. However, if you later need to send a JSON body, you could create one
+
+## Why isn't it worth to generate `Error  Repsonse` classes?
+
+The responsibility of error responses is currently lies with the global error handler with the `AppError` class.
