@@ -25,6 +25,14 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     if (!content.trim()) return next(new AppError('Content is required', 400))
 
+    // sanitize contnet field from XSS malicious. I need to ensure first what are specific tags and attributes I will use
+    /*
+      const cleanContent = DOMPurify.sanitize(data.content, {
+        ALLOWED_TAGS: ["b", "i", "u", "a", "img"],
+        ALLOWED_ATTR: ["href", "src", "alt", "title"],
+      });
+    */
+
     const data: Partial<Comment> = {
       content,
       commentableType: type as CommentableTypes,
@@ -69,6 +77,14 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
     const data: Partial<Comment> = req.body as Partial<Comment>
+
+    // sanitize contnet field from XSS malicious
+    /*
+      const cleanContent = DOMPurify.sanitize(data.content, {
+        ALLOWED_TAGS: ["b", "i", "u", "a", "img"],
+        ALLOWED_ATTR: ["href", "src", "alt", "title"],
+      });
+    */
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
