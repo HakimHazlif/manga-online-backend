@@ -1,3 +1,125 @@
+# Production Build:
+
+1. In `package.json`, specify main file where the server will start
+
+```package.json
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/server.ts",
+  // ... other properties
+}
+```
+
+- The main file should point to the compiled JavaScript output (usually in `dist/`), not the TypeScript source.
+
+2. Ensure there a `"start": "node server",` and `"build": "tsc"` scripts in `package.json`
+
+```json
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js", // start compiled JS
+    "dev": "nodemon src/server.ts", // development with TS
+    "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts"
+    // ... other scripts
+  }
+  // ... rest properties
+}
+```
+
+3. In terminal, compile `TypeScript` to `JavaScript`
+
+```bash
+npm run build
+```
+
+- This will generate the `dist/` folder containing `JavaScript` files.
+
+5.  To run the server:
+
+```bash
+npm start
+```
+
+Also, you could run `development` environment:
+
+```bash
+npm run dev
+```
+
+Or `production` environment:
+
+```bash
+npm run start:prod
+```
+
+# Set Environment Variables:
+
+1. Create `.env` file in root directory
+2. Set your own env variables
+
+```.env
+NODE_ENV=your_env_mode
+PORT=your_port
+
+MYSQL_HOST=your_mysql_host
+MYSQL_PORT=your_mysql_port
+MYSQL_USER=your_mysql_username
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=your_mysql_database
+
+JWT_ACCESS_SECRET=your_access_secret
+JWT_ACCESS_EXPIRATION=your_access_expiration
+JWT_REFRESH_SECRET=your_refresh_secret
+JWT_REFRESH_EXPIRATION=your_refresh_expiration
+
+EMAIL_FROM=your_email_address
+
+// SMTP providers
+// development mode
+EMAIL_HOST=your_stmp_host
+EMAIL_PORT=your_stmp_port
+EMAIL_USERNAME=your_stmp_username
+EMAIL_PASSWORD=your_stmp_password
+
+// production mode
+BREVO_HOST=your_stmp_host
+BREVO_PORT=your_stmp_port
+BREVO_USERNAME=your_stmp_username
+BREVO_PASSWORD=your_stmp_password
+```
+
+- It's important to set your `JWT_ACCESS_EXPIRATION` and `JWT_REFRESH_EXPIRATION` as numric values, because they are parsed using `parseInt`. In some point, we append the units: minutes for `JWT_ACCESS_EXPIRATION` and days for `JWT_REFRESH_EXPIRATION`. So, for example, if you set **15** , it will interpreted as `15m` and `15d` respectively
+
+3. Add .`env` to .`gitignore` before committing (skip in production)
+
+```.gitignore
+node_modules/
+.env*
+*.log
+```
+
+4. Commit to Git (skip in production)
+5. Each time you change your environment variables, you need to restart the application
+
+For development
+
+```bash
+npm run dev
+```
+
+For production
+
+```bash
+npm run start:prod
+```
+
 # Database Development:
 
 Set `synchronize: true` in _/src/config/db.ts_ if you want to apply entity changes, or add a new one, synchronously.
