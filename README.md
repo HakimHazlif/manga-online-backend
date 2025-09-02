@@ -139,7 +139,7 @@ const AppDataSource = new DataSource({
 
 1. Create a new entity in the _/src/entities/_ directory
 
-```/src/entities/category.entity.ts
+```ts /src/entities/category.entity.ts
 @Entity('category', { schema: 'manga_online' })
 export class Category {
   @PrimaryGeneratedColumn('increment', {
@@ -158,7 +158,7 @@ export class Category {
 
 2. Create an instance of repository in the _/src/config/instances_ file using **AppDataSource.getRepository()** method, and pass your new Entity as an argument
 
-```/src/config/instances.ts
+```ts /src/config/instances.ts
 import { Category } from '../entities/category.entity'
 
 export const categoryRepository = AppDataSource.getRepository(Category)
@@ -166,7 +166,7 @@ export const categoryRepository = AppDataSource.getRepository(Category)
 
 3. Create a new service that extends **BaseService** class in the _/src/services/_ directory
 
-```/src/services/category.service.ts
+```ts /src/services/category.service.ts
 import { FindCategoryParams } from '../dtos/category/find-category.params'
 import { Category } from '../entities/category.entity'
 import { BaseService } from '../core/base.service'
@@ -184,7 +184,7 @@ export class CategoryService extends BaseService<Category, FindCategoryParams> {
 - Generic type argument `Category` is the entity of the category table in the database
 - Generic type **FindCategoryParams** is an optional argument, but as long as you are using the `findAll()` method directly from `BaseService`, pass it. You can create one by generating a new folder has the same table name in the _/src/dtos/_ directory, and then create a new file in it:
 
-```/src/dtos/category/find-category.params.ts
+```ts /src/dtos/category/find-category.params.ts
 import { IsOptional, IsString } from 'class-validator'
 import { BaseFilterParams } from '../../common/filter.params'
 
@@ -200,7 +200,7 @@ export class FindCategoryParams implements Partial<BaseFilterParams> {
 
 4. Create an instance of the service class in _/src/config/instances_ and pass your entity's repository into it
 
-```/src/config/instances.ts
+```ts /src/config/instances.ts
 import { Category } from '../entities/category.entity'
 import { CategoryService } from '../services/category.service' // a new line
 
@@ -210,7 +210,7 @@ export const categoryService = new CategoryService(categoryRepository) // a new 
 
 5. Generate a new contoller layer in the _/src/controllers/_ directory
 
-```/src/controllers/category.controller.ts
+```ts /src/controllers/category.controller.ts
 import { BaseController } from '../core/base.controller'
 import { FindCategoryParams } from '../dtos/category/find-category.params'
 import { Category } from '../entities/category.entity'
@@ -231,9 +231,9 @@ export class CategoryController extends BaseController<
 - Pass _Category entity_, _CategoryService_, and _FindCategoryParams_ as **Generic type arguments**
 - Again, as long as you use the `findAll()` method from `BaseService`, you need to pass _FindCategoryParams_
 
-6.  Generate an instance of the contoller class in _/src/config/instances.ts_ and pass your entity's repository into it
+6. Generate an instance of the contoller class in _/src/config/instances.ts_ and pass your entity's repository into it
 
-```/src/config/instances.ts
+```ts /src/config/instances.ts
 import { Category } from '../entities/category.entity'
 import { CategoryService } from '../services/category.service'
 import { CategoryController } from '../controllers/category.controller' // a new line
@@ -245,7 +245,7 @@ export const categoryController = new CategoryController(categoryService) // a n
 
 7. Now, you are ready to use the new contoller's methods for your routes
 
-```/backend/src/routers/category.route.ts
+```ts /backend/src/routers/category.route.ts
 const router = express.Router()
 
 router
@@ -269,19 +269,17 @@ To know how to use different middlewares, see **The middlewares section**
 
 To restrict accessibility and actions to registered users.
 
-```
-router.post('/',
-  authController.authProtect,
-  mangaController.creat
-)
+```ts
+router.post('/', authController.authProtect, mangaController.creat)
 ```
 
 ### Restrict Roles
 
 To restrict to performing certain actions in HTTP requests to certain roles.
 
-```
-router.post('/',
+```ts
+router.post(
+  '/',
   authController.authProtect,
   permissionsController.restrictTo('add_manga'),
   mangaController.creat
@@ -300,7 +298,7 @@ router.post('/',
 
 Every time you would use request body (usually for create or update actions), you must first generate a DTO class for each specific action in _/src/dtos/[tableName]/_.
 
-```
+```ts
 import { IsNotEmpty, IsString, Length } from 'class-validator'
 
 export class CreateCategoryDto {
@@ -323,7 +321,7 @@ use **class-validator** package to add some decorators.
 - You can add as many decorators as you need, but most one is the **@Expose**. If you forget it, the middleware is going to sanitize it.
 - You can create other DTO class for update request, or use `Factory Pattern` to create a static method that returns class. this class inherits all parent class properties with its decorators
 
-```
+```ts
 export class CreateCategoryDto {
   @Expose()
   @Length(2, 50)
@@ -339,11 +337,11 @@ export class CreateCategoryDto {
 
   static createUpdateDto() {
     class UpdateCategoryDto extends CreateCategoryDto {
-        @Expose()
-        @Length(2, 50)
-        @IsOptional()
-        @IsString()
-        name: string
+      @Expose()
+      @Length(2, 50)
+      @IsOptional()
+      @IsString()
+      name: string
     }
   }
 }
@@ -354,7 +352,7 @@ export class CreateCategoryDto {
 
 1. if this property has **@IsNotEmpty()**: modify it to **@IsOptional()** first, and then add **@Exclude()**.
 
-```
+```ts
   static createUpdateDto() {
     class UpdateCategoryDto extends CreateCategoryDto {
         @Exclude()
@@ -366,7 +364,7 @@ export class CreateCategoryDto {
 
 2. if the property already has **@IsOptional()** decorator, just add **@Exclude()**
 
-```
+```ts
   static createUpdateDto() {
     class UpdateCategoryDto extends CreateCategoryDto {
         @Exclude()
@@ -377,7 +375,7 @@ export class CreateCategoryDto {
 
 Now, you are ready to create a new file for DTO update class in _/src/dtos/[tableName]/_ directory
 
-```
+```ts
 import { CreateCategoryDto } from './create-category.dto'
 
 export const UpdateCategoryDto = CreateCategoryDto.createUpdateDto()
@@ -385,14 +383,16 @@ export const UpdateCategoryDto = CreateCategoryDto.createUpdateDto()
 
 Next, add **validateBodyDto** middleware to check if body fields meet requirements and drop down unessencial ones to protect your database.
 
-```
-router.post('/',
+```ts
+router.post(
+  '/',
   authController.authProtect,
   permissionsController.restrictTo('add_category'),
   validateBodyDto(CreateCategoryDto),
   categoryController.creat
 )
-router.patch('/:id',
+router.patch(
+  '/:id',
   authController.authProtect,
   permissionsController.restrictTo('edit_category'),
   validateBodyDto(UpdateCategoryDto),
@@ -404,7 +404,7 @@ router.patch('/:id',
 
 As long as you use params within your URL, add this middleware to check if they are valid.
 
-```
+```ts
 router.get(
   '/:authorId/type/:type/manga',
   validRequiredParams([
@@ -428,7 +428,7 @@ But if you have additional parameters along with :id, you must pass something li
 
 every time you would use findAll method like `categoryController.findAll` you must first pass **setFilter** and **setPaginationSortation** middlewares.
 
-```
+```ts
 router
   .route('/')
   .get(setFilter, setPaginationSortation, mangaController.findAll)
@@ -442,7 +442,7 @@ router
 
 At the very least, prevent users and guests from performing admin-only actions. I said 'at least' because the admin can grant permissions to any role, but for security reasons this middleware must still block users and guests, even if the admin assigns such permissions to them.
 
-```
+```ts
 .delete(
   authController.authProtect,
   validRequiredParams([
@@ -460,7 +460,7 @@ At the very least, prevent users and guests from performing admin-only actions. 
 this middleware is more specialized than regular `setFilter`. It's more advanced and essentially sanitizes queries to prevent exposing sensitive data.
 (I thought about adding another table, `profiles`, to seperate sensetive data from the regular data. But that needs more study-case)
 
-```
+```ts
 router.get(
   '/',
   setUserFilter,
@@ -475,7 +475,7 @@ How to add a new mail template:
 
 1. Go to the _/src/view/email/_ directory, create a new `pug file`, and put this template in it
 
-```
+```pug
 extends baseEmail
 
 block content
@@ -495,7 +495,7 @@ block content
 
 2. save a `pug file` name, and open _/src/utils/sendTemplate.class.ts/_. in the bottom, generate a new class like this:
 
-```
+```ts
 export class SendCustomTemplate implements SendTemplate {
   template = 'pugFileName' // change it to the new pug file name
   subject = 'Mail subject' // change it to mail subject
@@ -529,13 +529,11 @@ The only changes you have to do:
 
 3. Now, You are ready to use the `class` in your request handlers
 
-```
+```ts
 import { emailController } from '../config/instances'
 
 requestHanlder = catchAsync((req, res, next) => {
-  const user = await this.userService.findUserByEmailOrUsername(
-      req.body.email
-    )
+  const user = await this.userService.findUserByEmailOrUsername(req.body.email)
 
   const url = `${req.protocol}://${req.get('host')}/users/custom-route`
 
@@ -543,36 +541,33 @@ requestHanlder = catchAsync((req, res, next) => {
 
   // ... response
 })
-
 ```
 
 you must import emailController as shown above
 
 # Response Classes
 
-There already usefull response class you can use
+There already usefull response classes you can use:
 
 ### OkResponse:
 
 for `200` responses, it is essencial to pass `res` argument and optionally either `data` or a `message`
 
-```
+```ts
 new OkResponse(res, data).send()
-
 ```
 
 If there is no data to return, you can send a `message` instead
 
-```
+```ts
 new OkResponse(res, undefined, 'Logout is succeeded').send()
-
 ```
 
 ### OkResponseWithMetadata
 
 It is `200` response that used along with `pagination`. So, it needs more optional arguments such as `offset`, `limit`, and the `count` of corresponding rows.
 
-```
+```ts
 new OkResponseWithMetadata(
   res,
   manga,
@@ -589,7 +584,7 @@ new OkResponseWithMetadata(
 
 It's for `201` response. It accepts `res` and `new data` arguments
 
-```
+```ts
 new CreatedResponse(res, newComment).send()
 ```
 
@@ -597,20 +592,20 @@ new CreatedResponse(res, newComment).send()
 
 It's for `202`. It accespts `res` and `message` arguments
 
-```
+```ts
 new AcceptedResponse(res, 'Check your email to confirm your account').send()
 ```
+
+**Important:** must to invoke `send()` method to be able to send the response
 
 ## How to create other response class
 
 1. If the response is for a `2**`, go to the _/src/utils/successfulResponse.class.ts_ file
 2. create a new class that implements **CustomResponse** interface
 
-```
+```ts
 export class DeleteResponse implements CustomResponse {
-  constructor(
-    private readonly res: Response
-  ) {}
+  constructor(private readonly res: Response) {}
 
   send(): void {
     this.res.sendStatus(204)
