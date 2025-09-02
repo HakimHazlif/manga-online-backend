@@ -27,7 +27,7 @@ export class PermissionController extends BaseController<
     )
       return next(new AppError(`No permission for ${role} found`, 404))
 
-    new OkResponse(res, permissions)
+    new OkResponse(res, permissions).send()
   })
 
   restrictTo = (...permissionNames: string[]) =>

@@ -53,6 +53,10 @@ export class AuthorController extends BaseController<
       type
     )
 
-    new OkResponse(res, undefined, 'the author with manga has been sepecified')
+    new OkResponse(
+      res,
+      undefined,
+      'the author with manga has been sepecified'
+    ).send()
   })
 }

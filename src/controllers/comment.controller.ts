@@ -138,7 +138,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       status
     )
 
-    new OkResponse(res, updatedComment)
+    new OkResponse(res, updatedComment).send()
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {

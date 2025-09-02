@@ -124,7 +124,7 @@ export class AuthController {
       httpOnly: true
     })
 
-    new OkResponse(res, 'Logout is succeeded').send()
+    new OkResponse(res, undefined, 'Logout is succeeded').send()
   }
 
   forgetPassword = catchAsync(async (req, res, next) => {

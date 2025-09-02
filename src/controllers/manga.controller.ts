@@ -23,6 +23,6 @@ export class MangaController extends BaseController<
     if (!manga)
       return next(new AppError(`The item with slug ${slug} not found`, 404))
 
-    new OkResponse(res, manga)
+    new OkResponse(res, manga).send()
   })
 }
