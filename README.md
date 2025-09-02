@@ -2,12 +2,12 @@
 
 1. In `package.json`, specify main file where the server will start
 
-```package.json
+```json package.json
 {
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/server.ts",
+  "main": "dist/server.ts"
   // ... other properties
 }
 ```
@@ -124,7 +124,7 @@ npm run start:prod
 
 Set `synchronize: true` in _/src/config/db.ts_ if you want to apply entity changes, or add a new one, synchronously.
 
-```/src/config/db.ts
+```ts /src/config/db.ts
 const AppDataSource = new DataSource({
   ...,
   synchronize: true,
