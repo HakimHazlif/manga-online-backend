@@ -20,8 +20,11 @@ import createDOMPurify from 'dompurify'
 import { JSDOM } from 'jsdom'
 import hpp from 'hpp'
 import compression from 'compression'
+import helmet from 'helmet'
 
 const app = express()
+
+app.set('trust proxy', 1)
 
 const { window } = new JSDOM('')
 const DOMPurify = createDOMPurify(window)
@@ -33,6 +36,8 @@ app.use(
     credentials: true
   })
 )
+
+app.use(helmet())
 
 const limiter = rateLimit({
   max: 100,
