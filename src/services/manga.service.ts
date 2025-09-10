@@ -6,6 +6,8 @@ import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
 import { Repository } from 'typeorm'
+import { Category } from '../entities/category.entity'
+import { CategoryManga } from '../entities/categoryManga.entity'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   constructor(mangaRepository: Repository<Manga>) {
@@ -18,7 +20,10 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     sortation?: SortationParams,
     search?: string
   ): Promise<[Manga[], number]> {
-    const query = this.repository.createQueryBuilder(this.table)
+    const query = this.repository
+      .createQueryBuilder('manga')
+
+      .leftJoinAndSelect('manga.categories', 'categories')
 
     // addWhere for each filter
     if (filters) {
@@ -42,6 +47,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     // pagination
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
+    console.log(query.getSql(), query.getParameters())
     return query.getManyAndCount()
   }
 }

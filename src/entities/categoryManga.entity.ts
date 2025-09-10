@@ -15,7 +15,7 @@ import { Category } from './category.entity'
   unique: true
 })
 @Entity()
-export class categoryManga {
+export class CategoryManga {
   @PrimaryColumn({ name: 'manga_id', type: 'int', unsigned: true })
   mangaId: number
 
