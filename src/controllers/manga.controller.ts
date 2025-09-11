@@ -47,7 +47,7 @@ export class MangaController extends BaseController<
   getMangaBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.service.findOneBy({ slug })
+    const manga = await this.service.findOneBy({ slug }, 'status')
 
     if (!manga)
       return next(new AppError(`The item with slug ${slug} not found`, 404))
