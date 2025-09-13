@@ -37,8 +37,12 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
     }
 
     // orderBy
-    if (sortation)
-      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+    if (sortation) {
+      if (sortation.sortBy === 'number')
+        query.orderBy('CAST(chapter.number AS UNSIGNED)', sortation.sortOrder)
+      else
+        query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+    }
 
     // pagination
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
