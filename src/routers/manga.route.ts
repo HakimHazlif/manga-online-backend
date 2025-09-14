@@ -51,6 +51,12 @@ router
     mangaController.delete
   )
 
+router.get(
+  '/:id/similar',
+  validRequiredParams(),
+  mangaController.getSimilarManga
+)
+
 router.use('/:id/comments', commentRouter)
 
 export default router

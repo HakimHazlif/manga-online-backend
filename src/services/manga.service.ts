@@ -47,7 +47,25 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     // pagination
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
-    console.log(query.getSql(), query.getParameters())
     return query.getManyAndCount()
+  }
+
+  async findSimilarManga(
+    mangaId: number,
+    typeId: number | null,
+    categoryIds: number[]
+  ): Promise<Manga[]> {
+    return await this.repository
+      .createQueryBuilder('manga')
+      .leftJoin('manga.categories', 'category')
+      .where('category.id IN (:...categoryIds)', { categoryIds })
+      .andWhere('manga.id != :id AND manga.typeId = :typeId', {
+        id: mangaId,
+        typeId: typeId === null ? 1 : typeId
+      })
+      .groupBy('manga.id')
+      .orderBy('RAND()')
+      .limit(10)
+      .getMany()
   }
 }
