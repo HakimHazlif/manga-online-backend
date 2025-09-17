@@ -2,8 +2,12 @@ import 'dotenv/config'
 import app from './app'
 import AppDataSource from './config/db'
 import { configController } from './config/instances'
+import TestDataSource from './config/db-e2e'
 
-AppDataSource.initialize()
+const DataSource =
+  configController.nodeEnv === 'e2e' ? TestDataSource : AppDataSource
+
+DataSource.initialize()
   .then(() => console.log('✅ Connected to MySQL'))
   .catch((err) => console.log('💥 Failed to connect to MySQL', err))
 
