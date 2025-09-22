@@ -33,6 +33,7 @@
     "html-to-text": "^9.0.5",
     "jsdom": "^26.1.0",
     "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.15.0",
     "nodemailer": "^7.0.5",
     "pug": "^3.0.3",
     "redis": "^4.7.1",
