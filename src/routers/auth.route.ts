@@ -12,6 +12,7 @@ router.post('/login', authController.login)
 router.get('/logout', authController.logout)
 
 router.post('/signup', validateBodyDto(CreateUserDto), authController.singup)
+router.post('/resend-signup-token', authController.resendSignupToken)
 router.patch('/confirm-signup/:token', authController.confirmSignupToken)
 
 router.post(

@@ -42,12 +42,20 @@ export class AuthController {
     const user = await this.userService.createUser(createUserDto)
 
     // send verified token to email
-    const token = this.token.signToken(user, false)
-    const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
+    this.sendTokenViaEmail(req, res, user)
+  })
 
-    await new SendConfirmSignup(emailController, user, url).send()
+  resendSignupToken = catchAsync(async (req, res, next) => {
+    const { email } = req.body
 
-    new AcceptedResponse(res, 'Check your email to confirm your account').send()
+    const user = await this.userService.findUserByEmailOrUsername(email)
+
+    if (!user)
+      return next(
+        new AppError('Not find a user with that email or username', 404)
+      )
+
+    this.sendTokenViaEmail(req, res, user)
   })
 
   confirmSignupToken = catchAsync(async (req, res, next) => {
@@ -261,4 +269,17 @@ export class AuthController {
     req.user = user
     next()
   })
+
+  private sendTokenViaEmail = async (
+    req: RequestHttp,
+    res: Response,
+    user: UserResponseDto
+  ) => {
+    const token = this.token.signToken(user, false)
+    const url = `${req.protocol}://${req.get('host')}/confirm-signup/${token}`
+
+    await new SendConfirmSignup(emailController, user, url).send()
+
+    new AcceptedResponse(res, 'Check your email to confirm your account').send()
+  }
 }
