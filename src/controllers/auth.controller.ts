@@ -84,7 +84,7 @@ export class AuthController {
     })
 
     // send cookies and response
-    this.createSendToken(verifiedUser, 201, res)
+    await this.createSendToken(verifiedUser, 201, res)
   })
 
   login = catchAsync(async (req, res, next) => {
@@ -110,21 +110,24 @@ export class AuthController {
         )
       )
 
-    this.createSendToken(user, 200, res)
+    await this.createSendToken(user, 200, res)
   })
 
   setUser = catchAsync(async (req, res, next) => {
-    const { jwt } = req.cookies
+    const { refreshToken } = req.cookies
 
-    if (!jwt) return next(new AppError('لا يوجد معرّف مجدد', 401))
+    if (!refreshToken) return next(new AppError('لا يوجد معرّف مجدد', 401))
 
-    const decoded = (await this.token.verifyToken(jwt)) as
+    const decoded = (await this.token.verifyToken(refreshToken)) as
       | JwtPayload
       | undefined
 
     if (!decoded) return next(new Error('معرّف غير صالح'))
 
-    const user = await this.authService.verifyRefreshToken(decoded.id, jwt)
+    const user = await this.authService.verifyRefreshToken(
+      decoded.id,
+      refreshToken
+    )
 
     await this.refreshAccessToken(user, res)
   })
@@ -132,7 +135,7 @@ export class AuthController {
   private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
     const accessToken = user && this.token.signToken(user, false)
 
-    res.cookie('access-token', accessToken, {
+    res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
       // sameSite: 'strict',
@@ -148,7 +151,7 @@ export class AuthController {
   }
 
   logout = (req: RequestHttp, res: Response) => {
-    res.cookie('jwt', 'loggedout', {
+    res.cookie('refreshToken', 'loggedout', {
       expires: new Date(Date.now() + 10 + 1000),
       httpOnly: true
     })
@@ -200,7 +203,7 @@ export class AuthController {
 
     const updatedUser = await this.authService.updatePassword(user, password)
 
-    this.createSendToken(updatedUser, 200, res)
+    await this.createSendToken(updatedUser, 200, res)
   })
 
   updatePassword = catchAsync(async (req, res, next) => {
@@ -226,10 +229,10 @@ export class AuthController {
 
     const updatedUser = await this.authService.updatePassword(user, newPassword)
 
-    this.createSendToken(updatedUser, 200, res)
+    await this.createSendToken(updatedUser, 200, res)
   })
 
-  private createSendToken(
+  private async createSendToken(
     user: UserResponseDto,
     codeStatus: number,
     res: Response
@@ -237,14 +240,14 @@ export class AuthController {
     const accessToken = this.token.signToken(user, false)
     const refreshToken = this.token.signToken(user, true)
 
-    res.cookie('access-token', accessToken, {
+    res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
       // sameSite: 'strict',
       maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
     })
 
-    res.cookie('jwt', refreshToken, {
+    res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
       // sameSite: 'strict',
@@ -252,14 +255,16 @@ export class AuthController {
         Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
     })
 
-    this.authService.updateAuth(user, { refreshToken })
+    const updatedUser = await this.authService.updateAuth(user, {
+      refreshToken
+    })
 
     res.status(codeStatus).json({
       status: 'success',
       accessToken:
         configController.nodeEnv === 'production' ? undefined : accessToken,
       data: {
-        user
+        user: updatedUser
       }
     })
   }
@@ -272,8 +277,8 @@ export class AuthController {
       req.headers.authorization.startsWith('Bearer')
     ) {
       token = req.headers.authorization.split(' ')[1]
-    } else if (req.cookies?.jwt) {
-      token = req.cookies.jwt
+    } else if (req.cookies?.refreshToken) {
+      token = req.cookies.refreshToken
     }
 
     if (!token)
