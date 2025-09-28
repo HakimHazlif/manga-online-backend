@@ -28,7 +28,7 @@ router.patch(
 
 router.use(authController.authProtect)
 
-router.get('/refresh-token', authController.refreshAccessToken)
+router.get('/set-user', authController.setUser)
 router.patch(
   '/update-password',
   validateBodyDto(UpdatePasswordDto),

@@ -113,18 +113,39 @@ export class AuthController {
     this.createSendToken(user, 200, res)
   })
 
-  refreshAccessToken = catchAsync(async (req, res, next) => {
-    const user = req.user
+  setUser = catchAsync(async (req, res, next) => {
+    const { jwt } = req.cookies
+
+    if (!jwt) return next(new AppError('لا يوجد معرّف مجدد', 401))
+
+    const decoded = (await this.token.verifyToken(jwt)) as
+      | JwtPayload
+      | undefined
+
+    if (!decoded) return next(new Error('معرّف غير صالح'))
+
+    const user = await this.authService.verifyRefreshToken(decoded.id, jwt)
+
+    await this.refreshAccessToken(user, res)
+  })
+
+  private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
     const accessToken = user && this.token.signToken(user, false)
+
+    res.cookie('access-token', accessToken, {
+      httpOnly: true,
+      secure: configController.nodeEnv === 'production',
+      // sameSite: 'strict',
+      maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
+    })
 
     res.status(200).json({
       status: 'success',
       data: {
         user
-      },
-      accessToken
+      }
     })
-  })
+  }
 
   logout = (req: RequestHttp, res: Response) => {
     res.cookie('jwt', 'loggedout', {
@@ -216,17 +237,27 @@ export class AuthController {
     const accessToken = this.token.signToken(user, false)
     const refreshToken = this.token.signToken(user, true)
 
+    res.cookie('access-token', accessToken, {
+      httpOnly: true,
+      secure: configController.nodeEnv === 'production',
+      // sameSite: 'strict',
+      maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
+    })
+
     res.cookie('jwt', refreshToken, {
       httpOnly: true,
+      secure: configController.nodeEnv === 'production',
+      // sameSite: 'strict',
       maxAge:
         Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
     })
 
+    this.authService.updateAuth(user, { refreshToken })
+
     res.status(codeStatus).json({
       status: 'success',
-      accessToken,
-      refreshToken:
-        configController.nodeEnv === 'production' ? undefined : refreshToken,
+      accessToken:
+        configController.nodeEnv === 'production' ? undefined : accessToken,
       data: {
         user
       }

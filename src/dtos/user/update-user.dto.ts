@@ -50,6 +50,10 @@ export class UpdateAuthDto {
 
   @Expose()
   @IsString()
+  refreshToken?: string | null
+
+  @Expose()
+  @IsString()
   passwordResetToken?: string | null
 
   @Expose()

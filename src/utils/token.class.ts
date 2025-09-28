@@ -15,13 +15,13 @@ export class Token {
 
     const unit = isRefresh ? 'd' : 'm'
 
-    return jwt.sign(
-      { id: user.id, username: user.username, email: user.email },
-      secret,
-      {
-        expiresIn: `${expiresIn}${unit}`
-      }
-    )
+    const userJWT = isRefresh
+      ? { id: user.id }
+      : { id: user.id, username: user.username, email: user.email }
+
+    return jwt.sign(userJWT, secret, {
+      expiresIn: `${expiresIn}${unit}`
+    })
   }
 
   verifyToken = (

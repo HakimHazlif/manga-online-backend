@@ -6,6 +6,7 @@ import { User } from '../entities/users.entity'
 import AppDataSource from '../config/db'
 import { UserStatus } from '../types/user.enum'
 import { UpdateAuthDto } from '../dtos/user/update-user.dto'
+import AppError from '../utils/appError.class'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)
@@ -81,5 +82,19 @@ export class AuthService {
     Object.assign(user, updatedAuthDto)
     const updatedUser = await this.userRepository.save(user)
     return new UserResponseDto(updatedUser)
+  }
+
+  async verifyRefreshToken(
+    userId: number,
+    refreshToken: string
+  ): Promise<UserResponseDto> {
+    const user = await this.userRepository.findOneBy({ id: userId })
+
+    if (!user) throw new AppError('مستخدم غير موجود', 401)
+
+    if (!user.refreshToken || user.refreshToken !== refreshToken)
+      throw new AppError('يرجى إعادة تسجيل الدخول مجددا', 403)
+
+    return new UserResponseDto(user)
   }
 }
