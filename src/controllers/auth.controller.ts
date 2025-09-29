@@ -312,7 +312,8 @@ export class AuthController {
     user: UserResponseDto
   ) => {
     const token = this.token.signToken(user, false)
-    const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
+    // const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
+    const url = `${req.protocol}://localhost:3000/email-verification/${token}`
 
     await new SendConfirmSignup(emailController, user, url).send()
 
