@@ -3,29 +3,25 @@ import 'dotenv/config'
 export class Config {
   private static instance: Config
 
-  public readonly nodeEnv: string
-  public readonly port: string
+  public readonly nodeEnv: string = process.env.NODE_ENV || ''
+  public readonly port: string = process.env.PORT || ''
 
-  public readonly jwtAccessSecret: string
-  public readonly jwtAccessExpiration: number
-  public readonly jwtRefreshSecret: string
-  public readonly jwtRefreshExpiration: number
+  public readonly jwtAccessSecret: string = process.env.JWT_ACCESS_SECRET || ''
+  public readonly jwtAccessExpiration: number = parseInt(
+    process.env.JWT_ACCESS_EXPIRATION || '15',
+    10
+  )
+  public readonly jwtRefreshSecret: string =
+    process.env.JWT_REFRESH_SECRET || ''
+  public readonly jwtRefreshExpiration: number = parseInt(
+    process.env.JWT_REFRESH_EXPIRATION || '90',
+    10
+  )
 
-  private constructor() {
-    this.nodeEnv = process.env.NODE_ENV || ''
-    this.port = process.env.PORT || ''
-
-    this.jwtAccessSecret = process.env.JWT_ACCESS_SECRET || ''
-    this.jwtAccessExpiration = parseInt(
-      process.env.JWT_ACCESS_EXPIRATION || '15',
-      10
-    )
-    this.jwtRefreshSecret = process.env.JWT_REFRESH_SECRET || ''
-    this.jwtRefreshExpiration = parseInt(
-      process.env.JWT_REFRESH_EXPIRATION || '90',
-      10
-    )
-  }
+  public readonly googleClientId: string = process.env.GOOGLE_CLIENT_ID || ''
+  public readonly googleSecret: string = process.env.GOOGLE_SECRET || ''
+  public readonly googleRedirectUri: string =
+    process.env.GOOGLE_REDIRECT_URI || ''
 
   static getInstance(): Config {
     if (!this.instance) {
