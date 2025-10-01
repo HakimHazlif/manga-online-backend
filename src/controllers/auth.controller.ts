@@ -16,6 +16,10 @@ import {
   SendPasswordReset
 } from '../utils/sendTemplate.class'
 import { AcceptedResponse, OkResponse } from '../utils/successfulResponse.class'
+import crypto from 'crypto'
+import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
+import { OAuthProviders } from '../types/user.enum'
+import { Not } from 'typeorm'
 
 export class AuthController {
   constructor(
@@ -80,7 +84,7 @@ export class AuthController {
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {
-      isVerified: 1
+      isVerified: true
     })
 
     // send cookies and response
@@ -111,6 +115,138 @@ export class AuthController {
       )
 
     await this.createSendToken(user, 200, res)
+  })
+
+  getGoogleAuthUrl = catchAsync(async (req, res, next) => {
+    const state = Buffer.from(
+      JSON.stringify({
+        provider: 'google',
+        Timestamp: Date.now(),
+        random: crypto.randomBytes(16).toString('hex')
+      })
+    ).toString('base64')
+
+    const options = {
+      redirect_uri: configController.googleRedirectUri,
+      client_id: configController.googleClientId,
+      access_type: 'offline',
+      response_type: 'code',
+      prompt: 'consent',
+      scope: [
+        'https://www.googleapis.com/auth/userinfo.profile',
+        'https://www.googleapis.com/auth/userinfo.email'
+      ].join(' '),
+      state
+    }
+
+    const qs = new URLSearchParams(options as Record<string, string>)
+    const url = `https://accounts.google.com/o/oauth2/v2/auth?${qs.toString()}`
+
+    res.status(200).json({
+      status: 'seccuss',
+      url
+    })
+  })
+
+  handleGoogleCallback = catchAsync(async (req, res, next) => {
+    const { code, state } = req.body
+
+    if (!code) return next(new AppError('كود المصادقة مفقود', 400))
+
+    const googleOAuth = new GoogleOAuthProvider()
+
+    await googleOAuth.getGoogleOAuthTokens(code)
+    const googleUser = await googleOAuth.getGoogleUser()
+
+    if (!googleUser.verified_email)
+      return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
+
+    let user = await this.userService.findUser([
+      { email: googleUser.email },
+      { providerId: googleUser.id, authProvider: OAuthProviders.GOOGLE }
+    ])
+
+    if (user) {
+      if (!user.providerId && user.authProvider === OAuthProviders.GOOGLE) {
+        await this.userService.updateUser(user, {
+          providerId: googleUser.id,
+          avatar: googleUser.picture
+        })
+      }
+    } else {
+      this.authService.createUserViaOAuth({
+        username: googleUser.name,
+        email: googleUser.email,
+        providerId: googleUser.id,
+        avatar: googleUser.picture,
+        authProvider: OAuthProviders.GOOGLE,
+        isVerified: true
+      })
+    }
+
+    this.sendTokenViaEmail(req, res, user)
+  })
+
+  linkGoogleAccount = catchAsync(async (req, res, next) => {
+    const { code } = req.body
+    const userId = req.user?.id
+
+    if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
+
+    const googleOAuth = new GoogleOAuthProvider()
+
+    await googleOAuth.getGoogleOAuthTokens(code)
+    const googleUser = await googleOAuth.getGoogleUser()
+
+    // verify if the provider id doesn't used from another user
+    const existingUser = await this.userService.findUser({
+      providerId: googleUser.id,
+      authProvider: OAuthProviders.GOOGLE,
+      id: Not(userId)
+    })
+
+    if (existingUser)
+      return next(new AppError('حساب Google هذا مرتبط بمستخدم آخر', 400))
+
+    const user = await this.userService.findUserAndUpdate(userId, {
+      providerId: googleUser.id,
+      avatar: googleUser.picture
+    })
+
+    res.status(200).json({
+      status: 'success',
+      data: { user }
+    })
+  })
+
+  unlinkOAuthAccount = catchAsync(async (req, res, next) => {
+    const { provider } = req.params
+    const userId = req.user?.id
+
+    if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
+
+    const user = await this.userService.findUserById({ id: userId })
+
+    if (!user) return next(new AppError('المستخدم غير موجود', 404))
+
+    if ([!!user.password, !!user.providerId].filter(Boolean).length)
+      return next(
+        new AppError(
+          'لا يمكنك فك ربط الحساب الوحيد. يجب أن يكون لديك طريقة أخرى لتسجيل الدخول',
+          400
+        )
+      )
+
+    if (!provider) return next(new AppError('نوع الحساب غير صالح', 400))
+
+    const updatedUser = await this.userService.updateUser(user, {
+      providerId: undefined
+    })
+
+    res.status(200).json({
+      status: 'success',
+      data: { user }
+    })
   })
 
   setUser = catchAsync(async (req, res, next) => {
@@ -161,6 +297,8 @@ export class AuthController {
 
   forgetPassword = catchAsync(async (req, res, next) => {
     try {
+      // don't forget to not allow a user has OAuth provider to update password
+
       const user = await this.userService.findUserByEmailOrUsername(
         req.body.email
       )
@@ -192,6 +330,8 @@ export class AuthController {
   })
 
   resetPassword = catchAsync(async (req, res, next) => {
+    // don't forget to not allow a user has OAuth provider to update password
+
     const { password } = req.body
 
     const hashedToken = this.token.tokenHash(req.params.token)

@@ -15,6 +15,9 @@ router.post('/signup', validateBodyDto(CreateUserDto), authController.singup)
 router.post('/resend-signup-token', authController.resendSignupToken)
 router.patch('/confirm-signup/:token', authController.confirmSignupToken)
 
+router.get('/google/url', authController.getGoogleAuthUrl)
+router.post('/google/callback', authController.handleGoogleCallback)
+
 router.post(
   '/forget-password',
   validateBodyDto(ForgetPasswordDto),
