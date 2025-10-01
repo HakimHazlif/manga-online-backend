@@ -41,12 +41,16 @@ export class UpdateUserDto {
   @IsIn([0, 1])
   @IsInt()
   notify?: number
+
+  @Expose()
+  @IsString()
+  providerId?: string
 }
 
 export class UpdateAuthDto {
   @Expose()
   @IsNumber()
-  isVerified?: number
+  isVerified?: boolean
 
   @Expose()
   @IsString()

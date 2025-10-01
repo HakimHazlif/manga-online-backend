@@ -8,7 +8,7 @@ import {
   Unique,
   UpdateDateColumn
 } from 'typeorm'
-import { Theme, UserStatus } from '../types/user.enum'
+import { OAuthProviders, Theme, UserStatus } from '../types/user.enum'
 import { Chapter } from './chapter.entity'
 import { Manga } from './manga.entity'
 import { Rating } from './rating.entity'
@@ -24,6 +24,17 @@ export class User {
     unsigned: true
   })
   id: number
+
+  @Column('varchar', {
+    name: 'google_id',
+    nullable: true,
+    length: 255,
+    default: null
+  })
+  providerId: string | null
+
+  @Column({ type: 'enum', enum: OAuthProviders, default: null })
+  authProvider: OAuthProviders | null
 
   @Column('varchar', { name: 'username', length: 255 })
   @Unique('users_username_unique', ['username'])

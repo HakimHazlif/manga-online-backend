@@ -9,51 +9,28 @@ import {
   IsString
 } from 'class-validator'
 import { User } from '../../entities/users.entity'
-import { Theme } from '../../types/user.enum'
+import { OAuthProviders, Theme } from '../../types/user.enum'
 
 export class UserResponseDto {
-  @IsNumber()
-  @IsNotEmpty()
   id: number
-
-  @IsNotEmpty()
-  @IsString()
+  providerId: string | null | undefined
+  authProvider: OAuthProviders | null | undefined
   username: string
-
-  @IsNotEmpty()
-  @IsEmail()
   email: string
-
-  @IsOptional()
   bio: string | null
-
-  @IsOptional()
   avatar: string | null
-
-  @IsEnum(Theme)
   theme: Theme
-
-  @IsBoolean()
   notify: boolean
-
-  @IsNumber()
   roleId: number
-
-  @IsDateString()
   createdAt: Date
-
-  @IsDateString()
   updatedAt: Date
-
-  @IsDateString()
   lastLogin: Date
-
-  @IsString()
-  @IsOptional()
   password: string | null | undefined
 
   constructor(user: User, addPassword: boolean = false) {
     this.id = user.id
+    this.providerId = user.providerId ? user.providerId : undefined
+    this.authProvider = user.authProvider ? user.authProvider : undefined
     this.username = user.username
     this.email = user.email
     this.bio = user.bio

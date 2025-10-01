@@ -6,6 +6,7 @@ import {
   Length,
   MinLength
 } from 'class-validator'
+import { OAuthProviders } from '../../types/user.enum'
 
 export class CreateUserDto {
   @Expose()
@@ -24,4 +25,13 @@ export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
   password: string
+}
+
+export interface CreateUserViaOAuthDto {
+  username: string
+  email: string
+  providerId: string
+  avatar: string
+  authProvider: OAuthProviders
+  isVerified: boolean
 }
