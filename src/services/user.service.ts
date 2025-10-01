@@ -132,6 +132,15 @@ export class UserService {
     return new UserResponseDto(user)
   }
 
+  async findUserAndUpdate(
+    id: number,
+    updateUserDto: UpdateUserDto
+  ): Promise<UserResponseDto> {
+    const user = await this.findUser({ id })
+
+    return this.updateUser(user, updateUserDto)
+  }
+
   async updateUser(
     user: UserResponseDto,
     updateUserDto: UpdateUserDto

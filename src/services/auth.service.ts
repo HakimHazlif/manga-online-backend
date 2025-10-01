@@ -7,6 +7,7 @@ import AppDataSource from '../config/db'
 import { UserStatus } from '../types/user.enum'
 import { UpdateAuthDto } from '../dtos/user/update-user.dto'
 import AppError from '../utils/appError.class'
+import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)
@@ -15,6 +16,26 @@ export class AuthService {
     private readonly userService: UserService,
     private readonly password: Password
   ) {}
+
+  async createUserViaOAuth(
+    createUserDto: CreateUserViaOAuthDto
+  ): Promise<UserResponseDto> {
+    const existingUser = await this.userRepository.findOne({
+      where: [
+        { authProvider: createUserDto.authProvider },
+        { providerId: createUserDto.providerId }
+      ]
+    })
+
+    if (existingUser) {
+      throw new AppError('المستخدم بالفعل موجود', 400)
+    }
+
+    const user = this.userRepository.create(createUserDto)
+    const savedUser = await this.userRepository.save(user)
+
+    return new UserResponseDto(savedUser)
+  }
 
   async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
     const where = {
@@ -69,7 +90,7 @@ export class AuthService {
 
     if (!isPasswordCorrect) return null
 
-    return await this.updateAuth(user, {
+    return await this.updateAuth(new UserResponseDto(user), {
       updatedAt: user.updatedAt, // pervious date
       lastLogin: new Date(Date.now())
     })
