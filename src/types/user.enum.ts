@@ -8,3 +8,8 @@ export enum UserStatus {
   unactive = 'inactive',
   banned = 'banned'
 }
+
+export enum OAuthProviders {
+  GOOGLE = 'google',
+  X = 'x'
+}
