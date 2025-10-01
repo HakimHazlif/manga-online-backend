@@ -25,9 +25,9 @@ export class GoogleOAuthProvider {
           }
         }
       )
-
       this.accessToken = res.data.access_token
       this.idToken = res.data.id_token
+      return
     } catch (error) {
       console.error('Failed to fetch Google OAuth Tokens')
       throw new AppError('فشل في الحصول على Google tokens', 401)

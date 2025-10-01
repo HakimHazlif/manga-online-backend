@@ -124,6 +124,16 @@ export class UserService {
     return new UserResponseDto(user)
   }
 
+  async findOAuthUser(
+    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+  ): Promise<UserResponseDto | null> {
+    const user = await this.userRepository.findOne({ where })
+
+    if (!user) return null
+
+    return new UserResponseDto(user)
+  }
+
   async findUser(
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<UserResponseDto> {

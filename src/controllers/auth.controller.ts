@@ -161,20 +161,20 @@ export class AuthController {
     if (!googleUser.verified_email)
       return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
 
-    let user = await this.userService.findUser([
+    let user = await this.userService.findOAuthUser([
       { email: googleUser.email },
       { providerId: googleUser.id, authProvider: OAuthProviders.GOOGLE }
     ])
 
     if (user) {
       if (!user.providerId && user.authProvider === OAuthProviders.GOOGLE) {
-        await this.userService.updateUser(user, {
+        user = await this.userService.updateUser(user, {
           providerId: googleUser.id,
           avatar: googleUser.picture
         })
       }
     } else {
-      this.authService.createUserViaOAuth({
+      user = await this.authService.createUserViaOAuth({
         username: googleUser.name,
         email: googleUser.email,
         providerId: googleUser.id,
@@ -184,7 +184,7 @@ export class AuthController {
       })
     }
 
-    this.sendTokenViaEmail(req, res, user)
+    this.createSendToken(user, 200, res)
   })
 
   linkGoogleAccount = catchAsync(async (req, res, next) => {
@@ -319,7 +319,6 @@ export class AuthController {
         'The Token is sended. Please Check your email'
       ).send()
     } catch (error) {
-      console.log(error)
       return next(
         new AppError(
           'Something happened during send token to email. Please retry again',
