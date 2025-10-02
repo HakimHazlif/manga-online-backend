@@ -156,11 +156,13 @@ export class UserService {
     updateUserDto: UpdateUserDto
   ): Promise<UserResponseDto> {
     for (let key in updateUserDto) {
-      if (key === undefined) delete updateUserDto[key]
+      if (updateUserDto[key as keyof UpdateUserDto] === undefined)
+        delete updateUserDto[key as keyof UpdateUserDto]
     }
 
     Object.assign(user, updateUserDto)
     const updatedUser = await this.userRepository.save(user)
+
     return new UserResponseDto(updatedUser)
   }
 
