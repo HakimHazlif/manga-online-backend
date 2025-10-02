@@ -15,7 +15,11 @@ import {
   SendConfirmSignup,
   SendPasswordReset
 } from '../utils/sendTemplate.class'
-import { AcceptedResponse, OkResponse } from '../utils/successfulResponse.class'
+import {
+  AcceptedResponse,
+  OkResponse,
+  ResponseWithToken
+} from '../utils/successfulResponse.class'
 import crypto from 'crypto'
 import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
 import { OAuthProviders } from '../types/user.enum'
@@ -213,10 +217,7 @@ export class AuthController {
       avatar: googleUser.picture
     })
 
-    res.status(200).json({
-      status: 'success',
-      data: { user }
-    })
+    new OkResponse(res, user).send()
   })
 
   unlinkOAuthAccount = catchAsync(async (req, res, next) => {
@@ -243,10 +244,7 @@ export class AuthController {
       providerId: undefined
     })
 
-    res.status(200).json({
-      status: 'success',
-      data: { user }
-    })
+    new OkResponse(res, updatedUser).send()
   })
 
   setUser = catchAsync(async (req, res, next) => {
@@ -278,12 +276,7 @@ export class AuthController {
       maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
     })
 
-    res.status(200).json({
-      status: 'success',
-      data: {
-        user
-      }
-    })
+    new OkResponse(res, user).send()
   }
 
   logout = (req: RequestHttp, res: Response) => {
@@ -398,14 +391,13 @@ export class AuthController {
       refreshToken
     })
 
-    res.status(codeStatus).json({
-      status: 'success',
-      accessToken:
-        configController.nodeEnv === 'production' ? undefined : accessToken,
-      data: {
-        user: updatedUser
-      }
-    })
+    new ResponseWithToken(
+      res,
+      codeStatus,
+      updatedUser,
+      accessToken,
+      refreshToken
+    )
   }
 
   authProtect = catchAsync(async (req, res, next) => {

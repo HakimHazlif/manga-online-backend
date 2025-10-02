@@ -74,10 +74,7 @@ export class UserController {
 
     const user = await this.userService.findUserById({ id: Number(userId) })
 
-    res.status(200).json({
-      status: 'success',
-      data: user
-    })
+    new OkResponse(res, user).send()
   })
 
   updateOwnAccount = catchAsync(async (req, res, next) => {
@@ -90,10 +87,7 @@ export class UserController {
 
     const updatedUser = await this.userService.updateUser(user, data)
 
-    res.status(200).json({
-      status: 'success',
-      data: updatedUser
-    })
+    new OkResponse(res, updatedUser).send()
   })
 
   deleteOwnAccount = catchAsync(async (req, res, next) => {
