@@ -43,6 +43,7 @@ export class UpdateUserDto {
   notify?: number
 
   @Expose()
+  @IsOptional()
   @IsString()
   providerId?: string
 }
