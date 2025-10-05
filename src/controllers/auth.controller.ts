@@ -397,7 +397,7 @@ export class AuthController {
       updatedUser,
       accessToken,
       refreshToken
-    )
+    ).send()
   }
 
   authProtect = catchAsync(async (req, res, next) => {

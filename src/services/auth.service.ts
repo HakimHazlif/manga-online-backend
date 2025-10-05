@@ -27,11 +27,13 @@ export class AuthService {
       ]
     })
 
+    let user
     if (existingUser) {
-      throw new AppError('المستخدم موجود بالفعل', 400)
+      user = existingUser
+    } else {
+      user = this.userRepository.create(createUserDto)
     }
 
-    const user = this.userRepository.create(createUserDto)
     const savedUser = await this.userRepository.save(user)
 
     return new UserResponseDto(savedUser)
