@@ -5,7 +5,6 @@ import AppError from './appError.class'
 
 export class XOAuthProvider implements OAuthProvider {
   private accessToken: string | null = null
-  private idToken: string | null = null
 
   public async getOAuthTokens(code: string, code_verifier: string) {
     const basicAuth = Buffer.from(
@@ -14,7 +13,7 @@ export class XOAuthProvider implements OAuthProvider {
 
     const values = {
       code,
-      grand_type: 'authorization_code',
+      grant_type: 'authorization_code',
       client_id: configController.xClientId,
       redirect_uri: configController.xSecret,
       code_verifier
@@ -31,6 +30,8 @@ export class XOAuthProvider implements OAuthProvider {
           }
         }
       )
+      console.log(res)
+
       this.accessToken = res.data.access_token
       return
     } catch (error) {

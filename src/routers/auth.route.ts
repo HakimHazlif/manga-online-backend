@@ -19,7 +19,7 @@ router.get('/google/url', authController.getGoogleAuthUrl)
 router.post('/google/callback', authController.handleGoogleCallback)
 router.post('/link/google', authController.linkGoogleAccount)
 
-router.get('/x/url', authController.getGoogleAuthUrl)
+router.get('/x/url', authController.getXAuthUrl)
 router.post('/x/callback', authController.handleXCallback)
 router.post('/link/x', authController.linkXAccount)
 

@@ -193,25 +193,26 @@ export class AuthController {
   })
 
   getXAuthUrl = catchAsync(async (req, res, next) => {
-    const state = Buffer.from(
-      JSON.stringify({
-        provider: 'x',
-        Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex')
-      })
-    ).toString('base64')
+    // const state = Buffer.from(
+    //   JSON.stringify({
+    //     provider: 'x',
+    //     Timestamp: Date.now(),
+    //     random: crypto.randomBytes(16).toString('hex')
+    //   })
+    // ).toString('base64')
 
-    const codeVerifier = crypto.randomBytes(32).toString('base64url')
+    const code_verifier = crypto.randomBytes(32).toString('base64url')
     const code_challenge = crypto
       .createHash('sha256')
-      .update(codeVerifier)
+      .update(code_verifier)
       .digest('base64url')
 
     const stateWithVerifier = Buffer.from(
       JSON.stringify({
         provider: 'x',
         Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex')
+        random: crypto.randomBytes(16).toString('hex'),
+        code_verifier
       })
     ).toString('base64')
 
@@ -237,6 +238,7 @@ export class AuthController {
   handleXCallback = catchAsync(async (req, res, next) => {
     const { code, state } = req.body
 
+    console.log({ code, state })
     if (!code) return next(new AppError('كود المصادقة مفقود', 400))
 
     let stateData
@@ -246,6 +248,7 @@ export class AuthController {
       return next(new AppError('State غير صالح', 400))
     }
 
+    console.log(stateData)
     const codeVerifier = stateData.code_verifier
     if (!codeVerifier) return next(new AppError('Code verifier مفقود', 400))
 
