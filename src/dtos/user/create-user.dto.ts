@@ -29,7 +29,7 @@ export class CreateUserDto {
 
 export interface CreateUserViaOAuthDto {
   username: string
-  email: string
+  email?: string
   providerId: string
   avatar: string
   authProvider: OAuthProviders

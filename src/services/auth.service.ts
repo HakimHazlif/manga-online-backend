@@ -20,21 +20,9 @@ export class AuthService {
   async createUserViaOAuth(
     createUserDto: CreateUserViaOAuthDto
   ): Promise<UserResponseDto> {
-    const existingUser = await this.userRepository.findOne({
-      where: [
-        { authProvider: createUserDto.authProvider },
-        { providerId: createUserDto.providerId }
-      ]
-    })
+    const user = this.userRepository.create(createUserDto)
 
-    let user
-    if (existingUser) {
-      user = existingUser
-    } else {
-      user = this.userRepository.create(createUserDto)
-    }
-
-    const savedUser = await this.userRepository.save(user)
+    const savedUser = (await this.userRepository.save(user)) as unknown as User
 
     return new UserResponseDto(savedUser)
   }

@@ -18,7 +18,12 @@ router.patch('/confirm-signup/:token', authController.confirmSignupToken)
 router.get('/google/url', authController.getGoogleAuthUrl)
 router.post('/google/callback', authController.handleGoogleCallback)
 router.post('/link/google', authController.linkGoogleAccount)
-router.delete('/unlink/google', authController.unlinkOAuthAccount)
+
+router.get('/x/url', authController.getGoogleAuthUrl)
+router.post('/x/callback', authController.handleXCallback)
+router.post('/link/x', authController.linkXAccount)
+
+router.delete('/unlink/:provider', authController.unlinkOAuthAccount)
 
 router.post(
   '/forget-password',

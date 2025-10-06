@@ -24,6 +24,7 @@ import crypto from 'crypto'
 import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
 import { OAuthProviders } from '../types/user.enum'
 import { Not } from 'typeorm'
+import { XOAuthProvider } from '../utils/xOAuth.class'
 
 export class AuthController {
   constructor(
@@ -159,8 +160,8 @@ export class AuthController {
 
     const googleOAuth = new GoogleOAuthProvider()
 
-    await googleOAuth.getGoogleOAuthTokens(code)
-    const googleUser = await googleOAuth.getGoogleUser()
+    await googleOAuth.getOAuthTokens(code)
+    const googleUser = await googleOAuth.getUser()
 
     if (!googleUser.verified_email)
       return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
@@ -191,6 +192,96 @@ export class AuthController {
     this.createSendToken(user, 200, res)
   })
 
+  getXAuthUrl = catchAsync(async (req, res, next) => {
+    const state = Buffer.from(
+      JSON.stringify({
+        provider: 'x',
+        Timestamp: Date.now(),
+        random: crypto.randomBytes(16).toString('hex')
+      })
+    ).toString('base64')
+
+    const codeVerifier = crypto.randomBytes(32).toString('base64url')
+    const code_challenge = crypto
+      .createHash('sha256')
+      .update(codeVerifier)
+      .digest('base64url')
+
+    const stateWithVerifier = Buffer.from(
+      JSON.stringify({
+        provider: 'x',
+        Timestamp: Date.now(),
+        random: crypto.randomBytes(16).toString('hex')
+      })
+    ).toString('base64')
+
+    const options = {
+      redirect_uri: configController.xRedirectUri,
+      client_id: configController.xClientId,
+      response_type: 'code',
+      scope: 'tweet.read users.read follows.read follows.write',
+      state: stateWithVerifier,
+      code_challenge,
+      code_challenge_method: 'S256'
+    }
+
+    const qs = new URLSearchParams(options as Record<string, string>)
+    const url = `https://x.com/i/oauth2/authorize?${qs.toString()}`
+
+    res.status(200).json({
+      status: 'seccuss',
+      url
+    })
+  })
+
+  handleXCallback = catchAsync(async (req, res, next) => {
+    const { code, state } = req.body
+
+    if (!code) return next(new AppError('كود المصادقة مفقود', 400))
+
+    let stateData
+    try {
+      stateData = JSON.parse(Buffer.from(state, 'base64').toString())
+    } catch (e) {
+      return next(new AppError('State غير صالح', 400))
+    }
+
+    const codeVerifier = stateData.code_verifier
+    if (!codeVerifier) return next(new AppError('Code verifier مفقود', 400))
+
+    const xOAuth = new XOAuthProvider()
+
+    await xOAuth.getOAuthTokens(code, codeVerifier)
+    const xUser = await xOAuth.getUser()
+
+    if (!xUser.email)
+      return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
+
+    let user = await this.userService.findOAuthUser([
+      { username: xUser.username },
+      { providerId: xUser.id, authProvider: OAuthProviders.X }
+    ])
+
+    if (user) {
+      if (!user.providerId && user.authProvider === OAuthProviders.X) {
+        user = await this.userService.updateUser(user, {
+          providerId: xUser.id,
+          avatar: xUser.profile_image_url
+        })
+      }
+    } else {
+      user = await this.authService.createUserViaOAuth({
+        username: xUser.username,
+        providerId: xUser.id,
+        avatar: xUser.profile_image_url,
+        authProvider: OAuthProviders.X,
+        isVerified: true
+      })
+    }
+
+    this.createSendToken(user, 200, res)
+  })
+
   linkGoogleAccount = catchAsync(async (req, res, next) => {
     const { code } = req.body
     const userId = req.user?.id
@@ -199,8 +290,8 @@ export class AuthController {
 
     const googleOAuth = new GoogleOAuthProvider()
 
-    await googleOAuth.getGoogleOAuthTokens(code)
-    const googleUser = await googleOAuth.getGoogleUser()
+    await googleOAuth.getOAuthTokens(code)
+    const googleUser = await googleOAuth.getUser()
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
@@ -220,13 +311,41 @@ export class AuthController {
     new OkResponse(res, user).send()
   })
 
-  unlinkOAuthAccount = catchAsync(async (req, res, next) => {
-    const { provider } = req.params
+  linkXAccount = catchAsync(async (req, res, next) => {
+    const { code, state } = req.body
     const userId = req.user?.id
 
     if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
 
-    const user = await this.userService.findUserById({ id: userId })
+    const stateData = JSON.parse(Buffer.from(state, 'base64').toString())
+    const codeVerifier = stateData.code_verifier
+
+    const xOAuth = new XOAuthProvider()
+
+    await xOAuth.getOAuthTokens(code, codeVerifier)
+    const xUser = await xOAuth.getUser()
+
+    // verify if the provider id doesn't used from another user
+    const existingUser = await this.userService.findUser({
+      providerId: xUser.id,
+      authProvider: OAuthProviders.X,
+      id: Not(userId)
+    })
+
+    if (existingUser)
+      return next(new AppError('حساب Google هذا مرتبط بمستخدم آخر', 400))
+
+    const user = await this.userService.findUserAndUpdate(userId, {
+      providerId: xUser.id,
+      avatar: xUser.profile_image_url
+    })
+
+    new OkResponse(res, user).send()
+  })
+
+  unlinkOAuthAccount = catchAsync(async (req, res, next) => {
+    const { provider } = req.params
+    const user = req.user
 
     if (!user) return next(new AppError('المستخدم غير موجود', 404))
 
