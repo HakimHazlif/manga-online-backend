@@ -1,12 +1,13 @@
-import axios from 'axios'
+import axios, { AxiosResponse } from 'axios'
 import { configController } from '../config/instances'
 import AppError from './appError.class'
+import { OAuthProvider } from '../types/oauth'
 
-export class GoogleOAuthProvider {
-  private accessToken: string | null = null
-  private idToken: string | null = null
+export class GoogleOAuthProvider implements OAuthProvider {
+  accessToken: string | null = null
+  idToken: string | null = null
 
-  public async getGoogleOAuthTokens(code: string) {
+  public async getOAuthTokens(code: string) {
     const values = {
       code,
       client_id: configController.googleClientId,
@@ -34,7 +35,7 @@ export class GoogleOAuthProvider {
     }
   }
 
-  public async getGoogleUser() {
+  public async getUser() {
     if (!this.accessToken && !this.idToken)
       throw new AppError('يجب جلب tokens أولا', 401)
 
