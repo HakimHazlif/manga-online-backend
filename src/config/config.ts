@@ -19,9 +19,13 @@ export class Config {
   )
 
   public readonly googleClientId: string = process.env.GOOGLE_CLIENT_ID || ''
-  public readonly googleSecret: string = process.env.GOOGLE_SECRET || ''
+  public readonly googleSecret: string = process.env.GOOGLE_CLIENT_SECRET || ''
   public readonly googleRedirectUri: string =
     process.env.GOOGLE_REDIRECT_URI || ''
+
+  public readonly xClientId: string = process.env.X_CLIENT_ID || ''
+  public readonly xSecret: string = process.env.X_CLIENT_SECRET || ''
+  public readonly xRedirectUri: string = process.env.X_REDIRECT_URI || ''
 
   static getInstance(): Config {
     if (!this.instance) {
