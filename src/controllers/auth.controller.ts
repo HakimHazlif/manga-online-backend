@@ -238,7 +238,6 @@ export class AuthController {
   handleXCallback = catchAsync(async (req, res, next) => {
     const { code, state } = req.body
 
-    console.log({ code, state })
     if (!code) return next(new AppError('كود المصادقة مفقود', 400))
 
     let stateData
@@ -248,7 +247,6 @@ export class AuthController {
       return next(new AppError('State غير صالح', 400))
     }
 
-    console.log(stateData)
     const codeVerifier = stateData.code_verifier
     if (!codeVerifier) return next(new AppError('Code verifier مفقود', 400))
 
@@ -257,8 +255,8 @@ export class AuthController {
     await xOAuth.getOAuthTokens(code, codeVerifier)
     const xUser = await xOAuth.getUser()
 
-    if (!xUser.email)
-      return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
+    if (!xUser.username)
+      return next(new AppError('اسم المستخدم غير موثق في X', 403))
 
     let user = await this.userService.findOAuthUser([
       { username: xUser.username },

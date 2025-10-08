@@ -1,4 +1,5 @@
 import {
+  Check,
   Column,
   CreateDateColumn,
   Entity,
@@ -17,6 +18,10 @@ import { Reaction } from './reaction.entity'
 import { Post } from './post.entity'
 
 @Entity('users', { schema: 'manga_online' })
+@Check(
+  'chk_email_nullable',
+  "(email IS NOT NULL) OR (provider_id IS NOT NULL AND auth_provider = 'x')"
+)
 export class User {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -40,7 +45,7 @@ export class User {
   @Unique('users_username_unique', ['username'])
   username: string
 
-  @Column('varchar', { name: 'email', length: 255 })
+  @Column('varchar', { name: 'email', length: 255, nullable: true })
   @Unique('users_email_unique', ['username'])
   email: string
 
