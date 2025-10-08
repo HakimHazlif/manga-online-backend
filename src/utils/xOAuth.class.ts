@@ -15,7 +15,7 @@ export class XOAuthProvider implements OAuthProvider {
       code,
       grant_type: 'authorization_code',
       client_id: configController.xClientId,
-      redirect_uri: configController.xSecret,
+      redirect_uri: configController.xRedirectUri,
       code_verifier
     }
 
@@ -30,7 +30,6 @@ export class XOAuthProvider implements OAuthProvider {
           }
         }
       )
-      console.log(res)
 
       this.accessToken = res.data.access_token
       return
@@ -54,7 +53,7 @@ export class XOAuthProvider implements OAuthProvider {
         }
       })
 
-      return res.data
+      return res.data.data
     } catch (error) {
       console.error('Failed to fetch X user')
       throw new AppError('فشل في الحصول على بيانات المستخدم من X', 401)
