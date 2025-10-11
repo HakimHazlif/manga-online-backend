@@ -1,3 +1,4 @@
+import fs from 'fs/promises'
 import { UserService } from '../services/user.service'
 import catchAsync from '../utils/catchAsync'
 import { FindUserParams } from '../dtos/user/find-user.params'
@@ -8,6 +9,7 @@ import {
   OkResponse,
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
+import path from 'path'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -77,13 +79,26 @@ export class UserController {
     new OkResponse(res, user).send()
   })
 
-  updateOwnAccount = catchAsync(async (req, res, next) => {
+  updateOwnProfile = catchAsync(async (req, res, next) => {
     const userId = req.user?.id
     const data = req.body
 
     const user = await this.userService.findUserById({ id: Number(userId) })
 
     if (!user) return next(new AppError('Cannot find this account', 404))
+
+    if (req.file && user.avatar) {
+      try {
+        const oldPath = path.join(
+          process.cwd(),
+          'public',
+          user.avatar.replace(/^\//, '')
+        )
+        await fs.unlink(oldPath)
+      } catch (error) {
+        console.error('Failed to delete old avatar', error)
+      }
+    }
 
     const updatedUser = await this.userService.updateUser(user, data)
 

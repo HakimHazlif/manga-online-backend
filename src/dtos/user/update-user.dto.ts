@@ -1,10 +1,8 @@
 import {
   IsDateString,
-  IsEmail,
   IsEnum,
   IsIn,
   IsInt,
-  IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
@@ -14,11 +12,11 @@ import { Theme } from '../../types/user.enum'
 import { Expose } from 'class-transformer'
 
 export class UpdateUserDto {
-  @Expose()
-  @IsOptional()
-  @Length(4, 150)
-  @IsString()
-  username?: string
+  // @Expose()
+  // @IsOptional()
+  // @Length(4, 150)
+  // @IsString()
+  // username?: string
 
   @Expose()
   @IsOptional()
