@@ -34,11 +34,13 @@
     "html-to-text": "^9.0.5",
     "jsdom": "^26.1.0",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
     "mysql2": "^3.15.0",
     "nodemailer": "^7.0.5",
     "pug": "^3.0.3",
     "redis": "^4.7.1",
     "reflect-metadata": "^0.2.2",
+    "sharp": "^0.34.4",
     "typeorm": "^0.3.25"
   },
   "devDependencies": {
@@ -52,6 +54,7 @@
     "@types/html-to-text": "^9.0.4",
     "@types/jsdom": "^21.1.7",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.0.0",
     "@types/node": "^24.1.0",
     "@types/nodemailer": "^6.4.17",
     "@types/pug": "^2.0.10",

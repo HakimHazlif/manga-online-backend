@@ -5,4 +5,5 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 export default interface RequestHttp extends Request {
   user?: UserResponseDto
   sanitizedBody?: RequestBody
+  file?: Express.Multer.File
 }
