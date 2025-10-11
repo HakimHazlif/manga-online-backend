@@ -13,6 +13,9 @@ import {
   setUserFilter
 } from '../middlewares/query.middleware'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
+import { Avatar } from '../utils/Avatar.class'
+
+const avatar = new Avatar()
 
 const router = express.Router()
 
@@ -22,8 +25,10 @@ router.use(authController.authProtect)
 router.get('/my-account', userController.findOwnAccount)
 router.patch(
   '/my-account/update',
+  avatar.uploadUserAvatar,
+  avatar.resizeUserAvatar,
   validateBodyDto(UpdateUserDto),
-  userController.updateOwnAccount
+  userController.updateOwnProfile
 )
 router.delete('/my-account/delete', userController.deleteOwnAccount)
 
