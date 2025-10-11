@@ -21,6 +21,7 @@ import { JSDOM } from 'jsdom'
 import hpp from 'hpp'
 import compression from 'compression'
 import helmet from 'helmet'
+import path from 'path'
 
 const app = express()
 
@@ -48,8 +49,8 @@ app.use(helmet())
 
 // app.use('/api', limiter) // use limiter only if /api
 
-app.use(express.json({ limit: '10kb' }))
-app.use(express.urlencoded({ extended: true, limit: '10kb' }))
+app.use(express.json({ limit: '10mb' }))
+app.use(express.urlencoded({ extended: true, limit: '10mb' }))
 
 app.use(cookieParser())
 
@@ -76,6 +77,9 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 app.use(hpp())
 
 app.use(compression())
+
+const publicPath = path.join(process.cwd(), 'public')
+app.use(express.static(publicPath))
 
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)

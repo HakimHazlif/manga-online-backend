@@ -5,4 +5,5 @@ dist/
 *.log
 
 database/
+public/
 src/generated/prisma/
