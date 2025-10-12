@@ -3,6 +3,7 @@ import {
   IsEnum,
   IsIn,
   IsInt,
+  IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
@@ -35,14 +36,24 @@ export class UpdateProfileDto {
   notify?: number
 }
 
-export class UpdateAccountDto {
+export class UpdateUsernameDto {
   @Expose()
-  @IsOptional()
+  @IsNotEmpty()
   @Length(4, 150)
   @IsString()
-  username?: string
+  username: string
+
+  @Expose()
+  @IsNotEmpty()
+  @IsString()
+  currentPassword: string
 }
 
-type Combine = UpdateAccountDto & UpdateProfileDto & { providerId?: string }
-
-export class UpdateUserDto implements Combine {}
+export class UpdateUserDto {
+  username?: string
+  providerId?: string
+  bio?: string
+  avatar?: string
+  theme?: Theme
+  notify?: number
+}

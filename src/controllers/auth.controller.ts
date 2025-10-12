@@ -446,8 +446,30 @@ export class AuthController {
   })
 
   updatePassword = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
+    const { newPassword } = req.body
+
+    const updatedUser = await this.authService.updatePassword(user, newPassword)
+
+    await this.createSendToken(updatedUser, 200, res)
+  })
+
+  updateUsername = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
+    const { username } = req.body
+
+    const existingUser = await this.userService.findPotentialUser({ username })
+
+    if (existingUser) return next(new AppError('هذا الاسم محجوز مسبقا', 400))
+
+    const updatedUser = await this.userService.updateUser(user, { username })
+
+    await this.createSendToken(updatedUser, 200, res)
+  })
+
+  verifyPassword = catchAsync(async (req, res, next) => {
     const id = req.user?.id
-    const { currentPassword, newPassword } = req.body
+    const { currentPassword } = req.body
 
     const user = id
       ? await this.userService.findUserById({ id, addPassword: true })
@@ -458,17 +480,15 @@ export class AuthController {
         new AppError('جلستك منتهية الصلاحية. رجاء سجل الدخول مرة أخرى', 404)
       )
 
-    const correctPassword = this.password.correctPassword(
+    const isPasswordCorrect = await this.password.correctPassword(
       currentPassword,
       user.password
     )
-
-    if (!correctPassword)
+    if (!isPasswordCorrect)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
-    const updatedUser = await this.authService.updatePassword(user, newPassword)
-
-    await this.createSendToken(updatedUser, 200, res)
+    req.user = user
+    next()
   })
 
   private async createSendToken(

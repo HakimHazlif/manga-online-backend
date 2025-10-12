@@ -5,6 +5,7 @@ import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { ForgetPasswordDto } from '../dtos/user/forget-password.dto'
 import { ResetPasswordDto } from '../dtos/user/reset-password.dto'
 import { UpdatePasswordDto } from '../dtos/user/update-password.dto'
+import { UpdateUsernameDto } from '../dtos/user/update-user.dto'
 
 const router = express.Router()
 
@@ -42,7 +43,14 @@ router.get('/set-user', authController.setUser)
 router.patch(
   '/update-password',
   validateBodyDto(UpdatePasswordDto),
+  authController.verifyPassword,
   authController.updatePassword
+)
+router.patch(
+  '/update-username',
+  validateBodyDto(UpdateUsernameDto),
+  authController.verifyPassword,
+  authController.updateUsername
 )
 
 export default router
