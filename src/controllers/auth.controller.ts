@@ -367,6 +367,15 @@ export class AuthController {
     new OkResponse(res, updatedUser).send()
   })
 
+  logout = (req: RequestHttp, res: Response) => {
+    res.cookie('refreshToken', 'loggedout', {
+      expires: new Date(Date.now() + 10 + 1000),
+      httpOnly: true
+    })
+
+    new OkResponse(res, undefined, 'Logout is succeeded').send()
+  }
+
   setUser = catchAsync(async (req, res, next) => {
     const { refreshToken } = req.cookies
 
@@ -385,28 +394,6 @@ export class AuthController {
 
     await this.refreshAccessToken(user, res)
   })
-
-  private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
-    const accessToken = user && this.token.signToken(user, false)
-
-    res.cookie('accessToken', accessToken, {
-      httpOnly: true,
-      secure: configController.nodeEnv === 'production',
-      // sameSite: 'strict',
-      maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
-    })
-
-    new OkResponse(res, user).send()
-  }
-
-  logout = (req: RequestHttp, res: Response) => {
-    res.cookie('refreshToken', 'loggedout', {
-      expires: new Date(Date.now() + 10 + 1000),
-      httpOnly: true
-    })
-
-    new OkResponse(res, undefined, 'Logout is succeeded').send()
-  }
 
   forgetPassword = catchAsync(async (req, res, next) => {
     try {
@@ -520,6 +507,33 @@ export class AuthController {
     ).send()
   }
 
+  private sendTokenViaEmail = async (
+    req: RequestHttp,
+    res: Response,
+    user: UserResponseDto
+  ) => {
+    const token = this.token.signToken(user, false)
+    // const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
+    const url = `${req.protocol}://localhost:3000/email-verification/${token}`
+
+    await new SendConfirmSignup(emailController, user, url).send()
+
+    new AcceptedResponse(res, 'Check your email to confirm your account').send()
+  }
+
+  private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
+    const accessToken = user && this.token.signToken(user, false)
+
+    res.cookie('accessToken', accessToken, {
+      httpOnly: true,
+      secure: configController.nodeEnv === 'production',
+      // sameSite: 'strict',
+      maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
+    })
+
+    new OkResponse(res, user).send()
+  }
+
   authProtect = catchAsync(async (req, res, next) => {
     let token
 
@@ -556,18 +570,4 @@ export class AuthController {
     req.user = user
     next()
   })
-
-  private sendTokenViaEmail = async (
-    req: RequestHttp,
-    res: Response,
-    user: UserResponseDto
-  ) => {
-    const token = this.token.signToken(user, false)
-    // const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
-    const url = `${req.protocol}://localhost:3000/email-verification/${token}`
-
-    await new SendConfirmSignup(emailController, user, url).send()
-
-    new AcceptedResponse(res, 'Check your email to confirm your account').send()
-  }
 }
