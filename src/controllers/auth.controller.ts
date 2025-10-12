@@ -376,25 +376,6 @@ export class AuthController {
     new OkResponse(res, undefined, 'Logout is succeeded').send()
   }
 
-  setUser = catchAsync(async (req, res, next) => {
-    const { refreshToken } = req.cookies
-
-    if (!refreshToken) return next(new AppError('لا يوجد معرّف مجدد', 401))
-
-    const decoded = (await this.token.verifyToken(refreshToken)) as
-      | JwtPayload
-      | undefined
-
-    if (!decoded) return next(new Error('معرّف غير صالح'))
-
-    const user = await this.authService.verifyRefreshToken(
-      decoded.id,
-      refreshToken
-    )
-
-    await this.refreshAccessToken(user, res)
-  })
-
   forgetPassword = catchAsync(async (req, res, next) => {
     try {
       // don't forget to not allow a user has OAuth provider to update password

@@ -39,7 +39,6 @@ router.patch(
 
 router.use(authController.authProtect)
 
-router.get('/set-user', authController.setUser)
 router.patch(
   '/update-password',
   validateBodyDto(UpdatePasswordDto),
