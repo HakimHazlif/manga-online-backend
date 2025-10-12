@@ -5,7 +5,7 @@ import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { ForgetPasswordDto } from '../dtos/user/forget-password.dto'
 import { ResetPasswordDto } from '../dtos/user/reset-password.dto'
 import { UpdatePasswordDto } from '../dtos/user/update-password.dto'
-import { UpdateUsernameDto } from '../dtos/user/update-user.dto'
+import { UpdateUsernameDto } from '../dtos/user/update-username.dto'
 
 const router = express.Router()
 

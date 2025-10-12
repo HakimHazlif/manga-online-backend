@@ -12,8 +12,8 @@ import {
   setPaginationSortation,
   setUserFilter
 } from '../middlewares/query.middleware'
-import { UpdateProfileDto, UpdateUserDto } from '../dtos/user/update-user.dto'
 import { Avatar } from '../utils/Avatar.class'
+import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
 
 const avatar = new Avatar()
 
