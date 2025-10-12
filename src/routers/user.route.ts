@@ -12,7 +12,7 @@ import {
   setPaginationSortation,
   setUserFilter
 } from '../middlewares/query.middleware'
-import { UpdateUserDto } from '../dtos/user/update-user.dto'
+import { UpdateProfileDto, UpdateUserDto } from '../dtos/user/update-user.dto'
 import { Avatar } from '../utils/Avatar.class'
 
 const avatar = new Avatar()
@@ -27,7 +27,7 @@ router.patch(
   '/my-account/update',
   avatar.uploadUserAvatar,
   avatar.resizeUserAvatar,
-  validateBodyDto(UpdateUserDto),
+  validateBodyDto(UpdateProfileDto),
   userController.updateOwnProfile
 )
 router.delete('/my-account/delete', userController.deleteOwnAccount)

@@ -5,9 +5,9 @@ import { Password } from '../utils/password.class'
 import { User } from '../entities/users.entity'
 import AppDataSource from '../config/db'
 import { UserStatus } from '../types/user.enum'
-import { UpdateAuthDto } from '../dtos/user/update-user.dto'
 import AppError from '../utils/appError.class'
 import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
+import { UpdateAuthDto } from '../dtos/user/update-auth.dto'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)

@@ -11,13 +11,7 @@ import {
 import { Theme } from '../../types/user.enum'
 import { Expose } from 'class-transformer'
 
-export class UpdateUserDto {
-  // @Expose()
-  // @IsOptional()
-  // @Length(4, 150)
-  // @IsString()
-  // username?: string
-
+export class UpdateProfileDto {
   @Expose()
   @IsOptional()
   @Length(5, 2000)
@@ -39,39 +33,16 @@ export class UpdateUserDto {
   @IsIn([0, 1])
   @IsInt()
   notify?: number
+}
 
+export class UpdateAccountDto {
   @Expose()
   @IsOptional()
+  @Length(4, 150)
   @IsString()
-  providerId?: string
+  username?: string
 }
 
-export class UpdateAuthDto {
-  @Expose()
-  @IsNumber()
-  isVerified?: boolean
+type Combine = UpdateAccountDto & UpdateProfileDto & { providerId?: string }
 
-  @Expose()
-  @IsString()
-  refreshToken?: string | null
-
-  @Expose()
-  @IsString()
-  passwordResetToken?: string | null
-
-  @Expose()
-  @IsDateString()
-  passwordResetExpires?: Date | null
-
-  @Expose()
-  @IsDateString()
-  passwordChangedAt?: Date | null
-
-  @Expose()
-  @IsDateString()
-  updatedAt?: Date
-
-  @Expose()
-  @IsDateString()
-  lastLogin?: Date
-}
+export class UpdateUserDto implements Combine {}
