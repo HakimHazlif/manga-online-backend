@@ -3,6 +3,10 @@ import { IsDateString, IsNumber, IsString } from 'class-validator'
 
 export class UpdateAuthDto {
   @Expose()
+  @IsString()
+  email?: string
+
+  @Expose()
   @IsNumber()
   isVerified?: boolean
 

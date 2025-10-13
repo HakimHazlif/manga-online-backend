@@ -13,6 +13,7 @@ import { AuthService } from '../services/auth.service'
 import { configController, emailController } from '../config/instances'
 import {
   SendConfirmSignup,
+  SendConfirmUpdateEmail,
   SendPasswordReset
 } from '../utils/sendTemplate.class'
 import {
@@ -51,23 +52,30 @@ export class AuthController {
     const user = await this.userService.createUser(createUserDto)
 
     // send verified token to email
+    res.locals.process = 'confirm-signup'
     this.sendTokenViaEmail(req, res, user)
   })
 
-  resendSignupToken = catchAsync(async (req, res, next) => {
-    const { email } = req.body
+  resendToken = catchAsync(async (req, res, next) => {
+    const { email, newEmail, process } = req.body
 
-    const user = await this.userService.findUserByEmailOrUsername(email)
+    let user = await this.userService.findUserByEmailOrUsername(email)
 
     if (!user)
       return next(
         new AppError('Not find a user with that email or username', 404)
       )
 
+    if (newEmail && process === 'update-email')
+      user = {
+        ...user,
+        email: newEmail
+      }
+
     this.sendTokenViaEmail(req, res, user)
   })
 
-  confirmSignupToken = catchAsync(async (req, res, next) => {
+  verifySendedToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
 
     // verifies token
@@ -86,6 +94,14 @@ export class AuthController {
 
     // if returns null
     if (!user) return next(new AppError('Not find a user', 404))
+
+    req.user = user
+    res.locals.email = decoded.email
+    next()
+  })
+
+  confirmSignup = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {
@@ -376,6 +392,53 @@ export class AuthController {
     new OkResponse(res, undefined, 'Logout is succeeded').send()
   }
 
+  updateUsername = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
+    const { username } = req.body
+
+    const existingUser = await this.userService.findPotentialUser({ username })
+
+    if (existingUser) return next(new AppError('هذا الاسم موجود بالفعل', 400))
+
+    const updatedUser = await this.userService.updateUser(user, { username })
+
+    await this.createSendToken(updatedUser, 200, res)
+  })
+
+  sendUpdateEmailToken = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
+    const { email } = req.body
+
+    const existingUser = await this.userService.findPotentialUser({ email })
+
+    if (existingUser)
+      return next(new AppError('هذا البريد الالكتروني موجود بالفعل', 400))
+
+    res.locals.process = 'confirm-update-email'
+
+    const userClone = {
+      ...user,
+      email
+    }
+
+    this.sendTokenViaEmail(req, res, userClone)
+  })
+
+  confirmUpdateEamil = catchAsync(async (req, res, next) => {
+    const user = req.user as UserResponseDto
+    const { email } = res.locals
+
+    // update user's acount that email verifaction has succeeded
+    const verifiedUser = await this.authService.updateAuth(user, {
+      email
+    })
+
+    console.log('verifiedUser:', verifiedUser)
+
+    // send cookies and response
+    await this.createSendToken(verifiedUser, 201, res)
+  })
+
   forgetPassword = catchAsync(async (req, res, next) => {
     try {
       // don't forget to not allow a user has OAuth provider to update password
@@ -431,19 +494,6 @@ export class AuthController {
     const { newPassword } = req.body
 
     const updatedUser = await this.authService.updatePassword(user, newPassword)
-
-    await this.createSendToken(updatedUser, 200, res)
-  })
-
-  updateUsername = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
-    const { username } = req.body
-
-    const existingUser = await this.userService.findPotentialUser({ username })
-
-    if (existingUser) return next(new AppError('هذا الاسم محجوز مسبقا', 400))
-
-    const updatedUser = await this.userService.updateUser(user, { username })
 
     await this.createSendToken(updatedUser, 200, res)
   })
@@ -514,12 +564,21 @@ export class AuthController {
     user: UserResponseDto
   ) => {
     const token = this.token.signToken(user, false)
+    const process = res.locals.process
+
     // const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
-    const url = `${req.protocol}://localhost:3000/email-verification/${token}`
+    let url = `${req.protocol}://localhost:3000/email-verification/${token}?process=${process}`
 
-    await new SendConfirmSignup(emailController, user, url).send()
+    if (process === 'confirm-signup')
+      await new SendConfirmSignup(emailController, user, url).send()
+    else if (process === 'confirm-update-email')
+      await new SendConfirmUpdateEmail(emailController, user, url).send()
 
-    new AcceptedResponse(res, 'Check your email to confirm your account').send()
+    new AcceptedResponse(
+      res,
+      { email: user.email },
+      'Check your email to confirm your account'
+    ).send()
   }
 
   private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
