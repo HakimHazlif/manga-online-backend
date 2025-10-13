@@ -55,3 +55,27 @@ export class SendConfirmSignup implements SendTemplate {
     await this.emailInstance.send(html, this.user.email, this.subject)
   }
 }
+
+export class SendConfirmUpdateEmail implements SendTemplate {
+  template = 'confirmUpdateEmail'
+  subject = 'Please confirm your email'
+
+  constructor(
+    private readonly emailInstance: Email,
+    private readonly user: UserResponseDto,
+    private readonly url: string
+  ) {}
+
+  public async send() {
+    const html = pug.renderFile(
+      `${__dirname}/../view/email/${this.template}.pug`,
+      {
+        firstName: this.user.username.split(' ')[0],
+        url: this.url,
+        subject: this.subject
+      }
+    )
+
+    await this.emailInstance.send(html, this.user.email, this.subject)
+  }
+}

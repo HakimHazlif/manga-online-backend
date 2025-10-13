@@ -1,0 +1,17 @@
+extends baseEmail
+
+block content
+  p مرحبا #{firstName},
+  p لقد طلبت تحديث بريدك الإلكتروني المرتبط بحسابك.
+  p رجاءً أكد البريد الإلكتروني الجديد من خلال الضغط على الزر أدناه لإتمام العملية: #{url}
+  table.btn.btn-primary(role='presentation', border='0', cellpadding='0', cellspacing='0')
+    tbody
+      tr
+        td(align='right')
+          table(role='presentation', border='0', cellpadding='0', cellspacing='0')
+            tbody
+              tr
+                td
+                  a(href=`${url}`, target='_blank') أكد بريدك الالكتروني
+  p إن لم تكن من طلب تحديث للبريد الالكتروني، رجاء تجاهل هذه الرسالة
+
