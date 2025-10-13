@@ -6,6 +6,7 @@ import { ForgetPasswordDto } from '../dtos/user/forget-password.dto'
 import { ResetPasswordDto } from '../dtos/user/reset-password.dto'
 import { UpdatePasswordDto } from '../dtos/user/update-password.dto'
 import { UpdateUsernameDto } from '../dtos/user/update-username.dto'
+import { UpdateEmailDto } from '../dtos/user/update-email.dto'
 
 const router = express.Router()
 
@@ -13,8 +14,11 @@ router.post('/login', authController.login)
 router.get('/logout', authController.logout)
 
 router.post('/signup', validateBodyDto(CreateUserDto), authController.singup)
-router.post('/resend-signup-token', authController.resendSignupToken)
-router.patch('/confirm-signup/:token', authController.confirmSignupToken)
+router.patch(
+  '/confirm-signup/:token',
+  authController.verifySendedToken,
+  authController.confirmSignup
+)
 
 router.get('/google/url', authController.getGoogleAuthUrl)
 router.post('/google/callback', authController.handleGoogleCallback)
@@ -51,5 +55,17 @@ router.patch(
   authController.verifyPassword,
   authController.updateUsername
 )
+router.patch(
+  '/update-email',
+  validateBodyDto(UpdateEmailDto),
+  authController.sendUpdateEmailToken
+)
+router.patch(
+  '/confirm-update-email/:token',
+  authController.verifySendedToken,
+  authController.confirmUpdateEamil
+)
+
+router.post('/resend-token', authController.resendToken)
 
 export default router
