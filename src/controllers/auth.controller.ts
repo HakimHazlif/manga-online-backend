@@ -433,8 +433,6 @@ export class AuthController {
       email
     })
 
-    console.log('verifiedUser:', verifiedUser)
-
     // send cookies and response
     await this.createSendToken(verifiedUser, 201, res)
   })
