@@ -1,10 +1,10 @@
 import nodemailer from 'nodemailer'
 import { htmlToText } from 'html-to-text'
 
-export class Email {
+export class Mail {
   private readonly from = `Online Manga <${process.env.EMAIL_FROM}>`
 
-  private static instance: Email
+  private static instance: Mail
   private transporter: nodemailer.Transporter
 
   private constructor() {
@@ -31,12 +31,12 @@ export class Email {
     }
   }
 
-  public static getInstance(): Email {
-    if (!Email.instance) {
-      Email.instance = new Email()
+  public static getInstance(): Mail {
+    if (!Mail.instance) {
+      Mail.instance = new Mail()
     }
 
-    return Email.instance
+    return Mail.instance
   }
 
   public async send(
