@@ -10,12 +10,8 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
-import { configController, emailController } from '../config/instances'
-import {
-  SendConfirmSignup,
-  SendConfirmUpdateEmail,
-  SendPasswordReset
-} from '../utils/sendTemplate.class'
+import { configController } from '../config/instances'
+
 import {
   AcceptedResponse,
   OkResponse,
@@ -26,6 +22,7 @@ import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
 import { OAuthProviders } from '../types/user.enum'
 import { Not } from 'typeorm'
 import { XOAuthProvider } from '../utils/xOAuth.class'
+import { MailProcessor, TemplateNames } from '../utils/sendTemplate.class'
 
 export class AuthController {
   constructor(
@@ -53,7 +50,7 @@ export class AuthController {
 
     // send verified token to email
     res.locals.process = 'confirm-signup'
-    this.sendTokenViaEmail(req, res, user)
+    this.sendTokenViaEmail(res, user)
   })
 
   resendToken = catchAsync(async (req, res, next) => {
@@ -72,7 +69,7 @@ export class AuthController {
         email: newEmail
       }
 
-    this.sendTokenViaEmail(req, res, user)
+    this.sendTokenViaEmail(res, user)
   })
 
   verifySendedToken = catchAsync(async (req, res, next) => {
@@ -421,7 +418,7 @@ export class AuthController {
       email
     }
 
-    this.sendTokenViaEmail(req, res, userClone)
+    this.sendTokenViaEmail(res, userClone)
   })
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
@@ -452,9 +449,8 @@ export class AuthController {
         passwordResetExpires: newToken.passwordResetExpires
       })
 
-      const resetURL = `${req.protocol}://${req.get('host')}/api/v4/users/resetPassword/${newToken.resetToken}`
-
-      await new SendPasswordReset(emailController, user, resetURL).send()
+      const mailProcessor = new MailProcessor(user, this.token)
+      await mailProcessor.sendMail(TemplateNames.passwordReset)
 
       new AcceptedResponse(
         res,
@@ -556,21 +552,15 @@ export class AuthController {
     ).send()
   }
 
-  private sendTokenViaEmail = async (
-    req: RequestHttp,
-    res: Response,
-    user: UserResponseDto
-  ) => {
-    const token = this.token.signToken(user, false)
+  private sendTokenViaEmail = async (res: Response, user: UserResponseDto) => {
     const process = res.locals.process
 
-    // const url = `${req.protocol}://${req.get('host')}/email-verification/${token}`
-    let url = `${req.protocol}://localhost:3000/email-verification/${token}?process=${process}`
+    const mailProcessor = new MailProcessor(user, this.token)
 
     if (process === 'confirm-signup')
-      await new SendConfirmSignup(emailController, user, url).send()
+      await mailProcessor.sendMail(TemplateNames.confirmSignup)
     else if (process === 'confirm-update-email')
-      await new SendConfirmUpdateEmail(emailController, user, url).send()
+      await mailProcessor.sendMail(TemplateNames.confirmUpdateEmail)
 
     new AcceptedResponse(
       res,
