@@ -25,7 +25,7 @@ export class PermissionController extends BaseController<
       !permissions ||
       (Array.isArray(permissions) && permissions.length === 0)
     )
-      return next(new AppError(`No permission for ${role} found`, 404))
+      return next(new AppError(`لم يتم العثور على أي صلاحيات لـ ${role}`, 404))
 
     new OkResponse(res, permissions).send()
   })
@@ -47,12 +47,7 @@ export class PermissionController extends BaseController<
       )
 
       if (!permissionRows) {
-        return next(
-          new AppError(
-            `You don't have a permission to accomplish this action`,
-            403
-          )
-        )
+        return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
       }
 
       next()

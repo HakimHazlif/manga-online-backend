@@ -48,7 +48,9 @@ export abstract class BaseController<
     const result = await this.service.findOneById(Number(id), this.joinedTable)
 
     if (!result)
-      return next(new AppError(`The item with ID ${id} not found`, 404))
+      return next(
+        new AppError(`لم يتم العثور على العنصر المرتبط بـ ID: ${id}`, 404)
+      )
 
     new OkResponse(res, result).send()
   })

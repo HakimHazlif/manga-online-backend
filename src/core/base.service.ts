@@ -149,7 +149,7 @@ export abstract class BaseService<
 
     if (!item)
       throw new AppError(
-        `${this.table.endsWith('s') ? this.table.slice(0, -1) : this.table} not found. Make sure you pass a correct params`,
+        `لم يتم العثور على ${this.table.endsWith('s') ? this.table.slice(0, -1) : this.table}. تأكد من أنك تمرر params صالحة`,
         404
       )
 

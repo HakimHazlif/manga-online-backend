@@ -60,7 +60,10 @@ export class AuthController {
 
     if (!user)
       return next(
-        new AppError('Not find a user with that email or username', 404)
+        new AppError(
+          'لا يتم العثور على مستخدم يطابق هذا الاسم أو البريد الالكتروني',
+          404
+        )
       )
 
     if (newEmail && process === 'update-email')
@@ -81,7 +84,7 @@ export class AuthController {
       String(configController.jwtAccessSecret)
     )) as JwtPayload | undefined
 
-    if (!decoded) return next(new Error('Invalid token'))
+    if (!decoded) return next(new Error('Token غير صالح'))
 
     // returns user if token is correct
     const user = await this.userService.findUserById({
@@ -90,7 +93,7 @@ export class AuthController {
     })
 
     // if returns null
-    if (!user) return next(new AppError('Not find a user', 404))
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     req.user = user
     res.locals.email = decoded.email
@@ -347,7 +350,7 @@ export class AuthController {
     })
 
     if (existingUser)
-      return next(new AppError('حساب Google هذا مرتبط بمستخدم آخر', 400))
+      return next(new AppError('حساب X هذا مرتبط بمستخدم آخر', 400))
 
     const user = await this.userService.findUserAndUpdate(userId, {
       providerId: xUser.id,
@@ -386,7 +389,7 @@ export class AuthController {
       httpOnly: true
     })
 
-    new OkResponse(res, undefined, 'Logout is succeeded').send()
+    new OkResponse(res, undefined, 'تم تسجيل الخروج بنجاح').send()
   }
 
   updateUsername = catchAsync(async (req, res, next) => {
@@ -456,12 +459,12 @@ export class AuthController {
       new AcceptedResponse(
         res,
         { email: user.email },
-        'The Token is sended. Please Check your email'
+        'تم إرسال token مجددا. رجاء تحقق من بريدك الالكتروني'
       ).send()
     } catch (error) {
       return next(
         new AppError(
-          'Something happened during send token to email. Please retry again',
+          'حدث خطأ ما أثناء إرسال token إلى بريدك الالكتروني. رجاء حاول مجددا',
           500
         )
       )
@@ -571,7 +574,7 @@ export class AuthController {
     new AcceptedResponse(
       res,
       { email: user.email },
-      'Check your email to confirm your account'
+      'تحقق من بريدك الالكتروني لتأكيد حسابك'
     ).send()
   }
 
@@ -609,7 +612,7 @@ export class AuthController {
       token
     )) as JwtPayload | undefined
 
-    if (!decoded) return next(new Error('Invalid token'))
+    if (!decoded) return next(new Error('token غير صالح'))
 
     const user = await this.userService.findUserById({ id: decoded.id })
 

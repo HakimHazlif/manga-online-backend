@@ -66,7 +66,9 @@ export class MangaController extends BaseController<
     const manga = await this.service.findOneBy({ slug }, 'status')
 
     if (!manga)
-      return next(new AppError(`The item with slug ${slug} not found`, 404))
+      return next(
+        new AppError(`لم يتم العثور على العنصر المرتبط بـ ${slug}`, 404)
+      )
 
     new OkResponse(res, manga).send()
   })

@@ -52,7 +52,7 @@ const handleInvalidValueTypeDB = (err: HttpError) => {
   )
 
   return new AppError(
-    `قيمة غير صالحة: '${incorrectValue}' غير صالح ل '${column.replace('_', ' ')}'. رجاء أدخل قيمة صالحة`,
+    `قيمة غير صالحة: '${incorrectValue}'غير صالح لـ '${column.replace('_', ' ')}'. رجاء أدخل قيمة صالحة`,
     400
   )
 }

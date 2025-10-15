@@ -19,11 +19,11 @@ export const validRequiredParams = (
 
       if (r.isNumric && isNaN(Number(param)))
         return next(
-          new AppError(`Invalid value: ${r.param} must be a number`, 400)
+          new AppError(`قيمة غير صالحة: يجب أن يكون ${r.param} عددا`, 400)
         )
 
       if (!param)
-        return next(new AppError(`Missing required parameter: ${r.param}`, 400))
+        return next(new AppError(`الـparameter المطلوب مفقود: ${r.param}`, 400))
     })
 
     next()
@@ -33,10 +33,7 @@ export const validateBodyDto = (dtoClass: any) =>
   catchAsync(async (req, res, next) => {
     if (Object.keys(req.body).length === 0)
       return next(
-        new AppError(
-          'Bad request: Your request is empty. Please provide the require fields',
-          400
-        )
+        new AppError('طلب سيء: طلبك فارغ. رجاء قدم الحقول المطلوبة', 400)
       )
 
     const dtoObj = plainToInstance(dtoClass, req.body, {
@@ -46,7 +43,7 @@ export const validateBodyDto = (dtoClass: any) =>
     if (Object.keys(dtoObj).length === 0 && Object.keys(req.body).length > 0)
       return next(
         new AppError(
-          `You are not allowed to update or add some fields: ${Object.keys(req.body).join(', ')}`,
+          `غير مسموح لك بتحديث أو إضافة هذه الحقول: ${Object.keys(req.body).join(', ')}`,
           400
         )
       )

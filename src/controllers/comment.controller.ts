@@ -60,7 +60,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     )
 
     if (!comments)
-      return next(new AppError(`No comments found for the ID ${id}`, 404))
+      return next(new AppError(`ID: ${id} لا وجود لتعليق مرتبط بـ`, 404))
 
     new OkResponseWithMetadata(
       res,
@@ -124,14 +124,15 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const commentStatus = Object.values(CommentStatus)
     if (!commentStatus.includes(status))
       return next(
-        new AppError(`Status must be one of: ${commentStatus.join(', ')}`, 400)
+        new AppError(
+          `الحالة يجب أن تكون واحدة من: ${commentStatus.join(', ')}`,
+          400
+        )
       )
 
     if (!isAdmin)
       // aditional layer of security
-      return next(
-        new AppError(`You don't have a permission for this action`, 403)
-      )
+      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
     const updatedComment = await this.service.updateCommentStatusByAdmin(
       Number(commentId),
@@ -148,9 +149,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     if (!isAdmin)
       // aditional layer of security
-      return next(
-        new AppError(`You don't have a permission for this action`, 403)
-      )
+      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
     await this.service.deleteById(Number(commentId))
 

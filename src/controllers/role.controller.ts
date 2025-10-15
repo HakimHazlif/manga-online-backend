@@ -18,7 +18,7 @@ export class RolesController extends BaseController<Roles, RolesService> {
     if (!roles.includes(role))
       return next(
         new AppError(
-          `Bad request: role must be one of these values (${roles.join(', ')})`,
+          `الدور يجب أن يكون واحدا من القيم (${roles.join(', ')})`,
           400
         )
       )

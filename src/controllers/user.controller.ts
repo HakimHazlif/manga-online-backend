@@ -52,7 +52,7 @@ export class UserController {
 
     const user = await this.userService.findUserById({ id: Number(id) })
 
-    if (!user) return next(new AppError('Cannot find this account', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 
     await this.userService.deleteUser(user)
 
@@ -64,7 +64,7 @@ export class UserController {
 
     const user = await this.userService.findUser({ id: Number(id) })
 
-    if (!user) return next(new AppError('Cannot find this account', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 
     await this.userService.deleteUserFromDatabase(user.id)
 
@@ -85,7 +85,7 @@ export class UserController {
 
     const user = await this.userService.findUserById({ id: Number(userId) })
 
-    if (!user) return next(new AppError('Cannot find this account', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 
     if (req.file && user.avatar) {
       try {
@@ -96,7 +96,7 @@ export class UserController {
         )
         await fs.unlink(oldPath)
       } catch (error) {
-        console.error('Failed to delete old avatar', error)
+        console.error('فشل حذف الـavatar القديم', error)
       }
     }
 
@@ -110,7 +110,7 @@ export class UserController {
 
     const user = await this.userService.findUserById({ id: Number(userId) })
 
-    if (!user) return next(new AppError('Cannot find this account', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 
     await this.userService.deleteUser(user)
 
