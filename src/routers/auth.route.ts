@@ -2,8 +2,8 @@ import express from 'express'
 import { authController } from '../config/instances'
 import { validateBodyDto } from '../middlewares/request.middleware'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { ForgetPasswordDto } from '../dtos/user/forget-password.dto'
-import { ResetPasswordDto } from '../dtos/user/reset-password.dto'
+import { PasswordForgetDto } from '../dtos/user/forget-password.dto'
+import { PasswordResetDto } from '../dtos/user/reset-password.dto'
 import { UpdatePasswordDto } from '../dtos/user/update-password.dto'
 import { UpdateUsernameDto } from '../dtos/user/update-username.dto'
 import { UpdateEmailDto } from '../dtos/user/update-email.dto'
@@ -31,13 +31,13 @@ router.post('/link/x', authController.linkXAccount)
 router.delete('/unlink/:provider', authController.unlinkOAuthAccount)
 
 router.post(
-  '/forget-password',
-  validateBodyDto(ForgetPasswordDto),
-  authController.forgetPassword
+  '/password-forget',
+  validateBodyDto(PasswordForgetDto),
+  authController.passwordForget
 )
 router.patch(
-  '/reset-password/:token',
-  validateBodyDto(ResetPasswordDto),
+  '/password-reset/:token',
+  validateBodyDto(PasswordResetDto),
   authController.resetPassword
 )
 

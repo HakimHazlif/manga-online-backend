@@ -434,7 +434,7 @@ export class AuthController {
     await this.createSendToken(verifiedUser, 201, res)
   })
 
-  forgetPassword = catchAsync(async (req, res, next) => {
+  passwordForget = catchAsync(async (req, res, next) => {
     try {
       // don't forget to not allow a user has OAuth provider to update password
 
@@ -449,11 +449,13 @@ export class AuthController {
         passwordResetExpires: newToken.passwordResetExpires
       })
 
-      const mailProcessor = new MailProcessor(user, this.token)
-      await mailProcessor.sendMail(TemplateNames.passwordReset)
+      await new MailProcessor(user, newToken.resetToken).sendMail(
+        TemplateNames.passwordReset
+      )
 
       new AcceptedResponse(
         res,
+        { email: user.email },
         'The Token is sended. Please Check your email'
       ).send()
     } catch (error) {
@@ -475,12 +477,15 @@ export class AuthController {
 
     const user = await this.authService.findUserByResetToken(hashedToken)
 
-    if (!user)
-      return next(new AppError('الرمز المميز غير صالح أو انتهت صلاحيته', 400))
+    if (!user) return next(new AppError('Token غير صالح أو انتهت صلاحيته', 400))
 
     const updatedUser = await this.authService.updatePassword(user, password)
 
-    await this.createSendToken(updatedUser, 200, res)
+    new OkResponse(
+      res,
+      { email: updatedUser.email },
+      'تعيين كلمة المرور الجديدة تم بنجاح'
+    ).send()
   })
 
   updatePassword = catchAsync(async (req, res, next) => {
@@ -554,8 +559,9 @@ export class AuthController {
 
   private sendTokenViaEmail = async (res: Response, user: UserResponseDto) => {
     const process = res.locals.process
+    const token = this.token.signToken(user, false)
 
-    const mailProcessor = new MailProcessor(user, this.token)
+    const mailProcessor = new MailProcessor(user, token)
 
     if (process === 'confirm-signup')
       await mailProcessor.sendMail(TemplateNames.confirmSignup)

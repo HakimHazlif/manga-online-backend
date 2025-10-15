@@ -16,22 +16,13 @@ export interface MailTemplate {
 export class MailProcessor {
   constructor(
     public readonly user: UserResponseDto,
-    private readonly token: Token
+    private readonly token: string
   ) {}
 
   public async send(template: string, subject: string, url: string) {
-    let token: string
-
-    switch (template) {
-      case 'passwordReset':
-        token = (await this.token.generatePasswordResetToken()).resetToken
-      default:
-        token = this.token.signToken(this.user, false)
-    }
-
     const html = pug.renderFile(`${__dirname}/../view/email/${template}.pug`, {
       firstName: this.user.username.split(' ')[0],
-      url: url.replace('TOKEN', token),
+      url: url.replace('TOKEN', this.token),
       subject: subject
     })
 
@@ -59,8 +50,7 @@ export class PasswordResetTemplate implements MailTemplate {
   private readonly template = 'passwordReset'
   private readonly subject =
     'Your password reset token (valid for only 10 minutes)'
-  private readonly url =
-    'http://localhost:3000/email-verification/resetPassword/TOKEN'
+  private readonly url = 'http://localhost:3000/password-reset/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
@@ -73,7 +63,7 @@ export class ConfirmSignupTemplate implements MailTemplate {
   private readonly template = 'confirmSignup'
   private readonly subject = 'Please confirm your account'
   private readonly url =
-    'http://localhost:3000/email-verification/TOKEN?process=confirm-signup'
+    'http://localhost:3000/email-verification/confirm-signup/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
@@ -86,7 +76,7 @@ export class ConfirmUpdateEmailTemplate implements MailTemplate {
   private readonly template = 'confirmUpdateEmail'
   private readonly subject = 'Please confirm your new email'
   private readonly url =
-    'http://localhost:3000/email-verification/TOKEN?process=confirm-update-email'
+    'http://localhost:3000/email-verification/confirm-update-email/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
