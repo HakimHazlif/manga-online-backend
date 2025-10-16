@@ -41,6 +41,9 @@ import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import AppDataSource from './db'
 import { Config } from './config'
+import { OAuthController } from '../controllers/oauth.controller'
+import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
+import { XOAuthProvider } from '../utils/xOAuth.class'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -87,6 +90,10 @@ export const authController = new AuthController(
   authService,
   passwordController,
   tokenController
+)
+export const oAuthController = new OAuthController(
+  new GoogleOAuthProvider(),
+  new XOAuthProvider()
 )
 export const userController = new UserController(userService)
 export const mangaController = new MangaController(mangaService)

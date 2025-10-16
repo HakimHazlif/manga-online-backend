@@ -39,8 +39,7 @@ export class UserController {
   findUser = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const user = await this.userService.findUserById({
-      id: Number(id),
+    const user = await this.userService.findUserById(Number(id), {
       isSignup: true // to find unverified-signup user as well
     })
 
@@ -50,7 +49,7 @@ export class UserController {
   deleteUser = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const user = await this.userService.findUserById({ id: Number(id) })
+    const user = await this.userService.findUserById(Number(id))
 
     if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 
@@ -74,7 +73,7 @@ export class UserController {
   findOwnAccount = catchAsync(async (req, res, next) => {
     const userId = req.user?.id
 
-    const user = await this.userService.findUserById({ id: Number(userId) })
+    const user = await this.userService.findUserById(Number(userId))
 
     new OkResponse(res, user).send()
   })
@@ -83,9 +82,7 @@ export class UserController {
     const userId = req.user?.id
     const data = req.body
 
-    const user = await this.userService.findUserById({ id: Number(userId) })
-
-    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
+    const user = await this.userService.findUserById(Number(userId))
 
     if (req.file && user.avatar) {
       try {
@@ -108,7 +105,7 @@ export class UserController {
   deleteOwnAccount = catchAsync(async (req, res, next) => {
     const userId = req.user?.id
 
-    const user = await this.userService.findUserById({ id: Number(userId) })
+    const user = await this.userService.findUserById(Number(userId))
 
     if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
 

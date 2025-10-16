@@ -23,7 +23,7 @@ export class UserService {
       ]
     })
 
-    // I was using MySql unique index for this handling, but now the TypeORM only returns table.IDX_444..., even when I tried to use custom index by decoration, so I had to create this method here
+    // I was using MySql unique index for this handling, but now the TypeORM only returns table.IDX_444..., even when I tried to use custom index by decoration, so I had to create this check here
     if (existingUser) {
       if (createUserDto.username === existingUser.username) {
         throw new AppError(
@@ -47,7 +47,7 @@ export class UserService {
     userFilters: FindUserParams,
     pagination: PaginationParams,
     sortation: SortationParams,
-    userId: number
+    searcherId: number
     // byAdmin: boolean = fasle
   ): Promise<[User[], number]> {
     const query = this.userRepository
@@ -64,7 +64,7 @@ export class UserService {
         'users.updatedAt',
         'users.lastLogin'
       ])
-      .where('users.id != :userId', { userId })
+      .where('users.id != :userId', { userId: searcherId })
     // if (!byAdmin)
     //   query.where('users.status = :status AND users.isVerified = :isVerified', {
     //     status: UserStatus.active,
@@ -89,49 +89,19 @@ export class UserService {
     return await query.getManyAndCount()
   }
 
-  async findUserById({
-    id,
-    isSignup = false,
-    addPassword = false
-  }: {
-    id: number
-    isSignup?: boolean
-    addPassword?: boolean
-  }): Promise<UserResponseDto | null> {
-    if (!id) return null
-
-    const where: { id: number; status: UserStatus; isVerified?: boolean } = {
-      id,
-      status: UserStatus.active
-    }
-
-    if (!isSignup) where.isVerified = true
-    const user = await this.findUserOrFail(where)
+  async findUserById(
+    id: number,
+    {
+      isSignup = false,
+      addPassword = false
+    }: {
+      isSignup?: boolean
+      addPassword?: boolean
+    } = {}
+  ): Promise<UserResponseDto> {
+    const user = await this.findUserOrFail({ id })
 
     return new UserResponseDto(user, addPassword)
-  }
-
-  async findUserByEmailOrUsername(
-    emailOrUsername: string
-  ): Promise<UserResponseDto> {
-    const where: FindOptionsWhere<User>[] = [
-      { email: emailOrUsername, status: UserStatus.active, isVerified: true },
-      { username: emailOrUsername, status: UserStatus.active, isVerified: true }
-      // user can input their email or username only in one field called email by defaul
-    ]
-
-    const user = await this.findUserOrFail(where)
-    return new UserResponseDto(user)
-  }
-
-  async findOAuthUser(
-    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
-  ): Promise<UserResponseDto | null> {
-    const user = await this.userRepository.findOne({ where })
-
-    if (!user) return null
-
-    return new UserResponseDto(user)
   }
 
   async findUser(
@@ -194,7 +164,18 @@ export class UserService {
       where
     })
 
-    if (!user) throw new AppError('Cannot find this account', 404)
+    if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
+
+    if (user && user.status === UserStatus.unactive)
+      throw new AppError(
+        'نأسف أن حسابك تم حذفه من طرفك. لا تستطيع تسجيل الدخول بنفس اسم المستخدم أو البريد الالكتروني',
+        410
+      )
+    if (user && user.status === UserStatus.banned)
+      throw new AppError(
+        'نأسف أن حسابك تم حظره لانتهاكك إحدى شروط الاستخدام. لا تستطيع تسجيل الدخول بنفس اسم المستخدم أو البريد الالكتروني',
+        403
+      )
 
     return user
   }

@@ -10,24 +10,19 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
-import { configController } from '../config/instances'
+import { configController, roleRepository } from '../config/instances'
 
 import {
   AcceptedResponse,
   OkResponse,
   ResponseWithToken
 } from '../utils/successfulResponse.class'
-import crypto from 'crypto'
-import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
-import { OAuthProviders } from '../types/user.enum'
-import { Not } from 'typeorm'
-import { XOAuthProvider } from '../utils/xOAuth.class'
 import { MailProcessor, TemplateNames } from '../utils/sendTemplate.class'
 
 export class AuthController {
   constructor(
-    private readonly userService: UserService,
-    private readonly authService: AuthService,
+    protected readonly userService: UserService,
+    protected readonly authService: AuthService,
     private readonly password: Password,
     private readonly token: Token
   ) {}
@@ -56,12 +51,15 @@ export class AuthController {
   resendToken = catchAsync(async (req, res, next) => {
     const { email, newEmail, process } = req.body
 
-    let user = await this.userService.findUserByEmailOrUsername(email)
+    let user = await this.userService.findUser([
+      { email: email },
+      { username: email }
+    ])
 
     if (!user)
       return next(
         new AppError(
-          'لا يتم العثور على مستخدم يطابق هذا الاسم أو البريد الالكتروني',
+          'لم يتم العثور على مستخدم يطابق هذا الاسم أو البريد الالكتروني',
           404
         )
       )
@@ -87,10 +85,7 @@ export class AuthController {
     if (!decoded) return next(new Error('Token غير صالح'))
 
     // returns user if token is correct
-    const user = await this.userService.findUserById({
-      id: decoded.id,
-      isSignup: true
-    })
+    const user = await this.userService.findUserById(decoded.id)
 
     // if returns null
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
@@ -136,251 +131,6 @@ export class AuthController {
       )
 
     await this.createSendToken(user, 200, res)
-  })
-
-  getGoogleAuthUrl = catchAsync(async (req, res, next) => {
-    const state = Buffer.from(
-      JSON.stringify({
-        provider: 'google',
-        Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex')
-      })
-    ).toString('base64')
-
-    const options = {
-      redirect_uri: configController.googleRedirectUri,
-      client_id: configController.googleClientId,
-      access_type: 'offline',
-      response_type: 'code',
-      prompt: 'consent',
-      scope: [
-        'https://www.googleapis.com/auth/userinfo.profile',
-        'https://www.googleapis.com/auth/userinfo.email'
-      ].join(' '),
-      state
-    }
-
-    const qs = new URLSearchParams(options as Record<string, string>)
-    const url = `https://accounts.google.com/o/oauth2/v2/auth?${qs.toString()}`
-
-    res.status(200).json({
-      status: 'seccuss',
-      url
-    })
-  })
-
-  handleGoogleCallback = catchAsync(async (req, res, next) => {
-    const { code, state } = req.body
-
-    if (!code) return next(new AppError('كود المصادقة مفقود', 400))
-
-    const googleOAuth = new GoogleOAuthProvider()
-
-    await googleOAuth.getOAuthTokens(code)
-    const googleUser = await googleOAuth.getUser()
-
-    if (!googleUser.verified_email)
-      return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
-
-    let user = await this.userService.findOAuthUser([
-      { email: googleUser.email },
-      { providerId: googleUser.id, authProvider: OAuthProviders.GOOGLE }
-    ])
-
-    if (user) {
-      if (!user.providerId && user.authProvider === OAuthProviders.GOOGLE) {
-        user = await this.userService.updateUser(user, {
-          providerId: googleUser.id,
-          avatar: googleUser.picture
-        })
-      }
-    } else {
-      user = await this.authService.createUserViaOAuth({
-        username: googleUser.name,
-        email: googleUser.email,
-        providerId: googleUser.id,
-        avatar: googleUser.picture,
-        authProvider: OAuthProviders.GOOGLE,
-        isVerified: true
-      })
-    }
-
-    this.createSendToken(user, 200, res)
-  })
-
-  getXAuthUrl = catchAsync(async (req, res, next) => {
-    // const state = Buffer.from(
-    //   JSON.stringify({
-    //     provider: 'x',
-    //     Timestamp: Date.now(),
-    //     random: crypto.randomBytes(16).toString('hex')
-    //   })
-    // ).toString('base64')
-
-    const code_verifier = crypto.randomBytes(32).toString('base64url')
-    const code_challenge = crypto
-      .createHash('sha256')
-      .update(code_verifier)
-      .digest('base64url')
-
-    const stateWithVerifier = Buffer.from(
-      JSON.stringify({
-        provider: 'x',
-        Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex'),
-        code_verifier
-      })
-    ).toString('base64')
-
-    const options = {
-      redirect_uri: configController.xRedirectUri,
-      client_id: configController.xClientId,
-      response_type: 'code',
-      scope: 'tweet.read users.read follows.read follows.write',
-      state: stateWithVerifier,
-      code_challenge,
-      code_challenge_method: 'S256'
-    }
-
-    const qs = new URLSearchParams(options as Record<string, string>)
-    const url = `https://x.com/i/oauth2/authorize?${qs.toString()}`
-
-    res.status(200).json({
-      status: 'seccuss',
-      url
-    })
-  })
-
-  handleXCallback = catchAsync(async (req, res, next) => {
-    const { code, state } = req.body
-
-    if (!code) return next(new AppError('كود المصادقة مفقود', 400))
-
-    let stateData
-    try {
-      stateData = JSON.parse(Buffer.from(state, 'base64').toString())
-    } catch (e) {
-      return next(new AppError('State غير صالح', 400))
-    }
-
-    const codeVerifier = stateData.code_verifier
-    if (!codeVerifier) return next(new AppError('Code verifier مفقود', 400))
-
-    const xOAuth = new XOAuthProvider()
-
-    await xOAuth.getOAuthTokens(code, codeVerifier)
-    const xUser = await xOAuth.getUser()
-
-    if (!xUser.username)
-      return next(new AppError('اسم المستخدم غير موثق في X', 403))
-
-    let user = await this.userService.findOAuthUser([
-      { username: xUser.username },
-      { providerId: xUser.id, authProvider: OAuthProviders.X }
-    ])
-
-    if (user) {
-      if (!user.providerId && user.authProvider === OAuthProviders.X) {
-        user = await this.userService.updateUser(user, {
-          providerId: xUser.id,
-          avatar: xUser.profile_image_url
-        })
-      }
-    } else {
-      user = await this.authService.createUserViaOAuth({
-        username: xUser.username,
-        providerId: xUser.id,
-        avatar: xUser.profile_image_url,
-        authProvider: OAuthProviders.X,
-        isVerified: true
-      })
-    }
-
-    this.createSendToken(user, 200, res)
-  })
-
-  linkGoogleAccount = catchAsync(async (req, res, next) => {
-    const { code } = req.body
-    const userId = req.user?.id
-
-    if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
-
-    const googleOAuth = new GoogleOAuthProvider()
-
-    await googleOAuth.getOAuthTokens(code)
-    const googleUser = await googleOAuth.getUser()
-
-    // verify if the provider id doesn't used from another user
-    const existingUser = await this.userService.findUser({
-      providerId: googleUser.id,
-      authProvider: OAuthProviders.GOOGLE,
-      id: Not(userId)
-    })
-
-    if (existingUser)
-      return next(new AppError('حساب Google هذا مرتبط بمستخدم آخر', 400))
-
-    const user = await this.userService.findUserAndUpdate(userId, {
-      providerId: googleUser.id,
-      avatar: googleUser.picture
-    })
-
-    new OkResponse(res, user).send()
-  })
-
-  linkXAccount = catchAsync(async (req, res, next) => {
-    const { code, state } = req.body
-    const userId = req.user?.id
-
-    if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
-
-    const stateData = JSON.parse(Buffer.from(state, 'base64').toString())
-    const codeVerifier = stateData.code_verifier
-
-    const xOAuth = new XOAuthProvider()
-
-    await xOAuth.getOAuthTokens(code, codeVerifier)
-    const xUser = await xOAuth.getUser()
-
-    // verify if the provider id doesn't used from another user
-    const existingUser = await this.userService.findUser({
-      providerId: xUser.id,
-      authProvider: OAuthProviders.X,
-      id: Not(userId)
-    })
-
-    if (existingUser)
-      return next(new AppError('حساب X هذا مرتبط بمستخدم آخر', 400))
-
-    const user = await this.userService.findUserAndUpdate(userId, {
-      providerId: xUser.id,
-      avatar: xUser.profile_image_url
-    })
-
-    new OkResponse(res, user).send()
-  })
-
-  unlinkOAuthAccount = catchAsync(async (req, res, next) => {
-    const { provider } = req.params
-    const user = req.user
-
-    if (!user) return next(new AppError('المستخدم غير موجود', 404))
-
-    if ([!!user.password, !!user.providerId].filter(Boolean).length)
-      return next(
-        new AppError(
-          'لا يمكنك فك ربط الحساب الوحيد. يجب أن يكون لديك طريقة أخرى لتسجيل الدخول',
-          400
-        )
-      )
-
-    if (!provider) return next(new AppError('نوع الحساب غير صالح', 400))
-
-    const updatedUser = await this.userService.updateUser(user, {
-      providerId: undefined
-    })
-
-    new OkResponse(res, updatedUser).send()
   })
 
   logout = (req: RequestHttp, res: Response) => {
@@ -440,10 +190,12 @@ export class AuthController {
   passwordForget = catchAsync(async (req, res, next) => {
     try {
       // don't forget to not allow a user has OAuth provider to update password
+      const { email } = req.body
 
-      const user = await this.userService.findUserByEmailOrUsername(
-        req.body.email
-      )
+      const user = await this.userService.findUser([
+        { email },
+        { username: email }
+      ])
 
       const newToken = await this.token.generatePasswordResetToken()
 
@@ -505,7 +257,7 @@ export class AuthController {
     const { currentPassword } = req.body
 
     const user = id
-      ? await this.userService.findUserById({ id, addPassword: true })
+      ? await this.userService.findUserById(id, { addPassword: true })
       : null
 
     if (!user || !user.password)
@@ -524,7 +276,7 @@ export class AuthController {
     next()
   })
 
-  private async createSendToken(
+  protected async createSendToken(
     user: UserResponseDto,
     codeStatus: number,
     res: Response
@@ -612,9 +364,9 @@ export class AuthController {
       token
     )) as JwtPayload | undefined
 
-    if (!decoded) return next(new Error('token غير صالح'))
+    if (!decoded) return next(new Error('Token غير صالح'))
 
-    const user = await this.userService.findUserById({ id: decoded.id })
+    const user = await this.userService.findUserById(decoded.id)
 
     if (!user)
       return next(
