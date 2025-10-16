@@ -9,6 +9,7 @@ import categoryRouter from './routers/category.route'
 import permissionRouter from './routers/permission.route'
 import commentRouter from './routers/comment.route'
 import authRouter from './routers/auth.route'
+import oauthRouter from './routers/oauth.route'
 import comictypeRouter from './routers/comictype.route'
 import postRouter from './routers/post.route'
 import globalErrorHandler from './controllers/error.controller'
@@ -81,11 +82,12 @@ app.use(compression())
 const publicPath = path.join(process.cwd(), 'public')
 app.use(express.static(publicPath))
 
+app.use('/api/v4/auth', authRouter)
+app.use('/api/v4/oauth', oauthRouter)
 app.use('/api/v4/manga', mangaRouter)
 app.use('/api/v4/chapters', chapterRouter)
 app.use('/api/v4/pages', pageRouter)
 app.use('/api/v4/authors', authorRouter)
-app.use('/api/v4/auth', authRouter)
 app.use('/api/v4/users', userRouter)
 app.use('/api/v4/categories', categoryRouter)
 app.use('/api/v4/permissions', permissionRouter)
