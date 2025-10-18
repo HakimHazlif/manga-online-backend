@@ -18,6 +18,7 @@ import {
   ResponseWithToken
 } from '../utils/successfulResponse.class'
 import { MailProcessor, TemplateNames } from '../utils/sendTemplate.class'
+import { throwUnverifiedUserError } from '../utils/errors.helper'
 
 export class AuthController {
   constructor(
@@ -64,7 +65,7 @@ export class AuthController {
         )
       )
 
-    if (newEmail && process === 'update-email')
+    if (newEmail && process === 'confirm-update-email')
       user = {
         ...user,
         email: newEmail
@@ -75,21 +76,19 @@ export class AuthController {
 
   verifySendedToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
-
     // verifies token
-    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
+    const decoded: JwtPayload | null = await this.token.verifyToken(
       token,
       String(configController.jwtAccessSecret)
-    )) as JwtPayload | undefined
+    )
 
-    if (!decoded) return next(new Error('Token غير صالح'))
+    if (!decoded || typeof decoded === 'string' || !decoded.exp)
+      return next(new AppError('انتهت صلاحية الـToken', 400))
 
     // returns user if token is correct
     const user = await this.userService.findUserById(decoded.id)
 
     // if returns null
-    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
-
     req.user = user
     res.locals.email = decoded.email
     next()
@@ -192,7 +191,7 @@ export class AuthController {
       // don't forget to not allow a user has OAuth provider to update password
       const { email } = req.body
 
-      const user = await this.userService.findUser([
+      const user = await this.userService.findVerifiedUser([
         { email },
         { username: email }
       ])
@@ -253,12 +252,12 @@ export class AuthController {
   })
 
   verifyPassword = catchAsync(async (req, res, next) => {
-    const id = req.user?.id
+    let user = req.user
     const { currentPassword } = req.body
 
-    const user = id
-      ? await this.userService.findUserById(id, { addPassword: true })
-      : null
+    user = user?.id
+      ? await this.userService.findUserById(user.id, { addPassword: true })
+      : undefined
 
     if (!user || !user.password)
       return next(
@@ -272,6 +271,7 @@ export class AuthController {
     if (!isPasswordCorrect)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
+    user.password = undefined
     req.user = user
     next()
   })
@@ -366,7 +366,7 @@ export class AuthController {
 
     if (!decoded) return next(new Error('Token غير صالح'))
 
-    const user = await this.userService.findUserById(decoded.id)
+    const user = await this.userService.findVerifiedUser({ id: decoded.id })
 
     if (!user)
       return next(

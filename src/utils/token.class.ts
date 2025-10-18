@@ -24,16 +24,20 @@ export class Token {
     })
   }
 
-  verifyToken = (
+  verifyToken = async (
     token: string,
     jwtSecret: string = configController.jwtRefreshSecret
-  ): Promise<JwtPayload | undefined | string> => {
-    return new Promise((resolve, rejects) => {
-      jwt.verify(token, jwtSecret, (err, decode) => {
-        if (err) return rejects(err)
-        resolve(decode)
+  ): Promise<JwtPayload | null> => {
+    try {
+      return await new Promise((resolve, reject) => {
+        jwt.verify(token, jwtSecret, (err, decoded) => {
+          if (err) return reject(err)
+          resolve(decoded as JwtPayload)
+        })
       })
-    })
+    } catch (err) {
+      return null
+    }
   }
 
   async generatePasswordResetToken(): Promise<{

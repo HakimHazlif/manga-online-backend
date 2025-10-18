@@ -6,11 +6,15 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.enum'
 import AppError from '../utils/appError.class'
-import { FindOptionsWhere, MoreThan } from 'typeorm'
+import { FindOptionsWhere } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { Filter } from '../utils/filter.class'
 import { FindUserParams } from '../dtos/user/find-user.params'
+import {
+  throwUnverifiedUserError,
+  throwInactiveUserError
+} from '../utils/errors.helper'
 
 export class UserService {
   private userRepository = AppDataSource.getRepository(User)
@@ -65,15 +69,6 @@ export class UserService {
         'users.lastLogin'
       ])
       .where('users.id != :userId', { userId: searcherId })
-    // if (!byAdmin)
-    //   query.where('users.status = :status AND users.isVerified = :isVerified', {
-    //     status: UserStatus.active,
-    //     isVerified: 1
-    //   })
-    // else
-    //   query.where('users.isVerified IN (...:isVerified)', {
-    //     isVerified: [0, 1]
-    //   })
 
     // addWhere for each filter
     if (userFilters) {
@@ -92,7 +87,6 @@ export class UserService {
   async findUserById(
     id: number,
     {
-      isSignup = false,
       addPassword = false
     }: {
       isSignup?: boolean
@@ -108,6 +102,16 @@ export class UserService {
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
+
+    return new UserResponseDto(user)
+  }
+
+  async findVerifiedUser(
+    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+  ): Promise<UserResponseDto> {
+    const user = await this.findUserOrFail(where)
+
+    throwUnverifiedUserError(user)
 
     return new UserResponseDto(user)
   }
@@ -165,17 +169,8 @@ export class UserService {
     })
 
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
-
-    if (user && user.status === UserStatus.unactive)
-      throw new AppError(
-        'نأسف أن حسابك تم حذفه من طرفك. لا تستطيع تسجيل الدخول بنفس اسم المستخدم أو البريد الالكتروني',
-        410
-      )
-    if (user && user.status === UserStatus.banned)
-      throw new AppError(
-        'نأسف أن حسابك تم حظره لانتهاكك إحدى شروط الاستخدام. لا تستطيع تسجيل الدخول بنفس اسم المستخدم أو البريد الالكتروني',
-        403
-      )
+    throwInactiveUserError(user)
+    // we didn't add throwUnverifiedUserError here, because the signup process depends on this method that allows us to confirm their accounts later
 
     return user
   }

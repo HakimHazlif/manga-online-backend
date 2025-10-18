@@ -8,6 +8,10 @@ import { UserStatus } from '../types/user.enum'
 import AppError from '../utils/appError.class'
 import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
 import { UpdateAuthDto } from '../dtos/user/update-auth.dto'
+import {
+  throwUnverifiedUserError,
+  throwInactiveUserError
+} from '../utils/errors.helper'
 
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)
@@ -30,14 +34,15 @@ export class AuthService {
   async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
     const where = {
       passwordResetToken: token,
-      passwordResetExpires: MoreThan(new Date(Date.now() - 1000)),
-      status: UserStatus.active,
-      isVerified: true
+      passwordResetExpires: MoreThan(new Date(Date.now() - 1000))
     }
 
     const user = await this.userRepository.findOne({ where })
 
     if (!user) return null
+
+    throwInactiveUserError(user)
+    throwUnverifiedUserError(user)
 
     return new UserResponseDto(user)
   }
@@ -64,14 +69,18 @@ export class AuthService {
     password: string
   ): Promise<UserResponseDto | null> {
     const where: FindOptionsWhere<User>[] = [
-      { email, status: UserStatus.active, isVerified: true },
-      { username: email, status: UserStatus.active, isVerified: true }
+      { email },
+      { username: email }
       // user can input their email or username only in one field input called email by defaul
     ]
 
     const user = await this.userRepository.findOne({ where })
 
     if (!user || !user.password) return null
+
+    if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
+    throwInactiveUserError(user)
+    throwUnverifiedUserError(user)
 
     const isPasswordCorrect = await this.password.correctPassword(
       password,

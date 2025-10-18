@@ -10,6 +10,7 @@ import {
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
 import path from 'path'
+import { UserResponseDto } from '../dtos/user/user-response.dto'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -51,7 +52,7 @@ export class UserController {
 
     const user = await this.userService.findUserById(Number(id))
 
-    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا المستخدم', 404))
 
     await this.userService.deleteUser(user)
 
@@ -63,7 +64,7 @@ export class UserController {
 
     const user = await this.userService.findUser({ id: Number(id) })
 
-    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
+    if (!user) return next(new AppError('لم يتم العثور على هذا المستخدم', 404))
 
     await this.userService.deleteUserFromDatabase(user.id)
 
@@ -71,18 +72,14 @@ export class UserController {
   })
 
   findOwnAccount = catchAsync(async (req, res, next) => {
-    const userId = req.user?.id
-
-    const user = await this.userService.findUserById(Number(userId))
+    const user = req.user
 
     new OkResponse(res, user).send()
   })
 
   updateOwnProfile = catchAsync(async (req, res, next) => {
-    const userId = req.user?.id
+    const user = req.user as UserResponseDto
     const data = req.body
-
-    const user = await this.userService.findUserById(Number(userId))
 
     if (req.file && user.avatar) {
       try {
@@ -103,11 +100,7 @@ export class UserController {
   })
 
   deleteOwnAccount = catchAsync(async (req, res, next) => {
-    const userId = req.user?.id
-
-    const user = await this.userService.findUserById(Number(userId))
-
-    if (!user) return next(new AppError('لم يتم العثور على هذا الحساب', 404))
+    const user = req.user as UserResponseDto
 
     await this.userService.deleteUser(user)
 

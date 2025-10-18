@@ -1,13 +1,3 @@
-import {
-  IsBoolean,
-  IsDateString,
-  IsEmail,
-  IsEnum,
-  IsNotEmpty,
-  IsNumber,
-  IsOptional,
-  IsString
-} from 'class-validator'
 import { User } from '../../entities/users.entity'
 import { OAuthProviders, Theme } from '../../types/user.enum'
 

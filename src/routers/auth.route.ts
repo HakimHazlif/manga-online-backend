@@ -20,6 +20,8 @@ router.patch(
   authController.confirmSignup
 )
 
+router.post('/resend-token', authController.resendToken)
+
 router.post(
   '/password-forget',
   validateBodyDto(PasswordForgetDto),
@@ -55,7 +57,5 @@ router.patch(
   authController.verifySendedToken,
   authController.confirmUpdateEamil
 )
-
-router.post('/resend-token', authController.resendToken)
 
 export default router
