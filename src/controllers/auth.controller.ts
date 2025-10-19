@@ -45,8 +45,7 @@ export class AuthController {
     const user = await this.userService.createUser(createUserDto)
 
     // send verified token to email
-    res.locals.process = 'confirm-signup'
-    this.sendTokenViaEmail(res, user)
+    this.sendTokenViaEmail(res, user, 'confirm-signup')
   })
 
   resendToken = catchAsync(async (req, res, next) => {
@@ -71,8 +70,7 @@ export class AuthController {
         email: newEmail
       }
 
-    res.locals.process = process
-    this.sendTokenViaEmail(res, user)
+    this.sendTokenViaEmail(res, user, process)
   })
 
   verifySendedToken = catchAsync(async (req, res, next) => {
@@ -164,14 +162,12 @@ export class AuthController {
     if (existingUser)
       return next(new AppError('هذا البريد الالكتروني موجود بالفعل', 400))
 
-    res.locals.process = 'confirm-update-email'
-
     const userClone = {
       ...user,
       email
     }
 
-    this.sendTokenViaEmail(res, userClone, user.email)
+    this.sendTokenViaEmail(res, userClone, 'confirm-update-email', user.email)
   })
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
@@ -307,9 +303,9 @@ export class AuthController {
   private sendTokenViaEmail = async (
     res: Response,
     user: UserResponseDto,
+    process: string,
     currentEmail?: string
   ) => {
-    const process = res.locals.process
     const token = this.token.signToken(user, false)
 
     const mailProcessor = new MailProcessor(user, token)
