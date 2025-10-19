@@ -1,7 +1,6 @@
 import pug from 'pug'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { emailController } from '../config/instances'
-import { Token } from './token.class'
 
 export enum TemplateNames {
   passwordReset = 'passwordReset',
@@ -10,7 +9,7 @@ export enum TemplateNames {
 }
 
 export interface MailTemplate {
-  send(): Promise<void>
+  send(user: UserResponseDto, currentEmail?: string): Promise<void>
 }
 
 export class MailProcessor {
@@ -29,18 +28,21 @@ export class MailProcessor {
     await emailController.send(html, this.user.email, subject)
   }
 
-  async sendMail(template: TemplateNames) {
+  async sendMail(template: TemplateNames, currentEmail?: string) {
     const mailProcessor = new MailProcessor(this.user, this.token)
 
     switch (template) {
       case TemplateNames.passwordReset:
-        await new PasswordResetTemplate(mailProcessor).send()
+        await new PasswordResetTemplate(mailProcessor).send(this.user)
         break
       case TemplateNames.confirmSignup:
-        await new ConfirmSignupTemplate(mailProcessor).send()
+        await new ConfirmSignupTemplate(mailProcessor).send(this.user)
         break
       case TemplateNames.confirmUpdateEmail:
-        await new ConfirmUpdateEmailTemplate(mailProcessor).send()
+        await new ConfirmUpdateEmailTemplate(mailProcessor).send(
+          this.user,
+          currentEmail as string
+        )
         break
     }
   }
@@ -50,11 +52,12 @@ export class PasswordResetTemplate implements MailTemplate {
   private readonly template = 'passwordReset'
   private readonly subject =
     'Your password reset token (valid for only 10 minutes)'
-  private readonly url = 'http://localhost:3000/password-reset/TOKEN'
+  private url = 'http://localhost:3000/password-reset/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
-  public async send(): Promise<void> {
+  public async send(user: UserResponseDto): Promise<void> {
+    this.url = `${this.url}?email=${user.email}`
     await this.messageProccesor.send(this.template, this.subject, this.url)
   }
 }
@@ -62,12 +65,12 @@ export class PasswordResetTemplate implements MailTemplate {
 export class ConfirmSignupTemplate implements MailTemplate {
   private readonly template = 'confirmSignup'
   private readonly subject = 'Please confirm your account'
-  private readonly url =
-    'http://localhost:3000/email-verification/confirm-signup/TOKEN'
+  private url = 'http://localhost:3000/email-verification/confirm-signup/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
-  public async send(): Promise<void> {
+  public async send(user: UserResponseDto): Promise<void> {
+    this.url = `${this.url}?email=${user.email}`
     await this.messageProccesor.send(this.template, this.subject, this.url)
   }
 }
@@ -75,12 +78,16 @@ export class ConfirmSignupTemplate implements MailTemplate {
 export class ConfirmUpdateEmailTemplate implements MailTemplate {
   private readonly template = 'confirmUpdateEmail'
   private readonly subject = 'Please confirm your new email'
-  private readonly url =
+  private url =
     'http://localhost:3000/email-verification/confirm-update-email/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
-  public async send(): Promise<void> {
+  public async send(
+    user: UserResponseDto,
+    currentEmail: string
+  ): Promise<void> {
+    this.url = `${this.url}?email=${user.email}&currentEmail=${currentEmail}`
     await this.messageProccesor.send(this.template, this.subject, this.url)
   }
 }

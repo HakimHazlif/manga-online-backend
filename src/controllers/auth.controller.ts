@@ -82,8 +82,8 @@ export class AuthController {
       String(configController.jwtAccessSecret)
     )
 
-    if (!decoded || typeof decoded === 'string' || !decoded.exp)
-      return next(new AppError('انتهت صلاحية الـToken', 400))
+    if (!decoded) return next(new AppError('انتهت صلاحية الـToken', 400))
+    if (!decoded.exp) return next(new AppError('Token غير صالح', 400))
 
     // returns user if token is correct
     const user = await this.userService.findUserById(decoded.id)
@@ -170,7 +170,7 @@ export class AuthController {
       email
     }
 
-    this.sendTokenViaEmail(res, userClone)
+    this.sendTokenViaEmail(res, userClone, user.email)
   })
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
@@ -312,7 +312,11 @@ export class AuthController {
     ).send()
   }
 
-  private sendTokenViaEmail = async (res: Response, user: UserResponseDto) => {
+  private sendTokenViaEmail = async (
+    res: Response,
+    user: UserResponseDto,
+    currentEmail?: string
+  ) => {
     const process = res.locals.process
     const token = this.token.signToken(user, false)
 
@@ -321,7 +325,10 @@ export class AuthController {
     if (process === 'confirm-signup')
       await mailProcessor.sendMail(TemplateNames.confirmSignup)
     else if (process === 'confirm-update-email')
-      await mailProcessor.sendMail(TemplateNames.confirmUpdateEmail)
+      await mailProcessor.sendMail(
+        TemplateNames.confirmUpdateEmail,
+        currentEmail
+      )
 
     new AcceptedResponse(
       res,
