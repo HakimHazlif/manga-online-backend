@@ -17,6 +17,10 @@ export class Config {
     process.env.JWT_REFRESH_EXPIRATION || '90',
     10
   )
+  public readonly jwtResetPasswordExpiration: number = parseInt(
+    process.env.JWT_RESET_PASSWORD_EXPIRATION || '10',
+    10
+  )
 
   public readonly googleClientId: string = process.env.GOOGLE_CLIENT_ID || ''
   public readonly googleSecret: string = process.env.GOOGLE_CLIENT_SECRET || ''

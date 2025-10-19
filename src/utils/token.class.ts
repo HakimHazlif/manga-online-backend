@@ -52,7 +52,9 @@ export class Token {
       .update(resetToken)
       .digest('hex')
 
-    const passwordResetExpires = new Date(Date.now() + 10 * 60 * 1000)
+    const passwordResetExpires = new Date(
+      Date.now() + configController.jwtResetPasswordExpiration * 60 * 1000
+    )
 
     return { resetToken, hashedResetToken, passwordResetExpires }
   }
