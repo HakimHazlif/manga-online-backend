@@ -71,6 +71,7 @@ export class AuthController {
         email: newEmail
       }
 
+    res.locals.process = process
     this.sendTokenViaEmail(res, user)
   })
 
@@ -187,39 +188,30 @@ export class AuthController {
   })
 
   passwordForget = catchAsync(async (req, res, next) => {
-    try {
-      // don't forget to not allow a user has OAuth provider to update password
-      const { email } = req.body
+    // don't forget to not allow a user has OAuth provider to update password
+    const { email } = req.body
 
-      const user = await this.userService.findVerifiedUser([
-        { email },
-        { username: email }
-      ])
+    const user = await this.userService.findActiveVerifiedUser([
+      { email },
+      { username: email }
+    ])
 
-      const newToken = await this.token.generatePasswordResetToken()
+    const newToken = await this.token.generatePasswordResetToken()
 
-      await this.authService.updateAuth(user, {
-        passwordResetToken: newToken.hashedResetToken,
-        passwordResetExpires: newToken.passwordResetExpires
-      })
+    await this.authService.updateAuth(user, {
+      passwordResetToken: newToken.hashedResetToken,
+      passwordResetExpires: newToken.passwordResetExpires
+    })
 
-      await new MailProcessor(user, newToken.resetToken).sendMail(
-        TemplateNames.passwordReset
-      )
+    await new MailProcessor(user, newToken.resetToken).sendMail(
+      TemplateNames.passwordReset
+    )
 
-      new AcceptedResponse(
-        res,
-        { email: user.email },
-        'تم إرسال token مجددا. رجاء تحقق من بريدك الالكتروني'
-      ).send()
-    } catch (error) {
-      return next(
-        new AppError(
-          'حدث خطأ ما أثناء إرسال token إلى بريدك الالكتروني. رجاء حاول مجددا',
-          500
-        )
-      )
-    }
+    new AcceptedResponse(
+      res,
+      { email: user.email },
+      'تم إرسال token مجددا. رجاء تحقق من بريدك الالكتروني'
+    ).send()
   })
 
   resetPassword = catchAsync(async (req, res, next) => {
@@ -373,7 +365,9 @@ export class AuthController {
 
     if (!decoded) return next(new Error('Token غير صالح'))
 
-    const user = await this.userService.findVerifiedUser({ id: decoded.id })
+    const user = await this.userService.findActiveVerifiedUser({
+      id: decoded.id
+    })
 
     if (!user)
       return next(

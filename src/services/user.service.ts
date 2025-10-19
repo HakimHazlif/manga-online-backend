@@ -106,11 +106,12 @@ export class UserService {
     return new UserResponseDto(user)
   }
 
-  async findVerifiedUser(
+  async findActiveVerifiedUser(
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
+    throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
     return new UserResponseDto(user)
