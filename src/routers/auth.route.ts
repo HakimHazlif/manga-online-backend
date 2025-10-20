@@ -50,6 +50,7 @@ router.patch(
 router.patch(
   '/update-email',
   validateBodyDto(UpdateEmailDto),
+  authController.verifyPassword,
   authController.sendUpdateEmailToken
 )
 router.patch(
