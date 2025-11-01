@@ -70,17 +70,22 @@ export abstract class BaseService<
 
   async findOneBy(
     where: FindOptionsWhere<TEntity>,
-    joinedTable: string | null = null
+    ...joinedTables: string[]
   ): Promise<TEntity> {
     const options = {
       where,
-      relations: joinedTable ? [joinedTable] : []
+      relations: joinedTables.length ? joinedTables : []
     } as FindOneOptions<TEntity>
 
-    if (joinedTable === 'user' || joinedTable === 'users') {
+    if (joinedTables?.includes('user')) {
       options.select = {
-        [joinedTable]: { id: true, username: true, avatar: true }
-      } as FindOptionsSelect<TEntity>
+        user: { id: true, username: true, avatar: true }
+      } as unknown as FindOptionsSelect<TEntity>
+    }
+    if (joinedTables?.includes('users')) {
+      options.select = {
+        users: { id: true, username: true, avatar: true }
+      } as unknown as FindOptionsSelect<TEntity>
     }
 
     const item = await this.findOneOrFail(options)
