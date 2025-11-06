@@ -12,9 +12,9 @@ import {
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 
-@Entity('ratings', { schema: 'manga_online' })
-@Check(`'score' >= 1 AND 'score' <= 5`)
-@Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score'])
+@Entity('ratings')
+@Check(`score >= 1 AND score <= 5`)
+// @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score', 'ipAddress'])
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -23,7 +23,7 @@ export class Rating {
   })
   id: number
 
-  @Column('tinyint', { name: 'score', width: 1, default: 5 })
+  @Column('tinyint', { name: 'score', width: 1, default: 5, nullable: false })
   score: number
 
   @Column('int', { name: 'user_id', unsigned: true })
@@ -31,6 +31,14 @@ export class Rating {
 
   @Column('int', { name: 'manga_id', unsigned: true })
   mangaId: number
+
+  @Column('varchar', {
+    name: 'ip_address',
+    length: 255,
+    nullable: true,
+    select: false
+  })
+  ipAddress: string | null
 
   @CreateDateColumn({
     type: 'timestamp',
@@ -52,25 +60,11 @@ export class Rating {
     onDelete: 'CASCADE',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([
-    {
-      name: 'manga_id',
-      referencedColumnName: 'id',
-      foreignKeyConstraintName: 'fk_review_manga'
-    }
-  ])
   manga: Manga
 
-  @ManyToOne(() => User, (users) => users.reviews, {
+  @ManyToOne(() => User, (user) => user.ratings, {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
-  @JoinColumn([
-    {
-      name: 'user_id',
-      referencedColumnName: 'id',
-      foreignKeyConstraintName: 'fk_review_user'
-    }
-  ])
   user: User
 }

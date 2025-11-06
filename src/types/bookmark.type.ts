@@ -1,6 +1,6 @@
 export enum BookmarkStatus {
   Reading = 'reading',
   Completed = 'completed',
-  OnHold = 'on-hold',
+  OnHold = 'on_hold',
   Planned = 'planned'
 }

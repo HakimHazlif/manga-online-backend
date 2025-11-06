@@ -22,7 +22,7 @@ import { Favorite } from './favorite.entity'
 @Entity('users', { schema: 'manga_online' })
 @Check(
   'chk_email_nullable',
-  "(email IS NOT NULL) OR (provider_id IS NOT NULL AND auth_provider = 'x')"
+  "('email' IS NOT NULL) OR ('provider_id' IS NOT NULL AND 'auth_provider' = 'x')"
 )
 export class User {
   @PrimaryGeneratedColumn('increment', {
@@ -33,14 +33,19 @@ export class User {
   id: number
 
   @Column('varchar', {
-    name: 'google_id',
+    name: 'provider_id',
     nullable: true,
     length: 255,
     default: null
   })
   providerId: string | null
 
-  @Column({ type: 'enum', enum: OAuthProviders, default: null })
+  @Column({
+    name: 'auth_provider',
+    type: 'enum',
+    enum: OAuthProviders,
+    default: null
+  })
   authProvider: OAuthProviders | null
 
   @Column('varchar', { name: 'username', length: 255 })
@@ -48,7 +53,7 @@ export class User {
   username: string
 
   @Column('varchar', { name: 'email', length: 255, nullable: true })
-  @Unique('users_email_unique', ['username'])
+  @Unique('users_email_unique', ['email'])
   email: string
 
   @Column('varchar', {
@@ -161,7 +166,7 @@ export class User {
   // reviewReactions: ReviewReactions[]
 
   @OneToMany(() => Rating, (rating) => rating.user)
-  reviews: Rating[]
+  ratings: Rating[]
 
   @OneToMany(() => Post, (post) => post.user)
   posts: Post[]
