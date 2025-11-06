@@ -4,6 +4,8 @@ dist/
 .env*
 *.log
 
-database/
+database/createsAndInserts/
+database/triggers/
+
 public/
 src/generated/prisma/

@@ -13,7 +13,7 @@ import { Manga } from './manga.entity'
 import { User } from './users.entity'
 
 @Entity('ratings', { schema: 'manga_online' })
-@Check(`'rating' >= 1 AND 'rating' <= 5`)
+@Check(`'score' >= 1 AND 'score' <= 5`)
 @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score'])
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
