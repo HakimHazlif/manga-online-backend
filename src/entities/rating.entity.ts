@@ -6,13 +6,15 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  Unique,
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 
 @Entity('ratings', { schema: 'manga_online' })
-@Check(`'rating' >= 1 AND 'rating' <= 10`)
+@Check(`'rating' >= 1 AND 'rating' <= 5`)
+@Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score'])
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -21,8 +23,8 @@ export class Rating {
   })
   id: number
 
-  @Column('tinyint', { name: 'rating', width: 1, default: 10 })
-  rating: boolean
+  @Column('tinyint', { name: 'score', width: 1, default: 5 })
+  score: number
 
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
@@ -46,7 +48,7 @@ export class Rating {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Manga, (manga) => manga.reviews, {
+  @ManyToOne(() => Manga, (manga) => manga.ratings, {
     onDelete: 'CASCADE',
     onUpdate: 'NO ACTION'
   })

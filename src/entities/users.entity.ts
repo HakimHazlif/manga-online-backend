@@ -16,6 +16,7 @@ import { Rating } from './rating.entity'
 import { Comment } from './comment.entity'
 import { Reaction } from './reaction.entity'
 import { Post } from './post.entity'
+import { Bookmark } from './bookmark.entity'
 
 @Entity('users', { schema: 'manga_online' })
 @Check(
@@ -163,4 +164,7 @@ export class User {
 
   @OneToMany(() => Post, (post) => post.user)
   posts: Post[]
+
+  @OneToMany(() => Bookmark, (bookmarks) => bookmarks.user)
+  bookmarks: Bookmark[]
 }

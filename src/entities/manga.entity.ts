@@ -1,4 +1,7 @@
 import {
+  AfterInsert,
+  AfterRemove,
+  AfterUpdate,
   Column,
   CreateDateColumn,
   Entity,
@@ -19,6 +22,8 @@ import { User } from './users.entity'
 import { Rating } from './rating.entity'
 import { Author } from './author.entity'
 import { Post } from './post.entity'
+import AppDataSource from '../config/db'
+import { Bookmark } from './bookmark.entity'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
@@ -135,6 +140,46 @@ export class Manga {
   @JoinColumn()
   user: User
 
-  @OneToMany(() => Rating, (rating) => rating.manga)
-  reviews: Rating[]
+  @OneToMany(() => Bookmark, (bookmarks) => bookmarks.manga)
+  bookmarks: Bookmark[]
+
+  @OneToMany(() => Rating, (ratings) => ratings.manga)
+  ratings: Rating[]
+
+  @Column('float', { name: 'rating_score', default: 0 })
+  ratingScore: number
+
+  @Column('float', { name: 'ratings_count', default: 0 })
+  ratingsCount: number
+
+  @Column('float', { name: 'bookmarks_count', default: 0 })
+  bookmarksCount: number
+
+  @AfterInsert()
+  @AfterUpdate()
+  @AfterRemove()
+  async updateMangaStats() {
+    const ratingRepo = AppDataSource.getRepository(Rating)
+    const bookmarkRepo = AppDataSource.getMongoRepository(Bookmark)
+    const mangaRepo = AppDataSource.getRepository(Manga)
+
+    const { avg, ratingCount } = await ratingRepo
+      .createQueryBuilder('rating')
+      .select('AVG(rating.score)', 'avg')
+      .addSelect('COUNT(rating.id)', 'count')
+      .where('rating.mangaId = :mangaId', { mangaId: this.id })
+      .getRawOne()
+
+    const { bookmarkCount } = await bookmarkRepo
+      .createQueryBuilder('bookmarks')
+      .select('COUNT(bookmarks.id)', 'count')
+      .where('bookmarks.mangaId = :mangaId', { mangaId: this.id })
+      .getRawOne()
+
+    await mangaRepo.update(this.id, {
+      ratingScore: avg || 0,
+      bookmarksCount: parseInt(bookmarkCount) || 0,
+      ratingsCount: parseInt(ratingCount) || 0
+    })
+  }
 }
