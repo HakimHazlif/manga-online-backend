@@ -13,6 +13,7 @@ import { Manga } from './manga.entity'
 import { Page } from './page.entity'
 import { User } from './users.entity'
 import { Bookmark } from './bookmark.entity'
+import { Favorite } from './favorite.entity'
 
 // @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })
@@ -92,4 +93,7 @@ export class Chapter {
 
   @OneToMany(() => Bookmark, (bookmarks) => bookmarks.chapter)
   bookmarks: Bookmark[]
+
+  @OneToMany(() => Favorite, (favorite) => favorite.chapter)
+  favorites: Favorite[]
 }

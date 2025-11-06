@@ -24,6 +24,7 @@ import { Author } from './author.entity'
 import { Post } from './post.entity'
 import AppDataSource from '../config/db'
 import { Bookmark } from './bookmark.entity'
+import { Favorite } from './favorite.entity'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
@@ -140,20 +141,26 @@ export class Manga {
   @JoinColumn()
   user: User
 
-  @OneToMany(() => Bookmark, (bookmarks) => bookmarks.manga)
+  @OneToMany(() => Bookmark, (bookmark) => bookmark.manga)
   bookmarks: Bookmark[]
 
-  @OneToMany(() => Rating, (ratings) => ratings.manga)
+  @OneToMany(() => Favorite, (favorite) => favorite.manga)
+  favorites: Favorite[]
+
+  @OneToMany(() => Rating, (rating) => rating.manga)
   ratings: Rating[]
 
   @Column('float', { name: 'rating_score', default: 0 })
   ratingScore: number
 
-  @Column('float', { name: 'ratings_count', default: 0 })
+  @Column('int', { name: 'ratings_count', default: 0 })
   ratingsCount: number
 
-  @Column('float', { name: 'bookmarks_count', default: 0 })
+  @Column('int', { name: 'bookmarks_count', default: 0 })
   bookmarksCount: number
+
+  @Column('int', { name: 'favorites_count', default: 0 })
+  favoritesCount: number
 
   @AfterInsert()
   @AfterUpdate()
@@ -161,6 +168,7 @@ export class Manga {
   async updateMangaStats() {
     const ratingRepo = AppDataSource.getRepository(Rating)
     const bookmarkRepo = AppDataSource.getMongoRepository(Bookmark)
+    const favoriteRepo = AppDataSource.getMongoRepository(Favorite)
     const mangaRepo = AppDataSource.getRepository(Manga)
 
     const { avg, ratingCount } = await ratingRepo
@@ -176,9 +184,16 @@ export class Manga {
       .where('bookmarks.mangaId = :mangaId', { mangaId: this.id })
       .getRawOne()
 
+    const { favoriteCount } = await favoriteRepo
+      .createQueryBuilder('favorites')
+      .select('COUNT(favorites.id)', 'count')
+      .where('favorites.mangaId = :mangaId', { mangaId: this.id })
+      .getRawOne()
+
     await mangaRepo.update(this.id, {
       ratingScore: avg || 0,
       bookmarksCount: parseInt(bookmarkCount) || 0,
+      favoritesCount: parseInt(favoriteCount) || 0,
       ratingsCount: parseInt(ratingCount) || 0
     })
   }
