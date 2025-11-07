@@ -6,8 +6,6 @@ import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
 import { Repository } from 'typeorm'
-import { Category } from '../entities/category.entity'
-import { CategoryManga } from '../entities/categoryManga.entity'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   constructor(mangaRepository: Repository<Manga>) {
@@ -22,8 +20,18 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
   ): Promise<[Manga[], number]> {
     const query = this.repository
       .createQueryBuilder('manga')
+      .select('manga')
+      .addSelect('AVG(r.score)', 'rating_score')
+      .addSelect('COUNT(DISTINCT r.id)', 'ratings_count')
+      .addSelect('COUNT(DISTINCT b.id)', 'bookmarks_count')
+      .addSelect('COUNT(DISTINCT f.id)', 'favorites_count')
 
-      .leftJoinAndSelect('manga.categories', 'categories')
+      .leftJoin('ratings', 'r', 'manga.id = r.manga_id')
+      .leftJoin('bookmarks', 'b', 'manga.id = b.manga_id')
+      .leftJoin('favorites', 'f', 'manga.id = f.manga_id')
+
+      .leftJoin('manga.categories', 'categories')
+      .groupBy('manga.id')
 
     // addWhere for each filter
     if (filters) {
@@ -47,7 +55,21 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     // pagination
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
-    return query.getManyAndCount()
+    const results = await query.getRawAndEntities()
+    const entities = results.entities
+    const raw = results.raw
+
+    const result = entities.map((m, i) => ({
+      ...m,
+      rating: {
+        rating_score: parseFloat(raw[i].rating_score),
+        ratings_count: parseInt(raw[i].ratings_count)
+      },
+      bookmarks_count: parseInt(raw[i].bookmarks_count),
+      favorites_count: parseInt(raw[i].favorites_count)
+    }))
+
+    return [result, result.length]
   }
 
   async findSimilarManga(

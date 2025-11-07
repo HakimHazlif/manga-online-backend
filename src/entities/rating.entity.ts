@@ -11,6 +11,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
+import AppDataSource from '../config/db'
 
 @Entity('ratings')
 @Check(`score >= 1 AND score <= 5`)
