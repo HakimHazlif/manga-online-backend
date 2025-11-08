@@ -30,6 +30,19 @@ export class BookmarkController extends BaseController<
     new CreatedResponse(res, item).send()
   })
 
+  findBookmark = catchAsync(async (req, res, next) => {
+    const currentPath = req.baseUrl.split('/')[3]
+    const bookmarkWere = {
+      userId: req.user?.id as number,
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : IsNull(),
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : IsNull()
+    }
+
+    const bookmark = await this.service.findOneBy(bookmarkWere)
+
+    new OkResponse(res, bookmark).send()
+  })
+
   updateBookmarkStatus = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
 
