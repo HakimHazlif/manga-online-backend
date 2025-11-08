@@ -12,13 +12,10 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     super(mangaRepository, 'manga')
   }
 
-  async findAll(
+  private async getTotalCount(
     filters?: FindMangaParams,
-    pagination?: PaginationParams,
-    sortation?: SortationParams,
     search?: string
-  ): Promise<[Manga[], number]> {
-    // First, get the count (more efficient without all the joins)
+  ): Promise<number> {
     const countQuery = this.repository.createQueryBuilder('manga')
 
     if (filters) {
@@ -34,9 +31,19 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
       countQuery.andWhere(searchClause.andWhere, searchClause.value)
     }
 
-    const totalCount = await countQuery.getCount()
+    return await countQuery.getCount()
+  }
 
-    // Main query - build subquery for aggregations
+  private async getAggregatedData(mangaIds?: number[]): Promise<
+    Array<
+      Manga & {
+        rating_score: string
+        ratings_count: string
+        bookmarks_count: string
+        favorites_count: string
+      }
+    >
+  > {
     const subQuery = this.repository
       .createQueryBuilder('manga')
       .select('manga.id', 'id')
@@ -48,48 +55,70 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
       .leftJoin('bookmarks', 'b', 'manga.id = b.manga_id')
       .leftJoin('favorites', 'f', 'manga.id = f.manga_id')
       .groupBy('manga.id')
+      .whereInIds(mangaIds)
 
-    // Apply filters to subquery
+    // Get the aggregated data
+    return await subQuery.getRawMany()
+  }
+
+  private async getFilteredSortedAndPaginatedManga(
+    filters?: FindMangaParams,
+    pagination?: PaginationParams,
+    sortation?: SortationParams,
+    search?: string
+  ): Promise<Manga[]> {
+    const query = this.repository
+      .createQueryBuilder('manga')
+
+      .leftJoinAndSelect('manga.categories', 'categories')
+
+    // addWhere for each filter
     if (filters) {
-      const filterClause = new Filter(this.table, filters).giveWhereClause()
-      filterClause.forEach((flt) => subQuery.andWhere(flt.where, flt.value))
+      const filterCluase = new Filter(this.table, filters).giveWhereClause()
+      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
     }
 
+    // search
     if (search?.trim()) {
       const searchClause = new SearchClause(
         this.table as 'manga',
         search
       ).giveWhereClause()
-      subQuery.andWhere(searchClause.andWhere, searchClause.value)
+      query.andWhere(searchClause.andWhere, searchClause.value)
     }
 
-    // Apply sorting and pagination to subquery
+    // orderBy
     if (sortation)
-      subQuery.orderBy(`manga.${sortation.sortBy}`, sortation.sortOrder)
+      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
 
-    if (pagination) subQuery.offset(pagination.offset).limit(pagination.limit)
+    // pagination
+    if (pagination) query.skip(pagination.offset).take(pagination.limit)
+
+    return await query.getMany()
+  }
+
+  private async mergeMangaStats(mangas: Manga[]): Promise<
+    Array<
+      Manga & {
+        rating: {
+          rating_score: number
+          ratings_count: number
+        }
+        bookmarks_count: number
+        favorites_count: number
+      }
+    >
+  > {
+    const mangaIds: number[] = mangas.map((row) => row.id)
 
     // Get the aggregated data
-    const aggregatedData = await subQuery.getRawMany()
-
-    if (aggregatedData.length === 0) {
-      return [[], totalCount]
-    }
-
-    const mangaIds = aggregatedData.map((row) => row.id)
-
-    // Now fetch the full manga entities with categories in one go
-    const mangas = await this.repository
-      .createQueryBuilder('manga')
-      .leftJoinAndSelect('manga.categories', 'categories')
-      .whereInIds(mangaIds)
-      .getMany()
+    const aggregatedData = await this.getAggregatedData(mangaIds)
 
     // Create a map for quick lookup
     const aggregatedMap = new Map(aggregatedData.map((row) => [row.id, row]))
 
     // Merge the data
-    const result = mangas.map((manga) => {
+    return mangas.map((manga) => {
       const stats = aggregatedMap.get(manga.id)
       return {
         ...manga,
@@ -101,6 +130,30 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
         favorites_count: parseInt(stats?.favorites_count || '0')
       }
     })
+  }
+
+  async findAll(
+    filters?: FindMangaParams,
+    pagination?: PaginationParams,
+    sortation?: SortationParams,
+    search?: string
+  ): Promise<[Manga[], number]> {
+    // First, get the count (more efficient without all the joins)
+    const totalCount = await this.getTotalCount(filters, search)
+    // get filtered, sorted, and paginated manga
+    const mangas = await this.getFilteredSortedAndPaginatedManga(
+      filters,
+      pagination,
+      sortation,
+      search
+    )
+
+    if (mangas.length === 0) {
+      return [[], totalCount]
+    }
+
+    // Merge the data
+    const result = await this.mergeMangaStats(mangas)
 
     return [result, totalCount]
   }
@@ -110,7 +163,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     typeId: number | null,
     categoryIds: number[]
   ): Promise<Manga[]> {
-    return await this.repository
+    const mangas = await this.repository
       .createQueryBuilder('manga')
       .leftJoin('manga.categories', 'category')
       .where('category.id IN (:...categoryIds)', { categoryIds })
@@ -122,5 +175,11 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
       .orderBy('RAND()')
       .limit(10)
       .getMany()
+
+    if (mangas.length === 0) {
+      return []
+    }
+
+    return await this.mergeMangaStats(mangas)
   }
 }
