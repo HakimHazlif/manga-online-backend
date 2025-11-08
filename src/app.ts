@@ -12,6 +12,7 @@ import authRouter from './routers/auth.route'
 import oauthRouter from './routers/oauth.route'
 import comictypeRouter from './routers/comictype.route'
 import postRouter from './routers/post.route'
+import bookmarkRouter from './routers/bookmark.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError.class'
 import cors from 'cors'
@@ -92,6 +93,7 @@ app.use('/api/v4/users', userRouter)
 app.use('/api/v4/categories', categoryRouter)
 app.use('/api/v4/permissions', permissionRouter)
 app.use('/api/v4/posts', postRouter)
+app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/comments', commentRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 

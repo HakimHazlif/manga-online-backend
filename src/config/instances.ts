@@ -44,6 +44,9 @@ import { Config } from './config'
 import { OAuthController } from '../controllers/oauth.controller'
 import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
 import { XOAuthProvider } from '../utils/xOAuth.class'
+import { Bookmark } from '../entities/bookmark.entity'
+import { BookmarkService } from '../services/bookmark.service'
+import { BookmarkController } from '../controllers/bookmark.controller'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -59,6 +62,7 @@ export const roleRepository = AppDataSource.getRepository(Roles)
 export const comictypeRepository = AppDataSource.getRepository(Comictype)
 export const commentRepository = AppDataSource.getRepository(Comment)
 export const postRepository = AppDataSource.getRepository(Post)
+export const bookmarkRepository = AppDataSource.getRepository(Bookmark)
 
 // utils
 
@@ -83,6 +87,7 @@ export const permissionRoleService = new PermissionRoleService(
 export const comictypeService = new ComictypeService(comictypeRepository)
 export const commentService = new CommentService(commentRepository)
 export const postService = new PostService(postRepository)
+export const bookmarkService = new BookmarkService(bookmarkRepository)
 
 // contollers
 export const authController = new AuthController(
@@ -111,3 +116,4 @@ export const permissionRoleController = new PermissionRoleController(
 export const comictypeController = new ComictypeController(comictypeService)
 export const commentController = new CommentController(commentService)
 export const postController = new PostController(postService)
+export const bookmarkController = new BookmarkController(bookmarkService)
