@@ -4,7 +4,7 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { CreateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
+import { CreateOrUpdateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
 
 const router = express.Router({ mergeParams: true })
 
@@ -14,9 +14,14 @@ router
   .route('/')
   .post(
     validRequiredParams(),
-    validateBodyDto(CreateBookmarkDto),
+    validateBodyDto(CreateOrUpdateBookmarkDto),
     bookmarkController.addBookmark
   )
   .delete(validRequiredParams(), bookmarkController.removeBookmark)
+  .patch(
+    validRequiredParams(),
+    validateBodyDto(CreateOrUpdateBookmarkDto),
+    bookmarkController.updateBookmarkStatus
+  )
 
 export default router

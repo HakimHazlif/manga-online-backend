@@ -127,6 +127,7 @@ export abstract class BaseService<
       where: { id }
     } as FindOneOptions<TEntity>)
 
+    // clean the updateItemDto of undefineds to protect our data
     for (const key in updateItemDto) {
       if (updateItemDto[key] === undefined) {
         delete updateItemDto[key]
@@ -140,10 +141,16 @@ export abstract class BaseService<
   }
 
   async deleteById(id: number): Promise<void> {
+    // await this.findOneOrFail({
+    //   where: {id}
+    // })
+
     await this.repository.delete(id)
   }
 
   async deleteBy(where: FindOptionsWhere<TEntity>) {
+    await this.findOneOrFail({ where })
+
     await this.repository.delete(where)
   }
 
