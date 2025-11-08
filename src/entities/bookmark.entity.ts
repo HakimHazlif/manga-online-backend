@@ -1,7 +1,9 @@
 import {
+  Check,
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   ManyToOne,
   PrimaryGeneratedColumn,
   Unique,
@@ -13,11 +15,18 @@ import { User } from './users.entity'
 import { Chapter } from './chapter.entity'
 
 @Entity({ name: 'bookmarks' })
-@Unique('user_manga_chapter_bookmark_unique', [
-  'userId',
-  'mangaId',
-  'chapterId'
-])
+@Index('user_manga_unique', ['userId', 'mangaId'], {
+  unique: true,
+  where: '"chapter_id" IS NULL'
+})
+@Index('user_chapter_unique', ['userId', 'chapterId'], {
+  unique: true,
+  where: '"manga_id" IS NULL'
+})
+@Check(`
+  (manga_id IS NOT NULL AND chapter_id IS NULL) 
+  OR (manga_id IS NULL AND chapter_id IS NOT NULL)
+`)
 export class Bookmark {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
@@ -29,8 +38,8 @@ export class Bookmark {
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
 
-  @Column('int', { name: 'manga_id', unsigned: true })
-  mangaId: number
+  @Column('int', { name: 'manga_id', unsigned: true, nullable: true })
+  mangaId: number | null
 
   @Column('int', { name: 'chapter_id', unsigned: true, nullable: true })
   chapterId: number | null
@@ -57,12 +66,15 @@ export class Bookmark {
   @ManyToOne(() => User, (user) => user.bookmarks, { onDelete: 'CASCADE' })
   user: User
 
-  @ManyToOne(() => Manga, (manga) => manga.bookmarks, { onDelete: 'CASCADE' })
+  @ManyToOne(() => Manga, (manga) => manga.bookmarks, {
+    nullable: true,
+    onDelete: 'CASCADE'
+  })
   manga: Manga
 
   @ManyToOne(() => Chapter, (chapter) => chapter.bookmarks, {
     nullable: true,
     onDelete: 'CASCADE'
   })
-  chapter: Chapter | null
+  chapter: Chapter
 }

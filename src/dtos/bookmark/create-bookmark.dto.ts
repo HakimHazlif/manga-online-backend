@@ -1,42 +1,10 @@
 import { Expose } from 'class-transformer'
-import { IsEnum, IsNotEmpty, IsNumber } from 'class-validator'
+import { IsEnum, IsNotEmpty, IsNumber, IsOptional } from 'class-validator'
 import { BookmarkStatus } from '../../types/bookmark.type'
 
-export class CreateBookmarkForMangaDto {
+export class CreateBookmarkDto {
   @Expose()
-  @IsNotEmpty()
-  @IsNumber()
-  userId: number
-
-  @Expose()
-  @IsNotEmpty()
-  @IsNumber()
-  mangaId: number
-
-  @Expose()
-  @IsNotEmpty()
-  @IsEnum(BookmarkStatus)
-  status: BookmarkStatus
-}
-
-export class CreateBookmarkForChapterDto {
-  @Expose()
-  @IsNotEmpty()
-  @IsNumber()
-  userId: number
-
-  @Expose()
-  @IsNotEmpty()
-  @IsNumber()
-  mangaId: number
-
-  @Expose()
-  @IsNotEmpty()
-  @IsNumber()
-  chapterId: number
-
-  @Expose()
-  @IsNotEmpty()
+  @IsOptional()
   @IsEnum(BookmarkStatus)
   status: BookmarkStatus
 }

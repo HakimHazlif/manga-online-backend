@@ -13,6 +13,7 @@ import {
   permissionsController
 } from '../config/instances'
 import commentRouter from './comment.route'
+import bookmarkRouter from './bookmark.route'
 import { CreateMangaDto } from '../dtos/manga/create-manga.dto'
 import { UpdateMangaDto } from '../dtos/manga/update-manga.dto'
 
@@ -58,5 +59,6 @@ router.get(
 )
 
 router.use('/:id/comments', commentRouter)
+router.use('/:id/bookmarks', bookmarkRouter)
 
 export default router
