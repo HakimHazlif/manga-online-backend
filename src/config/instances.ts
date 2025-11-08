@@ -47,6 +47,9 @@ import { XOAuthProvider } from '../utils/xOAuth.class'
 import { Bookmark } from '../entities/bookmark.entity'
 import { BookmarkService } from '../services/bookmark.service'
 import { BookmarkController } from '../controllers/bookmark.controller'
+import { Favorite } from '../entities/favorite.entity'
+import { FavoriteService } from '../services/favorite.service'
+import { FavoriteController } from '../controllers/favorite.controller'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -63,6 +66,7 @@ export const comictypeRepository = AppDataSource.getRepository(Comictype)
 export const commentRepository = AppDataSource.getRepository(Comment)
 export const postRepository = AppDataSource.getRepository(Post)
 export const bookmarkRepository = AppDataSource.getRepository(Bookmark)
+export const favoriteRepository = AppDataSource.getRepository(Favorite)
 
 // utils
 
@@ -88,6 +92,7 @@ export const comictypeService = new ComictypeService(comictypeRepository)
 export const commentService = new CommentService(commentRepository)
 export const postService = new PostService(postRepository)
 export const bookmarkService = new BookmarkService(bookmarkRepository)
+export const favoriteService = new FavoriteService(favoriteRepository)
 
 // contollers
 export const authController = new AuthController(
@@ -117,3 +122,4 @@ export const comictypeController = new ComictypeController(comictypeService)
 export const commentController = new CommentController(commentService)
 export const postController = new PostController(postService)
 export const bookmarkController = new BookmarkController(bookmarkService)
+export const favoriteController = new FavoriteController(favoriteService)
