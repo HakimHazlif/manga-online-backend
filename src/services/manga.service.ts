@@ -1,7 +1,7 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
-import { Manga } from '../entities/manga.entity'
+import { Manga, MangaStatics } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
@@ -97,18 +97,9 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     return await query.getMany()
   }
 
-  private async mergeMangaStats(mangas: Manga[]): Promise<
-    Array<
-      Manga & {
-        rating: {
-          rating_score: number
-          ratings_count: number
-        }
-        bookmarks_count: number
-        favorites_count: number
-      }
-    >
-  > {
+  private async mergeMangaStats(
+    mangas: Manga[]
+  ): Promise<Array<Manga & MangaStatics>> {
     const mangaIds: number[] = mangas.map((row) => row.id)
 
     // Get the aggregated data
@@ -123,11 +114,11 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
       return {
         ...manga,
         rating: {
-          rating_score: parseFloat(stats?.rating_score || '0'),
-          ratings_count: parseInt(stats?.ratings_count || '0')
+          ratingScore: parseFloat(stats?.rating_score || '0'),
+          ratingsCount: parseInt(stats?.ratings_count || '0')
         },
-        bookmarks_count: parseInt(stats?.bookmarks_count || '0'),
-        favorites_count: parseInt(stats?.favorites_count || '0')
+        bookmarksCount: parseInt(stats?.bookmarks_count || '0'),
+        favoritesCount: parseInt(stats?.favorites_count || '0')
       }
     })
   }
@@ -189,14 +180,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
   }: {
     id?: number
     slug?: string
-  }): Promise<
-    | (Manga & {
-        rating: { rating_score: number; ratings_count: number }
-        bookmarks_count: number
-        favorites_count: number
-      })
-    | null
-  > {
+  }): Promise<(Manga & MangaStatics) | null> {
     const query = this.repository
       .createQueryBuilder('manga')
       .leftJoinAndSelect('manga.categories', 'categories')

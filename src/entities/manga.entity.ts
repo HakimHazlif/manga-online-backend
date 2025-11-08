@@ -150,3 +150,12 @@ export class Manga {
   @OneToMany(() => Rating, (rating) => rating.manga)
   ratings: Rating[]
 }
+
+export type MangaStatics = {
+  rating: {
+    ratingScore: number
+    ratingsCount: number
+  }
+  bookmarksCount: number
+  favoritesCount: number
+}
