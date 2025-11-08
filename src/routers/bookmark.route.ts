@@ -17,5 +17,6 @@ router
     validateBodyDto(CreateBookmarkDto),
     bookmarkController.addBookmark
   )
+  .delete(validRequiredParams(), bookmarkController.removeBookmark)
 
 export default router
