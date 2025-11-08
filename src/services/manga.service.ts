@@ -5,7 +5,7 @@ import { Manga } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
-import { Repository } from 'typeorm'
+import { FindOptionsWhere, Repository } from 'typeorm'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   constructor(mangaRepository: Repository<Manga>) {
@@ -181,5 +181,39 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     }
 
     return await this.mergeMangaStats(mangas)
+  }
+
+  async findOneMangaByIdOrSlug({
+    id,
+    slug
+  }: {
+    id?: number
+    slug?: string
+  }): Promise<
+    | (Manga & {
+        rating: { rating_score: number; ratings_count: number }
+        bookmarks_count: number
+        favorites_count: number
+      })
+    | null
+  > {
+    const query = this.repository
+      .createQueryBuilder('manga')
+      .leftJoinAndSelect('manga.categories', 'categories')
+      .leftJoinAndSelect('manga.status', 'status')
+
+    if (id) {
+      query.where('manga.id = :id', { id })
+    } else if (slug) {
+      query.where('manga.slug = :slug', { slug })
+    } else {
+      return null
+    }
+
+    const manga = await query.getOne()
+    if (!manga) return null
+
+    const [enriched] = await this.mergeMangaStats([manga])
+    return enriched
   }
 }
