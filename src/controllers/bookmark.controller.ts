@@ -1,10 +1,22 @@
-import { IsNull } from 'typeorm'
+import {
+  FindOperator,
+  FindOptionsWhere,
+  FindOptionsWhereProperty,
+  IsNull
+} from 'typeorm'
 import { BaseController } from '../core/base.controller'
 import { Bookmark } from '../entities/bookmark.entity'
 import { BookmarkService } from '../services/bookmark.service'
 import { BookmarkStatus } from '../types/bookmark.type'
 import catchAsync from '../utils/catchAsync'
-import { CreatedResponse, OkResponse } from '../utils/successfulResponse.class'
+import {
+  CreatedResponse,
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
+import { CreateOrUpdateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 
 export class BookmarkController extends BaseController<
   Bookmark,
@@ -39,6 +51,39 @@ export class BookmarkController extends BaseController<
     const bookmark = await this.service.findOneBy(bookmarkWere)
 
     new OkResponse(res, bookmark).send()
+  })
+
+  findOwnBookmarks = catchAsync(async (req, res, next) => {
+    const filters: CreateOrUpdateBookmarkDto = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sortation: SortationParams = res.locals.sortation
+
+    const currentPath = req.baseUrl.split('/')[3]
+    let bookmarkWere: {
+      userId: number
+      chapterId?: number | null
+      mangaId?: number | null
+    } & CreateOrUpdateBookmarkDto = {
+      userId: req.user?.id as number,
+      ...filters
+    }
+
+    if (currentPath === 'manga') bookmarkWere.chapterId = null
+    else bookmarkWere.mangaId = null
+
+    const [bookmarks, total] = await this.service.findAll(
+      bookmarkWere,
+      pagination,
+      sortation
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      bookmarks,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   updateBookmarkStatus = catchAsync(async (req, res, next) => {

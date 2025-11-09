@@ -9,6 +9,7 @@ import {
 } from '../middlewares/query.middleware'
 import {
   authController,
+  bookmarkController,
   mangaController,
   permissionsController
 } from '../config/instances'
@@ -29,6 +30,14 @@ router
     validateBodyDto(CreateMangaDto),
     mangaController.creat
   )
+
+router.get(
+  '/bookmarks',
+  authController.authProtect,
+  setFilter,
+  setPaginationSortation,
+  bookmarkController.findOwnBookmarks
+)
 
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
 router.get(

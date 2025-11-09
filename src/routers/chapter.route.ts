@@ -12,6 +12,7 @@ import {
 } from '../middlewares/query.middleware'
 import {
   authController,
+  bookmarkController,
   chapterController,
   permissionsController
 } from '../config/instances'
@@ -29,6 +30,14 @@ router
     permissionsController.restrictTo('add_chapter'),
     chapterController.creat
   )
+
+router.get(
+  '/bookmarks',
+  authController.authProtect,
+  setFilter,
+  setPaginationSortation,
+  bookmarkController.findOwnBookmarks
+)
 
 router
   .route('/:id')
