@@ -8,19 +8,17 @@ import { CreateOrUpdateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
 
 const router = express.Router({ mergeParams: true })
 
-router.use(authController.authProtect)
+router.use(authController.authProtect, validRequiredParams())
 
 router
   .route('/')
-  .get(validRequiredParams(), bookmarkController.findBookmark)
+  .get(bookmarkController.findOwnBookmark)
   .post(
-    validRequiredParams(),
     validateBodyDto(CreateOrUpdateBookmarkDto),
-    bookmarkController.addBookmark
+    bookmarkController.addToBookmarks
   )
-  .delete(validRequiredParams(), bookmarkController.removeBookmark)
+  .delete(bookmarkController.removeFromBookmarks)
   .patch(
-    validRequiredParams(),
     validateBodyDto(CreateOrUpdateBookmarkDto),
     bookmarkController.updateBookmarkStatus
   )

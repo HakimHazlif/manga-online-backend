@@ -14,7 +14,7 @@ export class BookmarkController extends BaseController<
     super(bookmarkService)
   }
 
-  addBookmark = catchAsync(async (req, res, next) => {
+  addToBookmarks = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
     const newBookmark = {
       userId: req.user?.id as number,
@@ -28,7 +28,7 @@ export class BookmarkController extends BaseController<
     new CreatedResponse(res, item).send()
   })
 
-  findBookmark = catchAsync(async (req, res, next) => {
+  findOwnBookmark = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
     const bookmarkWere = {
       userId: req.user?.id as number,
@@ -59,7 +59,7 @@ export class BookmarkController extends BaseController<
     new OkResponse(res, updatedBookmark).send()
   })
 
-  removeBookmark = catchAsync(async (req, res, next) => {
+  removeFromBookmarks = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
     const bookmark = {
       userId: req.user?.id as number,
