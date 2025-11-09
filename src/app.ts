@@ -14,6 +14,7 @@ import comictypeRouter from './routers/comictype.route'
 import postRouter from './routers/post.route'
 import bookmarkRouter from './routers/bookmark.route'
 import favoriteRouter from './routers/favorite.route'
+import ratingRouter from './routers/rating.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/appError.class'
 import cors from 'cors'
@@ -96,6 +97,7 @@ app.use('/api/v4/permissions', permissionRouter)
 app.use('/api/v4/posts', postRouter)
 app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/favorites', favoriteRouter)
+app.use('/api/v4/ratings', ratingRouter)
 app.use('/api/v4/comments', commentRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 

@@ -17,6 +17,7 @@ import {
 import commentRouter from './comment.route'
 import bookmarkRouter from './bookmark.route'
 import favoriteRouter from './favorite.route'
+import ratingRouter from './rating.route'
 import { CreateMangaDto } from '../dtos/manga/create-manga.dto'
 import { UpdateMangaDto } from '../dtos/manga/update-manga.dto'
 
@@ -79,5 +80,6 @@ router.get(
 router.use('/:id/comments', commentRouter)
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
+router.use('/:id/ratings', ratingRouter)
 
 export default router

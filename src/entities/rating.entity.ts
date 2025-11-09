@@ -15,6 +15,10 @@ import AppDataSource from '../config/db'
 
 @Entity('ratings')
 @Check(`score >= 1 AND score <= 5`)
+@Check(`
+    (user_id IS NOT NULL AND ip_address IS NULL)
+    OR (user_id IS NULL AND ip_address IS NOT NULL)
+  `)
 // @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score', 'ipAddress'])
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
@@ -27,7 +31,7 @@ export class Rating {
   @Column('tinyint', { name: 'score', width: 1, default: 5, nullable: false })
   score: number
 
-  @Column('int', { name: 'user_id', unsigned: true })
+  @Column('int', { name: 'user_id', unsigned: true, nullable: true })
   userId: number
 
   @Column('int', { name: 'manga_id', unsigned: true })
