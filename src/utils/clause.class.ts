@@ -2,7 +2,7 @@ export interface clauseBuilder {
   giveWhereClause(): {
     andWhere: string
     value: {
-      [key: string]: string | string[]
+      [key: string]: string | string[] | null
     }
   }
 }
@@ -50,7 +50,25 @@ export class WhereClause implements clauseBuilder {
     private readonly operation: string
   ) {}
 
-  giveWhereClause(): { andWhere: string; value: { [key: string]: string } } {
+  giveWhereClause(): {
+    andWhere: string
+    value: { [key: string]: string | null }
+  } {
+    if (!this.value && this.operation === '!=')
+      return {
+        andWhere: `${this.table}.${this.column} IS NOT NULL`,
+        value: {
+          [this.key]: this.value
+        }
+      }
+    else if (!this.value && this.operation === '=')
+      return {
+        andWhere: `${this.table}.${this.column} IS NULL`,
+        value: {
+          [this.key]: this.value
+        }
+      }
+
     return {
       andWhere: `${this.table}.${this.column} ${this.operation} (:${this.key})`,
       value: {
