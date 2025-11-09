@@ -12,7 +12,8 @@ import {
   bookmarkController,
   favoriteController,
   mangaController,
-  permissionsController
+  permissionsController,
+  ratingController
 } from '../config/instances'
 import commentRouter from './comment.route'
 import bookmarkRouter from './bookmark.route'
@@ -46,6 +47,13 @@ router.get(
   setFilter,
   setPaginationSortation,
   favoriteController.findOwnFavorites
+)
+router.get(
+  '/ratings',
+  authController.authProtect,
+  setFilter,
+  setPaginationSortation,
+  ratingController.findOwnRatings
 )
 
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)

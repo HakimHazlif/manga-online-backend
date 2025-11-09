@@ -1,8 +1,15 @@
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 import { BaseController } from '../core/base.controller'
+import { RatingBodyDto } from '../dtos/rating/rating-body.dto'
 import { Rating } from '../entities/rating.entity'
 import { RatingService } from '../services/rating.service'
 import catchAsync from '../utils/catchAsync'
-import { CreatedResponse, OkResponse } from '../utils/successfulResponse.class'
+import {
+  CreatedResponse,
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export class RatingController extends BaseController<Rating, RatingService> {
   constructor(ratingService: RatingService) {
@@ -50,6 +57,33 @@ export class RatingController extends BaseController<Rating, RatingService> {
     const bookmark = await this.service.findOneBy(ratingWhere)
 
     new OkResponse(res, bookmark).send()
+  })
+
+  findOwnRatings = catchAsync(async (req, res, next) => {
+    const filters: RatingBodyDto = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sortation: SortationParams = res.locals.sortation
+
+    let bookmarkWere: {
+      userId: number
+    } & RatingBodyDto = {
+      userId: req.user?.id as number,
+      ...filters
+    }
+
+    const [bookmarks, total] = await this.service.findAll(
+      bookmarkWere,
+      pagination,
+      sortation
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      bookmarks,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   updateOwnRating = catchAsync(async (req, res, next) => {
