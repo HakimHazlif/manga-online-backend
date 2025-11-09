@@ -1,8 +1,15 @@
 import express from 'express'
-import { authController } from '../config/instances'
+import { authController, favoriteController } from '../config/instances'
+import { validRequiredParams } from '../middlewares/request.middleware'
 
 const router = express.Router({ mergeParams: true })
 
-router.use(authController.authProtect)
+router.use(authController.authProtect, validRequiredParams())
+
+router
+  .route('/')
+  .get(favoriteController.findOwnFavorite)
+  .post(favoriteController.addToFavorites)
+  .delete(favoriteController.removeFromFavorites)
 
 export default router

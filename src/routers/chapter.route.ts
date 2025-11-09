@@ -5,6 +5,7 @@ import {
 } from '../middlewares/request.middleware'
 import commentRouter from './comment.route'
 import bookmarkRouter from './bookmark.route'
+import favoriteRouter from './favorite.route'
 import {
   setFilter,
   setPaginationSortation
@@ -48,5 +49,6 @@ router
 
 router.use('/:id/comments', commentRouter)
 router.use('/:id/bookmarks', bookmarkRouter)
+router.use('/:id/favorites', favoriteRouter)
 
 export default router
