@@ -14,6 +14,7 @@ import {
   authController,
   bookmarkController,
   chapterController,
+  favoriteController,
   permissionsController
 } from '../config/instances'
 import { CreateChapterDto } from '../dtos/chapter/create-chapter.dto'
@@ -37,6 +38,13 @@ router.get(
   setFilter,
   setPaginationSortation,
   bookmarkController.findOwnBookmarks
+)
+router.get(
+  '/favorites',
+  authController.authProtect,
+  setFilter,
+  setPaginationSortation,
+  favoriteController.findOwnFavorites
 )
 
 router

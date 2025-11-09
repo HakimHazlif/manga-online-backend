@@ -10,6 +10,7 @@ import {
 import {
   authController,
   bookmarkController,
+  favoriteController,
   mangaController,
   permissionsController
 } from '../config/instances'
@@ -37,6 +38,13 @@ router.get(
   setFilter,
   setPaginationSortation,
   bookmarkController.findOwnBookmarks
+)
+router.get(
+  '/favorites',
+  authController.authProtect,
+  setFilter,
+  setPaginationSortation,
+  favoriteController.findOwnFavorites
 )
 
 router.get('/id/:id', validRequiredParams(), mangaController.findOneById)

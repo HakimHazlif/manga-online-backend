@@ -3,7 +3,13 @@ import { BaseController } from '../core/base.controller'
 import { Favorite } from '../entities/favorite.entity'
 import { FavoriteService } from '../services/favorite.service'
 import catchAsync from '../utils/catchAsync'
-import { CreatedResponse, OkResponse } from '../utils/successfulResponse.class'
+import {
+  CreatedResponse,
+  OkResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
+import { PaginationParams } from '../common/pagination.params'
+import { SortationParams } from '../common/sortation.params'
 
 export class FavoriteController extends BaseController<
   Favorite,
@@ -37,6 +43,37 @@ export class FavoriteController extends BaseController<
     const bookmark = await this.service.findOneBy(favoriteWhere)
 
     new OkResponse(res, bookmark).send()
+  })
+
+  findOwnFavorites = catchAsync(async (req, res, next) => {
+    const pagination: PaginationParams = res.locals.pagination
+    const sortation: SortationParams = res.locals.sortation
+
+    const currentPath = req.baseUrl.split('/')[3]
+    let bookmarkWere: {
+      userId: number
+      chapterId?: number | null
+      mangaId?: number | null
+    } = {
+      userId: req.user?.id as number
+    }
+
+    if (currentPath === 'manga') bookmarkWere.chapterId = null
+    else bookmarkWere.mangaId = null
+
+    const [favorites, total] = await this.service.findAll(
+      bookmarkWere,
+      pagination,
+      sortation
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      favorites,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
   })
 
   removeFromFavorites = catchAsync(async (req, res, next) => {
