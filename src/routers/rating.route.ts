@@ -19,10 +19,17 @@ router.use(authController.authProtect)
 
 router
   .route('/')
+  .get(validRequiredParams(), ratingController.findOwnRating)
   .post(
     validRequiredParams(),
     validateBodyDto(RatingBodyDto),
     ratingController.addRatingByUser
   )
+  .patch(
+    validRequiredParams(),
+    validateBodyDto(RatingBodyDto),
+    ratingController.updateOwnRating
+  )
+  .delete(validRequiredParams(), ratingController.removeOwnRating)
 
 export default router
