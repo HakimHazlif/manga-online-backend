@@ -17,6 +17,7 @@ import {
 import { CreateOrUpdateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
+import AppError from '../utils/appError.class'
 
 export class BookmarkController extends BaseController<
   Bookmark,
@@ -115,5 +116,24 @@ export class BookmarkController extends BaseController<
     await this.service.deleteBy(bookmark)
 
     res.sendStatus(204)
+  })
+
+  findMangaBookmarksCount = catchAsync(async (req, res, next) => {
+    const currentPath = req.baseUrl.split('/')[3]
+    const correctParams = ['manga', 'chapters']
+
+    if (!correctParams.includes(currentPath))
+      return next(
+        new AppError(
+          'لا يمكن إيجاد الإشارات المرجعية سوى للفصول أو المانجا',
+          400
+        )
+      )
+
+    const bookmarksCount = await this.service.getMangaBookmarksCount(
+      Number(req.params.id)
+    )
+
+    new OkResponse(res, { bookmarksCount }).send()
   })
 }

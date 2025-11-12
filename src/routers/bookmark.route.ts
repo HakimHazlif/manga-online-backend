@@ -8,6 +8,8 @@ import { CreateOrUpdateBookmarkDto } from '../dtos/bookmark/create-bookmark.dto'
 
 const router = express.Router({ mergeParams: true })
 
+router.get('/count', bookmarkController.findMangaBookmarksCount)
+
 router.use(authController.authProtect, validRequiredParams())
 
 router
