@@ -109,12 +109,11 @@ export class BookmarkController extends BaseController<
     const bookmark = {
       userId: req.user?.id as number,
       mangaId: currentPath === 'manga' ? Number(req.params.id) : IsNull(),
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : IsNull(),
-      status: (req.body?.status as BookmarkStatus) || BookmarkStatus.OnHold
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : IsNull()
     }
 
-    const item = await this.service.deleteBy(bookmark)
+    await this.service.deleteBy(bookmark)
 
-    new CreatedResponse(res, item).send()
+    res.sendStatus(204)
   })
 }

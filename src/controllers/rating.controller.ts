@@ -109,6 +109,6 @@ export class RatingController extends BaseController<Rating, RatingService> {
 
     const item = await this.service.deleteBy(rating)
 
-    new CreatedResponse(res, item).send()
+    res.sendStatus(204)
   })
 }

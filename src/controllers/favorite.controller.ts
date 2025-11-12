@@ -86,6 +86,6 @@ export class FavoriteController extends BaseController<
 
     const item = await this.service.deleteBy(favorite)
 
-    new CreatedResponse(res, item).send()
+    res.sendStatus(204)
   })
 }
