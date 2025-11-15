@@ -4,6 +4,8 @@ import { validRequiredParams } from '../middlewares/request.middleware'
 
 const router = express.Router({ mergeParams: true })
 
+router.get('/count', favoriteController.findMangaFavoritesCount)
+
 router.use(authController.authProtect, validRequiredParams())
 
 router

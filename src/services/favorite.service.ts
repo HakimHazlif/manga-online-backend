@@ -6,4 +6,14 @@ export class FavoriteService extends BaseService<Favorite> {
   constructor(favoriteRepository: Repository<Favorite>) {
     super(favoriteRepository, 'favorites')
   }
+
+  async getMangaFavoritesCount(mangaId: number): Promise<number> {
+    const favorites = await this.repository
+      .createQueryBuilder('f')
+      .select('COUNT(f.id)', 'favoritesCount')
+      .where('b.mangaId = :mangaId', { mangaId })
+      .getRawOne()
+
+    return favorites?.favoritesCount || 0
+  }
 }
