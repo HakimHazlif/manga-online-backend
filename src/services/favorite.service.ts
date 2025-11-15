@@ -11,7 +11,7 @@ export class FavoriteService extends BaseService<Favorite> {
     const favorites = await this.repository
       .createQueryBuilder('f')
       .select('COUNT(f.id)', 'favoritesCount')
-      .where('b.mangaId = :mangaId', { mangaId })
+      .where('f.mangaId = :mangaId', { mangaId })
       .getRawOne()
 
     return favorites?.favoritesCount || 0
