@@ -5,15 +5,29 @@ import {
 } from '../middlewares/request.middleware'
 import { RatingBodyDto } from '../dtos/rating/rating-body.dto'
 import { authController, ratingController } from '../config/instances'
+import { getGuestIpAddress } from '../middlewares/query.middleware'
 
 const router = express.Router({ mergeParams: true })
 
-router.post(
-  '/guest',
-  validRequiredParams(),
-  validateBodyDto(RatingBodyDto),
-  ratingController.addRatingByGuest
-)
+router
+  .route('/guest')
+  .get(
+    getGuestIpAddress,
+    validRequiredParams(),
+    ratingController.findGuestRating
+  )
+  .post(
+    getGuestIpAddress,
+    validRequiredParams(),
+    validateBodyDto(RatingBodyDto),
+    ratingController.addRatingByGuest
+  )
+  .patch(
+    getGuestIpAddress,
+    validRequiredParams(),
+    validateBodyDto(RatingBodyDto),
+    ratingController.updateGuestRating
+  )
 
 router.use(authController.authProtect)
 

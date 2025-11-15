@@ -29,16 +29,8 @@ export class RatingController extends BaseController<Rating, RatingService> {
   })
 
   addRatingByGuest = catchAsync(async (req, res, next) => {
-    const forwardedFor = req.headers['x-forwarded-for']
-    const ipAddress =
-      req.ip ||
-      (typeof forwardedFor === 'string'
-        ? forwardedFor.split(',')[0]
-        : forwardedFor?.[0]) ||
-      req.socket.remoteAddress
-
     const newRating = {
-      ipAddress,
+      ipAddress: req.ipAddress as string,
       mangaId: Number(req.params.id),
       score: Number(req.body.score)
     }
@@ -51,6 +43,17 @@ export class RatingController extends BaseController<Rating, RatingService> {
   findOwnRating = catchAsync(async (req, res, next) => {
     const ratingWhere = {
       userId: req.user?.id as number,
+      mangaId: Number(req.params.id)
+    }
+
+    const bookmark = await this.service.findOneBy(ratingWhere)
+
+    new OkResponse(res, bookmark).send()
+  })
+
+  findGuestRating = catchAsync(async (req, res, next) => {
+    const ratingWhere = {
+      ipAddress: req.ipAddress as string,
       mangaId: Number(req.params.id)
     }
 
@@ -89,6 +92,21 @@ export class RatingController extends BaseController<Rating, RatingService> {
   updateOwnRating = catchAsync(async (req, res, next) => {
     const ratingWhere = {
       userId: req.user?.id as number,
+      mangaId: Number(req.params.id)
+    }
+
+    const rating = await this.service.findOneBy(ratingWhere)
+
+    const updatedBookmark = await this.service.update(rating.id, {
+      score: req.body.score
+    })
+
+    new OkResponse(res, updatedBookmark).send()
+  })
+
+  updateGuestRating = catchAsync(async (req, res, next) => {
+    const ratingWhere = {
+      ipAddress: req.ipAddress as string,
       mangaId: Number(req.params.id)
     }
 
