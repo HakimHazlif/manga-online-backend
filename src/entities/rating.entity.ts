@@ -3,6 +3,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  Index,
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
@@ -19,6 +20,14 @@ import AppDataSource from '../config/db'
     (user_id IS NOT NULL AND ip_address IS NULL)
     OR (user_id IS NULL AND ip_address IS NOT NULL)
   `)
+@Index('user_manga_rating_unique', ['userId', 'mangaId'], {
+  unique: true,
+  where: '"ip_address" IS NULL'
+})
+@Index('ip_manga_rating_unique', ['ipAddress', 'mangaId'], {
+  unique: true,
+  where: '"user_id" IS NULL'
+})
 // @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score', 'ipAddress'])
 export class Rating {
   @PrimaryGeneratedColumn('increment', {
@@ -28,7 +37,13 @@ export class Rating {
   })
   id: number
 
-  @Column('tinyint', { name: 'score', width: 1, default: 5, nullable: false })
+  @Column({
+    type: 'float',
+    name: 'score',
+    width: 1,
+    default: 5,
+    nullable: false
+  })
   score: number
 
   @Column('int', { name: 'user_id', unsigned: true, nullable: true })
