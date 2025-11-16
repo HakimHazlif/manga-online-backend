@@ -74,4 +74,5 @@ export const getGuestIpAddress = catchAsync(async (req, res, next) => {
     req.socket.remoteAddress
 
   req.ipAddress = ipAddress
+  next()
 })
