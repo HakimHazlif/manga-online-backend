@@ -6,6 +6,6 @@ export class RatingBodyDto {
   @IsNotEmpty()
   @IsNumber()
   @Max(5)
-  @Min(1)
+  @Min(0.5)
   score: number
 }

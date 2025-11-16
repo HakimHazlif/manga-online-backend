@@ -129,4 +129,12 @@ export class RatingController extends BaseController<Rating, RatingService> {
 
     res.sendStatus(204)
   })
+
+  findMangaRatingAvrage = catchAsync(async (req, res, next) => {
+    const ratingAvrage = await this.service.getMangaRatingAvrage(
+      Number(req.params.id)
+    )
+
+    new OkResponse(res, ratingAvrage).send()
+  })
 }

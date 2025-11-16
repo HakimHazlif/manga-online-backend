@@ -29,6 +29,8 @@ router
     ratingController.updateGuestRating
   )
 
+router.get('/avrage', ratingController.findMangaRatingAvrage)
+
 router.use(authController.authProtect)
 
 router

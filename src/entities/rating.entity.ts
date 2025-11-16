@@ -12,10 +12,9 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
-import AppDataSource from '../config/db'
 
 @Entity('ratings')
-@Check(`score >= 1 AND score <= 5`)
+@Check(`score >= 0.5 AND score <= 5`)
 @Check(`
     (user_id IS NOT NULL AND ip_address IS NULL)
     OR (user_id IS NULL AND ip_address IS NOT NULL)
