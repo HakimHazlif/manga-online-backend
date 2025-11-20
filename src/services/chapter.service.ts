@@ -6,7 +6,7 @@ import { Chapter } from '../entities/chapter.entity'
 import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from '../core/base.service'
-import { Repository } from 'typeorm'
+import { FindOneOptions, FindOptionsWhere, Repository } from 'typeorm'
 
 export class ChapterService extends BaseService<Chapter, FindChapterParams> {
   constructor(chapterRepository: Repository<Chapter>) {
@@ -48,5 +48,16 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
     return query.getManyAndCount()
+  }
+
+  async findChapterBySlugAndMangaIdWithPages(slug: string, mangaId: number) {
+    const options = {
+      where: { slug, mangaId } as FindOptionsWhere<Chapter>,
+      relations: ['pages']
+    } as FindOneOptions<Chapter>
+
+    const item = await this.findOneOrFail(options)
+
+    return item
   }
 }

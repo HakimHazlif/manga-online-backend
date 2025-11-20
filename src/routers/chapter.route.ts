@@ -47,6 +47,15 @@ router.get(
   favoriteController.findOwnFavorites
 )
 
+router.get(
+  '/slug/:slug/:mangaSlug',
+  validRequiredParams([
+    { param: 'slug', isNumric: false },
+    { param: 'mangaSlug', isNumric: false }
+  ]),
+  chapterController.getChapterBySlugAndMangaIdWithPages
+)
+
 router
   .route('/:id')
   .get(validRequiredParams(), chapterController.findOneById)

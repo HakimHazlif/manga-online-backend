@@ -154,7 +154,7 @@ export abstract class BaseService<
     await this.repository.delete(where)
   }
 
-  private async findOneOrFail(
+  protected async findOneOrFail(
     where: FindOneOptions<TEntity>
   ): Promise<TEntity> {
     const item = await this.repository.findOne(where)
