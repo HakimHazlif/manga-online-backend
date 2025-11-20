@@ -6,7 +6,12 @@ import { Chapter } from '../entities/chapter.entity'
 import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from '../core/base.service'
-import { FindOneOptions, FindOptionsWhere, Repository } from 'typeorm'
+import {
+  FindOneOptions,
+  FindOptionsWhere,
+  Repository,
+  SelectQueryBuilder
+} from 'typeorm'
 
 export class ChapterService extends BaseService<Chapter, FindChapterParams> {
   constructor(chapterRepository: Repository<Chapter>) {
@@ -52,12 +57,63 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
 
   async findChapterBySlugAndMangaIdWithPages(slug: string, mangaId: number) {
     const options = {
-      where: { slug, mangaId } as FindOptionsWhere<Chapter>,
+      where: { slug, mangaId } as FindOptionsWhere<
+        Chapter & { chaptersCount: number }
+      >,
       relations: ['pages']
     } as FindOneOptions<Chapter>
 
     const item = await this.findOneOrFail(options)
 
-    return item
+    const { nextSlug, prevSlug } = await this.findPreviousAndNextChaptersSlug(
+      Number(item.number),
+      mangaId
+    )
+
+    return {
+      ...item,
+      nextSlug,
+      prevSlug
+    }
+  }
+
+  private async findPreviousAndNextChaptersSlug(
+    currentChpterId: number,
+    mangaId: number
+  ): Promise<{ nextSlug: string | null; prevSlug: string | null }> {
+    const nextSlug = await this.createChapterSlugQuery(
+      currentChpterId,
+      mangaId,
+      { operator: '>' }
+    ).getRawOne()
+
+    const prevSlug = await this.createChapterSlugQuery(
+      currentChpterId,
+      mangaId,
+      { operator: '<' }
+    ).getRawOne()
+
+    return {
+      nextSlug: nextSlug?.slug || null,
+      prevSlug: prevSlug?.slug || null
+    }
+  }
+
+  private createChapterSlugQuery(
+    currentChapter: number,
+    mangaId: number,
+    { operator }: { operator: '>' | '<' } = { operator: '>' }
+  ): SelectQueryBuilder<Chapter> {
+    return this.repository
+      .createQueryBuilder('c')
+      .select(['id', 'slug', 'number'])
+      .where('c.manga_id = :mangaId', { mangaId })
+      .andWhere(`CAST(c.number AS UNSIGNED) ${operator} :currentChapter`, {
+        currentChapter
+      })
+      .orderBy(
+        'CAST(c.number AS UNSIGNED)',
+        `${operator === '<' ? 'DESC' : 'ASC'}`
+      )
   }
 }
