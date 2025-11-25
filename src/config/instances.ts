@@ -53,6 +53,8 @@ import { FavoriteController } from '../controllers/favorite.controller'
 import { Rating } from '../entities/rating.entity'
 import { RatingService } from '../services/rating.service'
 import { RatingController } from '../controllers/rating.controller'
+import { CommentImage } from '../entities/commentImage.entity'
+import { CommentImageService } from '../services/commentImage.service'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -71,6 +73,7 @@ export const postRepository = AppDataSource.getRepository(Post)
 export const bookmarkRepository = AppDataSource.getRepository(Bookmark)
 export const favoriteRepository = AppDataSource.getRepository(Favorite)
 export const ratingRepository = AppDataSource.getRepository(Rating)
+export const commentImageRepository = AppDataSource.getRepository(CommentImage)
 
 // utils
 
@@ -94,6 +97,9 @@ export const permissionRoleService = new PermissionRoleService(
 )
 export const comictypeService = new ComictypeService(comictypeRepository)
 export const commentService = new CommentService(commentRepository)
+export const commentImageService = new CommentImageService(
+  commentImageRepository
+)
 export const postService = new PostService(postRepository)
 export const bookmarkService = new BookmarkService(bookmarkRepository)
 export const favoriteService = new FavoriteService(favoriteRepository)
@@ -124,7 +130,10 @@ export const permissionRoleController = new PermissionRoleController(
   permissionRoleService
 )
 export const comictypeController = new ComictypeController(comictypeService)
-export const commentController = new CommentController(commentService)
+export const commentController = new CommentController(
+  commentService,
+  commentImageService
+)
 export const postController = new PostController(postService)
 export const bookmarkController = new BookmarkController(bookmarkService)
 export const favoriteController = new FavoriteController(favoriteService)
