@@ -9,14 +9,8 @@ import {
   Length,
   ValidateNested
 } from 'class-validator'
-import { CommentTypes } from '../../entities/commentImage.entity'
 
 export class CreateCommentImageDto {
-  @Expose()
-  @IsNotEmpty()
-  @IsEnum(CommentTypes)
-  commentType: CommentTypes
-
   @Expose()
   @IsNotEmpty()
   @IsString()

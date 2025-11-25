@@ -1,6 +1,28 @@
-import { IsEnum, IsOptional, IsString, Length } from 'class-validator'
+import {
+  IsArray,
+  IsEnum,
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Length,
+  ValidateNested
+} from 'class-validator'
 import { CommentStatus } from '../../types/commentStatus.enum'
-import { Expose } from 'class-transformer'
+import { Expose, Type } from 'class-transformer'
+import { CreateCommentImageDto } from './create-comment.dto'
+
+export class UpdateCommentImageDto {
+  @Expose()
+  @IsOptional()
+  @IsNumber()
+  id?: number
+
+  @Expose()
+  @IsNotEmpty()
+  @IsString()
+  imageUrl: string
+}
 
 export class UpdateCommentDto {
   @Expose()
@@ -13,4 +35,11 @@ export class UpdateCommentDto {
   @IsEnum(CommentStatus)
   @IsOptional()
   status?: CommentStatus
+
+  @Expose()
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreateCommentImageDto)
+  images?: CreateCommentImageDto[]
 }

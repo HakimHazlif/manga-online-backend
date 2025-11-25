@@ -42,6 +42,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const newCommentImages = await this.commentImageService.createMany(
       images?.map((image: CommentImage) => ({
         ...image,
+        commentType: CommentTypes.COMMENT,
         commentId: newComment.id
       })) || []
     )
@@ -93,15 +94,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
-    const data: Partial<Comment> = req.body
-
-    // sanitize contnet field from XSS malicious
-    /*
-      const cleanContent = DOMPurify.sanitize(data.content, {
-        ALLOWED_TAGS: ["b", "i", "u", "a", "img"],
-        ALLOWED_ATTR: ["href", "src", "alt", "title"],
-      });
-    */
+    const { images, ...data } = req.body
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
@@ -111,7 +104,13 @@ export class CommentController extends BaseController<Comment, CommentService> {
       data
     )
 
-    new OkResponse(res, updatedComment).send()
+    const updatedImages = await this.commentImageService.udpateImages(
+      images,
+      Number(commentId),
+      CommentTypes.COMMENT
+    )
+
+    new OkResponse(res, { ...updatedComment, images: updatedImages }).send()
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
