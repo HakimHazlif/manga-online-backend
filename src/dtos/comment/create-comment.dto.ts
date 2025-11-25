@@ -1,5 +1,32 @@
-import { Expose } from 'class-transformer'
-import { IsNotEmpty, IsString, Length } from 'class-validator'
+import { Expose, Type } from 'class-transformer'
+import {
+  IsArray,
+  IsEnum,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUrl,
+  Length,
+  ValidateNested
+} from 'class-validator'
+import { CommentImage, CommentTypes } from '../../entities/commentImage.entity'
+
+export class CreateCommentImageDto {
+  @Expose()
+  @IsNotEmpty()
+  @IsEnum(CommentTypes)
+  commentType: CommentTypes
+
+  @Expose()
+  @IsNotEmpty()
+  @IsNumber()
+  commentId: number
+
+  @Expose()
+  @IsNotEmpty()
+  @IsUrl()
+  imageUrl: string
+}
 
 export class CreateCommentDto {
   @Expose()
@@ -7,4 +34,10 @@ export class CreateCommentDto {
   @IsString()
   @Length(1, 1000)
   content: string
+
+  @Expose()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreateCommentImageDto)
+  images: CreateCommentImageDto[]
 }
