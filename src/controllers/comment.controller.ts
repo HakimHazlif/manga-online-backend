@@ -13,7 +13,7 @@ import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
 import { In } from 'typeorm'
-import { CommentTypes } from '../entities/commentImage.entity'
+import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(
@@ -31,23 +31,20 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     if (!content.trim()) return next(new AppError('Content is required', 400))
 
-    // sanitize contnet field from XSS malicious. I need to ensure first what are specific tags and attributes I will use
-    /*
-      const cleanContent = DOMPurify.sanitize(data.content, {
-        ALLOWED_TAGS: ["b", "i", "u", "a", "img"],
-        ALLOWED_ATTR: ["href", "src", "alt", "title"],
-      });
-    */
-
-    const data: Partial<Comment> = {
+    const commentData: Partial<Comment> = {
       content,
       commentableType: type as CommentableTypes,
       commentableId: Number(id),
       userId
     }
 
-    const newComment = await this.service.createOne(data)
-    const newCommentImages = await this.service.createMany(images || [])
+    const newComment = await this.service.createOne(commentData)
+    const newCommentImages = await this.commentImageService.createMany(
+      images?.map((image: CommentImage) => ({
+        ...image,
+        commentId: newComment.id
+      })) || []
+    )
 
     new CreatedResponse(res, {
       ...newComment,

@@ -3,13 +3,13 @@ import {
   IsArray,
   IsEnum,
   IsNotEmpty,
-  IsNumber,
+  IsOptional,
   IsString,
   IsUrl,
   Length,
   ValidateNested
 } from 'class-validator'
-import { CommentImage, CommentTypes } from '../../entities/commentImage.entity'
+import { CommentTypes } from '../../entities/commentImage.entity'
 
 export class CreateCommentImageDto {
   @Expose()
@@ -19,12 +19,7 @@ export class CreateCommentImageDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsNumber()
-  commentId: number
-
-  @Expose()
-  @IsNotEmpty()
-  @IsUrl()
+  @IsString()
   imageUrl: string
 }
 
@@ -36,8 +31,9 @@ export class CreateCommentDto {
   content: string
 
   @Expose()
+  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CreateCommentImageDto)
-  images: CreateCommentImageDto[]
+  images?: CreateCommentImageDto[]
 }
