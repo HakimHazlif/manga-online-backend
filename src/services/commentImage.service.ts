@@ -23,7 +23,12 @@ export class CommentImageService extends BaseService<CommentImage> {
     // create new ones if there is no already image
     if (!prevImages) {
       const insertedNewImages = this.repository.create(
-        images.map((image) => ({ ...image, commentId, commentType }))
+        images.map((image) => ({
+          // it's not allowed to include id here if the the user sends it by mistake
+          imageUrl: image.imageUrl,
+          commentId,
+          commentType
+        }))
       )
 
       return this.repository.save(insertedNewImages)
@@ -41,6 +46,7 @@ export class CommentImageService extends BaseService<CommentImage> {
     await this.repository.delete(imageIdsForDelete)
 
     // Inserting new images that don't have id (the user added them, so they didn't have id)
+    // IMPORTANT: if the user sends an id for a new image by mistake, it will be ignored here
     const imagesForInsert = images
       .filter((image) => !image['id'])
       .map((image) => ({
