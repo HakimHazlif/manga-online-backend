@@ -29,6 +29,8 @@ export interface IReadService<
 export interface IWriteService<TEntity> {
   createOne(createItemDto: DeepPartial<TEntity>): Promise<TEntity>
 
+  createMany(createItemDto: DeepPartial<TEntity>[]): Promise<TEntity[]>
+
   update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
 }
 

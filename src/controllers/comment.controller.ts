@@ -11,9 +11,15 @@ import {
 } from '../utils/successfulResponse.class'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
+import { CommentImageService } from '../services/commentImage.service'
+import { In } from 'typeorm'
+import { CommentTypes } from '../entities/commentImage.entity'
 
 export class CommentController extends BaseController<Comment, CommentService> {
-  constructor(commentService: CommentService) {
+  constructor(
+    commentService: CommentService,
+    private readonly commentImageService: CommentImageService
+  ) {
     super(commentService)
   }
 
@@ -21,7 +27,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const type = req.originalUrl.split('/')[3]
     const userId = Number(req.user?.id)
     const id = req.params.id
-    const { content } = req.body
+    const { content, images } = req.body
 
     if (!content.trim()) return next(new AppError('Content is required', 400))
 
@@ -41,8 +47,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
     }
 
     const newComment = await this.service.createOne(data)
+    const newCommentImages = await this.service.createMany(images || [])
 
-    new CreatedResponse(res, newComment).send()
+    new CreatedResponse(res, {
+      ...newComment,
+      images: newCommentImages || []
+    }).send()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
@@ -59,12 +69,22 @@ export class CommentController extends BaseController<Comment, CommentService> {
       !!isAdmin || isAdmin === 'admin'
     )
 
+    const commentsImages = await this.commentImageService.findManyBy({
+      commentId: In(comments.map((c) => c.id)),
+      commentType: CommentTypes.COMMENT
+    })
+
     if (!comments)
       return next(new AppError(`ID: ${id} لا وجود لتعليق مرتبط بـ`, 404))
 
+    const commentsWithImages = comments.map((comment) => ({
+      ...comment,
+      images: commentsImages.filter((image) => image.commentId === comment.id)
+    }))
+
     new OkResponseWithMetadata(
       res,
-      comments,
+      commentsWithImages,
       pagination.offset,
       pagination.limit,
       total
@@ -76,7 +96,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
-    const data: Partial<Comment> = req.body as Partial<Comment>
+    const data: Partial<Comment> = req.body
 
     // sanitize contnet field from XSS malicious
     /*

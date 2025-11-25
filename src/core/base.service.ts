@@ -119,6 +119,12 @@ export abstract class BaseService<
     return await this.repository.save(newItem)
   }
 
+  async createMany(createItemDto: DeepPartial<TEntity>[]): Promise<TEntity[]> {
+    const newItem = this.repository.create(createItemDto)
+
+    return await this.repository.save(newItem)
+  }
+
   async update(
     id: number,
     updateItemDto: DeepPartial<TEntity>
