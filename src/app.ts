@@ -26,6 +26,9 @@ import hpp from 'hpp'
 import compression from 'compression'
 import helmet from 'helmet'
 import path from 'path'
+import http from 'http'
+import { Socket, Server } from 'socket.io'
+import RequestHttp from './types/request'
 
 const app = express()
 
@@ -33,6 +36,16 @@ app.set('trust proxy', 1)
 
 const { window } = new JSDOM('')
 const DOMPurify = createDOMPurify(window)
+
+const server = http.createServer(app)
+
+const io = new Server(server, {
+  cors: {
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    credentials: true
+  }
+})
 
 app.use(
   cors({
@@ -84,6 +97,26 @@ app.use(compression())
 
 const publicPath = path.join(process.cwd(), 'public')
 app.use(express.static(publicPath))
+
+io.on('connection', (socket: Socket) => {
+  console.log('User connected:', socket.id)
+
+  socket.on('join_chapter_room', (chapterId: number) => {
+    socket.join(`chapter_${chapterId}`)
+    console.log(`User ${socket.id} joined chapter ${chapterId}`)
+  })
+
+  socket.on('leave_chapter_room', (chapterId: number) => {
+    socket.leave(`chapter_${chapterId}`)
+    console.log(`User ${socket.id} left chapter ${chapterId}`)
+  })
+
+  socket.on('disconnect', () => {
+    console.log('User disconnected:', socket.id)
+  })
+})
+
+app.set('io', io)
 
 app.use('/api/v4/auth', authRouter)
 app.use('/api/v4/oauth', oauthRouter)
