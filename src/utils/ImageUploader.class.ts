@@ -7,16 +7,25 @@ import catchAsync from './catchAsync'
 
 const multerStorage = multer.memoryStorage()
 
-export class Avatar {
-  private readonly ALLOWED_MIME_TYPES = [
+interface Image {
+  fileFilter: (
+    req: RequestHttp,
+    file: Express.Multer.File,
+    cb: FileFilterCallback
+  ) => void
+  imageUpload: multer.Multer
+}
+
+export class ImageUploader implements Image {
+  protected readonly ALLOWED_MIME_TYPES = [
     'image/jpeg',
     'image/jpg',
     'image/png',
     'image/webp'
   ]
-  private readonly allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp']
+  protected readonly allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp']
 
-  private fileFilter = (
+  public fileFilter = (
     req: RequestHttp,
     file: Express.Multer.File,
     cb: FileFilterCallback
@@ -34,15 +43,17 @@ export class Avatar {
     cb(null, true)
   }
 
-  private avatarUpload = multer({
+  public imageUpload = multer({
     storage: multerStorage,
     fileFilter: this.fileFilter,
     limits: {
       fileSize: 10 * 1024 * 1024
     }
   })
+}
 
-  public uploadUserAvatar = this.avatarUpload.single('avatar')
+export class Avatar extends ImageUploader {
+  public uploadUserAvatar = this.imageUpload.single('avatar')
 
   public resizeUserAvatar = catchAsync(async (req, res, next) => {
     if (!req.file) return next()
@@ -56,6 +67,35 @@ export class Avatar {
       .toFile(`public/img/users/${req.file.filename}`)
 
     req.body.avatar = `/img/users/${req.file.filename}`
+
+    next()
+  })
+}
+
+export class CommentImage extends ImageUploader {
+  public uploadCommentImages = this.imageUpload.array('images', 5)
+
+  public resizeCommentImages = catchAsync(async (req, res, next) => {
+    if (!req.files) return next()
+
+    req.body.newImages = []
+
+    await Promise.all(
+      (req.files as Express.Multer.File[]).map(async (file, index) => {
+        const filename = `comment-${req.params.id}-${Math.random()}-${index}.webp`
+
+        await sharp(file.buffer)
+          .resize(800, 800, {
+            fit: 'inside'
+          })
+          .toFormat('webp')
+          .webp({ quality: 70 })
+          .toFile(`public/img/comments/${filename}`)
+
+        file.filename = filename
+        req.body.newImages.push(`/img/comments/${filename}`)
+      })
+    )
 
     next()
   })
