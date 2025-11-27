@@ -40,6 +40,6 @@ export class UpdateCommentDto {
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => CreateCommentImageDto)
-  images?: CreateCommentImageDto[]
+  @Type(() => UpdateCommentImageDto)
+  images?: UpdateCommentImageDto[]
 }
