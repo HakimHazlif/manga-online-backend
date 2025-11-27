@@ -10,7 +10,6 @@ import {
 } from 'class-validator'
 import { CommentStatus } from '../../types/commentStatus.enum'
 import { Expose, Type } from 'class-transformer'
-import { CreateCommentImageDto } from './create-comment.dto'
 
 export class UpdateCommentImageDto {
   @Expose()

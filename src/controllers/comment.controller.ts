@@ -27,7 +27,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const type = req.originalUrl.split('/')[3]
     const userId = Number(req.user?.id)
     const id = req.params.id
-    const { content, images } = req.body
+    const { content, newImages } = req.body
 
     if (!content.trim()) return next(new AppError('Content is required', 400))
 
@@ -37,15 +37,16 @@ export class CommentController extends BaseController<Comment, CommentService> {
       commentableId: Number(id),
       userId
     }
-
     const newComment = await this.service.createOne(commentData)
-    const newCommentImages = await this.commentImageService.createMany(
-      images?.map((image: CommentImage) => ({
-        ...image,
-        commentType: CommentTypes.COMMENT,
-        commentId: newComment.id
-      })) || []
-    )
+
+    const newCommentImages: CommentImage[] =
+      await this.commentImageService.createMany(
+        newImages?.map((image: string) => ({
+          imageUrl: image,
+          commentType: CommentTypes.COMMENT,
+          commentId: newComment.id
+        })) || []
+      )
 
     new CreatedResponse(res, {
       ...newComment,
@@ -94,7 +95,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const commentableId = req.params.id
     const userId = Number(req.user?.id)
-    const { images, ...data } = req.body
+    const { images, newImages, ...data } = req.body
 
     const updatedComment = await this.service.updateOwnComment(
       Number(userId),
@@ -106,6 +107,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     const updatedImages = await this.commentImageService.udpateImages(
       images,
+      newImages,
       Number(commentId),
       CommentTypes.COMMENT
     )

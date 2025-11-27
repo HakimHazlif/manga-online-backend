@@ -12,6 +12,9 @@ import {
 } from '../middlewares/request.middleware'
 import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
+import { CommentImage } from '../utils/ImageUploader.class'
+
+const commentImage = new CommentImage()
 
 const router = express.Router({ mergeParams: true })
 
@@ -27,6 +30,8 @@ router
     validRequiredParams(),
     validateBodyDto(CreateCommentDto),
     permissionsController.restrictTo('add_comment'),
+    commentImage.uploadCommentImages,
+    commentImage.resizeCommentImages,
     commentController.create
   )
 
@@ -40,6 +45,8 @@ router
     ]),
     validateBodyDto(UpdateCommentDto),
     permissionsController.restrictTo('edit_comment'),
+    commentImage.uploadCommentImages,
+    commentImage.resizeCommentImages,
     commentController.updateOwnComment
   )
   .delete(

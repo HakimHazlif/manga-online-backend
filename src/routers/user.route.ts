@@ -12,7 +12,7 @@ import {
   setPaginationSortation,
   setUserFilter
 } from '../middlewares/query.middleware'
-import { Avatar } from '../utils/Avatar.class'
+import { Avatar } from '../utils/ImageUploader.class'
 import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
 
 const avatar = new Avatar()
