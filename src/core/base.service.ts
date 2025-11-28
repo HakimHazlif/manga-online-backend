@@ -20,6 +20,13 @@ export abstract class BaseService<
   TFilterParams extends BaseFilterParams = BaseFilterParams
 > implements AllService<TEntity>
 {
+  protected selectedUserProperties = {
+    id: true,
+    username: true,
+    avatar: true,
+    providerId: true
+  }
+
   constructor(
     protected repository: Repository<TEntity>,
     public table: string
@@ -59,7 +66,7 @@ export abstract class BaseService<
 
     if (joinedTable === 'user' || joinedTable === 'users') {
       options.select = {
-        [joinedTable]: { id: true, username: true, avatar: true }
+        [joinedTable]: this.selectedUserProperties
       } as FindOptionsSelect<TEntity>
     }
 
@@ -79,12 +86,12 @@ export abstract class BaseService<
 
     if (joinedTables?.includes('user')) {
       options.select = {
-        user: { id: true, username: true, avatar: true }
+        user: this.selectedUserProperties
       } as unknown as FindOptionsSelect<TEntity>
     }
     if (joinedTables?.includes('users')) {
       options.select = {
-        users: { id: true, username: true, avatar: true }
+        users: this.selectedUserProperties
       } as unknown as FindOptionsSelect<TEntity>
     }
 
@@ -104,7 +111,7 @@ export abstract class BaseService<
 
     if (joinedTable === 'user' || joinedTable === 'users') {
       options.select = {
-        [joinedTable]: { id: true, username: true, avatar: true }
+        [joinedTable]: this.selectedUserProperties
       } as FindOptionsSelect<TEntity>
     }
 

@@ -32,11 +32,7 @@ export class CommentService extends BaseService<Comment> {
       where,
       relations: ['user', 'replies'],
       select: {
-        user: {
-          id: true,
-          username: true,
-          avatar: true
-        }
+        user: this.selectedUserProperties
       },
       order: { createdAt: 'DESC' },
       skip: pagination.offset,
