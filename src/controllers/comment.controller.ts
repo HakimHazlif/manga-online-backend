@@ -48,6 +48,9 @@ export class CommentController extends BaseController<Comment, CommentService> {
         })) || []
       )
 
+    const io = req.app.get('io')
+    io.to(`${type}_${id}`).emit('new_comment', newComment)
+
     new CreatedResponse(res, {
       ...newComment,
       images: newCommentImages || []
@@ -97,7 +100,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const userId = Number(req.user?.id)
     const { images, newImages, ...data } = req.body
 
-    const updatedComment = await this.service.updateOwnComment(
+    const comment = await this.service.updateOwnComment(
       Number(userId),
       Number(commentId),
       Number(commentableId),
@@ -112,7 +115,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
       CommentTypes.COMMENT
     )
 
-    new OkResponse(res, { ...updatedComment, images: updatedImages }).send()
+    const updateComment = { ...comment, images: updatedImages }
+
+    const io = req.app.get('io')
+    io.to(`${type}_${commentableId}`).emit('comment_updated', updateComment)
+
+    new OkResponse(res, updateComment).send()
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
@@ -130,11 +138,18 @@ export class CommentController extends BaseController<Comment, CommentService> {
       true
     )
 
+    const io = req.app.get('io')
+    io.to(`${type}_${commentableId}`).emit('comment_deleted', {
+      commentableId: commentId,
+      commentableType: type
+    })
+
     res.sendStatus(204)
   })
 
   updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
     const splitedUrl = req.originalUrl.split('/')
+    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const isAdmin = splitedUrl[7]
     const { commentId } = req.params
     const { status } = req.body
@@ -157,11 +172,25 @@ export class CommentController extends BaseController<Comment, CommentService> {
       status
     )
 
+    const io = req.app.get('io')
+    if (
+      updatedComment.status === CommentStatus.deleted ||
+      updatedComment.status === CommentStatus.hidden
+    ) {
+      io.to(`${type}_${commentId}`).emit('comment_deleted', {
+        commentableId: commentId,
+        commentableType: type
+      })
+    } else {
+      io.to(`${type}_${commentId}`).emit('comment_updated', updatedComment)
+    }
+
     new OkResponse(res, updatedComment).send()
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
     const splitedUrl = req.originalUrl.split('/')
+    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const isAdmin = splitedUrl[7]
     const { commentId } = req.params
 
@@ -170,6 +199,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
       return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
     await this.service.deleteById(Number(commentId))
+
+    const io = req.app.get('io')
+    io.to(`${type}_${commentId}`).emit('comment_deleted', {
+      commentableId: commentId,
+      commentableType: type
+    })
 
     res.sendStatus(204)
   })
