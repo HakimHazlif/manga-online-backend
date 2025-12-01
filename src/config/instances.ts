@@ -138,7 +138,10 @@ export const commentController = new CommentController(
   commentService,
   commentImageService
 )
-export const replyController = new ReplyController(replyService)
+export const replyController = new ReplyController(
+  replyService,
+  commentImageService
+)
 export const postController = new PostController(postService)
 export const bookmarkController = new BookmarkController(bookmarkService)
 export const favoriteController = new FavoriteController(favoriteService)
