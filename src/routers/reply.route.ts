@@ -12,12 +12,18 @@ import {
 import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
 import { setPaginationSortation } from '../middlewares/query.middleware'
 import { restrictToUser } from '../middlewares/protect.middleware'
+import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
 
 const router = express.Router({ mergeParams: true })
 
 const requiredParams = [
   { param: 'id', isNumric: true },
   { param: 'commentId', isNumric: true }
+]
+
+const requiredParamsWithReplyId = [
+  ...requiredParams,
+  { param: 'replyId', isNumric: true }
 ]
 
 router
@@ -35,6 +41,24 @@ router
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
     replyController.create
+  )
+
+router
+  .route('/:replyId')
+  .patch(
+    authController.authProtect,
+    validRequiredParams(requiredParamsWithReplyId),
+    validateBodyDto(UpdateCommentDto),
+    permissionsController.restrictTo('edit_comment'),
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
+    replyController.updateOwnReply
+  )
+  .delete(
+    authController.authProtect,
+    validRequiredParams(requiredParamsWithReplyId),
+    permissionsController.restrictTo('edit_comment'),
+    replyController.deleteOwnReply
   )
 
 router

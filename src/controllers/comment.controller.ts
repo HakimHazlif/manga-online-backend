@@ -120,12 +120,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
       CommentTypes.COMMENT
     )
 
-    const updateComment = { ...comment, images: updatedImages }
+    const updatedComment = { ...comment, images: updatedImages }
 
     const io = req.app.get('io')
-    io.to(`${type}_${commentableId}`).emit('comment_updated', updateComment)
+    io.to(`${type}_${commentableId}`).emit('comment_updated', updatedComment)
 
-    new OkResponse(res, updateComment).send()
+    new OkResponse(res, updatedComment).send()
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {

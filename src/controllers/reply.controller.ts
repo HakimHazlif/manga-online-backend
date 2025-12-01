@@ -1,4 +1,4 @@
-import { In } from 'typeorm'
+import { In, Not } from 'typeorm'
 import { BaseFilterParams } from '../common/filter.params'
 import { PaginationParams } from '../common/pagination.params'
 import { BaseController } from '../core/base.controller'
@@ -11,6 +11,7 @@ import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import {
   CreatedResponse,
+  OkResponse,
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
 
@@ -86,5 +87,49 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
     io.to(`comment_${commentId}`).emit('new_reply', newReplyWithImages)
 
     new CreatedResponse(res, newReplyWithImages).send()
+  })
+
+  updateOwnReply = catchAsync(async (req, res, next) => {
+    const replyId = Number(req.params.replyId)
+    const commentId = Number(req.params.commentId)
+    const userId = Number(req.user?.id)
+    const { images, newImages, ...data } = req.body
+
+    const reply = await this.service.findOneAndUpdate(
+      { id: replyId, commentId, userId, status: Not(CommentStatus.deleted) },
+      data
+    )
+
+    const updatedImages = await this.commentImageService.udpateImages(
+      images,
+      newImages,
+      replyId,
+      CommentTypes.REPLY
+    )
+
+    const updatedReply = { ...reply, images: updatedImages }
+
+    const io = req.app.get('io')
+    io.to(`comment_${commentId}`).emit('reply_updated', updatedReply)
+
+    new OkResponse(res, updatedReply).send()
+  })
+
+  deleteOwnReply = catchAsync(async (req, res, next) => {
+    const replyId = Number(req.params.replyId)
+    const commentId = Number(req.params.commentId)
+    const userId = Number(req.user?.id)
+
+    await this.service.findOneAndUpdate(
+      { id: replyId, commentId, userId, status: Not(CommentStatus.deleted) },
+      { status: CommentStatus.deleted }
+    )
+
+    const io = req.app.get('io')
+    io.to(`comment_${commentId}`).emit('reply_deleted', {
+      replyId
+    })
+
+    res.sendStatus(204)
   })
 }
