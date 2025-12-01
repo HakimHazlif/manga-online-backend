@@ -132,6 +132,16 @@ io.on('connection', (socket: Socket) => {
     console.log(`User ${socket.id} left post ${postId}`)
   })
 
+  socket.on('join_comments_room', (commentId: number) => {
+    socket.join(`comment_${commentId}`)
+    console.log(`User ${socket.id} joined comment ${commentId}`)
+  })
+
+  socket.on('leave_comments_room', (commentId: number) => {
+    socket.leave(`comment_${commentId}`)
+    console.log(`User ${socket.id} left comment ${commentId}`)
+  })
+
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id)
   })
