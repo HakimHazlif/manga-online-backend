@@ -50,34 +50,6 @@ export class CommentService extends BaseService<Comment> {
     return [comments, total]
   }
 
-  async updateOwnComment(
-    userId: number,
-    commentId: number,
-    commentableId: number,
-    commentableType: CommentableTypes,
-    commentData: DeepPartial<Comment>,
-    isDelete: boolean = false
-  ): Promise<Comment> {
-    const comment = await this.repository.findOne({
-      where: {
-        id: commentId,
-        userId,
-        commentableId,
-        commentableType,
-        status: Not(CommentStatus.deleted)
-      }
-    })
-
-    if (!comment)
-      throw new AppError(
-        `You are not authorized to ${isDelete ? 'delete' : 'update'} this comment`,
-        403
-      )
-
-    const updatedComment = Object.assign(comment, commentData)
-    return await this.repository.save(updatedComment)
-  }
-
   async updateCommentStatusByAdmin(
     commentId: number,
     newStatus: CommentStatus

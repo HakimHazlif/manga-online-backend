@@ -12,7 +12,7 @@ import {
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
-import { In } from 'typeorm'
+import { In, Not } from 'typeorm'
 import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
 
 export class CommentController extends BaseController<Comment, CommentService> {
@@ -97,16 +97,19 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
   updateOwnComment = catchAsync(async (req, res, next) => {
     const type = req.originalUrl.split('/')[3] as CommentableTypes
-    const { commentId } = req.params
-    const commentableId = req.params.id
+    const commentId = Number(req.params.commentId)
+    const commentableId = Number(req.params.id)
     const userId = Number(req.user?.id)
     const { images, newImages, ...data } = req.body
 
-    const comment = await this.service.updateOwnComment(
-      Number(userId),
-      Number(commentId),
-      Number(commentableId),
-      type,
+    const comment = await this.service.findOneAndUpdate(
+      {
+        id: commentId,
+        userId,
+        commentableId,
+        commentableType: type,
+        status: Not(CommentStatus.deleted)
+      },
       data
     )
 
@@ -128,16 +131,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
   deleteOwnComment = catchAsync(async (req, res, next) => {
     const type = req.originalUrl.split('/')[3] as CommentableTypes
     const { commentId } = req.params
-    const commentableId = req.params.id
+    const commentableId = Number(req.params.id)
     const userId = Number(req.user?.id)
 
-    await this.service.updateOwnComment(
-      Number(userId),
-      Number(commentId),
-      Number(commentableId),
-      type as CommentableTypes,
-      { status: CommentStatus.deleted },
-      true
+    await this.service.findOneAndUpdate(
+      { id: Number(commentId), userId, commentableId, commentableType: type },
+      { status: CommentStatus.deleted }
     )
 
     const io = req.app.get('io')

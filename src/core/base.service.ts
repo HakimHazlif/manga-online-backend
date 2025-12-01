@@ -153,6 +153,27 @@ export abstract class BaseService<
     return updatedItem
   }
 
+  async findOneAndUpdate(
+    where: FindOptionsWhere<TEntity>,
+    updateItemDto: DeepPartial<TEntity>
+  ): Promise<TEntity> {
+    const oldItem = await this.findOneOrFail({
+      where
+    } as FindOneOptions<TEntity>)
+
+    // clean the updateItemDto of undefineds to protect our data
+    for (const key in updateItemDto) {
+      if (updateItemDto[key] === undefined) {
+        delete updateItemDto[key]
+      }
+    }
+
+    const item = Object.assign(oldItem, updateItemDto)
+
+    const updatedItem = await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    return updatedItem
+  }
+
   async deleteById(id: number): Promise<void> {
     // await this.findOneOrFail({
     //   where: {id}

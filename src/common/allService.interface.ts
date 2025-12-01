@@ -1,4 +1,4 @@
-import { DeepPartial, FindOptionsWhere } from 'typeorm'
+import { DeepPartial, FindOneOptions, FindOptionsWhere } from 'typeorm'
 import { PaginationParams } from './pagination.params'
 import { SortationParams } from './sortation.params'
 import { BaseFilterParams } from './filter.params'
@@ -32,6 +32,11 @@ export interface IWriteService<TEntity> {
   createMany(createItemDto: DeepPartial<TEntity>[]): Promise<TEntity[]>
 
   update(id: number, updateItemDto: DeepPartial<TEntity>): Promise<TEntity>
+
+  findOneAndUpdate(
+    where: FindOptionsWhere<TEntity>,
+    updateItemDto: DeepPartial<TEntity>
+  ): Promise<TEntity>
 }
 
 export interface IDeleteService<TEntity> {
