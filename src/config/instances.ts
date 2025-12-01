@@ -55,6 +55,9 @@ import { RatingService } from '../services/rating.service'
 import { RatingController } from '../controllers/rating.controller'
 import { CommentImage } from '../entities/commentImage.entity'
 import { CommentImageService } from '../services/commentImage.service'
+import { Reply } from '../entities/reply.entity'
+import { ReplyService } from '../services/reply.service'
+import { ReplyController } from '../controllers/reply.controller'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -69,14 +72,14 @@ export const permissionRoleRepository =
 export const roleRepository = AppDataSource.getRepository(Roles)
 export const comictypeRepository = AppDataSource.getRepository(Comictype)
 export const commentRepository = AppDataSource.getRepository(Comment)
+export const commentImageRepository = AppDataSource.getRepository(CommentImage)
+export const replyRepository = AppDataSource.getRepository(Reply)
 export const postRepository = AppDataSource.getRepository(Post)
 export const bookmarkRepository = AppDataSource.getRepository(Bookmark)
 export const favoriteRepository = AppDataSource.getRepository(Favorite)
 export const ratingRepository = AppDataSource.getRepository(Rating)
-export const commentImageRepository = AppDataSource.getRepository(CommentImage)
 
 // utils
-
 export const passwordController = new Password()
 export const tokenController = new Token()
 export const emailController = Mail.getInstance()
@@ -100,6 +103,7 @@ export const commentService = new CommentService(commentRepository)
 export const commentImageService = new CommentImageService(
   commentImageRepository
 )
+export const replyService = new ReplyService(replyRepository)
 export const postService = new PostService(postRepository)
 export const bookmarkService = new BookmarkService(bookmarkRepository)
 export const favoriteService = new FavoriteService(favoriteRepository)
@@ -134,6 +138,7 @@ export const commentController = new CommentController(
   commentService,
   commentImageService
 )
+export const replyController = new ReplyController(replyService)
 export const postController = new PostController(postService)
 export const bookmarkController = new BookmarkController(bookmarkService)
 export const favoriteController = new FavoriteController(favoriteService)

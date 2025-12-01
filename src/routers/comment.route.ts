@@ -13,6 +13,7 @@ import {
 import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
 import { CommentImage } from '../utils/ImageUploader.class'
+import replyRouter from './reply.route'
 
 const commentImage = new CommentImage()
 
@@ -93,5 +94,7 @@ router
     restrictToUser,
     commentController.deleteCommentByAdmin
   )
+
+router.use('/:commentId/replies', replyRouter)
 
 export default router
