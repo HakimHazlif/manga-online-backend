@@ -72,7 +72,7 @@ export class Avatar extends ImageUploader {
   })
 }
 
-export class CommentImage extends ImageUploader {
+export class CommentImageUploader extends ImageUploader {
   public uploadCommentImages = this.imageUpload.array('images', 5)
 
   public resizeCommentImages = catchAsync(async (req, res, next) => {

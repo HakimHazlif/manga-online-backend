@@ -58,6 +58,7 @@ import { CommentImageService } from '../services/commentImage.service'
 import { Reply } from '../entities/reply.entity'
 import { ReplyService } from '../services/reply.service'
 import { ReplyController } from '../controllers/reply.controller'
+import { Avatar, CommentImageUploader } from '../utils/ImageUploader.class'
 
 // repositories
 export const userRepository = AppDataSource.getRepository(User)
@@ -84,6 +85,8 @@ export const passwordController = new Password()
 export const tokenController = new Token()
 export const emailController = Mail.getInstance()
 export const configController = Config.getInstance()
+export const avatarUploader = new Avatar()
+export const commentImageUploader = new CommentImageUploader()
 
 // services
 export const userService = new UserService()

@@ -2,6 +2,7 @@ import express from 'express'
 import {
   authController,
   commentController,
+  commentImageUploader,
   permissionsController
 } from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
@@ -12,10 +13,7 @@ import {
 } from '../middlewares/request.middleware'
 import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
-import { CommentImage } from '../utils/ImageUploader.class'
 import replyRouter from './reply.route'
-
-const commentImage = new CommentImage()
 
 const router = express.Router({ mergeParams: true })
 
@@ -31,8 +29,8 @@ router
     validRequiredParams(),
     validateBodyDto(CreateCommentDto),
     permissionsController.restrictTo('add_comment'),
-    commentImage.uploadCommentImages,
-    commentImage.resizeCommentImages,
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
     commentController.create
   )
 
@@ -46,8 +44,8 @@ router
     ]),
     validateBodyDto(UpdateCommentDto),
     permissionsController.restrictTo('edit_comment'),
-    commentImage.uploadCommentImages,
-    commentImage.resizeCommentImages,
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
     commentController.updateOwnComment
   )
   .delete(

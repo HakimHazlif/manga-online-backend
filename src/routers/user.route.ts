@@ -5,6 +5,7 @@ import {
 } from '../middlewares/request.middleware'
 import {
   authController,
+  avatarUploader,
   permissionsController,
   userController
 } from '../config/instances'
@@ -12,10 +13,7 @@ import {
   setPaginationSortation,
   setUserFilter
 } from '../middlewares/query.middleware'
-import { Avatar } from '../utils/ImageUploader.class'
 import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
-
-const avatar = new Avatar()
 
 const router = express.Router()
 
@@ -25,8 +23,8 @@ router.use(authController.authProtect)
 router.get('/me', userController.findOwnAccount)
 router.patch(
   '/me/update',
-  avatar.uploadUserAvatar,
-  avatar.resizeUserAvatar,
+  avatarUploader.uploadUserAvatar,
+  avatarUploader.resizeUserAvatar,
   validateBodyDto(UpdateProfileDto),
   userController.updateOwnProfile
 )
