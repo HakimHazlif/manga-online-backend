@@ -48,13 +48,15 @@ export class CommentController extends BaseController<Comment, CommentService> {
         })) || []
       )
 
-    const io = req.app.get('io')
-    io.to(`${type}_${id}`).emit('new_comment', newComment)
-
-    new CreatedResponse(res, {
+    const newCommentWithImages = {
       ...newComment,
       images: newCommentImages || []
-    }).send()
+    }
+
+    const io = req.app.get('io')
+    io.to(`${type}_${id}`).emit('new_comment', newCommentWithImages)
+
+    new CreatedResponse(res, newCommentWithImages).send()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
