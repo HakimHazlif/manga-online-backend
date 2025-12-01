@@ -72,4 +72,21 @@ router
     replyController.getCommentReplies
   )
 
+router
+  .route('/:replyId/admin')
+  .patch(
+    authController.authProtect,
+    validRequiredParams(requiredParamsWithReplyId),
+    permissionsController.restrictTo('edit_comment'),
+    restrictToUser,
+    replyController.updateReplyStatusByAdmin
+  )
+  .delete(
+    authController.authProtect,
+    validRequiredParams(requiredParamsWithReplyId),
+    permissionsController.restrictTo('delete_comment'),
+    restrictToUser,
+    replyController.deleteReplyByAdmin
+  )
+
 export default router

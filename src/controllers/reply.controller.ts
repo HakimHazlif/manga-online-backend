@@ -132,4 +132,63 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
 
     res.sendStatus(204)
   })
+
+  updateReplyStatusByAdmin = catchAsync(async (req, res, next) => {
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl[9]
+    const replyId = Number(req.params.replyId)
+    const commentId = Number(req.params.commentId)
+    const { status } = req.body
+
+    if (!isAdmin)
+      // aditional layer of security
+      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
+
+    const commentStatus = Object.values(CommentStatus)
+    if (!commentStatus.includes(status))
+      return next(
+        new AppError(
+          `الحالة يجب أن تكون واحدة من: ${commentStatus.join(', ')}`,
+          400
+        )
+      )
+
+    const updatedReply = await this.service.updateReplyStatusByAdmin(
+      Number(replyId),
+      status
+    )
+
+    const io = req.app.get('io')
+    if (
+      updatedReply.status === CommentStatus.deleted ||
+      updatedReply.status === CommentStatus.hidden
+    ) {
+      io.to(`comment_${commentId}`).emit('reply_deleted', {
+        replyId
+      })
+    } else {
+      io.to(`comment_${commentId}`).emit('reply_updated', updatedReply)
+    }
+
+    new OkResponse(res, updatedReply).send()
+  })
+
+  deleteReplyByAdmin = catchAsync(async (req, res, next) => {
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl[9]
+    const { replyId, commentId } = req.params
+
+    if (!isAdmin)
+      // aditional layer of security
+      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
+
+    await this.service.deleteById(Number(replyId))
+
+    const io = req.app.get('io')
+    io.to(`comment_${commentId}`).emit('reply_deleted', {
+      replyId
+    })
+
+    res.sendStatus(204)
+  })
 }

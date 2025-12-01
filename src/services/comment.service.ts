@@ -60,10 +60,10 @@ export class CommentService extends BaseService<Comment> {
       }
     })
 
-    if (!comment) throw new AppError('Wrong comment status transition!', 404)
+    if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
     if (comment && !this.isValidStatusTransition(comment.status, newStatus))
-      throw new AppError('Wrong comment status transition!', 404)
+      throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
     const updateComment = Object.assign(comment, { status: newStatus })
 
