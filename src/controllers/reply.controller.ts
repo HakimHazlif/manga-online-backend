@@ -1,11 +1,18 @@
+import { In } from 'typeorm'
+import { BaseFilterParams } from '../common/filter.params'
+import { PaginationParams } from '../common/pagination.params'
 import { BaseController } from '../core/base.controller'
 import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
 import { Reply } from '../entities/reply.entity'
 import { CommentImageService } from '../services/commentImage.service'
 import { ReplyService } from '../services/reply.service'
+import { CommentStatus } from '../types/commentStatus.enum'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
-import { CreatedResponse } from '../utils/successfulResponse.class'
+import {
+  CreatedResponse,
+  OkResponseWithMetadata
+} from '../utils/successfulResponse.class'
 
 export class ReplyController extends BaseController<Reply, ReplyService> {
   constructor(
@@ -14,6 +21,39 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
   ) {
     super(replyService)
   }
+
+  getCommentReplies = catchAsync(async (req, res, next) => {
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl?.[8] ?? false
+    const pagination: PaginationParams = res.locals.pagination
+    const commentId = Number(req.params.commentId)
+
+    let filter: BaseFilterParams = { commentId }
+    if (isAdmin !== 'admin') filter.status = CommentStatus.active
+
+    const [replies, total] = await this.service.findAll(filter, pagination)
+
+    const commentsImages = await this.commentImageService.findManyBy({
+      commentId: In(replies.map((c) => c.id)),
+      commentType: CommentTypes.REPLY
+    })
+
+    if (!replies)
+      return next(new AppError(`ID: ${commentId} لا وجود لتعليق مرتبط بـ`, 404))
+
+    const commentsWithImages = replies.map((comment) => ({
+      ...comment,
+      images: commentsImages.filter((image) => image.commentId === comment.id)
+    }))
+
+    new OkResponseWithMetadata(
+      res,
+      commentsWithImages,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
 
   create = catchAsync(async (req, res, next) => {
     const userId = Number(req.user?.id)

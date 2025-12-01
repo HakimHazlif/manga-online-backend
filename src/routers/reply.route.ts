@@ -10,20 +10,42 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
+import { setPaginationSortation } from '../middlewares/query.middleware'
+import { restrictToUser } from '../middlewares/protect.middleware'
 
 const router = express.Router({ mergeParams: true })
 
-router.route('/').post(
-  authController.authProtect,
-  validRequiredParams([
-    { param: 'id', isNumric: true },
-    { param: 'commentId', isNumric: true }
-  ]),
-  validateBodyDto(CreateCommentDto),
-  permissionsController.restrictTo('add_comment'),
-  commentImageUploader.uploadCommentImages,
-  commentImageUploader.resizeCommentImages,
-  replyController.create
-)
+const requiredParams = [
+  { param: 'id', isNumric: true },
+  { param: 'commentId', isNumric: true }
+]
+
+router
+  .route('/')
+  .get(
+    validRequiredParams(requiredParams),
+    setPaginationSortation,
+    replyController.getCommentReplies
+  )
+  .post(
+    authController.authProtect,
+    validRequiredParams(requiredParams),
+    validateBodyDto(CreateCommentDto),
+    permissionsController.restrictTo('add_comment'),
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
+    replyController.create
+  )
+
+router
+  .route('/admin')
+  .get(
+    authController.authProtect,
+    validRequiredParams(requiredParams),
+    permissionsController.restrictTo('view_all_comments'),
+    restrictToUser,
+    setPaginationSortation,
+    replyController.getCommentReplies
+  )
 
 export default router
