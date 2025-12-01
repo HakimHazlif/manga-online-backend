@@ -28,18 +28,24 @@ export class CommentService extends BaseService<Comment> {
     }
     if (isAllComment) delete where.status
 
-    let [comments, total] = await this.repository.findAndCount({
-      where,
-      relations: ['user', 'replies'],
-      select: {
-        user: this.selectedUserProperties
-      },
-      order: { createdAt: 'DESC' },
-      skip: pagination.offset,
-      take: 10
-    })
+    let [comments, total] = await this.repository
+      .createQueryBuilder('comment')
+      .leftJoin('comment.user', 'user')
+      .loadRelationCountAndMap('comment.repliesCount', 'comment.replies')
+      .select([
+        'comment',
+        'user.id',
+        'user.username',
+        'user.avatar',
+        'user.providerId'
+      ])
+      .where(where)
+      .orderBy('comment.createdAt', 'DESC')
+      .skip(pagination.offset)
+      .take(10)
+      .getManyAndCount()
 
-    if (!comments) throw new AppError('No comments found', 404)
+    if (!comments) return [[], 0]
 
     return [comments, total]
   }
