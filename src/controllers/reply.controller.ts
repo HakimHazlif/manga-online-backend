@@ -127,6 +127,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
 
     const io = req.app.get('io')
     io.to(`comment_${commentId}`).emit('reply_deleted', {
+      commentId,
       replyId
     })
 
@@ -164,6 +165,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
       updatedReply.status === CommentStatus.hidden
     ) {
       io.to(`comment_${commentId}`).emit('reply_deleted', {
+        commentId,
         replyId
       })
     } else {
@@ -186,6 +188,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
 
     const io = req.app.get('io')
     io.to(`comment_${commentId}`).emit('reply_deleted', {
+      commentId,
       replyId
     })
 
