@@ -10,13 +10,6 @@ import {
   ValidateNested
 } from 'class-validator'
 
-export class CreateCommentImageDto {
-  @Expose()
-  @IsNotEmpty()
-  @IsString()
-  imageUrl: string
-}
-
 export class CreateCommentDto {
   @Expose()
   @IsNotEmpty()
@@ -28,6 +21,6 @@ export class CreateCommentDto {
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => CreateCommentImageDto)
-  images?: CreateCommentImageDto[]
+  @Type(() => String)
+  newImages?: string[]
 }

@@ -73,7 +73,7 @@ export class Avatar extends ImageUploader {
 }
 
 export class CommentImageUploader extends ImageUploader {
-  public uploadCommentImages = this.imageUpload.array('images', 5)
+  public uploadCommentImages = this.imageUpload.array('images', 10)
 
   public resizeCommentImages = catchAsync(async (req, res, next) => {
     if (!req.files) return next()
