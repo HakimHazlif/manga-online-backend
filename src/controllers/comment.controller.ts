@@ -39,18 +39,20 @@ export class CommentController extends BaseController<Comment, CommentService> {
     }
     const newComment = await this.service.createOne(commentData)
 
-    const newCommentImages: CommentImage[] =
-      await this.commentImageService.createMany(
-        newImages?.map((image: string) => ({
+    let newCommentImages: CommentImage[] = []
+
+    if (newImages && newImages.length)
+      newCommentImages = await this.commentImageService.createMany(
+        newImages.map((image: string) => ({
           imageUrl: image,
           commentType: CommentTypes.COMMENT,
           commentId: newComment.id
-        })) || []
+        }))
       )
 
     const newCommentWithImages = {
       ...newComment,
-      images: newCommentImages || []
+      images: newCommentImages
     }
 
     const io = req.app.get('io')
