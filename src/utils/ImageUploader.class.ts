@@ -58,7 +58,7 @@ export class Avatar extends ImageUploader {
   public resizeUserAvatar = catchAsync(async (req, res, next) => {
     if (!req.file) return next()
 
-    req.file.filename = `avatar-${req.user?.id}-${Math.random()}.webp`
+    req.file.filename = `avatar-${req.user?.id}-${Math.random() * 10}.webp`
 
     await sharp(req.file.buffer)
       .resize(400, 400)
@@ -82,7 +82,7 @@ export class CommentImageUploader extends ImageUploader {
 
     await Promise.all(
       (req.files as Express.Multer.File[]).map(async (file, index) => {
-        const filename = `comment-${req.params.id}-${Math.random()}-${index}.webp`
+        const filename = `comment-${req.params.id}-${Math.random() * 10}-${index}.webp`
 
         await sharp(file.buffer)
           .resize(800, 800, {

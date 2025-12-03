@@ -1,13 +1,10 @@
 import { Expose, Type } from 'class-transformer'
 import {
   IsArray,
-  IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
-  IsUrl,
-  Length,
-  ValidateNested
+  Length
 } from 'class-validator'
 
 export class CreateCommentDto {
@@ -20,7 +17,5 @@ export class CreateCommentDto {
   @Expose()
   @IsOptional()
   @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => String)
   newImages?: string[]
 }
