@@ -26,11 +26,11 @@ router
   )
   .post(
     authController.authProtect,
-    validRequiredParams(),
-    validateBodyDto(CreateCommentDto),
     permissionsController.restrictTo('add_comment'),
+    validRequiredParams(),
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
+    validateBodyDto(CreateCommentDto),
     commentController.create
   )
 
@@ -42,10 +42,10 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    validateBodyDto(UpdateCommentDto),
     permissionsController.restrictTo('edit_comment'),
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
+    validateBodyDto(UpdateCommentDto),
     commentController.updateOwnComment
   )
   .delete(
