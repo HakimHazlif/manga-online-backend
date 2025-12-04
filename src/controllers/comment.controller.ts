@@ -29,8 +29,6 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const id = req.params.id
     const { content, newImages } = req.body
 
-    if (!content.trim()) return next(new AppError('Content is required', 400))
-
     const commentData: Partial<Comment> = {
       content,
       commentableType: type as CommentableTypes,

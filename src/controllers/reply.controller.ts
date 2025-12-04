@@ -61,16 +61,16 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
     const commentId = Number(req.params.commentId)
     const { content, newImages } = req.body
 
-    if (!content.trim()) return next(new AppError('Content is required', 400))
-
     const newReply = await this.service.createOne({
       content,
       commentId,
       userId
     })
 
-    const newReplyImages: CommentImage[] =
-      await this.commentImageService.createMany(
+    let newReplyImages: CommentImage[] = []
+
+    if (newImages && newImages.length)
+      newReplyImages = await this.commentImageService.createMany(
         newImages?.map((image: string) => ({
           imageUrl: image,
           commentType: CommentTypes.REPLY,
@@ -80,7 +80,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
 
     const newReplyWithImages = {
       ...newReply,
-      images: newReplyImages || []
+      images: newReplyImages
     }
 
     const io = req.app.get('io')

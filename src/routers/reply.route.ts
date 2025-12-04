@@ -35,11 +35,11 @@ router
   )
   .post(
     authController.authProtect,
-    validRequiredParams(requiredParams),
-    validateBodyDto(CreateCommentDto),
     permissionsController.restrictTo('add_comment'),
+    validRequiredParams(requiredParams),
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
+    validateBodyDto(CreateCommentDto),
     replyController.create
   )
 
