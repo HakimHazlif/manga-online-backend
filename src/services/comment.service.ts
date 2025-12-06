@@ -28,10 +28,19 @@ export class CommentService extends BaseService<Comment> {
     }
     if (isAllComment) delete where.status
 
-    let [comments, total] = await this.repository
+    const queryBuilder = this.repository
       .createQueryBuilder('comment')
       .leftJoin('comment.user', 'user')
-      .loadRelationCountAndMap('comment.repliesCount', 'comment.replies')
+      .leftJoin('comment.images', 'images')
+      .addSelect((subQuery) => {
+        return subQuery
+          .select('COUNT(reply.id)', 'count')
+          .from(Comment, 'reply')
+          .where('reply.commentableType = :type', {
+            type: CommentableTypes.reply
+          })
+          .andWhere('reply.commentableId = comment.id')
+      }, 'comment_repliesCount')
       .select([
         'comment',
         'user.id',
@@ -43,9 +52,15 @@ export class CommentService extends BaseService<Comment> {
       .orderBy('comment.createdAt', 'DESC')
       .skip(pagination.offset)
       .take(10)
-      .getManyAndCount()
 
-    if (!comments) return [[], 0]
+    const { entities, raw } = await queryBuilder.getRawAndEntities()
+
+    const total = await queryBuilder.getCount()
+
+    const comments = entities.map((comment, index) => ({
+      ...comment,
+      repliesCount: parseInt(raw[index].comment_repliesCount) || 0
+    }))
 
     return [comments, total]
   }

@@ -102,45 +102,19 @@ app.use(express.static(publicPath))
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
-  socket.on('join_manga_room', (mangaId: number) => {
-    socket.join(`manga_${mangaId}`)
-    console.log(`User ${socket.id} joined manga ${mangaId}`)
-  })
+  const rooms = ['manga', 'chapters', 'posts', 'reply']
 
-  socket.on('leave_manga_room', (mangaId: number) => {
-    socket.leave(`manga_${mangaId}`)
-    console.log(`User ${socket.id} left manga ${mangaId}`)
-  })
+  for (let room of rooms) {
+    socket.on(`join_${room}_room`, (itemId: number) => {
+      socket.join(`${room}_${itemId}`)
+      console.log(`User ${socket.id} joined manga ${itemId}`)
+    })
 
-  socket.on('join_chapter_room', (chapterId: number) => {
-    socket.join(`chapters_${chapterId}`)
-    console.log(`User ${socket.id} joined chapter ${chapterId}`)
-  })
-
-  socket.on('leave_chapter_room', (chapterId: number) => {
-    socket.leave(`chapters_${chapterId}`)
-    console.log(`User ${socket.id} left chapter ${chapterId}`)
-  })
-
-  socket.on('join_post_room', (postId: number) => {
-    socket.join(`posts_${postId}`)
-    console.log(`User ${socket.id} joined post ${postId}`)
-  })
-
-  socket.on('leave_post_room', (postId: number) => {
-    socket.leave(`posts_${postId}`)
-    console.log(`User ${socket.id} left post ${postId}`)
-  })
-
-  socket.on('join_comments_room', (commentId: number) => {
-    socket.join(`comment_${commentId}`)
-    console.log(`User ${socket.id} joined comment ${commentId}`)
-  })
-
-  socket.on('leave_comments_room', (commentId: number) => {
-    socket.leave(`comment_${commentId}`)
-    console.log(`User ${socket.id} left comment ${commentId}`)
-  })
+    socket.on(`leave_${room}_room`, (itemId: number) => {
+      socket.leave(`${room}_${itemId}`)
+      console.log(`User ${socket.id} left manga ${itemId}`)
+    })
+  }
 
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id)

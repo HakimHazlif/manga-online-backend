@@ -34,11 +34,4 @@ export class UpdateCommentDto {
   @IsEnum(CommentStatus)
   @IsOptional()
   status?: CommentStatus
-
-  @Expose()
-  @IsOptional()
-  @IsArray()
-  @ValidateNested({ each: true })
-  @Type(() => UpdateCommentImageDto)
-  images?: UpdateCommentImageDto[]
 }

@@ -12,8 +12,7 @@ import {
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
-import { In, Not } from 'typeorm'
-import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
+import { Not } from 'typeorm'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(
@@ -24,71 +23,51 @@ export class CommentController extends BaseController<Comment, CommentService> {
   }
 
   create = catchAsync(async (req, res, next) => {
-    const type = req.originalUrl.split('/')[3]
+    const { id, commentId } = req.params
     const userId = Number(req.user?.id)
-    const id = req.params.id
+    const type = req.originalUrl.split('/')[3]
     const { content, newImages } = req.body
 
-    const commentData: Partial<Comment> = {
+    const newCommentWithImages = await this.service.createOne({
       content,
-      commentableType: type as CommentableTypes,
-      commentableId: Number(id),
-      userId
-    }
-    const newComment = await this.service.createOne(commentData)
-
-    let newCommentImages: CommentImage[] = []
-
-    if (newImages && newImages.length)
-      newCommentImages = await this.commentImageService.createMany(
-        newImages.map((image: string) => ({
-          imageUrl: image,
-          commentType: CommentTypes.COMMENT,
-          commentId: newComment.id
-        }))
-      )
-
-    const newCommentWithImages = {
-      ...newComment,
-      images: newCommentImages
-    }
+      commentableType: commentId
+        ? CommentableTypes.reply
+        : (type as CommentableTypes),
+      commentableId: commentId ? Number(commentId) : Number(id),
+      userId,
+      images: newImages.map((image: string) => ({
+        imageUrl: image
+      }))
+    })
 
     const io = req.app.get('io')
-    io.to(`${type}_${id}`).emit('new_comment', newCommentWithImages)
+    io.to(
+      `${newCommentWithImages.commentableType}_${newCommentWithImages.commentableId}`
+    ).emit('new_comment', newCommentWithImages)
 
     new CreatedResponse(res, newCommentWithImages).send()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
-    const { id } = req.params
+    const { id, commentId } = req.params
     const splitedUrl = req.originalUrl.split('/')
     const type = splitedUrl[3]
     const isAdmin = splitedUrl?.[6] ?? false
     const pagination: PaginationParams = res.locals.pagination
 
     const [comments, total] = await this.service.findCommentsByEntityId(
-      Number(id),
-      type as CommentableTypes,
+      commentId ? Number(commentId) : Number(id),
+      commentId ? CommentableTypes.reply : (type as CommentableTypes),
       pagination,
       !!isAdmin || isAdmin === 'admin'
     )
 
-    const commentsImages = await this.commentImageService.findManyBy({
-      commentId: In(comments.map((c) => c.id)),
-      commentType: CommentTypes.COMMENT
-    })
-
     if (!comments)
       return next(new AppError(`ID: ${id} لا وجود لتعليق مرتبط بـ`, 404))
 
-    const commentsWithImages = comments.map((comment) => ({
-      ...comment,
-      images: commentsImages.filter((image) => image.commentId === comment.id)
-    }))
-
     new OkResponseWithMetadata(
       res,
-      commentsWithImages,
+      comments,
       pagination.offset,
       pagination.limit,
       total
@@ -96,53 +75,44 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
-    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const commentId = Number(req.params.commentId)
-    const commentableId = Number(req.params.id)
     const userId = Number(req.user?.id)
-    const { images, newImages, ...data } = req.body
 
-    const comment = await this.service.findOneAndUpdate(
+    const updatedComment = await this.service.findOneAndUpdate(
       {
         id: commentId,
         userId,
-        commentableId,
-        commentableType: type,
         status: Not(CommentStatus.deleted)
       },
-      data
+      req.body,
+      'images'
     )
 
-    const updatedImages = await this.commentImageService.udpateImages(
-      images,
-      newImages,
-      Number(commentId),
-      CommentTypes.COMMENT
-    )
-
-    const updatedComment = { ...comment, images: updatedImages }
+    // added and deleted images has its own methods from update request from frontend
 
     const io = req.app.get('io')
-    io.to(`${type}_${commentableId}`).emit('comment_updated', updatedComment)
+    io.to(
+      `${updatedComment.commentableType}_${updatedComment.commentableId}`
+    ).emit('comment_updated', updatedComment)
 
     new OkResponse(res, updatedComment).send()
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
-    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const { commentId } = req.params
-    const commentableId = Number(req.params.id)
     const userId = Number(req.user?.id)
 
-    await this.service.findOneAndUpdate(
-      { id: Number(commentId), userId, commentableId, commentableType: type },
+    const deletedComment = await this.service.findOneAndUpdate(
+      { id: Number(commentId), userId },
       { status: CommentStatus.deleted }
     )
 
     const io = req.app.get('io')
-    io.to(`${type}_${commentableId}`).emit('comment_deleted', {
+    io.to(
+      `${deletedComment.commentableType}_${deletedComment.commentableId}`
+    ).emit('comment_deleted', {
       commentableId: commentId,
-      commentableType: type
+      commentableType: deletedComment.commentableType
     })
 
     res.sendStatus(204)
@@ -150,7 +120,6 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
   updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
     const splitedUrl = req.originalUrl.split('/')
-    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const isAdmin = splitedUrl[7]
     const { commentId } = req.params
     const { status } = req.body
@@ -178,12 +147,16 @@ export class CommentController extends BaseController<Comment, CommentService> {
       updatedComment.status === CommentStatus.deleted ||
       updatedComment.status === CommentStatus.hidden
     ) {
-      io.to(`${type}_${commentId}`).emit('comment_deleted', {
+      io.to(
+        `${updatedComment.commentableType}_${updatedComment.commentableId}`
+      ).emit('comment_deleted', {
         commentableId: commentId,
-        commentableType: type
+        commentableType: updatedComment.commentableType
       })
     } else {
-      io.to(`${type}_${commentId}`).emit('comment_updated', updatedComment)
+      io.to(
+        `${updatedComment.commentableType}_${updatedComment.commentableId}`
+      ).emit('comment_updated', updatedComment)
     }
 
     new OkResponse(res, updatedComment).send()
@@ -191,7 +164,6 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
     const splitedUrl = req.originalUrl.split('/')
-    const type = req.originalUrl.split('/')[3] as CommentableTypes
     const isAdmin = splitedUrl[7]
     const { commentId } = req.params
 
@@ -199,13 +171,20 @@ export class CommentController extends BaseController<Comment, CommentService> {
       // aditional layer of security
       return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
+    const item = await this.service.findOneById(Number(commentId))
+
+    // delete images as well from /img/comments/
+
     await this.service.deleteById(Number(commentId))
 
     const io = req.app.get('io')
-    io.to(`${type}_${commentId}`).emit('comment_deleted', {
-      commentableId: commentId,
-      commentableType: type
-    })
+    io.to(`${item.commentableType}_${item.commentableId}`).emit(
+      'comment_deleted',
+      {
+        commentableId: commentId,
+        commentableType: item.commentableType
+      }
+    )
 
     res.sendStatus(204)
   })

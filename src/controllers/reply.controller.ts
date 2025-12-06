@@ -2,7 +2,7 @@ import { In, Not } from 'typeorm'
 import { BaseFilterParams } from '../common/filter.params'
 import { PaginationParams } from '../common/pagination.params'
 import { BaseController } from '../core/base.controller'
-import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
+import { CommentImage } from '../entities/commentImage.entity'
 import { Reply } from '../entities/reply.entity'
 import { CommentImageService } from '../services/commentImage.service'
 import { ReplyService } from '../services/reply.service'
@@ -36,8 +36,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
     )
 
     const commentsImages = await this.commentImageService.findManyBy({
-      commentId: In(replies.map((c) => c.id)),
-      commentType: CommentTypes.REPLY
+      commentId: In(replies.map((c) => c.id))
     })
 
     if (!replies)
@@ -74,7 +73,6 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
       newReplyImages = await this.commentImageService.createMany(
         newImages?.map((image: string) => ({
           imageUrl: image,
-          commentType: CommentTypes.REPLY,
           commentId: newReply.id
         })) || []
       )
@@ -104,8 +102,7 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
     const updatedImages = await this.commentImageService.udpateImages(
       images,
       newImages,
-      replyId,
-      CommentTypes.REPLY
+      replyId
     )
 
     const updatedReply = { ...reply, images: updatedImages }

@@ -12,13 +12,11 @@ export class CommentImageService extends BaseService<CommentImage> {
   async udpateImages(
     images: UpdateCommentImageDto[] | undefined,
     newImages: string[] | undefined,
-    commentId: number,
-    commentType: CommentTypes
+    commentId: number
   ): Promise<CommentImage[]> {
     const prevImages = await this.repository.find({
       where: {
-        commentId,
-        commentType
+        commentId
       }
     })
 
@@ -32,8 +30,7 @@ export class CommentImageService extends BaseService<CommentImage> {
       const insertedNewImages = this.repository.create(
         newImages.map((image) => ({
           imageUrl: image,
-          commentId,
-          commentType
+          commentId
         }))
       )
 
@@ -69,8 +66,7 @@ export class CommentImageService extends BaseService<CommentImage> {
     if (newImages && newImages.length) {
       const imagesForInsert = newImages.map((image) => ({
         imageUrl: image,
-        commentId,
-        commentType
+        commentId
       }))
 
       const insertedNewImages = this.repository.create(imagesForInsert)
@@ -80,8 +76,7 @@ export class CommentImageService extends BaseService<CommentImage> {
     // Finally, return the updated list of images
     return await this.repository.find({
       where: {
-        commentId,
-        commentType
+        commentId
       }
     })
   }

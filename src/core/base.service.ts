@@ -155,11 +155,21 @@ export abstract class BaseService<
 
   async findOneAndUpdate(
     where: FindOptionsWhere<TEntity>,
-    updateItemDto: DeepPartial<TEntity>
+    updateItemDto: DeepPartial<TEntity>,
+    joinedTable: string | null = null
   ): Promise<TEntity> {
-    const oldItem = await this.findOneOrFail({
-      where
-    } as FindOneOptions<TEntity>)
+    const options = {
+      ...where,
+      relations: joinedTable ? [joinedTable] : []
+    } as FindOneOptions<TEntity>
+
+    if (joinedTable === 'user' || joinedTable === 'users') {
+      options.select = {
+        [joinedTable]: this.selectedUserProperties
+      } as FindOptionsSelect<TEntity>
+    }
+
+    const oldItem = await this.findOneOrFail(options)
 
     // clean the updateItemDto of undefineds to protect our data
     for (const key in updateItemDto) {

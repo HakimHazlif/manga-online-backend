@@ -2,9 +2,11 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from 'typeorm'
+import { Comment } from './comment.entity'
 
 export enum CommentTypes {
   COMMENT = 'comment',
@@ -19,13 +21,6 @@ export class CommentImage {
     unsigned: true
   })
   id: number
-
-  @Column('enum', {
-    name: 'comment_type',
-    enum: CommentTypes,
-    default: CommentTypes.COMMENT
-  })
-  commentType: CommentTypes
 
   @Column('int', { name: 'comment_id', unsigned: true })
   commentId: number
@@ -48,4 +43,7 @@ export class CommentImage {
     update: false
   })
   updatedAt: Date
+
+  @ManyToOne(() => Comment, (comment) => comment.images)
+  comment: Comment
 }

@@ -12,6 +12,7 @@ import { User } from './users.entity'
 import { Reply } from './reply.entity'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
+import { CommentImage } from './commentImage.entity'
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment {
@@ -85,4 +86,9 @@ export class Comment {
 
   @OneToMany(() => Reply, (reply) => reply.comment)
   replies: Reply[]
+
+  @OneToMany(() => CommentImage, (commentImage) => commentImage.comment, {
+    cascade: true
+  })
+  images: CommentImage[]
 }
