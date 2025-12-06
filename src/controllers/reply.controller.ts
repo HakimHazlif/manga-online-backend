@@ -29,10 +29,11 @@ export class ReplyController extends BaseController<Reply, ReplyService> {
     const pagination: PaginationParams = res.locals.pagination
     const commentId = Number(req.params.commentId)
 
-    let filter: BaseFilterParams = { commentId }
-    if (isAdmin !== 'admin') filter.status = CommentStatus.active
-
-    const [replies, total] = await this.service.findAll(filter, pagination)
+    const [replies, total] = await this.service.findRepliesByCommentId(
+      commentId,
+      pagination,
+      !!isAdmin || isAdmin === 'admin'
+    )
 
     const commentsImages = await this.commentImageService.findManyBy({
       commentId: In(replies.map((c) => c.id)),
