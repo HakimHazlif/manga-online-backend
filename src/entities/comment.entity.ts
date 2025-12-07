@@ -9,7 +9,6 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { Reply } from './reply.entity'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImage } from './commentImage.entity'
@@ -84,8 +83,8 @@ export class Comment {
   ])
   user: User
 
-  @OneToMany(() => Reply, (reply) => reply.comment)
-  replies: Reply[]
+  // @OneToMany(() => Reply, (reply) => reply.comment)
+  // replies: Reply[]
 
   @OneToMany(() => CommentImage, (commentImage) => commentImage.comment, {
     cascade: true

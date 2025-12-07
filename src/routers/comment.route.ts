@@ -16,7 +16,6 @@ import {
   CreateImagesDto
 } from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
-import replyRouter from './reply.route'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 
 const router = express.Router({ mergeParams: true })
@@ -126,6 +125,6 @@ router
     commentController.deleteCommentByAdmin
   )
 
-router.use('/:commentId/replies', replyRouter)
+// router.use('/:commentId/replies', replyRouter)
 
 export default router

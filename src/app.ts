@@ -8,7 +8,6 @@ import userRouter from './routers/user.route'
 import categoryRouter from './routers/category.route'
 import permissionRouter from './routers/permission.route'
 import commentRouter from './routers/comment.route'
-import replyRouter from './routers/reply.route'
 import authRouter from './routers/auth.route'
 import oauthRouter from './routers/oauth.route'
 import comictypeRouter from './routers/comictype.route'
@@ -137,7 +136,7 @@ app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/favorites', favoriteRouter)
 app.use('/api/v4/ratings', ratingRouter)
 app.use('/api/v4/comments', commentRouter)
-app.use('/api/v4/replies', replyRouter)
+// app.use('/api/v4/replies', replyRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
