@@ -1,3 +1,4 @@
+import fs from 'fs'
 import { Comment } from '../entities/comment.entity'
 import { CommentService } from '../services/comment.service'
 import { BaseController } from '../core/base.controller'
@@ -13,6 +14,7 @@ import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
 import { Not } from 'typeorm'
+import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(
@@ -46,6 +48,17 @@ export class CommentController extends BaseController<Comment, CommentService> {
     ).emit('new_comment', newCommentWithImages)
 
     new CreatedResponse(res, newCommentWithImages).send()
+  })
+
+  doesTheCommentExist = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+
+    const comment = await this.service.findOneById(Number(commentId), 'images')
+
+    if (!comment) return next(new AppError('التعليق غير موجود', 404))
+
+    res.locals.comment = comment
+    next()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
@@ -187,5 +200,66 @@ export class CommentController extends BaseController<Comment, CommentService> {
     )
 
     res.sendStatus(204)
+  })
+
+  updateCommentBycreateImages = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+    const { newImages } = req.body
+    const comment = res.locals.comment as Comment
+
+    const allImages = [...comment.images, ...newImages]
+
+    if (allImages.length > 10) {
+      newImages.forEach(async (img: string) => {
+        // delete image file from server
+        fs.unlink(`public${img}`, (err) => {
+          if (err) console.error('Error deleting image file:', err)
+        })
+      })
+
+      return next(new AppError('لا يمكنك تجاوز عشر صور في كل تعليق.', 400))
+    }
+
+    await this.commentImageService.insertImages(
+      newImages.map((img: string) => ({
+        imageUrl: img,
+        commentId: Number(commentId)
+      }))
+    )
+
+    const updatedComment = await this.service.findOneById(
+      Number(commentId),
+      'user',
+      'images'
+    )
+
+    const io = req.app.get('io')
+    io.to(
+      `${updatedComment.commentableType}_${updatedComment.commentableId}`
+    ).emit('comment_updated', updatedComment)
+
+    new OkResponse(res, updatedComment).send()
+  })
+
+  updateCommentBydeleteImages = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+    const { images } = req.body
+
+    await this.commentImageService.deleteImages(
+      images as DeleteCommentImagesDto[]
+    )
+
+    const updatedComment = await this.service.findOneById(
+      Number(commentId),
+      'user',
+      'images'
+    )
+
+    const io = req.app.get('io')
+    io.to(
+      `${updatedComment.commentableType}_${updatedComment.commentableId}`
+    ).emit('comment_updated', updatedComment)
+
+    new OkResponse(res, updatedComment).send()
   })
 }

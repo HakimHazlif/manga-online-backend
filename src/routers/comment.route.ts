@@ -11,9 +11,13 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
-import { CreateCommentDto } from '../dtos/comment/create-comment.dto'
+import {
+  CreateCommentDto,
+  CreateImagesDto
+} from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
 import replyRouter from './reply.route'
+import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 
 const router = express.Router({ mergeParams: true })
 
@@ -43,8 +47,8 @@ router
       { param: 'commentId', isNumric: true }
     ]),
     permissionsController.restrictTo('edit_comment'),
-    commentImageUploader.uploadCommentImages,
-    commentImageUploader.resizeCommentImages,
+    // commentImageUploader.uploadCommentImages,
+    // commentImageUploader.resizeCommentImages,
     validateBodyDto(UpdateCommentDto),
     commentController.updateOwnComment
   )
@@ -56,6 +60,35 @@ router
     ]),
     permissionsController.restrictTo('edit_comment'),
     commentController.deleteOwnComment
+  )
+
+router
+  .route('/:commentId/images')
+  .post(
+    authController.authProtect,
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    // add a middleware that verify if commentId really exists before adding any image in a server
+    // also get images.length to prevent a user of adding more than 10 images
+    permissionsController.restrictTo('edit_comment'),
+    commentController.doesTheCommentExist,
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
+    validateBodyDto(CreateImagesDto),
+    commentController.updateCommentBycreateImages
+  )
+  .delete(
+    authController.authProtect,
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    permissionsController.restrictTo('edit_comment'),
+    commentController.doesTheCommentExist,
+    validateBodyDto(DeleteCommentImagesDto),
+    commentController.updateCommentBydeleteImages
   )
 
 // by role paramas

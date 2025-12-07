@@ -19,3 +19,10 @@ export class CreateCommentDto {
   @IsArray()
   newImages?: string[]
 }
+
+export class CreateImagesDto {
+  @Expose()
+  @IsNotEmpty()
+  @IsArray()
+  newImages: string[]
+}
