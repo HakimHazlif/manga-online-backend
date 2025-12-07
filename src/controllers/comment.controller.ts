@@ -30,7 +30,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const type = req.originalUrl.split('/')[3]
     const { content, newImages } = req.body
 
-    const newCommentWithImages = await this.service.createOne({
+    const newComment = await this.service.createOne({
       content,
       commentableType: commentId
         ? CommentableTypes.reply
@@ -43,11 +43,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
     })
 
     const io = req.app.get('io')
-    io.to(
-      `${newCommentWithImages.commentableType}_${newCommentWithImages.commentableId}`
-    ).emit('new_comment', newCommentWithImages)
+    io.to(`${newComment.commentableType}_${newComment.commentableId}`).emit(
+      'new_comment',
+      newComment
+    )
 
-    new CreatedResponse(res, newCommentWithImages).send()
+    new CreatedResponse(res, newComment).send()
   })
 
   doesTheCommentExist = catchAsync(async (req, res, next) => {
