@@ -55,20 +55,11 @@ export abstract class BaseService<
     return query.getManyAndCount()
   }
 
-  async findOneById(
-    id: number,
-    joinedTable: string | null = null
-  ): Promise<TEntity> {
-    const options = {
-      where: { id } as FindOptionsWhere<TEntity>,
-      relations: joinedTable ? [joinedTable] : []
-    } as FindOneOptions<TEntity>
-
-    if (joinedTable === 'user' || joinedTable === 'users') {
-      options.select = {
-        [joinedTable]: this.selectedUserProperties
-      } as FindOptionsSelect<TEntity>
-    }
+  async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
+    let options = this.refactorWhereOptions(
+      { id } as FindOptionsWhere<TEntity>,
+      joinedTables
+    )
 
     const item = await this.findOneOrFail(options)
 
@@ -79,21 +70,7 @@ export abstract class BaseService<
     where: FindOptionsWhere<TEntity>,
     ...joinedTables: string[]
   ): Promise<TEntity> {
-    const options = {
-      where,
-      relations: joinedTables.length ? joinedTables : []
-    } as FindOneOptions<TEntity>
-
-    if (joinedTables?.includes('user')) {
-      options.select = {
-        user: this.selectedUserProperties
-      } as unknown as FindOptionsSelect<TEntity>
-    }
-    if (joinedTables?.includes('users')) {
-      options.select = {
-        users: this.selectedUserProperties
-      } as unknown as FindOptionsSelect<TEntity>
-    }
+    const options = this.refactorWhereOptions(where, joinedTables)
 
     const item = await this.findOneOrFail(options)
 
@@ -102,18 +79,9 @@ export abstract class BaseService<
 
   async findManyBy(
     where: FindOptionsWhere<TEntity>,
-    joinedTable: string | null = null
+    ...joinedTables: string[]
   ): Promise<TEntity[]> {
-    const options = {
-      where,
-      relations: joinedTable ? [joinedTable] : []
-    } as FindOneOptions<TEntity>
-
-    if (joinedTable === 'user' || joinedTable === 'users') {
-      options.select = {
-        [joinedTable]: this.selectedUserProperties
-      } as FindOptionsSelect<TEntity>
-    }
+    const options = this.refactorWhereOptions(where, joinedTables)
 
     const item = await this.repository.find(options)
 
@@ -156,18 +124,9 @@ export abstract class BaseService<
   async findOneAndUpdate(
     where: FindOptionsWhere<TEntity>,
     updateItemDto: DeepPartial<TEntity>,
-    joinedTable: string | null = null
+    ...joinedTables: string[]
   ): Promise<TEntity> {
-    const options = {
-      ...where,
-      relations: joinedTable ? [joinedTable] : []
-    } as FindOneOptions<TEntity>
-
-    if (joinedTable === 'user' || joinedTable === 'users') {
-      options.select = {
-        [joinedTable]: this.selectedUserProperties
-      } as FindOptionsSelect<TEntity>
-    }
+    const options = this.refactorWhereOptions(where, joinedTables)
 
     const oldItem = await this.findOneOrFail(options)
 
@@ -220,5 +179,29 @@ export abstract class BaseService<
         'views',
         1
       )
+  }
+
+  private refactorWhereOptions(
+    where: FindOptionsWhere<TEntity>,
+    joinedTables: string[]
+  ): FindOneOptions<TEntity> {
+    const whereOptions = {
+      where,
+      relations: joinedTables.length ? joinedTables : []
+    } as FindOneOptions<TEntity>
+
+    if (joinedTables.includes('user')) {
+      whereOptions.select = {
+        ...whereOptions.select,
+        user: this.selectedUserProperties
+      } as FindOptionsSelect<TEntity>
+    } else if (joinedTables.includes('users')) {
+      whereOptions.select = {
+        ...whereOptions.select,
+        users: this.selectedUserProperties
+      } as FindOptionsSelect<TEntity>
+    }
+
+    return whereOptions
   }
 }
