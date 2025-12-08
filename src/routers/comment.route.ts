@@ -116,6 +116,7 @@ router.get(
     { param: 'id', isNumric: true },
     { param: 'commentId', isNumric: true }
   ]),
+  setPaginationSortation,
   commentController.getCommentsByEntityId
 )
 
