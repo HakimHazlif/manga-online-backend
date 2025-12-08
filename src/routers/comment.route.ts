@@ -23,11 +23,13 @@ const router = express.Router({ mergeParams: true })
 router
   .route('/')
   .get(
+    // read comments of a manga, chapter, and post
     validRequiredParams(),
     setPaginationSortation,
     commentController.getCommentsByEntityId
   )
   .post(
+    // create a comment to a manga, chapter, post
     authController.authProtect,
     permissionsController.restrictTo('add_comment'),
     validRequiredParams(),
@@ -39,19 +41,37 @@ router
 
 router
   .route('/:commentId')
+  .get(
+    // read a comment or reply
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    commentController.getComment
+  )
+  .post(
+    // create a reply to a comment or reply
+    authController.authProtect,
+    permissionsController.restrictTo('add_comment'),
+    validRequiredParams(),
+    commentImageUploader.uploadCommentImages,
+    commentImageUploader.resizeCommentImages,
+    validateBodyDto(CreateCommentDto),
+    commentController.create
+  )
   .patch(
+    // update a comment or reply
     authController.authProtect,
     validRequiredParams([
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
     permissionsController.restrictTo('edit_comment'),
-    // commentImageUploader.uploadCommentImages,
-    // commentImageUploader.resizeCommentImages,
     validateBodyDto(UpdateCommentDto),
     commentController.updateOwnComment
   )
   .delete(
+    // delete a comment or reply
     authController.authProtect,
     validRequiredParams([
       { param: 'id', isNumric: true },
@@ -61,6 +81,7 @@ router
     commentController.deleteOwnComment
   )
 
+// update images of a comment or reply
 router
   .route('/:commentId/images')
   .post(
@@ -69,8 +90,6 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    // add a middleware that verify if commentId really exists before adding any image in a server
-    // also get images.length to prevent a user of adding more than 10 images
     permissionsController.restrictTo('edit_comment'),
     commentController.doesTheCommentExist,
     commentImageUploader.uploadCommentImages,
@@ -90,21 +109,42 @@ router
     commentController.updateCommentBydeleteImages
   )
 
+router.get(
+  // read replies of a comment or reply
+  '/:commentId/replies',
+  validRequiredParams([
+    { param: 'id', isNumric: true },
+    { param: 'commentId', isNumric: true }
+  ]),
+  commentController.getCommentsByEntityId
+)
+
 // by role paramas
-router
-  .route('/admin')
-  .get(
-    authController.authProtect,
-    validRequiredParams(),
-    permissionsController.restrictTo('view_all_comments'),
-    restrictToUser,
-    setPaginationSortation,
-    commentController.getCommentsByEntityId
-  )
+router.route('/admin').get(
+  // read comments of a manga, chapter, and post by admin
+  authController.authProtect,
+  validRequiredParams(),
+  permissionsController.restrictTo('view_all_comments'),
+  restrictToUser,
+  setPaginationSortation,
+  commentController.getCommentsByEntityId
+)
 
 router
   .route('/:commentId/admin')
+  .get(
+    // read a comment by admin
+    authController.authProtect,
+    validRequiredParams([
+      { param: 'id', isNumric: true },
+      { param: 'commentId', isNumric: true }
+    ]),
+    permissionsController.restrictTo('view_all_comments'),
+    restrictToUser,
+    commentController.getComment
+  )
   .patch(
+    // update the status of a comment by admin
     authController.authProtect,
     validRequiredParams([
       { param: 'id', isNumric: true },
@@ -115,6 +155,7 @@ router
     commentController.updateCommentStatusByAdmin
   )
   .delete(
+    // delete a comment by admin
     authController.authProtect,
     validRequiredParams([
       { param: 'id', isNumric: true },
@@ -124,7 +165,5 @@ router
     restrictToUser,
     commentController.deleteCommentByAdmin
   )
-
-// router.use('/:commentId/replies', replyRouter)
 
 export default router

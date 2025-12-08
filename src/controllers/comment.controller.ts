@@ -13,7 +13,7 @@ import {
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
-import { Not } from 'typeorm'
+import { FindOptionsWhere, Not } from 'typeorm'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 
 export class CommentController extends BaseController<Comment, CommentService> {
@@ -60,6 +60,19 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     res.locals.comment = comment
     next()
+  })
+
+  getComment = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+    const splitedUrl = req.originalUrl.split('/')
+    const isAdmin = splitedUrl?.[6] ?? false
+
+    const where: FindOptionsWhere<Comment> = { id: Number(commentId) }
+    if (!isAdmin) where.status = CommentStatus.active
+
+    const comment = await this.service.findOneBy(where, 'user', 'images')
+
+    new OkResponse(res, comment).send()
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
