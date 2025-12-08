@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import app from './app'
+import { server } from './app'
 import AppDataSource from './config/db'
 import { configController } from './config/instances'
 import TestDataSource from './config/db-e2e'
@@ -14,6 +14,6 @@ DataSource.initialize()
 console.log('Current environment:', configController.nodeEnv)
 
 const port = configController.port || 3000
-app.listen(port, () => {
+server.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`)
 })

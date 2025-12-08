@@ -38,15 +38,7 @@ app.set('trust proxy', 1)
 const { window } = new JSDOM('')
 const DOMPurify = createDOMPurify(window)
 
-const server = http.createServer(app)
-
-const io = new Server(server, {
-  cors: {
-    origin: 'http://localhost:3000',
-    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
-    credentials: true
-  }
-})
+app.use(helmet())
 
 app.use(
   cors({
@@ -56,7 +48,18 @@ app.use(
   })
 )
 
-app.use(helmet())
+const server = http.createServer(app)
+
+const io = new Server(server, {
+  cors: {
+    origin: 'http://localhost:3000',
+    methods: ['GET', 'POST', 'PATCH', 'DELETE'],
+    credentials: true
+  },
+  pingTimeout: 60000,
+  pingInterval: 25000,
+  transports: ['websocket', 'polling']
+})
 
 // const limiter = rateLimit({
 //   max: 100,
@@ -107,12 +110,12 @@ io.on('connection', (socket: Socket) => {
   for (let room of rooms) {
     socket.on(`join_${room}_room`, (itemId: number) => {
       socket.join(`${room}_${itemId}`)
-      console.log(`User ${socket.id} joined manga ${itemId}`)
+      console.log(`User ${socket.id} joined ${room} ${itemId}`)
     })
 
     socket.on(`leave_${room}_room`, (itemId: number) => {
       socket.leave(`${room}_${itemId}`)
-      console.log(`User ${socket.id} left manga ${itemId}`)
+      console.log(`User ${socket.id} left ${room} ${itemId}`)
     })
   }
 
@@ -146,4 +149,4 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 app.use(globalErrorHandler)
 
-export default app
+export { app, server }
