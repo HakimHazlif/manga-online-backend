@@ -32,22 +32,21 @@ export class CommentService extends BaseService<Comment> {
       .createQueryBuilder('comment')
       .leftJoin('comment.user', 'user')
       .leftJoin('comment.images', 'images')
-      .addSelect((subQuery) => {
-        return subQuery
-          .select('COUNT(reply.id)', 'count')
-          .from(Comment, 'reply')
-          .where('reply.commentableType = :type', {
-            type: CommentableTypes.reply
-          })
-          .andWhere('reply.commentableId = comment.id')
-      }, 'comment_repliesCount')
       .select([
         'comment',
         'user.id',
         'user.username',
         'user.avatar',
-        'user.providerId'
+        'user.providerId',
+        'images'
       ])
+      .addSelect((subQuery) => {
+        return subQuery
+          .select('COUNT(reply.id)', 'count')
+          .from(Comment, 'reply')
+          .where('reply.commentableType = "reply"')
+          .andWhere('reply.commentableId = comment.id')
+      }, 'comment_repliesCount')
       .where(where)
       .orderBy('comment.createdAt', 'DESC')
       .skip(pagination.offset)
