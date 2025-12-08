@@ -44,7 +44,9 @@ export class CommentService extends BaseService<Comment> {
         return subQuery
           .select('COUNT(reply.id)', 'count')
           .from(Comment, 'reply')
-          .where('reply.commentableType = "reply"')
+          .where('reply.commentableType = :commentableType', {
+            commentableType: CommentableTypes.replies
+          })
           .andWhere('reply.commentableId = comment.id')
       }, 'comment_repliesCount')
       .where(where)
