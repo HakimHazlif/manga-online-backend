@@ -29,6 +29,7 @@ import http from 'http'
 import { Socket, Server } from 'socket.io'
 import rateLimit from 'express-rate-limit'
 import RequestHttp from './types/request'
+import { CommentableTypes } from './types/commentableTypes.enum'
 
 const app = express()
 
@@ -101,7 +102,7 @@ app.use(express.static(publicPath))
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
-  const rooms = ['manga', 'chapters', 'posts', 'reply']
+  const rooms = Object.values(CommentableTypes)
 
   for (let room of rooms) {
     socket.on(`join_${room}_room`, (itemId: number) => {

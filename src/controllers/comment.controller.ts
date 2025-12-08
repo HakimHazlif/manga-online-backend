@@ -33,7 +33,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const newComment = await this.service.createOne({
       content,
       commentableType: commentId
-        ? CommentableTypes.reply
+        ? CommentableTypes.replies
         : (type as CommentableTypes),
       commentableId: commentId ? Number(commentId) : Number(id),
       userId,
@@ -84,7 +84,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     const [comments, total] = await this.service.findCommentsByEntityId(
       commentId ? Number(commentId) : Number(id),
-      commentId ? CommentableTypes.reply : (type as CommentableTypes),
+      commentId ? CommentableTypes.replies : (type as CommentableTypes),
       pagination,
       !!isAdmin || isAdmin === 'admin'
     )
@@ -120,7 +120,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const io = req.app.get('io')
     io.to(
       `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_updated', updatedComment)
+    ).emit('comment_update', updatedComment)
 
     new OkResponse(res, updatedComment).send()
   })
@@ -137,7 +137,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const io = req.app.get('io')
     io.to(
       `${deletedComment.commentableType}_${deletedComment.commentableId}`
-    ).emit('comment_deleted', {
+    ).emit('comment_delete', {
       commentableId: commentId,
       commentableType: deletedComment.commentableType
     })
@@ -176,14 +176,14 @@ export class CommentController extends BaseController<Comment, CommentService> {
     ) {
       io.to(
         `${updatedComment.commentableType}_${updatedComment.commentableId}`
-      ).emit('comment_deleted', {
+      ).emit('comment_delete', {
         commentableId: commentId,
         commentableType: updatedComment.commentableType
       })
     } else {
       io.to(
         `${updatedComment.commentableType}_${updatedComment.commentableId}`
-      ).emit('comment_updated', updatedComment)
+      ).emit('comment_update', updatedComment)
     }
 
     new OkResponse(res, updatedComment).send()
@@ -206,7 +206,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     const io = req.app.get('io')
     io.to(`${item.commentableType}_${item.commentableId}`).emit(
-      'comment_deleted',
+      'comment_delete',
       {
         commentableId: commentId,
         commentableType: item.commentableType
@@ -250,7 +250,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const io = req.app.get('io')
     io.to(
       `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_updated', updatedComment)
+    ).emit('comment_update', updatedComment)
 
     new OkResponse(res, updatedComment).send()
   })
@@ -272,7 +272,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const io = req.app.get('io')
     io.to(
       `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_updated', updatedComment)
+    ).emit('comment_update', updatedComment)
 
     new OkResponse(res, updatedComment).send()
   })
