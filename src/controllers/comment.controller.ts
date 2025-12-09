@@ -38,7 +38,8 @@ export class CommentController extends BaseController<Comment, CommentService> {
       commentableId: commentId ? Number(commentId) : Number(id),
       userId,
       images: newImages.map((image: string) => ({
-        imageUrl: image
+        imageUrl: image,
+        commentId: commentId ? Number(commentId) : Number(id)
       }))
     })
 
