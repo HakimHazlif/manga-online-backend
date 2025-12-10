@@ -225,9 +225,20 @@ export class CommentController extends BaseController<Comment, CommentService> {
       // aditional layer of security
       return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
-    const item = await this.service.findOneById(Number(commentId))
+    const item = await this.service.findOneBy(
+      { id: Number(commentId) },
+      'images'
+    )
 
-    // delete images as well from /img/comments/
+    if (item.images.length)
+      for (let img of item.images) {
+        ;(async function (img: string) {
+          // delete image file from server
+          fs.unlink(`public${img}`, (err) => {
+            if (err) console.error('Error deleting image file:', err)
+          })
+        })(img.imageUrl)
+      }
 
     await this.service.deleteById(Number(commentId))
 

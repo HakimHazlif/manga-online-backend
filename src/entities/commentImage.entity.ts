@@ -44,6 +44,8 @@ export class CommentImage {
   })
   updatedAt: Date
 
-  @ManyToOne(() => Comment, (comment) => comment.images)
+  @ManyToOne(() => Comment, (comment) => comment.images, {
+    onDelete: 'CASCADE'
+  })
   comment: Comment
 }

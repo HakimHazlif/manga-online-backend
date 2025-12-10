@@ -87,7 +87,7 @@ export class Comment {
   // replies: Reply[]
 
   @OneToMany(() => CommentImage, (commentImage) => commentImage.comment, {
-    cascade: true
+    cascade: ['insert', 'update', 'remove']
   })
   images: CommentImage[]
 }
