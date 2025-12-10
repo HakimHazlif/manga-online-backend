@@ -359,7 +359,7 @@ export class AuthController {
       token
     )) as JwtPayload | undefined
 
-    if (!decoded) return next(new Error('Token غير صالح'))
+    if (!decoded) return next(new AppError('Token غير صالح', 401))
 
     const user = await this.userService.findActiveVerifiedUser({
       id: decoded.id
@@ -372,6 +372,36 @@ export class AuthController {
           401
         )
       )
+
+    req.user = user
+    next()
+  })
+
+  getCurrentUser = catchAsync(async (req, res, next) => {
+    let token
+
+    if (
+      req.headers.authorization &&
+      req.headers.authorization.startsWith('Bearer')
+    ) {
+      token = req.headers.authorization.split(' ')[1]
+    } else if (req.cookies?.refreshToken) {
+      token = req.cookies.refreshToken
+    }
+
+    if (!token) return next()
+
+    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
+      token
+    )) as JwtPayload | undefined
+
+    if (!decoded) return next()
+
+    const user = await this.userService.findActiveVerifiedUser({
+      id: decoded.id
+    })
+
+    if (!user) return next()
 
     req.user = user
     next()

@@ -35,6 +35,7 @@ router
     // read comments of a manga, chapter, and post
     validRequiredParams(),
     setPaginationSortation,
+    authController.getCurrentUser,
     commentController.getCommentsByEntityId
   )
   .post(
@@ -67,6 +68,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
+    authController.getCurrentUser,
     commentController.getComment
   )
   .post(
@@ -137,6 +139,7 @@ router.get(
     { param: 'commentId', isNumric: true }
   ]),
   setPaginationSortation,
+  authController.getCurrentUser,
   commentController.getCommentsByEntityId
 )
 

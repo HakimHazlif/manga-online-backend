@@ -67,7 +67,7 @@ export abstract class BaseService<
   }
 
   async findOneBy(
-    where: FindOptionsWhere<TEntity>,
+    where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[],
     ...joinedTables: string[]
   ): Promise<TEntity> {
     const options = this.refactorWhereOptions(where, joinedTables)
@@ -182,7 +182,7 @@ export abstract class BaseService<
   }
 
   private refactorWhereOptions(
-    where: FindOptionsWhere<TEntity>,
+    where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[],
     joinedTables: string[]
   ): FindOneOptions<TEntity> {
     const whereOptions = {

@@ -37,10 +37,11 @@ export class CommentController extends BaseController<Comment, CommentService> {
         : (type as CommentableTypes),
       commentableId: commentId ? Number(commentId) : Number(id),
       userId,
-      images: newImages.map((image: string) => ({
-        imageUrl: image,
-        commentId: commentId ? Number(commentId) : Number(id)
-      }))
+      images:
+        newImages?.map((image: string) => ({
+          imageUrl: image,
+          commentId: commentId ? Number(commentId) : Number(id)
+        })) || []
     })
 
     const io = req.app.get('io')
@@ -64,15 +65,35 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   getComment = catchAsync(async (req, res, next) => {
+    const user = req.user
     const { commentId } = req.params
     const splitedUrl = req.originalUrl.split('/')
     const isAdmin = splitedUrl?.[7] ?? false
 
-    const where: FindOptionsWhere<Comment> = {
-      id: Number(commentId),
-      status: CommentStatus.active
-    }
-    if (isAdmin) delete where.status
+    let where: FindOptionsWhere<Comment> | FindOptionsWhere<Comment>[]
+
+    if (isAdmin)
+      where = {
+        id: Number(commentId)
+      }
+    else if (!user?.id)
+      where = {
+        id: Number(commentId),
+        status: CommentStatus.active
+      }
+    else
+      where = [
+        {
+          id: Number(commentId),
+          userId: user.id,
+          status: Not(CommentStatus.deleted)
+        },
+        {
+          id: Number(commentId),
+          userId: Not(user.id),
+          status: CommentStatus.active
+        }
+      ]
 
     const comment = await this.service.findOneBy(where, 'user', 'images')
 
@@ -80,6 +101,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   })
 
   getCommentsByEntityId = catchAsync(async (req, res, next) => {
+    const user = req.user
     const { id, commentId } = req.params
     const splitedUrl = req.originalUrl.split('/')
     const type = splitedUrl[3]
@@ -88,6 +110,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
 
     const [comments, total] = await this.service.findCommentsByEntityId(
       commentId ? Number(commentId) : Number(id),
+      user?.id,
       commentId ? CommentableTypes.replies : (type as CommentableTypes),
       pagination,
       !!isAdmin || isAdmin === 'admin'

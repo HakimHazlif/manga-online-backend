@@ -13,6 +13,7 @@ export class CommentService extends BaseService<Comment> {
 
   async findCommentsByEntityId(
     id: number,
+    currentUserId: number | undefined,
     commentableType: CommentableTypes,
     pagination: PaginationParams,
     isAllComment: boolean = false
@@ -20,13 +21,10 @@ export class CommentService extends BaseService<Comment> {
     const where: {
       commentableId: number
       commentableType: CommentableTypes
-      status?: CommentStatus
     } = {
       commentableId: id,
-      commentableType,
-      status: CommentStatus.active
+      commentableType
     }
-    if (isAllComment) delete where.status
 
     const queryBuilder = this.repository
       .createQueryBuilder('comment')
@@ -50,6 +48,23 @@ export class CommentService extends BaseService<Comment> {
           .andWhere('reply.commentableId = comment.id')
       }, 'comment_repliesCount')
       .where(where)
+
+    if (!isAllComment) {
+      if (!currentUserId) queryBuilder.andWhere(`comment.status = "active"`)
+      else
+        queryBuilder.andWhere(
+          `
+          (
+            (comment.userId = :userId AND comment.status != "deleted")
+            OR
+            (comment.userId != :userId AND comment.status = "active")
+          )
+        `,
+          { userId: currentUserId }
+        )
+    }
+
+    queryBuilder
       .orderBy('comment.createdAt', 'DESC')
       .skip(pagination.offset)
       .take(10)
@@ -90,12 +105,8 @@ export class CommentService extends BaseService<Comment> {
     currentStatus: CommentStatus,
     newStatus: CommentStatus
   ): boolean {
-    const statusOrder = [
-      CommentStatus.active,
-      CommentStatus.hidden,
-      CommentStatus.deleted
-    ]
+    if (currentStatus === CommentStatus.deleted) return false
 
-    return statusOrder.indexOf(currentStatus) <= statusOrder.indexOf(newStatus)
+    return true
   }
 }

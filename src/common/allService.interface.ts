@@ -16,7 +16,7 @@ export interface IReadService<
   findOneById(id: number, joinedTable?: string): Promise<TEntity>
 
   findOneBy(
-    where: FindOptionsWhere<TEntity>,
+    where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[],
     joinedTable: string | null
   ): Promise<TEntity>
 
