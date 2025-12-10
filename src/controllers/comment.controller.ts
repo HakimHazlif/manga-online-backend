@@ -66,10 +66,13 @@ export class CommentController extends BaseController<Comment, CommentService> {
   getComment = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
     const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl?.[6] ?? false
+    const isAdmin = splitedUrl?.[7] ?? false
 
-    const where: FindOptionsWhere<Comment> = { id: Number(commentId) }
-    if (!isAdmin) where.status = CommentStatus.active
+    const where: FindOptionsWhere<Comment> = {
+      id: Number(commentId),
+      status: CommentStatus.active
+    }
+    if (isAdmin) delete where.status
 
     const comment = await this.service.findOneBy(where, 'user', 'images')
 

@@ -20,6 +20,15 @@ import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dt
 
 const router = express.Router({ mergeParams: true })
 
+/* 
+chapters/:id/comments (GET - POST)
+chapters/:id/comments/:commentId (GET - POST - PATCH - DELETE)
+chapters/:id/comments/:commentId/images (POST - DELETE)
+chapters/:id/comments/:commentId/replies (GET)
+chapters/:id/comments/admin (GET)
+chapters/:id/comments/:commentId/admin (GET, PATCH, DELETE)
+*/
+
 router
   .route('/')
   .get(
@@ -38,6 +47,17 @@ router
     validateBodyDto(CreateCommentDto),
     commentController.create
   )
+
+// by role paramas
+router.route('/admin').get(
+  // read comments of a manga, chapter, and post by admin
+  authController.authProtect,
+  validRequiredParams(),
+  permissionsController.restrictTo('view_all_comments'),
+  restrictToUser,
+  setPaginationSortation,
+  commentController.getCommentsByEntityId
+)
 
 router
   .route('/:commentId')
@@ -116,17 +136,6 @@ router.get(
     { param: 'id', isNumric: true },
     { param: 'commentId', isNumric: true }
   ]),
-  setPaginationSortation,
-  commentController.getCommentsByEntityId
-)
-
-// by role paramas
-router.route('/admin').get(
-  // read comments of a manga, chapter, and post by admin
-  authController.authProtect,
-  validRequiredParams(),
-  permissionsController.restrictTo('view_all_comments'),
-  restrictToUser,
   setPaginationSortation,
   commentController.getCommentsByEntityId
 )
