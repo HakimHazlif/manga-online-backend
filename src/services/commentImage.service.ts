@@ -1,4 +1,4 @@
-import { Repository } from 'typeorm'
+import { EntityTarget, Repository } from 'typeorm'
 import { BaseService } from '../core/base.service'
 import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
 import { UpdateCommentImageDto } from '../dtos/comment/update-comment.dto'
@@ -6,8 +6,8 @@ import fs from 'fs'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 
 export class CommentImageService extends BaseService<CommentImage> {
-  constructor(commentImageRepository: Repository<CommentImage>) {
-    super(commentImageRepository, 'commentImage')
+  constructor(entity: EntityTarget<CommentImage>) {
+    super(entity, 'commentImage')
   }
 
   async insertImages(newImages: { imageUrl: string; commentId: number }[]) {

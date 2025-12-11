@@ -10,7 +10,7 @@ import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
 import { AuthService } from '../services/auth.service'
-import { configController, roleRepository } from '../config/instances'
+import { configController } from '../config/instances'
 
 import {
   AcceptedResponse,
@@ -18,7 +18,6 @@ import {
   ResponseWithToken
 } from '../utils/successfulResponse.class'
 import { MailProcessor, TemplateNames } from '../utils/sendTemplate.class'
-import { throwUnverifiedUserError } from '../utils/errors.helper'
 
 export class AuthController {
   constructor(

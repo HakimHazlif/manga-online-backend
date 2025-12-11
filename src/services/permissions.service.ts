@@ -1,11 +1,11 @@
 import { BaseService } from '../core/base.service'
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { Permissions } from '../entities/permissions.entity'
-import { Repository } from 'typeorm'
+import { EntityTarget, Repository } from 'typeorm'
 
 export class PermissionsService extends BaseService<Permissions> {
-  constructor(permissionsRepository: Repository<Permissions>) {
-    super(permissionsRepository, 'permissions')
+  constructor(entity: EntityTarget<Permissions>) {
+    super(entity, 'permissions')
   }
 
   async findPermissionByRoleId(

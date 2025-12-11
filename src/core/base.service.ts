@@ -1,5 +1,6 @@
 import {
   DeepPartial,
+  EntityTarget,
   FindOneOptions,
   FindOptionsSelect,
   FindOptionsSelectProperty,
@@ -14,12 +15,14 @@ import AppError from '../utils/appError.class'
 import { Filter } from '../utils/filter.class'
 import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
+import AppDataSource from '../config/db'
 
 export abstract class BaseService<
   TEntity extends { id: number } & ObjectLiteral,
   TFilterParams extends BaseFilterParams = BaseFilterParams
 > implements AllService<TEntity>
 {
+  protected repository: Repository<TEntity>
   protected selectedUserProperties = {
     id: true,
     username: true,
@@ -28,9 +31,11 @@ export abstract class BaseService<
   }
 
   constructor(
-    protected repository: Repository<TEntity>,
+    protected entity: EntityTarget<TEntity>,
     public table: string
-  ) {}
+  ) {
+    this.repository = AppDataSource.getRepository(entity)
+  }
 
   async findAll(
     filters?: TFilterParams,

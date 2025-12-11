@@ -1,4 +1,4 @@
-import { ObjectLiteral, Repository } from 'typeorm'
+import { EntityTarget, ObjectLiteral, Repository } from 'typeorm'
 import AppDataSource from '../config/db'
 import { Author } from '../entities/author.entity'
 import { BaseService } from '../core/base.service'
@@ -9,8 +9,8 @@ import { toSnakeCase } from '../utils/helperFuns'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
 
 export class AuthorService extends BaseService<Author, FindAuthorParams> {
-  constructor(authorRepository: Repository<Author>) {
-    super(authorRepository, 'author')
+  constructor(entity: EntityTarget<Author>) {
+    super(entity, 'author')
   }
 
   async findMangaByAuthorAndType(

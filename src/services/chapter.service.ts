@@ -7,6 +7,7 @@ import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from '../core/base.service'
 import {
+  EntityTarget,
   FindOneOptions,
   FindOptionsWhere,
   Repository,
@@ -14,8 +15,8 @@ import {
 } from 'typeorm'
 
 export class ChapterService extends BaseService<Chapter, FindChapterParams> {
-  constructor(chapterRepository: Repository<Chapter>) {
-    super(chapterRepository, 'chapter')
+  constructor(entity: EntityTarget<Chapter>) {
+    super(entity, 'chapter')
   }
 
   async findAll(

@@ -1,9 +1,9 @@
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { BaseService } from '../core/base.service'
-import { Repository } from 'typeorm'
+import { EntityTarget, Repository } from 'typeorm'
 
 export class PermissionRoleService extends BaseService<PermissionRole> {
-  constructor(permissionRoleRepository: Repository<PermissionRole>) {
-    super(permissionRoleRepository, 'permission_role')
+  constructor(entity: EntityTarget<PermissionRole>) {
+    super(entity, 'permission_role')
   }
 }

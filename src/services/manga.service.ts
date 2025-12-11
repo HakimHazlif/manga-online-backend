@@ -5,11 +5,11 @@ import { Manga, MangaStatics } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
-import { FindOptionsWhere, Repository } from 'typeorm'
+import { EntityTarget, FindOptionsWhere, Repository } from 'typeorm'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
-  constructor(mangaRepository: Repository<Manga>) {
-    super(mangaRepository, 'manga')
+  constructor(entity: EntityTarget<Manga>) {
+    super(entity, 'manga')
   }
 
   private async getTotalCount(

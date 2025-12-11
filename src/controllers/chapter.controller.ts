@@ -5,7 +5,6 @@ import { FindChapterParams } from '../dtos/chapter/find-chapter.params'
 import catchAsync from '../utils/catchAsync'
 import { OkResponse } from '../utils/successfulResponse.class'
 import { MangaService } from '../services/manga.service'
-import { mangaRepository } from '../config/instances'
 import AppError from '../utils/appError.class'
 
 export class ChapterController extends BaseController<
@@ -13,9 +12,10 @@ export class ChapterController extends BaseController<
   ChapterService,
   FindChapterParams
 > {
-  mangaService = new MangaService(mangaRepository)
-
-  constructor(chapterService: ChapterService) {
+  constructor(
+    chapterService: ChapterService,
+    private mangaService: MangaService
+  ) {
     super(chapterService, 'pages')
   }
 

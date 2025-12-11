@@ -5,11 +5,11 @@ import { Comictype } from '../entities/comictype.entity'
 import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'
 import { BaseService } from '../core/base.service'
-import { Repository } from 'typeorm'
+import { EntityTarget, Repository } from 'typeorm'
 
 export class ComictypeService extends BaseService<Comictype> {
-  constructor(comictypeRepository: Repository<Comictype>) {
-    super(comictypeRepository, 'comictype')
+  constructor(entity: EntityTarget<Comictype>) {
+    super(entity, 'comictype')
   }
 
   async findComictypeAndManga(
