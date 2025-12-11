@@ -16,10 +16,7 @@ import {
 export class AuthService {
   private readonly userRepository = AppDataSource.getRepository(User)
 
-  constructor(
-    private readonly userService: UserService,
-    private readonly password: Password
-  ) {}
+  constructor(private readonly password: Password) {}
 
   async createUserViaOAuth(
     createUserDto: CreateUserViaOAuthDto

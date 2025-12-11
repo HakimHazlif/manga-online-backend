@@ -67,7 +67,7 @@ export const commentImageUploader = new CommentImageUploader()
 
 // services
 export const userService = new UserService()
-export const authService = new AuthService(userService, passwordController)
+export const authService = new AuthService(passwordController)
 export const authorService = new AuthorService(Author)
 export const mangaService = new MangaService(Manga)
 export const chapterService = new ChapterService(Chapter)

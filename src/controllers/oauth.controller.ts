@@ -1,8 +1,5 @@
 import crypto from 'crypto'
-import { UserService } from '../services/user.service'
 import catchAsync from '../utils/catchAsync'
-import { Password } from '../utils/password.class'
-import { Token } from '../utils/token.class'
 import {
   authService,
   configController,
