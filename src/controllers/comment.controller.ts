@@ -297,9 +297,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const { images } = req.body
 
-    await this.commentImageService.deleteImages(
-      images as DeleteCommentImagesDto[]
-    )
+    if (images) await this.commentImageService.deleteImages(images)
 
     const updatedComment = await this.service.findOneById(
       Number(commentId),

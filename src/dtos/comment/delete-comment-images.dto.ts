@@ -1,7 +1,13 @@
-import { Expose } from 'class-transformer'
-import { IsNotEmpty, IsNumber, IsString } from 'class-validator'
+import { Expose, Type } from 'class-transformer'
+import {
+  IsArray,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  ValidateNested
+} from 'class-validator'
 
-export class DeleteCommentImagesDto {
+export class CommentImageDto {
   @Expose()
   @IsNotEmpty()
   @IsNumber()
@@ -16,4 +22,12 @@ export class DeleteCommentImagesDto {
   @IsNotEmpty()
   @IsNumber()
   commentId: number
+}
+
+export class DeleteCommentImagesDto {
+  @Expose()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CommentImageDto)
+  images: CommentImageDto[]
 }
