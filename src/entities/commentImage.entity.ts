@@ -2,6 +2,7 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn
@@ -47,5 +48,6 @@ export class CommentImage {
   @ManyToOne(() => Comment, (comment) => comment.images, {
     onDelete: 'CASCADE'
   })
+  @JoinColumn({ name: 'comment_id' })
   comment: Comment
 }
