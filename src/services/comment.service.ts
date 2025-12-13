@@ -1,10 +1,11 @@
 import { BaseService } from '../core/base.service'
-import { DeepPartial, EntityTarget, Not, Repository } from 'typeorm'
+import { DataSource, DeepPartial, EntityTarget, Not, Repository } from 'typeorm'
 import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
+import AppDataSource from '../config/db'
 
 export class CommentService extends BaseService<Comment> {
   constructor(entity: EntityTarget<Comment>) {
@@ -89,6 +90,52 @@ export class CommentService extends BaseService<Comment> {
     }))
 
     return [commentsWithRepliesCount, total]
+  }
+
+  async deleteCommentAndReplies(
+    commentId: number,
+    userId: number
+  ): Promise<Comment> {
+    const queryRunner = AppDataSource.createQueryRunner()
+
+    // 2️⃣ Connect and start transaction
+    await queryRunner.connect()
+    await queryRunner.startTransaction()
+
+    try {
+      // 3️⃣ Update the main comment
+      await queryRunner.manager.update(
+        Comment,
+        { id: commentId, userId },
+        { status: CommentStatus.deleted }
+      )
+
+      // 4️⃣ Update all replies of this comment
+      await queryRunner.manager.update(
+        Comment,
+        { commentableId: commentId, commentableType: CommentableTypes.replies },
+        { status: CommentStatus.deleted }
+      )
+
+      // 5️⃣ Manually commit
+      await queryRunner.commitTransaction()
+
+      const comment = await queryRunner.manager.findOneBy(Comment, {
+        id: commentId
+      })
+      if (!comment) throw new AppError('لم يتم العثور على التعليق', 404)
+
+      return comment
+    } catch (error) {
+      // 6️⃣ Rollback if any error occurs
+      await queryRunner.rollbackTransaction()
+      throw new AppError(
+        typeof error === 'string' ? error : 'فشل حذف التعليق',
+        400
+      )
+    } finally {
+      await queryRunner.release()
+    }
   }
 
   async updateCommentStatusByAdmin(

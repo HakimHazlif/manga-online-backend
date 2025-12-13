@@ -156,9 +156,9 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { commentId } = req.params
     const userId = Number(req.user?.id)
 
-    const deletedComment = await this.service.findOneAndUpdate(
-      { id: Number(commentId), userId },
-      { status: CommentStatus.deleted }
+    const deletedComment = await this.service.deleteCommentAndReplies(
+      Number(commentId),
+      userId
     )
 
     const io = req.app.get('io')
