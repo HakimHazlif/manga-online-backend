@@ -38,15 +38,6 @@ export class CommentService extends BaseService<Comment> {
         'user.providerId',
         'images'
       ])
-      .addSelect((subQuery) => {
-        return subQuery
-          .select('COUNT(reply.id)', 'count')
-          .from(Comment, 'reply')
-          .where('reply.commentableType = :commentableType', {
-            commentableType: CommentableTypes.replies
-          })
-          .andWhere('reply.commentableId = comment.id')
-      }, 'comment_repliesCount')
       .where(where)
 
     if (!isAllComment) {
@@ -67,18 +58,37 @@ export class CommentService extends BaseService<Comment> {
     queryBuilder
       .orderBy('comment.createdAt', 'DESC')
       .skip(pagination.offset)
-      .take(10)
+      .take(pagination.limit)
 
-    const { entities, raw } = await queryBuilder.getRawAndEntities()
+    const [comments, total] = await queryBuilder.getManyAndCount()
 
-    const total = await queryBuilder.getCount()
+    const commentIds = comments.map((c) => c.id)
 
-    const comments = entities.map((comment, index) => ({
+    const repliesCountRaw = await this.repository
+      .createQueryBuilder('reply')
+      .select('reply.commentableId', 'commentId')
+      .addSelect('COUNT(reply.id)', 'count')
+      .where(
+        'reply.commentableType = :commentableType AND reply.commentableId IN (:...commentIds)',
+        {
+          commentableType: CommentableTypes.replies,
+          commentIds
+        }
+      )
+      .groupBy('reply.commentableId')
+      .getRawMany()
+
+    const repliesCountMap: Record<number, number> = {}
+    repliesCountRaw.forEach((r) => {
+      repliesCountMap[r.commentId] = parseInt(r.count, 10)
+    })
+
+    const commentsWithRepliesCount = comments.map((comment) => ({
       ...comment,
-      repliesCount: parseInt(raw[index].comment_repliesCount) || 0
+      repliesCount: repliesCountMap[comment.id] || 0
     }))
 
-    return [comments, total]
+    return [commentsWithRepliesCount, total]
   }
 
   async updateCommentStatusByAdmin(
