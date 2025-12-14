@@ -63,26 +63,28 @@ export class CommentService extends BaseService<Comment> {
 
     const [comments, total] = await queryBuilder.getManyAndCount()
 
-    const commentIds = comments.map((c) => c.id)
+    let repliesCountMap: Record<number, number> = {}
+    if (comments.length) {
+      const commentIds = comments.map((c) => c.id)
 
-    const repliesCountRaw = await this.repository
-      .createQueryBuilder('reply')
-      .select('reply.commentableId', 'commentId')
-      .addSelect('COUNT(reply.id)', 'count')
-      .where(
-        'reply.commentableType = :commentableType AND reply.commentableId IN (:...commentIds)',
-        {
-          commentableType: CommentableTypes.replies,
-          commentIds
-        }
-      )
-      .groupBy('reply.commentableId')
-      .getRawMany()
+      const repliesCountRaw = await this.repository
+        .createQueryBuilder('reply')
+        .select('reply.commentableId', 'commentId')
+        .addSelect('COUNT(reply.id)', 'count')
+        .where(
+          'reply.commentableType = :commentableType AND reply.commentableId IN (:...commentIds)',
+          {
+            commentableType: CommentableTypes.replies,
+            commentIds
+          }
+        )
+        .groupBy('reply.commentableId')
+        .getRawMany()
 
-    const repliesCountMap: Record<number, number> = {}
-    repliesCountRaw.forEach((r) => {
-      repliesCountMap[r.commentId] = parseInt(r.count, 10)
-    })
+      repliesCountRaw.forEach((r) => {
+        repliesCountMap[r.commentId] = parseInt(r.count, 10)
+      })
+    }
 
     const commentsWithRepliesCount = comments.map((comment) => ({
       ...comment,
