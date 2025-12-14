@@ -143,6 +143,20 @@ router.get(
   commentController.getCommentsByEntityId
 )
 
+router.get(
+  // read replies of a comment or reply
+  '/:commentId/replies/admin',
+  authController.authProtect,
+  validRequiredParams([
+    { param: 'id', isNumric: true },
+    { param: 'commentId', isNumric: true }
+  ]),
+  permissionsController.restrictTo('view_all_comments'),
+  restrictToUser,
+  setPaginationSortation,
+  commentController.getCommentsByEntityId
+)
+
 router
   .route('/:commentId/admin')
   .get(

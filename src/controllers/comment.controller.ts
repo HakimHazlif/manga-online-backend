@@ -105,7 +105,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const { id, commentId } = req.params
     const splitedUrl = req.originalUrl.split('/')
     const type = splitedUrl[3]
-    const isAdmin = splitedUrl?.[6] ?? false
+    const isAdmin = splitedUrl?.[splitedUrl.length - 1]
     const pagination: PaginationParams = res.locals.pagination
 
     const [comments, total] = await this.service.findCommentsByEntityId(
@@ -113,7 +113,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       user?.id,
       commentId ? CommentableTypes.replies : (type as CommentableTypes),
       pagination,
-      !!isAdmin || isAdmin === 'admin'
+      isAdmin === 'admin'
     )
 
     if (!comments)
