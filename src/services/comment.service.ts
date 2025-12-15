@@ -71,12 +71,19 @@ export class CommentService extends BaseService<Comment> {
         .createQueryBuilder('reply')
         .select('reply.commentableId', 'commentId')
         .addSelect('COUNT(reply.id)', 'count')
-        .where(
-          'reply.commentableType = :commentableType AND reply.commentableId IN (:...commentIds)',
-          {
-            commentableType: CommentableTypes.replies,
-            commentIds
-          }
+        .where('reply.commentableType = :commentableType', {
+          commentableType: CommentableTypes.replies
+        })
+        .andWhere('reply.commentableId IN (:...commentIds)', {
+          commentIds
+        })
+        .andWhere(
+          `(
+            (reply.userId = :userId AND reply.status != "deleted")
+            OR
+            (reply.userId != :userId AND reply.status = "active")
+          )`,
+          { userId: currentUserId }
         )
         .groupBy('reply.commentableId')
         .getRawMany()
