@@ -165,7 +165,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     io.to(
       `${deletedComment.commentableType}_${deletedComment.commentableId}`
     ).emit('comment_delete', {
-      commentableId: commentId,
+      commentableId: deletedComment.commentableId,
       commentableType: deletedComment.commentableType
     })
 
@@ -204,7 +204,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       io.to(
         `${updatedComment.commentableType}_${updatedComment.commentableId}`
       ).emit('comment_delete', {
-        commentableId: commentId,
+        commentableId: updatedComment.commentableId,
         commentableType: updatedComment.commentableType
       })
     } else {
@@ -246,7 +246,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
     io.to(`${item.commentableType}_${item.commentableId}`).emit(
       'comment_delete',
       {
-        commentableId: commentId,
+        commentableId: item.commentableId,
         commentableType: item.commentableType
       }
     )
