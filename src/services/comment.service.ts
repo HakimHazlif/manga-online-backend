@@ -1,5 +1,12 @@
 import { BaseService } from '../core/base.service'
-import { DataSource, DeepPartial, EntityTarget, Not, Repository } from 'typeorm'
+import {
+  DataSource,
+  DeepPartial,
+  EntityTarget,
+  Not,
+  Repository,
+  SelectQueryBuilder
+} from 'typeorm'
 import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
@@ -41,20 +48,7 @@ export class CommentService extends BaseService<Comment> {
       ])
       .where(where)
 
-    if (!isAllComment) {
-      if (!currentUserId) queryBuilder.andWhere(`comment.status = "active"`)
-      else
-        queryBuilder.andWhere(
-          `
-          (
-            (comment.userId = :userId AND comment.status != "deleted")
-            OR
-            (comment.userId != :userId AND comment.status = "active")
-          )
-        `,
-          { userId: currentUserId }
-        )
-    }
+    this.applyStatusFilter(queryBuilder, 'comment', currentUserId, isAllComment)
 
     queryBuilder
       .orderBy('comment.createdAt', 'DESC')
@@ -63,42 +57,72 @@ export class CommentService extends BaseService<Comment> {
 
     const [comments, total] = await queryBuilder.getManyAndCount()
 
-    let repliesCountMap: Record<number, number> = {}
-    if (comments.length) {
-      const commentIds = comments.map((c) => c.id)
+    if (!comments) return [[], total]
 
-      const repliesCountRaw = await this.repository
-        .createQueryBuilder('reply')
-        .select('reply.commentableId', 'commentId')
-        .addSelect('COUNT(reply.id)', 'count')
-        .where('reply.commentableType = :commentableType', {
-          commentableType: CommentableTypes.replies
-        })
-        .andWhere('reply.commentableId IN (:...commentIds)', {
-          commentIds
-        })
-        .andWhere(
-          `(
-            (reply.userId = :userId AND reply.status != "deleted")
-            OR
-            (reply.userId != :userId AND reply.status = "active")
-          )`,
-          { userId: currentUserId }
-        )
-        .groupBy('reply.commentableId')
-        .getRawMany()
+    let repliesCountMap = await this.getRepliesCountMap(
+      comments.map((c) => c.id),
+      currentUserId,
+      isAllComment
+    )
 
-      repliesCountRaw.forEach((r) => {
-        repliesCountMap[r.commentId] = parseInt(r.count, 10)
-      })
-    }
-
-    const commentsWithRepliesCount = comments.map((comment) => ({
+    const enrichedComments = comments.map((comment) => ({
       ...comment,
       repliesCount: repliesCountMap[comment.id] || 0
     }))
 
-    return [commentsWithRepliesCount, total]
+    return [enrichedComments, total]
+  }
+
+  private async getRepliesCountMap(
+    commentIds: number[],
+    currentUserId: number | undefined,
+    isAllComment: boolean
+  ): Promise<Record<number, number>> {
+    const repliesBuilder = this.repository
+      .createQueryBuilder('reply')
+      .select('reply.commentableId', 'commentId')
+      .addSelect('COUNT(reply.id)', 'count')
+      .where('reply.commentableType = :commentableType', {
+        commentableType: CommentableTypes.replies
+      })
+      .andWhere('reply.commentableId IN (:...commentIds)', {
+        commentIds
+      })
+      .groupBy('reply.commentableId')
+
+    this.applyStatusFilter(repliesBuilder, 'reply', currentUserId, isAllComment)
+
+    const repliesCountRaw = await repliesBuilder.getRawMany()
+
+    return repliesCountRaw.reduce(
+      (map, row) => {
+        map[row.commentId] = parseInt(row.count, 10)
+        return map
+      },
+      {} as Record<number, number>
+    )
+  }
+
+  private applyStatusFilter(
+    queryBuilder: SelectQueryBuilder<Comment>,
+    alias: string,
+    currentUserId: number | undefined,
+    isAllComment: boolean
+  ) {
+    if (isAllComment) return
+
+    if (!currentUserId) queryBuilder.andWhere(`${alias}.status = "active"`)
+    else
+      queryBuilder.andWhere(
+        `
+          (
+            (${alias}.userId = :userId AND ${alias}.status != "deleted")
+            OR
+            (${alias}.userId != :userId AND ${alias}.status = "active")
+          )
+        `,
+        { userId: currentUserId }
+      )
   }
 
   async deleteCommentAndReplies(
