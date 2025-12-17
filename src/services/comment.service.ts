@@ -19,6 +19,10 @@ export class CommentService extends BaseService<Comment> {
     super(entity, 'comment')
   }
 
+  async findCommentById(commentId: number): Promise<Comment | null> {
+    return await this.repository.findOneBy({ id: commentId })
+  }
+
   async findCommentsByEntityId(
     id: number,
     currentUserId: number | undefined,
@@ -57,7 +61,7 @@ export class CommentService extends BaseService<Comment> {
 
     const [comments, total] = await queryBuilder.getManyAndCount()
 
-    if (!comments) return [[], total]
+    if (!comments.length) return [[], total]
 
     let repliesCountMap = await this.getRepliesCountMap(
       comments.map((c) => c.id),

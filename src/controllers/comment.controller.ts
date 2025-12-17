@@ -280,7 +280,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   ) => {
     // if null that means it's not a reply.
     // if reply, the container will be invalidated by react query.
-    const containerComment = await this.service.findOneById(
+    const containerComment = await this.service.findCommentById(
       comment.commentableId
     )
 
@@ -292,7 +292,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
             containerComment: containerComment
               ? {
                   commentableId: containerComment.commentableId,
-                  CommentableType: containerComment.commentableType
+                  commentableType: containerComment.commentableType
                 }
               : null
           }
@@ -301,7 +301,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
             containerComment: containerComment
               ? {
                   commentableId: containerComment.commentableId,
-                  CommentableType: containerComment.commentableType
+                  commentableType: containerComment.commentableType
                 }
               : null
           }
