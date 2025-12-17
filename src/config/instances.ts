@@ -56,6 +56,9 @@ import { RatingController } from '../controllers/rating.controller'
 import { CommentImage } from '../entities/commentImage.entity'
 import { CommentImageService } from '../services/commentImage.service'
 import { Avatar, CommentImageUploader } from '../utils/ImageUploader.class'
+import { ReactionService } from '../services/reaction.service'
+import { Reaction } from '../entities/reaction.entity'
+import { ReactionController } from '../controllers/reaction.controller'
 
 // utils
 export const passwordController = new Password()
@@ -78,6 +81,7 @@ export const rolesService = new RolesService(Roles)
 export const permissionRoleService = new PermissionRoleService(PermissionRole)
 export const comictypeService = new ComictypeService(Comictype)
 export const commentService = new CommentService(Comment)
+export const reactionService = new ReactionService(Reaction)
 export const commentImageService = new CommentImageService(CommentImage)
 export const postService = new PostService(Post)
 export const bookmarkService = new BookmarkService(Bookmark)
@@ -116,6 +120,7 @@ export const commentController = new CommentController(
   commentService,
   commentImageService
 )
+export const reactController = new ReactionController(reactionService)
 export const postController = new PostController(postService)
 export const bookmarkController = new BookmarkController(bookmarkService)
 export const favoriteController = new FavoriteController(favoriteService)
