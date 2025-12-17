@@ -15,6 +15,8 @@ import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
 import { FindOptionsWhere, Not } from 'typeorm'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
+import RequestHttp from '../types/request'
+import { Response } from 'express'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(
@@ -44,13 +46,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
         })) || []
     })
 
-    const io = req.app.get('io')
-    io.to(`${newComment.commentableType}_${newComment.commentableId}`).emit(
-      'new_comment',
-      newComment
-    )
-
-    new CreatedResponse(res, newComment).send()
+    await this.respondAndEmitSocket(req, res, newComment, 'new_comment')
   })
 
   doesTheCommentExist = catchAsync(async (req, res, next) => {
@@ -142,14 +138,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       'images'
     )
 
-    // added and deleted images has its own methods from update request from frontend
-
-    const io = req.app.get('io')
-    io.to(
-      `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_update', updatedComment)
-
-    new OkResponse(res, updatedComment).send()
+    await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
@@ -161,15 +150,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       userId
     )
 
-    const io = req.app.get('io')
-    io.to(
-      `${deletedComment.commentableType}_${deletedComment.commentableId}`
-    ).emit('comment_delete', {
-      commentableId: deletedComment.commentableId,
-      commentableType: deletedComment.commentableType
-    })
-
-    res.sendStatus(204)
+    await this.respondAndEmitSocket(req, res, deletedComment, 'comment_delete')
   })
 
   updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
@@ -196,24 +177,24 @@ export class CommentController extends BaseController<Comment, CommentService> {
       status
     )
 
-    const io = req.app.get('io')
     if (
       updatedComment.status === CommentStatus.deleted ||
       updatedComment.status === CommentStatus.hidden
     ) {
-      io.to(
-        `${updatedComment.commentableType}_${updatedComment.commentableId}`
-      ).emit('comment_delete', {
-        commentableId: updatedComment.commentableId,
-        commentableType: updatedComment.commentableType
-      })
+      await this.respondAndEmitSocket(
+        req,
+        res,
+        updatedComment,
+        'comment_delete'
+      )
     } else {
-      io.to(
-        `${updatedComment.commentableType}_${updatedComment.commentableId}`
-      ).emit('comment_update', updatedComment)
+      await this.respondAndEmitSocket(
+        req,
+        res,
+        updatedComment,
+        'comment_update'
+      )
     }
-
-    new OkResponse(res, updatedComment).send()
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
@@ -231,27 +212,15 @@ export class CommentController extends BaseController<Comment, CommentService> {
     )
 
     if (item.images.length)
-      for (let img of item.images) {
-        ;(async function (img: string) {
-          // delete image file from server
-          fs.unlink(`public${img}`, (err) => {
-            if (err) console.error('Error deleting image file:', err)
-          })
-        })(img.imageUrl)
-      }
+      item.images.forEach((img) =>
+        fs.unlink(`public${img.imageUrl}`, (err) => {
+          if (err) console.error('Error deleting image file:', err)
+        })
+      )
 
     await this.service.deleteById(Number(commentId))
 
-    const io = req.app.get('io')
-    io.to(`${item.commentableType}_${item.commentableId}`).emit(
-      'comment_delete',
-      {
-        commentableId: item.commentableId,
-        commentableType: item.commentableType
-      }
-    )
-
-    res.sendStatus(204)
+    await this.respondAndEmitSocket(req, res, item, 'comment_delete')
   })
 
   updateCommentBycreateImages = catchAsync(async (req, res, next) => {
@@ -285,12 +254,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
       'images'
     )
 
-    const io = req.app.get('io')
-    io.to(
-      `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_update', updatedComment)
-
-    new OkResponse(res, updatedComment).send()
+    await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
 
   updateCommentBydeleteImages = catchAsync(async (req, res, next) => {
@@ -305,11 +269,52 @@ export class CommentController extends BaseController<Comment, CommentService> {
       'images'
     )
 
-    const io = req.app.get('io')
-    io.to(
-      `${updatedComment.commentableType}_${updatedComment.commentableId}`
-    ).emit('comment_update', updatedComment)
-
-    new OkResponse(res, updatedComment).send()
+    await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
+
+  private respondAndEmitSocket = async (
+    req: RequestHttp,
+    res: Response,
+    comment: Comment,
+    eventName: 'new_comment' | 'comment_update' | 'comment_delete'
+  ) => {
+    // if null that means it's not a reply.
+    // if reply, the container will be invalidated by react query.
+    const containerComment = await this.service.findOneById(
+      comment.commentableId
+    )
+
+    const modifiedComment =
+      eventName === 'comment_delete'
+        ? {
+            commentableId: comment.commentableId,
+            commentableType: comment.commentableType,
+            containerComment: containerComment
+              ? {
+                  commentableId: containerComment.commentableId,
+                  CommentableType: containerComment.commentableType
+                }
+              : null
+          }
+        : {
+            ...comment,
+            containerComment: containerComment
+              ? {
+                  commentableId: containerComment.commentableId,
+                  CommentableType: containerComment.commentableType
+                }
+              : null
+          }
+
+    const io = req.app.get('io')
+    io.to(`${comment.commentableType}_${comment.commentableId}`).emit(
+      eventName,
+      modifiedComment
+    )
+
+    if (eventName === 'new_comment')
+      new CreatedResponse(res, modifiedComment).send()
+    else if (eventName === 'comment_delete') res.sendStatus(204)
+    else new OkResponse(res, modifiedComment).send()
+  }
 }
