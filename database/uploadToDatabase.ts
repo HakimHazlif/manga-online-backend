@@ -37,7 +37,6 @@ async function runSQLFiles() {
     'database/createsAndInserts/bookmarks.sql',
     'database/createsAndInserts/favorites.sql',
     'database/createsAndInserts/comment.sql',
-    'database/createsAndInserts/reply.sql',
     'database/createsAndInserts/reaction.sql'
   ]
 

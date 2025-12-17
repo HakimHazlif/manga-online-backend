@@ -12,6 +12,7 @@ import { User } from './users.entity'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImage } from './commentImage.entity'
+import { Reaction } from './reaction.entity'
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment {
@@ -83,8 +84,8 @@ export class Comment {
   ])
   user: User
 
-  // @OneToMany(() => Reply, (reply) => reply.comment)
-  // replies: Reply[]
+  @OneToMany(() => Reaction, (react) => react.comment, { onDelete: 'CASCADE' })
+  reactions: Reaction[]
 
   @OneToMany(() => CommentImage, (commentImage) => commentImage.comment, {
     cascade: ['insert', 'update', 'remove']

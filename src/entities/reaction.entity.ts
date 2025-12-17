@@ -10,6 +10,7 @@ import {
 } from 'typeorm'
 import { User } from './users.entity'
 import { ReactionTypes } from '../types/reactionType.enum'
+import { Comment } from './comment.entity'
 
 @Entity('reaction', { schema: 'manga_online' })
 export class Reaction {
@@ -23,15 +24,8 @@ export class Reaction {
   @Column('int', { name: 'user_id', unsigned: true })
   userId: number
 
-  @Column('enum', {
-    name: 'commentable_type',
-    enum: ['comments', 'replies'],
-    default: 'comments'
-  })
-  commentableType: 'comments' | 'replies'
-
-  @Column('int', { name: 'commentable_id', unsigned: true })
-  commentableId: number
+  @Column('int', { name: 'comment_id', unsigned: true })
+  commentId: number
 
   @Column('enum', {
     name: 'reaction_type',
@@ -68,4 +62,10 @@ export class Reaction {
     }
   ])
   user: User
+
+  @ManyToOne(() => Comment, (comment) => comment.reactions, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  comment: Comment
 }
