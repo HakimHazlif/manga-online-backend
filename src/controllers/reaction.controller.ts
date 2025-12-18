@@ -39,4 +39,13 @@ export class ReactionController extends BaseController<
 
     new OkResponse(res, reaction).send()
   })
+
+  delete = catchAsync(async (req, res, next) => {
+    await this.service.deleteBy({
+      userId: req.user?.id as number,
+      commentId: Number(req.params.commentId)
+    })
+
+    res.sendStatus(204)
+  })
 }

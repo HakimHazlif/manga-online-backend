@@ -125,7 +125,7 @@ export class RatingController extends BaseController<Rating, RatingService> {
       mangaId: Number(req.params.id)
     }
 
-    const item = await this.service.deleteBy(rating)
+    await this.service.deleteBy(rating)
 
     res.sendStatus(204)
   })

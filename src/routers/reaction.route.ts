@@ -28,5 +28,11 @@ router
     commentController.doesTheCommentExist,
     reactController.update
   )
+  .delete(
+    authController.authProtect,
+    validRequiredParams([{ param: 'commentId', isNumric: true }]),
+    commentController.doesTheCommentExist,
+    reactController.delete
+  )
 
 export default router
