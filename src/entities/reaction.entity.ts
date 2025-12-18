@@ -70,5 +70,12 @@ export class Reaction {
     onDelete: 'NO ACTION',
     onUpdate: 'NO ACTION'
   })
+  @JoinColumn([
+    {
+      name: 'comment_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_comment_reaction'
+    }
+  ])
   comment: Comment
 }
