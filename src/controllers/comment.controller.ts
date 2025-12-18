@@ -91,7 +91,12 @@ export class CommentController extends BaseController<Comment, CommentService> {
         }
       ]
 
-    const comment = await this.service.findOneBy(where, 'user', 'images')
+    const comment = await this.service.findOneBy(
+      where,
+      'user',
+      'images',
+      'reactions'
+    )
 
     new OkResponse(res, comment).send()
   })
@@ -135,7 +140,8 @@ export class CommentController extends BaseController<Comment, CommentService> {
         status: Not(CommentStatus.deleted)
       },
       req.body,
-      'images'
+      'images',
+      'reactions'
     )
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
@@ -251,7 +257,8 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const updatedComment = await this.service.findOneById(
       Number(commentId),
       'user',
-      'images'
+      'images',
+      'reactions'
     )
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
@@ -266,7 +273,8 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const updatedComment = await this.service.findOneById(
       Number(commentId),
       'user',
-      'images'
+      'images',
+      'reactions'
     )
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')

@@ -141,7 +141,7 @@ app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/favorites', favoriteRouter)
 app.use('/api/v4/ratings', ratingRouter)
 app.use('/api/v4/comments', commentRouter)
-app.use('/api/v4/reaction', reactionRouter)
+app.use('/api/v4/reactions', reactionRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {

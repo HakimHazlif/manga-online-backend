@@ -42,13 +42,15 @@ export class CommentService extends BaseService<Comment> {
       .createQueryBuilder('comment')
       .leftJoin('comment.user', 'user')
       .leftJoin('comment.images', 'images')
+      .leftJoin('comment.reactions', 'reactions')
       .select([
         'comment',
         'user.id',
         'user.username',
         'user.avatar',
         'user.providerId',
-        'images'
+        'images',
+        'reactions'
       ])
       .where(where)
 
