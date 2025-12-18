@@ -13,6 +13,9 @@ import { ReactionTypes } from '../types/reactionType.enum'
 import { Comment } from './comment.entity'
 
 @Entity('reaction', { schema: 'manga_online' })
+@Index('user_comment__unique', ['userId', 'commentId'], {
+  unique: true
+})
 export class Reaction {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
