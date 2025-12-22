@@ -45,9 +45,9 @@ export class MangaController extends BaseController<
   })
 
   getSimilarManga = catchAsync(async (req, res, next) => {
-    const { id } = req.params
+    const { slug } = req.params
 
-    const manga = await this.service.findOneById(Number(id), 'categories')
+    const manga = await this.service.findOneBySlug(slug, 'categories')
 
     const categoryIds: number[] = manga.categories.map((c) => c.id)
 

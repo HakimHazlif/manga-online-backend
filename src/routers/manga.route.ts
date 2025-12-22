@@ -80,8 +80,8 @@ router
   )
 
 router.get(
-  '/:id/similar',
-  validRequiredParams(),
+  '/slug/:slug/similar',
+  validRequiredParams([{ param: 'slug', isNumric: false }]),
   mangaController.getSimilarManga
 )
 
