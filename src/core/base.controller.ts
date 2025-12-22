@@ -55,6 +55,19 @@ export abstract class BaseController<
     new OkResponse(res, result).send()
   })
 
+  findOneBySlug = catchAsync(async (req, res, next) => {
+    const { slug } = req.params
+
+    const result = await this.service.findOneBySlug(slug, this.joinedTable)
+
+    if (!result)
+      return next(
+        new AppError(`لم يتم العثور على العنصر المرتبط بـ ID: ${slug}`, 404)
+      )
+
+    new OkResponse(res, result).send()
+  })
+
   creat = catchAsync(async (req, res, next) => {
     // const newItem = req.sanitizedBody as DeepPartial<TEntity>
     const newItem = req.body

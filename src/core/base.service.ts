@@ -66,9 +66,19 @@ export abstract class BaseService<
       joinedTables
     )
 
-    const item = await this.findOneOrFail(options)
+    return await this.findOneOrFail(options)
+  }
 
-    return item
+  async findOneBySlug(
+    slug: string,
+    ...joinedTables: string[]
+  ): Promise<TEntity> {
+    let options = this.refactorWhereOptions(
+      { slug } as unknown as FindOptionsWhere<TEntity>,
+      joinedTables
+    )
+
+    return await this.findOneOrFail(options)
   }
 
   async findOneBy(
