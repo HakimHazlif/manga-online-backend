@@ -52,7 +52,14 @@ router.get(
   validRequiredParams([{ param: 'mangaSlug', isNumric: false }]),
   setFilter,
   setPaginationSortation,
+  chapterController.getMangaByItsSlug,
   chapterController.getChaptersByMangaSlug
+)
+router.get(
+  '/mangaSlug/:mangaSlug/all',
+  validRequiredParams([{ param: 'mangaSlug', isNumric: false }]),
+  chapterController.getMangaByItsSlug,
+  chapterController.getAllChaptersOfManga
 )
 router.get(
   '/slug/:slug/:mangaSlug',

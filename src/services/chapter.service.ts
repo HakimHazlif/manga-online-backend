@@ -117,4 +117,13 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
         `${operator === '<' ? 'DESC' : 'ASC'}`
       )
   }
+
+  async findAllChapters(mangaId: number): Promise<Chapter[]> {
+    const query = this.repository
+      .createQueryBuilder('chapter')
+      .where('chapter.mangaId = :mangaId', { mangaId })
+      .orderBy('CAST(chapter.number AS UNSIGNED)', 'ASC')
+
+    return await query.getMany()
+  }
 }
