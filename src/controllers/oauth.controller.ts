@@ -50,7 +50,7 @@ export class OAuthController extends AuthController {
 
     res.status(200).json({
       status: 'seccuss',
-      url
+      data: url
     })
   })
 
@@ -92,14 +92,6 @@ export class OAuthController extends AuthController {
   })
 
   getXAuthUrl = catchAsync(async (req, res, next) => {
-    // const state = Buffer.from(
-    //   JSON.stringify({
-    //     provider: 'x',
-    //     Timestamp: Date.now(),
-    //     random: crypto.randomBytes(16).toString('hex')
-    //   })
-    // ).toString('base64')
-
     const code_verifier = crypto.randomBytes(32).toString('base64url')
     const code_challenge = crypto
       .createHash('sha256')
@@ -130,7 +122,7 @@ export class OAuthController extends AuthController {
 
     res.status(200).json({
       status: 'seccuss',
-      url
+      data: url
     })
   })
 
