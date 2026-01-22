@@ -1,26 +1,26 @@
 import { InClause, LikeClause, WhereClause } from './clause.class'
 import { sqlOperators } from './constants'
-import { filterQuery } from '../types/filterQuery'
+import { FilterQuery } from '../types/filterQuery'
 
 export class Filter {
   private readonly operatorsMap = new Map(Object.entries(sqlOperators))
-  obj: { where: string; value: filterQuery }[] = []
+  obj: { where: string; value: FilterQuery }[] = []
 
   private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
 
   constructor(
     private readonly table: string,
-    private readonly filters: filterQuery
+    private readonly filters: FilterQuery
   ) {}
 
-  private buildWhereClause(andWhere: string, value: filterQuery): void {
+  private buildWhereClause(andWhere: string, value: FilterQuery): void {
     this.obj.push({
       where: andWhere,
       value
     })
   }
 
-  giveWhereClause(): { where: string; value: filterQuery }[] {
+  giveWhereClause(): { where: string; value: FilterQuery }[] {
     Object.entries(this.filters).forEach(([key, value]) => {
       const match = key.match(this.squareBracketsRegex) // from query like name[ne], releaseDate=[gte]2010
 

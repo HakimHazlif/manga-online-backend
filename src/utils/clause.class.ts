@@ -1,4 +1,4 @@
-export interface clauseBuilder {
+export interface ClauseBuilder {
   giveWhereClause(): {
     andWhere: string
     value: {
@@ -7,7 +7,7 @@ export interface clauseBuilder {
   }
 }
 
-export class InClause implements clauseBuilder {
+export class InClause implements ClauseBuilder {
   constructor(
     private readonly table: string,
     private readonly column: string,
@@ -24,7 +24,7 @@ export class InClause implements clauseBuilder {
   }
 }
 
-export class LikeClause implements clauseBuilder {
+export class LikeClause implements ClauseBuilder {
   constructor(
     private readonly table: string,
     private readonly column: string,
@@ -41,7 +41,7 @@ export class LikeClause implements clauseBuilder {
   }
 }
 
-export class WhereClause implements clauseBuilder {
+export class WhereClause implements ClauseBuilder {
   constructor(
     private readonly table: string,
     private readonly column: string,
@@ -78,7 +78,7 @@ export class WhereClause implements clauseBuilder {
   }
 }
 
-export class SearchClause implements clauseBuilder {
+export class SearchClause implements ClauseBuilder {
   constructor(
     private readonly table: 'manga' | 'chapter',
     private readonly value: string

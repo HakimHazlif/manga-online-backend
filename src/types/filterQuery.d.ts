@@ -1,1 +1,1 @@
-export interface filterQuery extends Object {}
+export interface FilterQuery extends Object {}
