@@ -1,10 +1,9 @@
 import { BaseService } from '../core/base.service'
-import { Permissions } from '../entities/permissions.entity'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import { Roles } from '../entities/roles.entity'
-import { EntityTarget } from 'typeorm'
 
 export class RolesService extends BaseService<Roles> {
-  constructor(entity: EntityTarget<Roles>) {
-    super(entity, 'roles')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Roles), 'roles')
   }
 }

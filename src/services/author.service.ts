@@ -7,10 +7,16 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
+import {
+  TypeOrmRepositoryAdapter,
+  TypeOrmSqlQuery
+} from '../core/tpyeOrm.repository'
+
+const sqlQuery = new TypeOrmSqlQuery()
 
 export class AuthorService extends BaseService<Author, FindAuthorParams> {
-  constructor(entity: EntityTarget<Author>) {
-    super(entity, 'author')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Author), 'author')
   }
 
   async findMangaByAuthorAndType(
@@ -29,7 +35,7 @@ export class AuthorService extends BaseService<Author, FindAuthorParams> {
 
     sortation.sortBy = toSnakeCase(sortation.sortBy)
 
-    const mangaRow = await AppDataSource.query(
+    const mangaRow = await sqlQuery.execute(
       `
         SELECT m.*, t.total
         FROM author_manga am
@@ -60,7 +66,7 @@ export class AuthorService extends BaseService<Author, FindAuthorParams> {
     mangaId: number,
     type: string
   ): Promise<void> {
-    const result = await AppDataSource.query(
+    const result = await sqlQuery.execute(
       `
       INSERT INTO author_manga (manga_id, author_id, type)
       VALUES (?, ?, ?)

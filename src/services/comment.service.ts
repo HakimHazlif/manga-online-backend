@@ -1,22 +1,16 @@
 import { BaseService } from '../core/base.service'
-import {
-  DataSource,
-  DeepPartial,
-  EntityTarget,
-  Not,
-  Repository,
-  SelectQueryBuilder
-} from 'typeorm'
 import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import AppDataSource from '../config/db'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { QueryBuilder } from '../types/base.repository'
 
 export class CommentService extends BaseService<Comment> {
-  constructor(entity: EntityTarget<Comment>) {
-    super(entity, 'comment')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Comment), 'comment')
   }
 
   async findCommentById(commentId: number): Promise<Comment | null> {
@@ -110,7 +104,7 @@ export class CommentService extends BaseService<Comment> {
   }
 
   private applyStatusFilter(
-    queryBuilder: SelectQueryBuilder<Comment>,
+    queryBuilder: QueryBuilder<Comment>,
     alias: string,
     currentUserId: number | undefined,
     isAllComment: boolean

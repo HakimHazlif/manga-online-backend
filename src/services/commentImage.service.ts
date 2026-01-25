@@ -4,10 +4,11 @@ import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
 import { UpdateCommentImageDto } from '../dtos/comment/update-comment.dto'
 import fs from 'fs'
 import { CommentImageDto } from '../dtos/comment/delete-comment-images.dto'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 
 export class CommentImageService extends BaseService<CommentImage> {
-  constructor(entity: EntityTarget<CommentImage>) {
-    super(entity, 'commentImage')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(CommentImage), 'commentImage')
   }
 
   async insertImages(newImages: { imageUrl: string; commentId: number }[]) {

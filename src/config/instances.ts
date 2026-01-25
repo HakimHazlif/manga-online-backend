@@ -11,18 +11,6 @@ import { PermissionController } from '../controllers/permissions.controller'
 import { PostController } from '../controllers/post.controller'
 import { RolesController } from '../controllers/role.controller'
 import { UserController } from '../controllers/user.controller'
-import { Author } from '../entities/author.entity'
-import { Category } from '../entities/category.entity'
-import { Chapter } from '../entities/chapter.entity'
-import { Comictype } from '../entities/comictype.entity'
-import { Comment } from '../entities/comment.entity'
-import { Manga } from '../entities/manga.entity'
-import { Page } from '../entities/page.entity'
-import { PermissionRole } from '../entities/permissionRole.entity'
-import { Permissions } from '../entities/permissions.entity'
-import { Post } from '../entities/post.entity'
-import { Roles } from '../entities/roles.entity'
-import { User } from '../entities/users.entity'
 import { AuthService } from '../services/auth.service'
 import { AuthorService } from '../services/author.service'
 import { CategoryService } from '../services/category.service'
@@ -39,25 +27,19 @@ import { UserService } from '../services/user.service'
 import { Mail } from '../utils/email.class'
 import { Password } from '../utils/password.class'
 import { Token } from '../utils/token.class'
-import AppDataSource from './db'
 import { Config } from './config'
 import { OAuthController } from '../controllers/oauth.controller'
 import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
 import { XOAuthProvider } from '../utils/xOAuth.class'
-import { Bookmark } from '../entities/bookmark.entity'
 import { BookmarkService } from '../services/bookmark.service'
 import { BookmarkController } from '../controllers/bookmark.controller'
-import { Favorite } from '../entities/favorite.entity'
 import { FavoriteService } from '../services/favorite.service'
 import { FavoriteController } from '../controllers/favorite.controller'
-import { Rating } from '../entities/rating.entity'
 import { RatingService } from '../services/rating.service'
 import { RatingController } from '../controllers/rating.controller'
-import { CommentImage } from '../entities/commentImage.entity'
 import { CommentImageService } from '../services/commentImage.service'
 import { Avatar, CommentImageUploader } from '../utils/ImageUploader.class'
 import { ReactionService } from '../services/reaction.service'
-import { Reaction } from '../entities/reaction.entity'
 import { ReactionController } from '../controllers/reaction.controller'
 
 // utils
@@ -71,22 +53,22 @@ export const commentImageUploader = new CommentImageUploader()
 // services
 export const userService = new UserService()
 export const authService = new AuthService(passwordController)
-export const authorService = new AuthorService(Author)
-export const mangaService = new MangaService(Manga)
-export const chapterService = new ChapterService(Chapter)
-export const pageService = new PageService(Page)
-export const categoryService = new CategoryService(Category)
-export const permissionsService = new PermissionsService(Permissions)
-export const rolesService = new RolesService(Roles)
-export const permissionRoleService = new PermissionRoleService(PermissionRole)
-export const comictypeService = new ComictypeService(Comictype)
-export const commentService = new CommentService(Comment)
-export const reactionService = new ReactionService(Reaction)
-export const commentImageService = new CommentImageService(CommentImage)
-export const postService = new PostService(Post)
-export const bookmarkService = new BookmarkService(Bookmark)
-export const favoriteService = new FavoriteService(Favorite)
-export const ratingService = new RatingService(Rating)
+export const authorService = new AuthorService()
+export const mangaService = new MangaService()
+export const chapterService = new ChapterService()
+export const pageService = new PageService()
+export const categoryService = new CategoryService()
+export const permissionsService = new PermissionsService()
+export const rolesService = new RolesService()
+export const permissionRoleService = new PermissionRoleService()
+export const comictypeService = new ComictypeService()
+export const commentService = new CommentService()
+export const reactionService = new ReactionService()
+export const commentImageService = new CommentImageService()
+export const postService = new PostService()
+export const bookmarkService = new BookmarkService()
+export const favoriteService = new FavoriteService()
+export const ratingService = new RatingService()
 
 // contollers
 export const authController = new AuthController(
@@ -101,7 +83,7 @@ export const oAuthController = new OAuthController(
 )
 export const userController = new UserController(userService)
 export const mangaController = new MangaController(mangaService)
-export const authorController = new AuthorController(new AuthorService(Author))
+export const authorController = new AuthorController(authorService)
 export const chapterController = new ChapterController(
   chapterService,
   mangaService

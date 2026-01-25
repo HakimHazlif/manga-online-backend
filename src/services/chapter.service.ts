@@ -13,10 +13,12 @@ import {
   Repository,
   SelectQueryBuilder
 } from 'typeorm'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { QueryBuilder } from '../types/base.repository'
 
 export class ChapterService extends BaseService<Chapter, FindChapterParams> {
-  constructor(entity: EntityTarget<Chapter>) {
-    super(entity, 'chapter')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Chapter), 'chapter')
   }
 
   async findAll(
@@ -104,7 +106,7 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
     currentChapter: number,
     mangaId: number,
     { operator }: { operator: '>' | '<' } = { operator: '>' }
-  ): SelectQueryBuilder<Chapter> {
+  ): QueryBuilder<Chapter> {
     return this.repository
       .createQueryBuilder('c')
       .select(['id', 'slug', 'number'])

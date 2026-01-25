@@ -2,10 +2,11 @@ import { EntityTarget, Repository } from 'typeorm'
 import { BaseService } from '../core/base.service'
 import { Rating } from '../entities/rating.entity'
 import { ratingsAvg } from '../types/rating'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 
 export class RatingService extends BaseService<Rating> {
-  constructor(entity: EntityTarget<Rating>) {
-    super(entity, 'ratings')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Rating), 'ratings')
   }
 
   async getMangaRatingAvrage(mangaId: number): Promise<ratingsAvg> {

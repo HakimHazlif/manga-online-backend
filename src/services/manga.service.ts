@@ -5,11 +5,11 @@ import { Manga, MangaStatics } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
-import { EntityTarget, FindOptionsWhere, Repository } from 'typeorm'
+import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
-  constructor(entity: EntityTarget<Manga>) {
-    super(entity, 'manga')
+  constructor() {
+    super(new TypeOrmRepositoryAdapter(Manga), 'manga')
   }
 
   private async getTotalCount(
