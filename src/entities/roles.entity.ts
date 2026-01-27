@@ -8,11 +8,12 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
+import { Role } from '../types/entities/role.interface'
 
 @Index('roles_name_unique', ['name'], { unique: true })
 @Index('roles_slug_unique', ['slug'], { unique: true })
 @Entity('roles', { schema: 'manga_online' })
-export class Roles {
+export class Roles implements Role {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

@@ -12,6 +12,7 @@ import {
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 import { Chapter } from './chapter.entity'
+import { IFavorite } from '../types/entities/favorite.interface'
 
 @Entity({ name: 'favorites' })
 @Index('user_manga_favorite_unique', ['userId', 'mangaId'], {
@@ -26,7 +27,7 @@ import { Chapter } from './chapter.entity'
   (manga_id IS NOT NULL AND chapter_id IS NULL) 
   OR (manga_id IS NULL AND chapter_id IS NOT NULL)
 `)
-export class Favorite {
+export class Favorite implements IFavorite {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

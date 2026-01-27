@@ -9,13 +9,14 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { Category } from './category.entity'
+import { ICategoryManga } from '../types/entities/categoryManga.interface'
 
 // @Unique(['manga_id', 'category_id'])
 @Index('unique_manga_category', ['mangaId', 'categoryId'], {
   unique: true
 })
 @Entity()
-export class CategoryManga {
+export class CategoryManga implements ICategoryManga {
   @PrimaryColumn({ name: 'manga_id', type: 'int', unsigned: true })
   mangaId: number
 

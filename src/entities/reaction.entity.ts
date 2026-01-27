@@ -16,7 +16,7 @@ import { Comment } from './comment.entity'
 @Index('user_comment__unique', ['userId', 'commentId'], {
   unique: true
 })
-export class Reaction {
+export class Reaction implements Reaction {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

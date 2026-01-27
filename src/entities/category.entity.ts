@@ -9,11 +9,12 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
+import { ICategory } from '../types/entities/category.interface'
 
 @Unique(['name'])
 @Unique(['slug'])
 @Entity('category', { schema: 'manga_online' })
-export class Category {
+export class Category implements ICategory {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

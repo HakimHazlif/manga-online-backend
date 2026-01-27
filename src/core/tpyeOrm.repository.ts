@@ -20,7 +20,6 @@ import {
 import AppDataSource from '../config/db'
 
 export interface TypeOrmConfig<TEntity> extends RepositoryConfig {
-  entity: TEntity
   findManyOptions: FindManyOptions<TEntity>
   findOneOptions: FindOneOptions<TEntity>
   whereOptions: FindOptionsWhere<TEntity>
@@ -176,7 +175,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     this.typeormRepo = AppDataSource.getRepository(entity)
   }
 
-  createQueryBuilder(alias?: string) {
+  createQueryBuilder(alias?: string): QueryBuilder<TEntity> {
     return new TypeOrmQueryBuilder<TEntity>(
       this.typeormRepo.createQueryBuilder(alias)
     )

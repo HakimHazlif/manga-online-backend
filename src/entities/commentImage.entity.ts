@@ -8,9 +8,10 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Comment } from './comment.entity'
+import { ICommentImage } from '../types/entities/commentImage.interface'
 
 @Entity('comment_images')
-export class CommentImage {
+export class CommentImage implements ICommentImage {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

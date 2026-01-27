@@ -1,12 +1,12 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
-import { Manga, MangaStatics } from '../entities/manga.entity'
+import { Manga } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { MangaStatics } from '../types/entities/manga.interface'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
   constructor(

@@ -14,10 +14,11 @@ import { Page } from './page.entity'
 import { User } from './users.entity'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
+import { IChapter } from '../types/entities/chapter.interface'
 
 // @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })
-export class Chapter {
+export class Chapter implements IChapter {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

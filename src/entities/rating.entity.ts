@@ -12,6 +12,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
+import { IRating } from '../types/entities/rating.interface'
 
 @Entity('ratings')
 @Check(`score >= 0.5 AND score <= 5`)
@@ -28,7 +29,7 @@ import { User } from './users.entity'
   where: '"user_id" IS NULL'
 })
 // @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score', 'ipAddress'])
-export class Rating {
+export class Rating implements IRating {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

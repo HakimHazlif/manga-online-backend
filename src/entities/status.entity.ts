@@ -7,9 +7,10 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
+import { IStatus } from '../types/entities/status.interface'
 
 @Entity('status', { schema: 'manga_online' })
-export class Status {
+export class Status implements IStatus {
   @PrimaryGeneratedColumn('increment', { type: 'int', name: 'id' })
   id: number
 

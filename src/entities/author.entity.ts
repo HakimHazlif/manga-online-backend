@@ -9,9 +9,10 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
+import { IAuthor } from '../types/entities/author.interface'
 
 @Entity('author', { schema: 'manga_online' })
-export class Author {
+export class Author implements IAuthor {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

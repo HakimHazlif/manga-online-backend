@@ -18,13 +18,14 @@ import { Reaction } from './reaction.entity'
 import { Post } from './post.entity'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
+import { IUser } from '../types/entities/user.interface'
 
 @Entity('users', { schema: 'manga_online' })
 @Check(
   'chk_email_nullable',
   "('email' IS NOT NULL) OR ('provider_id' IS NOT NULL AND 'auth_provider' = 'x')"
 )
-export class User {
+export class User implements IUser {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

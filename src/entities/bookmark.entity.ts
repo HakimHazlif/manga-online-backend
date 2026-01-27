@@ -13,6 +13,7 @@ import { BookmarkStatus } from '../types/bookmark.type'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 import { Chapter } from './chapter.entity'
+import { IBookmark } from '../types/entities/bookmark.interface'
 
 @Entity({ name: 'bookmarks' })
 @Index('user_manga_unique', ['userId', 'mangaId'], {
@@ -27,7 +28,7 @@ import { Chapter } from './chapter.entity'
   (manga_id IS NOT NULL AND chapter_id IS NULL) 
   OR (manga_id IS NULL AND chapter_id IS NOT NULL)
 `)
-export class Bookmark {
+export class Bookmark implements IBookmark {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

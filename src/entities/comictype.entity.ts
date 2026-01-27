@@ -7,9 +7,10 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
+import { IComictype } from '../types/entities/comictype.interface'
 
 @Entity('comictype', { schema: 'manga_online' })
-export class Comictype {
+export class Comictype implements IComictype {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

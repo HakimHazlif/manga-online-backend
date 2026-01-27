@@ -9,9 +9,10 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
+import { IPost } from '../types/entities/post.interface'
 
 @Entity('posts', { schema: 'manga_online' })
-export class Post {
+export class Post implements IPost {
   @PrimaryGeneratedColumn({
     type: 'int',
     name: 'id',

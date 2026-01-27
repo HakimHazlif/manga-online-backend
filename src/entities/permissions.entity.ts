@@ -8,10 +8,11 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
+import { IPermission } from '../types/entities/permission.interface'
 
 @Index('permissions_name_unique', ['name'], { unique: true })
 @Entity('permissions', { schema: 'manga_online' })
-export class Permissions {
+export class Permissions implements IPermission {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

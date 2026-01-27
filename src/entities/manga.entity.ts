@@ -25,12 +25,13 @@ import { Post } from './post.entity'
 import AppDataSource from '../config/db'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
+import { IManga } from '../types/entities/manga.interface'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})
 @Index('indx_otherNames', ['otherNames'], {})
 @Entity('manga', { schema: 'manga_online' })
-export class Manga {
+export class Manga implements IManga {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',
@@ -149,13 +150,4 @@ export class Manga {
 
   @OneToMany(() => Rating, (rating) => rating.manga)
   ratings: Rating[]
-}
-
-export type MangaStatics = {
-  rating: {
-    ratingScore: number
-    ratingsCount: number
-  }
-  bookmarksCount: number
-  favoritesCount: number
 }
