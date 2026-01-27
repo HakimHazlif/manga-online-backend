@@ -1,14 +1,11 @@
-import { Response, NextFunction } from 'express'
 import { BaseController } from '../core/base.controller'
-import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { Reaction } from '../entities/reaction.entity'
 import { ReactionService } from '../services/reaction.service'
-import RequestHttp from '../types/request'
 import catchAsync from '../utils/catchAsync'
 import { CreatedResponse, OkResponse } from '../utils/successfulResponse.class'
+import { IReaction } from '../types/entities/reaction.interface'
 
 export class ReactionController extends BaseController<
-  Reaction,
+  IReaction,
   ReactionService
 > {
   constructor(reactionService: ReactionService) {

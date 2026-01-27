@@ -1,4 +1,3 @@
-import { Chapter } from '../entities/chapter.entity'
 import { ChapterService } from '../services/chapter.service'
 import { BaseController } from '../core/base.controller'
 import { FindChapterParams } from '../dtos/chapter/find-chapter.params'
@@ -11,9 +10,10 @@ import { MangaService } from '../services/manga.service'
 import AppError from '../utils/appError.class'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
+import { IChapter } from '../types/entities/chapter.interface'
 
 export class ChapterController extends BaseController<
-  Chapter,
+  IChapter,
   ChapterService,
   FindChapterParams
 > {

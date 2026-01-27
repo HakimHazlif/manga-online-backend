@@ -1,10 +1,10 @@
 import { BaseController } from '../core/base.controller'
 import { FindCategoryParams } from '../dtos/category/find-category.params'
-import { Category } from '../entities/category.entity'
 import { CategoryService } from '../services/category.service'
+import { ICategory } from '../types/entities/category.interface'
 
 export class CategoryController extends BaseController<
-  Category,
+  ICategory,
   CategoryService,
   FindCategoryParams
 > {

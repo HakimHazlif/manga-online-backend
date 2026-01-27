@@ -1,5 +1,4 @@
 import fs from 'fs'
-import { Comment } from '../entities/comment.entity'
 import { CommentService } from '../services/comment.service'
 import { BaseController } from '../core/base.controller'
 import catchAsync from '../utils/catchAsync'
@@ -11,13 +10,17 @@ import {
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
 import { CommentImageService } from '../services/commentImage.service'
-import { FindOptionsWhere, Not } from 'typeorm'
-import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
+import { Not } from 'typeorm'
 import RequestHttp from '../types/request'
 import { Response } from 'express'
 import { CommentableTypes, CommentStatus } from '../types/comment.enum'
+import { IComment } from '../types/entities/comment.interface'
+import { RepositoryConfig } from '../types/base.repository'
 
-export class CommentController extends BaseController<Comment, CommentService> {
+export class CommentController extends BaseController<
+  IComment,
+  CommentService
+> {
   constructor(
     commentService: CommentService,
     private readonly commentImageService: CommentImageService
@@ -65,7 +68,9 @@ export class CommentController extends BaseController<Comment, CommentService> {
     const splitedUrl = req.originalUrl.split('/')
     const isAdmin = splitedUrl?.[7] ?? false
 
-    let where: FindOptionsWhere<Comment> | FindOptionsWhere<Comment>[]
+    let where:
+      | RepositoryConfig['whereOptions']
+      | RepositoryConfig['whereOptions'][]
 
     if (isAdmin)
       where = {
@@ -231,7 +236,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   updateCommentBycreateImages = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
     const { newImages } = req.body
-    const comment = res.locals.comment as Comment
+    const comment = res.locals.comment as IComment
 
     const allImages = [...comment.images, ...newImages]
 
@@ -282,7 +287,7 @@ export class CommentController extends BaseController<Comment, CommentService> {
   private respondAndEmitSocket = async (
     req: RequestHttp,
     res: Response,
-    comment: Comment,
+    comment: IComment,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'
   ) => {
     // if null that means it's not a reply.

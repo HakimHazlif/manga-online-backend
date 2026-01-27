@@ -2,8 +2,8 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { BaseController } from '../core/base.controller'
 import { RatingBodyDto } from '../dtos/rating/rating-body.dto'
-import { Rating } from '../entities/rating.entity'
 import { RatingService } from '../services/rating.service'
+import { IRating } from '../types/entities/rating.interface'
 import catchAsync from '../utils/catchAsync'
 import {
   CreatedResponse,
@@ -11,7 +11,7 @@ import {
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
 
-export class RatingController extends BaseController<Rating, RatingService> {
+export class RatingController extends BaseController<IRating, RatingService> {
   constructor(ratingService: RatingService) {
     super(ratingService)
   }

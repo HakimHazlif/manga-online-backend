@@ -1,8 +1,8 @@
-import { Page } from '../entities/page.entity'
 import { PageService } from '../services/page.service'
 import { BaseController } from '../core/base.controller'
+import { IPage } from '../types/entities/page.interface'
 
-export class PageContoller extends BaseController<Page, PageService> {
+export class PageContoller extends BaseController<IPage, PageService> {
   constructor(pageService: PageService) {
     super(pageService)
   }

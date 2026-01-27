@@ -1,6 +1,5 @@
 import { IsNull } from 'typeorm'
 import { BaseController } from '../core/base.controller'
-import { Favorite } from '../entities/favorite.entity'
 import { FavoriteService } from '../services/favorite.service'
 import catchAsync from '../utils/catchAsync'
 import {
@@ -11,9 +10,10 @@ import {
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
+import { IFavorite } from '../types/entities/favorite.interface'
 
 export class FavoriteController extends BaseController<
-  Favorite,
+  IFavorite,
   FavoriteService
 > {
   constructor(favoriteService: FavoriteService) {
@@ -37,8 +37,8 @@ export class FavoriteController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const favoriteWhere = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : IsNull(),
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : IsNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     const bookmark = await this.service.findOneBy(favoriteWhere)
@@ -81,8 +81,8 @@ export class FavoriteController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const favorite = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : IsNull(),
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : IsNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     const item = await this.service.deleteBy(favorite)

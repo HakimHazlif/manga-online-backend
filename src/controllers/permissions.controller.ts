@@ -1,12 +1,12 @@
 import catchAsync from '../utils/catchAsync'
 import AppError from '../utils/appError.class'
 import { BaseController } from '../core/base.controller'
-import { Permissions } from '../entities/permissions.entity'
 import { PermissionsService } from '../services/permissions.service'
 import { OkResponse } from '../utils/successfulResponse.class'
+import { IPermission } from '../types/entities/permission.interface'
 
 export class PermissionController extends BaseController<
-  Permissions,
+  IPermission,
   PermissionsService
 > {
   constructor(permissionsService: PermissionsService) {

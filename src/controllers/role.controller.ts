@@ -1,10 +1,10 @@
-import { Roles } from '../entities/roles.entity'
 import { RolesService } from '../services/role.service'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import { BaseController } from '../core/base.controller'
+import { IRole } from '../types/entities/role.interface'
 
-export class RolesController extends BaseController<Roles, RolesService> {
+export class RolesController extends BaseController<IRole, RolesService> {
   constructor(rolesService: RolesService) {
     super(rolesService)
   }

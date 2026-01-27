@@ -1,11 +1,11 @@
-import { PermissionRole } from '../entities/permissionRole.entity'
 import { PermissionRoleService } from '../services/permissionRole.service'
 import catchAsync from '../utils/catchAsync'
 import { BaseController } from '../core/base.controller'
 import { CreatedResponse } from '../utils/successfulResponse.class'
+import { IPermissionRole } from '../types/entities/permissionRole.interface'
 
 export class PermissionRoleController extends BaseController<
-  PermissionRole,
+  IPermissionRole,
   PermissionRoleService
 > {
   constructor(permissionRoleService: PermissionRoleService) {
