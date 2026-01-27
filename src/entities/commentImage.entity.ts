@@ -9,11 +9,6 @@ import {
 } from 'typeorm'
 import { Comment } from './comment.entity'
 
-export enum CommentTypes {
-  COMMENT = 'comment',
-  REPLY = 'reply'
-}
-
 @Entity('comment_images')
 export class CommentImage {
   @PrimaryGeneratedColumn('increment', {

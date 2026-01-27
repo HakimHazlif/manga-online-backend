@@ -1,7 +1,5 @@
-import { EntityTarget, Repository } from 'typeorm'
 import { BaseService } from '../core/base.service'
-import { CommentImage, CommentTypes } from '../entities/commentImage.entity'
-import { UpdateCommentImageDto } from '../dtos/comment/update-comment.dto'
+import { CommentImage } from '../entities/commentImage.entity'
 import fs from 'fs'
 import { CommentImageDto } from '../dtos/comment/delete-comment-images.dto'
 import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'

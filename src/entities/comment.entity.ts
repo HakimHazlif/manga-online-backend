@@ -9,10 +9,9 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { CommentableTypes } from '../types/commentableTypes.enum'
-import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImage } from './commentImage.entity'
 import { Reaction } from './reaction.entity'
+import { CommentableTypes, CommentStatus } from '../types/comment.enum'
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment {

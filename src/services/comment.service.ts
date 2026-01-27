@@ -2,8 +2,6 @@ import { BaseService } from '../core/base.service'
 import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
-import { CommentableTypes } from '../types/commentableTypes.enum'
-import { CommentStatus } from '../types/commentStatus.enum'
 import AppDataSource from '../config/db'
 import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import {
@@ -11,6 +9,7 @@ import {
   QueryBuilder,
   RepositoryConfig
 } from '../types/base.repository'
+import { CommentableTypes, CommentStatus } from '../types/comment.enum'
 
 export class CommentService extends BaseService<Comment> {
   constructor(

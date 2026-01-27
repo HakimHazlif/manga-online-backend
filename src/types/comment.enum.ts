@@ -4,3 +4,9 @@ export enum CommentableTypes {
   posts = 'posts',
   replies = 'replies'
 }
+
+export enum CommentStatus {
+  active = 'active',
+  deleted = 'deleted',
+  hidden = 'hidden'
+}
