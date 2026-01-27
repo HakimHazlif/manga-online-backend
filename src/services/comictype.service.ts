@@ -6,11 +6,12 @@ import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'
 import { BaseService } from '../core/base.service'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IComictype } from '../types/entities/comictype.interface'
 
-export class ComictypeService extends BaseService<Comictype> {
+export class ComictypeService extends BaseService<IComictype> {
   constructor(
     protected readonly comictypeRepository: IBaseRepository<
-      Comictype,
+      IComictype,
       RepositoryConfig
     >
   ) {

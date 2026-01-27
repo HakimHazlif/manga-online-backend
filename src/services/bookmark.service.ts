@@ -1,11 +1,11 @@
 import { BaseService } from '../core/base.service'
-import { Bookmark } from '../entities/bookmark.entity'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IBookmark } from '../types/entities/bookmark.interface'
 
-export class BookmarkService extends BaseService<Bookmark> {
+export class BookmarkService extends BaseService<IBookmark> {
   constructor(
     protected readonly bookmarkRepository: IBaseRepository<
-      Bookmark,
+      IBookmark,
       RepositoryConfig
     >
   ) {

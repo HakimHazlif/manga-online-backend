@@ -1,5 +1,4 @@
 import { ObjectLiteral } from 'typeorm'
-import { Author } from '../entities/author.entity'
 import { BaseService } from '../core/base.service'
 import { Manga } from '../entities/manga.entity'
 import { PaginationParams } from '../common/pagination.params'
@@ -8,13 +7,14 @@ import { toSnakeCase } from '../utils/helperFuns'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
 import { TypeOrmSqlQuery } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IAuthor } from '../types/entities/author.interface'
 
 const sqlQuery = new TypeOrmSqlQuery()
 
-export class AuthorService extends BaseService<Author, FindAuthorParams> {
+export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
   constructor(
     protected readonly authorRepository: IBaseRepository<
-      Author,
+      IAuthor,
       RepositoryConfig
     >
   ) {

@@ -10,11 +10,12 @@ import {
   QueryBuilder,
   RepositoryConfig
 } from '../types/base.repository'
+import { IChapter } from '../types/entities/chapter.interface'
 
-export class ChapterService extends BaseService<Chapter, FindChapterParams> {
+export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   constructor(
     protected readonly chapterRepository: IBaseRepository<
-      Chapter,
+      IChapter,
       RepositoryConfig
     >
   ) {

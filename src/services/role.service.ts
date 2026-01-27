@@ -1,10 +1,10 @@
 import { BaseService } from '../core/base.service'
-import { Roles } from '../entities/roles.entity'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IRole } from '../types/entities/role.interface'
 
-export class RolesService extends BaseService<Roles> {
+export class RolesService extends BaseService<IRole> {
   constructor(
-    protected readonly roleRepository: IBaseRepository<Roles, RepositoryConfig>
+    protected readonly roleRepository: IBaseRepository<IRole, RepositoryConfig>
   ) {
     super(roleRepository, 'roles')
   }

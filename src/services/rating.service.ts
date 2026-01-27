@@ -1,14 +1,12 @@
-import { EntityTarget, Repository } from 'typeorm'
 import { BaseService } from '../core/base.service'
-import { Rating } from '../entities/rating.entity'
 import { ratingsAvg } from '../types/rating'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IRating } from '../types/entities/rating.interface'
 
-export class RatingService extends BaseService<Rating> {
+export class RatingService extends BaseService<IRating> {
   constructor(
     protected readonly ratingRepository: IBaseRepository<
-      Rating,
+      IRating,
       RepositoryConfig
     >
   ) {

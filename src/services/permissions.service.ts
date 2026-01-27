@@ -1,11 +1,11 @@
 import { BaseService } from '../core/base.service'
-import { Permissions } from '../entities/permissions.entity'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IPermission } from '../types/entities/permission.interface'
 
-export class PermissionsService extends BaseService<Permissions> {
+export class PermissionsService extends BaseService<IPermission> {
   constructor(
     protected readonly permissionRepository: IBaseRepository<
-      Permissions,
+      IPermission,
       RepositoryConfig
     >
   ) {
@@ -15,7 +15,7 @@ export class PermissionsService extends BaseService<Permissions> {
   async findPermissionByRoleId(
     roleId: number,
     names: string[]
-  ): Promise<Permissions[] | null> {
+  ): Promise<IPermission[] | null> {
     const query = await this.repository
       .createQueryBuilder('p')
       .innerJoin('permission_role', 'pr', 'p.id = pr.permissionId')

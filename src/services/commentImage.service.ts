@@ -1,14 +1,13 @@
 import { BaseService } from '../core/base.service'
-import { CommentImage } from '../entities/commentImage.entity'
 import fs from 'fs'
 import { CommentImageDto } from '../dtos/comment/delete-comment-images.dto'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { ICommentImage } from '../types/entities/commentImage.interface'
 
-export class CommentImageService extends BaseService<CommentImage> {
+export class CommentImageService extends BaseService<ICommentImage> {
   constructor(
     protected readonly commentImageRepository: IBaseRepository<
-      CommentImage,
+      ICommentImage,
       RepositoryConfig
     >
   ) {

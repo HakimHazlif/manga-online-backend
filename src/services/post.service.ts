@@ -1,12 +1,11 @@
 import { FindPostParams } from '../dtos/post/find-post.params'
-import { Post } from '../entities/post.entity'
 import { BaseService } from '../core/base.service'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IPost } from '../types/entities/post.interface'
 
-export class PostService extends BaseService<Post, FindPostParams> {
+export class PostService extends BaseService<IPost, FindPostParams> {
   constructor(
-    protected readonly postRepository: IBaseRepository<Post, RepositoryConfig>
+    protected readonly postRepository: IBaseRepository<IPost, RepositoryConfig>
   ) {
     super(postRepository, 'posts')
   }

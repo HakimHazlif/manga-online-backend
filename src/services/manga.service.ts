@@ -1,16 +1,18 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { FindMangaParams } from '../dtos/manga/find-manga.params'
-import { Manga } from '../entities/manga.entity'
 import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
-import { MangaStatics } from '../types/entities/manga.interface'
+import { IManga, MangaStatics } from '../types/entities/manga.interface'
 
-export class MangaService extends BaseService<Manga, FindMangaParams> {
+export class MangaService extends BaseService<IManga, FindMangaParams> {
   constructor(
-    protected readonly mangaRepository: IBaseRepository<Manga, RepositoryConfig>
+    protected readonly mangaRepository: IBaseRepository<
+      IManga,
+      RepositoryConfig
+    >
   ) {
     super(mangaRepository, 'manga')
   }
@@ -39,7 +41,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
 
   private async getAggregatedData(mangaIds?: number[]): Promise<
     Array<
-      Manga & {
+      IManga & {
         rating_score: string
         ratings_count: string
         bookmarks_count: string
@@ -69,7 +71,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     pagination?: PaginationParams,
     sortation?: SortationParams,
     search?: string
-  ): Promise<Manga[]> {
+  ): Promise<IManga[]> {
     const query = this.repository
       .createQueryBuilder('manga')
 
@@ -101,8 +103,8 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
   }
 
   private async mergeMangaStats(
-    mangas: Manga[]
-  ): Promise<Array<Manga & MangaStatics>> {
+    mangas: IManga[]
+  ): Promise<Array<IManga & MangaStatics>> {
     const mangaIds: number[] = mangas.map((row) => row.id)
 
     // Get the aggregated data
@@ -131,7 +133,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     pagination?: PaginationParams,
     sortation?: SortationParams,
     search?: string
-  ): Promise<[Manga[], number]> {
+  ): Promise<[IManga[], number]> {
     // First, get the count (more efficient without all the joins)
     const totalCount = await this.getTotalCount(filters, search)
     // get filtered, sorted, and paginated manga
@@ -156,7 +158,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
     mangaId: number,
     typeId: number | null,
     categoryIds: number[]
-  ): Promise<Manga[]> {
+  ): Promise<IManga[]> {
     const mangas = await this.repository
       .createQueryBuilder('manga')
       .leftJoin('manga.categories', 'category')
@@ -183,7 +185,7 @@ export class MangaService extends BaseService<Manga, FindMangaParams> {
   }: {
     id?: number
     slug?: string
-  }): Promise<(Manga & MangaStatics) | null> {
+  }): Promise<(IManga & MangaStatics) | null> {
     const query = this.repository
       .createQueryBuilder('manga')
       .leftJoinAndSelect('manga.categories', 'categories')

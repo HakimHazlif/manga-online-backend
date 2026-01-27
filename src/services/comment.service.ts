@@ -3,18 +3,18 @@ import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import AppDataSource from '../config/db'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
 import {
   IBaseRepository,
   QueryBuilder,
   RepositoryConfig
 } from '../types/base.repository'
 import { CommentableTypes, CommentStatus } from '../types/comment.enum'
+import { IComment } from '../types/entities/comment.interface'
 
-export class CommentService extends BaseService<Comment> {
+export class CommentService extends BaseService<IComment> {
   constructor(
     protected readonly commentRepository: IBaseRepository<
-      Comment,
+      IComment,
       RepositoryConfig
     >
   ) {

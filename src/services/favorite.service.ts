@@ -1,11 +1,11 @@
 import { BaseService } from '../core/base.service'
-import { Favorite } from '../entities/favorite.entity'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
+import { IFavorite } from '../types/entities/favorite.interface'
 
-export class FavoriteService extends BaseService<Favorite> {
+export class FavoriteService extends BaseService<IFavorite> {
   constructor(
     protected readonly favoriteRepository: IBaseRepository<
-      Favorite,
+      IFavorite,
       RepositoryConfig
     >
   ) {
