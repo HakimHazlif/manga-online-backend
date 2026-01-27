@@ -1,15 +1,13 @@
 import {
-  IsArray,
   IsEnum,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
-  Length,
-  ValidateNested
+  Length
 } from 'class-validator'
-import { CommentStatus } from '../../types/commentStatus.enum'
-import { Expose, Type } from 'class-transformer'
+import { Expose } from 'class-transformer'
+import { CommentStatus } from '../../types/comment.enum'
 
 export class UpdateCommentImageDto {
   @Expose()
