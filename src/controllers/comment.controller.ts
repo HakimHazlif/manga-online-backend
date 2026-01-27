@@ -10,13 +10,12 @@ import {
   OkResponse,
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
-import { CommentableTypes } from '../types/commentableTypes.enum'
-import { CommentStatus } from '../types/commentStatus.enum'
 import { CommentImageService } from '../services/commentImage.service'
 import { FindOptionsWhere, Not } from 'typeorm'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
 import RequestHttp from '../types/request'
 import { Response } from 'express'
+import { CommentableTypes, CommentStatus } from '../types/comment.enum'
 
 export class CommentController extends BaseController<Comment, CommentService> {
   constructor(
