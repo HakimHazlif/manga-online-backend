@@ -6,11 +6,20 @@ import { CommentableTypes } from '../types/commentableTypes.enum'
 import { CommentStatus } from '../types/commentStatus.enum'
 import AppDataSource from '../config/db'
 import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
-import { QueryBuilder } from '../types/base.repository'
+import {
+  IBaseRepository,
+  QueryBuilder,
+  RepositoryConfig
+} from '../types/base.repository'
 
 export class CommentService extends BaseService<Comment> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Comment), 'comment')
+  constructor(
+    protected readonly commentRepository: IBaseRepository<
+      Comment,
+      RepositoryConfig
+    >
+  ) {
+    super(commentRepository, 'comment')
   }
 
   async findCommentById(commentId: number): Promise<Comment | null> {

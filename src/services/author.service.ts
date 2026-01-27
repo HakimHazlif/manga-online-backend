@@ -1,5 +1,4 @@
-import { EntityTarget, ObjectLiteral, Repository } from 'typeorm'
-import AppDataSource from '../config/db'
+import { ObjectLiteral } from 'typeorm'
 import { Author } from '../entities/author.entity'
 import { BaseService } from '../core/base.service'
 import { Manga } from '../entities/manga.entity'
@@ -7,16 +6,19 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
-import {
-  TypeOrmRepositoryAdapter,
-  TypeOrmSqlQuery
-} from '../core/tpyeOrm.repository'
+import { TypeOrmSqlQuery } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 const sqlQuery = new TypeOrmSqlQuery()
 
 export class AuthorService extends BaseService<Author, FindAuthorParams> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Author), 'author')
+  constructor(
+    protected readonly authorRepository: IBaseRepository<
+      Author,
+      RepositoryConfig
+    >
+  ) {
+    super(authorRepository, 'author')
   }
 
   async findMangaByAuthorAndType(

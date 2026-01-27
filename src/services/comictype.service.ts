@@ -5,11 +5,16 @@ import { Comictype } from '../entities/comictype.entity'
 import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'
 import { BaseService } from '../core/base.service'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class ComictypeService extends BaseService<Comictype> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Comictype), 'comictype')
+  constructor(
+    protected readonly comictypeRepository: IBaseRepository<
+      Comictype,
+      RepositoryConfig
+    >
+  ) {
+    super(comictypeRepository, 'comictype')
   }
 
   async findComictypeAndManga(

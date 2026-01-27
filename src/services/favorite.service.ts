@@ -1,11 +1,15 @@
-import { EntityTarget, Repository } from 'typeorm'
 import { BaseService } from '../core/base.service'
 import { Favorite } from '../entities/favorite.entity'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class FavoriteService extends BaseService<Favorite> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Favorite), 'favorites')
+  constructor(
+    protected readonly favoriteRepository: IBaseRepository<
+      Favorite,
+      RepositoryConfig
+    >
+  ) {
+    super(favoriteRepository, 'favorites')
   }
 
   async getMangaFavoritesCount(mangaId: number): Promise<number> {

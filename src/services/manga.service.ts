@@ -6,10 +6,13 @@ import { BaseService } from '../core/base.service'
 import { Filter } from '../utils/filter.class'
 import { SearchClause } from '../utils/clause.class'
 import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class MangaService extends BaseService<Manga, FindMangaParams> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Manga), 'manga')
+  constructor(
+    protected readonly mangaRepository: IBaseRepository<Manga, RepositoryConfig>
+  ) {
+    super(mangaRepository, 'manga')
   }
 
   private async getTotalCount(

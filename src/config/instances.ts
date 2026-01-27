@@ -41,6 +41,23 @@ import { CommentImageService } from '../services/commentImage.service'
 import { Avatar, CommentImageUploader } from '../utils/ImageUploader.class'
 import { ReactionService } from '../services/reaction.service'
 import { ReactionController } from '../controllers/reaction.controller'
+import { Author } from '../entities/author.entity'
+import { Manga } from '../entities/manga.entity'
+import { Chapter } from '../entities/chapter.entity'
+import { Page } from '../entities/page.entity'
+import { Category } from '../entities/category.entity'
+import { Permissions } from '../entities/permissions.entity'
+import { Roles } from '../entities/roles.entity'
+import { PermissionRole } from '../entities/permissionRole.entity'
+import { Comictype } from '../entities/comictype.entity'
+import { Comment } from '../entities/comment.entity'
+import { Reaction } from '../entities/reaction.entity'
+import { CommentImage } from '../entities/commentImage.entity'
+import { Post } from '../entities/post.entity'
+import { Bookmark } from '../entities/bookmark.entity'
+import { Favorite } from '../entities/favorite.entity'
+import { Rating } from '../entities/rating.entity'
+import { createTypeOrmRepository } from '../utils/createRepository'
 
 // utils
 export const passwordController = new Password()
@@ -50,25 +67,47 @@ export const configController = Config.getInstance()
 export const avatarUploader = new Avatar()
 export const commentImageUploader = new CommentImageUploader()
 
+// repositories
+export const authorRepository = createTypeOrmRepository(Author)
+export const mangaRepository = createTypeOrmRepository(Manga)
+export const chapterRepository = createTypeOrmRepository(Chapter)
+export const pageRepository = createTypeOrmRepository(Page)
+export const categoryRepository = createTypeOrmRepository(Category)
+export const permissionRepository = createTypeOrmRepository(Permissions)
+export const rolesRepository = createTypeOrmRepository(Roles)
+export const permissionRoleRepository = createTypeOrmRepository(PermissionRole)
+export const comictypeRepository = createTypeOrmRepository(Comictype)
+export const commentRepository = createTypeOrmRepository(Comment)
+export const reactionRepository = createTypeOrmRepository(Reaction)
+export const commentImageRepository = createTypeOrmRepository(CommentImage)
+export const postRepository = createTypeOrmRepository(Post)
+export const bookmarkRepository = createTypeOrmRepository(Bookmark)
+export const favoriteRepository = createTypeOrmRepository(Favorite)
+export const ratingRepository = createTypeOrmRepository(Rating)
+
 // services
 export const userService = new UserService()
 export const authService = new AuthService(passwordController)
-export const authorService = new AuthorService()
-export const mangaService = new MangaService()
-export const chapterService = new ChapterService()
-export const pageService = new PageService()
-export const categoryService = new CategoryService()
-export const permissionsService = new PermissionsService()
-export const rolesService = new RolesService()
-export const permissionRoleService = new PermissionRoleService()
-export const comictypeService = new ComictypeService()
-export const commentService = new CommentService()
-export const reactionService = new ReactionService()
-export const commentImageService = new CommentImageService()
-export const postService = new PostService()
-export const bookmarkService = new BookmarkService()
-export const favoriteService = new FavoriteService()
-export const ratingService = new RatingService()
+export const mangaService = new MangaService(mangaRepository)
+export const chapterService = new ChapterService(chapterRepository)
+export const pageService = new PageService(pageRepository)
+export const authorService = new AuthorService(authorRepository)
+export const categoryService = new CategoryService(categoryRepository)
+export const permissionsService = new PermissionsService(permissionRepository)
+export const rolesService = new RolesService(rolesRepository)
+export const permissionRoleService = new PermissionRoleService(
+  permissionRoleRepository
+)
+export const comictypeService = new ComictypeService(comictypeRepository)
+export const commentService = new CommentService(commentRepository)
+export const reactionService = new ReactionService(reactionRepository)
+export const commentImageService = new CommentImageService(
+  commentImageRepository
+)
+export const postService = new PostService(postRepository)
+export const bookmarkService = new BookmarkService(bookmarkRepository)
+export const favoriteService = new FavoriteService(favoriteRepository)
+export const ratingService = new RatingService(ratingRepository)
 
 // contollers
 export const authController = new AuthController(
@@ -83,12 +122,12 @@ export const oAuthController = new OAuthController(
 )
 export const userController = new UserController(userService)
 export const mangaController = new MangaController(mangaService)
-export const authorController = new AuthorController(authorService)
 export const chapterController = new ChapterController(
   chapterService,
   mangaService
 )
 export const pageController = new PageContoller(pageService)
+export const authorController = new AuthorController(authorService)
 export const categoryController = new CategoryController(categoryService)
 export const permissionsController = new PermissionController(
   permissionsService

@@ -1,11 +1,15 @@
 import { BaseService } from '../core/base.service'
-import { EntityTarget, Repository } from 'typeorm'
 import { Bookmark } from '../entities/bookmark.entity'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class BookmarkService extends BaseService<Bookmark> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Bookmark), 'bookmarks')
+  constructor(
+    protected readonly bookmarkRepository: IBaseRepository<
+      Bookmark,
+      RepositoryConfig
+    >
+  ) {
+    super(bookmarkRepository, 'bookmarks')
   }
 
   async getMangaBookmarksCount(mangaId: number): Promise<number> {

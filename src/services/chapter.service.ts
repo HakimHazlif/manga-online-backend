@@ -1,24 +1,24 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { FindChapterParams } from '../dtos/chapter/find-chapter.params'
-import { FindMangaParams } from '../dtos/manga/find-manga.params'
 import { Chapter } from '../entities/chapter.entity'
 import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from '../core/base.service'
 import {
-  EntityTarget,
-  FindOneOptions,
-  FindOptionsWhere,
-  Repository,
-  SelectQueryBuilder
-} from 'typeorm'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
-import { QueryBuilder } from '../types/base.repository'
+  IBaseRepository,
+  QueryBuilder,
+  RepositoryConfig
+} from '../types/base.repository'
 
 export class ChapterService extends BaseService<Chapter, FindChapterParams> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Chapter), 'chapter')
+  constructor(
+    protected readonly chapterRepository: IBaseRepository<
+      Chapter,
+      RepositoryConfig
+    >
+  ) {
+    super(chapterRepository, 'chapter')
   }
 
   async findAll(
@@ -60,11 +60,9 @@ export class ChapterService extends BaseService<Chapter, FindChapterParams> {
 
   async findChapterBySlugAndMangaIdWithPages(slug: string, mangaId: number) {
     const options = {
-      where: { slug, mangaId } as FindOptionsWhere<
-        Chapter & { chaptersCount: number }
-      >,
+      where: { slug, mangaId } as RepositoryConfig['whereOptions'],
       relations: ['pages']
-    } as FindOneOptions<Chapter>
+    } as RepositoryConfig['findOneOptions']
 
     const item = await this.findOneOrFail(options)
 

@@ -1,10 +1,11 @@
 import { Page } from '../entities/page.entity'
 import { BaseService } from '../core/base.service'
-import { EntityTarget, Repository } from 'typeorm'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class PageService extends BaseService<Page> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(Page), 'page')
+  constructor(
+    protected readonly pageRepository: IBaseRepository<Page, RepositoryConfig>
+  ) {
+    super(pageRepository, 'page')
   }
 }

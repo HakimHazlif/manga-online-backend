@@ -1,9 +1,14 @@
 import { PermissionRole } from '../entities/permissionRole.entity'
 import { BaseService } from '../core/base.service'
-import { TypeOrmRepositoryAdapter } from '../core/tpyeOrm.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 
 export class PermissionRoleService extends BaseService<PermissionRole> {
-  constructor() {
-    super(new TypeOrmRepositoryAdapter(PermissionRole), 'permission_role')
+  constructor(
+    protected readonly permissionRoleRepository: IBaseRepository<
+      PermissionRole,
+      RepositoryConfig
+    >
+  ) {
+    super(permissionRoleRepository, 'permission_role')
   }
 }
