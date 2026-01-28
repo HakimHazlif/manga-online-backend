@@ -5,9 +5,9 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { toSnakeCase } from '../utils/helperFuns'
 import { FindAuthorParams } from '../dtos/author/find-author.params'
-import { TypeOrmSqlQuery } from '../core/tpyeOrm.repository'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 import { IAuthor } from '../types/entities/author.interface'
+import { TypeOrmSqlQuery } from '../utils/typeOrm/TypeOrmSqlQuery.class'
 
 const sqlQuery = new TypeOrmSqlQuery()
 
