@@ -1,7 +1,4 @@
 import {
-  AfterInsert,
-  AfterRemove,
-  AfterUpdate,
   Column,
   CreateDateColumn,
   Entity,
@@ -21,8 +18,6 @@ import { Comictype } from './comictype.entity'
 import { User } from './users.entity'
 import { Rating } from './rating.entity'
 import { Author } from './author.entity'
-import { Post } from './post.entity'
-import AppDataSource from '../config/db'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
 import { IManga } from '../types/entities/manga.interface'
