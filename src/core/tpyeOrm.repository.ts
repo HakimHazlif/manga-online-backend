@@ -17,18 +17,8 @@ import {
   QueryBuilder,
   RepositoryConfig
 } from '../types/base.repository'
-import AppDataSource from '../config/db'
-
-export interface TypeOrmConfig<TEntity> extends RepositoryConfig {
-  findManyOptions: FindManyOptions<TEntity>
-  findOneOptions: FindOneOptions<TEntity>
-  whereOptions: FindOptionsWhere<TEntity>
-  deleteResult: DeleteResult
-  updateResult: UpdateResult
-  deepPartial: DeepPartial<TEntity>
-  objectId: ObjectId
-  findOptionsSelect: FindOptionsSelect<TEntity>
-}
+import { AppDataSource } from '../config/db'
+import { TypeOrmConfig } from '../types/typeOrm.config'
 
 export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
   implements QueryBuilder<TEntity>
