@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import { server } from './app'
-import AppDataSource from './config/db'
+import { AppDataSource } from './config/db'
 import { configController } from './config/instances'
 import TestDataSource from './config/db-e2e'
 

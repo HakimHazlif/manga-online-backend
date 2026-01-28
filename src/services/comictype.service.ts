@@ -1,6 +1,6 @@
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
-import AppDataSource from '../config/db'
+import { AppDataSource } from '../config/db'
 import { Comictype } from '../entities/comictype.entity'
 import { Manga } from '../entities/manga.entity'
 import AppError from '../utils/appError.class'

@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import AppDataSource from '../config/db'
+import { AppDataSource } from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { User } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
