@@ -60,13 +60,41 @@ export class TypeOrmModule implements OrmModule {
     C extends BaseController<T, S>
   >(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (repo: IBaseRepository<T, TypeOrmConfig<T>>) => S,
-    ControllerClass: new (service: S) => C
-  ) => {
+    ServiceClass: new (
+      repo: IBaseRepository<T, TypeOrmConfig<T>>,
+      ...deps: any[]
+    ) => S,
+    ControllerClass: new (service: S, ...deps: any[]) => C,
+    {
+      injectIntoService = [],
+      injectIntoController = []
+    }: {
+      injectIntoService: any[]
+      injectIntoController: any[]
+    }
+  ): { service: S; controller: C } => {
     const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository)
-    const controller = new ControllerClass(service)
+    const service = new ServiceClass(repository, ...injectIntoService)
+    const controller = new ControllerClass(service, ...injectIntoController)
 
     return { service, controller }
+  }
+
+  public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
+    entityName: keyof RepoRegistry,
+    ServiceClass: new (
+      repo: IBaseRepository<T, TypeOrmConfig<T>>,
+      ...deps: any[]
+    ) => S,
+    {
+      injectIntoService = []
+    }: {
+      injectIntoService: any[]
+    }
+  ): S => {
+    const repository = this.repoRegistry[entityName]
+    const service = new ServiceClass(repository, ...injectIntoService)
+
+    return service
   }
 }
