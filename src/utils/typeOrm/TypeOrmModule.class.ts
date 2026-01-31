@@ -69,13 +69,16 @@ export class TypeOrmModule implements OrmModule {
       injectIntoService = [],
       injectIntoController = []
     }: {
-      injectIntoService: any[]
-      injectIntoController: any[]
-    }
+      injectIntoService?: any[]
+      injectIntoController?: any[]
+    } = {}
   ): { service: S; controller: C } => {
     const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...injectIntoService)
-    const controller = new ControllerClass(service, ...injectIntoController)
+    const service = new ServiceClass(repository, ...(injectIntoService ?? []))
+    const controller = new ControllerClass(
+      service,
+      ...(injectIntoController ?? [])
+    )
 
     return { service, controller }
   }
@@ -89,11 +92,11 @@ export class TypeOrmModule implements OrmModule {
     {
       injectIntoService = []
     }: {
-      injectIntoService: any[]
-    }
+      injectIntoService?: any[]
+    } = {}
   ): S => {
     const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...injectIntoService)
+    const service = new ServiceClass(repository, ...(injectIntoService ?? []))
 
     return service
   }
