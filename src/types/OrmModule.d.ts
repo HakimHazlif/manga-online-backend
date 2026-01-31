@@ -14,18 +14,18 @@ export interface OrmModule {
     ControllerClass: new (service: S, ...deps: any[]) => C,
     options?: {
       injectIntoService?: any[]
-      injectIntoController: any[]
+      injectIntoController?: any[]
     }
   ): { service: S; controller: C }
 
   createService<T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
     ServiceClass: new (
-      repo: IBaseRepository<T, TypeOrmConfig<T>>,
+      repo: IBaseRepository<T, RepositoryConfig>,
       ...deps: any[]
     ) => S,
     options?: {
-      injectIntoService: any[]
+      injectIntoService?: any[]
     }
   ): S
 }
