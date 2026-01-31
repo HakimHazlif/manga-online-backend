@@ -1,6 +1,6 @@
 import express from 'express'
-import { comictypeController } from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
+import { comictypeController } from '../modules/comictype.module'
 
 const router = express.Router()
 

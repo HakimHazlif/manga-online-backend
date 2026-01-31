@@ -1,14 +1,12 @@
 import express from 'express'
-import {
-  authController,
-  commentController,
-  reactController
-} from '../config/instances'
+import { authController } from '../config/instances'
 import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { ReactionDto } from '../dtos/reaction/reaction.dto'
+import { commentController } from '../modules/comment.module'
+import { reactionController } from '../modules/reaction.module'
 
 const router = express.Router()
 
@@ -19,20 +17,20 @@ router
     validRequiredParams([{ param: 'commentId', isNumric: true }]),
     validateBodyDto(ReactionDto),
     commentController.doesTheCommentExist,
-    reactController.creat
+    reactionController.creat
   )
   .patch(
     authController.authProtect,
     validRequiredParams([{ param: 'commentId', isNumric: true }]),
     validateBodyDto(ReactionDto),
     commentController.doesTheCommentExist,
-    reactController.update
+    reactionController.update
   )
   .delete(
     authController.authProtect,
     validRequiredParams([{ param: 'commentId', isNumric: true }]),
     commentController.doesTheCommentExist,
-    reactController.delete
+    reactionController.delete
   )
 
 export default router

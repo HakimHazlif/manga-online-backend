@@ -6,7 +6,6 @@ import {
 import {
   authController,
   avatarUploader,
-  permissionsController,
   userController
 } from '../config/instances'
 import {
@@ -14,6 +13,7 @@ import {
   setUserFilter
 } from '../middlewares/query.middleware'
 import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
+import { permissionController } from '../modules/permission.module'
 
 const router = express.Router()
 
@@ -31,7 +31,7 @@ router.patch(
 router.delete('/me/delete', userController.deleteOwnAccount)
 
 router.use(
-  permissionsController.restrictTo('view_users', 'edit_users', 'delete_users')
+  permissionController.restrictTo('view_users', 'edit_users', 'delete_users')
 )
 
 router.get(

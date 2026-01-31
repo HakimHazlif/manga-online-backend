@@ -3,16 +3,14 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import {
-  authController,
-  permissionsController,
-  postController
-} from '../config/instances'
+import { authController } from '../config/instances'
 import {
   validateBodyDto,
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { CreatePostDto } from '../dtos/post/create-post.dto'
+import { postController } from '../modules/post.module'
+import { permissionController } from '../modules/permission.module'
 
 const router = express.Router()
 
@@ -22,7 +20,7 @@ router.post(
   '/',
   authController.authProtect,
   validateBodyDto(CreatePostDto),
-  permissionsController.restrictTo('manage_posts'),
+  permissionController.restrictTo('manage_posts'),
   postController.creat
 )
 

@@ -7,20 +7,18 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import {
-  authController,
-  bookmarkController,
-  favoriteController,
-  mangaController,
-  permissionsController,
-  ratingController
-} from '../config/instances'
+import { authController } from '../config/instances'
 import commentRouter from './comment.route'
 import bookmarkRouter from './bookmark.route'
 import favoriteRouter from './favorite.route'
 import ratingRouter from './rating.route'
 import { CreateMangaDto } from '../dtos/manga/create-manga.dto'
 import { UpdateMangaDto } from '../dtos/manga/update-manga.dto'
+import { mangaController } from '../modules/manga.module'
+import { favoriteController } from '../modules/favorite.module'
+import { permissionController } from '../modules/permission.module'
+import { bookmarkController } from '../modules/bookmark.module'
+import { ratingController } from '../modules/rating.module'
 
 const router = express.Router()
 
@@ -29,7 +27,7 @@ router
   .get(setFilter, setPaginationSortation, mangaController.findAll)
   .post(
     authController.authProtect,
-    permissionsController.restrictTo('add_manga'),
+    permissionController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
     mangaController.creat
   )
@@ -67,14 +65,14 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionsController.restrictTo('edit_manga'),
+    permissionController.restrictTo('edit_manga'),
     validRequiredParams(),
     validateBodyDto(UpdateMangaDto),
     mangaController.update
   )
   .delete(
     authController.authProtect,
-    permissionsController.restrictTo('delete_manga'),
+    permissionController.restrictTo('delete_manga'),
     validRequiredParams(),
     mangaController.delete
   )

@@ -14,7 +14,7 @@ const AppDataSource = new DataSource({
   entities: ['src/entities/*.ts']
 })
 
-const ormModule = new OrmModuleRefactor().getModule('TypeORM')
+const ormConfiguration = new OrmModuleRefactor().getModule('TypeORM')
 
 // export class TypeOrmInfrastructure {
 //   public readonly dataSource = new DataSource({
@@ -30,4 +30,4 @@ const ormModule = new OrmModuleRefactor().getModule('TypeORM')
 //   })
 // }
 
-export { AppDataSource, ormModule }
+export { AppDataSource, ormConfiguration }

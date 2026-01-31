@@ -4,8 +4,9 @@ import {
   validRequiredParams
 } from '../middlewares/request.middleware'
 import { RatingBodyDto } from '../dtos/rating/rating-body.dto'
-import { authController, ratingController } from '../config/instances'
+import { authController } from '../config/instances'
 import { getGuestIpAddress } from '../middlewares/query.middleware'
+import { ratingController } from '../modules/rating.module'
 
 const router = express.Router({ mergeParams: true })
 

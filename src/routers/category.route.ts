@@ -7,13 +7,11 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import {
-  authController,
-  categoryController,
-  permissionsController
-} from '../config/instances'
+import { authController } from '../config/instances'
 import { CreateCategoryDto } from '../dtos/category/create-category.dto'
 import { UpdateCategoryDto } from '../dtos/category/update-category.dto'
+import { categoryController } from '../modules/category.module'
+import { permissionController } from '../modules/permission.module'
 
 const router = express.Router()
 
@@ -23,7 +21,7 @@ router
   .post(
     authController.authProtect,
     validateBodyDto(CreateCategoryDto),
-    permissionsController.restrictTo('add_category'),
+    permissionController.restrictTo('add_category'),
     categoryController.creat
   )
 
@@ -33,13 +31,13 @@ router.use(authController.authProtect)
 router
   .route('/:id')
   .patch(
-    permissionsController.restrictTo('edit_category'),
+    permissionController.restrictTo('edit_category'),
     validRequiredParams(),
     validateBodyDto(UpdateCategoryDto),
     categoryController.update
   )
   .delete(
-    permissionsController.restrictTo('delete_category'),
+    permissionController.restrictTo('delete_category'),
     validRequiredParams(),
     categoryController.delete
   )

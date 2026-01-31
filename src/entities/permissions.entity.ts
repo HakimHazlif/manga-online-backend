@@ -12,7 +12,7 @@ import { IPermission } from '../types/entities/permission.interface'
 
 @Index('permissions_name_unique', ['name'], { unique: true })
 @Entity('permissions', { schema: 'manga_online' })
-export class Permissions implements IPermission {
+export class Permission implements IPermission {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

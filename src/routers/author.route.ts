@@ -7,12 +7,10 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import {
-  authController,
-  authorController,
-  permissionsController
-} from '../config/instances'
+import { authController } from '../config/instances'
+import { authorController } from '../modules/author.module'
 import { CreateAuthorDto } from '../dtos/author/create-author.dto'
+import { permissionController } from '../modules/permission.module'
 
 const router = express.Router()
 
@@ -21,7 +19,7 @@ router
   .get(setFilter, setPaginationSortation, authorController.findAll)
   .post(
     authController.authProtect,
-    permissionsController.restrictTo('create_author'),
+    permissionController.restrictTo('create_author'),
     validateBodyDto(CreateAuthorDto),
     authorController.creat
   )
@@ -29,7 +27,7 @@ router
 router.post(
   '/:id',
   authController.authProtect,
-  permissionsController.restrictTo('edit_author'),
+  permissionController.restrictTo('edit_author'),
   validRequiredParams(),
   authorController.specifyAuthorOfManga
 )

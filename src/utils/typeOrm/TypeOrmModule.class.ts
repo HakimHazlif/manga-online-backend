@@ -1,12 +1,11 @@
-import 'dotenv/config'
-import { DataSource, EntityTarget, ObjectLiteral } from 'typeorm'
+import { EntityTarget, ObjectLiteral } from 'typeorm'
 import { IBaseRepository } from '../../types/base.repository'
 import { Author } from '../../entities/author.entity'
 import { Manga } from '../../entities/manga.entity'
 import { Chapter } from '../../entities/chapter.entity'
 import { Page } from '../../entities/page.entity'
 import { Category } from '../../entities/category.entity'
-import { Permissions } from '../../entities/permissions.entity'
+import { Permission } from '../../entities/permissions.entity'
 import { Roles } from '../../entities/roles.entity'
 import { PermissionRole } from '../../entities/permissionRole.entity'
 import { Comictype } from '../../entities/comictype.entity'
@@ -34,7 +33,7 @@ export class TypeOrmModule implements OrmModule {
       Chapter: this.createRepository(Chapter),
       Page: this.createRepository(Page),
       Category: this.createRepository(Category),
-      Permission: this.createRepository(Permissions),
+      Permission: this.createRepository(Permission),
       Roles: this.createRepository(Roles),
       PermissionRole: this.createRepository(PermissionRole),
       Comictype: this.createRepository(Comictype),

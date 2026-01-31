@@ -1,10 +1,5 @@
 import express from 'express'
-import {
-  authController,
-  commentController,
-  commentImageUploader,
-  permissionsController
-} from '../config/instances'
+import { authController, commentImageUploader } from '../config/instances'
 import { setPaginationSortation } from '../middlewares/query.middleware'
 import { restrictToUser } from '../middlewares/protect.middleware'
 import {
@@ -17,6 +12,8 @@ import {
 } from '../dtos/comment/create-comment.dto'
 import { UpdateCommentDto } from '../dtos/comment/update-comment.dto'
 import { DeleteCommentImagesDto } from '../dtos/comment/delete-comment-images.dto'
+import { commentController } from '../modules/comment.module'
+import { permissionController } from '../modules/permission.module'
 
 const router = express.Router({ mergeParams: true })
 
@@ -41,7 +38,7 @@ router
   .post(
     // create a comment to a manga, chapter, post
     authController.authProtect,
-    permissionsController.restrictTo('add_comment'),
+    permissionController.restrictTo('add_comment'),
     validRequiredParams(),
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
@@ -54,7 +51,7 @@ router.route('/admin').get(
   // read comments of a manga, chapter, and post by admin
   authController.authProtect,
   validRequiredParams(),
-  permissionsController.restrictTo('view_all_comments'),
+  permissionController.restrictTo('view_all_comments'),
   restrictToUser,
   setPaginationSortation,
   commentController.getCommentsByEntityId
@@ -74,7 +71,7 @@ router
   .post(
     // create a reply to a comment or reply
     authController.authProtect,
-    permissionsController.restrictTo('add_comment'),
+    permissionController.restrictTo('add_comment'),
     validRequiredParams(),
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
@@ -88,7 +85,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('edit_comment'),
+    permissionController.restrictTo('edit_comment'),
     validateBodyDto(UpdateCommentDto),
     commentController.updateOwnComment
   )
@@ -99,7 +96,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('edit_comment'),
+    permissionController.restrictTo('edit_comment'),
     commentController.deleteOwnComment
   )
 
@@ -112,7 +109,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('edit_comment'),
+    permissionController.restrictTo('edit_comment'),
     commentController.doesTheCommentExist,
     commentImageUploader.uploadCommentImages,
     commentImageUploader.resizeCommentImages,
@@ -125,7 +122,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('edit_comment'),
+    permissionController.restrictTo('edit_comment'),
     commentController.doesTheCommentExist,
     validateBodyDto(DeleteCommentImagesDto),
     commentController.updateCommentBydeleteImages
@@ -151,7 +148,7 @@ router.get(
     { param: 'id', isNumric: true },
     { param: 'commentId', isNumric: true }
   ]),
-  permissionsController.restrictTo('view_all_comments'),
+  permissionController.restrictTo('view_all_comments'),
   restrictToUser,
   setPaginationSortation,
   commentController.getCommentsByEntityId
@@ -166,7 +163,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('view_all_comments'),
+    permissionController.restrictTo('view_all_comments'),
     restrictToUser,
     commentController.getComment
   )
@@ -177,7 +174,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('edit_comment'),
+    permissionController.restrictTo('edit_comment'),
     restrictToUser,
     commentController.updateCommentStatusByAdmin
   )
@@ -188,7 +185,7 @@ router
       { param: 'id', isNumric: true },
       { param: 'commentId', isNumric: true }
     ]),
-    permissionsController.restrictTo('delete_comment'),
+    permissionController.restrictTo('delete_comment'),
     restrictToUser,
     commentController.deleteCommentByAdmin
   )

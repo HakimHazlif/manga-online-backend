@@ -10,15 +10,13 @@ import {
   setFilter,
   setPaginationSortation
 } from '../middlewares/query.middleware'
-import {
-  authController,
-  bookmarkController,
-  chapterController,
-  favoriteController,
-  permissionsController
-} from '../config/instances'
+import { authController } from '../config/instances'
 import { CreateChapterDto } from '../dtos/chapter/create-chapter.dto'
 import { UpdateChapterDto } from '../dtos/chapter/update-chapter.dto'
+import { chapterController } from '../modules/chapter.module'
+import { permissionController } from '../modules/permission.module'
+import { bookmarkController } from '../modules/bookmark.module'
+import { favoriteController } from '../modules/favorite.module'
 
 const router = express.Router()
 
@@ -28,7 +26,7 @@ router
   .post(
     authController.authProtect,
     validateBodyDto(CreateChapterDto),
-    permissionsController.restrictTo('add_chapter'),
+    permissionController.restrictTo('add_chapter'),
     chapterController.creat
   )
 
@@ -75,14 +73,14 @@ router
   .get(validRequiredParams(), chapterController.findOneById)
   .patch(
     authController.authProtect,
-    permissionsController.restrictTo('edit_chapter'),
+    permissionController.restrictTo('edit_chapter'),
     validRequiredParams(),
     validateBodyDto(UpdateChapterDto),
     chapterController.update
   )
   .delete(
     authController.authProtect,
-    permissionsController.restrictTo('delete_chapter'),
+    permissionController.restrictTo('delete_chapter'),
     validRequiredParams(),
     chapterController.delete
   )
