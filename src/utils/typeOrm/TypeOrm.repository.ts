@@ -4,11 +4,9 @@ import {
   EntityTarget,
   FindManyOptions,
   FindOneOptions,
-  FindOptionsSelect,
   FindOptionsWhere,
   ObjectId,
   Repository,
-  SelectQueryBuilder,
   UpdateResult
 } from 'typeorm'
 import {
