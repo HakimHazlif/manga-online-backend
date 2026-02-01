@@ -1,5 +1,6 @@
 import { SelectQueryBuilder } from 'typeorm'
-import { ObjectLiteral, QueryBuilder } from '../../types/base.repository'
+import { ObjectLiteral } from '../../types/objectliteral'
+import { QueryBuilder } from '../../types/queryBuilder'
 
 export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
   implements QueryBuilder<TEntity>

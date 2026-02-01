@@ -3,13 +3,10 @@ import { Comment } from '../entities/comment.entity'
 import { PaginationParams } from '../common/pagination.params'
 import AppError from '../utils/appError.class'
 import { AppDataSource } from '../config/db'
-import {
-  IBaseRepository,
-  QueryBuilder,
-  RepositoryConfig
-} from '../types/base.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 import { CommentableTypes, CommentStatus } from '../types/comment.enum'
 import { IComment } from '../types/entities/comment.interface'
+import { QueryBuilder } from '../types/queryBuilder'
 
 export class CommentService extends BaseService<IComment> {
   constructor(
@@ -68,12 +65,12 @@ export class CommentService extends BaseService<IComment> {
     if (!comments.length) return [[], total]
 
     let repliesCountMap = await this.getRepliesCountMap(
-      comments.map((c) => c.id),
+      comments.map((c: Comment) => c.id),
       currentUserId,
       isAllComment
     )
 
-    const enrichedComments = comments.map((comment) => ({
+    const enrichedComments = comments.map((comment: Comment) => ({
       ...comment,
       repliesCount: repliesCountMap[comment.id] || 0
     }))
@@ -103,7 +100,10 @@ export class CommentService extends BaseService<IComment> {
     const repliesCountRaw = await repliesBuilder.getRawMany()
 
     return repliesCountRaw.reduce(
-      (map, row) => {
+      (
+        map: Record<number, number>,
+        row: { commentId: number; count: string }
+      ) => {
         map[row.commentId] = parseInt(row.count, 10)
         return map
       },

@@ -5,12 +5,9 @@ import { Chapter } from '../entities/chapter.entity'
 import { SearchClause } from '../utils/clause.class'
 import { Filter } from '../utils/filter.class'
 import { BaseService } from '../core/base.service'
-import {
-  IBaseRepository,
-  QueryBuilder,
-  RepositoryConfig
-} from '../types/base.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 import { IChapter } from '../types/entities/chapter.interface'
+import { QueryBuilder } from '../types/queryBuilder'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   constructor(

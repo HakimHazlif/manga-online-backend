@@ -9,14 +9,12 @@ import {
   Repository,
   UpdateResult
 } from 'typeorm'
-import {
-  IBaseRepository,
-  ObjectLiteral,
-  QueryBuilder
-} from '../../types/base.repository'
+import { IBaseRepository } from '../../types/base.repository'
 import { TypeOrmConfig } from '../../types/typeOrm.config'
 import { AppDataSource } from '../../config/db'
 import { TypeOrmQueryBuilder } from './TypeOrmQueryBuilder.class'
+import { ObjectLiteral } from '../../types/objectliteral'
+import { QueryBuilder } from '../../types/queryBuilder'
 
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>>

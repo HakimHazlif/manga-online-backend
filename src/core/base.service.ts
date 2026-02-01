@@ -6,9 +6,9 @@ import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
 import {
   IBaseRepository,
-  ObjectLiteral,
   RepositoryConfig
 } from '../types/base.repository'
+import { ObjectLiteral } from '../types/objectliteral'
 
 export abstract class BaseService<
   TEntity extends ObjectLiteral,
