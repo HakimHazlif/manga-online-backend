@@ -1,12 +1,19 @@
+import {
+  FindOptions,
+  FindOptionsBuilder,
+  SelectConfig,
+  WhereCondition
+} from './findOptions'
+
 export interface RepositoryConfig {
-  findManyOptions: any
-  findOneOptions: any
-  whereOptions: any
+  findManyOptions: FindOptions
+  findOneOptions: FindOptions
+  whereOptions: WhereCondition
   deleteResult: any
   updateResult: any
   deepPartial: any
   objectId: any
-  findOptionsSelect: any
+  findOptionsSelect: SelectConfig
 }
 
 export interface IBaseRepository<TEntity, T extends RepositoryConfig> {
