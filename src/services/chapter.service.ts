@@ -8,6 +8,7 @@ import { BaseService } from '../core/base.service'
 import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 import { IChapter } from '../types/entities/chapter.interface'
 import { QueryBuilder } from '../types/queryBuilder'
+import { FindOptionsBuilder } from '../core/FindOptionsBuilder'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   constructor(
@@ -57,10 +58,15 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   }
 
   async findChapterBySlugAndMangaIdWithPages(slug: string, mangaId: number) {
-    const options = {
-      where: { slug, mangaId } as RepositoryConfig['whereOptions'],
-      relations: ['pages']
-    } as RepositoryConfig['findOneOptions']
+    const options = FindOptionsBuilder.create()
+      .where({ slug, mangaId })
+      .relations({ pages: true })
+      .build()
+
+    // const options = {
+    //   where: { slug, mangaId } as RepositoryConfig['whereOptions'],
+    //   relations: ['pages']
+    // } as RepositoryConfig['findOneOptions']
 
     const item = await this.findOneOrFail(options)
 
