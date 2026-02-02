@@ -4,11 +4,9 @@ import AppError from '../utils/appError.class'
 import { Filter } from '../utils/filter.class'
 import { BaseFilterParams } from '../common/filter.params'
 import { AllService } from '../common/allService.interface'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../types/base.repository'
+import { IBaseRepository, RepositoryConfig } from '../types/base.repository'
 import { ObjectLiteral } from '../types/objectliteral'
+import { FindOptionsBuilder } from './FindOptionsBuilder'
 
 export abstract class BaseService<
   TEntity extends ObjectLiteral,
@@ -37,6 +35,7 @@ export abstract class BaseService<
     // addWhere for each filter
     if (filters) {
       const filterCluase = new Filter(this.table, filters).giveWhereClause()
+
       filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
     }
 
@@ -198,23 +197,42 @@ export abstract class BaseService<
       | RepositoryConfig['whereOptions'][],
     joinedTables: string[]
   ): RepositoryConfig['findOneOptions'] {
-    const whereOptions = {
-      where,
-      relations: joinedTables.length ? joinedTables : []
-    } as RepositoryConfig['findOneOptions']
+    // const whereOptions = {
+    //   where,
+    //   relations: joinedTables.length ? joinedTables : []
+    // } as RepositoryConfig['findOneOptions']
+
+    const whereOptions = FindOptionsBuilder.create()
+      .where(where)
+      .relations(
+        joinedTables.reduce(
+          (map, table) => ({
+            ...map,
+            [table]: true
+          }),
+          {}
+        )
+      )
 
     if (joinedTables.includes('user')) {
-      whereOptions.select = {
-        ...whereOptions.select,
+      whereOptions.select({
         user: this.selectedUserProperties
-      } as RepositoryConfig['findOptionsSelect']
+      })
+
+      // whereOptions.select = {
+      //   ...whereOptions.select,
+      //   user: this.selectedUserProperties
+      // } as RepositoryConfig['findOptionsSelect']
     } else if (joinedTables.includes('users')) {
-      whereOptions.select = {
-        ...whereOptions.select,
+      whereOptions.select({
         users: this.selectedUserProperties
-      } as RepositoryConfig['findOptionsSelect']
+      })
+      // whereOptions.select = {
+      //   ...whereOptions.select,
+      //   users: this.selectedUserProperties
+      // } as RepositoryConfig['findOptionsSelect']
     }
 
-    return whereOptions
+    return whereOptions.build()
   }
 }
