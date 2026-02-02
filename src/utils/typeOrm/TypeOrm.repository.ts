@@ -15,6 +15,8 @@ import { AppDataSource } from '../../config/db'
 import { TypeOrmQueryBuilder } from './TypeOrmQueryBuilder.class'
 import { ObjectLiteral } from '../../types/objectliteral'
 import { QueryBuilder } from '../../types/queryBuilder'
+import { TypeOrmOptionsTranslator } from '../../core/typeOrmTranslator'
+import { FindOptions } from '../../types/findOptions'
 
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>>
@@ -31,18 +33,27 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     )
   }
 
-  async find(options?: FindManyOptions<TEntity>): Promise<TEntity[]> {
-    return await this.typeormRepo.find(options)
+  async find(options?: FindOptions): Promise<TEntity[]> {
+    const typeormFindOptions =
+      TypeOrmOptionsTranslator.translateToFindMany<TEntity>(options || {})
+
+    return await this.typeormRepo.find(typeormFindOptions)
   }
 
-  async findOne(options: FindOneOptions<TEntity>): Promise<TEntity | null> {
-    return await this.typeormRepo.findOne(options)
+  async findOne(options: FindOptions): Promise<TEntity | null> {
+    const typeormFindOptions =
+      TypeOrmOptionsTranslator.translateToFindOne<TEntity>(options || {})
+
+    return await this.typeormRepo.findOne(typeormFindOptions)
   }
 
   async findOneBy(
     where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[]
   ): Promise<TEntity | null> {
-    return await this.typeormRepo.findOneBy(where)
+    const typeormFindOptions =
+      TypeOrmOptionsTranslator.translateToFindOptionsWhere<TEntity>({ where })
+
+    return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
   create(entityLike: DeepPartial<TEntity>): TEntity
