@@ -1,4 +1,3 @@
-import { IsNull } from 'typeorm'
 import { BaseController } from '../core/base.controller'
 import { FavoriteService } from '../services/favorite.service'
 import catchAsync from '../utils/catchAsync'
@@ -11,6 +10,7 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
 import { IFavorite } from '../types/entities/favorite.interface'
+import { Op } from '../core/Operators'
 
 export class FavoriteController extends BaseController<
   IFavorite,
@@ -24,8 +24,9 @@ export class FavoriteController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const newFavorite = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
+      chapterId:
+        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
     }
 
     const item = await this.service.createOne(newFavorite)
@@ -37,8 +38,9 @@ export class FavoriteController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const favoriteWhere = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
+      chapterId:
+        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
     }
 
     const bookmark = await this.service.findOneBy(favoriteWhere)
@@ -81,8 +83,9 @@ export class FavoriteController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const favorite = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
+      chapterId:
+        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
     }
 
     const item = await this.service.deleteBy(favorite)

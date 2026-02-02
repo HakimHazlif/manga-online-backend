@@ -10,12 +10,12 @@ import {
   OkResponseWithMetadata
 } from '../utils/successfulResponse.class'
 import { CommentImageService } from '../services/commentImage.service'
-import { Not } from 'typeorm'
 import RequestHttp from '../types/request'
 import { Response } from 'express'
 import { CommentableTypes, CommentStatus } from '../types/comment.enum'
 import { IComment } from '../types/entities/comment.interface'
 import { RepositoryConfig } from '../types/base.repository'
+import { Op } from '../core/Operators'
 
 export class CommentController extends BaseController<
   IComment,
@@ -86,11 +86,11 @@ export class CommentController extends BaseController<
         {
           id: Number(commentId),
           userId: user.id,
-          status: Not(CommentStatus.deleted)
+          status: Op.not(CommentStatus.deleted)
         },
         {
           id: Number(commentId),
-          userId: Not(user.id),
+          userId: Op.not(user.id),
           status: CommentStatus.active
         }
       ]
@@ -141,7 +141,7 @@ export class CommentController extends BaseController<
       {
         id: commentId,
         userId,
-        status: Not(CommentStatus.deleted)
+        status: Op.not(CommentStatus.deleted)
       },
       req.body,
       'images',
