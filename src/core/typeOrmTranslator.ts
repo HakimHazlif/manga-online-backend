@@ -1,4 +1,9 @@
-import { FindManyOptions, FindOneOptions, FindOptionsWhere } from 'typeorm'
+import {
+  DeepPartial,
+  FindManyOptions,
+  FindOneOptions,
+  FindOptionsWhere
+} from 'typeorm'
 import {
   FindOptions,
   RelationConfig,
@@ -57,9 +62,23 @@ export class TypeOrmOptionsTranslator {
   }
 
   static translateToFindOptionsWhere<T>(
-    options: FindOptions
+    options: WhereCondition | WhereCondition[]
   ): FindOptionsWhere<T> {
-    return this.translateWhere(options.where) as any
+    return this.translateWhere(options) as any
+  }
+
+  static translateForDeepPartial<T>(
+    data: Partial<T> | Partial<T>[]
+  ): DeepPartial<T> | DeepPartial<T>[] {
+    if (Array.isArray(data)) {
+      return data.map((item) => this.translateSingleEntity(item))
+    }
+
+    return this.translateSingleEntity(data)
+  }
+
+  private static translateSingleEntity<T>(data: Partial<T>): DeepPartial<T> {
+    return this.operatorConverter.convertDeepPartial(data)
   }
 
   private static translateWhere(where: WhereCondition | WhereCondition[]): any {

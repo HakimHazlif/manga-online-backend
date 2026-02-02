@@ -51,37 +51,37 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[]
   ): Promise<TEntity | null> {
     const typeormFindOptions =
-      TypeOrmOptionsTranslator.translateToFindOptionsWhere<TEntity>({ where })
+      TypeOrmOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
 
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  create(entityLike: DeepPartial<TEntity>): TEntity
-  create(entityLike: DeepPartial<TEntity>[]): TEntity[]
+  create(entityLike: Partial<TEntity>): TEntity
+  create(entityLike: Partial<TEntity>[]): TEntity[]
 
-  create(
-    entityOrArray: DeepPartial<TEntity> | DeepPartial<TEntity>[]
-  ): TEntity | TEntity[] {
-    if (Array.isArray(entityOrArray)) {
-      return this.typeormRepo.create(entityOrArray)
+  create(data: Partial<TEntity> | Partial<TEntity>[]): TEntity | TEntity[] {
+    const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
+      TypeOrmOptionsTranslator.translateForDeepPartial(data)
+
+    if (Array.isArray(translatedData)) {
+      return this.typeormRepo.create(translatedData)
     }
-    return this.typeormRepo.create(entityOrArray)
+    return this.typeormRepo.create(translatedData)
   }
 
-  save(entity: TEntity | DeepPartial<TEntity>): Promise<TEntity>
-  save(entity: TEntity[] | DeepPartial<TEntity>[]): Promise<TEntity[]>
+  save(entity: TEntity | Partial<TEntity>): Promise<TEntity>
+  save(entity: TEntity[] | Partial<TEntity>[]): Promise<TEntity[]>
 
   async save(
-    entityOrArray:
-      | TEntity
-      | TEntity[]
-      | DeepPartial<TEntity>
-      | DeepPartial<TEntity>[]
+    data: TEntity | TEntity[] | Partial<TEntity> | Partial<TEntity>[]
   ): Promise<TEntity | TEntity[]> {
-    if (Array.isArray(entityOrArray)) {
-      return await this.typeormRepo.save(entityOrArray)
+    const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
+      TypeOrmOptionsTranslator.translateForDeepPartial(data)
+
+    if (Array.isArray(translatedData)) {
+      return await this.typeormRepo.save(translatedData)
     }
-    return await this.typeormRepo.save(entityOrArray)
+    return await this.typeormRepo.save(translatedData)
   }
 
   async delete(

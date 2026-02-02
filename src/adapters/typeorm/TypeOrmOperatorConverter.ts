@@ -96,4 +96,30 @@ export class TypeOrmOperatorConverter implements IOperatorConverter {
 
     return obj
   }
+
+  convertDeepPartial<T>(data: any): any {
+    if (data === null || data === undefined) {
+      return data
+    }
+
+    if (Array.isArray(data)) {
+      return data.map((item) => this.convertDeepPartial(item))
+    }
+
+    if (typeof data !== 'object') {
+      return data
+    }
+
+    if (this.hasOperators(data)) {
+      return this.convertObject(data)
+    }
+
+    const result: any = {}
+
+    for (const [key, value] of Object.entries(data)) {
+      result[key] = this.convertDeepPartial(value)
+    }
+
+    return result
+  }
 }
