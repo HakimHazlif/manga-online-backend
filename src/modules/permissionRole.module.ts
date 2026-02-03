@@ -4,7 +4,7 @@ import { PermissionRoleService } from '../services/permissionRole.service'
 
 const { service: permissionRoleService, controller: permissionRoleController } =
   ormConfiguration.createModule(
-    'Author',
+    'PermissionRole',
     PermissionRoleService,
     PermissionRoleController
   )

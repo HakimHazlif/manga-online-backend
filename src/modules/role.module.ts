@@ -3,6 +3,6 @@ import { RolesController } from '../controllers/role.controller'
 import { RolesService } from '../services/role.service'
 
 const { service: roleService, controller: roleController } =
-  ormConfiguration.createModule('Author', RolesService, RolesController)
+  ormConfiguration.createModule('Role', RolesService, RolesController)
 
 export { roleService, roleController }

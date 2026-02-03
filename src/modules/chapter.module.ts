@@ -4,7 +4,7 @@ import { ChapterService } from '../services/chapter.service'
 import { mangaService } from './manga.module'
 
 const { service: chapterService, controller: chapterController } =
-  ormConfiguration.createModule('Author', ChapterService, ChapterController, {
+  ormConfiguration.createModule('Chapter', ChapterService, ChapterController, {
     injectIntoController: [mangaService]
   })
 

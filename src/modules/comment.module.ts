@@ -9,7 +9,7 @@ const commentImageService = ormConfiguration.createService(
 )
 
 const { service: commentService, controller: commentController } =
-  ormConfiguration.createModule('Author', CommentService, CommentController, {
+  ormConfiguration.createModule('Comment', CommentService, CommentController, {
     injectIntoController: [commentImageService]
   })
 
