@@ -59,17 +59,4 @@ export class MangaController extends BaseController<
 
     new OkResponse(res, similarMangas).send()
   })
-
-  getMangaBySlug = catchAsync(async (req, res, next) => {
-    const { slug } = req.params
-
-    const manga = await this.service.findOneMangaByIdOrSlug({ slug })
-
-    if (!manga)
-      return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ ${slug}`, 404)
-      )
-
-    new OkResponse(res, manga).send()
-  })
 }
