@@ -8,7 +8,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
-import { IPermission } from '../types/entities/permission.interface'
+import { IPermission } from '../features/permission/permission.interface'
 
 @Index('permissions_name_unique', ['name'], { unique: true })
 @Entity('permissions', { schema: 'manga_online' })

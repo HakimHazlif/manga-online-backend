@@ -7,7 +7,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
-import { IComictype } from '../types/entities/comictype.interface'
+import { IComictype } from '../features/comictype/comictype.interface'
 
 @Entity('comictype', { schema: 'manga_online' })
 export class Comictype implements IComictype {

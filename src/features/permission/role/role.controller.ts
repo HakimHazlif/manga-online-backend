@@ -1,0 +1,31 @@
+import { RolesService } from './role.service'
+import AppError from '../../../utils/appError.class'
+import catchAsync from '../../../utils/catchAsync'
+import { BaseController } from '../../../core/base.controller'
+import { IRole } from './role.interface'
+
+export class RolesController extends BaseController<IRole, RolesService> {
+  constructor(rolesService: RolesService) {
+    super(rolesService)
+  }
+
+  validRoleParam = catchAsync(async (req, res, next) => {
+    const { role } = req.params
+
+    const [rolesRows] = await this.service.findAll()
+
+    const roles = rolesRows.map((row) => row.slug)
+    if (!roles.includes(role))
+      return next(
+        new AppError(
+          `الدور يجب أن يكون واحدا من القيم (${roles.join(', ')})`,
+          400
+        )
+      )
+
+    const roleId = rolesRows.find((row) => row.slug === role)?.id ?? 4
+
+    res.locals.roleId = roleId
+    next()
+  })
+}

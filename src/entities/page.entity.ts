@@ -9,7 +9,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Chapter } from './chapter.entity'
-import { IPage } from '../types/entities/page.interface'
+import { IPage } from '../features/chapter/page/page.interface'
 
 // @Index('fk_page_chapter', ['chapterId'], {})
 @Entity('page', { schema: 'manga_online' })

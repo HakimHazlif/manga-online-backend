@@ -9,7 +9,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
-import { IAuthor } from '../types/entities/author.interface'
+import { IAuthor } from '../features/author/author.interface'
 
 @Entity('author', { schema: 'manga_online' })
 export class Author implements IAuthor {

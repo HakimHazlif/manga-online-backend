@@ -14,7 +14,7 @@ import { Page } from './page.entity'
 import { User } from './users.entity'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
-import { IChapter } from '../types/entities/chapter.interface'
+import { IChapter } from '../features/chapter/chapter.interface'
 
 // @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })

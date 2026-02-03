@@ -9,7 +9,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Manga } from './manga.entity'
-import { ICategory } from '../types/entities/category.interface'
+import { ICategory } from '../features/category/category.interface'
 
 @Unique(['name'])
 @Unique(['slug'])

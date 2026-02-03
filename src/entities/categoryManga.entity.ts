@@ -9,7 +9,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { Category } from './category.entity'
-import { ICategoryManga } from '../types/entities/categoryManga.interface'
+import { ICategoryManga } from '../features/category/categoryManga.interface'
 
 // @Unique(['manga_id', 'category_id'])
 @Index('unique_manga_category', ['mangaId', 'categoryId'], {

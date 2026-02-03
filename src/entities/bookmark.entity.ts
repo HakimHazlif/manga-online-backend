@@ -13,7 +13,7 @@ import { BookmarkStatus } from '../types/bookmark.type'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 import { Chapter } from './chapter.entity'
-import { IBookmark } from '../types/entities/bookmark.interface'
+import { IBookmark } from '../features/bookmark/bookmark.interface'
 
 @Entity({ name: 'bookmarks' })
 @Index('user_manga_unique', ['userId', 'mangaId'], {

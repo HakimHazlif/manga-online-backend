@@ -3,7 +3,7 @@ import { sqlOperators } from './constants'
 import { FilterQuery } from '../types/filterQuery'
 
 export class Filter {
-  private readonly operatorsMap = new Map(Object.entries(sqlOperators))
+  private readonly operatorParamsMap = new Map(Object.entries(sqlOperators))
   obj: { where: string; value: FilterQuery }[] = []
 
   private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
@@ -26,7 +26,9 @@ export class Filter {
 
       const realKey = match ? match[1] : key
       const n = match ? match[2] : ''
-      const op: string = match ? (this.operatorsMap.get(match[2]) ?? '=') : '='
+      const op: string = match
+        ? (this.operatorParamsMap.get(match[2]) ?? '=')
+        : '='
 
       if (op === 'IN') {
         const clause = new InClause(

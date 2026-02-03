@@ -20,7 +20,7 @@ import { Rating } from './rating.entity'
 import { Author } from './author.entity'
 import { Bookmark } from './bookmark.entity'
 import { Favorite } from './favorite.entity'
-import { IManga } from '../types/entities/manga.interface'
+import { IManga } from '../features/manga/manga.interface'
 
 @Index('unique_slug', ['slug'], { unique: true })
 @Index('indx_name', ['name'], {})

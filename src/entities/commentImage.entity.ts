@@ -8,7 +8,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { Comment } from './comment.entity'
-import { ICommentImage } from '../types/entities/commentImage.interface'
+import { ICommentImage } from '../features/comment/commentImage.interface'
 
 @Entity('comment_images')
 export class CommentImage implements ICommentImage {

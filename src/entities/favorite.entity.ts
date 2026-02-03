@@ -12,7 +12,7 @@ import {
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
 import { Chapter } from './chapter.entity'
-import { IFavorite } from '../types/entities/favorite.interface'
+import { IFavorite } from '../features/favorite/favorite.interface'
 
 @Entity({ name: 'favorites' })
 @Index('user_manga_favorite_unique', ['userId', 'mangaId'], {

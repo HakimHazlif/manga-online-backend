@@ -8,7 +8,7 @@ import {
   Unique
 } from 'typeorm'
 import { Role } from './role.entity'
-import { IPermissionRole } from '../types/entities/permissionRole.interface'
+import { IPermissionRole } from '../features/permission/permissionRole/permissionRole.interface'
 import { Permission } from './permissions.entity'
 
 @Unique(['permissionId', 'roleId'])

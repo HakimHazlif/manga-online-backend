@@ -9,7 +9,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
-import { IPost } from '../types/entities/post.interface'
+import { IPost } from '../features/post/post.interface'
 
 @Entity('posts', { schema: 'manga_online' })
 export class Post implements IPost {

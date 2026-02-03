@@ -12,7 +12,7 @@ import {
 } from 'typeorm'
 import { Manga } from './manga.entity'
 import { User } from './users.entity'
-import { IRating } from '../types/entities/rating.interface'
+import { IRating } from '../features/rating/rating.interface'
 
 @Entity('ratings')
 @Check(`score >= 0.5 AND score <= 5`)

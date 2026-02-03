@@ -8,7 +8,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
-import { IRole } from '../types/entities/role.interface'
+import { IRole } from '../features/permission/role/role.interface'
 
 @Index('roles_name_unique', ['name'], { unique: true })
 @Index('roles_slug_unique', ['slug'], { unique: true })

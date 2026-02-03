@@ -13,7 +13,7 @@ import {
   setUserFilter
 } from '../middlewares/query.middleware'
 import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
-import { permissionController } from '../modules/permission.module'
+import { permissionController } from '../features/permission/permission.module'
 
 const router = express.Router()
 
