@@ -13,7 +13,7 @@ import { IRole } from '../types/entities/role.interface'
 @Index('roles_name_unique', ['name'], { unique: true })
 @Index('roles_slug_unique', ['slug'], { unique: true })
 @Entity('roles', { schema: 'manga_online' })
-export class Roles implements IRole {
+export class Role implements IRole {
   @PrimaryGeneratedColumn('increment', {
     type: 'int',
     name: 'id',

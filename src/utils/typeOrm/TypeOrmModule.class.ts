@@ -6,7 +6,7 @@ import { Chapter } from '../../entities/chapter.entity'
 import { Page } from '../../entities/page.entity'
 import { Category } from '../../entities/category.entity'
 import { Permission } from '../../entities/permissions.entity'
-import { Roles } from '../../entities/roles.entity'
+import { Role } from '../../entities/role.entity'
 import { PermissionRole } from '../../entities/permissionRole.entity'
 import { Comictype } from '../../entities/comictype.entity'
 import { Comment } from '../../entities/comment.entity'
@@ -34,7 +34,7 @@ export class TypeOrmModule implements OrmModule {
       Page: this.createRepository(Page),
       Category: this.createRepository(Category),
       Permission: this.createRepository(Permission),
-      Roles: this.createRepository(Roles),
+      Role: this.createRepository(Role),
       PermissionRole: this.createRepository(PermissionRole),
       Comictype: this.createRepository(Comictype),
       Comment: this.createRepository(Comment),

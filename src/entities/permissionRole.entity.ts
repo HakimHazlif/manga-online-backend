@@ -7,7 +7,7 @@ import {
   PrimaryGeneratedColumn,
   Unique
 } from 'typeorm'
-import { Roles } from './roles.entity'
+import { Role } from './role.entity'
 import { IPermissionRole } from '../types/entities/permissionRole.interface'
 import { Permission } from './permissions.entity'
 
@@ -40,7 +40,7 @@ export class PermissionRole implements IPermissionRole {
   ])
   permission: Permission
 
-  @ManyToOne(() => Roles, (roles) => roles.permissionRoles, {
+  @ManyToOne(() => Role, (role) => role.permissionRoles, {
     onDelete: 'CASCADE',
     onUpdate: 'NO ACTION'
   })
@@ -51,5 +51,5 @@ export class PermissionRole implements IPermissionRole {
       foreignKeyConstraintName: 'fk_role_permission_role'
     }
   ])
-  role: Roles
+  role: Role
 }
