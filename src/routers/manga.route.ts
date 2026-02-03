@@ -54,11 +54,17 @@ router.get(
   ratingController.findOwnRatings
 )
 
-router.get('/id/:id', validRequiredParams(), mangaController.findOneById)
+router.get(
+  '/id/:id',
+  validRequiredParams(),
+  mangaController.includeRelations('categories', 'status'),
+  mangaController.findOneById
+)
 router.get(
   '/slug/:slug',
   validRequiredParams([{ param: 'slug', isNumric: false }]),
-  mangaController.getMangaBySlug
+  mangaController.includeRelations('categories', 'status'),
+  mangaController.findOneBySlug
 )
 
 router

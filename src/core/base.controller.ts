@@ -45,7 +45,9 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const result = await this.service.findOneById(Number(id), this.joinedTable)
+    const relations = req.relations || []
+
+    const result = await this.service.findOneById(Number(id), ...relations)
 
     if (!result)
       return next(
@@ -58,7 +60,9 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const result = await this.service.findOneBySlug(slug, this.joinedTable)
+    const relations = req.relations || []
+
+    const result = await this.service.findOneBySlug(slug, ...relations)
 
     if (!result)
       return next(
@@ -93,4 +97,11 @@ export abstract class BaseController<
 
     res.sendStatus(204)
   })
+
+  includeRelations = (...relations: string[]) =>
+    catchAsync(async (req, res, next) => {
+      req.relations = relations
+
+      next()
+    })
 }
