@@ -9,6 +9,6 @@ export class CategoryController extends BaseController<
   FindCategoryParams
 > {
   constructor(categoryService: CategoryService) {
-    super(categoryService, 'manga')
+    super(categoryService)
   }
 }

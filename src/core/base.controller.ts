@@ -15,10 +15,7 @@ export abstract class BaseController<
   TService extends AllService<TEntity>,
   TFilterParams extends BaseFilterParams = BaseFilterParams
 > {
-  constructor(
-    protected readonly service: TService,
-    private readonly joinedTable: string = ''
-  ) {}
+  constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
     const filters: TFilterParams = res.locals.filterQueries

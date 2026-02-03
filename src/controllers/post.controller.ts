@@ -9,6 +9,6 @@ export class PostController extends BaseController<
   FindPostParams
 > {
   constructor(PostService: PostService) {
-    super(PostService, 'user')
+    super(PostService)
   }
 }

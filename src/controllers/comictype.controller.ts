@@ -11,7 +11,7 @@ export class ComictypeController extends BaseController<
   ComictypeService
 > {
   constructor(comictypeService: ComictypeService) {
-    super(comictypeService, 'manga')
+    super(comictypeService)
   }
 
   findComictypeAndManga = catchAsync(async (req, res, next) => {

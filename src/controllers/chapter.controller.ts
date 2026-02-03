@@ -21,7 +21,7 @@ export class ChapterController extends BaseController<
     chapterService: ChapterService,
     private mangaService: MangaService
   ) {
-    super(chapterService, 'pages')
+    super(chapterService)
   }
 
   getMangaByItsSlug = catchAsync(async (req, res, next) => {

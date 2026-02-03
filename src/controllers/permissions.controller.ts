@@ -10,7 +10,7 @@ export class PermissionController extends BaseController<
   PermissionsService
 > {
   constructor(permissionsService: PermissionsService) {
-    super(permissionsService, 'permissionRoles')
+    super(permissionsService)
   }
 
   findPermissionsByRole = catchAsync(async (req, res, next) => {
