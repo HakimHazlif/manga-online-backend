@@ -25,7 +25,12 @@ router
     categoryController.creat
   )
 
-router.get('/:id/manga', validRequiredParams(), categoryController.findOneById)
+router.get(
+  '/:id/manga',
+  validRequiredParams(),
+  categoryController.includeRelations('manga'),
+  categoryController.findOneById
+)
 
 router.use(authController.authProtect)
 router

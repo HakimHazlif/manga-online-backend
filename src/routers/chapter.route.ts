@@ -70,7 +70,11 @@ router.get(
 
 router
   .route('/:id')
-  .get(validRequiredParams(), chapterController.findOneById)
+  .get(
+    validRequiredParams(),
+    chapterController.includeRelations('pages'),
+    chapterController.findOneById
+  )
   .patch(
     authController.authProtect,
     permissionController.restrictTo('edit_chapter'),

@@ -15,7 +15,12 @@ import { permissionController } from '../modules/permission.module'
 const router = express.Router()
 
 router.get('/', setFilter, setPaginationSortation, postController.findAll)
-router.get('/:id', validRequiredParams(), postController.findOneById)
+router.get(
+  '/:id',
+  validRequiredParams(),
+  postController.includeRelations('user'),
+  postController.findOneById
+)
 router.post(
   '/',
   authController.authProtect,
