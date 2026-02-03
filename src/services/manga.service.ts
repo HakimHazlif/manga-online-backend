@@ -178,31 +178,4 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
 
     return await this.mergeMangaStats(mangas)
   }
-
-  async findOneMangaByIdOrSlug({
-    id,
-    slug
-  }: {
-    id?: number
-    slug?: string
-  }): Promise<(IManga & MangaStatics) | null> {
-    const query = this.repository
-      .createQueryBuilder('manga')
-      .leftJoinAndSelect('manga.categories', 'categories')
-      .leftJoinAndSelect('manga.status', 'status')
-
-    if (id) {
-      query.where('manga.id = :id', { id })
-    } else if (slug) {
-      query.where('manga.slug = :slug', { slug })
-    } else {
-      return null
-    }
-
-    const manga = await query.getOne()
-    if (!manga) return null
-
-    const [enriched] = await this.mergeMangaStats([manga])
-    return enriched
-  }
 }

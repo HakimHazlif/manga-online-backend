@@ -64,9 +64,7 @@ export class ChapterController extends BaseController<
   getChapterBySlugAndMangaIdWithPages = catchAsync(async (req, res, next) => {
     const { slug, mangaSlug } = req.params
 
-    const manga = await this.mangaService.findOneMangaByIdOrSlug({
-      slug: mangaSlug
-    })
+    const manga = await this.mangaService.findOneBySlug(mangaSlug)
 
     if (!manga)
       return next(
