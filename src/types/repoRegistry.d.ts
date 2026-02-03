@@ -5,7 +5,7 @@ export interface RepoRegistry {
   Page: IBaseRepository<any, RepositoryConfig>
   Category: IBaseRepository<any, RepositoryConfig>
   Permission: IBaseRepository<any, RepositoryConfig>
-  Roles: IBaseRepository<any, RepositoryConfig>
+  Role: IBaseRepository<any, RepositoryConfig>
   PermissionRole: IBaseRepository<any, RepositoryConfig>
   Comictype: IBaseRepository<any, RepositoryConfig>
   Comment: IBaseRepository<any, RepositoryConfig>

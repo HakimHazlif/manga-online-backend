@@ -50,10 +50,7 @@ export abstract class BaseService<
   }
 
   async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
-    let options = this.refactorWhereOptions(
-      { id } as RepositoryConfig['whereOptions'],
-      joinedTables
-    )
+    let options = this.refactorWhereOptions({ id }, joinedTables)
 
     return await this.findOneOrFail(options)
   }
@@ -205,13 +202,15 @@ export abstract class BaseService<
     const whereOptions = FindOptionsBuilder.create()
       .where(where)
       .relations(
-        joinedTables.reduce(
-          (map, table) => ({
-            ...map,
-            [table]: true
-          }),
-          {}
-        )
+        joinedTables.reduce((map, table) => {
+          if (table)
+            return {
+              ...map,
+              [table]: true
+            }
+
+          return map
+        }, {})
       )
 
     if (joinedTables.includes('user')) {
@@ -232,6 +231,7 @@ export abstract class BaseService<
       //   users: this.selectedUserProperties
       // } as RepositoryConfig['findOptionsSelect']
     }
+
 
     return whereOptions.build()
   }

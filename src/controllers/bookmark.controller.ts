@@ -12,7 +12,6 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import AppError from '../utils/appError.class'
 import { IBookmark } from '../types/entities/bookmark.interface'
-import { Op } from '../core/Operators'
 
 export class BookmarkController extends BaseController<
   IBookmark,
@@ -26,9 +25,8 @@ export class BookmarkController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const newBookmark = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
-      chapterId:
-        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull(),
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null,
       status: (req.body?.status as BookmarkStatus) || BookmarkStatus.OnHold
     }
 
@@ -41,9 +39,8 @@ export class BookmarkController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const bookmarkWere = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
-      chapterId:
-        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     const bookmark = await this.service.findOneBy(bookmarkWere)
@@ -89,9 +86,8 @@ export class BookmarkController extends BaseController<
 
     const bookmarkProps = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
-      chapterId:
-        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     const bookmark = await this.service.findOneBy(bookmarkProps)
@@ -107,9 +103,8 @@ export class BookmarkController extends BaseController<
     const currentPath = req.baseUrl.split('/')[3]
     const bookmark = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
-      chapterId:
-        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     await this.service.deleteBy(bookmark)

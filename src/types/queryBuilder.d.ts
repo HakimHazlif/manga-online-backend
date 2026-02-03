@@ -1,9 +1,15 @@
 export interface QueryBuilder<TEntity> {
-  select: (selection: string | string[], selectionAliasName?: string) => this
+  select: (
+    selection: string | string[],
+    selectionAliasName?: string
+  ) => QueryBuilder<TEntity>
 
-  addSelect(selection: string, selectionAliasName?: string): this
+  addSelect(
+    selection: string,
+    selectionAliasName?: string
+  ): QueryBuilder<TEntity>
 
-  addSelect(selection: string[]): this
+  addSelect(selection: string[]): QueryBuilder<TEntity>
 
   where: (
     where:
@@ -12,9 +18,9 @@ export interface QueryBuilder<TEntity> {
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ) => this
+  ) => QueryBuilder<TEntity>
 
-  whereInIds: (ids: any[] | any) => this
+  whereInIds: (ids: any[] | any) => QueryBuilder<TEntity>
 
   andWhere: (
     where:
@@ -23,38 +29,38 @@ export interface QueryBuilder<TEntity> {
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ) => this
+  ) => QueryBuilder<TEntity>
 
   innerJoin: (
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => this
+  ) => QueryBuilder<TEntity>
 
   leftJoin: (
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => this
+  ) => QueryBuilder<TEntity>
 
   leftJoinAndSelect: (
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => this
+  ) => QueryBuilder<TEntity>
 
-  groupBy: (groupBy: string) => this
+  groupBy: (groupBy: string) => QueryBuilder<TEntity>
 
-  orderBy: (sort: string, order?: 'ASC' | 'DESC') => this
+  orderBy: (sort: string, order?: 'ASC' | 'DESC') => QueryBuilder<TEntity>
 
-  skip: (skip?: number) => this
+  skip: (skip?: number) => QueryBuilder<TEntity>
 
-  limit: (limit?: number) => this
+  limit: (limit?: number) => QueryBuilder<TEntity>
 
-  take: (take?: number) => this
+  take: (take?: number) => QueryBuilder<TEntity>
 
   getManyAndCount: () => Promise<[TEntity[], number]>
 

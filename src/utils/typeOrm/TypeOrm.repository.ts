@@ -2,8 +2,6 @@ import {
   DeepPartial,
   DeleteResult,
   EntityTarget,
-  FindManyOptions,
-  FindOneOptions,
   FindOptionsWhere,
   ObjectId,
   Repository,

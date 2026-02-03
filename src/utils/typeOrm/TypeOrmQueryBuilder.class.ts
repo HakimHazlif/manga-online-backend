@@ -7,7 +7,10 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
 {
   constructor(private queryBuilder: SelectQueryBuilder<TEntity>) {}
 
-  select(selection: string | string[], selectionAliasName?: string): this {
+  select(
+    selection: string | string[],
+    selectionAliasName?: string
+  ): QueryBuilder<TEntity> {
     if (Array.isArray(selection)) {
       this.queryBuilder.select(selection)
       return this
@@ -17,9 +20,15 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
     return this
   }
 
-  addSelect(selection: string, selectionAliasName?: string): this
-  addSelect(selection: string[]): this
-  addSelect(selection: string | string[], selectionAliasName?: string): this {
+  addSelect(
+    selection: string,
+    selectionAliasName?: string
+  ): QueryBuilder<TEntity>
+  addSelect(selection: string[]): QueryBuilder<TEntity>
+  addSelect(
+    selection: string | string[],
+    selectionAliasName?: string
+  ): QueryBuilder<TEntity> {
     if (Array.isArray(selection)) {
       this.queryBuilder.addSelect(selection)
       return this
@@ -36,7 +45,7 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ): this {
+  ): QueryBuilder<TEntity> {
     this.queryBuilder.where(where, parameters)
     return this
   }
@@ -48,12 +57,12 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ): this {
+  ): QueryBuilder<TEntity> {
     this.queryBuilder.andWhere(where, parameters)
     return this
   }
 
-  whereInIds(ids: any[] | any): this {
+  whereInIds(ids: any[] | any): QueryBuilder<TEntity> {
     this.queryBuilder.whereInIds(ids)
     return this
   }
@@ -63,7 +72,7 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ): this {
+  ): QueryBuilder<TEntity> {
     this.queryBuilder.innerJoin(property, alias, condition, parameters)
     return this
   }
@@ -73,22 +82,22 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ): this {
+  ): QueryBuilder<TEntity> {
     this.queryBuilder.leftJoin(property, alias, condition, parameters)
     return this
   }
 
-  leftJoinAndSelect(property: string, alias: string): this {
+  leftJoinAndSelect(property: string, alias: string): QueryBuilder<TEntity> {
     this.queryBuilder.leftJoinAndSelect(property, alias)
     return this
   }
 
-  groupBy(groupBy: string): this {
+  groupBy(groupBy: string): QueryBuilder<TEntity> {
     this.queryBuilder.groupBy(groupBy)
     return this
   }
 
-  orderBy(sort: string, order?: 'ASC' | 'DESC'): this {
+  orderBy(sort: string, order?: 'ASC' | 'DESC'): QueryBuilder<TEntity> {
     if (order) {
       this.queryBuilder.orderBy(sort, order)
       return this
@@ -98,17 +107,17 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
     return this
   }
 
-  skip(skip?: number): this {
+  skip(skip?: number): QueryBuilder<TEntity> {
     this.queryBuilder.skip(skip)
     return this
   }
 
-  limit(limit?: number): this {
+  limit(limit?: number): QueryBuilder<TEntity> {
     this.queryBuilder.limit(limit)
     return this
   }
 
-  take(take?: number): this {
+  take(take?: number): QueryBuilder<TEntity> {
     this.queryBuilder.take(take)
     return this
   }
