@@ -1,8 +1,8 @@
 import { OrmModule } from '../types/OrmModule'
 import { TypeOrmModule } from '../utils/typeOrm/TypeOrmModule.class'
 
-export class OrmModuleRefactor {
-  public getModule(type: 'TypeORM'): OrmModule {
+export class OrmModuleFactory {
+  static getModule(type: 'TypeORM'): OrmModule {
     switch (type) {
       case 'TypeORM':
         return new TypeOrmModule()

@@ -1,6 +1,6 @@
 import { DataSource } from 'typeorm'
 import 'dotenv/config'
-import { OrmModuleRefactor } from './ormModuleRefactor.class'
+import { OrmModuleFactory } from './ormModuleFactort'
 
 const AppDataSource = new DataSource({
   type: 'mysql',
@@ -14,6 +14,6 @@ const AppDataSource = new DataSource({
   entities: ['src/entities/*.ts']
 })
 
-const ormConfiguration = new OrmModuleRefactor().getModule('TypeORM')
+const ormConfiguration = OrmModuleFactory.getModule('TypeORM')
 
 export { AppDataSource, ormConfiguration }
