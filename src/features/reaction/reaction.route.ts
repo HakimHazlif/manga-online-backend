@@ -1,12 +1,10 @@
 import express from 'express'
 import { authController } from '../../config/instances'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../middlewares/request.middleware'
 import { ReactionDto } from './dto/reaction.dto'
 import { commentController } from '../comment/comment.module'
 import { reactionController } from './reaction.module'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()
 

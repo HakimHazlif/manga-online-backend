@@ -1,6 +1,6 @@
 import { Response } from 'express'
 import { configController } from '../config/instances'
-import { CustomResponse } from '../common/interfaces/customResponse'
+import { CustomResponse } from '../common/interfaces/CustomResponse'
 
 export class OkResponse implements CustomResponse {
   constructor(

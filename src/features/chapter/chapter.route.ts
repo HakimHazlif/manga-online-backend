@@ -1,15 +1,7 @@
 import express from 'express'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../middlewares/request.middleware'
 import commentRouter from '../../features/comment/comment.route'
 import bookmarkRouter from '../bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
-import {
-  setFilter,
-  setPaginationSortation
-} from '../../middlewares/query.middleware'
 import { authController } from '../../config/instances'
 import { CreateChapterDto } from './dto/create-chapter.dto'
 import { UpdateChapterDto } from './dto/update-chapter.dto'
@@ -17,12 +9,16 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'
 import { favoriteController } from '../favorite/favorite.module'
+import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { setFilter } from '../../middlewares/queries/setFilter.middleware'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationSortation, chapterController.findAll)
+  .get(setFilter, setPaginationAndSortation, chapterController.findAll)
   .post(
     authController.authProtect,
     validateBodyDto(CreateChapterDto),
@@ -34,14 +30,14 @@ router.get(
   '/bookmarks',
   authController.authProtect,
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   favoriteController.findOwnFavorites
 )
 
@@ -49,7 +45,7 @@ router.get(
   '/mangaSlug/:mangaSlug',
   validRequiredParams([{ param: 'mangaSlug', isNumric: false }]),
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   chapterController.getMangaByItsSlug,
   chapterController.getChaptersByMangaSlug
 )

@@ -1,19 +1,15 @@
 import express from 'express'
 import {
-  validateBodyDto,
-  validRequiredParams
-} from '../middlewares/request.middleware'
-import {
   authController,
   avatarUploader,
   userController
 } from '../config/instances'
-import {
-  setPaginationSortation,
-  setUserFilter
-} from '../middlewares/query.middleware'
 import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
 import { permissionController } from '../features/permission/permission.module'
+import { setPaginationAndSortation } from '../middlewares/queries/setPaginationAndSortation.middleware'
+import { setUserFilter } from '../middlewares/queries/setUserFilter.middleware'
+import { validRequiredParams } from '../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()
 
@@ -37,7 +33,7 @@ router.use(
 router.get(
   '/',
   setUserFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   userController.findAllUser
 )
 

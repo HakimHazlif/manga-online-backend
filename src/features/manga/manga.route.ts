@@ -1,12 +1,4 @@
 import express from 'express'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../middlewares/request.middleware'
-import {
-  setFilter,
-  setPaginationSortation
-} from '../../middlewares/query.middleware'
 import { authController } from '../../config/instances'
 import commentRouter from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
@@ -19,12 +11,16 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { ratingController } from '../rating/rating.module'
+import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { setFilter } from '../../middlewares/queries/setFilter.middleware'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationSortation, mangaController.findAll)
+  .get(setFilter, setPaginationAndSortation, mangaController.findAll)
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
@@ -36,21 +32,21 @@ router.get(
   '/bookmarks',
   authController.authProtect,
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   favoriteController.findOwnFavorites
 )
 router.get(
   '/ratings',
   authController.authProtect,
   setFilter,
-  setPaginationSortation,
+  setPaginationAndSortation,
   ratingController.findOwnRatings
 )
 

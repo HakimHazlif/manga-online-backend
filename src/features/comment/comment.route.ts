@@ -1,16 +1,14 @@
 import express from 'express'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../middlewares/request.middleware'
-import { setPaginationSortation } from '../../middlewares/query.middleware'
 import { authController, commentImageUploader } from '../../config/instances'
 import { commentController } from './comment.module'
 import { permissionController } from '../permission/permission.module'
 import { CreateCommentDto, CreateImagesDto } from './dto/create-comment.dto'
-import { restrictToUser } from '../../middlewares/protect.middleware'
 import { UpdateCommentDto } from './dto/update-comment.dto'
 import { DeleteCommentImagesDto } from './dto/delete-comment-images.dto'
+import { restrictToUser } from '../../middlewares/protect/restrictToUser.middleware'
+import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router({ mergeParams: true })
 
@@ -28,7 +26,7 @@ router
   .get(
     // read comments of a manga, chapter, and post
     validRequiredParams(),
-    setPaginationSortation,
+    setPaginationAndSortation,
     authController.getCurrentUser,
     commentController.getCommentsByEntityId
   )
@@ -50,7 +48,7 @@ router.route('/admin').get(
   validRequiredParams(),
   permissionController.restrictTo('view_all_comments'),
   restrictToUser,
-  setPaginationSortation,
+  setPaginationAndSortation,
   commentController.getCommentsByEntityId
 )
 
@@ -132,7 +130,7 @@ router.get(
     { param: 'id', isNumric: true },
     { param: 'commentId', isNumric: true }
   ]),
-  setPaginationSortation,
+  setPaginationAndSortation,
   authController.getCurrentUser,
   commentController.getCommentsByEntityId
 )
@@ -147,7 +145,7 @@ router.get(
   ]),
   permissionController.restrictTo('view_all_comments'),
   restrictToUser,
-  setPaginationSortation,
+  setPaginationAndSortation,
   commentController.getCommentsByEntityId
 )
 

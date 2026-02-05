@@ -16,6 +16,6 @@
     "experimentalDecorators": true,
     "strictPropertyInitialization": false
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "src/middlewares/queries"],
   "exclude": ["node_modules"]
 }

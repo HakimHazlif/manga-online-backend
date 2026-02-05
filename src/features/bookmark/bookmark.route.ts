@@ -1,11 +1,9 @@
 import express from 'express'
 import { bookmarkController } from './bookmark.module'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../middlewares/request.middleware'
-import { authController } from '../../config/instances'
 import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../../config/instances'
 
 const router = express.Router({ mergeParams: true })
 

@@ -1,13 +1,11 @@
 import express from 'express'
-import {
-  validateBodyDto,
-  validRequiredParams
-} from '../../../middlewares/request.middleware'
 import { authController } from '../../../config/instances'
 import { UpdatePageDto } from './dto/update-page.dto'
 import { CreateSinglePageDto } from './dto/create-page.dto'
 import { pageController } from './page.module'
 import { permissionController } from '../../permission/permission.module'
+import { validRequiredParams } from '../../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()
 

@@ -1,5 +1,5 @@
-import AppError from '../utils/appError.class'
-import catchAsync from '../utils/catchAsync'
+import AppError from '../../utils/appError.class'
+import catchAsync from '../../utils/catchAsync'
 
 export const restrictToUser = catchAsync(async (req, res, next) => {
   const roleId = Number(req?.user?.roleId) ?? 4
