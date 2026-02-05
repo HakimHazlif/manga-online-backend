@@ -1,22 +1,29 @@
 import { DataSourceOptions } from 'typeorm'
 
 export class TypeOrmDataSourceConfig {
-  // rename it to TypeOrmDataSourceConfig
-  static getProductionConfig(): DataSourceOptions {
+  private static baseConfig: DataSourceOptions = {
+    type: 'mysql',
+    host: process.env.MYSQL_HOST || 'localhost',
+    port: parseInt(process.env.MYSQL_PORT || '3306', 10),
+    username: process.env.MYSQL_USER,
+    password: process.env.MYSQL_PASSWORD,
+    database: process.env.MYSQL_DATABASE,
+    synchronize: true,
+    logging: false,
+    entities: ['src/entities/*.ts']
+  }
+
+  private static getProductionConfig(): DataSourceOptions {
+    return { ...this.baseConfig, synchronize: false }
+  }
+
+  private static getDevelopmentConfig(): DataSourceOptions {
     return {
-      type: 'mysql',
-      host: process.env.MYSQL_HOST || 'localhost',
-      port: parseInt(process.env.MYSQL_PORT || '3306', 10),
-      username: process.env.MYSQL_USER,
-      password: process.env.MYSQL_PASSWORD,
-      database: process.env.MYSQL_DATABASE,
-      synchronize: true,
-      logging: false,
-      entities: ['src/entities/*.ts']
+      ...this.baseConfig
     }
   }
 
-  static getTestConfig(): DataSourceOptions {
+  private static getTestConfig(): DataSourceOptions {
     return {
       type: 'mysql',
       host: process.env.MYSQL_HOST || 'localhost',
@@ -31,12 +38,14 @@ export class TypeOrmDataSourceConfig {
   }
 
   static getConfig(
-    environment: 'production' | 'test' | 'e2e'
+    environment: 'production' | 'development' | 'test' | 'e2e'
   ): DataSourceOptions {
     switch (environment) {
       case 'test':
       case 'e2e':
         return this.getTestConfig()
+      case 'development':
+        return this.getDevelopmentConfig()
       case 'production':
       default:
         return this.getProductionConfig()
