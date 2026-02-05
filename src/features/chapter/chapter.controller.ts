@@ -1,6 +1,6 @@
 import { ChapterService } from './chapter.service'
 import { BaseController } from '../../core/base.controller'
-import { FindChapterParams } from '../../dtos/chapter/find-chapter.params'
+import { FindChapterParams } from './dto/find-chapter.params'
 import catchAsync from '../../utils/catchAsync'
 import {
   OkResponse,

@@ -1,14 +1,16 @@
 import express from 'express'
-import { validateBodyDto, validRequiredParams } from '../../middlewares/request.middleware'
+import {
+  validateBodyDto,
+  validRequiredParams
+} from '../../middlewares/request.middleware'
 import { setPaginationSortation } from '../../middlewares/query.middleware'
 import { authController, commentImageUploader } from '../../config/instances'
 import { commentController } from './comment.module'
 import { permissionController } from '../permission/permission.module'
-import { CreateCommentDto, CreateImagesDto } from '../../dtos/comment/create-comment.dto'
+import { CreateCommentDto, CreateImagesDto } from './dto/create-comment.dto'
 import { restrictToUser } from '../../middlewares/protect.middleware'
-import { UpdateCommentDto } from '../../dtos/comment/update-comment.dto'
-import { DeleteCommentImagesDto } from '../../dtos/comment/delete-comment-images.dto'
-
+import { UpdateCommentDto } from './dto/update-comment.dto'
+import { DeleteCommentImagesDto } from './dto/delete-comment-images.dto'
 
 const router = express.Router({ mergeParams: true })
 

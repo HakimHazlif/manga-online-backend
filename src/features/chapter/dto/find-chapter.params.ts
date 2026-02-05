@@ -1,5 +1,5 @@
 import { IsOptional, IsString } from 'class-validator'
-import { BaseFilterParams } from '../../common/filter.params'
+import { BaseFilterParams } from '../../../common/filter.params'
 
 export class FindChapterParams implements Partial<BaseFilterParams> {
   @IsOptional()

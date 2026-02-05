@@ -3,7 +3,7 @@ import { BaseController } from '../../core/base.controller'
 import { AuthorService } from './author.service'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { FindAuthorParams } from '../../dtos/author/find-author.params'
+import { FindAuthorParams } from './dto/find-author.params'
 import {
   OkResponse,
   OkResponseWithMetadata

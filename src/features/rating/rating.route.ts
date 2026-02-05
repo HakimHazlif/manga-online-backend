@@ -3,7 +3,7 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../../middlewares/request.middleware'
-import { RatingBodyDto } from '../../dtos/rating/rating-body.dto'
+import { RatingBodyDto } from './dto/rating-body.dto'
 import { authController } from '../../config/instances'
 import { getGuestIpAddress } from '../../middlewares/query.middleware'
 import { ratingController } from './rating.module'

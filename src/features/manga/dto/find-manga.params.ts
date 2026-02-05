@@ -1,5 +1,5 @@
 import { IsBoolean, IsOptional, IsString, MinLength } from 'class-validator'
-import { BaseFilterParams } from '../../common/filter.params'
+import { BaseFilterParams } from '../../../common/filter.params'
 
 export class FindMangaParams implements Partial<BaseFilterParams> {
   @IsOptional()

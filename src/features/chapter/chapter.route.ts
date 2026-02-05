@@ -11,8 +11,8 @@ import {
   setPaginationSortation
 } from '../../middlewares/query.middleware'
 import { authController } from '../../config/instances'
-import { CreateChapterDto } from '../../dtos/chapter/create-chapter.dto'
-import { UpdateChapterDto } from '../../dtos/chapter/update-chapter.dto'
+import { CreateChapterDto } from './dto/create-chapter.dto'
+import { UpdateChapterDto } from './dto/update-chapter.dto'
 import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'

@@ -4,7 +4,7 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../../middlewares/request.middleware'
-import { ReactionDto } from '../../dtos/reaction/reaction.dto'
+import { ReactionDto } from './dto/reaction.dto'
 import { commentController } from '../comment/comment.module'
 import { reactionController } from './reaction.module'
 

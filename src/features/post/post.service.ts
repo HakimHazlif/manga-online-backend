@@ -1,4 +1,4 @@
-import { FindPostParams } from '../../dtos/post/find-post.params'
+import { FindPostParams } from './dto/find-post.params'
 import { BaseService } from '../../core/base.service'
 import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
 import { IPost } from './post.interface'

@@ -4,8 +4,8 @@ import {
   validRequiredParams
 } from '../../../middlewares/request.middleware'
 import { authController } from '../../../config/instances'
-import { UpdatePageDto } from '../../../dtos/page/update-page.dto'
-import { CreateSinglePageDto } from '../../../dtos/page/create-page.dto'
+import { UpdatePageDto } from './dto/update-page.dto'
+import { CreateSinglePageDto } from './dto/create-page.dto'
 import { pageController } from './page.module'
 import { permissionController } from '../../permission/permission.module'
 

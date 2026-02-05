@@ -2,7 +2,7 @@ import { BaseController } from '../../core/base.controller'
 import { MangaService } from './manga.service'
 import catchAsync from '../../utils/catchAsync'
 import AppError from '../../utils/appError.class'
-import { FindMangaParams } from '../../dtos/manga/find-manga.params'
+import { FindMangaParams } from './dto/find-manga.params'
 import {
   OkResponse,
   OkResponseWithMetadata

@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { BaseController } from '../../core/base.controller'
-import { CreateOrUpdateBookmarkDto } from '../../dtos/bookmark/create-bookmark.dto'
+import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
 import { BookmarkStatus } from '../../types/bookmark.type'
 import AppError from '../../utils/appError.class'
 import catchAsync from '../../utils/catchAsync'

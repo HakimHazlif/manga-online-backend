@@ -8,7 +8,7 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../../middlewares/request.middleware'
-import { CreatePostDto } from '../../dtos/post/create-post.dto'
+import { CreatePostDto } from './dto/create-post.dto'
 import { permissionController } from '../permission/permission.module'
 import { postController } from './post.module'
 

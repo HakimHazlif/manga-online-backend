@@ -1,6 +1,6 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { FindMangaParams } from '../../dtos/manga/find-manga.params'
+import { FindMangaParams } from './dto/find-manga.params'
 import { BaseService } from '../../core/base.service'
 import { Filter } from '../../utils/filter.class'
 import { SearchClause } from '../../utils/clause.class'

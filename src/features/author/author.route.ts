@@ -6,7 +6,7 @@ import {
 import { authorController } from './author.module'
 import { authController } from '../../config/instances'
 import { permissionController } from '../permission/permission.module'
-import { CreateAuthorDto } from '../../dtos/author/create-author.dto'
+import { CreateAuthorDto } from './dto/create-author.dto'
 import {
   validateBodyDto,
   validRequiredParams

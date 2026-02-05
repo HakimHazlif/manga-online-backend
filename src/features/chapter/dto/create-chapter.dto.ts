@@ -10,7 +10,7 @@ import {
   Length,
   ValidateNested
 } from 'class-validator'
-import { CreatePageDto } from '../page/create-page.dto'
+import { CreatePageDto } from '../page/dto/create-page.dto'
 
 export class CreateChapterDto {
   @Expose()

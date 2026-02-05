@@ -5,7 +5,7 @@ import {
   validRequiredParams
 } from '../../middlewares/request.middleware'
 import { authController } from '../../config/instances'
-import { CreateOrUpdateBookmarkDto } from '../../dtos/bookmark/create-bookmark.dto'
+import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
 
 const router = express.Router({ mergeParams: true })
 

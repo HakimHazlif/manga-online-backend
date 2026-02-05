@@ -1,6 +1,6 @@
 import { BaseService } from '../../core/base.service'
 import fs from 'fs'
-import { CommentImageDto } from '../../dtos/comment/delete-comment-images.dto'
+import { CommentImageDto } from './dto/delete-comment-images.dto'
 import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
 import { ICommentImage } from './commentImage.interface'
 

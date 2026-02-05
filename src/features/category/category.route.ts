@@ -9,9 +9,9 @@ import {
   validateBodyDto,
   validRequiredParams
 } from '../../middlewares/request.middleware'
-import { CreateCategoryDto } from '../../dtos/category/create-category.dto'
+import { CreateCategoryDto } from './dto/create-category.dto'
 import { permissionController } from '../permission/permission.module'
-import { UpdateCategoryDto } from '../../dtos/category/update-category.dto'
+import { UpdateCategoryDto } from './dto/update-category.dto'
 
 const router = express.Router()
 

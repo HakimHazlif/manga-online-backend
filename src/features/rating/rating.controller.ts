@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { BaseController } from '../../core/base.controller'
-import { RatingBodyDto } from '../../dtos/rating/rating-body.dto'
+import { RatingBodyDto } from './dto/rating-body.dto'
 import { RatingService } from './rating.service'
 import { IRating } from './rating.interface'
 import catchAsync from '../../utils/catchAsync'

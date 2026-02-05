@@ -1,6 +1,6 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { FindChapterParams } from '../../dtos/chapter/find-chapter.params'
+import { FindChapterParams } from './dto/find-chapter.params'
 import { Chapter } from '../../entities/chapter.entity'
 import { SearchClause } from '../../utils/clause.class'
 import { Filter } from '../../utils/filter.class'
