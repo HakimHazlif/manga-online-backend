@@ -1,7 +1,7 @@
 import { FindOptionsWhere, MoreThan } from 'typeorm'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { Password } from '../utils/password.class'
-import { User } from '../entities/users.entity'
+import { User } from '../adapters/typeorm/entities/users.entity'
 import AppError from '../utils/appError.class'
 import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
 import { UpdateAuthDto } from '../dtos/user/update-auth.dto'

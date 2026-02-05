@@ -1,29 +1,31 @@
 import { DataSource, EntityTarget, ObjectLiteral, QueryRunner } from 'typeorm'
-import { IBaseRepository } from '../../types/base.repository'
-import { Author } from '../../entities/author.entity'
-import { Manga } from '../../entities/manga.entity'
-import { Chapter } from '../../entities/chapter.entity'
-import { Page } from '../../entities/page.entity'
-import { Category } from '../../entities/category.entity'
-import { Permission } from '../../entities/permissions.entity'
-import { Role } from '../../entities/role.entity'
-import { PermissionRole } from '../../entities/permissionRole.entity'
-import { Comictype } from '../../entities/comictype.entity'
-import { Comment } from '../../entities/comment.entity'
-import { Reaction } from '../../entities/reaction.entity'
-import { CommentImage } from '../../entities/commentImage.entity'
-import { Post } from '../../entities/post.entity'
-import { Bookmark } from '../../entities/bookmark.entity'
-import { Favorite } from '../../entities/favorite.entity'
-import { Rating } from '../../entities/rating.entity'
-import { BaseService } from '../../core/base.service'
-import { BaseController } from '../../core/base.controller'
-import { TypeOrmConfig } from './typeOrm.config'
-import { TypeOrmRepositoryAdapter } from './TypeOrm.repository'
-import { RepoRegistry } from '../../types/repoRegistry'
-import { OrmModule } from '../../types/OrmModule'
-import { TypeOrmDataSourceManager } from './TypeOrmDataSourceManager'
-import { TypeOrmDataSourceConfig } from './TypeOrmDataSourceConfig'
+import { TypeOrmDataSourceManager } from './DataSourceManager'
+import { RepositoryAdapter } from './RepositoryAdapter'
+import { TypeOrmConfig } from './config/TypeOrmConfig'
+import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
+
+import { OrmModule } from '../../core/ports/OrmModule'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
+import { BaseService } from '../../core/services/base.service'
+import { RepoRegistry } from '../../core/ports/RepoRegistry'
+import { BaseController } from '../../core/controllers/base.controller'
+
+import { Rating } from './entities/rating.entity'
+import { Author } from './entities/author.entity'
+import { Manga } from './entities/manga.entity'
+import { Chapter } from './entities/chapter.entity'
+import { Page } from './entities/page.entity'
+import { Category } from './entities/category.entity'
+import { Permission } from './entities/permissions.entity'
+import { Role } from './entities/role.entity'
+import { PermissionRole } from './entities/permissionRole.entity'
+import { Comictype } from './entities/comictype.entity'
+import { Comment } from './entities/comment.entity'
+import { Reaction } from './entities/reaction.entity'
+import { CommentImage } from './entities/commentImage.entity'
+import { Post } from './entities/post.entity'
+import { Bookmark } from './entities/bookmark.entity'
+import { Favorite } from './entities/favorite.entity'
 
 export class TypeOrmModule implements OrmModule<DataSource> {
   private readonly repoRegistry: RepoRegistry
@@ -86,8 +88,8 @@ export class TypeOrmModule implements OrmModule<DataSource> {
 
   private createRepository<T extends ObjectLiteral>(
     entity: EntityTarget<T>
-  ): TypeOrmRepositoryAdapter<T> {
-    return new TypeOrmRepositoryAdapter(entity)
+  ): RepositoryAdapter<T> {
+    return new RepositoryAdapter(entity)
   }
 
   public createModule = <

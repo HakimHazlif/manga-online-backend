@@ -1,8 +1,8 @@
 import { RolesService } from './role.service'
 import AppError from '../../../utils/appError.class'
 import catchAsync from '../../../utils/catchAsync'
-import { BaseController } from '../../../core/base.controller'
 import { IRole } from './role.interface'
+import { BaseController } from '../../../core/controllers/base.controller'
 
 export class RolesController extends BaseController<IRole, RolesService> {
   constructor(rolesService: RolesService) {

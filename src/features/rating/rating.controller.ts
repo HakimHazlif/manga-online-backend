@@ -1,6 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { BaseController } from '../../core/base.controller'
 import { RatingBodyDto } from './dto/rating-body.dto'
 import { RatingService } from './rating.service'
 import { IRating } from './rating.interface'
@@ -10,6 +9,7 @@ import {
   OkResponse,
   OkResponseWithMetadata
 } from '../../utils/successfulResponse.class'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class RatingController extends BaseController<IRating, RatingService> {
   constructor(ratingService: RatingService) {

@@ -1,8 +1,11 @@
-import { BaseService } from '../../core/base.service'
 import fs from 'fs'
 import { CommentImageDto } from './dto/delete-comment-images.dto'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { ICommentImage } from './commentImage.interface'
+import { BaseService } from '../../core/services/base.service'
 
 export class CommentImageService extends BaseService<ICommentImage> {
   constructor(

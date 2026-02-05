@@ -1,6 +1,5 @@
 import fs from 'fs'
 import { CommentService } from './comment.service'
-import { BaseController } from '../../core/base.controller'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/appError.class'
@@ -14,8 +13,9 @@ import RequestHttp from '../../types/request'
 import { Response } from 'express'
 import { CommentableTypes, CommentStatus } from '../../types/comment.enum'
 import { IComment } from './comment.interface'
-import { RepositoryConfig } from '../../types/base.repository'
-import { Op } from '../../core/Operators'
+import { RepositoryConfig } from '../../core/ports/BaseRepository'
+import { Op } from '../../core/constants/Operators'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class CommentController extends BaseController<
   IComment,

@@ -1,4 +1,3 @@
-import { BaseController } from '../../core/base.controller'
 import catchAsync from '../../utils/catchAsync'
 import {
   CreatedResponse,
@@ -8,9 +7,10 @@ import {
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import AppError from '../../utils/appError.class'
-import { Op } from '../../core/Operators'
+import { Op } from '../../core/constants/Operators'
 import { FavoriteService } from './favorite.service'
 import { IFavorite } from './favorite.interface'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class FavoriteController extends BaseController<
   IFavorite,

@@ -1,12 +1,15 @@
-import { BaseService } from '../../core/base.service'
-import { Comment } from '../../entities/comment.entity'
+import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/appError.class'
 import { AppDataSource } from '../../config/ormModule'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { CommentableTypes, CommentStatus } from '../../types/comment.enum'
 import { IComment } from './comment.interface'
-import { QueryBuilder } from '../../types/queryBuilder'
+import { QueryBuilder } from '../../core/ports/QueryBuilder'
+import { BaseService } from '../../core/services/base.service'
 
 export class CommentService extends BaseService<IComment> {
   constructor(

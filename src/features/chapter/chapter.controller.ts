@@ -1,5 +1,4 @@
 import { ChapterService } from './chapter.service'
-import { BaseController } from '../../core/base.controller'
 import { FindChapterParams } from './dto/find-chapter.params'
 import catchAsync from '../../utils/catchAsync'
 import {
@@ -11,6 +10,7 @@ import AppError from '../../utils/appError.class'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { IChapter } from './chapter.interface'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class ChapterController extends BaseController<
   IChapter,

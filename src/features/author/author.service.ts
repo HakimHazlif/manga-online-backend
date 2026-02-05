@@ -1,13 +1,16 @@
-import { BaseService } from '../../core/base.service'
-import { Manga } from '../../entities/manga.entity'
+import { Manga } from '../../adapters/typeorm/entities/manga.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { toSnakeCase } from '../../utils/helperFuns'
 import { FindAuthorParams } from './dto/find-author.params'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
-import { ObjectLiteral } from '../../types/objectliteral'
+import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import ormModule from '../../config/ormModule'
+import { BaseService } from '../../core/services/base.service'
 
 export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
   constructor(

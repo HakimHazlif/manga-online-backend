@@ -1,14 +1,17 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { FindChapterParams } from './dto/find-chapter.params'
-import { Chapter } from '../../entities/chapter.entity'
+import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
 import { SearchClause } from '../../utils/clause.class'
 import { Filter } from '../../utils/filter.class'
-import { BaseService } from '../../core/base.service'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
-import { QueryBuilder } from '../../types/queryBuilder'
-import { FindOptionsBuilder } from '../../core/FindOptionsBuilder'
+import { QueryBuilder } from '../../core/ports/QueryBuilder'
+import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { BaseService } from '../../core/services/base.service'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   constructor(

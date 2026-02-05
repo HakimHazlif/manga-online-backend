@@ -1,6 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { BaseController } from '../../core/base.controller'
 import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
 import { BookmarkStatus } from '../../types/bookmark.type'
 import AppError from '../../utils/appError.class'
@@ -12,6 +11,7 @@ import {
 } from '../../utils/successfulResponse.class'
 import { IBookmark } from './bookmark.interface'
 import { BookmarkService } from './bookmark.service'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class BookmarkController extends BaseController<
   IBookmark,

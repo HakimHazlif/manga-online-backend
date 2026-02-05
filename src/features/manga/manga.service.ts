@@ -1,11 +1,14 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { FindMangaParams } from './dto/find-manga.params'
-import { BaseService } from '../../core/base.service'
 import { Filter } from '../../utils/filter.class'
 import { SearchClause } from '../../utils/clause.class'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { IManga, MangaStatics } from './manga.interface'
+import { BaseService } from '../../core/services/base.service'
 
 export class MangaService extends BaseService<IManga, FindMangaParams> {
   constructor(

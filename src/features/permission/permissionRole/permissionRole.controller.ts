@@ -1,5 +1,5 @@
+import { BaseController } from '../../../core/controllers/base.controller'
 import catchAsync from '../../../utils/catchAsync'
-import { BaseController } from '../../../core/base.controller'
 import { CreatedResponse } from '../../../utils/successfulResponse.class'
 import { IPermissionRole } from './permissionRole.interface'
 import { PermissionRoleService } from './permissionRole.service'

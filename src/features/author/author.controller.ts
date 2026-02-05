@@ -1,5 +1,4 @@
 import catchAsync from '../../utils/catchAsync'
-import { BaseController } from '../../core/base.controller'
 import { AuthorService } from './author.service'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
@@ -9,6 +8,7 @@ import {
   OkResponseWithMetadata
 } from '../../utils/successfulResponse.class'
 import { IAuthor } from './author.interface'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class AuthorController extends BaseController<
   IAuthor,

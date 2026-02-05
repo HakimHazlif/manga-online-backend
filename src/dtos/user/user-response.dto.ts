@@ -1,4 +1,4 @@
-import { User } from '../../entities/users.entity'
+import { User } from '../../adapters/typeorm/entities/users.entity'
 import { OAuthProviders, Theme } from '../../types/user.enum'
 
 export class UserResponseDto {

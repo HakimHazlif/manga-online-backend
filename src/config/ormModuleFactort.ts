@@ -1,6 +1,6 @@
 import { DataSource } from 'typeorm'
 import { TypeOrmModule } from '../adapters/typeorm/TypeOrmModule.class'
-import { OrmModule } from '../types/OrmModule'
+import { OrmModule } from '../core/ports/OrmModule'
 
 export interface OrmEquivalentMap {
   TypeORM: DataSource

@@ -1,8 +1,8 @@
-import { BaseService } from '../../../core/base.service'
 import {
   IBaseRepository,
   RepositoryConfig
-} from '../../../types/base.repository'
+} from '../../../core/ports/BaseRepository'
+import { BaseService } from '../../../core/services/base.service'
 import { IPage } from './page.interface'
 
 export class PageService extends BaseService<IPage> {

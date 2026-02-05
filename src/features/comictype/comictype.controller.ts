@@ -1,10 +1,10 @@
 import { ComictypeService } from './comictype.service'
-import { BaseController } from '../../core/base.controller'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { toSnakeCase } from '../../utils/helperFuns'
 import { IComictype } from './comictype.interface'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class ComictypeController extends BaseController<
   IComictype,

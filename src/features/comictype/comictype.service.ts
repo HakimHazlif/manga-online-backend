@@ -1,11 +1,14 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { Comictype } from '../../entities/comictype.entity'
+import { Comictype } from '../../adapters/typeorm/entities/comictype.entity'
 import AppError from '../../utils/appError.class'
-import { BaseService } from '../../core/base.service'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { IComictype } from './comictype.interface'
 import { IManga } from '../manga/manga.interface'
+import { BaseService } from '../../core/services/base.service'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(

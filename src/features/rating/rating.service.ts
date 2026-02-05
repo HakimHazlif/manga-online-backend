@@ -1,7 +1,10 @@
-import { BaseService } from '../../core/base.service'
 import { ratingsAvg } from '../../types/rating'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { IRating } from './rating.interface'
+import { BaseService } from '../../core/services/base.service'
 
 export class RatingService extends BaseService<IRating> {
   constructor(

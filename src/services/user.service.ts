@@ -1,6 +1,6 @@
 import 'dotenv/config'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { User } from '../entities/users.entity'
+import { User } from '../adapters/typeorm/entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.enum'

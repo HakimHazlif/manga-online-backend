@@ -1,7 +1,10 @@
-import { BaseService } from '../../core/base.service'
 import { FindCategoryParams } from './dto/find-category.params'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 import { ICategory } from './category.interface'
+import { BaseService } from '../../core/services/base.service'
 
 export class CategoryService extends BaseService<
   ICategory,

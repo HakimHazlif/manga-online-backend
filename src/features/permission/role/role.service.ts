@@ -1,8 +1,8 @@
-import { BaseService } from '../../../core/base.service'
 import {
   IBaseRepository,
   RepositoryConfig
-} from '../../../types/base.repository'
+} from '../../../core/ports/BaseRepository'
+import { BaseService } from '../../../core/services/base.service'
 import { IRole } from './role.interface'
 
 export class RolesService extends BaseService<IRole> {

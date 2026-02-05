@@ -1,4 +1,4 @@
-import { User } from '../entities/users.entity'
+import { User } from '../adapters/typeorm/entities/users.entity'
 import { UserStatus } from '../types/user.enum'
 import AppError from './appError.class'
 

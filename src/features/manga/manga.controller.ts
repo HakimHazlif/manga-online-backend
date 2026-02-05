@@ -1,7 +1,5 @@
-import { BaseController } from '../../core/base.controller'
 import { MangaService } from './manga.service'
 import catchAsync from '../../utils/catchAsync'
-import AppError from '../../utils/appError.class'
 import { FindMangaParams } from './dto/find-manga.params'
 import {
   OkResponse,
@@ -10,6 +8,7 @@ import {
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { IManga } from './manga.interface'
+import { BaseController } from '../../core/controllers/base.controller'
 
 export class MangaController extends BaseController<
   IManga,

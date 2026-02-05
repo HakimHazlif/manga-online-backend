@@ -1,5 +1,8 @@
-import { BaseService } from '../../core/base.service'
-import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
+import { BaseService } from '../../core/services/base.service'
 import { IReaction } from './reaction.interface'
 
 export class ReactionService extends BaseService<IReaction> {
