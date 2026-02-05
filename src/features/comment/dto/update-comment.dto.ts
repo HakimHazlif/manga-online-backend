@@ -7,7 +7,7 @@ import {
   Length
 } from 'class-validator'
 import { Expose } from 'class-transformer'
-import { CommentStatus } from '../../../types/comment.enum'
+import { CommentStatus } from '../enums/CommentStatus'
 
 export class UpdateCommentImageDto {
   @Expose()

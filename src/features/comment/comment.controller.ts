@@ -9,13 +9,14 @@ import {
   OkResponseWithMetadata
 } from '../../utils/successfulResponse.class'
 import { CommentImageService } from './commentImage.service'
-import RequestHttp from '../../types/request'
+import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
-import { CommentableTypes, CommentStatus } from '../../types/comment.enum'
+import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { RepositoryConfig } from '../../core/ports/BaseRepository'
 import { Op } from '../../core/constants/Operators'
 import { BaseController } from '../../core/controllers/base.controller'
+import { CommentableTypes } from './enums/CommentableTypes'
 
 export class CommentController extends BaseController<
   IComment,
@@ -285,7 +286,7 @@ export class CommentController extends BaseController<
   })
 
   private respondAndEmitSocket = async (
-    req: RequestHttp,
+    req: HttpRequest,
     res: Response,
     comment: IComment,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'

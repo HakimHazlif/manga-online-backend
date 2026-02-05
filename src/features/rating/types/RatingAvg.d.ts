@@ -1,4 +1,4 @@
-export type ratingsAvg = {
+export type RatingsAvg = {
   ratingsCount: number
   ratingAvrage: number
 }

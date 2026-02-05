@@ -6,10 +6,11 @@ import {
   IBaseRepository,
   RepositoryConfig
 } from '../../core/ports/BaseRepository'
-import { CommentableTypes, CommentStatus } from '../../types/comment.enum'
+import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { BaseService } from '../../core/services/base.service'
+import { CommentableTypes } from './enums/CommentableTypes'
 
 export class CommentService extends BaseService<IComment> {
   constructor(

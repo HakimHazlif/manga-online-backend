@@ -1,6 +1,6 @@
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
-import RequestHttp from '../types/request'
+import HttpRequest from '../common/interfaces/HttpRequest'
 import AppError from '../utils/appError.class'
 import catchAsync from '../utils/catchAsync'
 import 'dotenv/config'
@@ -130,7 +130,7 @@ export class AuthController {
     await this.createSendToken(user, 200, res)
   })
 
-  logout = (req: RequestHttp, res: Response) => {
+  logout = (req: HttpRequest, res: Response) => {
     res.cookie('refreshToken', 'loggedout', {
       expires: new Date(Date.now() + 10 + 1000),
       httpOnly: true

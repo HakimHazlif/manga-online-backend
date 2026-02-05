@@ -1,6 +1,6 @@
 import { Expose } from 'class-transformer'
 import { IsEnum, IsOptional } from 'class-validator'
-import { BookmarkStatus } from '../../../types/bookmark.type'
+import { BookmarkStatus } from '../enums/BookmarkStatus'
 
 export class CreateOrUpdateBookmarkDto {
   @Expose()

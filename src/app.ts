@@ -29,8 +29,7 @@ import path from 'path'
 import http from 'http'
 import { Socket, Server } from 'socket.io'
 import rateLimit from 'express-rate-limit'
-import RequestHttp from './types/request'
-import { CommentableTypes } from './types/comment.enum'
+import { CommentableTypes } from './features/comment/enums/CommentableTypes'
 
 const app = express()
 

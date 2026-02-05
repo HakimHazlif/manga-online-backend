@@ -1,10 +1,10 @@
-import { ratingsAvg } from '../../types/rating'
 import {
   IBaseRepository,
   RepositoryConfig
 } from '../../core/ports/BaseRepository'
 import { IRating } from './rating.interface'
 import { BaseService } from '../../core/services/base.service'
+import { RatingsAvg } from './types/RatingAvg'
 
 export class RatingService extends BaseService<IRating> {
   constructor(
@@ -16,7 +16,7 @@ export class RatingService extends BaseService<IRating> {
     super(ratingRepository, 'ratings')
   }
 
-  async getMangaRatingAvrage(mangaId: number): Promise<ratingsAvg> {
+  async getMangaRatingAvrage(mangaId: number): Promise<RatingsAvg> {
     const ratings = await this.repository
       .createQueryBuilder('r')
       .select('COUNT(r.id)', 'ratingsCount')

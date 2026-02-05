@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import RequestHttp from '../types/request'
+import HttpRequest from '../common/interfaces/HttpRequest'
 import multer, { FileFilterCallback } from 'multer'
 import AppError from './appError.class'
 import path from 'path'
@@ -9,7 +9,7 @@ const multerStorage = multer.memoryStorage()
 
 interface Image {
   fileFilter: (
-    req: RequestHttp,
+    req: HttpRequest,
     file: Express.Multer.File,
     cb: FileFilterCallback
   ) => void
@@ -26,7 +26,7 @@ export class ImageUploader implements Image {
   protected readonly allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp']
 
   public fileFilter = (
-    req: RequestHttp,
+    req: HttpRequest,
     file: Express.Multer.File,
     cb: FileFilterCallback
   ) => {

@@ -11,8 +11,9 @@ import {
 import { User } from './users.entity'
 import { CommentImage } from './commentImage.entity'
 import { Reaction } from './reaction.entity'
-import { CommentableTypes, CommentStatus } from '../../../types/comment.enum'
+import { CommentStatus } from '../../../features/comment/enums/CommentStatus'
 import { IComment } from '../../../features/comment/comment.interface'
+import { CommentableTypes } from '../../../features/comment/enums/CommentableTypes'
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment implements IComment {

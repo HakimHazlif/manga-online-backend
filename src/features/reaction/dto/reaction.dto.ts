@@ -1,5 +1,5 @@
 import { Expose } from 'class-transformer'
-import { ReactionTypes } from '../../../types/reactionType.enum'
+import { ReactionTypes } from '../enums/ReactionType'
 import { IsEnum, IsNotEmpty } from 'class-validator'
 
 export class ReactionDto {
