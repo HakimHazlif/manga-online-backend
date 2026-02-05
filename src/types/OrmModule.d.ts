@@ -1,6 +1,11 @@
+import { OrmNames } from '../config/ormModuleFactort'
 import { RepositoryConfig } from './base.repository'
 
-export interface OrmModule {
+export interface OrmModule<OrmEquivalent> {
+  getDataSource(): OrmEquivalent
+
+  sqlQuery(query: string, parameters?: any[]): Promise<any>
+
   createModule<
     T extends ObjectLiteral,
     S extends BaseService<T>,
@@ -16,7 +21,11 @@ export interface OrmModule {
       injectIntoService?: any[]
       injectIntoController?: any[]
     }
-  ): { service: S; controller: C }
+  ): {
+    repository: IBaseRepository<T, RepositoryConfig>
+    service: S
+    controller: C
+  }
 
   createService<T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,

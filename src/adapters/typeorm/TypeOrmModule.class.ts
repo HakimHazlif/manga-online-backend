@@ -25,16 +25,14 @@ import { OrmModule } from '../../types/OrmModule'
 import { TypeOrmDataSourceManager } from './TypeOrmDataSourceManager'
 import { TypeOrmDataSourceConfig } from './TypeOrmDataSourceConfig'
 
-export class TypeOrmModule implements OrmModule {
+export class TypeOrmModule implements OrmModule<DataSource> {
   private readonly repoRegistry: RepoRegistry
   private readonly dataSourceManager: TypeOrmDataSourceManager
 
-  constructor(environment: 'production' | 'test' | 'e2e' = 'production') {
+  constructor() {
     this.dataSourceManager = TypeOrmDataSourceManager.getInstance()
 
     if (!this.dataSourceManager.isReady()) {
-      const config = TypeOrmDataSourceConfig.getConfig(environment)
-
       throw new Error(
         'DataSource must be initialized before creating TypOrmModule'
       )
@@ -60,18 +58,18 @@ export class TypeOrmModule implements OrmModule {
     }
   }
 
-  static async create(
-    environment: 'production' | 'test' | 'e2e'
-  ): Promise<TypeOrmModule> {
+  static create(
+    environment: 'production' | 'development' | 'test' | 'e2e'
+  ): TypeOrmModule {
     const dataSourceManager = TypeOrmDataSourceManager.getInstance()
 
     if (!dataSourceManager.isReady()) {
       const config = TypeOrmDataSourceConfig.getConfig(environment)
 
-      await dataSourceManager.initialize(config)
+      dataSourceManager.initialize(config)
     }
 
-    return new TypeOrmModule(environment)
+    return new TypeOrmModule()
   }
 
   public getDataSource(): DataSource {
@@ -110,15 +108,19 @@ export class TypeOrmModule implements OrmModule {
       injectIntoService?: any[]
       injectIntoController?: any[]
     } = {}
-  ): { service: S; controller: C } => {
+  ): {
+    repository: IBaseRepository<T, TypeOrmConfig<T>>
+    service: S
+    controller: C
+  } => {
     const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...(injectIntoService ?? []))
+    const service = new ServiceClass(repository, ...(injectIntoService || []))
     const controller = new ControllerClass(
       service,
-      ...(injectIntoController ?? [])
+      ...(injectIntoController || [])
     )
 
-    return { service, controller }
+    return { repository, service, controller }
   }
 
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
@@ -134,7 +136,7 @@ export class TypeOrmModule implements OrmModule {
     } = {}
   ): S => {
     const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...(injectIntoService ?? []))
+    const service = new ServiceClass(repository, ...(injectIntoService || []))
 
     return service
   }

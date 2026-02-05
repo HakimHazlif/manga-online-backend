@@ -1,18 +1,6 @@
 import { DataSource, DataSourceOptions } from 'typeorm'
 
-export type DataSourceVariations = DataSource // | prisma's | drizzle's
-export interface AppDataSource extends DataSourceVariations {}
-export type AppDataSourceOptions = DataSourceOptions // | prisma's | drizzle's
-
-export interface DataSourceManager {
-  initialize(config: AppDataSourceOptions): Promise<AppDataSource>
-  getDataSource(): AppDataSource
-  isReady(): boolean
-  close(): Promise<void>
-  reset(): void
-}
-
-export class TypeOrmDataSourceManager implements DataSourceManager {
+export class TypeOrmDataSourceManager {
   private static instance: TypeOrmDataSourceManager
   private dataSource: DataSource | null = null
   private isInitialized = false
@@ -27,19 +15,23 @@ export class TypeOrmDataSourceManager implements DataSourceManager {
     return TypeOrmDataSourceManager.instance
   }
 
-  async initialize(config: DataSourceOptions): Promise<AppDataSource> {
+  initialize(config: DataSourceOptions): DataSource {
     if (this.isInitialized && this.dataSource) {
       return this.dataSource
     }
 
     this.dataSource = new DataSource(config)
-    await this.dataSource.initialize()
+    this.dataSource
+      .initialize()
+      .then(() => console.log('✅ Connected to MySQL'))
+      .catch((err) => console.log('💥 Failed to connect to MySQL', err))
+
     this.isInitialized = true
 
     return this.dataSource
   }
 
-  getDataSource(): AppDataSource {
+  getDataSource(): DataSource {
     if (!this.dataSource || !this.isInitialized) {
       throw new Error('DataSource not initailized. Call initialize() first.')
     }
@@ -48,7 +40,7 @@ export class TypeOrmDataSourceManager implements DataSourceManager {
   }
 
   isReady(): boolean {
-    return this.isInitialized && this.dataSource !== null
+    return !!this.isInitialized && !!this.dataSource
   }
 
   async close(): Promise<void> {
