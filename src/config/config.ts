@@ -3,7 +3,7 @@ import 'dotenv/config'
 export class Config {
   private static instance: Config
 
-  public readonly nodeEnv: string = process.env.NODE_ENV || ''
+  public readonly nodeEnv: string = process.env.NODE_ENV || 'production'
   public readonly port: string = process.env.PORT || ''
 
   public readonly jwtAccessSecret: string = process.env.JWT_ACCESS_SECRET || ''

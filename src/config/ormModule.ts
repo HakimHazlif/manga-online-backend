@@ -1,8 +1,8 @@
 import { DataSource } from 'typeorm'
-import 'dotenv/config'
 import { OrmModuleFactory } from './ormModuleFactort'
+import { Config } from './config'
 
-const AppDataSource = new DataSource({
+export const AppDataSource = new DataSource({
   type: 'mysql',
   host: process.env.MYSQL_HOST || 'localhost',
   port: parseInt(process.env.MYSQL_PORT || '3306', 10),
@@ -14,6 +14,14 @@ const AppDataSource = new DataSource({
   entities: ['src/entities/*.ts']
 })
 
-const ormConfiguration = OrmModuleFactory.getModule('TypeORM')
+const environment = Config.getInstance().nodeEnv as
+  | 'production'
+  | 'development'
+  | 'test'
+  | 'e2e'
 
-export { AppDataSource, ormConfiguration }
+console.log('Current environment:', environment)
+
+const ormModule = OrmModuleFactory.getModule('TypeORM', environment)
+
+export default ormModule

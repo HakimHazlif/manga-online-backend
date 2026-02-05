@@ -1,19 +1,19 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { AppDataSource } from '../../config/db'
 import { Comictype } from '../../entities/comictype.entity'
-import { Manga } from '../../entities/manga.entity'
 import AppError from '../../utils/appError.class'
 import { BaseService } from '../../core/base.service'
 import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
 import { IComictype } from './comictype.interface'
+import { IManga } from '../manga/manga.interface'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(
     protected readonly comictypeRepository: IBaseRepository<
       IComictype,
       RepositoryConfig
-    >
+    >,
+    private readonly mangaRepository: IBaseRepository<IManga, RepositoryConfig>
   ) {
     super(comictypeRepository, 'comictype')
   }
@@ -27,7 +27,7 @@ export class ComictypeService extends BaseService<IComictype> {
 
     if (!comictype) throw new AppError(`The item with ID ${id} not found`, 404)
 
-    const query = AppDataSource.getRepository(Manga)
+    const query = this.mangaRepository
       .createQueryBuilder('m')
       .where('m.type_id = :id', { id })
       .orderBy(sortation.sortBy, sortation.sortOrder)

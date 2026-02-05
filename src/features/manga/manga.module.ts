@@ -1,8 +1,11 @@
-import { ormConfiguration } from '../../config/db'
+import ormModule from '../../config/ormModule'
 import { MangaController } from './manga.controller'
 import { MangaService } from './manga.service'
 
-const { service: mangaService, controller: mangaController } =
-  ormConfiguration.createModule('Manga', MangaService, MangaController)
+const {
+  repository: mangaRepository,
+  service: mangaService,
+  controller: mangaController
+} = ormModule.createModule('Manga', MangaService, MangaController)
 
-export { mangaService, mangaController }
+export { mangaService, mangaController, mangaRepository }

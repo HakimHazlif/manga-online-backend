@@ -1,8 +1,8 @@
-import { ormConfiguration } from '../../../config/db'
+import ormModule from '../../../config/ormModule'
 import { RolesController } from './role.controller'
 import { RolesService } from './role.service'
 
 const { service: roleService, controller: roleController } =
-  ormConfiguration.createModule('Role', RolesService, RolesController)
+  ormModule.createModule('Role', RolesService, RolesController)
 
 export { roleService, roleController }

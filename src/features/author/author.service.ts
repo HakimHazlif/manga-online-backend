@@ -6,10 +6,8 @@ import { toSnakeCase } from '../../utils/helperFuns'
 import { FindAuthorParams } from '../../dtos/author/find-author.params'
 import { IBaseRepository, RepositoryConfig } from '../../types/base.repository'
 import { IAuthor } from './author.interface'
-import { TypeOrmSqlQuery } from '../../utils/typeOrm/TypeOrmSqlQuery.class'
 import { ObjectLiteral } from '../../types/objectliteral'
-
-const sqlQuery = new TypeOrmSqlQuery()
+import ormModule from '../../config/ormModule'
 
 export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
   constructor(
@@ -37,7 +35,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
 
     sortation.sortBy = toSnakeCase(sortation.sortBy)
 
-    const mangaRow = await sqlQuery.execute(
+    const mangaRow = await ormModule.sqlQuery(
       `
         SELECT m.*, t.total
         FROM author_manga am
@@ -68,12 +66,14 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     mangaId: number,
     type: string
   ): Promise<void> {
-    const result = await sqlQuery.execute(
+    console.log('hello')
+    const result = await ormModule.sqlQuery(
       `
       INSERT INTO author_manga (manga_id, author_id, type)
       VALUES (?, ?, ?)
       `,
       [mangaId, authorId, type]
     )
+    console.log(result)
   }
 }

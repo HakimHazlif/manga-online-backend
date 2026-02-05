@@ -1,5 +1,4 @@
 import 'dotenv/config'
-import { AppDataSource } from '../config/db'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { User } from '../entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
@@ -15,9 +14,10 @@ import {
   throwUnverifiedUserError,
   throwInactiveUserError
 } from '../utils/errors.helper'
+import ormModule from '../config/ormModule'
 
 export class UserService {
-  private userRepository = AppDataSource.getRepository(User)
+  private userRepository = ormModule.getDataSource().getRepository(User)
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
@@ -165,6 +165,8 @@ export class UserService {
   private async findUserOrFail(
     where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
   ): Promise<User> {
+    console.log('auth', 'hello1')
+
     const user = await this.userRepository.findOne({
       where
     })

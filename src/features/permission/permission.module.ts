@@ -1,12 +1,8 @@
-import { ormConfiguration } from '../../config/db'
+import ormModule from '../../config/ormModule'
 import { PermissionController } from './permissions.controller'
 import { PermissionsService } from './permissions.service'
 
 const { service: permissionService, controller: permissionController } =
-  ormConfiguration.createModule(
-    'Permission',
-    PermissionsService,
-    PermissionController
-  )
+  ormModule.createModule('Permission', PermissionsService, PermissionController)
 
 export { permissionService, permissionController }

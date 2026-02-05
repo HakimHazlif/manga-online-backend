@@ -1,13 +1,26 @@
+import { DataSource } from 'typeorm'
+import { TypeOrmModule } from '../adapters/typeorm/TypeOrmModule.class'
 import { OrmModule } from '../types/OrmModule'
-import { TypeOrmModule } from '../utils/typeOrm/TypeOrmModule.class'
+
+export interface OrmEquivalentMap {
+  TypeORM: DataSource
+}
+export type OrmNames = keyof OrmEquivalentMap
+export const ORM_NAMES = ['TypeORM'] as const // ['TypeORM', 'Drizzle', 'Prisma']
+
+export type OrmEquivalent<T extends keyof OrmEquivalentMap> =
+  OrmEquivalentMap[T]
 
 export class OrmModuleFactory {
-  static getModule(type: 'TypeORM'): OrmModule {
-    switch (type) {
+  static getModule<T extends OrmNames>(
+    ormName: T,
+    environment: 'production' | 'development' | 'test' | 'e2e' = 'production'
+  ): OrmModule<OrmEquivalent<T>> {
+    switch (ormName) {
       case 'TypeORM':
-        return new TypeOrmModule()
+        return TypeOrmModule.create(environment)
       default:
-        throw new Error('the type must be TypeORM')
+        throw new Error(`the type must be one of these ${ORM_NAMES.join(', ')}`)
     }
   }
 }

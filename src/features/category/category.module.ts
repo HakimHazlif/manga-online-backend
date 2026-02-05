@@ -1,8 +1,8 @@
-import { ormConfiguration } from '../../config/db'
+import ormModule from '../../config/ormModule'
 import { CategoryController } from './category.controller'
 import { CategoryService } from './category.service'
 
 const { service: categoryService, controller: categoryController } =
-  ormConfiguration.createModule('Category', CategoryService, CategoryController)
+  ormModule.createModule('Category', CategoryService, CategoryController)
 
 export { categoryService, categoryController }

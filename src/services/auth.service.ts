@@ -1,10 +1,7 @@
 import { FindOptionsWhere, MoreThan } from 'typeorm'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { UserService } from './user.service'
 import { Password } from '../utils/password.class'
 import { User } from '../entities/users.entity'
-import { AppDataSource } from '../config/db'
-import { UserStatus } from '../types/user.enum'
 import AppError from '../utils/appError.class'
 import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
 import { UpdateAuthDto } from '../dtos/user/update-auth.dto'
@@ -12,9 +9,12 @@ import {
   throwUnverifiedUserError,
   throwInactiveUserError
 } from '../utils/errors.helper'
+import ormModule from '../config/ormModule'
 
 export class AuthService {
-  private readonly userRepository = AppDataSource.getRepository(User)
+  private readonly userRepository = ormModule
+    .getDataSource()
+    .getRepository(User)
 
   constructor(private readonly password: Password) {}
 

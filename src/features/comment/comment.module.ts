@@ -1,15 +1,15 @@
-import { ormConfiguration } from '../../config/db'
+import ormModule from '../../config/ormModule'
 import { CommentController } from './comment.controller'
 import { CommentService } from './comment.service'
 import { CommentImageService } from './commentImage.service'
 
-const commentImageService = ormConfiguration.createService(
+const commentImageService = ormModule.createService(
   'CommentImage',
   CommentImageService
 )
 
 const { service: commentService, controller: commentController } =
-  ormConfiguration.createModule('Comment', CommentService, CommentController, {
+  ormModule.createModule('Comment', CommentService, CommentController, {
     injectIntoController: [commentImageService]
   })
 

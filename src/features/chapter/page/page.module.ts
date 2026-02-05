@@ -1,8 +1,8 @@
-import { ormConfiguration } from '../../../config/db'
+import ormModule from '../../../config/ormModule'
 import { PageController } from './page.controller'
 import { PageService } from './page.service'
 
 const { service: pageService, controller: pageController } =
-  ormConfiguration.createModule('Page', PageService, PageController)
+  ormModule.createModule('Page', PageService, PageController)
 
 export { pageService, pageController }
