@@ -257,6 +257,19 @@ Some query operators (such as NOT, IS NULL, and other SQL operators) are ORM-spe
 
 This design keeps operator logic isolated and allows the Translator to remain extensible and ORM-agnostic.
 
+## Implement the Repository Adapter
+
+`IBaseRepository` acts as an intermediary that decouples the application’s architectural layers from the underlying ORM or low-level data access module.
+
+1. Create an ORM-specific repository adapter that implements `IBaseRepository`.
+
+2. Pass the entity type to the constructor in order to obtain the corresponding ORM repository instance.
+
+3. Use the previously created **OptionsTranslator** within the required methods to convert:
+
+- Generic `FindOptions` into ORM-specific query options
+- Partial entities into ORM-compatible partial representations
+
 ## Implement OrmModule interface:
 
 - Pass the data source equivalent as generic type, so you can return this data source in getDataSource method
