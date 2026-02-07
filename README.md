@@ -120,7 +120,56 @@ For production
 npm run start:prod
 ```
 
-# Database Development:
+# ORM handling:
+
+To decouple this application's architecture from direct dependency on a specific ORM or low-level database module, we have created a set of intermediaries that allow us to navigate seamlessly between different ORM implementations. This approach makes our application more **reliable**, **maintainable**, and **extensible**.
+
+Therefore, we take responsibility for explaining how to implement and extend these intermediaries, along with some best-practice recommendations.
+
+## Implement `IBaseRepository`:
+
+1. **Create a configuration interface that extends `RepositoryConfig`:**
+
+```ts
+export interface TypeOrmConfig<TEntity> extends RepositoryConfig {
+  findManyOptions: FindManyOptions<TEntity>
+  findOneOptions: FindOneOptions<TEntity>
+  whereOptions: FindOptionsWhere<TEntity>
+  deleteResult: DeleteResult
+  updateResult: UpdateResult
+  deepPartial: DeepPartial<TEntity>
+  objectId: ObjectId
+  findOptionsSelect: FindOptionsSelect<TEntity>
+}
+```
+
+2. **Create an adapter for your current ORM repository that implements `IBaseRepository`:**
+
+- Pass the generic entity type (`TEntity`) and the configuration interface you just extended from `RepositoryConfig`.
+
+```ts
+export class RepositoryAdapter<TEntity extends ObjectLiteral>
+  implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>> {
+  // implement the IBaseRepository methods
+}
+```
+
+3. **Translate method arguments to your ORM-specific types:**
+
+Many repository methods require `FindOptions`, `WhereCondition`, or `Partial<TEntity>`. To handle this cleanly, create a **Translator** class whose sole responsibility is to convert generic inputs into ORM-specific query options, including:
+
+- `where` conditions
+- `select` fields
+- `relations`
+- `order`
+- `take` & `skip` (pagination)
+
+See **How to Generate a Translator** for implementation details and examples.
+
+## Implement OrmModule interface:
+
+- Pass the data source equivalent as generic type, so you can return this data source in getDataSource method
+- It's better to add
 
 Set `synchronize: true` in _/src/config/db.ts_ if you want to apply entity changes, or add a new one, synchronously.
 
