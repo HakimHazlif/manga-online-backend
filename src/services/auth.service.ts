@@ -8,7 +8,7 @@ import { UpdateAuthDto } from '../dtos/user/update-auth.dto'
 import {
   throwUnverifiedUserError,
   throwInactiveUserError
-} from '../utils/error/errorHelpers'
+} from '../utils/error/errors.helper'
 import ormModule from '../config/ormModule'
 
 export class AuthService {
