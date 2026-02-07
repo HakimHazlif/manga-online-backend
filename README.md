@@ -210,6 +210,8 @@ See the next subsection **How to Generate a Translator** for implementation deta
 The **Translator** is a critical class responsible for converting the generic `FindOptions` type into ORM-specific query options.  
 `FindOptions` is the input type used by abstract service methods such as `find`, `findOne`, and `findOneBy`.
 
+The **Translator** is intended to be used within your **ORM-specific Repository Adapter**, where it acts as the translation layer between the domain-level abstractions and the underlying ORM implementation.
+
 Your responsibility is to map the generic `FindOptions` properties to ORM-specific query options, including:
 
 - `where`
