@@ -15,7 +15,7 @@ import { TypeOrmConfig } from './config/TypeOrmConfig'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
-import { FindOptions } from '../../core/ports/FindOptions'
+import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
 
 export class RepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>>
@@ -57,7 +57,7 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async findOneBy(
-    where: FindOptionsWhere<TEntity> | FindOptionsWhere<TEntity>[]
+    where: WhereCondition | WhereCondition[]
   ): Promise<TEntity | null> {
     const typeormFindOptions =
       OptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
