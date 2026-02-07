@@ -1,8 +1,8 @@
 import { OrmNames } from '../../config/ormModuleFactort'
 import { RepositoryConfig } from './BaseRepository'
 
-export interface OrmModule<OrmEquivalent> {
-  getDataSource(): OrmEquivalent
+export interface OrmModule<DataSourceEquivalent> {
+  getDataSource(): DataSourceEquivalent
 
   sqlQuery(query: string, parameters?: any[]): Promise<any>
 
