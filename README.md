@@ -143,6 +143,28 @@ Therefore, we take responsibility for explaining how to implement and extend the
 - For each entity signature, create an ORM-specific class that **implements or maps to the corresponding interface**.  
   These classes will define the ORM-specific structure, relationships, and metadata needed for the repository layer.
 
+### Example
+
+```ts
+import { IAuthor } from '../../../features/author/author.interface'
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm'
+
+@Entity('author', { schema: 'manga_online' })
+export class Author implements IAuthor {
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
+  id: number
+
+  @Column('varchar', { name: 'name', length: 255 })
+  name: string
+
+  // Define additional properties and relationships here
+}
+```
+
 ## Implement `IBaseRepository`:
 
 1. **Create a configuration interface that extends `RepositoryConfig`:**
