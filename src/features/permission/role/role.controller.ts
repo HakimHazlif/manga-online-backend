@@ -1,5 +1,5 @@
 import { RolesService } from './role.service'
-import AppError from '../../../utils/appError.class'
+import AppError from '../../../utils/error/AppError'
 import catchAsync from '../../../utils/catchAsync'
 import { IRole } from './role.interface'
 import { BaseController } from '../../../core/controllers/base.controller'

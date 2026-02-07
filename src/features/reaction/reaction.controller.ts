@@ -1,9 +1,7 @@
 import { BaseController } from '../../core/controllers/base.controller'
 import catchAsync from '../../utils/catchAsync'
-import {
-  CreatedResponse,
-  OkResponse
-} from '../../utils/successfulResponse.class'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { OkResponse } from '../../utils/response/OkResponse'
 import { IReaction } from './reaction.interface'
 import { ReactionService } from './reaction.service'
 

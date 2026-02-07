@@ -1,14 +1,12 @@
 import { MangaService } from './manga.service'
 import catchAsync from '../../utils/catchAsync'
 import { FindMangaParams } from './dto/find-manga.params'
-import {
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { IManga } from './manga.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class MangaController extends BaseController<
   IManga,

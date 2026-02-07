@@ -2,12 +2,7 @@ import fs from 'fs'
 import { CommentService } from './comment.service'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
-import AppError from '../../utils/appError.class'
-import {
-  CreatedResponse,
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
+import AppError from '../../utils/error/AppError'
 import { CommentImageService } from './commentImage.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
@@ -17,6 +12,9 @@ import { RepositoryConfig } from '../../core/ports/BaseRepository'
 import { Op } from '../../core/constants/Operators'
 import { BaseController } from '../../core/controllers/base.controller'
 import { CommentableTypes } from './enums/CommentableTypes'
+import { OkResponse } from '../../utils/response/OkResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
 
 export class CommentController extends BaseController<
   IComment,

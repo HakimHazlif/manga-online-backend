@@ -7,13 +7,13 @@ import {
   tokenController,
   userService
 } from '../config/instances'
-import AppError from '../utils/appError.class'
-import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
+import AppError from '../utils/error/AppError'
+import { GoogleOAuthProvider } from '../utils/oauth/GoogleOAuthProvider'
 import { OAuthProviders } from '../types/user.enum'
 import { AuthController } from './auth.controller'
-import { XOAuthProvider } from '../utils/xOAuth.class'
 import { Not } from 'typeorm'
-import { OkResponse } from '../utils/successfulResponse.class'
+import { OkResponse } from '../utils/response/OkResponse'
+import { XOAuthProvider } from '../utils/oauth/XOAuthProvider'
 
 export class OAuthController extends AuthController {
   constructor(

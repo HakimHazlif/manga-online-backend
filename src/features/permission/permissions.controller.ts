@@ -1,9 +1,9 @@
 import catchAsync from '../../utils/catchAsync'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import { PermissionsService } from './permissions.service'
-import { OkResponse } from '../../utils/successfulResponse.class'
 import { IPermission } from './permission.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class PermissionController extends BaseController<
   IPermission,

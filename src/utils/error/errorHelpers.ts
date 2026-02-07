@@ -1,6 +1,6 @@
-import { User } from '../adapters/typeorm/entities/users.entity'
-import { UserStatus } from '../types/user.enum'
-import AppError from './appError.class'
+import { User } from '../../adapters/typeorm/entities/users.entity'
+import { UserStatus } from '../../types/user.enum'
+import AppError from './AppError'
 
 export function throwInactiveUserError(user: User): void {
   if (user && user.status === UserStatus.unactive)

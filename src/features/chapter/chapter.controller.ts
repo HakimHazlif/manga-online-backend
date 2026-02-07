@@ -1,16 +1,14 @@
 import { ChapterService } from './chapter.service'
 import { FindChapterParams } from './dto/find-chapter.params'
 import catchAsync from '../../utils/catchAsync'
-import {
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { MangaService } from '../manga/manga.service'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { IChapter } from './chapter.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { OkResponse } from '../../utils/response/OkResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 
 export class ChapterController extends BaseController<
   IChapter,

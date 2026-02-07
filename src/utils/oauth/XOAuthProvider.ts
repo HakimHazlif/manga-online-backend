@@ -1,7 +1,7 @@
 import axios from 'axios'
-import { configController } from '../config/instances'
-import { OAuthProvider } from '../types/oauth'
-import AppError from './appError.class'
+import { configController } from '../../config/instances'
+import AppError from '../error/AppError'
+import { OAuthProvider } from '../../types/oauth'
 
 export class XOAuthProvider implements OAuthProvider {
   private accessToken: string | null = null

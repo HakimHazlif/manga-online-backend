@@ -1,5 +1,5 @@
 import { plainToInstance } from 'class-transformer'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { validate } from 'class-validator'
 import { getAllConstraints } from '../../utils/helperFuns'

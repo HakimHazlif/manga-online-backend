@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { Comictype } from '../../adapters/typeorm/entities/comictype.entity'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import {
   IBaseRepository,
   RepositoryConfig

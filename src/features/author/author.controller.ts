@@ -3,12 +3,10 @@ import { AuthorService } from './author.service'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { FindAuthorParams } from './dto/find-author.params'
-import {
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { IAuthor } from './author.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class AuthorController extends BaseController<
   IAuthor,

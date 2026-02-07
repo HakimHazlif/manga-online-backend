@@ -1,6 +1,6 @@
 import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import { AppDataSource } from '../../config/ormModule'
 import {
   IBaseRepository,

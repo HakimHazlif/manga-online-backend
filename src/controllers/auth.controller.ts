@@ -1,23 +1,23 @@
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
 import HttpRequest from '../common/interfaces/HttpRequest'
-import AppError from '../utils/appError.class'
+import AppError from '../utils/error/AppError'
 import catchAsync from '../utils/catchAsync'
 import 'dotenv/config'
 import { UserService } from '../services/user.service'
 import { CreateUserDto } from '../dtos/user/create-user.dto'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { Password } from '../utils/password.class'
-import { Token } from '../utils/token.class'
+import { Password } from '../utils/auth/Password'
+import { Token } from '../utils/auth/Token'
 import { AuthService } from '../services/auth.service'
 import { configController } from '../config/instances'
 
 import {
   AcceptedResponse,
-  OkResponse,
-  ResponseWithToken
-} from '../utils/successfulResponse.class'
-import { MailProcessor, TemplateNames } from '../utils/sendTemplate.class'
+} from '../utils/response/AcceptedResponse'
+import { MailProcessor, TemplateNames } from '../utils/mail/MailTemplate'
+import { OkResponse } from '../utils/response/OkResponse'
+import { ResponseWithToken } from '../utils/response/ResponseWithToken'
 
 export class AuthController {
   constructor(

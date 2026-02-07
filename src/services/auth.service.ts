@@ -1,14 +1,14 @@
 import { FindOptionsWhere, MoreThan } from 'typeorm'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { Password } from '../utils/password.class'
+import { Password } from '../utils/auth/Password'
 import { User } from '../adapters/typeorm/entities/users.entity'
-import AppError from '../utils/appError.class'
+import AppError from '../utils/error/AppError'
 import { CreateUserViaOAuthDto } from '../dtos/user/create-user.dto'
 import { UpdateAuthDto } from '../dtos/user/update-auth.dto'
 import {
   throwUnverifiedUserError,
   throwInactiveUserError
-} from '../utils/errors.helper'
+} from '../utils/error/errorHelpers'
 import ormModule from '../config/ormModule'
 
 export class AuthService {

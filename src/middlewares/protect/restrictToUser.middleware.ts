@@ -1,4 +1,4 @@
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 
 export const restrictToUser = catchAsync(async (req, res, next) => {

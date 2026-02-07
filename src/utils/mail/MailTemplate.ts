@@ -1,6 +1,6 @@
 import pug from 'pug'
-import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { emailController } from '../config/instances'
+import { UserResponseDto } from '../../dtos/user/user-response.dto'
+import { emailController } from '../../config/instances'
 
 export enum TemplateNames {
   passwordReset = 'passwordReset',

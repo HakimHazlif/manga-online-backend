@@ -4,12 +4,10 @@ import { RatingBodyDto } from './dto/rating-body.dto'
 import { RatingService } from './rating.service'
 import { IRating } from './rating.interface'
 import catchAsync from '../../utils/catchAsync'
-import {
-  CreatedResponse,
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { BaseController } from '../../core/controllers/base.controller'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class RatingController extends BaseController<IRating, RatingService> {
   constructor(ratingService: RatingService) {

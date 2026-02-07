@@ -1,5 +1,5 @@
 import { RequestBody } from '../../types/filter'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 
 type ReqParams = {

@@ -1,16 +1,14 @@
 import catchAsync from '../../utils/catchAsync'
-import {
-  CreatedResponse,
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import { Op } from '../../core/constants/Operators'
 import { FavoriteService } from './favorite.service'
 import { IFavorite } from './favorite.interface'
 import { BaseController } from '../../core/controllers/base.controller'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class FavoriteController extends BaseController<
   IFavorite,

@@ -1,7 +1,5 @@
 import { isUppercase, ValidationError } from 'class-validator'
-import AppError from './appError.class'
-import { User } from '../adapters/typeorm/entities/users.entity'
-import { UserStatus } from '../types/user.enum'
+import AppError from './error/AppError'
 
 export function getOffsetByPageParam(page: number, limit: number = 20): number {
   if (page <= 0) return 0

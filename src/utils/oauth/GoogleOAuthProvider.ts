@@ -1,7 +1,7 @@
 import axios, { AxiosResponse } from 'axios'
-import { configController } from '../config/instances'
-import AppError from './appError.class'
-import { OAuthProvider } from '../types/oauth'
+import { configController } from '../../config/instances'
+import AppError from '../error/AppError'
+import { OAuthProvider } from '../../types/oauth'
 
 export class GoogleOAuthProvider implements OAuthProvider {
   accessToken: string | null = null

@@ -2,16 +2,14 @@ import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
 import { BookmarkStatus } from './enums/BookmarkStatus'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
-import {
-  CreatedResponse,
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
 import { IBookmark } from './bookmark.interface'
 import { BookmarkService } from './bookmark.service'
 import { BaseController } from '../../core/controllers/base.controller'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
 
 export class BookmarkController extends BaseController<
   IBookmark,

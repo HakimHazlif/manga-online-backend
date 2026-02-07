@@ -4,7 +4,7 @@ import { User } from '../adapters/typeorm/entities/users.entity'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
 import { UpdateUserDto } from '../dtos/user/update-user.dto'
 import { UserStatus } from '../types/user.enum'
-import AppError from '../utils/appError.class'
+import AppError from '../utils/error/AppError'
 import { FindOptionsWhere } from 'typeorm'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
@@ -13,7 +13,7 @@ import { FindUserParams } from '../dtos/user/find-user.params'
 import {
   throwUnverifiedUserError,
   throwInactiveUserError
-} from '../utils/errors.helper'
+} from '../utils/error/errorHelpers'
 import ormModule from '../config/ormModule'
 
 export class UserService {

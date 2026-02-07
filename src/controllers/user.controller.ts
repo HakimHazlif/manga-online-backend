@@ -4,13 +4,12 @@ import catchAsync from '../utils/catchAsync'
 import { FindUserParams } from '../dtos/user/find-user.params'
 import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
-import AppError from '../utils/appError.class'
-import {
-  OkResponse,
-  OkResponseWithMetadata
-} from '../utils/successfulResponse.class'
+import AppError from '../utils/error/AppError'
+
 import path from 'path'
 import { UserResponseDto } from '../dtos/user/user-response.dto'
+import { OkResponse } from '../utils/response/OkResponse'
+import { OkResponseWithMetadata } from '../utils/response/OkResponseWithMetadata'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}

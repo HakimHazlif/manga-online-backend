@@ -2,13 +2,11 @@ import { AllService } from '../ports/allService'
 import { BaseFilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import AppError from '../../utils/appError.class'
+import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
-import {
-  CreatedResponse,
-  OkResponse,
-  OkResponseWithMetadata
-} from '../../utils/successfulResponse.class'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { OkResponse } from '../../utils/response/OkResponse'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
 
 export abstract class BaseController<
   TEntity,

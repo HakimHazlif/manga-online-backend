@@ -2,21 +2,22 @@ import { AuthController } from '../controllers/auth.controller'
 import { UserController } from '../controllers/user.controller'
 import { AuthService } from '../services/auth.service'
 import { UserService } from '../services/user.service'
-import { Mail } from '../utils/email.class'
-import { Password } from '../utils/password.class'
-import { Token } from '../utils/token.class'
+import { Mail } from '../utils/mail/Mail'
+import { Password } from '../utils/auth/Password'
+import { Token } from '../utils/auth/Token'
 import { Config } from './config'
 import { OAuthController } from '../controllers/oauth.controller'
-import { GoogleOAuthProvider } from '../utils/googleOAuth.class'
-import { XOAuthProvider } from '../utils/xOAuth.class'
-import { Avatar, CommentImageUploader } from '../utils/ImageUploader.class'
+import { GoogleOAuthProvider } from '../utils/oauth/GoogleOAuthProvider'
+import { AvatarUploader } from '../utils/imageUploaders/AvatarUploader'
+import { XOAuthProvider } from '../utils/oauth/XOAuthProvider'
+import { CommentImageUploader } from '../utils/imageUploaders/CommentImageUploader'
 
 // utils
 export const passwordController = new Password()
 export const tokenController = new Token()
 export const emailController = Mail.getInstance()
 export const configController = Config.getInstance()
-export const avatarUploader = new Avatar()
+export const avatarUploader = new AvatarUploader()
 export const commentImageUploader = new CommentImageUploader()
 
 // services
