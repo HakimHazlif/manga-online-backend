@@ -126,6 +126,23 @@ To decouple this application's architecture from direct dependency on a specific
 
 Therefore, we take responsibility for explaining how to implement and extend these intermediaries, along with some best-practice recommendations.
 
+## Create an ORM-Specific directory
+
+1. **Name the directory after your current ORM module**:
+   - Inside the `adapters` directory, create a new folder named after the ORM you are using.
+
+   - This folder will contain all classes and interfaces that **implement or extend the ORM's entities** and repositories.
+
+## Create Your ORM-Specific Entity Classes
+
+- The application defines a set of entity signatures:  
+  `IManga`, `IChapter`, `IPage`, `ICategory`, `ICategoryManga`, `IAuthor`, `IComictype`, `IPost`, `IStatus`, `IUser`, `IBookmarks`, `IFavorite`, `IRating`, `IComment`, `ICommentImage`, `IReaction`, `IPermission`, `IPermissionRole`, `IRole`.
+
+- Inside the `adapters/[ORM name]` directory, create a new folder called `entities`.
+
+- For each entity signature, create an ORM-specific class that **implements or maps to the corresponding interface**.  
+  These classes will define the ORM-specific structure, relationships, and metadata needed for the repository layer.
+
 ## Implement `IBaseRepository`:
 
 1. **Create a configuration interface that extends `RepositoryConfig`:**
