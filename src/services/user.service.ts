@@ -10,11 +10,12 @@ import { PaginationParams } from '../common/pagination.params'
 import { SortationParams } from '../common/sortation.params'
 import { Filter } from '../utils/filter.class'
 import { FindUserParams } from '../dtos/user/find-user.params'
-import {
-  throwUnverifiedUserError,
-  throwInactiveUserError
-} from '../utils/error/errorHelpers'
+
 import ormModule from '../config/ormModule'
+import {
+  throwInactiveUserError,
+  throwUnverifiedUserError
+} from '../utils/error/errors.helper'
 
 export class UserService {
   private userRepository = ormModule.getDataSource().getRepository(User)
