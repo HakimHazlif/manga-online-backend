@@ -203,7 +203,57 @@ Many repository methods require `FindOptions`, `WhereCondition`, or `Partial<TEn
 - `order`
 - `take` & `skip` (pagination)
 
-See **How to Generate a Translator** for implementation details and examples.
+See the next subsection **How to Generate a Translator** for implementation details and examples.
+
+## How to Generate a Translator
+
+The **Translator** is a critical class responsible for converting the generic `FindOptions` type into ORM-specific query options.  
+`FindOptions` is the input type used by abstract service methods such as `find`, `findOne`, and `findOneBy`.
+
+Your responsibility is to map the generic `FindOptions` properties to ORM-specific query options, including:
+
+- `where`
+- `select`
+- `relations`
+- `order`
+- `take`
+- `skip`
+
+To achieve this, follow the recommendations below.
+
+### 1. Create a Translator Class
+
+```ts
+export class TypeOrmOptionsTranslator {}
+```
+
+### 2. Define Static Translation Methods:
+
+Generate the following static methods inside the Translator:
+
+- `translateToFindMany`
+  Takes `options: FindOptions` and returns ORM-specific find-many options.
+
+- `translateToFindOne`
+  Takes `options: FindOptions` and returns ORM-specific find-one options.
+
+- `translateToFindOptionsWhere`
+  Takes `options: WhereCondition | WhereCondition[]` and converts them to ORM-specific where clauses.
+
+- `translateForDeepPartial`
+  Takes `data: Partial<T> | Partial<T>[]` and converts it to the ORM’s supported deep-partial format.
+
+- You may add additional helper or utility methods as needed to support your translation logic.
+
+### 3. Create an `OperatorConverter`:
+
+Some query operators (such as NOT, IS NULL, and other SQL operators) are ORM-specific. To handle this cleanly, the Translator should depend on an `OperatorConverter`.
+
+1. Create an `OperatorConverter` class that implements `IOperatorConverter`.
+
+2. For each supported operator, return the corresponding ORM-specific operator implementation.
+
+This design keeps operator logic isolated and allows the Translator to remain extensible and ORM-agnostic.
 
 ## Implement OrmModule interface:
 
