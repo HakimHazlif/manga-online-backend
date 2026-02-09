@@ -3,13 +3,13 @@ import { UserController } from '../features/user/user.controller'
 import { AuthService } from '../features/user/auth/auth.service'
 import { UserService } from '../features/user/user.service'
 import { Mail } from '../utils/mail/Mail'
-import { Password } from '../utils/auth/Password'
-import { Token } from '../utils/auth/Token'
+import { Password } from '../features/user/auth/utils/Password'
+import { Token } from '../features/user/auth/utils/Token'
 import { Config } from './config'
-import { OAuthController } from '../controllers/oauth.controller'
-import { GoogleOAuthProvider } from '../utils/oauth/GoogleOAuthProvider'
+import { OAuthController } from '../features/user/oauth/oauth.controller'
+import { GoogleOAuthProvider } from '../features/user/oauth/providers/GoogleOAuthProvider'
 import { AvatarUploader } from '../utils/imageUploaders/AvatarUploader'
-import { XOAuthProvider } from '../utils/oauth/XOAuthProvider'
+import { XOAuthProvider } from '../features/user/oauth/providers/XOAuthProvider'
 import { CommentImageUploader } from '../utils/imageUploaders/CommentImageUploader'
 
 // utils
@@ -23,7 +23,3 @@ export const commentImageUploader = new CommentImageUploader()
 // services
 
 // contollers
-export const oAuthController = new OAuthController(
-  new GoogleOAuthProvider(),
-  new XOAuthProvider()
-)

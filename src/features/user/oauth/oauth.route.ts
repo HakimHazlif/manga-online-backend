@@ -1,5 +1,5 @@
 import express from 'express'
-import { oAuthController } from '../config/instances'
+import { oAuthController } from './oauth.module'
 
 const router = express.Router()
 

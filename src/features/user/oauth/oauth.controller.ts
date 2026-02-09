@@ -1,26 +1,26 @@
 import crypto from 'crypto'
-import catchAsync from '../utils/catchAsync'
+import catchAsync from '../../../utils/catchAsync'
 import {
-  authService,
   configController,
   passwordController,
-  tokenController,
-  userService
-} from '../config/instances'
-import AppError from '../utils/error/AppError'
-import { GoogleOAuthProvider } from '../utils/oauth/GoogleOAuthProvider'
-import { OAuthProviders } from '../types/user.enum'
-import { AuthController } from '../features/user/auth/auth.controller'
+  tokenController
+} from '../../../config/instances'
+import AppError from '../../../utils/error/AppError'
+import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
+import { AuthController } from '../auth/auth.controller'
 import { Not } from 'typeorm'
-import { OkResponse } from '../utils/response/OkResponse'
-import { XOAuthProvider } from '../utils/oauth/XOAuthProvider'
+import { OkResponse } from '../../../utils/response/OkResponse'
+import { XOAuthProvider } from './providers/XOAuthProvider'
+import { authService } from '../auth/auth.module'
+import { userService } from '../user.module'
+import { OAuthProviders } from './enums/OAuthProviders.enum'
 
 export class OAuthController extends AuthController {
   constructor(
     private readonly googleOAuth: GoogleOAuthProvider,
     private readonly xOAuth: XOAuthProvider
   ) {
-    super(userService, authService, passwordController, tokenController)
+    super(authService, userService, passwordController, tokenController)
   }
 
   getGoogleAuthUrl = catchAsync(async (req, res, next) => {

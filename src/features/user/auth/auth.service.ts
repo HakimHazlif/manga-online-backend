@@ -1,5 +1,5 @@
 import { UserResponseDto } from '../dto/user-response.dto'
-import { Password } from '../../../utils/auth/Password'
+import { Password } from './utils/Password'
 import AppError from '../../../utils/error/AppError'
 import { CreateUserViaOAuthDto } from '../dto/create-user.dto'
 import { UpdateAuthDto } from '../dto/update-auth.dto'

@@ -1,7 +1,7 @@
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
-import { UserResponseDto } from '../../features/user/dto/user-response.dto'
-import { configController } from '../../config/instances'
+import { UserResponseDto } from '../../dto/user-response.dto'
+import { configController } from '../../../../config/instances'
 
 export class Token {
   signToken(user: UserResponseDto, isRefresh: boolean) {
