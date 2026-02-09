@@ -7,7 +7,7 @@ import {
   IsString,
   Length
 } from 'class-validator'
-import { Theme } from '../../types/user.enum'
+import { Theme } from '../../../types/user.enum'
 
 export class UpdateProfileDto {
   @Expose()

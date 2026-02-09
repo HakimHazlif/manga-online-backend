@@ -1,11 +1,11 @@
 import express from 'express'
 import { authController } from '../config/instances'
-import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { PasswordForgetDto } from '../dtos/user/forget-password.dto'
-import { PasswordResetDto } from '../dtos/user/reset-password.dto'
-import { UpdatePasswordDto } from '../dtos/user/update-password.dto'
-import { UpdateUsernameDto } from '../dtos/user/update-username.dto'
-import { UpdateEmailDto } from '../dtos/user/update-email.dto'
+import { CreateUserDto } from '../features/user/dto/create-user.dto'
+import { PasswordForgetDto } from '../features/user/dto/forget-password.dto'
+import { PasswordResetDto } from '../features/user/dto/reset-password.dto'
+import { UpdatePasswordDto } from '../features/user/dto/update-password.dto'
+import { UpdateUsernameDto } from '../features/user/dto/update-username.dto'
+import { UpdateEmailDto } from '../features/user/dto/update-email.dto'
 import { validateBodyDto } from '../middlewares/requests/validateBodyDto.middleware'
 
 const router = express.Router()

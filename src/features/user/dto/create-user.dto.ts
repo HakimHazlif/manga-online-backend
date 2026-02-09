@@ -6,7 +6,7 @@ import {
   Length,
   MinLength
 } from 'class-validator'
-import { OAuthProviders } from '../../types/user.enum'
+import { OAuthProviders } from '../../../types/user.enum'
 
 export class CreateUserDto {
   @Expose()

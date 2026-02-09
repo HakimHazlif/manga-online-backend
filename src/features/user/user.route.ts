@@ -1,15 +1,12 @@
 import express from 'express'
-import {
-  authController,
-  avatarUploader,
-  userController
-} from '../config/instances'
-import { UpdateProfileDto } from '../dtos/user/update-profile.dto'
-import { permissionController } from '../features/permission/permission.module'
-import { setPaginationAndSortation } from '../middlewares/queries/setPaginationAndSortation.middleware'
-import { setUserFilter } from '../middlewares/queries/setUserFilter.middleware'
-import { validRequiredParams } from '../middlewares/requests/validateRequestParams'
-import { validateBodyDto } from '../middlewares/requests/validateBodyDto.middleware'
+import { authController, avatarUploader } from '../../config/instances'
+import { UpdateProfileDto } from './dto/update-profile.dto'
+import { permissionController } from '../permission/permission.module'
+import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { setUserFilter } from '../../middlewares/queries/setUserFilter.middleware'
+import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { userController } from './user.module'
 
 const router = express.Router()
 

@@ -1,3 +1,6 @@
+import { Repository } from 'typeorm'
+import { IBaseRepository, RepositoryConfig } from './BaseRepository'
+
 export interface RepoRegistry {
   Author: IBaseRepository<any, RepositoryConfig>
   Manga: IBaseRepository<any, RepositoryConfig>
@@ -15,4 +18,5 @@ export interface RepoRegistry {
   Bookmark: IBaseRepository<any, RepositoryConfig>
   Favorite: IBaseRepository<any, RepositoryConfig>
   Rating: IBaseRepository<any, RepositoryConfig>
+  User: IBaseRepository<any, RepositoryConfig>
 }

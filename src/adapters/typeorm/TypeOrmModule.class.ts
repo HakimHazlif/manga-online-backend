@@ -26,6 +26,7 @@ import { CommentImage } from './entities/commentImage.entity'
 import { Post } from './entities/post.entity'
 import { Bookmark } from './entities/bookmark.entity'
 import { Favorite } from './entities/favorite.entity'
+import { User } from './entities/users.entity'
 
 export class TypeOrmModule implements OrmModule<DataSource> {
   private readonly repoRegistry: RepoRegistry
@@ -56,7 +57,8 @@ export class TypeOrmModule implements OrmModule<DataSource> {
       Post: this.createRepository(Post),
       Bookmark: this.createRepository(Bookmark),
       Favorite: this.createRepository(Favorite),
-      Rating: this.createRepository(Rating)
+      Rating: this.createRepository(Rating),
+      User: this.createRepository(User)
     }
   }
 

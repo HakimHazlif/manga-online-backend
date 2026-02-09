@@ -9,7 +9,7 @@ export class Filter {
   private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
 
   constructor(
-    private readonly table: string,
+    private readonly alias: string,
     private readonly filters: FilterQuery
   ) {}
 
@@ -22,7 +22,7 @@ export class Filter {
 
   giveWhereClause(): { where: string; value: FilterQuery }[] {
     Object.entries(this.filters).forEach(([key, value]) => {
-      const match = key.match(this.squareBracketsRegex) // from query like name[ne], releaseDate=[gte]2010
+      const match = key.match(this.squareBracketsRegex) // from query like name[ne], releaseDate[gte]
 
       const realKey = match ? match[1] : key
       const n = match ? match[2] : ''
@@ -32,14 +32,14 @@ export class Filter {
 
       if (op === 'IN') {
         const clause = new InClause(
-          this.table,
+          this.alias,
           realKey,
           value
         ).giveWhereClause()
         this.buildWhereClause(clause.andWhere, clause.value)
       } else if (op === 'LIKE') {
         const clause = new LikeClause(
-          this.table,
+          this.alias,
           realKey,
           value
         ).giveWhereClause()
@@ -47,7 +47,7 @@ export class Filter {
         this.buildWhereClause(clause.andWhere, clause.value)
       } else {
         const clause = new WhereClause(
-          this.table,
+          this.alias,
           realKey,
           `${realKey}${n}`,
           value,

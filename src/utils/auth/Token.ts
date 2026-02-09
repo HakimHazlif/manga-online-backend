@@ -1,6 +1,6 @@
 import jwt, { JwtPayload } from 'jsonwebtoken'
 import crypto from 'crypto'
-import { UserResponseDto } from '../../dtos/user/user-response.dto'
+import { UserResponseDto } from '../../features/user/dto/user-response.dto'
 import { configController } from '../../config/instances'
 
 export class Token {

@@ -1,5 +1,5 @@
-import { User } from '../../adapters/typeorm/entities/users.entity'
-import { OAuthProviders, Theme } from '../../types/user.enum'
+import { IUser } from '../../../types/entities/user.interface'
+import { OAuthProviders, Theme } from '../../../types/user.enum'
 
 export class UserResponseDto {
   id: number
@@ -17,7 +17,7 @@ export class UserResponseDto {
   lastLogin: Date
   password: string | null | undefined
 
-  constructor(user: User, addPassword: boolean = false) {
+  constructor(user: IUser, addPassword: boolean = false) {
     this.id = user.id
     this.providerId = user.providerId ? user.providerId : undefined
     this.authProvider = user.authProvider ? user.authProvider : undefined

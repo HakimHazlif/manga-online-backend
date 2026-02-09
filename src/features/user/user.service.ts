@@ -1,24 +1,29 @@
 import 'dotenv/config'
-import { CreateUserDto } from '../dtos/user/create-user.dto'
-import { User } from '../adapters/typeorm/entities/users.entity'
-import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { UpdateUserDto } from '../dtos/user/update-user.dto'
-import { UserStatus } from '../types/user.enum'
-import AppError from '../utils/error/AppError'
-import { FindOptionsWhere } from 'typeorm'
-import { PaginationParams } from '../common/pagination.params'
-import { SortationParams } from '../common/sortation.params'
-import { Filter } from '../utils/filter.class'
-import { FindUserParams } from '../dtos/user/find-user.params'
-
-import ormModule from '../config/ormModule'
+import { CreateUserDto } from './dto/create-user.dto'
+import { UserResponseDto } from './dto/user-response.dto'
+import { UpdateUserDto } from './dto/update-user.dto'
+import { UserStatus } from '../../types/user.enum'
+import AppError from '../../utils/error/AppError'
+import { PaginationParams } from '../../common/pagination.params'
+import { SortationParams } from '../../common/sortation.params'
+import { Filter } from '../../utils/filter.class'
+import { FindUserParams } from './dto/find-user.params'
 import {
   throwInactiveUserError,
   throwUnverifiedUserError
-} from '../utils/error/errors.helper'
+} from '../../utils/error/errors.helper'
+import { IUser } from '../../types/entities/user.interface'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../core/ports/BaseRepository'
 
 export class UserService {
-  private userRepository = ormModule.getDataSource().getRepository(User)
+  // private userRepository = ormModule.getDataSource().getRepository(User)
+
+  constructor(
+    protected readonly userRepository: IBaseRepository<IUser, RepositoryConfig>
+  ) {}
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
@@ -49,12 +54,12 @@ export class UserService {
   }
 
   async findAll(
-    userFilters: FindUserParams,
-    pagination: PaginationParams,
-    sortation: SortationParams,
-    searcherId: number
+    userFilters?: FindUserParams,
+    pagination?: PaginationParams,
+    sortation?: SortationParams,
+    searcherId?: number
     // byAdmin: boolean = fasle
-  ): Promise<[User[], number]> {
+  ): Promise<[IUser[], number]> {
     const query = this.userRepository
       .createQueryBuilder('users')
       .select([
@@ -100,7 +105,7 @@ export class UserService {
   }
 
   async findUser(
-    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -108,7 +113,7 @@ export class UserService {
   }
 
   async findActiveVerifiedUser(
-    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -119,7 +124,7 @@ export class UserService {
   }
 
   async findPotentialUser(
-    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
+    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
   ): Promise<UserResponseDto | null> {
     const user = await this.userRepository.findOne({
       where
@@ -164,8 +169,8 @@ export class UserService {
   }
 
   private async findUserOrFail(
-    where: FindOptionsWhere<User> | FindOptionsWhere<User>[]
-  ): Promise<User> {
+    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
+  ): Promise<IUser> {
     console.log('auth', 'hello1')
 
     const user = await this.userRepository.findOne({

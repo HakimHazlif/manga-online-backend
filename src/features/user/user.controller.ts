@@ -1,15 +1,15 @@
 import fs from 'fs/promises'
-import { UserService } from '../services/user.service'
-import catchAsync from '../utils/catchAsync'
-import { FindUserParams } from '../dtos/user/find-user.params'
-import { PaginationParams } from '../common/pagination.params'
-import { SortationParams } from '../common/sortation.params'
-import AppError from '../utils/error/AppError'
+import { UserService } from './user.service'
+import catchAsync from '../../utils/catchAsync'
+import { FindUserParams } from './dto/find-user.params'
+import { PaginationParams } from '../../common/pagination.params'
+import { SortationParams } from '../../common/sortation.params'
+import AppError from '../../utils/error/AppError'
 
 import path from 'path'
-import { UserResponseDto } from '../dtos/user/user-response.dto'
-import { OkResponse } from '../utils/response/OkResponse'
-import { OkResponseWithMetadata } from '../utils/response/OkResponseWithMetadata'
+import { UserResponseDto } from './dto/user-response.dto'
+import { OkResponse } from '../../utils/response/OkResponse'
+import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
