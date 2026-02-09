@@ -10,7 +10,7 @@ import {
 import AppError from '../utils/error/AppError'
 import { GoogleOAuthProvider } from '../utils/oauth/GoogleOAuthProvider'
 import { OAuthProviders } from '../types/user.enum'
-import { AuthController } from './auth.controller'
+import { AuthController } from '../features/user/auth/auth.controller'
 import { Not } from 'typeorm'
 import { OkResponse } from '../utils/response/OkResponse'
 import { XOAuthProvider } from '../utils/oauth/XOAuthProvider'

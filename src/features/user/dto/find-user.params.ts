@@ -8,7 +8,8 @@ import {
   IsPositive,
   IsString
 } from 'class-validator'
-import { Theme, UserStatus } from '../../../types/user.enum'
+import { Theme } from '../enums/Theme.enum'
+import { UserStatus } from '../enums/UserStatus.enum'
 
 export class FindUserParams {
   @IsOptional()

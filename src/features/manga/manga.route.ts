@@ -1,5 +1,4 @@
 import express from 'express'
-import { authController } from '../../config/instances'
 import commentRouter from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
@@ -15,6 +14,7 @@ import { setPaginationAndSortation } from '../../middlewares/queries/setPaginati
 import { setFilter } from '../../middlewares/queries/setFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 

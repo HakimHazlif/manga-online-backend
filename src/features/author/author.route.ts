@@ -1,12 +1,12 @@
 import express from 'express'
 import { authorController } from './author.module'
-import { authController } from '../../config/instances'
 import { permissionController } from '../permission/permission.module'
 import { CreateAuthorDto } from './dto/create-author.dto'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
 import { setFilter } from '../../middlewares/queries/setFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 

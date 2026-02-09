@@ -1,5 +1,5 @@
 import express from 'express'
-import { authController, commentImageUploader } from '../../config/instances'
+import { commentImageUploader } from '../../config/instances'
 import { commentController } from './comment.module'
 import { permissionController } from '../permission/permission.module'
 import { CreateCommentDto, CreateImagesDto } from './dto/create-comment.dto'
@@ -9,6 +9,7 @@ import { restrictToUser } from '../../middlewares/protect/restrictToUser.middlew
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router({ mergeParams: true })
 

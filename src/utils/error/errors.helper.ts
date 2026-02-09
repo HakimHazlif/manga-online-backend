@@ -1,9 +1,9 @@
 import { User } from '../../adapters/typeorm/entities/users.entity'
-import { UserStatus } from '../../types/user.enum'
+import { UserStatus } from '../../features/user/enums/UserStatus.enum'
 import AppError from './AppError'
 
 export function throwInactiveUserError(user: User): void {
-  if (user && user.status === UserStatus.unactive)
+  if (user && user.status === UserStatus.inactive)
     throw new AppError(
       'نأسف أن حسابك تم حذفه من طرفك. لا تستطيع تسجيل الدخول بنفس اسم المستخدم أو البريد الالكتروني',
       410

@@ -1,26 +1,26 @@
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
-import HttpRequest from '../common/interfaces/HttpRequest'
-import AppError from '../utils/error/AppError'
-import catchAsync from '../utils/catchAsync'
+import HttpRequest from '../../../common/interfaces/HttpRequest'
+import AppError from '../../../utils/error/AppError'
+import catchAsync from '../../../utils/catchAsync'
 import 'dotenv/config'
-import { UserService } from '../features/user/user.service'
-import { CreateUserDto } from '../features/user/dto/create-user.dto'
-import { UserResponseDto } from '../features/user/dto/user-response.dto'
-import { Password } from '../utils/auth/Password'
-import { Token } from '../utils/auth/Token'
-import { AuthService } from '../services/auth.service'
-import { configController } from '../config/instances'
+import { UserService } from '../user.service'
+import { CreateUserDto } from '../dto/create-user.dto'
+import { UserResponseDto } from '../dto/user-response.dto'
+import { Password } from '../../../utils/auth/Password'
+import { Token } from '../../../utils/auth/Token'
+import { AuthService } from './auth.service'
+import { configController } from '../../../config/instances'
 
-import { AcceptedResponse } from '../utils/response/AcceptedResponse'
-import { MailProcessor, TemplateNames } from '../utils/mail/MailTemplate'
-import { OkResponse } from '../utils/response/OkResponse'
-import { ResponseWithToken } from '../utils/response/ResponseWithToken'
+import { AcceptedResponse } from '../../../utils/response/AcceptedResponse'
+import { MailProcessor, TemplateNames } from '../../../utils/mail/MailTemplate'
+import { OkResponse } from '../../../utils/response/OkResponse'
+import { ResponseWithToken } from '../../../utils/response/ResponseWithToken'
 
 export class AuthController {
   constructor(
-    protected readonly userService: UserService,
     protected readonly authService: AuthService,
+    protected readonly userService: UserService,
     private readonly password: Password,
     private readonly token: Token
   ) {}

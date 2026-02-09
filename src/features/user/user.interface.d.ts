@@ -1,3 +1,6 @@
+import { Theme } from './enums/Theme.enum'
+import { UserStatus } from './enums/UserStatus.enum'
+
 export interface IUser {
   id: number
 

@@ -1,4 +1,4 @@
-import { Theme } from '../../../types/user.enum'
+import { Theme } from '../enums/Theme.enum'
 
 export class UpdateUserDto {
   username?: string

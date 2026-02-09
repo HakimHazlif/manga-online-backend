@@ -2,7 +2,6 @@ import 'dotenv/config'
 import { CreateUserDto } from './dto/create-user.dto'
 import { UserResponseDto } from './dto/user-response.dto'
 import { UpdateUserDto } from './dto/update-user.dto'
-import { UserStatus } from '../../types/user.enum'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
@@ -12,11 +11,12 @@ import {
   throwInactiveUserError,
   throwUnverifiedUserError
 } from '../../utils/error/errors.helper'
-import { IUser } from '../../types/entities/user.interface'
+import { IUser } from './user.interface'
 import {
   IBaseRepository,
   RepositoryConfig
 } from '../../core/ports/BaseRepository'
+import { UserStatus } from './enums/UserStatus.enum'
 
 export class UserService {
   // private userRepository = ormModule.getDataSource().getRepository(User)
@@ -160,7 +160,7 @@ export class UserService {
   }
 
   async deleteUser(user: UserResponseDto): Promise<void> {
-    const deleteMe = Object.assign(user, { status: UserStatus.unactive })
+    const deleteMe = Object.assign(user, { status: UserStatus.inactive })
     await this.userRepository.save(deleteMe)
   }
 

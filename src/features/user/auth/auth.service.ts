@@ -1,29 +1,35 @@
-import { FindOptionsWhere, MoreThan } from 'typeorm'
-import { UserResponseDto } from '../features/user/dto/user-response.dto'
-import { Password } from '../utils/auth/Password'
-import { User } from '../adapters/typeorm/entities/users.entity'
-import AppError from '../utils/error/AppError'
-import { CreateUserViaOAuthDto } from '../features/user/dto/create-user.dto'
-import { UpdateAuthDto } from '../features/user/dto/update-auth.dto'
+import { UserResponseDto } from '../dto/user-response.dto'
+import { Password } from '../../../utils/auth/Password'
+import AppError from '../../../utils/error/AppError'
+import { CreateUserViaOAuthDto } from '../dto/create-user.dto'
+import { UpdateAuthDto } from '../dto/update-auth.dto'
 import {
   throwUnverifiedUserError,
   throwInactiveUserError
-} from '../utils/error/errors.helper'
-import ormModule from '../config/ormModule'
+} from '../../../utils/error/errors.helper'
+import {
+  IBaseRepository,
+  RepositoryConfig
+} from '../../../core/ports/BaseRepository'
+import { IUser } from '../user.interface'
+import { Op } from '../../../core/constants/Operators'
 
 export class AuthService {
-  private readonly userRepository = ormModule
-    .getDataSource()
-    .getRepository(User)
+  // private readonly userRepository = ormModule
+  //   .getDataSource()
+  //   .getRepository(User)
 
-  constructor(private readonly password: Password) {}
+  constructor(
+    private readonly userRepository: IBaseRepository<IUser, RepositoryConfig>,
+    private readonly password: Password
+  ) {}
 
   async createUserViaOAuth(
     createUserDto: CreateUserViaOAuthDto
   ): Promise<UserResponseDto> {
     const user = this.userRepository.create(createUserDto)
 
-    const savedUser = (await this.userRepository.save(user)) as unknown as User
+    const savedUser = (await this.userRepository.save(user)) as unknown as IUser
 
     return new UserResponseDto(savedUser)
   }
@@ -31,7 +37,7 @@ export class AuthService {
   async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
     const where = {
       passwordResetToken: token,
-      passwordResetExpires: MoreThan(new Date(Date.now() - 1000))
+      passwordResetExpires: Op.greatThan(new Date(Date.now() - 1000))
     }
 
     const user = await this.userRepository.findOne({ where })
@@ -65,7 +71,7 @@ export class AuthService {
     email: string,
     password: string
   ): Promise<UserResponseDto | null> {
-    const where: FindOptionsWhere<User>[] = [
+    const where: RepositoryConfig['whereOptions'][] = [
       { email },
       { username: email }
       // user can input their email or username only in one field input called email by defaul

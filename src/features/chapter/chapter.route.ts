@@ -2,7 +2,6 @@ import express from 'express'
 import commentRouter from '../../features/comment/comment.route'
 import bookmarkRouter from '../bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
-import { authController } from '../../config/instances'
 import { CreateChapterDto } from './dto/create-chapter.dto'
 import { UpdateChapterDto } from './dto/update-chapter.dto'
 import { permissionController } from '../permission/permission.module'
@@ -13,6 +12,7 @@ import { setPaginationAndSortation } from '../../middlewares/queries/setPaginati
 import { setFilter } from '../../middlewares/queries/setFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 

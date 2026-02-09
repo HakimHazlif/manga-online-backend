@@ -1,7 +1,7 @@
 import express from 'express'
-import { authController } from '../../config/instances'
 import { favoriteController } from './favorite.module'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router({ mergeParams: true })
 

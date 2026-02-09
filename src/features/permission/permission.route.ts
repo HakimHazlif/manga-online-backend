@@ -1,8 +1,8 @@
 import express from 'express'
-import { authController } from '../../config/instances'
 import { permissionController } from './permission.module'
 import { roleController } from './role/role.module'
 import { permissionRoleController } from './permissionRole/permissionRole.module'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 

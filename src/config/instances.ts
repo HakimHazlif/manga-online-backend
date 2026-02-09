@@ -1,6 +1,6 @@
-import { AuthController } from '../controllers/auth.controller'
+import { AuthController } from '../features/user/auth/auth.controller'
 import { UserController } from '../features/user/user.controller'
-import { AuthService } from '../services/auth.service'
+import { AuthService } from '../features/user/auth/auth.service'
 import { UserService } from '../features/user/user.service'
 import { Mail } from '../utils/mail/Mail'
 import { Password } from '../utils/auth/Password'
@@ -21,18 +21,9 @@ export const avatarUploader = new AvatarUploader()
 export const commentImageUploader = new CommentImageUploader()
 
 // services
-export const userService = new UserService()
-export const authService = new AuthService(passwordController)
 
 // contollers
-export const authController = new AuthController(
-  userService,
-  authService,
-  passwordController,
-  tokenController
-)
 export const oAuthController = new OAuthController(
   new GoogleOAuthProvider(),
   new XOAuthProvider()
 )
-export const userController = new UserController(userService)

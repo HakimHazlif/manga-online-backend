@@ -1,11 +1,11 @@
 import express from 'express'
 
 import { RatingBodyDto } from './dto/rating-body.dto'
-import { authController } from '../../config/instances'
 import { ratingController } from './rating.module'
 import { getGuestIpAddress } from '../../middlewares/queries/getGuestIpAddress.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../user/auth/auth.module'
 
 const router = express.Router({ mergeParams: true })
 

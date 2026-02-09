@@ -1,5 +1,5 @@
 import express from 'express'
-import { authController, avatarUploader } from '../../config/instances'
+import { avatarUploader } from '../../config/instances'
 import { UpdateProfileDto } from './dto/update-profile.dto'
 import { permissionController } from '../permission/permission.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
@@ -7,6 +7,7 @@ import { setUserFilter } from '../../middlewares/queries/setUserFilter.middlewar
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { userController } from './user.module'
+import { authController } from './auth/auth.module'
 
 const router = express.Router()
 
