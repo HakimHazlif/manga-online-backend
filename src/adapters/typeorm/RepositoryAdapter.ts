@@ -120,8 +120,4 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
   getTypeOrmRepository(): Repository<TEntity> {
     return this.typeormRepo
   }
-
-  getDataSource() {
-    return this.dataSourceManger.getDataSource()
-  }
 }
