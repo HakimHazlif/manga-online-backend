@@ -9,7 +9,6 @@ import {
   Unique,
   UpdateDateColumn
 } from 'typeorm'
-import { OAuthProviders } from '../../../types/user.enum'
 import { Chapter } from './chapter.entity'
 import { Manga } from './manga.entity'
 import { Rating } from './rating.entity'
@@ -21,6 +20,7 @@ import { Favorite } from './favorite.entity'
 import { IUser } from '../../../features/user/user.interface'
 import { Theme } from '../../../features/user/enums/Theme.enum'
 import { UserStatus } from '../../../features/user/enums/UserStatus.enum'
+import { OAuthProviders } from '../../../features/user/oauth/enums/OAuthProviders.enum'
 
 @Entity('users', { schema: 'manga_online' })
 @Check(

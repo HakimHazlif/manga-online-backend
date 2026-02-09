@@ -1,6 +1,6 @@
 import { IUser } from '../user.interface'
-import { OAuthProviders } from '../../../types/user.enum'
 import { Theme } from '../enums/Theme.enum'
+import { OAuthProviders } from '../oauth/enums/OAuthProviders.enum'
 
 export class UserResponseDto {
   id: number
