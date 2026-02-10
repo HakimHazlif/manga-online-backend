@@ -12,7 +12,7 @@ import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
 import { Op } from '../../../core/constants/Operators'
 import { OAuthService } from './OAuth.service'
-import { OAuthSecurityService } from './OauthSecurity.service'
+import { OAuthSecurityService } from './oauthSecurity.service'
 
 export class OAuthController extends AuthController {
   constructor(

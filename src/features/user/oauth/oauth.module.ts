@@ -4,7 +4,7 @@ import { authService } from '../auth/auth.module'
 import { userService } from '../user.module'
 import { OAuthController } from './oauth.controller'
 import { OAuthService } from './OAuth.service'
-import { OAuthSecurityService } from './OauthSecurity.service'
+import { OAuthSecurityService } from './oauthSecurity.service'
 import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
 import { XOAuthProvider } from './providers/XOAuthProvider'
 
