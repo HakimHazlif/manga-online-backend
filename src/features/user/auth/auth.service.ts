@@ -24,16 +24,6 @@ export class AuthService {
     private readonly password: Password
   ) {}
 
-  async createUserViaOAuth(
-    createUserDto: CreateUserViaOAuthDto
-  ): Promise<UserResponseDto> {
-    const user = this.userRepository.create(createUserDto)
-
-    const savedUser = (await this.userRepository.save(user)) as unknown as IUser
-
-    return new UserResponseDto(savedUser)
-  }
-
   async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
     const where = {
       passwordResetToken: token,
