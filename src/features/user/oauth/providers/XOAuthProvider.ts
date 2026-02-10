@@ -1,15 +1,20 @@
 import axios from 'axios'
 import { configController } from '../../../../config/instances'
 import AppError from '../../../../utils/error/AppError'
-import { OAuthProvider } from './OAuthProvider'
+import { OAuthProvider, OAuthTokens } from './OAuthProvider'
+import { OAuthSecurityService } from '../OauthSecurity.service'
 
 export class XOAuthProvider implements OAuthProvider {
-  private accessToken: string | null = null
+  constructor(private readonly oauthSecurityService: OAuthSecurityService) {}
 
-  public async getOAuthTokens(code: string, code_verifier: string) {
-    const basicAuth = Buffer.from(
-      `${configController.xClientId}:${configController.xSecret}`
-    ).toString('base64')
+  public async getOAuthTokens(
+    code: string,
+    code_verifier: string
+  ): Promise<OAuthTokens> {
+    const basicAuth = this.oauthSecurityService.createBasicAuth(
+      configController.xClientId,
+      configController.xSecret
+    )
 
     const values = {
       code,
@@ -31,21 +36,18 @@ export class XOAuthProvider implements OAuthProvider {
         }
       )
 
-      this.accessToken = res.data.access_token
-      return
+      return { accessToken: res.data.access_token }
     } catch (error) {
       console.error('Failed to fetch X OAuth Tokens')
       throw new AppError('فشل في الحصول على X tokens', 401)
     }
   }
 
-  public async getUser() {
-    if (!this.accessToken) throw new AppError('يجب جلب tokens أولا', 401)
-
+  public async getUser({ accessToken }: OAuthTokens): Promise<any> {
     try {
       const res = await axios.get(`https://api.x.com/2/users/me`, {
         headers: {
-          Authorization: `Bearer ${this.accessToken}`
+          Authorization: `Bearer ${accessToken}`
         },
         params: {
           'user.fields':

@@ -1,13 +1,10 @@
-import axios, { AxiosResponse } from 'axios'
+import axios from 'axios'
 import { configController } from '../../../../config/instances'
 import AppError from '../../../../utils/error/AppError'
-import { OAuthProvider } from './OAuthProvider'
+import { OAuthProvider, OAuthTokens } from './OAuthProvider'
 
 export class GoogleOAuthProvider implements OAuthProvider {
-  accessToken: string | null = null
-  idToken: string | null = null
-
-  public async getOAuthTokens(code: string) {
+  public async getOAuthTokens(code: string): Promise<OAuthTokens> {
     const values = {
       code,
       client_id: configController.googleClientId,
@@ -26,25 +23,24 @@ export class GoogleOAuthProvider implements OAuthProvider {
           }
         }
       )
-      this.accessToken = res.data.access_token
-      this.idToken = res.data.id_token
-      return
+
+      return {
+        accessToken: res.data.access_token,
+        idToken: res.data.id_token
+      }
     } catch (error) {
       console.error('Failed to fetch Google OAuth Tokens')
       throw new AppError('فشل في الحصول على Google tokens', 401)
     }
   }
 
-  public async getUser() {
-    if (!this.accessToken && !this.idToken)
-      throw new AppError('يجب جلب tokens أولا', 401)
-
+  public async getUser({ accessToken, idToken }: OAuthTokens): Promise<any> {
     try {
       const res = await axios.get(
-        `https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${this.accessToken}`,
+        `https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=${accessToken}`,
         {
           headers: {
-            Authorization: `Bearer ${this.idToken}`
+            Authorization: `Bearer ${idToken}`
           }
         }
       )
