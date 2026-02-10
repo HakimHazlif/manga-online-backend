@@ -1,10 +1,8 @@
-import crypto from 'crypto'
 import catchAsync from '../../../utils/catchAsync'
 import { configController } from '../../../config/instances'
 import AppError from '../../../utils/error/AppError'
 import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
 import { AuthController } from '../auth/auth.controller'
-import { Not } from 'typeorm'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { XOAuthProvider } from './providers/XOAuthProvider'
 import { OAuthProviders } from './enums/OAuthProviders.enum'
@@ -12,27 +10,39 @@ import { AuthService } from '../auth/auth.service'
 import { UserService } from '../user.service'
 import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
+import { Op } from '../../../core/constants/Operators'
+import { OAuthService } from './OAuth.service'
+import { OAuthSecurityService } from './OauthSecurity.service'
 
 export class OAuthController extends AuthController {
   constructor(
+    private readonly oAuthService: OAuthService,
+    private readonly oauthSecurityService: OAuthSecurityService,
+    private readonly googleOAuth: GoogleOAuthProvider,
+    private readonly xOAuth: XOAuthProvider,
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
     protected readonly passwordController: Password,
-    protected readonly tokenController: Token,
-    private readonly googleOAuth: GoogleOAuthProvider,
-    private readonly xOAuth: XOAuthProvider
+    protected readonly tokenController: Token
   ) {
     super(authService, userService, passwordController, tokenController)
   }
 
+  private async generateUser(oauthUser: {
+    username: string
+    email?: string
+    providerId: string
+    avatar: string
+    authProvider: OAuthProviders
+  }) {
+    return await this.oAuthService.createUser({
+      ...oauthUser,
+      isVerified: true
+    })
+  }
+
   getGoogleAuthUrl = catchAsync(async (req, res, next) => {
-    const state = Buffer.from(
-      JSON.stringify({
-        provider: 'google',
-        Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex')
-      })
-    ).toString('base64')
+    const state = this.oauthSecurityService.createState().generate('google')
 
     const options = {
       redirect_uri: configController.googleRedirectUri,
@@ -61,8 +71,8 @@ export class OAuthController extends AuthController {
 
     if (!code) return next(new AppError('كود المصادقة مفقود', 400))
 
-    await this.googleOAuth.getOAuthTokens(code)
-    const googleUser = await this.googleOAuth.getUser()
+    const { accessToken, idToken } = await this.googleOAuth.getOAuthTokens(code)
+    const googleUser = await this.googleOAuth.getUser({ accessToken, idToken })
 
     if (!googleUser.verified_email)
       return next(new AppError('البريد الإلكتروني غير موثق في Google', 403))
@@ -80,13 +90,12 @@ export class OAuthController extends AuthController {
         })
       }
     } else {
-      user = await this.authService.createUserViaOAuth({
+      user = await this.generateUser({
         username: googleUser.name,
         email: googleUser.email,
         providerId: googleUser.id,
         avatar: googleUser.picture,
-        authProvider: OAuthProviders.GOOGLE,
-        isVerified: true
+        authProvider: OAuthProviders.GOOGLE
       })
     }
 
@@ -94,20 +103,12 @@ export class OAuthController extends AuthController {
   })
 
   getXAuthUrl = catchAsync(async (req, res, next) => {
-    const code_verifier = crypto.randomBytes(32).toString('base64url')
-    const code_challenge = crypto
-      .createHash('sha256')
-      .update(code_verifier)
-      .digest('base64url')
+    const { verifier: code_verifier, challenge: code_challenge } =
+      this.oauthSecurityService.createPKCE().generatePair()
 
-    const stateWithVerifier = Buffer.from(
-      JSON.stringify({
-        provider: 'x',
-        Timestamp: Date.now(),
-        random: crypto.randomBytes(16).toString('hex'),
-        code_verifier
-      })
-    ).toString('base64')
+    const stateWithVerifier = this.oauthSecurityService
+      .createState()
+      .generate('x', code_verifier)
 
     const options = {
       redirect_uri: configController.xRedirectUri,
@@ -135,7 +136,7 @@ export class OAuthController extends AuthController {
 
     let stateData
     try {
-      stateData = JSON.parse(Buffer.from(state, 'base64').toString())
+      stateData = this.oauthSecurityService.createState().parse(state)
     } catch (e) {
       return next(new AppError('State غير صالح', 400))
     }
@@ -143,8 +144,8 @@ export class OAuthController extends AuthController {
     const codeVerifier = stateData.code_verifier
     if (!codeVerifier) return next(new AppError('Code verifier مفقود', 400))
 
-    await this.xOAuth.getOAuthTokens(code, codeVerifier)
-    const xUser = await this.xOAuth.getUser()
+    const tokens = await this.xOAuth.getOAuthTokens(code, codeVerifier)
+    const xUser = await this.xOAuth.getUser(tokens)
 
     if (!xUser.username)
       return next(new AppError('اسم المستخدم غير موثق في X', 403))
@@ -162,12 +163,11 @@ export class OAuthController extends AuthController {
         })
       }
     } else {
-      user = await this.authService.createUserViaOAuth({
+      user = await this.generateUser({
         username: xUser.username,
         providerId: xUser.id,
         avatar: xUser.profile_image_url,
-        authProvider: OAuthProviders.X,
-        isVerified: true
+        authProvider: OAuthProviders.X
       })
     }
 
@@ -180,16 +180,14 @@ export class OAuthController extends AuthController {
 
     if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
 
-    const googleOAuth = new GoogleOAuthProvider()
-
-    await googleOAuth.getOAuthTokens(code)
-    const googleUser = await googleOAuth.getUser()
+    const tokens = await this.googleOAuth.getOAuthTokens(code)
+    const googleUser = await this.googleOAuth.getUser(tokens)
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
       providerId: googleUser.id,
       authProvider: OAuthProviders.GOOGLE,
-      id: Not(userId)
+      id: Op.not(userId)
     })
 
     if (existingUser)
@@ -209,19 +207,17 @@ export class OAuthController extends AuthController {
 
     if (!userId) return next(new AppError('رجاء سجل الدخول من جديد', 400))
 
-    const stateData = JSON.parse(Buffer.from(state, 'base64').toString())
+    const stateData = this.oauthSecurityService.createState().parse(state)
     const codeVerifier = stateData.code_verifier
 
-    const xOAuth = new XOAuthProvider()
-
-    await xOAuth.getOAuthTokens(code, codeVerifier)
-    const xUser = await xOAuth.getUser()
+    const token = await this.xOAuth.getOAuthTokens(code, codeVerifier)
+    const xUser = await this.xOAuth.getUser(token)
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
       providerId: xUser.id,
       authProvider: OAuthProviders.X,
-      id: Not(userId)
+      id: Op.not(userId)
     })
 
     if (existingUser)
