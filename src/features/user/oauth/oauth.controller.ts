@@ -1,22 +1,24 @@
 import crypto from 'crypto'
 import catchAsync from '../../../utils/catchAsync'
-import {
-  configController,
-  passwordController,
-  tokenController
-} from '../../../config/instances'
+import { configController } from '../../../config/instances'
 import AppError from '../../../utils/error/AppError'
 import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
 import { AuthController } from '../auth/auth.controller'
 import { Not } from 'typeorm'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { XOAuthProvider } from './providers/XOAuthProvider'
-import { authService } from '../auth/auth.module'
-import { userService } from '../user.module'
 import { OAuthProviders } from './enums/OAuthProviders.enum'
+import { AuthService } from '../auth/auth.service'
+import { UserService } from '../user.service'
+import { Password } from '../auth/utils/Password'
+import { Token } from '../auth/utils/Token'
 
 export class OAuthController extends AuthController {
   constructor(
+    protected readonly authService: AuthService,
+    protected readonly userService: UserService,
+    protected readonly passwordController: Password,
+    protected readonly tokenController: Token,
     private readonly googleOAuth: GoogleOAuthProvider,
     private readonly xOAuth: XOAuthProvider
   ) {

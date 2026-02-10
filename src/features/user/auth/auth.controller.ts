@@ -21,8 +21,8 @@ export class AuthController {
   constructor(
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
-    private readonly password: Password,
-    private readonly token: Token
+    protected readonly password: Password,
+    protected readonly token: Token
   ) {}
 
   singup = catchAsync(async (req, res, next) => {
