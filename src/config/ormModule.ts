@@ -1,5 +1,5 @@
 import { DataSource } from 'typeorm'
-import { OrmModuleFactory } from './ormModuleFactort'
+import { OrmModuleFactory } from '../core/factory/ormModuleFactory'
 import { Config } from './config'
 
 export const AppDataSource = new DataSource({

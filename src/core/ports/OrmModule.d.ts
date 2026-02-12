@@ -1,4 +1,4 @@
-import { OrmNames } from '../../config/ormModuleFactort'
+import { OrmNames } from '../factory/ormModuleFactory'
 import { RepositoryConfig } from './BaseRepository'
 
 export interface OrmModule<DataSourceEquivalent> {
