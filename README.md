@@ -294,6 +294,52 @@ const AppDataSource = new DataSource({
 const findOptions = FindOptionsBuilder.create()
 ```
 
+## Build the FindOptions
+
+The `build` method returns the final constructed `FindOptions` object.
+
+**What it does return**
+
+- Returns a shallow copy of the internal options object.
+
+- Prevents direct mutation of the internal builder state.
+
+- Produces the final configuration ready to be passed to the repository or ORM.
+
+### Example
+
+```ts
+const options = findOptions
+  .where({ title: 'GraphQL' })
+  .addOrderBy('createdAt', 'DESC')
+  .take(10)
+  .skip(0)
+  .build()
+```
+
+`options` will be:
+
+```ts
+{
+  where: { title: 'GraphQL' },
+  orderBy: { createdAt: 'DESC' },
+  take: 10,
+  skip: 0
+}
+```
+
+### Typical Usage Pattern
+
+```ts
+const options = FindOptionsBuilder.create()
+  .where({ isPublished: true })
+  .take(20)
+  .build()
+
+// Pass to repository
+repository.find(options)
+```
+
 ## `where` Method:
 
 ### Using AND Operator (Default Behavior)
