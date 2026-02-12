@@ -534,6 +534,39 @@ findOptions.select({
 
 ` Ideal for optimizing queries and avoiding unnecessary data
 
+## `andSelect` Method:
+
+The `andSelect` method works the same way as the `select` method.
+
+It allows you to add additional fields to the existing selection instead of replacing it.
+
+### Example
+
+```ts
+findOptions
+  .select({
+    id: true,
+    firstName: true
+  })
+  .andSelect({
+    lastName: true
+  })
+```
+
+### Nested Example
+
+```ts
+findOptions
+  .select({
+    id: true
+  })
+  .andSelect({
+    user: {
+      email: true
+    }
+  })
+```
+
 # Layered Architecture
 
 **How to create a new layer in the architecture**
