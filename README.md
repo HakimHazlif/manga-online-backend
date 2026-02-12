@@ -567,6 +567,85 @@ findOptions
   })
 ```
 
+## `relations` Method:
+
+The `relations` method defines all relations to be loaded in the query.
+
+### Basic Example
+
+```ts
+findOptions.relations({
+  user: true,
+  comments: true
+})
+```
+
+This loads the `user` and `comments` relations.
+
+### Example with Configuration
+
+```ts
+findOptions.relations({
+  comments: {
+    where: { isPublished: true },
+    select: { id: true, content: true }
+  }
+})
+```
+
+This loads comments with filtering and field selection.
+
+### Nested Relations Example
+
+```ts
+findOptions.relations({
+  comments: {
+    relations: {
+      author: true
+    }
+  }
+})
+```
+
+This loads `comments` and `comments.author`
+
+## `addRelation` Method
+
+The addRelation method adds a single relation to the existing relations configuration.
+
+### Example: Simple Relation
+
+```ts
+findOptions.addRelation('user')
+```
+
+Equivalent to:
+
+```ts
+relations({
+  user: true
+})
+```
+
+### Example: Relation with Configuration
+
+```ts
+findOptions.addRelation('comments', {
+  where: { isPublished: true },
+  select: { id: true, content: true }
+})
+```
+
+### Example: Add Multiple Relations Step by Step
+
+```ts
+findOptions.addRelation('user').addRelation('comments', {
+  relations: {
+    author: true
+  }
+})
+```
+
 # Layered Architecture
 
 **How to create a new layer in the architecture**
