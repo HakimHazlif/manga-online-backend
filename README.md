@@ -286,6 +286,254 @@ const AppDataSource = new DataSource({
 
 - Be aware that this should be set to `true` only in the development environment, and once you finish, turn it back to `false`
 
+# How to use FindOptionsBuilder
+
+## create the builder instance:
+
+```ts
+const findOptions = FindOptionsBuilder.create()
+```
+
+## `where` Method:
+
+### Using AND Operator (Default Behavior)
+
+Passing an object applies the AND operator between fields:
+
+```ts
+findOptions.where({
+  title: 'GraphQL',
+  name: 'Published author!'
+})
+```
+
+Equivalent SQL:
+
+```sql
+  WHERE title = 'GraphQL' AND name = 'Published author!';
+```
+
+### Using OR Operator
+
+To use OR, pass an array of conditions:
+
+```ts
+findOptions.where([
+  title: 'GraphQL',
+  title: 'RESTfull API'
+])
+```
+
+Equivalent SQL:
+
+```sql
+  WHERE title = 'GraphQL' OR title = 'RESTfull API';
+```
+
+### Nested AND / OR Conditions
+
+You can combine logical operators using `AND` and `OR` keys.
+
+✅ Example 1:
+
+```ts
+findOptions.where({
+  AND: [
+    name: 'Published author!',
+    OR: [
+      title: 'GraphQL',
+      title: 'RESTfull API'
+    ]
+  ],
+})
+```
+
+Equivalent SQL:
+
+```sql
+  WHERE name = 'Published author!'
+  AND (title = 'GraphQL' OR title = 'RESTfull API');
+```
+
+✅ Example 2:
+
+```ts
+findOptions.where({
+  OR: [
+    title: 'RESTfull API'
+    AND: [
+      title: 'GraphQL',
+      name: 'Published author!',
+    ]
+  ],
+})
+```
+
+Equivalent SQL:
+
+```sql
+  WHERE title = 'RESTfull API'
+  OR (name = 'Published author!' AND title = 'GraphQL');
+```
+
+### Important Notes
+
+- Passing an object → uses `AND`
+
+- Passing an array → uses `OR`
+
+- Use explicit `AND` and `OR` keys for nested logic
+
+- Each condition inside `AND` or `OR` must be an object
+
+## `andWhere` Method:
+
+This method accepts only an object.
+It always appends conditions using the AND operator to the existing query.
+
+### Basic AND condition
+
+```ts
+findOptions.andWhere({
+  title: 'GraphQL',
+  name: 'Published author!'
+})
+```
+
+Equivalent SQL:
+
+```sql
+  AND title = 'GraphQL' AND name = 'Published author!';
+```
+
+### Using Nested OR inside `andWhere`
+
+```ts
+findOptions.andWhere({
+  OR: [
+    title: 'RESTfull API'
+    title: 'GraphQL',
+  ],
+})
+```
+
+Equivalent SQL:
+
+```sql
+  AND (title = 'RESTful API' OR title = 'GraphQL');
+```
+
+## `orWhere` Method:
+
+This method also accepts only an object.
+It appends conditions using the OR operator to the existing query.
+
+### Basic OR condition
+
+```ts
+findOptions.orWhere({
+  title: 'GraphQL',
+  name: 'Published author!'
+})
+```
+
+Equivalent SQL:
+
+```sql
+  OR (title = 'GraphQL' AND name = 'Published author!');
+```
+
+#### Important Notes
+
+- Both andWhere and orWhere accept only an object
+
+- Inside the object:
+  - Multiple fields → combined with AND
+  - Use OR: [] or AND: [] for nested logic
+
+- Each nested condition inside AND or OR must be an object
+
+## `select` Method:
+
+The `select` method allows you to **specify which fields to include or exclude** in the query result.
+You can select **top-level fields** or **nested fields**.
+
+### Basic Example: Select Top-Level Fields
+
+```ts
+findOptions.select({
+  id: true,
+  firstName: true,
+  lastName: true
+})
+```
+
+**Result:**
+
+- Only `id`, `firstName`, and `lastName` will be returned.
+
+- All other fields are ignored.
+
+### Example: Nested Selection
+
+```ts
+findOptions.select({
+  id: true,
+  title: true,
+  comment: {
+    id: true,
+    content: true,
+    createdAt: true
+  }
+})
+```
+
+- Top-level fields: `id`, `title`
+
+- Nested object `comment` includes only `id`, `content`, and `createdAt`.
+
+### Example: Exclude Field
+
+```ts
+findOptions.select({
+  id: false,
+  updatedAt: false
+})
+```
+
+- Top-level fields `id` and `updatedAt` are excluded from the result.
+
+- All other fields are included by default.
+
+### Example: Exclude nested Field
+
+```ts
+findOptions.select({
+  id: true,
+  firstName: true,
+  lastName: true,
+  user: {
+    password: false
+  }
+})
+```
+
+- Top-level fields `id` `firstName` and `lastName` are included.
+
+- nested field `user.password` is excluded.
+
+- Other nested fields inside `user` are included by default.
+
+#### Notes
+
+- `true` → include the field
+
+- `false` → exclude the field
+
+- Use nested objects to control inclusion/exclusion for sub-objects
+
+` Ideal for optimizing queries and avoiding unnecessary data
+
 # Layered Architecture
 
 **How to create a new layer in the architecture**
