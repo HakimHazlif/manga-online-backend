@@ -646,6 +646,80 @@ findOptions.addRelation('user').addRelation('comments', {
 })
 ```
 
+## `orderBy` Method
+
+The orderBy method defines the sorting configuration for the query.
+It accepts an `OrderConfig` object where:
+
+- The key is the field name
+
+- The value is the sorting direction: `'ASC'` or `'DESC'`
+
+### Example
+
+```ts
+findOptions.orderBy({
+  createdAt: 'DESC',
+  title: 'ASC'
+})
+```
+
+Equivalent SQL:
+
+```sql
+  ORDER BY createdAt DESC, title ASC;
+```
+
+## `addOrderBy` Method
+
+The `addOrderBy` method adds a single field to the existing order configuration.
+
+### Example
+
+```ts
+findOptions.addOrderBy('createdAt', 'DESC').addOrderBy('title', 'ASC')
+```
+
+Equivalent SQL:
+
+```sql
+ORDER BY createdAt DESC, title ASC;
+```
+
+## Pagination Methods
+
+### `skip` Method
+
+The `skip` method defines how many records to skip (offset).
+
+#### Example
+
+```ts
+findOptions.skip(10)
+```
+
+Equivalent SQL:
+
+```sql
+  OFFSET 10;
+```
+
+### `take` Method
+
+The `take` method defines the maximum number of records to return (limit).
+
+#### Example
+
+```ts
+findOptions.take(20)
+```
+
+Equivalent SQL:
+
+```sql
+  LIMIT 20;
+```
+
 # Layered Architecture
 
 **How to create a new layer in the architecture**
