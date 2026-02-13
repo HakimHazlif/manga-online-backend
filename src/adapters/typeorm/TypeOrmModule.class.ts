@@ -28,6 +28,25 @@ import { Bookmark } from './entities/bookmark.entity'
 import { Favorite } from './entities/favorite.entity'
 import { User } from './entities/users.entity'
 
+type TypeOrmEntity =
+  | Author
+  | Manga
+  | Chapter
+  | Page
+  | Category
+  | Permission
+  | PermissionRole
+  | Role
+  | Comictype
+  | Comment
+  | Reaction
+  | CommentImage
+  | Post
+  | Bookmark
+  | Favorite
+  | Rating
+  | User
+
 export class TypeOrmModule implements OrmModule<DataSource> {
   private readonly repoRegistry: RepoRegistry
   private readonly dataSourceManager: TypeOrmDataSourceManager
@@ -101,7 +120,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
   >(
     entityName: keyof RepoRegistry,
     ServiceClass: new (
-      repo: IBaseRepository<T, TypeOrmConfig<T>>,
+      repo: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>,
       ...deps: any[]
     ) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
@@ -113,7 +132,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
       injectIntoController?: any[]
     } = {}
   ): {
-    repository: IBaseRepository<T, TypeOrmConfig<T>>
+    repository: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>
     service: S
     controller: C
   } => {
@@ -130,7 +149,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
     ServiceClass: new (
-      repo: IBaseRepository<T, TypeOrmConfig<T>>,
+      repo: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>,
       ...deps: any[]
     ) => S,
     {
