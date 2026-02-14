@@ -1,16 +1,10 @@
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
 import { IFavorite } from './favorite.interface'
 
 export class FavoriteService extends BaseService<IFavorite> {
   constructor(
-    protected readonly favoriteRepository: IBaseRepository<
-      IFavorite,
-      RepositoryConfig
-    >
+    protected readonly favoriteRepository: IBaseRepository<IFavorite>
   ) {
     super(favoriteRepository, 'favorites')
   }

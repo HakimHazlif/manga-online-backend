@@ -12,18 +12,14 @@ import {
   throwUnverifiedUserError
 } from '../../utils/error/errors.helper'
 import { IUser } from './user.interface'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
+import { WhereCondition } from '../../core/ports/FindOptions'
 
 export class UserService {
   // private userRepository = ormModule.getDataSource().getRepository(User)
 
-  constructor(
-    protected readonly userRepository: IBaseRepository<IUser, RepositoryConfig>
-  ) {}
+  constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
@@ -47,10 +43,9 @@ export class UserService {
         )
     }
 
-    const user = this.userRepository.create(createUserDto)
-    const savedUser = await this.userRepository.save(user)
+    const user = await this.userRepository.create(createUserDto)
 
-    return new UserResponseDto(savedUser)
+    return new UserResponseDto(user)
   }
 
   async findAll(
@@ -105,7 +100,7 @@ export class UserService {
   }
 
   async findUser(
-    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
+    where: WhereCondition | WhereCondition[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -113,7 +108,7 @@ export class UserService {
   }
 
   async findActiveVerifiedUser(
-    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
+    where: WhereCondition | WhereCondition[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -124,7 +119,7 @@ export class UserService {
   }
 
   async findPotentialUser(
-    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
+    where: WhereCondition | WhereCondition[]
   ): Promise<UserResponseDto | null> {
     const user = await this.userRepository.findOne({
       where
@@ -153,26 +148,34 @@ export class UserService {
         delete updateUserDto[key as keyof UpdateUserDto]
     }
 
-    Object.assign(user, updateUserDto)
-    const updatedUser = await this.userRepository.save(user)
+    const updatedUser = await this.userRepository.findOneAndUpdate(
+      { id: user.id },
+      updateUserDto
+    )
+
+    if (!updatedUser) throw new AppError('لم يتم العثور على المستخدم', 404)
 
     return new UserResponseDto(updatedUser)
   }
 
   async deleteUser(user: UserResponseDto): Promise<void> {
-    const deleteMe = Object.assign(user, { status: UserStatus.inactive })
-    await this.userRepository.save(deleteMe)
+    const updatedUser = await this.userRepository.findOneAndUpdate(
+      { id: user.id },
+      { status: UserStatus.inactive }
+    )
+
+    if (!updatedUser) throw new AppError('فشل حذف المستخدم', 404)
+
+    return
   }
 
   async deleteUserFromDatabase(id: number): Promise<void> {
-    await this.userRepository.delete(id)
+    await this.userRepository.delete({ id })
   }
 
   private async findUserOrFail(
-    where: RepositoryConfig['whereOptions'] | RepositoryConfig['whereOptions'][]
+    where: WhereCondition | WhereCondition[]
   ): Promise<IUser> {
-    console.log('auth', 'hello1')
-
     const user = await this.userRepository.findOne({
       where
     })

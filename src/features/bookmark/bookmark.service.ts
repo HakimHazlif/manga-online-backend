@@ -1,16 +1,10 @@
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
 import { IBookmark } from './bookmark.interface'
 
 export class BookmarkService extends BaseService<IBookmark> {
   constructor(
-    protected readonly bookmarkRepository: IBaseRepository<
-      IBookmark,
-      RepositoryConfig
-    >
+    protected readonly bookmarkRepository: IBaseRepository<IBookmark>
   ) {
     super(bookmarkRepository, 'bookmarks')
   }

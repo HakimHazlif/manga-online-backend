@@ -1,10 +1,9 @@
 import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
-import { AppDataSource } from '../../config/ormModule'
+import ormModule, { AppDataSource } from '../../config/ormModule'
 import {
   IBaseRepository,
-  RepositoryConfig
 } from '../../core/ports/BaseRepository'
 import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
@@ -13,12 +12,7 @@ import { BaseService } from '../../core/services/base.service'
 import { CommentableTypes } from './enums/CommentableTypes'
 
 export class CommentService extends BaseService<IComment> {
-  constructor(
-    protected readonly commentRepository: IBaseRepository<
-      IComment,
-      RepositoryConfig
-    >
-  ) {
+  constructor(protected readonly commentRepository: IBaseRepository<IComment>) {
     super(commentRepository, 'comment')
   }
 
@@ -141,66 +135,50 @@ export class CommentService extends BaseService<IComment> {
     commentId: number,
     userId: number
   ): Promise<Comment> {
-    const queryRunner = AppDataSource.createQueryRunner()
+    const txManager = ormModule.getTransactionManager?.()
 
-    // 2️⃣ Connect and start transaction
-    await queryRunner.connect()
-    await queryRunner.startTransaction()
+    if (!txManager) {
+      throw new AppError('Transaction manager not available', 500)
+    }
 
-    try {
-      // 3️⃣ Update the main comment
-      await queryRunner.manager.update(
-        Comment,
+    return txManager.runInTransaction(async (repos) => {
+      // Update the main comment
+      await repos.Comment.update(
         { id: commentId, userId },
         { status: CommentStatus.deleted }
       )
 
-      // 4️⃣ Update all replies of this comment
-      await queryRunner.manager.update(
-        Comment,
+      // Update all replies of this comment
+      await repos.Comment.update(
         { commentableId: commentId, commentableType: CommentableTypes.replies },
         { status: CommentStatus.deleted }
       )
 
-      // 5️⃣ Manually commit
-      await queryRunner.commitTransaction()
+      // Fetch the updated comment
+      const comment = await repos.Comment.findOneBy({ id: commentId })
 
-      const comment = await queryRunner.manager.findOneBy(Comment, {
-        id: commentId
-      })
-      if (!comment) throw new AppError('لم يتم العثور على التعليق', 404)
+      if (!comment) {
+        throw new AppError('لم يتم العثور على التعليق', 404)
+      }
 
       return comment
-    } catch (error) {
-      // 6️⃣ Rollback if any error occurs
-      await queryRunner.rollbackTransaction()
-      throw new AppError(
-        typeof error === 'string' ? error : 'فشل حذف التعليق',
-        400
-      )
-    } finally {
-      await queryRunner.release()
-    }
+    })
   }
 
   async updateCommentStatusByAdmin(
     commentId: number,
     newStatus: CommentStatus
-  ): Promise<Comment> {
-    const comment = await this.repository.findOne({
-      where: {
-        id: commentId
-      }
-    })
-
+  ): Promise<IComment> {
+    const comment = await this.repository.findOneAndUpdate(
+      { id: commentId },
+      { status: newStatus }
+    )
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
     if (comment && !this.isValidStatusTransition(comment.status, newStatus))
       throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
-    const updateComment = Object.assign(comment, { status: newStatus })
-
-    return await this.repository.save(updateComment)
+    return comment
   }
 
   private isValidStatusTransition(

@@ -3,20 +3,12 @@ import { SortationParams } from '../../common/sortation.params'
 import { FindMangaParams } from './dto/find-manga.params'
 import { Filter } from '../../utils/filter.class'
 import { SearchClause } from '../../utils/clause.class'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IManga, MangaStatics } from './manga.interface'
 import { BaseService } from '../../core/services/base.service'
 
 export class MangaService extends BaseService<IManga, FindMangaParams> {
-  constructor(
-    protected readonly mangaRepository: IBaseRepository<
-      IManga,
-      RepositoryConfig
-    >
-  ) {
+  constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
     super(mangaRepository, 'manga')
   }
 

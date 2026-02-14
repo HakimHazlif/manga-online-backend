@@ -7,7 +7,6 @@ import {
 } from 'typeorm'
 import { TypeOrmDataSourceManager } from './DataSourceManager'
 import { RepositoryAdapter } from './RepositoryAdapter'
-import { TypeOrmConfig } from './config/TypeOrmConfig'
 import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 
 import { OrmModule } from '../../core/ports/OrmModule'
@@ -156,7 +155,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
   >(
     entityName: keyof RepoRegistry,
     ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>,
+      repo: IBaseRepository<TypeOrmEntity>,
       ...deps: any[]
     ) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
@@ -168,7 +167,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
       injectIntoController?: any[]
     } = {}
   ): {
-    repository: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>
+    repository: IBaseRepository<TypeOrmEntity>
     service: S
     controller: C
   } => {
@@ -185,7 +184,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
     ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity, TypeOrmConfig<TypeOrmEntity>>,
+      repo: IBaseRepository<TypeOrmEntity>,
       ...deps: any[]
     ) => S,
     {

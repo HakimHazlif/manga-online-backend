@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsDateString,
   IsEmail,
   IsEnum,
@@ -35,8 +36,8 @@ export class FindUserParams {
   theme?: Theme
 
   @IsOptional()
-  @IsIn([0, 1])
-  notify?: number
+  @IsBoolean()
+  notify?: boolean
 
   @IsOptional()
   @IsEnum(UserStatus)

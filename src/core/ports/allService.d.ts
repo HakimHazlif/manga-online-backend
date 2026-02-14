@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { BaseFilterParams } from '../../common/filter.params'
-import { RepositoryConfig } from './BaseRepository'
+import { WhereCondition } from './FindOptions'
 
 export interface IReadService<
   TEntity,
@@ -18,40 +18,33 @@ export interface IReadService<
   findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity>
 
   findOneBy(
-    where:
-      | RepositoryConfig['whereOptions']
-      | RepositoryConfig['whereOptions'][],
+    where: WhereCondition | WhereCondition[],
     joinedTable: string | null
   ): Promise<TEntity>
 
   findManyBy(
-    where: RepositoryConfig['whereOptions'],
+    where: WhereCondition,
     joinedTable: string | null
   ): Promise<TEntity[]>
 }
 
 export interface IWriteService<TEntity> {
-  createOne(createItemDto: RepositoryConfig['deepPartial']): Promise<TEntity>
+  createOne(createItemDto: Partial<TEntity>): Promise<TEntity>
 
-  createMany(
-    createItemDto: RepositoryConfig['deepPartial'][]
-  ): Promise<TEntity[]>
+  createMany(createItemDto: Partial<TEntity>[]): Promise<TEntity[]>
 
-  update(
-    id: number,
-    updateItemDto: RepositoryConfig['deepPartial']
-  ): Promise<TEntity>
+  update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity>
 
   findOneAndUpdate(
-    where: RepositoryConfig['whereOptions'],
-    updateItemDto: RepositoryConfig['deepPartial']
+    where: WhereCondition,
+    updateItemDto: Partial<TEntity>
   ): Promise<TEntity>
 }
 
 export interface IDeleteService {
   deleteById(id: number): Promise<void>
 
-  deleteBy(where: RepositoryConfig['whereOptions']): Promise<void>
+  deleteBy(where: WhereCondition): Promise<void>
 }
 
 export interface AllService<TEntity>

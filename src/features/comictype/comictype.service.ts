@@ -4,7 +4,6 @@ import { Comictype } from '../../adapters/typeorm/entities/comictype.entity'
 import AppError from '../../utils/error/AppError'
 import {
   IBaseRepository,
-  RepositoryConfig
 } from '../../core/ports/BaseRepository'
 import { IComictype } from './comictype.interface'
 import { IManga } from '../manga/manga.interface'
@@ -12,11 +11,8 @@ import { BaseService } from '../../core/services/base.service'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(
-    protected readonly comictypeRepository: IBaseRepository<
-      IComictype,
-      RepositoryConfig
-    >,
-    private readonly mangaRepository: IBaseRepository<IManga, RepositoryConfig>
+    protected readonly comictypeRepository: IBaseRepository<IComictype>,
+    private readonly mangaRepository: IBaseRepository<IManga>
   ) {
     super(comictypeRepository, 'comictype')
   }

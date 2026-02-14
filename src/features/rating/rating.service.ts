@@ -1,18 +1,10 @@
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IRating } from './rating.interface'
 import { BaseService } from '../../core/services/base.service'
 import { RatingsAvg } from './types/RatingAvg'
 
 export class RatingService extends BaseService<IRating> {
-  constructor(
-    protected readonly ratingRepository: IBaseRepository<
-      IRating,
-      RepositoryConfig
-    >
-  ) {
+  constructor(protected readonly ratingRepository: IBaseRepository<IRating>) {
     super(ratingRepository, 'ratings')
   }
 

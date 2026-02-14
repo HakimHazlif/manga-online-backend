@@ -7,12 +7,10 @@ import {
   throwUnverifiedUserError,
   throwInactiveUserError
 } from '../../../utils/error/errors.helper'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../../core/ports/BaseRepository'
 import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
+import { WhereCondition } from '../../../core/ports/FindOptions'
 
 export class AuthService {
   // private readonly userRepository = ormModule
@@ -20,7 +18,7 @@ export class AuthService {
   //   .getRepository(User)
 
   constructor(
-    private readonly userRepository: IBaseRepository<IUser, RepositoryConfig>,
+    private readonly userRepository: IBaseRepository<IUser>,
     private readonly password: Password
   ) {}
 
@@ -46,13 +44,18 @@ export class AuthService {
   ): Promise<UserResponseDto> {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
-    Object.assign(user, {
-      password: hashedPassword,
-      passwordResetToken: null,
-      passwordResetExpires: null,
-      passwordChangedAt: new Date(Date.now() - 1000)
-    })
-    const updatedUser = await this.userRepository.save(user)
+    const updatedUser = await this.userRepository.findOneAndUpdate(
+      { id: user.id },
+      {
+        password: hashedPassword,
+        passwordResetToken: null,
+        passwordResetExpires: null,
+        passwordChangedAt: new Date(Date.now() - 1000)
+      }
+    )
+
+    if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
+
     return new UserResponseDto(updatedUser)
   }
 
@@ -61,7 +64,7 @@ export class AuthService {
     email: string,
     password: string
   ): Promise<UserResponseDto | null> {
-    const where: RepositoryConfig['whereOptions'][] = [
+    const where: WhereCondition[] = [
       { email },
       { username: email }
       // user can input their email or username only in one field input called email by defaul
@@ -92,8 +95,13 @@ export class AuthService {
     user: UserResponseDto,
     updatedAuthDto: UpdateAuthDto
   ): Promise<UserResponseDto> {
-    Object.assign(user, updatedAuthDto)
-    const updatedUser = await this.userRepository.save(user)
+    const updatedUser = await this.userRepository.findOneAndUpdate(
+      { id: user.id },
+      updatedAuthDto
+    )
+
+    if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
+
     return new UserResponseDto(updatedUser)
   }
 

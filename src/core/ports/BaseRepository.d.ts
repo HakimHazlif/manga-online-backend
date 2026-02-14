@@ -9,17 +9,6 @@ export type AffectedRowsResult = {
   affected: number
 }
 
-export interface RepositoryConfig {
-  findManyOptions: FindOptions
-  findOneOptions: FindOptions
-  whereOptions: WhereCondition
-  deleteResult: AffactedRowsResult
-  updateResult: AffactedRowsResult
-  deepPartial: any
-  objectId: any
-  findOptionsSelect: SelectConfig
-}
-
 export interface IBaseRepository<TEntity> {
   createQueryBuilder: (alias?: string) => QueryBuilder<TEntity>
 

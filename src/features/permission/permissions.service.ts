@@ -1,16 +1,10 @@
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
 import { IPermission } from './permission.interface'
 
 export class PermissionsService extends BaseService<IPermission> {
   constructor(
-    protected readonly permissionRepository: IBaseRepository<
-      IPermission,
-      RepositoryConfig
-    >
+    protected readonly permissionRepository: IBaseRepository<IPermission>
   ) {
     super(permissionRepository, 'permissions')
   }

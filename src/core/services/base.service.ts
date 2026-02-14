@@ -5,8 +5,9 @@ import { SortationParams } from '../../common/sortation.params'
 import AppError from '../../utils/error/AppError'
 import { Filter } from '../../utils/filter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
-import { IBaseRepository, RepositoryConfig } from '../ports/BaseRepository'
+import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
+import { FindOptions, WhereCondition } from '../ports/FindOptions'
 
 export abstract class BaseService<
   TEntity extends ObjectLiteral,
@@ -21,7 +22,7 @@ export abstract class BaseService<
   }
 
   constructor(
-    protected readonly repository: IBaseRepository<TEntity, RepositoryConfig>,
+    protected readonly repository: IBaseRepository<TEntity>,
     public table: string
   ) {}
 
@@ -60,7 +61,7 @@ export abstract class BaseService<
     ...joinedTables: string[]
   ): Promise<TEntity> {
     let options = this.refactorWhereOptions(
-      { slug } as unknown as RepositoryConfig['whereOptions'],
+      { slug } as unknown as WhereCondition,
       joinedTables
     )
 
@@ -68,9 +69,7 @@ export abstract class BaseService<
   }
 
   async findOneBy(
-    where:
-      | RepositoryConfig['whereOptions']
-      | RepositoryConfig['whereOptions'][],
+    where: WhereCondition | WhereCondition[],
     ...joinedTables: string[]
   ): Promise<TEntity> {
     const options = this.refactorWhereOptions(where, joinedTables)
@@ -81,7 +80,7 @@ export abstract class BaseService<
   }
 
   async findManyBy(
-    where: RepositoryConfig['whereOptions'],
+    where: WhereCondition,
     ...joinedTables: string[]
   ): Promise<TEntity[]> {
     const options = this.refactorWhereOptions(where, joinedTables)
@@ -91,51 +90,37 @@ export abstract class BaseService<
     return item
   }
 
-  async createOne(
-    createItemDto: RepositoryConfig['deepPartial']
-  ): Promise<TEntity> {
-    const newItem = this.repository.create(createItemDto)
-
-    return (await this.repository.save(newItem)) as TEntity
+  async createOne(createItemDto: Partial<TEntity>): Promise<TEntity> {
+    return (await this.repository.create(createItemDto)) as TEntity
   }
 
-  async createMany(
-    createItemsDto: RepositoryConfig['deepPartial'][]
-  ): Promise<TEntity[]> {
-    const newItems = this.repository.create(createItemsDto)
-
-    return await this.repository.save(newItems)
+  async createMany(createItemsDto: Partial<TEntity>[]): Promise<TEntity[]> {
+    return await this.repository.create(createItemsDto)
   }
 
-  async update(
-    id: number,
-    updateItemDto: RepositoryConfig['deepPartial']
-  ): Promise<TEntity> {
-    const oldItem = await this.findOneOrFail({
-      where: { id }
-    } as RepositoryConfig['findOneOptions'])
-
-    // clean the updateItemDto of undefineds to protect our data
+  async update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+    // clean the updateItemDto from undefineds to protect our data
     for (const key in updateItemDto) {
       if (updateItemDto[key] === undefined) {
         delete updateItemDto[key]
       }
     }
 
-    const item = Object.assign(oldItem, updateItemDto)
-
-    const updatedItem = await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    const updatedItem = await this.repository.findOneAndUpdate(
+      { id },
+      updateItemDto
+    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
   }
 
   async findOneAndUpdate(
-    where: RepositoryConfig['whereOptions'],
-    updateItemDto: RepositoryConfig['deepPartial'],
+    where: WhereCondition,
+    updateItemDto: Partial<TEntity>,
     ...joinedTables: string[]
   ): Promise<TEntity> {
     const options = this.refactorWhereOptions(where, joinedTables)
 
-    const oldItem = await this.findOneOrFail(options)
+    // const oldItem = await this.findOneOrFail(options)
 
     // clean the updateItemDto of undefineds to protect our data
     for (const key in updateItemDto) {
@@ -144,9 +129,10 @@ export abstract class BaseService<
       }
     }
 
-    const item = Object.assign(oldItem, updateItemDto)
-
-    const updatedItem = await this.repository.save(item) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    const updatedItem = await this.repository.findOneAndUpdate(
+      options,
+      updateItemDto
+    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
   }
 
@@ -155,18 +141,16 @@ export abstract class BaseService<
     //   where: {id}
     // })
 
-    await this.repository.delete(id)
+    await this.repository.delete({ id })
   }
 
-  async deleteBy(where: RepositoryConfig['whereOptions']) {
+  async deleteBy(where: WhereCondition) {
     await this.findOneOrFail({ where })
 
     await this.repository.delete(where)
   }
 
-  protected async findOneOrFail(
-    where: RepositoryConfig['findOneOptions']
-  ): Promise<TEntity> {
+  protected async findOneOrFail(where: FindOptions): Promise<TEntity> {
     const item = await this.repository.findOne(where)
 
     if (!item)
@@ -181,23 +165,17 @@ export abstract class BaseService<
 
   private async increaseViews(id: number): Promise<void> {
     if (this.table === 'manga' || this.table === 'chapter')
-      await this.repository.increment(
-        { id } as RepositoryConfig['whereOptions'],
-        'views',
-        1
-      )
+      await this.repository.increment({ id } as WhereCondition, 'views', 1)
   }
 
   private refactorWhereOptions(
-    where:
-      | RepositoryConfig['whereOptions']
-      | RepositoryConfig['whereOptions'][],
+    where: WhereCondition | WhereCondition[],
     joinedTables: string[]
-  ): RepositoryConfig['findOneOptions'] {
+  ): FindOptions {
     // const whereOptions = {
     //   where,
     //   relations: joinedTables.length ? joinedTables : []
-    // } as RepositoryConfig['findOneOptions']
+    // } as FindOptions
 
     const whereOptions = FindOptionsBuilder.create()
       .where(where)
@@ -221,7 +199,7 @@ export abstract class BaseService<
       // whereOptions.select = {
       //   ...whereOptions.select,
       //   user: this.selectedUserProperties
-      // } as RepositoryConfig['findOptionsSelect']
+      // } as SelectConfig
     } else if (joinedTables.includes('users')) {
       whereOptions.select({
         users: this.selectedUserProperties
@@ -229,7 +207,7 @@ export abstract class BaseService<
       // whereOptions.select = {
       //   ...whereOptions.select,
       //   users: this.selectedUserProperties
-      // } as RepositoryConfig['findOptionsSelect']
+      // } as SelectConfig
     }
 
     return whereOptions.build()

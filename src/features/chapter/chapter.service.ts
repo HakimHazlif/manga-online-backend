@@ -4,22 +4,14 @@ import { FindChapterParams } from './dto/find-chapter.params'
 import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
 import { SearchClause } from '../../utils/clause.class'
 import { Filter } from '../../utils/filter.class'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
-  constructor(
-    protected readonly chapterRepository: IBaseRepository<
-      IChapter,
-      RepositoryConfig
-    >
-  ) {
+  constructor(protected readonly chapterRepository: IBaseRepository<IChapter>) {
     super(chapterRepository, 'chapter')
   }
 
@@ -67,9 +59,9 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
       .build()
 
     // const options = {
-    //   where: { slug, mangaId } as RepositoryConfig['whereOptions'],
+    //   where: { slug, mangaId } as FindOptions,
     //   relations: ['pages']
-    // } as RepositoryConfig['findOneOptions']
+    // } as FindOptions
 
     const item = await this.findOneOrFail(options)
 

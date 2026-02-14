@@ -1,5 +1,5 @@
 import { Repository } from 'typeorm'
-import { IBaseRepository, RepositoryConfig } from './BaseRepository'
+import { IBaseRepository } from './BaseRepository'
 import { IAuthor } from '../../features/author/author.interface'
 import { IManga } from '../../features/manga/manga.interface'
 import { IChapter } from '../../features/chapter/chapter.interface'
@@ -18,21 +18,21 @@ import { IRating } from '../../features/rating/rating.interface'
 import { IUser } from '../../features/user/user.interface'
 
 export interface RepoRegistry {
-  Author: IBaseRepository<IAuthor, RepositoryConfig>
-  Manga: IBaseRepository<IManga, RepositoryConfig>
-  Chapter: IBaseRepository<IChapter, RepositoryConfig>
-  Page: IBaseRepository<IPage, RepositoryConfig>
-  Category: IBaseRepository<ICategory, RepositoryConfig>
-  Permission: IBaseRepository<IPermission, RepositoryConfig>
-  Role: IBaseRepository<IRole, RepositoryConfig>
-  PermissionRole: IBaseRepository<IPermissionRole, RepositoryConfig>
-  Comictype: IBaseRepository<IComictype, RepositoryConfig>
-  Comment: IBaseRepository<IComment, RepositoryConfig>
-  Reaction: IBaseRepository<IReaction, RepositoryConfig>
-  CommentImage: IBaseRepository<ICommentImage, RepositoryConfig>
-  Post: IBaseRepository<IPost, RepositoryConfig>
-  Bookmark: IBaseRepository<IBookmark, RepositoryConfig>
-  Favorite: IBaseRepository<IFavorite, RepositoryConfig>
-  Rating: IBaseRepository<IRating, RepositoryConfig>
-  User: IBaseRepository<IUser, RepositoryConfig>
+  Author: IBaseRepository<IAuthor>
+  Manga: IBaseRepository<IManga>
+  Chapter: IBaseRepository<IChapter>
+  Page: IBaseRepository<IPage>
+  Category: IBaseRepository<ICategory>
+  Permission: IBaseRepository<IPermission>
+  Role: IBaseRepository<IRole>
+  PermissionRole: IBaseRepository<IPermissionRole>
+  Comictype: IBaseRepository<IComictype>
+  Comment: IBaseRepository<IComment>
+  Reaction: IBaseRepository<IReaction>
+  CommentImage: IBaseRepository<ICommentImage>
+  Post: IBaseRepository<IPost>
+  Bookmark: IBaseRepository<IBookmark>
+  Favorite: IBaseRepository<IFavorite>
+  Rating: IBaseRepository<IRating>
+  User: IBaseRepository<IUser>
 }

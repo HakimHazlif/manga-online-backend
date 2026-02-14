@@ -8,13 +8,13 @@ import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
 import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
-import { RepositoryConfig } from '../../core/ports/BaseRepository'
 import { Op } from '../../core/constants/Operators'
 import { BaseController } from '../../core/controllers/base.controller'
 import { CommentableTypes } from './enums/CommentableTypes'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { WhereCondition } from '../../core/ports/FindOptions'
 
 export class CommentController extends BaseController<
   IComment,
@@ -67,9 +67,7 @@ export class CommentController extends BaseController<
     const splitedUrl = req.originalUrl.split('/')
     const isAdmin = splitedUrl?.[7] ?? false
 
-    let where:
-      | RepositoryConfig['whereOptions']
-      | RepositoryConfig['whereOptions'][]
+    let where: WhereCondition | WhereCondition[]
 
     if (isAdmin)
       where = {

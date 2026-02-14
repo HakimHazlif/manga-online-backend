@@ -3,22 +3,14 @@ import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { toSnakeCase } from '../../utils/helperFuns'
 import { FindAuthorParams } from './dto/find-author.params'
-import {
-  IBaseRepository,
-  RepositoryConfig
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import ormModule from '../../config/ormModule'
 import { BaseService } from '../../core/services/base.service'
 
 export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
-  constructor(
-    protected readonly authorRepository: IBaseRepository<
-      IAuthor,
-      RepositoryConfig
-    >
-  ) {
+  constructor(protected readonly authorRepository: IBaseRepository<IAuthor>) {
     super(authorRepository, 'author')
   }
 

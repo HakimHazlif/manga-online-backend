@@ -10,7 +10,6 @@ import {
 import { TypeOrmDataSourceManager } from './DataSourceManager'
 import { OptionsTranslator } from './OptionsTranslator'
 import { TypeOrmQueryBuilder } from './TypeOrmQueryBuilder.class'
-import { TypeOrmConfig } from './config/TypeOrmConfig'
 
 import {
   AffectedRowsResult,

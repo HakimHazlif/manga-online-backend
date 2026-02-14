@@ -1,5 +1,4 @@
 import { OrmNames } from '../factory/ormModuleFactory'
-import { RepositoryConfig } from './BaseRepository'
 import { TransactionManager } from './transactionManger'
 
 export interface OrmModule<DataSourceEquivalent> {
@@ -15,27 +14,21 @@ export interface OrmModule<DataSourceEquivalent> {
     C extends BaseController<T, S>
   >(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<T, RepositoryConfig>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
     options?: {
       injectIntoService?: any[]
       injectIntoController?: any[]
     }
   ): {
-    repository: IBaseRepository<T, RepositoryConfig>
+    repository: IBaseRepository<T>
     service: S
     controller: C
   }
 
   createService<T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<T, RepositoryConfig>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
     options?: {
       injectIntoService?: any[]
     }
