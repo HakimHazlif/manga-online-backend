@@ -1,4 +1,10 @@
-import { DataSource, EntityTarget, ObjectLiteral, QueryRunner } from 'typeorm'
+import {
+  DataSource,
+  EntityTarget,
+  ObjectLiteral,
+  QueryRunner,
+  Transaction
+} from 'typeorm'
 import { TypeOrmDataSourceManager } from './DataSourceManager'
 import { RepositoryAdapter } from './RepositoryAdapter'
 import { TypeOrmConfig } from './config/TypeOrmConfig'
@@ -27,6 +33,7 @@ import { Post } from './entities/post.entity'
 import { Bookmark } from './entities/bookmark.entity'
 import { Favorite } from './entities/favorite.entity'
 import { User } from './entities/users.entity'
+import { TransactionManager } from '../../core/ports/transactionManger'
 
 type TypeOrmEntity =
   | Author
@@ -99,8 +106,37 @@ export class TypeOrmModule implements OrmModule<DataSource> {
     return this.dataSourceManager.getDataSource()
   }
 
-  public createQueryRunner(): QueryRunner {
-    return this.dataSourceManager.getDataSource().createQueryRunner()
+  public getTransactionManager(): TransactionManager {
+    const dataSource = this.getDataSource()
+
+    return {
+      runInTransaction: async <T>(
+        work: (repos: RepoRegistry) => Promise<T>
+      ): Promise<T> => {
+        return dataSource.transaction(async (entityMangaer) => {
+          // const txRepos: RepoRegistry = {
+          //   Author: entityMangaer.getRepository(Author),
+          //   Manga: entityMangaer.getRepository(Manga),
+          //   Chapter: entityMangaer.getRepository(Chapter),
+          //   Page: entityMangaer.getRepository(Page),
+          //   Category: entityMangaer.getRepository(Category),
+          //   Permission: entityMangaer.getRepository(Permission),
+          //   Role: entityMangaer.getRepository(Role),
+          //   PermissionRole: entityMangaer.getRepository(PermissionRole),
+          //   Comictype: entityMangaer.getRepository(Comictype),
+          //   Comment: entityMangaer.getRepository(Comment),
+          //   Reaction: entityMangaer.getRepository(Reaction),
+          //   CommentImage: entityMangaer.getRepository(CommentImage),
+          //   Post: entityMangaer.getRepository(Post),
+          //   Bookmark: entityMangaer.getRepository(Bookmark),
+          //   Favorite: entityMangaer.getRepository(Favorite),
+          //   Rating: entityMangaer.getRepository(Rating),
+          //   User: entityMangaer.getRepository(User)
+          // }
+          return await work(this.repoRegistry)
+        })
+      }
+    }
   }
 
   public async sqlQuery(query: string, parameters?: any[]): Promise<any> {

@@ -1,10 +1,13 @@
 import { OrmNames } from '../factory/ormModuleFactory'
 import { RepositoryConfig } from './BaseRepository'
+import { TransactionManager } from './transactionManger'
 
 export interface OrmModule<DataSourceEquivalent> {
   getDataSource(): DataSourceEquivalent
 
   sqlQuery(query: string, parameters?: any[]): Promise<any>
+
+  getTransactionManager(): TransactionManager
 
   createModule<
     T extends ObjectLiteral,
