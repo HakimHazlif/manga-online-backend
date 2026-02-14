@@ -12,13 +12,16 @@ import { OptionsTranslator } from './OptionsTranslator'
 import { TypeOrmQueryBuilder } from './TypeOrmQueryBuilder.class'
 import { TypeOrmConfig } from './config/TypeOrmConfig'
 
-import { IBaseRepository } from '../../core/ports/BaseRepository'
+import {
+  AffectedRowsResult,
+  IBaseRepository
+} from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
 
 export class RepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>>
+  implements IBaseRepository<TEntity>
 {
   private typeormRepo: Repository<TEntity>
   private dataSourceManger: TypeOrmDataSourceManager
@@ -65,56 +68,132 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  create(entityLike: Partial<TEntity>): TEntity
-  create(entityLike: Partial<TEntity>[]): TEntity[]
+  async findOneById(id: number | string | symbol): Promise<TEntity | null> {
+    const typeormFindOptions =
+      OptionsTranslator.translateToFindOptionsWhere<TEntity>({ id })
 
-  create(data: Partial<TEntity> | Partial<TEntity>[]): TEntity | TEntity[] {
-    const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
-      OptionsTranslator.translateForDeepPartial(data)
-
-    if (Array.isArray(translatedData)) {
-      return this.typeormRepo.create(translatedData)
-    }
-    return this.typeormRepo.create(translatedData)
+    return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  save(entity: TEntity | Partial<TEntity>): Promise<TEntity>
-  save(entity: TEntity[] | Partial<TEntity>[]): Promise<TEntity[]>
+  create(entityLike: Partial<TEntity>): Promise<TEntity>
+  create(entityLike: Partial<TEntity>[]): Promise<TEntity[]>
 
-  async save(
-    data: TEntity | TEntity[] | Partial<TEntity> | Partial<TEntity>[]
+  async create(
+    data: Partial<TEntity> | Partial<TEntity>[]
   ): Promise<TEntity | TEntity[]> {
     const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
       OptionsTranslator.translateForDeepPartial(data)
 
     if (Array.isArray(translatedData)) {
-      return await this.typeormRepo.save(translatedData)
+      const createdItems = this.typeormRepo.create(translatedData)
+      return await this.typeormRepo.save(createdItems)
     }
-    return await this.typeormRepo.save(translatedData)
+
+    const createdItem = this.typeormRepo.create(translatedData)
+    return await this.typeormRepo.save(createdItem)
+  }
+
+  async createOne(data: Partial<TEntity>): Promise<TEntity> {
+    const translatedData: DeepPartial<TEntity> =
+      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>
+
+    const createdItem = this.typeormRepo.create(translatedData)
+    return await this.typeormRepo.save(createdItem)
+  }
+
+  async createMany(data: Partial<TEntity>[]): Promise<TEntity[]> {
+    const translatedData: DeepPartial<TEntity>[] =
+      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>[]
+
+    const createdItem = this.typeormRepo.create(translatedData)
+    return await this.typeormRepo.save(createdItem)
+  }
+
+  async update(
+    where: WhereCondition | WhereCondition[],
+    data: Partial<TEntity>
+  ): Promise<TEntity | TEntity[]> {
+    const translatedWhere =
+      OptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
+    const translatedData: DeepPartial<TEntity> =
+      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>
+
+    const items: TEntity[] = await this.typeormRepo.find({
+      where: translatedWhere
+    })
+
+    if (items.length === 0) return []
+
+    items.forEach((item: TEntity) => {
+      Object.assign(item, translatedData)
+    })
+
+    const saved = await this.typeormRepo.save(items)
+
+    if (saved.length === 1) return items[0]
+    else return items
+  }
+
+  async findOneAndUpdate(
+    where: FindOptions,
+    entityLike: Partial<TEntity>
+  ): Promise<TEntity | null> {
+    const one = await this.findOne({ where })
+
+    if (!one) return null
+
+    const translatedData: DeepPartial<TEntity> =
+      OptionsTranslator.translateForDeepPartial(
+        entityLike
+      ) as DeepPartial<TEntity>
+
+    Object.assign(one, translatedData)
+
+    return await this.typeormRepo.save(one)
+  }
+
+  // const updatedItem = this.typeormRepo.update(translatedWhere, translatedData)
+
+  async findOneAndDelete(
+    where: FindOptionsWhere<TEntity>
+  ): Promise<AffectedRowsResult | null> {
+    const one = await this.findOne({ where })
+
+    if (!one) return null
+
+    const result = await this.typeormRepo.delete(one)
+
+    return { affected: result?.affected ?? 0 }
   }
 
   async delete(
-    criteria:
-      | string
-      | number
-      | string[]
-      | FindOptionsWhere<TEntity>
-      | FindOptionsWhere<TEntity>[]
-      | Date
-      | ObjectId
-      | number[]
-      | Date[]
-      | ObjectId[]
-  ): Promise<DeleteResult> {
-    return await this.typeormRepo.delete(criteria)
+    criteria: WhereCondition | WhereCondition[]
+  ): Promise<AffectedRowsResult> {
+    const translatedWhere =
+      OptionsTranslator.translateToFindOptionsWhere(criteria)
+
+    const result = await this.typeormRepo.delete(translatedWhere)
+
+    return { affected: result?.affected ?? 0 }
   }
 
   async increment(
-    conditions: FindOptionsWhere<TEntity>,
+    conditions: WhereCondition,
     propertyPath: string,
     value: number | string
-  ): Promise<UpdateResult> {
-    return await this.typeormRepo.increment(conditions, propertyPath, value)
+  ): Promise<AffectedRowsResult> {
+    const translatedWhere =
+      OptionsTranslator.translateToFindOptionsWhere(conditions)
+
+    const updatedItem = await this.typeormRepo.increment(
+      translatedWhere,
+      propertyPath,
+      value
+    )
+
+    return {
+      affected: updatedItem?.affected ?? 0
+    }
   }
 
   getTypeOrmRepository(): Repository<TEntity> {
