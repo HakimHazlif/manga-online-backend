@@ -5,55 +5,64 @@ import {
   WhereCondition
 } from './FindOptions'
 
+export type AffectedRowsResult = {
+  affected: number
+}
+
 export interface RepositoryConfig {
   findManyOptions: FindOptions
   findOneOptions: FindOptions
   whereOptions: WhereCondition
-  deleteResult: any
-  updateResult: any
+  deleteResult: AffactedRowsResult
+  updateResult: AffactedRowsResult
   deepPartial: any
   objectId: any
   findOptionsSelect: SelectConfig
 }
 
-export interface IBaseRepository<TEntity, T extends RepositoryConfig> {
+export interface IBaseRepository<TEntity> {
   createQueryBuilder: (alias?: string) => QueryBuilder<TEntity>
 
-  find: (options?: T['findManyOptions']) => Promise<TEntity[]>
+  find: (options?: FindOptions) => Promise<TEntity[]>
 
-  findOne: (options: T['findOneOptions']) => Promise<TEntity | null>
+  findOne: (options: FindOptions) => Promise<TEntity | null>
 
   findOneBy: (
-    where: T['whereOptions'] | T['whereOptions'][]
+    where: WhereCondition | WhereCondition[]
   ) => Promise<TEntity | null>
 
-  create<E extends T['deepPartial'] | T['deepPartial'][]>(
-    entityLike: E
-  ): E extends T['deepPartial'][] ? TEntity[] : TEntity
+  findOneById: (id: string | number | symbol) => Promise<TEntity | null>
 
-  save<E extends TEntity | T['deepPartial'] | TEntity[] | T['deepPartial'][]>(
+  // create(entityLike: Partial<TEntity>): Promise<TEntity>
+  // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
+
+  create<E extends Partial<TEntity> | Partial<TEntity>[]>(
     entityLike: E
-  ): E extends (TEntity | T['deepPartial'])[]
-    ? Promise<TEntity[]>
-    : Promise<TEntity>
+  ): E extends Partial<TEntity>[] ? Promise<TEntity[]> : Promise<TEntity>
+
+  createOne(entitylike: Partial<TEntity>): Promise<TEntity>
+
+  createMany(entitylike: Partial<TEntity>[]): Promise<TEntity[]>
+
+  update(
+    where: WhereCondition,
+    entityLike: Partial<TEntity>
+  ): Promise<TEntity | TEntity[]>
+
+  findOneAndUpdate(
+    where: WhereCondition,
+    entityLike: Partial<TEntity>
+  ): Promise<TEntity | null>
+
+  findOneAndDelete(where: WhereCondition): Promise<AffectedRowsResult | null>
 
   delete: (
-    criteria:
-      | string
-      | number
-      | string[]
-      | T['whereOptions']
-      | Date
-      | T['whereOptions'][]
-      | T['objectId']
-      | number[]
-      | Date[]
-      | T['objectId'][]
-  ) => Promise<T['deleteResult']>
+    criteria: WhereCondition | WhereCondition[]
+  ) => Promise<AffectedRowsResult>
 
   increment: (
-    conditions: T['whereOptions'],
+    conditions: WhereCondition,
     propertyPath: string,
     value: number | string
-  ) => Promise<T['updateResult']>
+  ) => Promise<AffectedRowsResult>
 }
