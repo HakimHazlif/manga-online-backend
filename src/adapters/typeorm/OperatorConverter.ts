@@ -107,6 +107,10 @@ export class OperatorConverter implements IOperatorConverter {
       return data.map((item) => this.convertDeepPartial(item))
     }
 
+    if (data instanceof Date) {
+      return data
+    }
+
     if (typeof data !== 'object') {
       return data
     }

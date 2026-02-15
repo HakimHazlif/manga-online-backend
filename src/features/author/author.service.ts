@@ -61,7 +61,6 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     mangaId: number,
     type: string
   ): Promise<void> {
-    console.log('hello')
     const result = await ormModule.sqlQuery(
       `
       INSERT INTO author_manga (manga_id, author_id, type)
@@ -69,6 +68,5 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
       `,
       [mangaId, authorId, type]
     )
-    console.log(result)
   }
 }

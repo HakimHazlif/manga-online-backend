@@ -74,6 +74,8 @@ export class AuthService {
 
     if (!user || !user.password) return null
 
+    const prevUpdatedAt = user.updatedAt
+
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
@@ -86,7 +88,7 @@ export class AuthService {
     if (!isPasswordCorrect) return null
 
     return await this.updateAuth(new UserResponseDto(user), {
-      updatedAt: user.updatedAt, // pervious date
+      updatedAt: prevUpdatedAt, // pervious date
       lastLogin: new Date(Date.now())
     })
   }
