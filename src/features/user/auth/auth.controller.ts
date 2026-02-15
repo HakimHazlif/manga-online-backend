@@ -13,9 +13,10 @@ import { AuthService } from './auth.service'
 import { configController } from '../../../config/instances'
 
 import { AcceptedResponse } from '../../../utils/response/AcceptedResponse'
-import { MailProcessor, TemplateNames } from '../../../utils/mail/MailTemplate'
+import { TemplateNames } from '../../../utils/mail/MailTemplate'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { ResponseWithToken } from '../../../utils/response/ResponseWithToken'
+import { MailProcessor } from '../../../utils/mail/MailProcessor'
 
 export class AuthController {
   constructor(
