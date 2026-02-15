@@ -10,7 +10,7 @@ export class TypeOrmDataSourceConfig {
     database: process.env.MYSQL_DATABASE,
     synchronize: true,
     logging: false,
-    entities: ['src/entities/*.ts']
+    entities: ['src/adapters/typeorm/entities/*.ts']
   }
 
   private static getProductionConfig(): DataSourceOptions {
@@ -33,7 +33,7 @@ export class TypeOrmDataSourceConfig {
       database: 'manga_online_e2e',
       synchronize: false,
       dropSchema: false,
-      entities: ['src/entities/*.ts']
+      entities: ['src/adapters/typeorm/entities/*.ts']
     }
   }
 

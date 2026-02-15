@@ -20,11 +20,16 @@ export class FavoriteController extends BaseController<
 
   addToFavorites = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
+    // const newFavorite = {
+    //   userId: req.user?.id as number,
+    //   mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
+    //   chapterId:
+    //     currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
+    // }
     const newFavorite = {
       userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : Op.isNull(),
-      chapterId:
-        currentPath === 'chapters' ? Number(req.params.id) : Op.isNull()
+      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
+      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
     }
 
     const item = await this.service.createOne(newFavorite)
