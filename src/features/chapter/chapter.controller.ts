@@ -22,22 +22,7 @@ export class ChapterController extends BaseController<
     super(chapterService)
   }
 
-  getMangaByItsSlug = catchAsync(async (req, res, next) => {
-    const { mangaSlug } = req.params
-
-    const manga = await this.mangaService.findOneBySlug(mangaSlug)
-
-    res.locals.mangaId = manga.id
-    next()
-  })
-
-  getAllChaptersOfManga = catchAsync(async (req, res, next) => {
-    const chapters = await this.service.findAllChapters(res.locals.mangaId)
-
-    new OkResponse(res, chapters).send()
-  })
-
-  getChaptersByMangaSlug = catchAsync(async (req, res, next) => {
+  getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FindChapterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sortation: SortationParams = res.locals.sortation
@@ -59,19 +44,18 @@ export class ChapterController extends BaseController<
     ).send()
   })
 
-  getChapterBySlugAndMangaIdWithPages = catchAsync(async (req, res, next) => {
-    const { slug, mangaSlug } = req.params
+  getAllMangaChapters = catchAsync(async (req, res, next) => {
+    const chapters = await this.service.findAllChapters(res.locals.mangaId)
 
-    const manga = await this.mangaService.findOneBySlug(mangaSlug)
+    new OkResponse(res, chapters).send()
+  })
 
-    if (!manga)
-      return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ ${mangaSlug}`, 404)
-      )
+  getChapterBySlug = catchAsync(async (req, res, next) => {
+    const { chapterSlug } = req.params
 
-    const chapter = await this.service.findChapterBySlugAndMangaIdWithPages(
-      slug,
-      Number(manga.id)
+    const chapter = await this.service.findChapterBySlug(
+      chapterSlug,
+      Number(res.locals.mangaId)
     )
 
     new OkResponse(res, chapter).send()

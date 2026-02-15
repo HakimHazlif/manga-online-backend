@@ -56,4 +56,13 @@ export class MangaController extends BaseController<
 
     new OkResponse(res, similarMangas).send()
   })
+
+  getMangaByItsSlug = catchAsync(async (req, res, next) => {
+    const { mangaSlug } = req.params
+
+    const manga = await this.service.findOneBySlug(mangaSlug)
+
+    res.locals.mangaId = manga.id
+    next()
+  })
 }
