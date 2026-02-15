@@ -140,9 +140,8 @@ export class OptionsTranslator {
       } else {
         result[key] = value
       }
-
-      return result
     }
+    return result
   }
 
   /*
