@@ -52,7 +52,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     return query.getManyAndCount()
   }
 
-  async findChapterBySlugAndMangaIdWithPages(slug: string, mangaId: number) {
+  async findChapterBySlug(slug: string, mangaId: number) {
     const options = FindOptionsBuilder.create()
       .where({ slug, mangaId })
       .relations({ pages: true })
