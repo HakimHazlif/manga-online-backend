@@ -41,29 +41,6 @@ router.get(
   favoriteController.findOwnFavorites
 )
 
-router.get(
-  '/mangaSlug/:mangaSlug',
-  validRequiredParams([{ param: 'mangaSlug', isNumric: false }]),
-  setFilter,
-  setPaginationAndSortation,
-  chapterController.getMangaByItsSlug,
-  chapterController.getChaptersByMangaSlug
-)
-router.get(
-  '/mangaSlug/:mangaSlug/all',
-  validRequiredParams([{ param: 'mangaSlug', isNumric: false }]),
-  chapterController.getMangaByItsSlug,
-  chapterController.getAllChaptersOfManga
-)
-router.get(
-  '/slug/:slug/:mangaSlug',
-  validRequiredParams([
-    { param: 'slug', isNumric: false },
-    { param: 'mangaSlug', isNumric: false }
-  ]),
-  chapterController.getChapterBySlugAndMangaIdWithPages
-)
-
 router
   .route('/:id')
   .get(

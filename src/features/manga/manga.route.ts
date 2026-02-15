@@ -15,6 +15,7 @@ import { setFilter } from '../../middlewares/queries/setFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
+import { chapterController } from '../chapter/chapter.module'
 
 const router = express.Router()
 
@@ -61,6 +62,21 @@ router.get(
   validRequiredParams([{ param: 'slug', isNumric: false }]),
   mangaController.includeRelations('categories', 'status'),
   mangaController.findOneBySlug
+)
+router.get(
+  '/slug/:slug/chapters',
+  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  setFilter,
+  setPaginationAndSortation,
+  mangaController.getMangaByItsSlug,
+  chapterController.getMangaChapters
+)
+
+router.get(
+  '/slug/:slug/all-chapters',
+  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  mangaController.getMangaByItsSlug,
+  chapterController.getAllMangaChapters
 )
 
 router
