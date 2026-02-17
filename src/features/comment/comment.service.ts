@@ -1,10 +1,8 @@
 import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
-import ormModule, { AppDataSource } from '../../config/ormModule'
-import {
-  IBaseRepository,
-} from '../../core/ports/BaseRepository'
+import ormModule from '../../config/ormModule'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'

@@ -33,6 +33,7 @@ import { Bookmark } from './entities/bookmark.entity'
 import { Favorite } from './entities/favorite.entity'
 import { User } from './entities/users.entity'
 import { TransactionManager } from '../../core/ports/transactionManger'
+import { EnvironmentNames } from '../../core/ports/environmentNames'
 
 type TypeOrmEntity =
   | Author
@@ -87,9 +88,7 @@ export class TypeOrmModule implements OrmModule<DataSource> {
     }
   }
 
-  static create(
-    environment: 'production' | 'development' | 'test' | 'e2e'
-  ): TypeOrmModule {
+  static create(environment: EnvironmentNames): TypeOrmModule {
     const dataSourceManager = TypeOrmDataSourceManager.getInstance()
 
     if (!dataSourceManager.isReady()) {

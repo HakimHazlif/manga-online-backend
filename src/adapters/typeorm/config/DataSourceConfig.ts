@@ -1,4 +1,5 @@
 import { DataSourceOptions } from 'typeorm'
+import { EnvironmentNames } from '../../../core/ports/environmentNames'
 
 export class TypeOrmDataSourceConfig {
   private static baseConfig: DataSourceOptions = {
@@ -37,9 +38,7 @@ export class TypeOrmDataSourceConfig {
     }
   }
 
-  static getConfig(
-    environment: 'production' | 'development' | 'test' | 'e2e'
-  ): DataSourceOptions {
+  static getConfig(environment: EnvironmentNames): DataSourceOptions {
     switch (environment) {
       case 'test':
       case 'e2e':
