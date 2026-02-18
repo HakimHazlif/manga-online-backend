@@ -4,23 +4,22 @@ import {
   SelectConfig,
   WhereCondition
 } from './FindOptions'
+import { QueryBuilder } from './QueryBuilder'
 
 export type AffectedRowsResult = {
   affected: number
 }
 
 export interface IBaseRepository<TEntity> {
-  createQueryBuilder: (alias?: string) => QueryBuilder<TEntity>
+  createQueryBuilder(alias?: string): QueryBuilder<TEntity>
 
-  find: (options?: FindOptions) => Promise<TEntity[]>
+  find(options?: FindOptions): Promise<TEntity[]>
 
-  findOne: (options: FindOptions) => Promise<TEntity | null>
+  findOne(options: FindOptions): Promise<TEntity | null>
 
-  findOneBy: (
-    where: WhereCondition | WhereCondition[]
-  ) => Promise<TEntity | null>
+  findOneBy(where: WhereCondition | WhereCondition[]): Promise<TEntity | null>
 
-  findOneById: (id: string | number | symbol) => Promise<TEntity | null>
+  findOneById(id: string | number | symbol): Promise<TEntity | null>
 
   // create(entityLike: Partial<TEntity>): Promise<TEntity>
   // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
@@ -45,13 +44,13 @@ export interface IBaseRepository<TEntity> {
 
   findOneAndDelete(where: WhereCondition): Promise<AffectedRowsResult | null>
 
-  delete: (
+  delete(
     criteria: WhereCondition | WhereCondition[]
-  ) => Promise<AffectedRowsResult>
+  ): Promise<AffectedRowsResult>
 
-  increment: (
+  increment(
     conditions: WhereCondition,
     propertyPath: string,
     value: number | string
-  ) => Promise<AffectedRowsResult>
+  ): Promise<AffectedRowsResult>
 }

@@ -1,8 +1,10 @@
+import { ObjectLiteral } from './Objectliteral'
+
 export interface QueryBuilder<TEntity> {
-  select: (
+  select(
     selection: string | string[],
     selectionAliasName?: string
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
   addSelect(
     selection: string,
@@ -11,66 +13,66 @@ export interface QueryBuilder<TEntity> {
 
   addSelect(selection: string[]): QueryBuilder<TEntity>
 
-  where: (
+  where(
     where:
       | string
       | ObjectLiteral
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
-  whereInIds: (ids: any[] | any) => QueryBuilder<TEntity>
+  whereInIds(ids: any[] | any): QueryBuilder<TEntity>
 
-  andWhere: (
+  andWhere(
     where:
       | string
       | ObjectLiteral
       | ObjectLiteral[]
       | ((qb: QueryBuilder<TEntity>) => string),
     parameters?: ObjectLiteral
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
-  innerJoin: (
+  innerJoin(
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
-  leftJoin: (
+  leftJoin(
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
-  leftJoinAndSelect: (
+  leftJoinAndSelect(
     property: string,
     alias: string,
     condition?: string,
     parameters?: ObjectLiteral
-  ) => QueryBuilder<TEntity>
+  ): QueryBuilder<TEntity>
 
-  groupBy: (groupBy: string) => QueryBuilder<TEntity>
+  groupBy(groupBy: string): QueryBuilder<TEntity>
 
-  orderBy: (sort: string, order?: 'ASC' | 'DESC') => QueryBuilder<TEntity>
+  orderBy(sort: string, order?: 'ASC' | 'DESC'): QueryBuilder<TEntity>
 
-  skip: (skip?: number) => QueryBuilder<TEntity>
+  skip(skip?: number): QueryBuilder<TEntity>
 
-  limit: (limit?: number) => QueryBuilder<TEntity>
+  limit(limit?: number): QueryBuilder<TEntity>
 
-  take: (take?: number) => QueryBuilder<TEntity>
+  take(take?: number): QueryBuilder<TEntity>
 
-  getManyAndCount: () => Promise<[TEntity[], number]>
+  getManyAndCount(): Promise<[TEntity[], number]>
 
-  getOne: () => Promise<TEntity | null>
+  getOne(): Promise<TEntity | null>
 
-  getMany: () => Promise<TEntity[]>
+  getMany(): Promise<TEntity[]>
 
-  getRawOne: () => Promise<any>
+  getRawOne(): Promise<any>
 
-  getRawMany: () => Promise<any[]>
+  getRawMany(): Promise<any[]>
 
-  getCount: () => Promise<number>
+  getCount(): Promise<number>
 }
