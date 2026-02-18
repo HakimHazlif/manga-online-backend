@@ -1,8 +1,12 @@
-import ormModule from '../../config/ormModule'
-import { UserController } from './user.controller'
-import { UserService } from './user.service'
+import { passwordController, tokenController } from '../../config/instances'
+import { composer } from '../../config/ormModule'
 
-const { service: userService, controller: userController } =
-  ormModule.createModule('User', UserService, UserController)
+const userComposer = composer.createUserComposer(
+  passwordController,
+  tokenController
+)
 
-export { userService, userController }
+const { userService, userController, userRepository } =
+  userComposer.getUserModule()
+
+export { userComposer, userController, userService, userRepository }

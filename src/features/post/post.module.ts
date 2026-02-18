@@ -1,8 +1,8 @@
-import ormModule from '../../config/ormModule'
+import { composer } from '../../config/ormModule'
 import { PostController } from './post.controller'
 import { PostService } from './post.service'
 
 const { service: postService, controller: postController } =
-  ormModule.createModule('Post', PostService, PostController)
+  composer.createModule('Post', PostService, PostController)
 
 export { postService, postController }

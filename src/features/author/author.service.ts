@@ -6,11 +6,16 @@ import { FindAuthorParams } from './dto/find-author.params'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
-import ormModule from '../../config/ormModule'
+// import ormModule from '../../config/ormModule'
 import { BaseService } from '../../core/services/base.service'
+import { OrmModuleFactory } from '../../core/factory/ormModuleFactory'
+import { OrmModule } from '../../core/ports/OrmModule'
 
 export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
-  constructor(protected readonly authorRepository: IBaseRepository<IAuthor>) {
+  constructor(
+    protected readonly authorRepository: IBaseRepository<IAuthor>,
+    private readonly ormModule: OrmModule
+  ) {
     super(authorRepository, 'author')
   }
 
@@ -30,7 +35,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
 
     sortation.sortBy = toSnakeCase(sortation.sortBy)
 
-    const mangaRow = await ormModule.sqlQuery(
+    const mangaRow = await this.ormModule.sqlQuery(
       `
         SELECT m.*, t.total
         FROM author_manga am
@@ -61,7 +66,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     mangaId: number,
     type: string
   ): Promise<void> {
-    const result = await ormModule.sqlQuery(
+    const result = await this.ormModule.sqlQuery(
       `
       INSERT INTO author_manga (manga_id, author_id, type)
       VALUES (?, ?, ?)

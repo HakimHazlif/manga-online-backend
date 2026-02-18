@@ -1,8 +1,10 @@
-import ormModule from '../../config/ormModule'
+import { composer, ormModule } from '../../config/ormModule'
 import { AuthorController } from './author.controller'
 import { AuthorService } from './author.service'
 
 const { service: authorService, controller: authorController } =
-  ormModule.createModule('Author', AuthorService, AuthorController)
+  composer.createModule('Author', AuthorService, AuthorController, {
+    injectIntoService: [ormModule]
+  })
 
 export { authorService, authorController }

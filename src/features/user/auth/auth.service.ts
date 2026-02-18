@@ -13,10 +13,6 @@ import { Op } from '../../../core/constants/Operators'
 import { WhereCondition } from '../../../core/ports/FindOptions'
 
 export class AuthService {
-  // private readonly userRepository = ormModule
-  //   .getDataSource()
-  //   .getRepository(User)
-
   constructor(
     private readonly userRepository: IBaseRepository<IUser>,
     private readonly password: Password

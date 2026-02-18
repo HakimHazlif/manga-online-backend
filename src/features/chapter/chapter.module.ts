@@ -1,10 +1,10 @@
-import ormModule from '../../config/ormModule'
+import { composer } from '../../config/ormModule'
 import { mangaService } from '../manga/manga.module'
 import { ChapterController } from './chapter.controller'
 import { ChapterService } from './chapter.service'
 
 const { service: chapterService, controller: chapterController } =
-  ormModule.createModule('Chapter', ChapterService, ChapterController, {
+  composer.createModule('Chapter', ChapterService, ChapterController, {
     injectIntoController: [mangaService]
   })
 

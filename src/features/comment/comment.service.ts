@@ -1,16 +1,21 @@
 import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
-import ormModule from '../../config/ormModule'
+// import ormModule from '../../config/ormModule'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { BaseService } from '../../core/services/base.service'
 import { CommentableTypes } from './enums/CommentableTypes'
+import { OrmModuleFactory } from '../../core/factory/ormModuleFactory'
+import { OrmModule } from '../../core/ports/OrmModule'
 
 export class CommentService extends BaseService<IComment> {
-  constructor(protected readonly commentRepository: IBaseRepository<IComment>) {
+  constructor(
+    protected readonly commentRepository: IBaseRepository<IComment>,
+    private readonly ormModule: OrmModule
+  ) {
     super(commentRepository, 'comment')
   }
 
@@ -133,7 +138,7 @@ export class CommentService extends BaseService<IComment> {
     commentId: number,
     userId: number
   ): Promise<Comment> {
-    const txManager = ormModule.getTransactionManager?.()
+    const txManager = this.ormModule.getTransactionManager?.()
 
     if (!txManager) {
       throw new AppError('Transaction manager not available', 500)

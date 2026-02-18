@@ -17,8 +17,6 @@ import { UserStatus } from './enums/UserStatus.enum'
 import { WhereCondition } from '../../core/ports/FindOptions'
 
 export class UserService {
-  // private userRepository = ormModule.getDataSource().getRepository(User)
-
   constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
 
   async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {

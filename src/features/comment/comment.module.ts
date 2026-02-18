@@ -1,15 +1,16 @@
-import ormModule from '../../config/ormModule'
+import { composer, ormModule } from '../../config/ormModule'
 import { CommentController } from './comment.controller'
 import { CommentService } from './comment.service'
 import { CommentImageService } from './commentImage.service'
 
-const commentImageService = ormModule.createService(
+const commentImageService = composer.createService(
   'CommentImage',
   CommentImageService
 )
 
 const { service: commentService, controller: commentController } =
-  ormModule.createModule('Comment', CommentService, CommentController, {
+  composer.createModule('Comment', CommentService, CommentController, {
+    injectIntoService: [ormModule],
     injectIntoController: [commentImageService]
   })
 

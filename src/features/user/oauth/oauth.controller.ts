@@ -18,12 +18,12 @@ export class OAuthController extends AuthController {
   constructor(
     private readonly oAuthService: OAuthService,
     private readonly oauthSecurityService: OAuthSecurityService,
-    private readonly googleOAuth: GoogleOAuthProvider,
-    private readonly xOAuth: XOAuthProvider,
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
     protected readonly passwordController: Password,
-    protected readonly tokenController: Token
+    protected readonly tokenController: Token,
+    private readonly googleOAuth: GoogleOAuthProvider,
+    private readonly xOAuth: XOAuthProvider
   ) {
     super(authService, userService, passwordController, tokenController)
   }

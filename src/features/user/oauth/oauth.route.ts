@@ -1,16 +1,16 @@
 import express from 'express'
-import { oAuthController } from './oauth.module'
+import { oauthController } from './oauth.module'
 
 const router = express.Router()
 
-router.get('/google/url', oAuthController.getGoogleAuthUrl)
-router.post('/google/callback', oAuthController.handleGoogleCallback)
-router.post('/link/google', oAuthController.linkGoogleAccount)
+router.get('/google/url', oauthController.getGoogleAuthUrl)
+router.post('/google/callback', oauthController.handleGoogleCallback)
+router.post('/link/google', oauthController.linkGoogleAccount)
 
-router.get('/x/url', oAuthController.getXAuthUrl)
-router.post('/x/callback', oAuthController.handleXCallback)
-router.post('/link/x', oAuthController.linkXAccount)
+router.get('/x/url', oauthController.getXAuthUrl)
+router.post('/x/callback', oauthController.handleXCallback)
+router.post('/link/x', oauthController.linkXAccount)
 
-router.delete('/unlink/:provider', oAuthController.unlinkOAuthAccount)
+router.delete('/unlink/:provider', oauthController.unlinkOAuthAccount)
 
 export default router
