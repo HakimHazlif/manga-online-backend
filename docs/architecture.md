@@ -22,16 +22,11 @@ We're not aiming for unnecessary complexity. Our focus is on:
 ```mermaid
 graph TD
     A[HTTP Request] --> B[Routes]
-    B --> C[Controllers]
-    C --> D[Services]
-    D --> E[Repositories]
-    E --> F[ORM]
+    B --> |Maps endpoints| C[Controllers]
+    C --> |Handles HTTP<br/>Validates input| D[Services]
+    D --> |Business logic<br/>Orchestrates| E[Repositories]
+    E --> |Data access layer| F[ORM]
     F --> G[(Database)]
-
-    B -.-> |Maps endpoints| C
-    C -.-> |Handles HTTP<br/>Validates input| D
-    D -.-> |Business logic<br/>Orchestrates| E
-    E -.-> |Data access layer| F
 ```
 
 # Layered Architecture
