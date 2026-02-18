@@ -199,9 +199,21 @@ export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
 
 ```mermaid
 graph TD
-    A[Business Logic (service)] --> B[IBaseRepository (interface)]
-    C[RepositoryAdapter (TypeORM)] --> B
-    B --> D[QueryBuilder (interface)]
-    C --> E[TypeOrmQueryBuilder]
-    E --> D
+    A[Service - Business Logic] -->|depends on| B[IBaseRepository - Interface]
+    B -.->|implemented by| C[RepositoryAdapter - TypeORM]
+
+    B -->|creates| D[QueryBuilder - Interface]
+    D -.->|implemented by| E[TypeOrmQueryBuilder]
+
+    C -->|uses| F[(Database)]
+
+    classDef core fill:#bbdefb
+    classDef interface fill:#fff9c4,stroke-dasharray: 5 5
+    classDef adapter fill:#dcedc8
+    classDef db fill:#ffccbc
+
+    class A core
+    class B,D interface
+    class C,E adapter
+    class F db
 ```
