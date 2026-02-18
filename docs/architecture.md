@@ -21,8 +21,12 @@ We're not aiming for unnecessary complexity. Our focus is on:
 
 ```mermaid
 graph TD
-    A[Core Business Logic] -->|depends on abstractions| B[ORM Ports<br/>(Contracts/Interfaces)]
-    B -->|implemented by| C[ORM Adapters<br/>• TypeORM<br/>• Prisma<br/>• Drizzle]
+    A[Core Business Logic] -->|depends on| B[ORM Ports]
+    B -->|implemented by| C[ORM Adapters]
+
+    C --> C1[TypeORM]
+    C --> C2[Prisma]
+    C --> C3[Drizzle]
 ```
 
 # Layered Architecture
