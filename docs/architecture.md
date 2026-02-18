@@ -31,9 +31,27 @@ graph TD
 
 # Layered Architecture
 
+```mermaid
+graph TD
+    A[Core Business<br/>Logic] |depends on abstractions| --> B[ORM Ports<br/>(Contracts/Interfaces)]
+    B --> |implemented by| C[ORM Adapters | <ul><li>TypeORM</li><li>Prisma</li><li>Drizzle</li></ul>]
+```
+
 ## Overview
 
 Our application follows a clean layered architecture designed to isolate the request lifecycle into distinct, focused layers. Each layer has a single responsibility, making the codebase more maintainable, testable, and scalable.
+
+## Request Lifecycle
+
+```mermaid
+graph TD
+    A[HTTP Request] --> B[Routes]
+    B --> |Maps endpoints| C[Controllers]
+    C --> |Handles HTTP<br/>Validates input| D[Services]
+    D --> |Business logic<br/>Orchestrates| E[Repositories]
+    E --> |Data access layer| F[ORM]
+    F --> G[(Database)]
+```
 
 ## Layer Responsibilities
 
