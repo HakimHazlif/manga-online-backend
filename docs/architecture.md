@@ -19,25 +19,20 @@ We're not aiming for unnecessary complexity. Our focus is on:
 
 ## Architecture Overview
 
-┌─────────────────┐
-│ Core Business │
-│ Logic │
-└───────────────┘
-│ depends on abstractions
-▼
-┌─────────────────┐
-│ ORM Ports │ ◄─── Contracts/Interfaces
-│ (Interfaces) │
-└────────┬────────┘
-│ implemented by
-▼
-┌─────────────────┐
-│ ORM Adapters │
-├─────────────────┤
-│ • TypeORM │
-│ • Prisma │ (future)
-│ • Drizzle │ (future)
-└─────────────────┘
+````mermaid
+graph TD
+    A[HTTP Request] --> B[Routes]
+    B --> C[Controllers]
+    C --> D[Services]
+    D --> E[Repositories]
+    E --> F[ORM]
+    F --> G[(Database)]
+
+    B -.-> |Maps endpoints| C
+    C -.-> |Handles HTTP<br/>Validates input| D
+    D -.-> |Business logic<br/>Orchestrates| E
+    E -.-> |Data access layer| F
+```
 
 # Layered Architecture
 
@@ -56,7 +51,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity> {
   //  implement contract signatures
 }
-```
+````
 
 ### 2. Service Layer (Business Logic)
 
