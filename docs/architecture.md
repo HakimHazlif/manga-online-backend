@@ -19,7 +19,7 @@ We're not aiming for unnecessary complexity. Our focus is on:
 
 ## Architecture Overview
 
-````mermaid
+```mermaid
 graph TD
     A[HTTP Request] --> B[Routes]
     B --> C[Controllers]
@@ -51,7 +51,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity> {
   //  implement contract signatures
 }
-````
+```
 
 ### 2. Service Layer (Business Logic)
 
