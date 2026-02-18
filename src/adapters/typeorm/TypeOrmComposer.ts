@@ -4,7 +4,7 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { LayerComposer } from '../../core/ports/LayerComposer'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { RepoRegistry } from '../../core/ports/RepoRegistry'
-import { TypeOrmEntity } from '../../core/ports/typeOrmEntity'
+import { OrmEntity } from '../../core/ports/ormEntity'
 import { BaseService } from '../../core/services/base.service'
 import { IAuthor } from '../../features/author/author.interface'
 import { IBookmark } from '../../features/bookmark/bookmark.interface'
@@ -40,10 +40,7 @@ export class TypeOrmComposer implements LayerComposer {
     C extends BaseController<T, S>
   >(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<OrmEntity>, ...deps: any[]) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
     {
       injectIntoService = [],
@@ -53,7 +50,7 @@ export class TypeOrmComposer implements LayerComposer {
       injectIntoController?: any[]
     } = {}
   ): {
-    repository: IBaseRepository<TypeOrmEntity>
+    repository: IBaseRepository<OrmEntity>
     service: S
     controller: C
   } => {
@@ -69,10 +66,7 @@ export class TypeOrmComposer implements LayerComposer {
 
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<OrmEntity>, ...deps: any[]) => S,
     {
       injectIntoService = []
     }: {

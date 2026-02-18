@@ -11,7 +11,7 @@ import { BaseService } from '../services/base.service'
 import { IBaseRepository } from './BaseRepository'
 import { ObjectLiteral } from './Objectliteral'
 import { RepoRegistry } from './RepoRegistry'
-import { TypeOrmEntity } from './typeOrmEntity'
+import { OrmEntity } from './ormEntity'
 
 export interface LayerComposer {
   createModule<
@@ -20,27 +20,21 @@ export interface LayerComposer {
     C extends BaseController<T, S>
   >(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<OrmEntity>, ...deps: any[]) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
     options?: {
       injectIntoService?: any[]
       injectIntoController?: any[]
     }
   ): {
-    repository: IBaseRepository<TypeOrmEntity>
+    repository: IBaseRepository<OrmEntity>
     service: S
     controller: C
   }
 
   createService<T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
+    ServiceClass: new (repo: IBaseRepository<OrmEntity>, ...deps: any[]) => S,
     options?: {
       injectIntoService?: any[]
     }
