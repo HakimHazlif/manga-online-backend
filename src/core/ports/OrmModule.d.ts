@@ -1,36 +1,16 @@
+import ormModule from '../../config/ormModule'
 import { OrmNames } from '../factory/ormModuleFactory'
+import { EnvironmentNames } from './environmentNames'
 import { TransactionManager } from './transactionManger'
 
-export interface OrmModule<DataSourceEquivalent> {
+export interface OrmModule<DataSourceEquivalent = any> {
   getDataSource(): DataSourceEquivalent
 
   sqlQuery(query: string, parameters?: any[]): Promise<any>
 
   getTransactionManager(): TransactionManager
 
-  createModule<
-    T extends ObjectLiteral,
-    S extends BaseService<T>,
-    C extends BaseController<T, S>
-  >(
-    entityName: keyof RepoRegistry,
-    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
-    ControllerClass: new (service: S, ...deps: any[]) => C,
-    options?: {
-      injectIntoService?: any[]
-      injectIntoController?: any[]
-    }
-  ): {
-    repository: IBaseRepository<T>
-    service: S
-    controller: C
-  }
+  getRepoRegistry(): RepoRegistry
 
-  createService<T extends ObjectLiteral, S extends BaseService<T>>(
-    entityName: keyof RepoRegistry,
-    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
-    options?: {
-      injectIntoService?: any[]
-    }
-  ): S
+  close(): Promise<void>
 }

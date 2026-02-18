@@ -1,19 +1,10 @@
-import {
-  DataSource,
-  EntityTarget,
-  ObjectLiteral,
-  QueryRunner,
-  Transaction
-} from 'typeorm'
+import { DataSource, EntityTarget, ObjectLiteral } from 'typeorm'
 import { TypeOrmDataSourceManager } from './DataSourceManager'
 import { RepositoryAdapter } from './RepositoryAdapter'
 import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 
 import { OrmModule } from '../../core/ports/OrmModule'
-import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { BaseService } from '../../core/services/base.service'
 import { RepoRegistry } from '../../core/ports/RepoRegistry'
-import { BaseController } from '../../core/controllers/base.controller'
 
 import { Rating } from './entities/rating.entity'
 import { Author } from './entities/author.entity'
@@ -34,25 +25,6 @@ import { Favorite } from './entities/favorite.entity'
 import { User } from './entities/users.entity'
 import { TransactionManager } from '../../core/ports/transactionManger'
 import { EnvironmentNames } from '../../core/ports/environmentNames'
-
-type TypeOrmEntity =
-  | Author
-  | Manga
-  | Chapter
-  | Page
-  | Category
-  | Permission
-  | PermissionRole
-  | Role
-  | Comictype
-  | Comment
-  | Reaction
-  | CommentImage
-  | Post
-  | Bookmark
-  | Favorite
-  | Rating
-  | User
 
 export class TypeOrmModule implements OrmModule<DataSource> {
   private readonly repoRegistry: RepoRegistry
@@ -147,55 +119,8 @@ export class TypeOrmModule implements OrmModule<DataSource> {
     return new RepositoryAdapter(entity)
   }
 
-  public createModule = <
-    T extends ObjectLiteral,
-    S extends BaseService<T>,
-    C extends BaseController<T, S>
-  >(
-    entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
-    ControllerClass: new (service: S, ...deps: any[]) => C,
-    {
-      injectIntoService = [],
-      injectIntoController = []
-    }: {
-      injectIntoService?: any[]
-      injectIntoController?: any[]
-    } = {}
-  ): {
-    repository: IBaseRepository<TypeOrmEntity>
-    service: S
-    controller: C
-  } => {
-    const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...(injectIntoService || []))
-    const controller = new ControllerClass(
-      service,
-      ...(injectIntoController || [])
-    )
-
-    return { repository, service, controller }
-  }
-
-  public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
-    entityName: keyof RepoRegistry,
-    ServiceClass: new (
-      repo: IBaseRepository<TypeOrmEntity>,
-      ...deps: any[]
-    ) => S,
-    {
-      injectIntoService = []
-    }: {
-      injectIntoService?: any[]
-    } = {}
-  ): S => {
-    const repository = this.repoRegistry[entityName]
-    const service = new ServiceClass(repository, ...(injectIntoService || []))
-
-    return service
+  public getRepoRegistry(): RepoRegistry {
+    return this.repoRegistry
   }
 
   public async close(): Promise<void> {

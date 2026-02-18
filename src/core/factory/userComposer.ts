@@ -1,0 +1,96 @@
+import { AuthController } from '../../features/user/auth/auth.controller'
+import { AuthService } from '../../features/user/auth/auth.service'
+import { Password } from '../../features/user/auth/utils/Password'
+import { Token } from '../../features/user/auth/utils/Token'
+import { OAuthController } from '../../features/user/oauth/oauth.controller'
+import { OAuthService } from '../../features/user/oauth/OAuth.service'
+import { OAuthSecurityService } from '../../features/user/oauth/oauthSecurity.service'
+import { GoogleOAuthProvider } from '../../features/user/oauth/providers/GoogleOAuthProvider'
+import { XOAuthProvider } from '../../features/user/oauth/providers/XOAuthProvider'
+import { UserController } from '../../features/user/user.controller'
+import { IUser } from '../../features/user/user.interface'
+import { UserService } from '../../features/user/user.service'
+import { IBaseRepository } from '../ports/BaseRepository'
+
+export interface IUserComposer {
+  getUserModule(): {
+    userRepository: IBaseRepository<IUser>
+    userService: UserService
+    userController: UserController
+  }
+
+  getAuthModule(): {
+    authService: AuthService
+    authController: AuthController
+  }
+
+  createOAuthModule(oauthProviders: [GoogleOAuthProvider, XOAuthProvider]): {
+    oauthService: OAuthService
+    oauthController: OAuthController
+  }
+}
+
+export class UserComposer implements IUserComposer {
+  private userService: UserService
+  private userController: UserController
+  private authService: AuthService
+  private authController: AuthController
+
+  constructor(
+    private readonly userRepository: IBaseRepository<IUser>,
+    private readonly password: Password,
+    private readonly token: Token
+  ) {
+    this.userService = new UserService(this.userRepository)
+    this.userController = new UserController(this.userService)
+
+    this.authService = new AuthService(this.userRepository, this.password)
+    this.authController = new AuthController(
+      this.authService,
+      this.userService,
+      this.password,
+      this.token
+    )
+  }
+
+  public getUserModule(): {
+    userRepository: IBaseRepository<IUser>
+    userService: UserService
+    userController: UserController
+  } {
+    return {
+      userRepository: this.userRepository,
+      userService: this.userService,
+      userController: this.userController
+    }
+  }
+
+  public getAuthModule(): {
+    authService: AuthService
+    authController: AuthController
+  } {
+    return {
+      authService: this.authService,
+      authController: this.authController
+    }
+  }
+
+  public createOAuthModule(
+    oauthProviders: [GoogleOAuthProvider, XOAuthProvider]
+  ): { oauthService: OAuthService; oauthController: OAuthController } {
+    const oauthSecurity = new OAuthSecurityService()
+
+    const oauthService = new OAuthService(this.userRepository)
+    const oauthController = new OAuthController(
+      oauthService,
+      oauthSecurity,
+      this.authService,
+      this.userService,
+      this.password,
+      this.token,
+      ...oauthProviders
+    )
+
+    return { oauthService, oauthController }
+  }
+}

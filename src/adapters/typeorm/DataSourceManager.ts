@@ -21,12 +21,12 @@ export class TypeOrmDataSourceManager {
     }
 
     this.dataSource = new DataSource(config)
+    this.isInitialized = true
+
     this.dataSource
       .initialize()
       .then(() => console.log('✅ Connected to MySQL'))
       .catch((err) => console.log('💥 Failed to connect to MySQL', err))
-
-    this.isInitialized = true
 
     return this.dataSource
   }
