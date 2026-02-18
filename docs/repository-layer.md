@@ -207,11 +207,6 @@ graph TD
 
     C -->|uses| F[(Database)]
 
-    classDef core fill:#bbdefb
-    classDef interface fill:#fff9c4,stroke-dasharray: 5 5
-    classDef adapter fill:#dcedc8
-    classDef db fill:#ffccbc
-
     class A core
     class B,D interface
     class C,E adapter
