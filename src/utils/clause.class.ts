@@ -9,14 +9,14 @@ export interface ClauseBuilder {
 
 export class InClause implements ClauseBuilder {
   constructor(
-    private readonly table: string,
+    private readonly alias: string,
     private readonly column: string,
     private readonly value: string
   ) {}
 
   giveWhereClause(): { andWhere: string; value: { [key: string]: string[] } } {
     return {
-      andWhere: `${this.table}.${this.column} IN (:...${this.column})`,
+      andWhere: `${this.alias}.${this.column} IN (:...${this.column})`,
       value: {
         [this.column]: this.value.split(',')
       }
@@ -26,14 +26,14 @@ export class InClause implements ClauseBuilder {
 
 export class LikeClause implements ClauseBuilder {
   constructor(
-    private readonly table: string,
+    private readonly alias: string,
     private readonly column: string,
     private readonly value: string
   ) {}
 
   giveWhereClause(): { andWhere: string; value: { [key: string]: string } } {
     return {
-      andWhere: `${this.table}.${this.column} LIKE (:${this.column})`,
+      andWhere: `${this.alias}.${this.column} LIKE (:${this.column})`,
       value: {
         [this.column]: `%${this.value}%`
       }
@@ -43,7 +43,7 @@ export class LikeClause implements ClauseBuilder {
 
 export class WhereClause implements ClauseBuilder {
   constructor(
-    private readonly table: string,
+    private readonly alias: string,
     private readonly column: string,
     private readonly key: string,
     private readonly value: string,
@@ -56,21 +56,21 @@ export class WhereClause implements ClauseBuilder {
   } {
     if (!this.value && this.operation === '!=')
       return {
-        andWhere: `${this.table}.${this.column} IS NOT NULL`,
+        andWhere: `${this.alias}.${this.column} IS NOT NULL`,
         value: {
           [this.key]: this.value
         }
       }
     else if (!this.value && this.operation === '=')
       return {
-        andWhere: `${this.table}.${this.column} IS NULL`,
+        andWhere: `${this.alias}.${this.column} IS NULL`,
         value: {
           [this.key]: this.value
         }
       }
 
     return {
-      andWhere: `${this.table}.${this.column} ${this.operation} (:${this.key})`,
+      andWhere: `${this.alias}.${this.column} ${this.operation} (:${this.key})`,
       value: {
         [this.key]: this.value
       }
@@ -80,14 +80,14 @@ export class WhereClause implements ClauseBuilder {
 
 export class SearchClause implements ClauseBuilder {
   constructor(
-    private readonly table: 'manga' | 'chapter',
+    private readonly alias: 'manga' | 'chapter',
     private readonly value: string
   ) {}
 
   giveWhereClause(): { andWhere: string; value: { [key: string]: string } } {
     return {
-      andWhere: `${this.table}.name LIKE :search ${
-        this.table === 'manga' ? `OR ${this.table}.otherNames LIKE :search` : ''
+      andWhere: `${this.alias}.name LIKE :search ${
+        this.alias === 'manga' ? `OR ${this.alias}.otherNames LIKE :search` : ''
       }`,
       value: {
         search: `%${this.value}%`

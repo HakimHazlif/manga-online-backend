@@ -24,23 +24,19 @@ export class Filter {
     Object.entries(this.filters).forEach(([key, value]) => {
       const match = key.match(this.squareBracketsRegex) // from query like name[ne], releaseDate[gte]
 
-      const realKey = match ? match[1] : key
+      const column = match ? match[1] : key
       const n = match ? match[2] : ''
       const op: string = match
         ? (this.operatorParamsMap.get(match[2]) ?? '=')
         : '='
 
       if (op === 'IN') {
-        const clause = new InClause(
-          this.alias,
-          realKey,
-          value
-        ).giveWhereClause()
+        const clause = new InClause(this.alias, column, value).giveWhereClause()
         this.buildWhereClause(clause.andWhere, clause.value)
       } else if (op === 'LIKE') {
         const clause = new LikeClause(
           this.alias,
-          realKey,
+          column,
           value
         ).giveWhereClause()
 
@@ -48,8 +44,8 @@ export class Filter {
       } else {
         const clause = new WhereClause(
           this.alias,
-          realKey,
-          `${realKey}${n}`,
+          column,
+          `${column}${n}`,
           value,
           op
         ).giveWhereClause()
