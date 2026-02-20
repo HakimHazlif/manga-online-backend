@@ -4,17 +4,15 @@
 
 The Service Layer is responsible for handling the application's business logic. It acts as an intermediary between the controllers (HTTP layer) and the repositories (data access layer), ensuring that all business rules are enforced before any data persistence operations occur.
 
-Its responsibilities include:
+## Core Responsibilities
 
-- **Business Rules:** Enforces application-specific logic and constraints
-
-- **Validation:** Validates data and conditions before database operations
-
-- **Orchestration:** Coordinates multiple repository operations and transactions
-
-- **Query Structuring:** Builds and manages filters, pagination, and sorting options
-
-- **Data Transformation:** Shapes data for presentation (e.g., selecting specific user fields)
+| Responsibility      | Description                                                         |
+| ------------------- | ------------------------------------------------------------------- |
+| Business Rules      | Enforces application-specific logic and constraints                 |
+| Validation          | Validates data and conditions before database operations            |
+| Orchestration       | Coordinates multiple repository operations and transactions         |
+| Query Structuring   | Builds and manages filters, pagination, and sorting options         |
+| Data Transformation | Shapes data for presentation (e.g., selecting specific user fields) |
 
 ## Core Abstractions
 
