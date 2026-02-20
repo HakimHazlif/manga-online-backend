@@ -20,7 +20,8 @@ export abstract class BaseController<
     const pagination: PaginationParams = res.locals.pagination
     const sortation: SortationParams = res.locals.sortation
 
-    // I may use redis here to cache the data, but I must discuss with owner first
+    // TODO: Consider implementing Redis caching here
+    // This would require discussion with project owner
 
     const [results, total] = await this.service.findAll(
       filters,
@@ -68,7 +69,6 @@ export abstract class BaseController<
   })
 
   creat = catchAsync(async (req, res, next) => {
-    // const newItem = req.sanitizedBody as DeepPartial<TEntity>
     const newItem = req.body
 
     const item = await this.service.createOne(newItem)
@@ -78,7 +78,6 @@ export abstract class BaseController<
 
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    // const updatedItem = req.sanitizedBody as DeepPartial<TEntity>
     const updatedItem = req.body
     const item = await this.service.update(Number(id), updatedItem)
 
@@ -93,6 +92,7 @@ export abstract class BaseController<
     res.sendStatus(204)
   })
 
+  // middleware
   includeRelations = (...relations: string[]) =>
     catchAsync(async (req, res, next) => {
       req.relations = relations
