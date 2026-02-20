@@ -6,7 +6,7 @@ export class Filter {
   private readonly operatorParamsMap = new Map(Object.entries(sqlOperators))
   obj: { where: string; value: FilterQuery }[] = []
 
-  private readonly squareBracketsRegex = /^([^\[]+)\[([^\]]+)\]$/
+  private readonly squareBracketsRegex = /^\[([^\]]+)\]([^\[]+)$/
 
   constructor(
     private readonly alias: string,
@@ -20,36 +20,48 @@ export class Filter {
     })
   }
 
+  private processValue(key: string, value: string): void {
+    const match = value.match(this.squareBracketsRegex) // match "[ne]John"
+
+    const op: string = match
+      ? (this.operatorParamsMap.get(match[1]) ?? '=')
+      : '='
+    const actualValue = match ? match[2] : value
+    const parameterSuffix = match ? match[1] : '' // e.g. 'lt', 'gt', 'ne'
+
+    if (op === 'IN') {
+      const clause = new InClause(
+        this.alias,
+        key,
+        actualValue
+      ).giveWhereClause()
+      this.buildWhereClause(clause.andWhere, clause.value)
+    } else if (op === 'LIKE') {
+      const clause = new LikeClause(
+        this.alias,
+        key,
+        actualValue
+      ).giveWhereClause()
+      this.buildWhereClause(clause.andWhere, clause.value)
+    } else {
+      const clause = new WhereClause(
+        this.alias,
+        key,
+        `${key}${parameterSuffix}`,
+        actualValue,
+        op
+      ).giveWhereClause()
+      this.buildWhereClause(clause.andWhere, clause.value)
+    }
+  }
+
   giveWhereClause(): { where: string; value: FilterQuery }[] {
     Object.entries(this.filters).forEach(([key, value]) => {
-      const match = key.match(this.squareBracketsRegex) // from query like name[ne], releaseDate[gte]
-
-      const column = match ? match[1] : key
-      const n = match ? match[2] : ''
-      const op: string = match
-        ? (this.operatorParamsMap.get(match[2]) ?? '=')
-        : '='
-
-      if (op === 'IN') {
-        const clause = new InClause(this.alias, column, value).giveWhereClause()
-        this.buildWhereClause(clause.andWhere, clause.value)
-      } else if (op === 'LIKE') {
-        const clause = new LikeClause(
-          this.alias,
-          column,
-          value
-        ).giveWhereClause()
-
-        this.buildWhereClause(clause.andWhere, clause.value)
+      if (Array.isArray(value)) {
+        // ✅ split array into individual clauses e.g. ["[lt]2020", "[gt]2010"]
+        value.forEach((v: string) => this.processValue(key, v))
       } else {
-        const clause = new WhereClause(
-          this.alias,
-          column,
-          `${column}${n}`,
-          value,
-          op
-        ).giveWhereClause()
-        this.buildWhereClause(clause.andWhere, clause.value)
+        this.processValue(key, value)
       }
     })
 
