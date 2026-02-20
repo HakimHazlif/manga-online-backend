@@ -1,3 +1,5 @@
+# Repository Layer
+
 ## Overview
 
 The repository layer serves as an abstraction between the business logic and the data persistence layer. To decouple our application from any specific ORM, we've created intermediary abstractions that define the contracts for data access operations.
