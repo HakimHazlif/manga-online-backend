@@ -7,6 +7,7 @@ import { UserController } from '../../features/user/user.controller'
 import { IUser } from '../../features/user/user.interface'
 import { UserService } from '../../features/user/user.service'
 import { BaseController } from '../controllers/base.controller'
+import { IUserComposer, UserComposer } from '../factory/userComposer'
 import { BaseService } from '../services/base.service'
 import { IBaseRepository } from './BaseRepository'
 import { ObjectLiteral } from './Objectliteral'
@@ -40,5 +41,5 @@ export interface LayerComposer {
     }
   ): S
 
-  createUserComposer(password: Password, token: Token): UserComposer
+  createUserComposer(password: Password, token: Token): IUserComposer
 }
