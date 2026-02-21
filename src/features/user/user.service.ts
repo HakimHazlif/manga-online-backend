@@ -5,7 +5,7 @@ import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { Filter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/filter.class'
 import { FindUserParams } from './dto/find-user.params'
 import {
   throwInactiveUserError,
@@ -15,6 +15,7 @@ import { IUser } from './user.interface'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
 import { WhereCondition } from '../../core/ports/FindOptions'
+import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 
 export class UserService {
   constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
@@ -53,34 +54,34 @@ export class UserService {
     searcherId?: number
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {
-    const query = this.userRepository
-      .createQueryBuilder('users')
-      .select([
-        'users.id',
-        'users.username',
-        'users.email',
-        'users.avatar',
-        'users.roleId',
-        'users.status',
-        'users.isVerified',
-        'users.createdAt',
-        'users.updatedAt',
-        'users.lastLogin'
-      ])
-      .where('users.id != :userId', { userId: searcherId })
+    const query = FindOptionsBuilder.create()
+      .select({
+        id: true,
+        username: true,
+        email: true,
+        avatar: true,
+        roleId: true,
+        status: true,
+        isVerified: true,
+        createdAt: true,
+        updatedAt: true,
+        lastLogin: true
+      })
+      .where(new QueriesFilter(userFilters || {}).giveWhereClause())
+      .andWhere({
+        id: searcherId
+      })
+      .orderBy(
+        sortation
+          ? {
+              [sortation.sortBy]: sortation.sortOrder
+            }
+          : {}
+      )
+      .skip(pagination?.offset ?? 0)
+      .take(pagination?.limit ?? 20)
 
-    // addWhere for each filter
-    if (userFilters) {
-      const filterCluase = new Filter('users', userFilters).giveWhereClause()
-      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
-    }
-    // orderBy
-    if (sortation)
-      query.orderBy(`users.${sortation.sortBy}`, sortation.sortOrder)
-    // pagination
-    if (pagination) query.skip(pagination.offset).take(pagination.limit)
-
-    return await query.getManyAndCount()
+    return await this.userRepository.findAndCount(query.build())
   }
 
   async findUserById(

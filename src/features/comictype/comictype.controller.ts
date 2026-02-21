@@ -18,7 +18,6 @@ export class ComictypeController extends BaseController<
     const { id } = req.params
     const pagination: PaginationParams = res.locals.pagination
     const sortation: SortationParams = res.locals.sortation
-    sortation.sortBy = toSnakeCase(sortation.sortBy)
 
     const [comictype, total] = await this.service.findComictypeAndManga(
       Number(id),

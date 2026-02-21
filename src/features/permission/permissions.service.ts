@@ -1,3 +1,4 @@
+import { ormModule } from '../../config/ormModule'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
 import { IPermission } from './permission.interface'
@@ -13,11 +14,14 @@ export class PermissionsService extends BaseService<IPermission> {
     roleId: number,
     names: string[]
   ): Promise<IPermission[] | null> {
-    const query = await this.repository
-      .createQueryBuilder('p')
-      .innerJoin('permission_role', 'pr', 'p.id = pr.permissionId')
-      .where('pr.roleId = :roleId AND p.name IN (:names)', { roleId, names })
-      .getMany()
+    const query = await ormModule.sqlQuery(
+      `
+        SELECT * FROM permission p
+        INNER JOIN permission_role pr ON p.id = pr.permission_id
+        WHERE pr.role_id = ? AND p.name IN (?)
+      `,
+      [roleId, names]
+    )
 
     if (!query || !query.length) return null
 

@@ -10,6 +10,8 @@ import { BaseService } from '../../core/services/base.service'
 import { CommentableTypes } from './enums/CommentableTypes'
 import { OrmModuleFactory } from '../../core/factory/ormModuleFactory'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { Op } from '../../core/constants/Operators'
 
 export class CommentService extends BaseService<IComment> {
   constructor(
@@ -38,30 +40,51 @@ export class CommentService extends BaseService<IComment> {
       commentableType
     }
 
-    const queryBuilder = this.repository
-      .createQueryBuilder('comment')
-      .leftJoin('comment.user', 'user')
-      .leftJoin('comment.images', 'images')
-      .leftJoin('comment.reactions', 'reactions')
-      .select([
-        'comment',
-        'user.id',
-        'user.username',
-        'user.avatar',
-        'user.providerId',
-        'images',
-        'reactions'
-      ])
-      .where(where)
+    const queryBuilder = FindOptionsBuilder.create()
+      .relations({
+        user: true,
+        images: true,
+        reactions: true
+      })
+      .select({
+        user: {
+          id: true,
+          username: true,
+          avatar: true,
+          providerId: true
+        }
+      })
+      .where({
+        commentableId: id,
+        commentableType
+      })
+
+    // this.repository
+    //   .createQueryBuilder('comment')
+    //   .leftJoin('comment.user', 'user')
+    //   .leftJoin('comment.images', 'images')
+    //   .leftJoin('comment.reactions', 'reactions')
+    //   .select([
+    //     'comment',
+    //     'user.id',
+    //     'user.username',
+    //     'user.avatar',
+    //     'user.providerId',
+    //     'images',
+    //     'reactions'
+    //   ])
+    //   .where(where)
 
     this.applyStatusFilter(queryBuilder, 'comment', currentUserId, isAllComment)
 
     queryBuilder
-      .orderBy('comment.createdAt', 'DESC')
+      .orderBy({ createdAt: 'DESC' })
       .skip(pagination.offset)
       .take(pagination.limit)
 
-    const [comments, total] = await queryBuilder.getManyAndCount()
+    const [comments, total] = await this.repository.findAndCount(
+      queryBuilder.build()
+    )
 
     if (!comments.length) return [[], total]
 
@@ -84,21 +107,41 @@ export class CommentService extends BaseService<IComment> {
     currentUserId: number | undefined,
     isAllComment: boolean
   ): Promise<Record<number, number>> {
-    const repliesBuilder = this.repository
-      .createQueryBuilder('reply')
-      .select('reply.commentableId', 'commentId')
-      .addSelect('COUNT(reply.id)', 'count')
-      .where('reply.commentableType = :commentableType', {
-        commentableType: CommentableTypes.replies
-      })
-      .andWhere('reply.commentableId IN (:...commentIds)', {
-        commentIds
-      })
-      .groupBy('reply.commentableId')
+    let sqlString = `
+        SELEC 
+          reply.commentable_id AS commentId, 
+          COUNT(reply.id) AS count 
+        FROM comment reply
+        WHERE reply.commentable_type = ?
+        AND reply.commentable_id IN (?)
+      `
 
-    this.applyStatusFilter(repliesBuilder, 'reply', currentUserId, isAllComment)
+    const sqlParameters: (CommentableTypes | number | number[])[] = [
+      CommentableTypes.replies,
+      commentIds
+    ]
 
-    const repliesCountRaw = await repliesBuilder.getRawMany()
+    if (!currentUserId) {
+      sqlString += ` AND reply.status = "active"`
+    }
+    // queryBuilder.andWhere({ status: 'active' })
+    else {
+      sqlString += ` AND (
+          reply.user_id = ? AND reply.status != "deleted"
+          OR reply.user_id != ? AND reply.status = "active"
+        )
+      `
+
+      sqlParameters.push(currentUserId)
+      sqlParameters.push(currentUserId)
+    }
+
+    sqlString += ` GROUP BY reply.commentable_id`
+
+    const repliesCountRaw = await this.ormModule.sqlQuery(
+      sqlString,
+      sqlParameters
+    )
 
     return repliesCountRaw.reduce(
       (
@@ -113,24 +156,28 @@ export class CommentService extends BaseService<IComment> {
   }
 
   private applyStatusFilter(
-    queryBuilder: QueryBuilder<Comment>,
+    queryBuilder: FindOptionsBuilder,
     alias: string,
     currentUserId: number | undefined,
     isAllComment: boolean
   ) {
     if (isAllComment) return
 
-    if (!currentUserId) queryBuilder.andWhere(`${alias}.status = "active"`)
+    if (!currentUserId) queryBuilder.andWhere({ status: 'active' })
     else
       queryBuilder.andWhere(
-        `
-          (
-            (${alias}.userId = :userId AND ${alias}.status != "deleted")
-            OR
-            (${alias}.userId != :userId AND ${alias}.status = "active")
-          )
-        `,
-        { userId: currentUserId }
+        [
+          { userId: currentUserId, status: Op.not('deleted') },
+          { userId: Op.not(currentUserId), status: 'active' }
+        ]
+        // `
+        //   (
+        //     (${alias}.userId = :userId AND ${alias}.status != "deleted")
+        //     OR
+        //     (${alias}.userId != :userId AND ${alias}.status = "active")
+        //   )
+        // `,
+        // { userId: currentUserId }
       )
   }
 

@@ -1,13 +1,12 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { Comictype } from '../../adapters/typeorm/entities/comictype.entity'
 import AppError from '../../utils/error/AppError'
-import {
-  IBaseRepository,
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IComictype } from './comictype.interface'
 import { IManga } from '../manga/manga.interface'
 import { BaseService } from '../../core/services/base.service'
+import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { toSnakeCase } from '../../utils/helperFuns'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(
@@ -21,19 +20,21 @@ export class ComictypeService extends BaseService<IComictype> {
     id: number,
     pagination: PaginationParams,
     sortation: SortationParams
-  ): Promise<[Comictype, number]> {
+  ): Promise<[IComictype, number]> {
     const comictype = await this.repository.findOneBy({ id })
 
     if (!comictype) throw new AppError(`The item with ID ${id} not found`, 404)
 
-    const query = this.mangaRepository
-      .createQueryBuilder('m')
-      .where('m.type_id = :id', { id })
-      .orderBy(sortation.sortBy, sortation.sortOrder)
+    const query = FindOptionsBuilder.create()
+      .where({
+        typeId: id
+      })
+      .orderBy({ [sortation.sortBy]: sortation.sortOrder })
       .skip(pagination.offset)
       .take(pagination.limit)
+      .build()
 
-    const [manga, total] = await query.getManyAndCount()
+    const [manga, total] = await this.mangaRepository.findAndCount(query)
 
     return [{ ...comictype, manga }, total]
   }

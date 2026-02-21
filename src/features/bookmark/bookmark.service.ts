@@ -1,3 +1,4 @@
+import { ormModule } from '../../config/ormModule'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
 import { IBookmark } from './bookmark.interface'
@@ -10,11 +11,13 @@ export class BookmarkService extends BaseService<IBookmark> {
   }
 
   async getMangaBookmarksCount(mangaId: number): Promise<number> {
-    const bookmarks = await this.repository
-      .createQueryBuilder('b')
-      .select('COUNT(b.id)', 'bookmarksCount')
-      .where('b.mangaId = :mangaId', { mangaId })
-      .getRawOne()
+    const bookmarks = await ormModule.sqlQuery(
+      `
+      SELECT COUNT(b.id) bookmarksCount FROM bookmarks b
+      WHERE b.manga_id = ?
+      `,
+      [mangaId]
+    )
 
     return bookmarks?.bookmarksCount || 0
   }

@@ -31,8 +31,6 @@ export abstract class BaseService<
     pagination?: PaginationParams,
     sortation?: SortationParams
   ): Promise<[TEntity[], number]> {
-    // const query = this.repository.createQueryBuilder(this.table)
-
     const query = FindOptionsBuilder.create()
       .where(new QueriesFilter(filters || {}).giveWhereClause())
       .orderBy(

@@ -1,11 +1,14 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { FindMangaParams } from './dto/find-manga.params'
-import { Filter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/filter.class'
 import { SearchClause } from '../../utils/clause.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IManga, MangaStatics } from './manga.interface'
 import { BaseService } from '../../core/services/base.service'
+import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { Op } from '../../core/constants/Operators'
+import { ormModule } from '../../config/ormModule'
 
 export class MangaService extends BaseService<IManga, FindMangaParams> {
   constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
@@ -16,22 +19,20 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     filters?: FindMangaParams,
     search?: string
   ): Promise<number> {
-    const countQuery = this.repository.createQueryBuilder('manga')
+    const query = FindOptionsBuilder.create()
 
-    if (filters) {
-      const filterClause = new Filter(this.table, filters).giveWhereClause()
-      filterClause.forEach((flt) => countQuery.andWhere(flt.where, flt.value))
-    }
+    if (filters) query.where(new QueriesFilter(filters).giveWhereClause())
 
-    if (search?.trim()) {
-      const searchClause = new SearchClause(
-        this.table as 'manga',
-        search
-      ).giveWhereClause()
-      countQuery.andWhere(searchClause.andWhere, searchClause.value)
-    }
+    if (search?.trim())
+      if (search)
+        query.andWhere({
+          OR: [
+            { name: Op.like(`%${search}%`) },
+            { otherNames: Op.like(`%${search}%`) }
+          ]
+        })
 
-    return await countQuery.getCount()
+    return await this.repository.getCount(query.build())
   }
 
   private async getAggregatedData(mangaIds?: number[]): Promise<
@@ -44,21 +45,25 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       }
     >
   > {
-    const subQuery = this.repository
-      .createQueryBuilder('manga')
-      .select('manga.id', 'id')
-      .addSelect('AVG(r.score)', 'rating_score')
-      .addSelect('COUNT(DISTINCT r.id)', 'ratings_count')
-      .addSelect('COUNT(DISTINCT b.id)', 'bookmarks_count')
-      .addSelect('COUNT(DISTINCT f.id)', 'favorites_count')
-      .leftJoin('ratings', 'r', 'manga.id = r.manga_id')
-      .leftJoin('bookmarks', 'b', 'manga.id = b.manga_id')
-      .leftJoin('favorites', 'f', 'manga.id = f.manga_id')
-      .groupBy('manga.id')
-      .whereInIds(mangaIds)
+    const subQuery = await ormModule.sqlQuery(
+      `
+      SELECT 
+        manga.id                    AS id,
+        AVG(r.score)                AS rating_score,
+        COUNT(DISTINCT r.id)        AS ratings_count,
+        COUNT(DISTINCT b.id)        AS bookmarks_count,
+        COUNT(DISTINCT f.id)        AS favorites_count
+      FROM manga manga
+      LEFT JOIN ratings r   ON manga.id = r.manga_id
+      LEFT JOIN bookmarks b ON manga.id = b.manga_id
+      LEFT JOIN favorites f ON manga.id = f.manga_id
+      WHERE manga.id IN (?)
+      GROUP BY manga.id
+      `,
+      [mangaIds]
+    )
 
-    // Get the aggregated data
-    return await subQuery.getRawMany()
+    return await subQuery
   }
 
   private async getFilteredSortedAndPaginatedManga(
@@ -67,34 +72,27 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     sortation?: SortationParams,
     search?: string
   ): Promise<IManga[]> {
-    const query = this.repository
-      .createQueryBuilder('manga')
+    const query = FindOptionsBuilder.create().relations({
+      categories: true
+    })
 
-      .leftJoinAndSelect('manga.categories', 'categories')
+    if (filters) query.where(new QueriesFilter(filters).giveWhereClause())
 
-    // addWhere for each filter
-    if (filters) {
-      const filterCluase = new Filter(this.table, filters).giveWhereClause()
-      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
-    }
-
-    // search
-    if (search?.trim()) {
-      const searchClause = new SearchClause(
-        this.table as 'manga',
-        search
-      ).giveWhereClause()
-      query.andWhere(searchClause.andWhere, searchClause.value)
-    }
+    if (search)
+      query.andWhere({
+        OR: [
+          { name: Op.like(`%${search}%`) },
+          { otherNames: Op.like(`%${search}%`) }
+        ]
+      })
 
     // orderBy
-    if (sortation)
-      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+    query
+      .orderBy(sortation ? { [sortation.sortBy]: sortation.sortOrder } : {})
+      .skip(pagination?.offset ?? 0)
+      .take(pagination?.limit ?? 20)
 
-    // pagination
-    if (pagination) query.skip(pagination.offset).take(pagination.limit)
-
-    return await query.getMany()
+    return await this.repository.find(query.build())
   }
 
   private async mergeMangaStats(
@@ -154,18 +152,20 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     typeId: number | null,
     categoryIds: number[]
   ): Promise<IManga[]> {
-    const mangas = await this.repository
-      .createQueryBuilder('manga')
-      .leftJoin('manga.categories', 'category')
-      .where('category.id IN (:...categoryIds)', { categoryIds })
-      .andWhere('manga.id != :id AND manga.typeId = :typeId', {
-        id: mangaId,
-        typeId: typeId === null ? 1 : typeId
-      })
-      .groupBy('manga.id')
-      .orderBy('RAND()')
-      .limit(10)
-      .getMany()
+    const mangas = await ormModule.sqlQuery(
+      `
+      SELECT m.* FROM manga m
+      LEFT JOIN category_manga cm ON cm.manga_id = m.id
+      LEFT JOIN category c ON c.id = cm.category_id
+      WHERE c.id IN (?)
+      AND m.id != ?
+      AND m.type_id = ? 
+      GROUP BY m.id
+      ORDER BY RAND() 
+      LIMIT 10;
+      `,
+      [categoryIds, mangaId, typeId === null ? 1 : typeId]
+    )
 
     if (mangas.length === 0) {
       return []

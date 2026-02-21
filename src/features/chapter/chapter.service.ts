@@ -3,12 +3,14 @@ import { SortationParams } from '../../common/sortation.params'
 import { FindChapterParams } from './dto/find-chapter.params'
 import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
 import { SearchClause } from '../../utils/clause.class'
-import { Filter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/filter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
 import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
+import { Op } from '../../core/constants/Operators'
+import { ormModule } from '../../config/ormModule'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   constructor(protected readonly chapterRepository: IBaseRepository<IChapter>) {
@@ -21,35 +23,30 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     sortation?: SortationParams,
     search?: string
   ): Promise<[Chapter[], number]> {
-    const query = this.repository.createQueryBuilder(this.table)
-
-    // addWhere for each filter
-    if (filters) {
-      const filterCluase = new Filter(this.table, filters).giveWhereClause()
-      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
-    }
+    const query = FindOptionsBuilder.create().where(
+      new QueriesFilter(filters || {}).giveWhereClause()
+    )
 
     // search
     if (search?.trim()) {
-      const searchClause = new SearchClause(
-        this.table as 'chapter',
-        search
-      ).giveWhereClause()
-      query.andWhere(searchClause.andWhere, searchClause.value)
+      query.andWhere({
+        name: Op.like(`${search}`)
+      })
     }
 
     // orderBy
     if (sortation) {
       if (sortation.sortBy === 'number')
-        query.orderBy('CAST(chapter.number AS UNSIGNED)', sortation.sortOrder)
-      else
-        query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
+        throw new Error(
+          "don't forget to implement the other endpoint only return Order BY CAST(c.number AS UNSIGNED)"
+        )
+      else query.orderBy({ [sortation.sortBy]: sortation.sortOrder })
     }
 
     // pagination
     if (pagination) query.skip(pagination.offset).take(pagination.limit)
 
-    return query.getManyAndCount()
+    return this.repository.findAndCount(query.build())
   }
 
   async findChapterBySlug(slug: string, mangaId: number) {
@@ -85,13 +82,13 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
       currentChpterId,
       mangaId,
       { operator: '>' }
-    ).getRawOne()
+    )
 
     const prevSlug = await this.createChapterSlugQuery(
       currentChpterId,
       mangaId,
       { operator: '<' }
-    ).getRawOne()
+    )
 
     return {
       nextSlug: nextSlug?.slug || null,
@@ -99,30 +96,37 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     }
   }
 
-  private createChapterSlugQuery(
+  private async createChapterSlugQuery(
     currentChapter: number,
     mangaId: number,
     { operator }: { operator: '>' | '<' } = { operator: '>' }
-  ): QueryBuilder<Chapter> {
-    return this.repository
-      .createQueryBuilder('c')
-      .select(['id', 'slug', 'number'])
-      .where('c.manga_id = :mangaId', { mangaId })
-      .andWhere(`CAST(c.number AS UNSIGNED) ${operator} :currentChapter`, {
-        currentChapter
-      })
-      .orderBy(
-        'CAST(c.number AS UNSIGNED)',
-        `${operator === '<' ? 'DESC' : 'ASC'}`
-      )
+  ): Promise<Chapter | null> {
+    const result = await ormModule.sqlQuery(
+      `
+    SELECT c.id, c.slug, c.number FROM chapter c
+    WHERE c.manga_id = ? 
+    AND CAST(c.number AS UNSIGNED) ${operator} ?
+    ORDER BY CAST(c.number AS UNSIGNED) ${operator === '<' ? 'DESC' : 'ASC'}
+    LIMIT 1;
+  `,
+      [mangaId, currentChapter]
+    )
+
+    if (Array.isArray(result) && !result.length) return null
+
+    return result[0]
   }
 
   async findAllChapters(mangaId: number): Promise<Chapter[]> {
-    const query = this.repository
-      .createQueryBuilder('chapter')
-      .where('chapter.mangaId = :mangaId', { mangaId })
-      .orderBy('CAST(chapter.number AS UNSIGNED)', 'ASC')
+    const result = await ormModule.sqlQuery(
+      `
+      SELECT * FROM chapter c
+      WHERE c.manga_id = ?
+      ORDER BY CAST(c.number AS UNSIGNED) ASC
+      `,
+      [mangaId]
+    )
 
-    return await query.getMany()
+    return result
   }
 }

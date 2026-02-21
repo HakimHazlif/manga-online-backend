@@ -25,14 +25,6 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     pagination: PaginationParams,
     sortation: SortationParams
   ): Promise<[Manga[], number]> {
-    // because we cannot create author_manga entity that for some reason don't accept type column as primary key, we cannot use these createQueryBuilder. instead, we used the pure SQL query that shown below
-    // const query = AppDataSource.createQueryBuilder()
-    //   .select('*')
-    //   .from('author_manga', 'am')
-    //   .innerJoin('manga', 'm', 'm.id = am.mangaId')
-    //   .where('am.author_id = :authorId', { authorId })
-    //   .andWhere('am.type = :type', { type })
-
     sortation.sortBy = toSnakeCase(sortation.sortBy)
 
     const mangaRow = await this.ormModule.sqlQuery(

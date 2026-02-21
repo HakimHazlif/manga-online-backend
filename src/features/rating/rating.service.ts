@@ -2,6 +2,7 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IRating } from './rating.interface'
 import { BaseService } from '../../core/services/base.service'
 import { RatingsAvg } from './types/RatingAvg'
+import { ormModule } from '../../config/ormModule'
 
 export class RatingService extends BaseService<IRating> {
   constructor(protected readonly ratingRepository: IBaseRepository<IRating>) {
@@ -9,12 +10,13 @@ export class RatingService extends BaseService<IRating> {
   }
 
   async getMangaRatingAvrage(mangaId: number): Promise<RatingsAvg> {
-    const ratings = await this.repository
-      .createQueryBuilder('r')
-      .select('COUNT(r.id)', 'ratingsCount')
-      .addSelect('AVG(r.score)', 'ratingAvrage')
-      .where('r.mangaId = :mangaId', { mangaId })
-      .getRawOne()
+    const ratings = await ormModule.sqlQuery(
+      `
+        SELECT COUNT(r.id) ratingsCount, AVG(r.score) ratingAvrage FROM ratings r
+        WHERE r.manga_id = ?
+      `,
+      [mangaId]
+    )
 
     return {
       ratingsCount: ratings.ratingsCount || 0,
