@@ -82,6 +82,17 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
+  async getCount(options: FindOptions): Promise<number> {
+    const typeormFindOptions = OptionsTranslator.translateToFindMany<TEntity>(
+      options || {}
+    )
+
+    const [result, count] =
+      await this.typeormRepo.findAndCount(typeormFindOptions)
+
+    return count
+  }
+
   create(entityLike: Partial<TEntity>): Promise<TEntity>
   create(entityLike: Partial<TEntity>[]): Promise<TEntity[]>
 

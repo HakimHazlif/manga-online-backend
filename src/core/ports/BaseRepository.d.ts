@@ -55,4 +55,6 @@ export interface IBaseRepository<TEntity> {
     propertyPath: string,
     value: number | string
   ): Promise<AffectedRowsResult>
+
+  getCount(options: FindOptions): Promise<number>
 }
