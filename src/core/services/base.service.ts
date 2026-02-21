@@ -3,7 +3,7 @@ import { BaseFilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import AppError from '../../utils/error/AppError'
-import { Filter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/filter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
@@ -31,23 +31,21 @@ export abstract class BaseService<
     pagination?: PaginationParams,
     sortation?: SortationParams
   ): Promise<[TEntity[], number]> {
-    const query = this.repository.createQueryBuilder(this.table)
+    // const query = this.repository.createQueryBuilder(this.table)
 
-    // addWhere for each filter
-    if (filters) {
-      const filterCluase = new Filter(this.table, filters).giveWhereClause()
+    const query = FindOptionsBuilder.create()
+      .where(new QueriesFilter(filters || {}).giveWhereClause())
+      .orderBy(
+        sortation
+          ? {
+              [sortation.sortBy]: sortation.sortOrder
+            }
+          : {}
+      )
+      .skip(pagination?.offset ?? 0)
+      .take(pagination?.limit ?? 20)
 
-      filterCluase.forEach((flt) => query.andWhere(flt.where, flt.value))
-    }
-
-    // orderBy
-    if (sortation)
-      query.orderBy(`${this.table}.${sortation.sortBy}`, sortation.sortOrder)
-
-    // pagination
-    if (pagination) query.skip(pagination.offset).take(pagination.limit)
-
-    return await query.getManyAndCount()
+    return this.repository.findAndCount(query.build())
   }
 
   async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
