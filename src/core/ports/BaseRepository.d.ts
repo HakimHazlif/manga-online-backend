@@ -15,6 +15,8 @@ export interface IBaseRepository<TEntity> {
 
   find(options?: FindOptions): Promise<TEntity[]>
 
+  findAndCount(options?: FindOptions): Promise<[TEntity[], number]>
+
   findOne(options: FindOptions): Promise<TEntity | null>
 
   findOneBy(where: WhereCondition | WhereCondition[]): Promise<TEntity | null>

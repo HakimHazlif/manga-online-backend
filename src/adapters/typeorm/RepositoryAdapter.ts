@@ -50,6 +50,14 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.find(typeormFindOptions)
   }
 
+  async findAndCount(options?: FindOptions): Promise<[TEntity[], number]> {
+    const typeormFindOptions = OptionsTranslator.translateToFindMany<TEntity>(
+      options || {}
+    )
+
+    return await this.typeormRepo.findAndCount(typeormFindOptions)
+  }
+
   async findOne(options: FindOptions): Promise<TEntity | null> {
     const typeormFindOptions = OptionsTranslator.translateToFindOne<TEntity>(
       options || {}
