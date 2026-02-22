@@ -4,7 +4,7 @@ import { ObjectLiteral } from '../ports/Objectliteral'
 import { OrmModule } from '../ports/OrmModule'
 import { BaseService } from './base.service'
 
-export class UserInteractionService<
+export abstract class UserInteractionService<
   TEntity extends ObjectLiteral,
   TFilterParams extends BaseFilterParams = BaseFilterParams
 > extends BaseService<TEntity, TFilterParams> {
