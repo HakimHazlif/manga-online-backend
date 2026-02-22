@@ -1,6 +1,7 @@
 import { ormModule } from '../../config/ormModule'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { BaseService } from '../../core/services/base.service'
+import { camelizeSqlResult } from '../../utils/helperFuns'
 import { IPermission } from './permission.interface'
 
 export class PermissionsService extends BaseService<IPermission> {
@@ -25,6 +26,6 @@ export class PermissionsService extends BaseService<IPermission> {
 
     if (!query || !query.length) return null
 
-    return query
+    return camelizeSqlResult(query)
   }
 }
