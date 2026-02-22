@@ -32,15 +32,11 @@ export class CommentService extends BaseService<IComment> {
     pagination: PaginationParams,
     isAllComment: boolean = false
   ): Promise<[Comment[], number]> {
-    const where: {
-      commentableId: number
-      commentableType: CommentableTypes
-    } = {
-      commentableId: id,
-      commentableType
-    }
-
     const queryBuilder = FindOptionsBuilder.create()
+      .where({
+        commentableId: id,
+        commentableType
+      })
       .relations({
         user: true,
         images: true,
@@ -54,33 +50,23 @@ export class CommentService extends BaseService<IComment> {
           providerId: true
         }
       })
-      .where({
+
+    this.applyStatusFilter(
+      queryBuilder,
+      {
         commentableId: id,
         commentableType
-      })
-
-    // this.repository
-    //   .createQueryBuilder('comment')
-    //   .leftJoin('comment.user', 'user')
-    //   .leftJoin('comment.images', 'images')
-    //   .leftJoin('comment.reactions', 'reactions')
-    //   .select([
-    //     'comment',
-    //     'user.id',
-    //     'user.username',
-    //     'user.avatar',
-    //     'user.providerId',
-    //     'images',
-    //     'reactions'
-    //   ])
-    //   .where(where)
-
-    this.applyStatusFilter(queryBuilder, 'comment', currentUserId, isAllComment)
+      },
+      currentUserId,
+      isAllComment
+    )
 
     queryBuilder
       .orderBy({ createdAt: 'DESC' })
       .skip(pagination.offset)
       .take(pagination.limit)
+
+    console.log(queryBuilder.build())
 
     const [comments, total] = await this.repository.findAndCount(
       queryBuilder.build()
@@ -90,8 +76,7 @@ export class CommentService extends BaseService<IComment> {
 
     let repliesCountMap = await this.getRepliesCountMap(
       comments.map((c: Comment) => c.id),
-      currentUserId,
-      isAllComment
+      currentUserId
     )
 
     const enrichedComments = comments.map((comment: Comment) => ({
@@ -104,11 +89,10 @@ export class CommentService extends BaseService<IComment> {
 
   private async getRepliesCountMap(
     commentIds: number[],
-    currentUserId: number | undefined,
-    isAllComment: boolean
+    currentUserId: number | undefined
   ): Promise<Record<number, number>> {
     let sqlString = `
-        SELEC 
+        SELECT 
           reply.commentable_id AS commentId, 
           COUNT(reply.id) AS count 
         FROM comment reply
@@ -157,28 +141,32 @@ export class CommentService extends BaseService<IComment> {
 
   private applyStatusFilter(
     queryBuilder: FindOptionsBuilder,
-    alias: string,
+    commentRequirements: {
+      commentableId: number
+      commentableType: CommentableTypes
+    },
     currentUserId: number | undefined,
     isAllComment: boolean
   ) {
-    if (isAllComment) return
+    if (isAllComment) return queryBuilder.where(commentRequirements)
 
-    if (!currentUserId) queryBuilder.andWhere({ status: 'active' })
+    if (!currentUserId)
+      queryBuilder.andWhere({ ...commentRequirements, status: 'active' })
     else
-      queryBuilder.andWhere(
-        [
-          { userId: currentUserId, status: Op.not('deleted') },
-          { userId: Op.not(currentUserId), status: 'active' }
+      queryBuilder.andWhere({
+        OR: [
+          {
+            ...commentRequirements,
+            userId: currentUserId,
+            status: Op.not('deleted')
+          },
+          {
+            ...commentRequirements,
+            userId: Op.not(currentUserId),
+            status: 'active'
+          }
         ]
-        // `
-        //   (
-        //     (${alias}.userId = :userId AND ${alias}.status != "deleted")
-        //     OR
-        //     (${alias}.userId != :userId AND ${alias}.status = "active")
-        //   )
-        // `,
-        // { userId: currentUserId }
-      )
+      })
   }
 
   async deleteCommentAndReplies(

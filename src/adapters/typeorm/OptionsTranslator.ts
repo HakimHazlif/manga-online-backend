@@ -128,6 +128,7 @@ export class OptionsTranslator {
         }
         Object.assign(result, merged)
       } else if (key === 'OR' && Array.isArray(value)) {
+        // regardless of other result properties, return only the OR as array
         return value.map((v) => this.translateWhereCondition(v))
       } else if (this.operatorConverter.hasOperators(value)) {
         result[key] = this.operatorConverter.convertObject(value)
