@@ -1,16 +1,15 @@
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import AppError from '../../utils/error/AppError'
 import { Op } from '../../core/constants/Operators'
 import { FavoriteService } from './favorite.service'
 import { IFavorite } from './favorite.interface'
-import { BaseController } from '../../core/controllers/base.controller'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
+import { UserInteractionController } from '../../core/controllers/userIntraction.controller'
 
-export class FavoriteController extends BaseController<
+export class FavoriteController extends UserInteractionController<
   IFavorite,
   FavoriteService
 > {
@@ -94,21 +93,5 @@ export class FavoriteController extends BaseController<
     const item = await this.service.deleteBy(favorite)
 
     res.sendStatus(204)
-  })
-
-  findMangaFavoritesCount = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')[3]
-    const correctParams = ['manga', 'chapters']
-
-    if (!correctParams.includes(currentPath))
-      return next(
-        new AppError('لا يمكن إيجاد الإعجابات سوى للفصول أو المانجا', 400)
-      )
-
-    const favoritesCount = await this.service.getMangaFavoritesCount(
-      Number(req.params.id)
-    )
-
-    new OkResponse(res, { favoritesCount }).send()
   })
 }

@@ -5,7 +5,7 @@ import { authController } from '../user/auth/auth.module'
 
 const router = express.Router({ mergeParams: true })
 
-router.get('/count', favoriteController.findMangaFavoritesCount)
+router.get('/count', favoriteController.getInteractionCount)
 
 router.use(authController.authProtect, validRequiredParams())
 

@@ -6,16 +6,16 @@ import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { IBookmark } from './bookmark.interface'
 import { BookmarkService } from './bookmark.service'
-import { BaseController } from '../../core/controllers/base.controller'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
+import { UserInteractionController } from '../../core/controllers/userIntraction.controller'
 
-export class BookmarkController extends BaseController<
+export class BookmarkController extends UserInteractionController<
   IBookmark,
   BookmarkService
 > {
-  constructor(bookmarkService: BookmarkService) {
+  constructor(protected readonly bookmarkService: BookmarkService) {
     super(bookmarkService)
   }
 
@@ -108,24 +108,5 @@ export class BookmarkController extends BaseController<
     await this.service.deleteBy(bookmark)
 
     res.sendStatus(204)
-  })
-
-  findMangaBookmarksCount = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')[3]
-    const correctParams = ['manga', 'chapters']
-
-    if (!correctParams.includes(currentPath))
-      return next(
-        new AppError(
-          'لا يمكن إيجاد الإشارات المرجعية سوى للفصول أو المانجا',
-          400
-        )
-      )
-
-    const bookmarksCount = await this.service.getMangaBookmarksCount(
-      Number(req.params.id)
-    )
-
-    new OkResponse(res, { bookmarksCount }).send()
   })
 }
