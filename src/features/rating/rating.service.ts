@@ -2,15 +2,18 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IRating } from './rating.interface'
 import { BaseService } from '../../core/services/base.service'
 import { RatingsAvg } from './types/RatingAvg'
-import { ormModule } from '../../config/ormModule'
+import { OrmModule } from '../../core/ports/OrmModule'
 
 export class RatingService extends BaseService<IRating> {
-  constructor(protected readonly ratingRepository: IBaseRepository<IRating>) {
+  constructor(
+    protected readonly ratingRepository: IBaseRepository<IRating>,
+    private readonly ormModule: OrmModule
+  ) {
     super(ratingRepository, 'ratings')
   }
 
   async getMangaRatingAvrage(mangaId: number): Promise<RatingsAvg> {
-    const ratings = await ormModule.sqlQuery(
+    const ratings = await this.ormModule.sqlQuery(
       `
         SELECT COUNT(r.id) ratingsCount, AVG(r.score) ratingAvrage FROM ratings r
         WHERE r.manga_id = ?

@@ -7,11 +7,14 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
-import { ormModule } from '../../config/ormModule'
 import { camelizeSqlResult, toSnakeCase } from '../../utils/helperFuns'
+import { OrmModule } from '../../core/ports/OrmModule'
 
 export class ChapterService extends BaseService<IChapter, FindChapterParams> {
-  constructor(protected readonly chapterRepository: IBaseRepository<IChapter>) {
+  constructor(
+    protected readonly chapterRepository: IBaseRepository<IChapter>,
+    private readonly ormModule: OrmModule
+  ) {
     super(chapterRepository, 'chapter')
   }
 
@@ -62,7 +65,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
       pagination?.offset ?? 0
     ]
 
-    const result = await ormModule.sqlQuery(rawSqlString, sqlParamters)
+    const result = await this.ormModule.sqlQuery(rawSqlString, sqlParamters)
 
     return [camelizeSqlResult(result), Number(result[0].count)]
     // return this.repository.findAndCount(query.build())
@@ -111,7 +114,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     mangaId: number,
     { operator }: { operator: '>' | '<' } = { operator: '>' }
   ): Promise<Chapter | null> {
-    const result = await ormModule.sqlQuery(
+    const result = await this.ormModule.sqlQuery(
       `
         SELECT c.id, c.slug, c.number FROM chapter c
         WHERE c.manga_id = ? 
@@ -128,7 +131,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   }
 
   async findAllChapters(mangaId: number): Promise<Chapter[]> {
-    const result = await ormModule.sqlQuery(
+    const result = await this.ormModule.sqlQuery(
       `
         SELECT * FROM chapter c
         WHERE c.manga_id = ?

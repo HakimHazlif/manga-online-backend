@@ -1,12 +1,13 @@
-import { ormModule } from '../../config/ormModule'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
+import { OrmModule } from '../../core/ports/OrmModule'
 import { BaseService } from '../../core/services/base.service'
 import { camelizeSqlResult } from '../../utils/helperFuns'
 import { IPermission } from './permission.interface'
 
 export class PermissionsService extends BaseService<IPermission> {
   constructor(
-    protected readonly permissionRepository: IBaseRepository<IPermission>
+    protected readonly permissionRepository: IBaseRepository<IPermission>,
+    private readonly ormModule: OrmModule
   ) {
     super(permissionRepository, 'permissions')
   }
@@ -15,7 +16,7 @@ export class PermissionsService extends BaseService<IPermission> {
     roleId: number,
     names: string[]
   ): Promise<IPermission[] | null> {
-    const query = await ormModule.sqlQuery(
+    const query = await this.ormModule.sqlQuery(
       `
         SELECT * FROM permission p
         INNER JOIN permission_role pr ON p.id = pr.permission_id

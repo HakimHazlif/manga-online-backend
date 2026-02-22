@@ -8,10 +8,13 @@ import { IManga, MangaStatics } from './manga.interface'
 import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
-import { ormModule } from '../../config/ormModule'
+import { OrmModule } from '../../core/ports/OrmModule'
 
 export class MangaService extends BaseService<IManga, FindMangaParams> {
-  constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
+  constructor(
+    protected readonly mangaRepository: IBaseRepository<IManga>,
+    private readonly ormModule: OrmModule
+  ) {
     super(mangaRepository, 'manga')
   }
 
@@ -45,7 +48,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       }
     >
   > {
-    const subQuery = await ormModule.sqlQuery(
+    const subQuery = await this.ormModule.sqlQuery(
       `
       SELECT 
         manga.id                    AS id,
@@ -152,7 +155,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     typeId: number | null,
     categoryIds: number[]
   ): Promise<IManga[]> {
-    const mangas = await ormModule.sqlQuery(
+    const mangas = await this.ormModule.sqlQuery(
       `
       SELECT m.* FROM manga m
       LEFT JOIN category_manga cm ON cm.manga_id = m.id
