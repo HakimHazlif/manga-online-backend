@@ -47,7 +47,7 @@ export abstract class BaseService<
   }
 
   async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
-    let options = this.refactorWhereOptions({ id }, joinedTables)
+    let options = this.refactorFindOptions({ id }, joinedTables)
 
     return await this.findOneOrFail(options)
   }
@@ -56,7 +56,7 @@ export abstract class BaseService<
     slug: string,
     ...joinedTables: string[]
   ): Promise<TEntity> {
-    let options = this.refactorWhereOptions(
+    let options = this.refactorFindOptions(
       { slug } as unknown as WhereCondition,
       joinedTables
     )
@@ -68,7 +68,7 @@ export abstract class BaseService<
     where: WhereCondition | WhereCondition[],
     ...joinedTables: string[]
   ): Promise<TEntity> {
-    const options = this.refactorWhereOptions(where, joinedTables)
+    const options = this.refactorFindOptions(where, joinedTables)
 
     const item = await this.findOneOrFail(options)
 
@@ -79,7 +79,7 @@ export abstract class BaseService<
     where: WhereCondition,
     ...joinedTables: string[]
   ): Promise<TEntity[]> {
-    const options = this.refactorWhereOptions(where, joinedTables)
+    const options = this.refactorFindOptions(where, joinedTables)
 
     const item = await this.repository.find(options)
 
@@ -103,7 +103,7 @@ export abstract class BaseService<
     }
 
     const updatedItem = await this.repository.findOneAndUpdate(
-      { id },
+      FindOptionsBuilder.create().where({ id }).build(),
       updateItemDto
     ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
@@ -114,9 +114,7 @@ export abstract class BaseService<
     updateItemDto: Partial<TEntity>,
     ...joinedTables: string[]
   ): Promise<TEntity> {
-    const options = this.refactorWhereOptions(where, joinedTables)
-
-    // const oldItem = await this.findOneOrFail(options)
+    const options = this.refactorFindOptions(where, joinedTables)
 
     // clean the updateItemDto of undefineds to protect our data
     for (const key in updateItemDto) {
@@ -164,7 +162,7 @@ export abstract class BaseService<
       await this.repository.increment({ id } as WhereCondition, 'views', 1)
   }
 
-  private refactorWhereOptions(
+  private refactorFindOptions(
     where: WhereCondition | WhereCondition[],
     joinedTables: string[]
   ): FindOptions {
@@ -205,6 +203,7 @@ export abstract class BaseService<
       //   users: this.selectedUserProperties
       // } as SelectConfig
     }
+
 
     return whereOptions.build()
   }
