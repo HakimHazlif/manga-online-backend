@@ -1,14 +1,13 @@
 import { Manga } from '../../adapters/typeorm/entities/manga.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { toSnakeCase } from '../../utils/helperFuns'
+import { convertKeysToCamelCase, toSnakeCase } from '../../utils/helperFuns'
 import { FindAuthorParams } from './dto/find-author.params'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 // import ormModule from '../../config/ormModule'
 import { BaseService } from '../../core/services/base.service'
-import { OrmModuleFactory } from '../../core/factory/ormModuleFactory'
 import { OrmModule } from '../../core/ports/OrmModule'
 
 export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
@@ -47,7 +46,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     const total = Number(mangaRow[0].total)
     const manga = mangaRow.map((m: ObjectLiteral) => {
       const { total, ...rest } = m
-      return rest
+      return convertKeysToCamelCase(rest)
     })
 
     return [manga, total]

@@ -137,6 +137,6 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
       [mangaId]
     )
 
-    return result
+    return camelizeSqlResult(result)
   }
 }
