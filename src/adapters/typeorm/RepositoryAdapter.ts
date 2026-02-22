@@ -153,10 +153,10 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async findOneAndUpdate(
-    where: FindOptions,
+    findOptions: FindOptions,
     entityLike: Partial<TEntity>
   ): Promise<TEntity | null> {
-    const one = await this.findOne({ where })
+    const one = await this.findOne(findOptions)
 
     if (!one) return null
 

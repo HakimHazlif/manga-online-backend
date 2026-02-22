@@ -66,8 +66,6 @@ export class CommentService extends BaseService<IComment> {
       .skip(pagination.offset)
       .take(pagination.limit)
 
-    console.log(queryBuilder.build())
-
     const [comments, total] = await this.repository.findAndCount(
       queryBuilder.build()
     )
@@ -208,21 +206,18 @@ export class CommentService extends BaseService<IComment> {
     newStatus: CommentStatus
   ): Promise<IComment> {
     const comment = await this.repository.findOneAndUpdate(
-      { id: commentId },
+      FindOptionsBuilder.create().where({ id: commentId }).build(),
       { status: newStatus }
     )
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
-    if (comment && !this.isValidStatusTransition(comment.status, newStatus))
+    if (comment && !this.isValidStatusTransition(comment.status))
       throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
     return comment
   }
 
-  private isValidStatusTransition(
-    currentStatus: CommentStatus,
-    newStatus: CommentStatus
-  ): boolean {
+  private isValidStatusTransition(currentStatus: CommentStatus): boolean {
     if (currentStatus === CommentStatus.deleted) return false
 
     return true

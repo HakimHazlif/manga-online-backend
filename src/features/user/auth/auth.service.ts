@@ -41,7 +41,7 @@ export class AuthService {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
     const updatedUser = await this.userRepository.findOneAndUpdate(
-      { id: user.id },
+      { where: { id: user.id } },
       {
         password: hashedPassword,
         passwordResetToken: null,
@@ -94,7 +94,7 @@ export class AuthService {
     updatedAuthDto: UpdateAuthDto
   ): Promise<UserResponseDto> {
     const updatedUser = await this.userRepository.findOneAndUpdate(
-      { id: user.id },
+      { where: { id: user.id } },
       updatedAuthDto
     )
 

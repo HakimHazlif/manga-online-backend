@@ -148,7 +148,7 @@ export class UserService {
     }
 
     const updatedUser = await this.userRepository.findOneAndUpdate(
-      { id: user.id },
+      FindOptionsBuilder.create().where({ id: user.id }).build(),
       updateUserDto
     )
 
@@ -159,7 +159,7 @@ export class UserService {
 
   async deleteUser(user: UserResponseDto): Promise<void> {
     const updatedUser = await this.userRepository.findOneAndUpdate(
-      { id: user.id },
+      FindOptionsBuilder.create().where({ id: user.id }).build(),
       { status: UserStatus.inactive }
     )
 

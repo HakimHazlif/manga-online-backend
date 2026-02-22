@@ -204,7 +204,6 @@ export abstract class BaseService<
       // } as SelectConfig
     }
 
-
     return whereOptions.build()
   }
 }

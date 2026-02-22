@@ -40,7 +40,7 @@ export interface IBaseRepository<TEntity> {
   ): Promise<TEntity | TEntity[]>
 
   findOneAndUpdate(
-    where: WhereCondition,
+    findOptions: FindOptions,
     entityLike: Partial<TEntity>
   ): Promise<TEntity | null>
 
