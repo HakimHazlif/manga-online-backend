@@ -17,6 +17,36 @@ export function toSnakeCase(str: string): string {
     .join('')
 }
 
+export function toCamelCase(str: string): string {
+  return str
+    .split('_')
+    .map((word: string, index) => {
+      if (index === 0) return word
+      else return word.charAt(0).toUpperCase() + word.slice(1)
+    })
+    .join('')
+}
+
+export function convertKeysToCamelCase<TEntity extends Record<string, any>>(
+  obj: TEntity
+): TEntity {
+  const convertedArr = Object.entries(obj).map(([key, value]) => {
+    if (value instanceof Object) {
+      return [toCamelCase(key), convertKeysToCamelCase(value)]
+    }
+
+    return [toCamelCase(key), value]
+  })
+
+  return Object.fromEntries(convertedArr)
+}
+
+export function camelizeSqlResult<TEntity extends Record<string, any>>(
+  result: TEntity[]
+): TEntity[] {
+  return result.map((rst) => convertKeysToCamelCase(rst))
+}
+
 export function matchRexegError(
   regex: RegExp,
   originMsg: string | undefined,
