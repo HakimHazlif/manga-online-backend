@@ -15,14 +15,6 @@ export const validateBodyDto = (dtoClass: any) =>
       excludeExtraneousValues: true
     })
 
-    if (Object.keys(dtoObj).length === 0 && Object.keys(req.body).length > 0)
-      return next(
-        new AppError(
-          `غير مسموح لك بتحديث أو إضافة هذه الحقول: ${Object.keys(req.body).join(', ')}`,
-          400
-        )
-      )
-
     const errors = await validate(dtoObj)
 
     if (errors.length > 0) {
@@ -31,10 +23,12 @@ export const validateBodyDto = (dtoClass: any) =>
         return constraints ? Object.values(constraints).join(' + ') : ''
       })
 
-      return next(new AppError(formatted.join(' + '), 404))
+      return next(new AppError(formatted.join(' + '), 400))
     }
 
     req.body = dtoObj
 
     next()
   })
+
+// function
