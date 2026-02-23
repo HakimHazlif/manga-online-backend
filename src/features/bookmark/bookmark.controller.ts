@@ -19,33 +19,6 @@ export class BookmarkController extends UserInteractionController<
     super(bookmarkService)
   }
 
-  addToBookmarks = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')[3]
-    const newBookmark = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null,
-      status: (req.body?.status as BookmarkStatus) || BookmarkStatus.OnHold
-    }
-
-    const item = await this.service.createOne(newBookmark)
-
-    new CreatedResponse(res, item).send()
-  })
-
-  findOwnBookmark = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')[3]
-    const bookmarkWere = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
-    }
-
-    const bookmark = await this.service.findOneBy(bookmarkWere)
-
-    new OkResponse(res, bookmark).send()
-  })
-
   findOwnBookmarks = catchAsync(async (req, res, next) => {
     const filters: CreateOrUpdateBookmarkDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
@@ -95,18 +68,5 @@ export class BookmarkController extends UserInteractionController<
     })
 
     new OkResponse(res, updatedBookmark).send()
-  })
-
-  removeFromBookmarks = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')[3]
-    const bookmark = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
-    }
-
-    await this.service.deleteBy(bookmark)
-
-    res.sendStatus(204)
   })
 }

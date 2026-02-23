@@ -11,8 +11,8 @@ router.use(authController.authProtect, validRequiredParams())
 
 router
   .route('/')
-  .get(favoriteController.findOwnFavorite)
-  .post(favoriteController.addToFavorites)
-  .delete(favoriteController.removeFromFavorites)
+  .get(favoriteController.findOwn)
+  .post(favoriteController.addToCollection)
+  .delete(favoriteController.removeFromCollection)
 
 export default router
