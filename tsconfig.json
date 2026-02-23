@@ -11,11 +11,15 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "typeRoots": ["./node_modules/@types", "./types"],
-    "types": ["node"],
+    "types": ["node", "jest"],
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "strictPropertyInitialization": false
   },
-  "include": ["src/**/*.ts", "src/middlewares/queries"],
+  "include": [
+    "src/**/*.ts",
+    "src/middlewares/queries",
+    "src/test/mock/mockMiddleware.ts"
+  ],
   "exclude": ["node_modules"]
 }
