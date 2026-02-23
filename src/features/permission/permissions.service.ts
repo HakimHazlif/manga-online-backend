@@ -18,7 +18,7 @@ export class PermissionsService extends BaseService<IPermission> {
   ): Promise<IPermission[] | null> {
     const query = await this.ormModule.sqlQuery(
       `
-        SELECT * FROM permission p
+        SELECT * FROM permissions p
         INNER JOIN permission_role pr ON p.id = pr.permission_id
         WHERE pr.role_id = ? AND p.name IN (?)
       `,
