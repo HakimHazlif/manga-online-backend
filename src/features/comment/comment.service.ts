@@ -195,8 +195,6 @@ export class CommentService extends BaseService<IComment> {
       throw new AppError('لم يتم العثور على التعليق المتوخى حذفه', 404)
     }
 
-    console.log(comment)
-
     return comment
   }
 

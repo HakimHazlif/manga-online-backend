@@ -1,4 +1,3 @@
-import { InClause, LikeClause, WhereClause } from './clause.class'
 import { sqlOperators } from './constants'
 import { FilterQuery } from '../types/filterQuery'
 import { OperatorValue } from '../core/constants/OperatorValue.type'
@@ -25,10 +24,7 @@ export class QueriesFilter {
       like: (v) => Op.like(v),
       ilike: (v) => Op.ilike(v),
       in: (v) => Op.in(v.split(',')),
-      notIn: (v) => Op.notIn(v.split(',')),
-      contains: (v) => Op.like(v),
-      isNull: () => Op.isNull(),
-      isNotNull: () => Op.isNotNull()
+      notIn: (v) => Op.notIn(v.split(','))
     }
 
   constructor(private readonly filters: FilterQuery) {}
