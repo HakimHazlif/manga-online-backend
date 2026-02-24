@@ -1,8 +1,4 @@
-import {
-  mockNext,
-  mockRequest,
-  mockResponse
-} from '../../test/mock/mockMiddleware'
+import { mockNext, mockRequest, mockResponse } from '../../test/mock/http.mock'
 import { validRequiredParams } from './validateRequestParams'
 
 describe('validRequiredParams middleware', () => {

@@ -1,6 +1,3 @@
-// Add this line to let TypeScript know about the jest global
-declare const jest: any;
-
 export const mockRequest = (overrides = {}) => ({
   headers: {},
   params: {},
@@ -11,10 +8,15 @@ export const mockRequest = (overrides = {}) => ({
 
 export const mockResponse = () => {
   const res: any = {}
-  res.locals = {}
+  res.locals = {
+    filterQueries: {},
+    pagination: { offset: 0, limit: 20 },
+    sortation: { sortBy: 'id', sortOrder: 'ASC' }
+  }
   res.status = jest.fn().mockReturnValue(res)
   res.json = jest.fn().mockReturnValue(res)
   res.send = jest.fn().mockReturnValue(res)
+  res.sendStatus = jest.fn().mockReturnValue(res)
   return res
 }
 

@@ -1,10 +1,6 @@
 // middlewares/restrictToUser.middleware.spec.ts
 
-import {
-  mockNext,
-  mockRequest,
-  mockResponse
-} from '../../test/mock/mockMiddleware'
+import { mockNext, mockRequest, mockResponse } from '../../test/mock/http.mock'
 import { restrictToUser } from './restrictToUser.middleware'
 
 describe('restrictToUser middleware', () => {

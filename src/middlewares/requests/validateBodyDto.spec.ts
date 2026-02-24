@@ -3,11 +3,7 @@
 import { Expose } from 'class-transformer'
 import { IsNotEmpty, IsOptional, IsString } from 'class-validator'
 import { validateBodyDto } from './validateBodyDto.middleware'
-import {
-  mockNext,
-  mockRequest,
-  mockResponse
-} from '../../test/mock/mockMiddleware'
+import { mockNext, mockRequest, mockResponse } from '../../test/mock/http.mock'
 
 // stub DTO for testing
 class TestDto {
