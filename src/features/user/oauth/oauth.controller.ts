@@ -1,18 +1,18 @@
 import catchAsync from '../../../utils/catchAsync'
 import { configController } from '../../../config/instances'
 import AppError from '../../../utils/error/AppError'
-import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
 import { AuthController } from '../auth/auth.controller'
 import { OkResponse } from '../../../utils/response/OkResponse'
-import { XOAuthProvider } from './providers/XOAuthProvider'
 import { OAuthProviders } from './enums/OAuthProviders.enum'
 import { AuthService } from '../auth/auth.service'
 import { UserService } from '../user.service'
 import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
 import { Op } from '../../../core/constants/Operators'
-import { OAuthService } from './OAuth.service'
 import { OAuthSecurityService } from './oauthSecurity.service'
+import { OAuthService } from './oauth.service'
+import { GoogleOAuthProvider } from './providers/googleOAuthProvider'
+import { XOAuthProvider } from './providers/xOAuthProvider'
 
 export class OAuthController extends AuthController {
   constructor(

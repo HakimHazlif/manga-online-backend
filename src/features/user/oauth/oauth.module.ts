@@ -1,7 +1,7 @@
 import { userComposer } from '../user.module'
 import { OAuthSecurityService } from './oauthSecurity.service'
-import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
-import { XOAuthProvider } from './providers/XOAuthProvider'
+import { GoogleOAuthProvider } from './providers/googleOAuthProvider'
+import { XOAuthProvider } from './providers/xOAuthProvider'
 
 const oauthSecurity = new OAuthSecurityService()
 
