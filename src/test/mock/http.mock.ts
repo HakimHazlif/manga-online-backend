@@ -3,6 +3,8 @@ export const mockRequest = (overrides = {}) => ({
   params: {},
   query: {},
   body: {},
+  baseUrl: '',
+  user: { id: 1 },
   ...overrides
 })
 
