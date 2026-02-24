@@ -3,7 +3,10 @@ import AppError from '../../utils/error/AppError'
 import { getAllConstraints } from '../../utils/helperFuns'
 import { plainToInstance } from 'class-transformer'
 
-export async function validateDto(dtoClass: any, reqObj: any) {
+export async function validateDto(
+  dtoClass: any,
+  reqObj: any
+): Promise<Record<string, any>> {
   const dtoObj = plainToInstance(dtoClass, reqObj, {
     excludeExtraneousValues: true
   })
