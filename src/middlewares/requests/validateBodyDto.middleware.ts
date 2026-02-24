@@ -1,8 +1,6 @@
-import { plainToInstance } from 'class-transformer'
 import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
-import { validate } from 'class-validator'
-import { getAllConstraints } from '../../utils/helperFuns'
+import { validateDto } from './validateDto.helper'
 
 export const validateBodyDto = (dtoClass: any) =>
   catchAsync(async (req, res, next) => {
@@ -11,24 +9,7 @@ export const validateBodyDto = (dtoClass: any) =>
         new AppError('طلب سيء: طلبك فارغ. رجاء قدم الحقول المطلوبة', 400)
       )
 
-    const dtoObj = plainToInstance(dtoClass, req.body, {
-      excludeExtraneousValues: true
-    })
-
-    const errors = await validate(dtoObj)
-
-    if (errors.length > 0) {
-      const formatted = errors.map((err) => {
-        const constraints = getAllConstraints(err)
-        return constraints ? Object.values(constraints).join(' + ') : ''
-      })
-
-      return next(new AppError(formatted.join(' + '), 400))
-    }
-
-    req.body = dtoObj
+    req.body = await validateDto(dtoClass, req.body)
 
     next()
   })
-
-// function
