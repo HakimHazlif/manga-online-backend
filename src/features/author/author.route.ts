@@ -3,16 +3,21 @@ import { authorController } from './author.module'
 import { permissionController } from '../permission/permission.module'
 import { CreateAuthorDto } from './dto/create-author.dto'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { setFilter } from '../../middlewares/queries/setFilter.middleware'
+import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
+import { FindAuthorParams } from './dto/find-author.params'
 
 const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationAndSortation, authorController.findAll)
+  .get(
+    validateQueryDto(FindAuthorParams),
+    setPaginationAndSortation,
+    authorController.findAll
+  )
   .post(
     authController.authProtect,
     permissionController.restrictTo('create_author'),

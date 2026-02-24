@@ -3,14 +3,20 @@ import { CreatePostDto } from './dto/create-post.dto'
 import { permissionController } from '../permission/permission.module'
 import { postController } from './post.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { setFilter } from '../../middlewares/queries/setFilter.middleware'
+import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
+import { FindPostParams } from './dto/find-post.params'
 
 const router = express.Router()
 
-router.get('/', setFilter, setPaginationAndSortation, postController.findAll)
+router.get(
+  '/',
+  validateQueryDto(FindPostParams),
+  setPaginationAndSortation,
+  postController.findAll
+)
 router.get(
   '/:id',
   validRequiredParams(),

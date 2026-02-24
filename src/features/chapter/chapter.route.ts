@@ -9,16 +9,23 @@ import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { setFilter } from '../../middlewares/queries/setFilter.middleware'
+import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
+import { FindChapterParams } from './dto/find-chapter.params'
+import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
+import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 
 const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationAndSortation, chapterController.findAll)
+  .get(
+    validateQueryDto(FindChapterParams),
+    setPaginationAndSortation,
+    chapterController.findAll
+  )
   .post(
     authController.authProtect,
     validateBodyDto(CreateChapterDto),
@@ -29,14 +36,14 @@ router
 router.get(
   '/bookmarks',
   authController.authProtect,
-  setFilter,
+  validateQueryDto(FindBookmarkParams),
   setPaginationAndSortation,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
-  setFilter,
+  validateQueryDto(FindFavoriteParams),
   setPaginationAndSortation,
   favoriteController.findOwnFavorites
 )
