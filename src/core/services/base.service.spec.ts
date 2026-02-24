@@ -1,4 +1,4 @@
-import { mockRepository } from '../../test/mock/mockRepository'
+import { mockRepository } from '../../test/mock/repository.mock'
 import { ObjectLiteral } from '../ports/Objectliteral'
 import { BaseService } from './base.service'
 

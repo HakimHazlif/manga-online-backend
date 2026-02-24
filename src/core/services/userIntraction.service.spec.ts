@@ -1,5 +1,5 @@
-import { mockOrmModule } from '../../test/mock/mockOrmModule'
-import { mockRepository } from '../../test/mock/mockRepository'
+import { mockOrmModule } from '../../test/mock/ormModule.mock'
+import { mockRepository } from '../../test/mock/repository.mock'
 import { ObjectLiteral } from '../ports/Objectliteral'
 import { UserInteractionService } from './userInteraction.service'
 

@@ -1,5 +1,5 @@
 import { mockNext, mockRequest, mockResponse } from '../../test/mock/http.mock'
-import { mockService } from '../../test/mock/mockService'
+import { mockService } from '../../test/mock/service.mock'
 import { ObjectLiteral } from '../ports/Objectliteral'
 import { BaseController } from './base.controller'
 
