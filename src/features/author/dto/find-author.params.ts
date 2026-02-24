@@ -1,7 +1,9 @@
 import { IsOptional, IsString } from 'class-validator'
-import { BaseFilterParams } from '../../../common/filter.params'
+import { FindParams } from '../../../common/filter.params'
+import { Expose } from 'class-transformer'
 
-export class FindAuthorParams implements Partial<BaseFilterParams> {
+export class FindAuthorParams extends FindParams {
+  @Expose()
   @IsOptional()
   @IsString()
   name?: string

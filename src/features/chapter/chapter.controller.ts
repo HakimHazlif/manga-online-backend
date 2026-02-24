@@ -23,7 +23,7 @@ export class ChapterController extends BaseController<
     const pagination: PaginationParams = res.locals.pagination
     const sortation: SortationParams = res.locals.sortation
 
-    filters.mangaId = String(res.locals.mangaId)
+    filters.mangaId = res.locals.mangaId
 
     const [results, total] = await this.service.findAll(
       filters,

@@ -1,27 +1,36 @@
-import { IsOptional, IsString } from 'class-validator'
-import { BaseFilterParams } from '../../../common/filter.params'
+import { IsNumber, IsOptional, IsString } from 'class-validator'
+import { FindParams } from '../../../common/filter.params'
+import { Expose, Type } from 'class-transformer'
 
-export class FindPostParams implements Partial<BaseFilterParams> {
+export class FindPostParams extends FindParams {
+  @Expose()
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  userId?: number
+
+  @Expose()
   @IsOptional()
   @IsString()
-  userId: string
+  title?: string
 
+  @Expose()
   @IsOptional()
   @IsString()
-  title: string
+  slug?: string
 
+  @Expose()
   @IsOptional()
   @IsString()
-  slug: string
+  status?: string
 
+  @Expose()
   @IsOptional()
-  @IsString()
-  status: string
+  @Type(() => Number)
+  @IsNumber()
+  mangaId: number
 
-  @IsOptional()
-  @IsString()
-  mangaId: string
-
+  @Expose()
   @IsOptional()
   @IsString()
   keywords: string

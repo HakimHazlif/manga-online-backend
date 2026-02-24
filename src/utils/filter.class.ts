@@ -33,6 +33,12 @@ export class QueriesFilter {
     opKey: string | null
     actualValue: string
   } {
+    if (typeof rawValue !== 'string')
+      return {
+        opKey: null,
+        actualValue: rawValue
+      }
+
     const match = rawValue.match(this.squareBracketsRegex)
     return {
       opKey: match ? match[1] : null,
@@ -51,6 +57,8 @@ export class QueriesFilter {
 
   giveWhereClause(): WhereCondition {
     const result: WhereCondition = {}
+
+    console.log(this.filters)
 
     Object.entries(this.filters).forEach(([key, value]) => {
       if (Array.isArray(value)) {

@@ -11,8 +11,10 @@ import {
 } from 'class-validator'
 import { Theme } from '../enums/Theme.enum'
 import { UserStatus } from '../enums/UserStatus.enum'
+import { Expose } from 'class-transformer'
 
 export class FindUserParams {
+  @Expose()
   @IsOptional()
   @IsInt()
   @IsPositive()
@@ -26,6 +28,7 @@ export class FindUserParams {
   @IsEmail()
   email?: string
 
+  @Expose()
   @IsOptional()
   @IsInt()
   @IsPositive()
@@ -39,14 +42,17 @@ export class FindUserParams {
   @IsBoolean()
   notify?: boolean
 
+  @Expose()
   @IsOptional()
   @IsEnum(UserStatus)
   status?: UserStatus
 
+  @Expose()
   @IsOptional()
   @IsDateString()
   createdAt?: Date
 
+  @Expose()
   @IsOptional()
   @IsDateString()
   updatedAt?: Date
