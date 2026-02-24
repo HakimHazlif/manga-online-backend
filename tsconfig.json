@@ -19,7 +19,7 @@
   "include": [
     "src/**/*.ts",
     "src/middlewares/queries",
-    "src/test/mock/mockMiddleware.ts"
+    "src/test/mock/http.mock.ts"
   ],
   "exclude": ["node_modules"]
 }
