@@ -11,3 +11,8 @@ export const mockService = {
   deleteBy: jest.fn(),
   deleteById: jest.fn()
 }
+
+export const mockUserIntractionService = {
+  ...mockService,
+  getInteractionCount: jest.fn()
+}

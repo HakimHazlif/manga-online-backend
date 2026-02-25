@@ -76,10 +76,9 @@ export class UserComposer implements IUserComposer {
   }
 
   public createOAuthModule(
-    oauthProviders: [GoogleOAuthProvider, XOAuthProvider]
+    oauthProviders: [GoogleOAuthProvider, XOAuthProvider],
+    oauthSecurity: OAuthSecurityService = new OAuthSecurityService()
   ): { oauthService: OAuthService; oauthController: OAuthController } {
-    const oauthSecurity = new OAuthSecurityService()
-
     const oauthService = new OAuthService(this.userRepository)
     const oauthController = new OAuthController(
       oauthService,
