@@ -1,9 +1,12 @@
 export const mockRequest = (overrides = {}) => ({
   headers: {},
+  socket: {},
   params: {},
   query: {},
   body: {},
   baseUrl: '',
+  ip: '',
+  ipAddress: '',
   user: { id: 1 },
   ...overrides
 })
