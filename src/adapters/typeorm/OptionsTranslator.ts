@@ -34,7 +34,10 @@ export class OptionsTranslator {
       typeormOptions.relations = relations as any
 
       if (relationSelects && Object.keys(relationSelects).length > 0) {
-        Object.assign(typeormOptions?.select ?? {}, relationSelects)
+        typeormOptions.select = {
+          ...(typeormOptions.select as any),
+          ...relationSelects
+        } as any
       }
     }
 
