@@ -1,6 +1,6 @@
 import { DataSource, EntityTarget, ObjectLiteral } from 'typeorm'
 import { TypeOrmDataSourceManager } from './DataSourceManager'
-import { RepositoryAdapter } from './RepositoryAdapter'
+import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 
 import { OrmModule } from '../../core/ports/OrmModule'
@@ -115,8 +115,8 @@ export class TypeOrmModule implements OrmModule<DataSource> {
 
   private createRepository<T extends ObjectLiteral>(
     entity: EntityTarget<T>
-  ): RepositoryAdapter<T> {
-    return new RepositoryAdapter(entity)
+  ): TypeOrmRepositoryAdapter<T> {
+    return new TypeOrmRepositoryAdapter(entity)
   }
 
   public getRepoRegistry(): RepoRegistry {
