@@ -5,7 +5,7 @@ import {
   mockTypeOrmRepo,
   TestEntity
 } from '../../test/mock/adapters/typeOrm.mock'
-import { TypeOrmDataSourceManager } from './dataSourceManager'
+import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 
 describe('TypeOrmRepositoryAdapter', () => {

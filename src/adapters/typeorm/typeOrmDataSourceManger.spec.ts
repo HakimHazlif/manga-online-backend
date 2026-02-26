@@ -1,6 +1,6 @@
 import { DataSource } from 'typeorm'
 import { mockConfig } from '../../test/mock/adapters/typeOrm.mock'
-import { TypeOrmDataSourceManager } from './dataSourceManager'
+import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 
 jest.mock('typeorm', () => ({
   DataSource: jest.fn().mockImplementation(() => ({

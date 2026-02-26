@@ -11,7 +11,7 @@ import {
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
 import { FindOptionsTranslator } from './findOptionsTranslator'
-import { TypeOrmDataSourceManager } from './dataSourceManager'
+import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity>
