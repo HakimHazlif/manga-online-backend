@@ -9,7 +9,8 @@
     "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts",
     "start:e2e": "cross-env NODE_ENV=e2e nodemon src/server.ts",
     "build": "tsc",
-    "test": "npx jest",
+    "test": "jest --config jest.config.ts",
+    "test:e2e": "jest --config jest.e2e.config.ts --runInBand",
     "format": "prettier --write .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
