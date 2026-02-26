@@ -5,7 +5,7 @@ import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
-import { QueriesFilter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindUserParams } from './dto/find-user.params'
 import {
   throwInactiveUserError,

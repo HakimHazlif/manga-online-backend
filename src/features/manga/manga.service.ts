@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortationParams } from '../../common/sortation.params'
 import { FindMangaParams } from './dto/find-manga.params'
-import { QueriesFilter } from '../../utils/filter.class'
+import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IManga, MangaStatics } from './manga.interface'
 import { BaseService } from '../../core/services/base.service'

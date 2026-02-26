@@ -1,17 +1,13 @@
-import { sqlOperators } from './constants'
-import { FilterQuery } from '../types/filterQuery'
 import { OperatorValue } from '../core/constants/OperatorValue.type'
 import { Op } from '../core/constants/Operators'
 import { WhereCondition } from '../core/ports/FindOptions'
 import { toSnakeCase } from './helperFuns'
+import { BaseFilterParams } from '../common/filter.params'
 
 export class QueriesFilter {
-  private readonly operatorParamsMap = new Map(Object.entries(sqlOperators))
-  obj: { where: string; value: FilterQuery }[] = []
+  obj: { where: string; value: BaseFilterParams }[] = []
 
   private readonly squareBracketsRegex = /^\[([^\]]+)\]([^\[]+)$/
-
-  private rawWhere: string = ''
 
   private readonly operatorMap: Record<string, (value: any) => OperatorValue> =
     {
@@ -27,7 +23,7 @@ export class QueriesFilter {
       notIn: (v) => Op.notIn(v.split(','))
     }
 
-  constructor(private readonly filters: FilterQuery) {}
+  constructor(private readonly filters: BaseFilterParams) {}
 
   private parseValue(rawValue: string): {
     opKey: string | null
