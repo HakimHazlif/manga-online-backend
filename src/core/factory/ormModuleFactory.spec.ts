@@ -3,20 +3,27 @@ import { TypeOrmModule } from '../../adapters/typeorm/typeOrmModule.class'
 import { mockOrmModule } from '../../test/mock/ormModule.mock'
 import { OrmModuleFactory } from './ormModuleFactory'
 
-jest.mock('../../adapters/typeorm/TypeOrmComposer')
-
 describe('OrmModuleFactory', () => {
   let createSpy: jest.SpyInstance
+  let composerSpy: jest.SpyInstance
 
   beforeEach(() => {
     jest.clearAllMocks()
+
     createSpy = jest
       .spyOn(TypeOrmModule, 'create')
       .mockReturnValue(mockOrmModule as any)
+
+    composerSpy = jest
+      .spyOn(TypeOrmComposer.prototype, 'constructor' as any)
+      .mockImplementation(function (this: any, ormModule: any) {
+        this.repoRegistry = ormModule.getRepoRegistry()
+      })
   })
 
   afterEach(() => {
     createSpy.mockRestore()
+    composerSpy.mockRestore()
   })
 
   describe('getModule', () => {
@@ -46,9 +53,11 @@ describe('OrmModuleFactory', () => {
       })
 
       it('should instantiate TypeOrmComposer with ormModule', () => {
-        OrmModuleFactory.getModule('TypeORM')
+        const { composer, ormModule } = OrmModuleFactory.getModule('TypeORM')
 
-        expect(TypeOrmComposer).toHaveBeenCalledWith(mockOrmModule)
+        expect(mockOrmModule.getRepoRegistry).toHaveBeenCalled()
+        expect(composer).toBeInstanceOf(TypeOrmComposer)
+        expect(ormModule).toBe(mockOrmModule)
       })
     })
 
