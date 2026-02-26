@@ -1,23 +1,17 @@
 import {
   DeepPartial,
-  DeleteResult,
   EntityTarget,
   FindOptionsWhere,
-  ObjectId,
-  Repository,
-  UpdateResult
+  Repository
 } from 'typeorm'
-import { TypeOrmDataSourceManager } from './DataSourceManager'
-import { OptionsTranslator } from './OptionsTranslator'
-import { TypeOrmQueryBuilder } from './TypeOrmQueryBuilder.class'
-
 import {
   AffectedRowsResult,
   IBaseRepository
 } from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
-import { QueryBuilder } from '../../core/ports/QueryBuilder'
 import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
+import { FindOptionsTranslator } from './findOptionsTranslator'
+import { TypeOrmDataSourceManager } from './dataSourceManager'
 
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity>
@@ -36,32 +30,23 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
       .getRepository(entity)
   }
 
-  createQueryBuilder(alias?: string): QueryBuilder<TEntity> {
-    return new TypeOrmQueryBuilder<TEntity>(
-      this.typeormRepo.createQueryBuilder(alias)
-    )
-  }
-
   async find(options?: FindOptions): Promise<TEntity[]> {
-    const typeormFindOptions = OptionsTranslator.translateToFindMany<TEntity>(
-      options || {}
-    )
+    const typeormFindOptions =
+      FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.find(typeormFindOptions)
   }
 
   async findAndCount(options?: FindOptions): Promise<[TEntity[], number]> {
-    const typeormFindOptions = OptionsTranslator.translateToFindMany<TEntity>(
-      options || {}
-    )
+    const typeormFindOptions =
+      FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.findAndCount(typeormFindOptions)
   }
 
   async findOne(options: FindOptions): Promise<TEntity | null> {
-    const typeormFindOptions = OptionsTranslator.translateToFindOne<TEntity>(
-      options || {}
-    )
+    const typeormFindOptions =
+      FindOptionsTranslator.translateToFindOne<TEntity>(options || {})
 
     return await this.typeormRepo.findOne(typeormFindOptions)
   }
@@ -70,22 +55,21 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     where: WhereCondition | WhereCondition[]
   ): Promise<TEntity | null> {
     const typeormFindOptions =
-      OptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
+      FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
 
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
   async findOneById(id: number | string | symbol): Promise<TEntity | null> {
     const typeormFindOptions =
-      OptionsTranslator.translateToFindOptionsWhere<TEntity>({ id })
+      FindOptionsTranslator.translateToFindOptionsWhere<TEntity>({ id })
 
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
   async getCount(options: FindOptions): Promise<number> {
-    const typeormFindOptions = OptionsTranslator.translateToFindMany<TEntity>(
-      options || {}
-    )
+    const typeormFindOptions =
+      FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     const [result, count] =
       await this.typeormRepo.findAndCount(typeormFindOptions)
@@ -100,7 +84,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     data: Partial<TEntity> | Partial<TEntity>[]
   ): Promise<TEntity | TEntity[]> {
     const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
-      OptionsTranslator.translateForDeepPartial(data)
+      FindOptionsTranslator.translateForDeepPartial(data)
 
     if (Array.isArray(translatedData)) {
       const createdItems = this.typeormRepo.create(translatedData)
@@ -113,7 +97,9 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
 
   async createOne(data: Partial<TEntity>): Promise<TEntity> {
     const translatedData: DeepPartial<TEntity> =
-      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>
+      FindOptionsTranslator.translateForDeepPartial(
+        data
+      ) as DeepPartial<TEntity>
 
     const createdItem = this.typeormRepo.create(translatedData)
     return await this.typeormRepo.save(createdItem)
@@ -121,7 +107,9 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
 
   async createMany(data: Partial<TEntity>[]): Promise<TEntity[]> {
     const translatedData: DeepPartial<TEntity>[] =
-      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>[]
+      FindOptionsTranslator.translateForDeepPartial(
+        data
+      ) as DeepPartial<TEntity>[]
 
     const createdItem = this.typeormRepo.create(translatedData)
     return await this.typeormRepo.save(createdItem)
@@ -132,9 +120,11 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     data: Partial<TEntity>
   ): Promise<TEntity | TEntity[]> {
     const translatedWhere =
-      OptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
+      FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
     const translatedData: DeepPartial<TEntity> =
-      OptionsTranslator.translateForDeepPartial(data) as DeepPartial<TEntity>
+      FindOptionsTranslator.translateForDeepPartial(
+        data
+      ) as DeepPartial<TEntity>
 
     const items: TEntity[] = await this.typeormRepo.find({
       where: translatedWhere
@@ -161,7 +151,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     if (!one) return null
 
     const translatedData: DeepPartial<TEntity> =
-      OptionsTranslator.translateForDeepPartial(
+      FindOptionsTranslator.translateForDeepPartial(
         entityLike
       ) as DeepPartial<TEntity>
 
@@ -188,7 +178,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     criteria: WhereCondition | WhereCondition[]
   ): Promise<AffectedRowsResult> {
     const translatedWhere =
-      OptionsTranslator.translateToFindOptionsWhere(criteria)
+      FindOptionsTranslator.translateToFindOptionsWhere(criteria)
 
     const result = await this.typeormRepo.delete(translatedWhere)
 
@@ -201,7 +191,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     value: number | string
   ): Promise<AffectedRowsResult> {
     const translatedWhere =
-      OptionsTranslator.translateToFindOptionsWhere(conditions)
+      FindOptionsTranslator.translateToFindOptionsWhere(conditions)
 
     const updatedItem = await this.typeormRepo.increment(
       translatedWhere,

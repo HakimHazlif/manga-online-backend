@@ -1,9 +1,9 @@
 import { DataSource } from 'typeorm'
-import { TypeOrmModule } from '../../adapters/typeorm/TypeOrmModule.class'
+import { TypeOrmModule } from '../../adapters/typeorm/typeOrmModule.class'
 import { OrmModule } from '../ports/OrmModule'
 import { EnvironmentNames } from '../ports/environmentNames'
 import { LayerComposer } from '../ports/LayerComposer'
-import { TypeOrmComposer } from '../../adapters/typeorm/TypeOrmComposer'
+import { TypeOrmComposer } from '../../adapters/typeorm/typeOrmComposer'
 
 export interface OrmEquivalentMap {
   TypeORM: DataSource

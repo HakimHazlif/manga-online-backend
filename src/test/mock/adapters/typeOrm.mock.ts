@@ -21,8 +21,7 @@ export const mockTypeOrmRepo = {
   create: jest.fn(),
   save: jest.fn(),
   delete: jest.fn(),
-  increment: jest.fn(),
-  createQueryBuilder: jest.fn()
+  increment: jest.fn()
 }
 
 export const mockDataSource = {

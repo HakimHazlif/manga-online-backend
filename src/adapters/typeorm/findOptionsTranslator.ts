@@ -4,7 +4,7 @@ import {
   FindOneOptions,
   FindOptionsWhere
 } from 'typeorm'
-import { OperatorConverter } from './OperatorConverter'
+import { OperatorConverter } from './operatorConverter'
 import {
   FindOptions,
   RelationConfig,
@@ -12,7 +12,7 @@ import {
   WhereCondition
 } from '../../core/ports/FindOptions'
 
-export class OptionsTranslator {
+export class FindOptionsTranslator {
   private static operatorConverter = new OperatorConverter()
 
   static translateToFindMany<T>(options: FindOptions): FindManyOptions<T> {

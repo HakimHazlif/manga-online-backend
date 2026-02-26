@@ -1,5 +1,5 @@
-import { TypeOrmComposer } from '../../adapters/typeorm/TypeOrmComposer'
-import { TypeOrmModule } from '../../adapters/typeorm/TypeOrmModule.class'
+import { TypeOrmComposer } from '../../adapters/typeorm/typeOrmComposer'
+import { TypeOrmModule } from '../../adapters/typeorm/typeOrmModule.class'
 import { mockOrmModule } from '../../test/mock/ormModule.mock'
 import { OrmModuleFactory } from './ormModuleFactory'
 

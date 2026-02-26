@@ -1,5 +1,5 @@
 // adapters/typeorm/OptionsTranslator.spec.ts
-import { OptionsTranslator } from './OptionsTranslator'
+import { FindOptionsTranslator } from './findOptionsTranslator'
 import { Operator } from '../../core/constants/Operator.enum'
 import {
   Like,
@@ -12,15 +12,15 @@ import {
   Between
 } from 'typeorm'
 
-describe('OptionsTranslator', () => {
+describe('FindOptionsTranslator', () => {
   describe('translateToFindMany', () => {
     it('should return empty object when no options provided', () => {
-      const result = OptionsTranslator.translateToFindMany({})
+      const result = FindOptionsTranslator.translateToFindMany({})
       expect(result).toEqual({})
     })
 
     it('should translate simple where condition', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { title: 'one' }
       })
 
@@ -28,7 +28,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate where with operator', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { age: { [Operator.GREATER_THAN]: 18 } }
       })
 
@@ -36,7 +36,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate where as array', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: [{ title: 'one' }, { title: 'two' }]
       })
 
@@ -44,7 +44,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate select', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         select: { id: true, title: true }
       })
 
@@ -52,7 +52,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate nested select', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         select: {
           id: true,
           user: { id: true, username: true }
@@ -66,7 +66,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate simple relations', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         relations: { author: true, category: true }
       })
 
@@ -74,7 +74,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate nested relations', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         relations: {
           posts: {
             relations: { comments: true }
@@ -87,7 +87,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should extract relation selects', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         relations: {
           posts: {
             select: { id: true, title: true }
@@ -102,7 +102,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate orderBy', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         orderBy: { title: 'ASC', createdAt: 'DESC' }
       })
 
@@ -110,7 +110,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate skip and take', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         skip: 10,
         take: 20
       })
@@ -120,7 +120,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate full options', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { title: { [Operator.LIKE]: '%one%' } },
         select: { id: true, title: true },
         relations: { author: true },
@@ -140,7 +140,7 @@ describe('OptionsTranslator', () => {
 
   describe('translateToFindOne', () => {
     it('should strip skip and take from options', () => {
-      const result = OptionsTranslator.translateToFindOne({
+      const result = FindOptionsTranslator.translateToFindOne({
         where: { id: 1 },
         skip: 10,
         take: 20
@@ -151,7 +151,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should keep where, select, relations and order', () => {
-      const result = OptionsTranslator.translateToFindOne({
+      const result = FindOptionsTranslator.translateToFindOne({
         where: { id: 1 },
         select: { id: true },
         relations: { author: true },
@@ -167,12 +167,14 @@ describe('OptionsTranslator', () => {
 
   describe('translateToFindOptionsWhere', () => {
     it('should translate simple where condition', () => {
-      const result = OptionsTranslator.translateToFindOptionsWhere({ id: 1 })
+      const result = FindOptionsTranslator.translateToFindOptionsWhere({
+        id: 1
+      })
       expect(result).toEqual({ id: 1 })
     })
 
     it('should translate where with operator', () => {
-      const result = OptionsTranslator.translateToFindOptionsWhere({
+      const result = FindOptionsTranslator.translateToFindOptionsWhere({
         age: { [Operator.GREATER_THAN]: 18 }
       })
 
@@ -180,7 +182,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate array of where conditions', () => {
-      const result = OptionsTranslator.translateToFindOptionsWhere([
+      const result = FindOptionsTranslator.translateToFindOptionsWhere([
         { id: 1 },
         { id: 2 }
       ])
@@ -191,7 +193,7 @@ describe('OptionsTranslator', () => {
 
   describe('translateForDeepPartial', () => {
     it('should translate single entity', () => {
-      const result = OptionsTranslator.translateForDeepPartial({
+      const result = FindOptionsTranslator.translateForDeepPartial({
         title: 'one'
       })
 
@@ -199,7 +201,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate array of entities', () => {
-      const result = OptionsTranslator.translateForDeepPartial([
+      const result = FindOptionsTranslator.translateForDeepPartial([
         { title: 'one' },
         { title: 'two' }
       ])
@@ -208,7 +210,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should convert operators in entity', () => {
-      const result = OptionsTranslator.translateForDeepPartial({
+      const result = FindOptionsTranslator.translateForDeepPartial({
         age: { [Operator.GREATER_THAN]: 18 }
       }) as any
 
@@ -218,7 +220,7 @@ describe('OptionsTranslator', () => {
 
   describe('translateWhereCondition — AND/OR logic', () => {
     it('should merge AND conditions into single object', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: {
           AND: [
             { role: 'admin' },
@@ -234,7 +236,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should translate OR conditions into array', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: {
           OR: [{ role: 'admin' }, { role: 'moderator' }]
         }
@@ -244,7 +246,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle nested OR inside AND', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: {
           OR: [
             { role: 'admin' },
@@ -265,7 +267,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle multiple operators in where', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: {
           age: { [Operator.GREATER_THAN]: 10 },
           title: { [Operator.LIKE]: '%one%' },
@@ -281,7 +283,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle IS_NULL operator', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { deletedAt: { [Operator.IS_NULL]: true } }
       })
 
@@ -289,7 +291,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle IN operator', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { id: { [Operator.IN]: [1, 2, 3] } }
       })
 
@@ -297,7 +299,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle BETWEEN operator', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { age: { [Operator.BETWEEN]: [18, 30] } }
       })
 
@@ -305,7 +307,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle plain values without operators', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: { title: 'one', status: 'active' }
       })
 
@@ -313,7 +315,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle nested where conditions', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         where: {
           user: {
             age: { [Operator.GREATER_THAN]: 18 }
@@ -329,7 +331,7 @@ describe('OptionsTranslator', () => {
 
   describe('translateRelations', () => {
     it('should handle mixed true and object relations', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         relations: {
           author: true,
           posts: {
@@ -346,7 +348,7 @@ describe('OptionsTranslator', () => {
     })
 
     it('should handle deeply nested relations', () => {
-      const result = OptionsTranslator.translateToFindMany({
+      const result = FindOptionsTranslator.translateToFindMany({
         relations: {
           posts: {
             relations: {

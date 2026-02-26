@@ -24,8 +24,6 @@ export type AffectedRowsResult = {
 }
 
 export interface IBaseRepository<TEntity> {
-  createQueryBuilder(alias?: string): QueryBuilder<TEntity>
-
   find(options?: FindOptions): Promise<TEntity[]>
 
   findOne(options: FindOptions): Promise<TEntity | null>

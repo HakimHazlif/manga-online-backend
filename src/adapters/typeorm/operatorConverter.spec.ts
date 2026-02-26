@@ -14,7 +14,7 @@ import {
   Not
 } from 'typeorm'
 import { Operator } from '../../core/constants/Operator.enum'
-import { OperatorConverter } from './OperatorConverter'
+import { OperatorConverter } from './operatorConverter'
 
 describe('OperatorConverter', () => {
   let converter: OperatorConverter

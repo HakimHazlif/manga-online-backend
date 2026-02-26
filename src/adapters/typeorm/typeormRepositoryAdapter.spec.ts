@@ -5,7 +5,7 @@ import {
   mockTypeOrmRepo,
   TestEntity
 } from '../../test/mock/adapters/typeOrm.mock'
-import { TypeOrmDataSourceManager } from './DataSourceManager'
+import { TypeOrmDataSourceManager } from './dataSourceManager'
 import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 
 describe('TypeOrmRepositoryAdapter', () => {
@@ -389,18 +389,6 @@ describe('TypeOrmRepositoryAdapter', () => {
       const result = adapter.getTypeOrmRepository()
 
       expect(result).toBe(mockTypeOrmRepo)
-    })
-  })
-
-  describe('createQueryBuilder', () => {
-    it('should return a QueryBuilder instance', () => {
-      const mockQb = { select: jest.fn(), where: jest.fn() }
-      mockTypeOrmRepo.createQueryBuilder.mockReturnValue(mockQb)
-
-      const result = adapter.createQueryBuilder('test')
-
-      expect(mockTypeOrmRepo.createQueryBuilder).toHaveBeenCalledWith('test')
-      expect(result).toBeDefined()
     })
   })
 })

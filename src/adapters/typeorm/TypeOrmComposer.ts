@@ -8,7 +8,7 @@ import { OrmEntity } from '../../core/ports/ormEntity'
 import { BaseService } from '../../core/services/base.service'
 import { Password } from '../../features/user/auth/utils/Password'
 import { Token } from '../../features/user/auth/utils/Token'
-import { TypeOrmModule } from './TypeOrmModule.class'
+import { TypeOrmModule } from './typeOrmModule.class'
 
 export class TypeOrmComposer implements LayerComposer {
   private readonly repoRegistry: RepoRegistry
