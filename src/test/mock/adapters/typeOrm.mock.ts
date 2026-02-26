@@ -25,10 +25,14 @@ export const mockTypeOrmRepo = {
 }
 
 export const mockDataSource = {
-  getRepository: jest.fn().mockReturnValue(mockTypeOrmRepo)
+  getRepository: jest.fn().mockReturnValue(mockTypeOrmRepo),
+  query: jest.fn(),
+  transaction: jest.fn()
 }
 
 export const mockDataSourceManager = {
+  initialize: jest.fn(),
   getDataSource: jest.fn().mockReturnValue(mockDataSource),
-  isReady: jest.fn().mockReturnValue(true)
+  isReady: jest.fn().mockReturnValue(true),
+  close: jest.fn()
 }
