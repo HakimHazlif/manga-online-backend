@@ -28,7 +28,7 @@ router.post(
   authController.authProtect,
   validateBodyDto(CreatePostDto),
   permissionController.restrictTo('manage_posts'),
-  postController.creat
+  postController.create
 )
 
 export default router

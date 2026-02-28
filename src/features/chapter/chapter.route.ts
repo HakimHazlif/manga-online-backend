@@ -30,7 +30,7 @@ router
     authController.authProtect,
     validateBodyDto(CreateChapterDto),
     permissionController.restrictTo('add_chapter'),
-    chapterController.creat
+    chapterController.create
   )
 
 router.get(

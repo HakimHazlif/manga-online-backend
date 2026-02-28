@@ -35,7 +35,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
-    mangaController.creat
+    mangaController.create
   )
 
 router.get(

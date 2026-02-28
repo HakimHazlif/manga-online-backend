@@ -68,7 +68,7 @@ export abstract class BaseController<
     new OkResponse(res, result).send()
   })
 
-  creat = catchAsync(async (req, res, next) => {
+  create = catchAsync(async (req, res, next) => {
     const newItem = req.body
 
     const item = await this.service.createOne(newItem)

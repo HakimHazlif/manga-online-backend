@@ -14,7 +14,7 @@ router.post(
   authController.authProtect,
   permissionController.restrictTo('edit_chapter'),
   validateBodyDto(CreateSinglePageDto),
-  pageController.creat
+  pageController.create
 )
 router
   .route('/:id')

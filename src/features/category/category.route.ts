@@ -23,7 +23,7 @@ router
     authController.authProtect,
     validateBodyDto(CreateCategoryDto),
     permissionController.restrictTo('add_category'),
-    categoryController.creat
+    categoryController.create
   )
 
 router.get(

@@ -22,7 +22,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('create_author'),
     validateBodyDto(CreateAuthorDto),
-    authorController.creat
+    authorController.create
   )
 
 router.post(
