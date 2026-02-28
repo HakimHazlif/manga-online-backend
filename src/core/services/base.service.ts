@@ -32,7 +32,7 @@ export abstract class BaseService<
     sortation?: SortationParams
   ): Promise<[TEntity[], number]> {
     const query = FindOptionsBuilder.create()
-      .where(new QueriesFilter(filters || {}).giveWhereClause())
+      .where(new QueriesFilter().giveWhere(filters || {}))
       .orderBy(
         sortation
           ? {

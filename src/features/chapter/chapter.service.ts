@@ -28,9 +28,9 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     if (search?.trim()) {
       filterObj.name = '[contains]' + search
     }
-
-    const whereClause = new QueriesFilter(filterObj).giveRawWhereClause('c')
-    const subWhereClause = new QueriesFilter(filterObj).giveRawWhereClause('cc')
+    const queryFilters = new QueriesFilter()
+    const whereClause = queryFilters.giveRawWhereClause(filterObj, 'c')
+    const subWhereClause = queryFilters.giveRawWhereClause(filterObj, 'cc')
 
     let rawSqlString: string = `
         SELECT c.*, 

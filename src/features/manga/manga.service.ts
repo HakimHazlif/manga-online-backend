@@ -23,7 +23,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   ): Promise<number> {
     const query = FindOptionsBuilder.create()
 
-    if (filters) query.where(new QueriesFilter(filters).giveWhereClause())
+    if (filters) query.where(new QueriesFilter().giveWhere(filters))
 
     if (search?.trim())
       if (search)
@@ -78,7 +78,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       categories: true
     })
 
-    if (filters) query.where(new QueriesFilter(filters).giveWhereClause())
+    if (filters) query.where(new QueriesFilter().giveWhere(filters))
 
     if (search)
       query.andWhere({

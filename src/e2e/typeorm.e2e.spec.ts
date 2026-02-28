@@ -218,9 +218,9 @@ describe('TypeORM E2E', () => {
         '../core/builders/FindOptionsBuilder'
       )
 
-      const whereCondition = new QueriesFilter({
+      const whereCondition = new QueriesFilter().giveWhere({
         name: '[like]%Manga%'
-      }).giveWhereClause()
+      })
 
       const query = FindOptionsBuilder.create()
         .where(whereCondition)

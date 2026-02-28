@@ -1,6 +1,6 @@
 import { IsOptional, IsString } from 'class-validator'
-import { FindParams } from '../../../common/filter.params'
 import { Expose } from 'class-transformer'
+import { FindParams } from '../../../common/filter.params'
 
 export class FindAuthorParams extends FindParams {
   @Expose()

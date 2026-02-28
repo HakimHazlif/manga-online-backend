@@ -23,7 +23,7 @@ export class QueriesFilter {
       notIn: (v) => Op.notIn(v.split(','))
     }
 
-  constructor(private readonly filters: BaseFilterParams) {}
+  constructor() {}
 
   private parseValue(rawValue: string): {
     opKey: string | null
@@ -51,12 +51,10 @@ export class QueriesFilter {
     return this.operatorMap[opKey](actaulValue)
   }
 
-  giveWhereClause(): WhereCondition {
+  giveWhere(filters: BaseFilterParams): WhereCondition {
     const result: WhereCondition = {}
 
-    console.log(this.filters)
-
-    Object.entries(this.filters).forEach(([key, value]) => {
+    Object.entries(filters).forEach(([key, value]) => {
       if (Array.isArray(value)) {
         // ✅ split array into individual clauses e.g. ["[lt]2020", "[gt]2010"]
         const condition = value.map((v: string) => {
@@ -74,14 +72,17 @@ export class QueriesFilter {
     return result
   }
 
-  giveRawWhereClause(alias: string = ''): {
+  giveRawWhereClause(
+    filters: BaseFilterParams,
+    alias: string = ''
+  ): {
     clause: string
     parameters: any[]
   } {
     const parts: string[] = []
     const parameters: any[] = []
 
-    Object.entries(this.filters).forEach(([key, value]) => {
+    Object.entries(filters).forEach(([key, value]) => {
       if (Array.isArray(value)) {
         const subParts: string[] = []
         value.forEach((v: string) => {

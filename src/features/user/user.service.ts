@@ -67,7 +67,7 @@ export class UserService {
         updatedAt: true,
         lastLogin: true
       })
-      .where(new QueriesFilter(userFilters || {}).giveWhereClause())
+      .where(new QueriesFilter().giveWhere(userFilters || {}))
       .andWhere({
         id: searcherId
       })
