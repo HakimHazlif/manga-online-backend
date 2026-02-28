@@ -11,7 +11,7 @@ import { bookmarkController } from '../bookmark/bookmark.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { ratingController } from '../rating/rating.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
+import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -27,7 +27,7 @@ const router = express.Router()
 router
   .route('/')
   .get(
-    validateQueryDto(FindMangaParams),
+    validateFilterDto(FindMangaParams),
     setPaginationAndSortation,
     mangaController.findAll
   )
@@ -41,21 +41,21 @@ router
 router.get(
   '/bookmarks',
   authController.authProtect,
-  validateQueryDto(FindBookmarkParams),
+  validateFilterDto(FindBookmarkParams),
   setPaginationAndSortation,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
-  validateQueryDto(FindFavoriteParams),
+  validateFilterDto(FindFavoriteParams),
   setPaginationAndSortation,
   favoriteController.findOwnFavorites
 )
 router.get(
   '/ratings',
   authController.authProtect,
-  validateQueryDto(FindRatingParams),
+  validateFilterDto(FindRatingParams),
   setPaginationAndSortation,
   ratingController.findOwnRatings
 )
@@ -75,7 +75,7 @@ router.get(
 router.get(
   '/slug/:slug/chapters',
   validRequiredParams([{ param: 'slug', isNumric: false }]),
-  validateQueryDto(FindChapterParams),
+  validateFilterDto(FindChapterParams),
   setPaginationAndSortation,
   mangaController.getMangaByItsSlug,
   chapterController.getMangaChapters

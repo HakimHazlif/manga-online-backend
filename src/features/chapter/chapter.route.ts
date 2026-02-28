@@ -9,7 +9,7 @@ import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
+import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -22,7 +22,7 @@ const router = express.Router()
 router
   .route('/')
   .get(
-    validateQueryDto(FindChapterParams),
+    validateFilterDto(FindChapterParams),
     setPaginationAndSortation,
     chapterController.findAll
   )
@@ -36,14 +36,14 @@ router
 router.get(
   '/bookmarks',
   authController.authProtect,
-  validateQueryDto(FindBookmarkParams),
+  validateFilterDto(FindBookmarkParams),
   setPaginationAndSortation,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
-  validateQueryDto(FindFavoriteParams),
+  validateFilterDto(FindFavoriteParams),
   setPaginationAndSortation,
   favoriteController.findOwnFavorites
 )

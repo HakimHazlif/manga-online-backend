@@ -4,7 +4,7 @@ import { CreateCategoryDto } from './dto/create-category.dto'
 import { permissionController } from '../permission/permission.module'
 import { UpdateCategoryDto } from './dto/update-category.dto'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
+import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -15,7 +15,7 @@ const router = express.Router()
 router
   .route('/')
   .get(
-    validateQueryDto(FindCategoryParams),
+    validateFilterDto(FindCategoryParams),
     setPaginationAndSortation,
     categoryController.findAll
   )

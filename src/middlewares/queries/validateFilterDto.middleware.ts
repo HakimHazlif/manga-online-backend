@@ -1,7 +1,7 @@
 import catchAsync from '../../utils/catchAsync'
 import { validateDto } from '../requests/validateDto.helper'
 
-export const validateQueryDto = (dtoClass: any) =>
+export const validateFilterDto = (dtoClass: any) =>
   catchAsync(async (req, res, next) => {
     const filters = req.query
 

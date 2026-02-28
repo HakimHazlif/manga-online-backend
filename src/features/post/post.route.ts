@@ -3,7 +3,7 @@ import { CreatePostDto } from './dto/create-post.dto'
 import { permissionController } from '../permission/permission.module'
 import { postController } from './post.module'
 import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
-import { validateQueryDto } from '../../middlewares/queries/validateQueryDto.middleware'
+import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -13,7 +13,7 @@ const router = express.Router()
 
 router.get(
   '/',
-  validateQueryDto(FindPostParams),
+  validateFilterDto(FindPostParams),
   setPaginationAndSortation,
   postController.findAll
 )
