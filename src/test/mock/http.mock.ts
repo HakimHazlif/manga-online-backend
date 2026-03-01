@@ -16,7 +16,7 @@ export const mockResponse = () => {
   res.locals = {
     filterQueries: {},
     pagination: { offset: 0, limit: 20 },
-    sortation: { sortBy: 'id', sortOrder: 'ASC' }
+    sorting: { sortBy: 'id', sortOrder: 'ASC' }
   }
   res.status = jest.fn().mockReturnValue(res)
   res.json = jest.fn().mockReturnValue(res)

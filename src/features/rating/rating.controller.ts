@@ -63,7 +63,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
   findOwnRatings = catchAsync(async (req, res, next) => {
     const filters: RatingBodyDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     let bookmarkWere: {
       userId: number
@@ -75,7 +75,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
     const [bookmarks, total] = await this.service.findAll(
       bookmarkWere,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(

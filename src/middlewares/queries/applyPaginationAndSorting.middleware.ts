@@ -11,7 +11,7 @@ export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
     offset,
     limit: req.query.limit ? Number(req.query.limit) : 20
   }
-  const sortation: SortingParams = {
+  const sorting: SortingParams = {
     sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
     sortOrder:
       req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
@@ -20,7 +20,7 @@ export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
   }
 
   res.locals.pagination = pagination
-  res.locals.sortation = sortation
+  res.locals.sorting = sorting
 
   next()
 })

@@ -19,7 +19,7 @@ export class ComictypeService extends BaseService<IComictype> {
   async findComictypeAndManga(
     id: number,
     pagination: PaginationParams,
-    sortation: SortingParams
+    sorting: SortingParams
   ): Promise<[IComictype, number]> {
     const comictype = await this.repository.findOneBy({ id })
 
@@ -29,7 +29,7 @@ export class ComictypeService extends BaseService<IComictype> {
       .where({
         typeId: id
       })
-      .orderBy({ [sortation.sortBy]: sortation.sortOrder })
+      .orderBy({ [sorting.sortBy]: sorting.sortOrder })
       .skip(pagination.offset)
       .take(pagination.limit)
       .build()

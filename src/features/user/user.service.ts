@@ -50,7 +50,7 @@ export class UserService {
   async findAll(
     userFilters?: FindUserParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams,
+    sorting?: SortingParams,
     searcherId?: number
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {
@@ -72,9 +72,9 @@ export class UserService {
         id: searcherId
       })
       .orderBy(
-        sortation
+        sorting
           ? {
-              [sortation.sortBy]: sortation.sortOrder
+              [sorting.sortBy]: sorting.sortOrder
             }
           : {}
       )

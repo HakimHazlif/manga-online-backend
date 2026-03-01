@@ -37,7 +37,7 @@ describe('BaseService', () => {
       )
     })
 
-    it('should apply sortation', async () => {
+    it('should apply sorting', async () => {
       repository.findAndCount.mockResolvedValue([[], 0])
 
       await service.findAll(undefined, undefined, {

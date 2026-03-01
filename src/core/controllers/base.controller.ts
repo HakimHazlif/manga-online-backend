@@ -18,7 +18,7 @@ export abstract class BaseController<
   findAll = catchAsync(async (req, res, next) => {
     const filters: TFilterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     // TODO: Consider implementing Redis caching here
     // This would require discussion with project owner
@@ -26,7 +26,7 @@ export abstract class BaseController<
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(

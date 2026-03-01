@@ -19,7 +19,7 @@ export class FavoriteController extends UserInteractionController<
 
   findOwnFavorites = catchAsync(async (req, res, next) => {
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     const currentPath = req.baseUrl.split('/')[3]
     let bookmarkWere: {
@@ -36,7 +36,7 @@ export class FavoriteController extends UserInteractionController<
     const [favorites, total] = await this.service.findAll(
       bookmarkWere,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(

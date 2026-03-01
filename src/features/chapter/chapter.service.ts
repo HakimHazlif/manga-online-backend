@@ -21,7 +21,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   async findAll(
     filters?: FindChapterParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams,
+    sorting?: SortingParams,
     search?: string
   ): Promise<[Chapter[], number]> {
     const filterObj = filters || {}
@@ -48,11 +48,11 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     ]
 
     // orderBy
-    if (sortation) {
-      if (sortation.sortBy === 'number') {
-        rawSqlString += ` ORDER BY CAST(c.number AS UNSIGNED) ${sortation.sortOrder}`
+    if (sorting) {
+      if (sorting.sortBy === 'number') {
+        rawSqlString += ` ORDER BY CAST(c.number AS UNSIGNED) ${sorting.sortOrder}`
       } else {
-        rawSqlString += ` ORDER BY c.${toSnakeCase(sortation.sortBy)} ${sortation.sortOrder}`
+        rawSqlString += ` ORDER BY c.${toSnakeCase(sorting.sortBy)} ${sorting.sortOrder}`
       }
     }
 

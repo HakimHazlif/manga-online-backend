@@ -29,14 +29,14 @@ export abstract class BaseService<
   async findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams
+    sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
     const query = FindOptionsBuilder.create()
       .where(new QueriesFilter().giveWhere(filters || {}))
       .orderBy(
-        sortation
+        sorting
           ? {
-              [sortation.sortBy]: sortation.sortOrder
+              [sorting.sortBy]: sorting.sortOrder
             }
           : {}
       )

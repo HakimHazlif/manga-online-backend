@@ -20,13 +20,13 @@ export class AuthorController extends BaseController<
   findOwnManga = catchAsync(async (req, res, next) => {
     const { authorId, type } = req.params
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     const [manga, total] = await this.service.findMangaByAuthorAndType(
       Number(authorId),
       type,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(

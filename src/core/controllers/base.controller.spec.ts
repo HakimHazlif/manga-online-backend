@@ -18,7 +18,7 @@ describe('BaseController', () => {
   })
 
   describe('findAll', () => {
-    it('should call service.findAll with filters, pagination and sortation', async () => {
+    it('should call service.findAll with filters, pagination and sorting', async () => {
       mockService.findAll.mockResolvedValue([[{ id: 1 }], 1])
       const req = mockRequest()
       const res = mockResponse()
@@ -29,7 +29,7 @@ describe('BaseController', () => {
       expect(mockService.findAll).toHaveBeenCalledWith(
         res.locals.filterQueries,
         res.locals.pagination,
-        res.locals.sortation
+        res.locals.sorting
       )
     })
 
@@ -127,7 +127,7 @@ describe('BaseController', () => {
       const res = mockResponse()
       const next = mockNext()
 
-      await controller.creat(req as any, res as any, next)
+      await controller.create(req as any, res as any, next)
 
       expect(mockService.createOne).toHaveBeenCalledWith(dto)
     })
@@ -139,7 +139,7 @@ describe('BaseController', () => {
       const res = mockResponse()
       const next = mockNext()
 
-      await controller.creat(req as any, res as any, next)
+      await controller.create(req as any, res as any, next)
 
       expect(res.json).toHaveBeenCalledWith(
         expect.objectContaining({ data: entity })

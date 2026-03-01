@@ -883,7 +883,7 @@ const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationSortation, categoryController.findAll)
+  .get(setFilter, setPaginationSorting, categoryController.findAll)
   .post(
     authController.authProtect,
     validateBodyDto(CreateCategoryDto),
@@ -1057,14 +1057,14 @@ Otherwise, if you only need to check :id parameter, you don't need to pass any a
 But if you have additional parameters along with :id, you must pass something like:
 `[{ param: 'id', isNumric: true }, { param: 'slug', isNumric: false }]`
 
-### Filter + Pagination + Sortation
+### Filter + Pagination + Sorting
 
-every time you would use findAll method like `categoryController.findAll` you must first pass **setFilter** and **setPaginationSortation** middlewares.
+every time you would use findAll method like `categoryController.findAll` you must first pass **setFilter** and **setPaginationSorting** middlewares.
 
 ```ts
 router
   .route('/')
-  .get(setFilter, setPaginationSortation, mangaController.findAll)
+  .get(setFilter, setPaginationSorting, mangaController.findAll)
 ```
 
 - every time you use update or create methods
@@ -1097,7 +1097,7 @@ this middleware is more specialized than regular `setFilter`. It's more advanced
 router.get(
   '/',
   setUserFilter,
-  setPaginationSortation,
+  setPaginationSorting,
   userController.findAllUser
 )
 ```

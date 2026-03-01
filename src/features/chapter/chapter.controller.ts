@@ -20,14 +20,14 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FindChapterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     filters.mangaId = res.locals.mangaId
 
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(

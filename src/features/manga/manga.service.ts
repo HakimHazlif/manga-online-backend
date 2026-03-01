@@ -71,7 +71,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   private async getFilteredSortedAndPaginatedManga(
     filters?: FindMangaParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams,
+    sorting?: SortingParams,
     search?: string
   ): Promise<IManga[]> {
     const query = FindOptionsBuilder.create().relations({
@@ -90,7 +90,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
 
     // orderBy
     query
-      .orderBy(sortation ? { [sortation.sortBy]: sortation.sortOrder } : {})
+      .orderBy(sorting ? { [sorting.sortBy]: sorting.sortOrder } : {})
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
 
@@ -126,7 +126,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   async findAll(
     filters?: FindMangaParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams,
+    sorting?: SortingParams,
     search?: string
   ): Promise<[IManga[], number]> {
     // First, get the count (more efficient without all the joins)
@@ -135,7 +135,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     const mangas = await this.getFilteredSortedAndPaginatedManga(
       filters,
       pagination,
-      sortation,
+      sorting,
       search
     )
 

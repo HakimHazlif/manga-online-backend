@@ -17,12 +17,12 @@ export class ComictypeController extends BaseController<
   findComictypeAndManga = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     const [comictype, total] = await this.service.findComictypeAndManga(
       Number(id),
       pagination,
-      sortation
+      sorting
     )
 
     res.status(200).json({
