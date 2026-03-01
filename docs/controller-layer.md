@@ -1,5 +1,21 @@
 # Controller Layer (HTTP Handling)
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Core Responsibilities](#core-responsibilities)
+- [Core Abstraction: BaseController](#core-abstraction-basecontroller)
+  - [Generic Parameters Explained](#generic-parameters-explained)
+  - [Response Classes](#response-classes)
+    - [Success Responses](#success-responses)
+  - [Error Responses](#error-responses)
+  - [Middleware Integration](#middleware-integration)
+    - [Filter and Pagination Middleware](#filter-and-pagination-middleware)
+    - [Relation Inclusion Middleware](#relation-inclusion-middleware)
+- [Creating Feature-Specific Controllers](#creating-feature-specific-controllers)
+  - [Three Ways to Use BaseController Methods](#three-ways-to-use-basecontroller-methods)
+- [Summary](#summary)
+
 ## Overview
 
 The Controller Layer is responsible for handling HTTP requests and responses. It acts as the entry point to your application, receiving client requests, delegating them to the appropriate service, and sending formatted responses back to the client.
@@ -203,7 +219,7 @@ new CreatedResponse(res, item).send()
 // }
 ```
 
-For detailed documentation, see:- **Response Classes**
+For detailed documentation, see:- Link**Response Classes**
 
 ### Error Responses
 
@@ -217,7 +233,7 @@ return next(new AppError(`Item with ID: ${id} not found`, 404))
 // }
 ```
 
-For detailed documentation, see: **Error Handling**
+For detailed documentation, see: Link**Error Handling**
 
 ### Middleware Integration
 
@@ -250,9 +266,9 @@ router.get(
 
 Do not use `BaseController` for User-related controllers (`UserController`, `AuthController`, `OAuthController`). User authentication and authorization have unique security requirements that require custom implementations.
 
-See: **How to implement a User feature**
+See: Link**How to implement a User feature**
 
-### Example: Manga Controller
+**Example: Manga Controller**
 
 ```ts
 export class MangaController extends BaseController<
