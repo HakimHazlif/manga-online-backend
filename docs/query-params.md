@@ -209,13 +209,13 @@ export abstract class BaseController<
     const filters: TFilterParams = res.locals.filterQueries
 
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     // Pass filters variable into service.findAll
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sortation
+      sorting
     )
 
     // Respone
@@ -250,14 +250,14 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FindChapterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortingParams = res.locals.sortation
+    const sorting: SortingParams = res.locals.sorting
 
     filters.mangaId = res.locals.mangaId
 
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sortation
+      sorting
     )
 
     new OkResponseWithMetadata(
@@ -294,14 +294,14 @@ export abstract class BaseService<
   async findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortingParams
+    sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
     const query = FindOptionsBuilder.create()
       .where(new QueriesFilter().giveWhere(filters || {}))
       .orderBy(
-        sortation
+        sorting
           ? {
-              [sortation.sortBy]: sortation.sortOrder
+              [sorting.sortBy]: sorting.sortOrder
             }
           : {}
       )
@@ -319,7 +319,7 @@ export abstract class BaseService<
 
 - Keep in mind that filters are used only for finding a group of rows (find many rows). Therefore, it's wise to use them only in methods that support finding multiple rows.
 
-Here, where the `QueriesFilter` class comes to play the main role. It's responsible to convert the plain object that contians values such as `[ne]value`, `[in]val1,val2`, and `[like]value` into readable object with `WhereCondition` type, or into a raw SQL clauses.
+Here, where the `QueriesFilter` class comes to play the main role. It's responsible to convert the plain object that contians values such as `[ne]value`, `[in]val1,val2`, and `[like]value` into readable object with `WhereCondition` interface, or into a raw SQL clauses.
 In abstraction of this class, it uses `Op`, an another object responisble to return `OperatorValue`s as a prelude to translate it to Specific-ORM operator.
 
 ##### The `QueriesFilter` Class
@@ -332,7 +332,7 @@ The QueriesFilter class plays the main role here. It's responsible for convertin
 
 - [like]value → Like pattern
 
-into a readable object with `WhereCondition` type, or into raw SQL clauses.
+into a readable object with `WhereCondition` interface, or into raw SQL clauses.
 
 In the abstraction of this class, it uses `Op`, another object responsible for returning `OperatorValues` as a preliminary step before translating them to ORM-specific operators.
 
@@ -340,7 +340,7 @@ In the abstraction of this class, it uses `Op`, another object responsible for r
 
 The `QueriesFilter` class provides methods to transform filter objects:
 
-###### Converting to WhereCondition Object
+###### Converting to WhereCondition signature
 
 ```ts
 const queryFilter = new QueriesFilter()
@@ -376,3 +376,141 @@ const filteredObj = queryFilter.giveWhere({
 //   parameters: ['19', '25', 'Node.js', ['19', '20', '21']]
 // }
 ```
+
+## Pagination & Sorting
+
+There are two DTOs for Pagination and Sorting:
+
+```ts
+import { IsInt, IsOptional, Min } from 'class-validator'
+import { Type } from 'class-transformer'
+
+export class PaginationParams {
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  limit: number = 20
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  offset: number = 0
+}
+```
+
+```ts
+import { IsEnum, IsIn, IsOptional } from 'class-validator'
+
+export class SortingParams {
+  @IsOptional()
+  sortBy: string = 'createdAt'
+
+  @IsOptional()
+  @IsEnum(['ASC', 'DESC'])
+  sortOrder: 'ASC' | 'DESC' = 'DESC'
+}
+```
+
+### Using the `applyPaginationAndSorting` Middleware
+
+Apply the middleware in your routes to automatically parse pagination and sorting parameters from the request query:
+
+```ts
+router.get(
+  '/',
+  validateFilterDto(FindMangaParams),
+  applyPaginationAndSorting,
+  mangaController.findAll
+)
+```
+
+### Accessing Pagination and Sorting in Controllers
+
+The middleware stores the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods:
+
+```ts
+export class MangaController extends BaseController<
+  IManga,
+  MangaService,
+  FindMangaParams
+> {
+  constructor(mangaService: MangaService) {
+    super(mangaService)
+  }
+
+  findAll = catchAsync(async (req, res, next) => {
+    const filters: FindMangaParams = res.locals.filterQueries
+
+    // Access pagination and sorting from res.locals
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams = res.locals.sorting
+
+    // Pass pagination and sorting to business logic
+    const [results, total] = await this.service.findAll(
+      filters,
+      pagination,
+      sorting,
+      search
+    )
+
+    // Response
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+}
+```
+
+### Using Pagination and Sorting in Business Logic
+
+The service layer receives the pagination and sorting parameters and applies them to the database query:
+
+```ts
+export abstract class BaseService<
+  TEntity extends ObjectLiteral,
+  TFilterParams extends BaseFilterParams = BaseFilterParams
+> implements AllService<TEntity>
+{
+  protected selectedUserProperties = {
+    id: true,
+    username: true,
+    avatar: true,
+    providerId: true
+  }
+
+  constructor(
+    protected readonly repository: IBaseRepository<TEntity>,
+    public table: string
+  ) {}
+
+  async findAll(
+    filters?: TFilterParams,
+    pagination?: PaginationParams,
+    sorting?: SortingParams
+  ): Promise<[TEntity[], number]> {
+    const query = FindOptionsBuilder.create()
+      .where(new QueriesFilter().giveWhere(filters || {}))
+      .orderBy(
+        sorting
+          ? {
+              [sorting.sortBy]: sorting.sortOrder
+            }
+          : {}
+      )
+      .skip(pagination?.offset ?? 0)
+      .take(pagination?.limit ?? 20)
+
+    return this.repository.findAndCount(query.build())
+  }
+}
+```
+
+#### The `FindOptionsBuilder`
+
+The `FindOptionsBuilder` provides a fluent API for constructing database queries. For detailed documentation on its usage and capabilities, see: **Using `FindOptionsBuilder`**
