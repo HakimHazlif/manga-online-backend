@@ -11,9 +11,9 @@
   - [`RelationConfig`](#relationconfig)
   - [`OrderConfig`](#orderconfig)
   - [Pagination](#pagination)
-  - [All Properties](#all-properties)
+  - [All Properties Combined](#all-properties-combined)
 - [Using `FindOptionsBuilder`](#using-findoptionsbuilder)
-  - [Create Instance](#create-findoptionsbuilder-instance)
+  - [Create an Instance](#create-an-instance)
   - [Build Method](#build-the-findoptions)
   - [Where Methods](#where-method)
     - [Basic WHERE](#where-method)
@@ -259,7 +259,7 @@ const findOptions: FindOptions = {
 
 The best practice is to use `FindOptionsBuilder` in business logic within the service layer for better readability and maintainability.
 
-### Create `FindOptionsBuilder` instance
+### Create an Instance
 
 ```ts
 const findBuilder = FindOptionsBuilder.create()
