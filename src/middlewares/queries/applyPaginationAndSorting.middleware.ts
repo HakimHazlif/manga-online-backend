@@ -3,7 +3,7 @@ import { SortationParams } from '../../common/sortation.params'
 import catchAsync from '../../utils/catchAsync'
 import { getOffsetByPageParam } from '../../utils/helperFuns'
 
-export const setPaginationAndSortation = catchAsync(async (req, res, next) => {
+export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
   const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
   const limit = !isNaN(Number(req.query?.limit)) ? Number(req.query?.limit) : 20
   const offset = getOffsetByPageParam(page, limit) ?? 0

@@ -8,7 +8,7 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'
 import { favoriteController } from '../favorite/favorite.module'
-import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -23,7 +23,7 @@ router
   .route('/')
   .get(
     validateFilterDto(FindChapterParams),
-    setPaginationAndSortation,
+    applyPaginationAndSorting,
     chapterController.findAll
   )
   .post(
@@ -37,14 +37,14 @@ router.get(
   '/bookmarks',
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   favoriteController.findOwnFavorites
 )
 

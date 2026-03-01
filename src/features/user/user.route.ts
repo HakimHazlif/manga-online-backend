@@ -2,7 +2,7 @@ import express from 'express'
 import { avatarUploader } from '../../config/instances'
 import { UpdateProfileDto } from './dto/update-profile.dto'
 import { permissionController } from '../permission/permission.module'
-import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { setUserFilter } from '../../middlewares/queries/setUserFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -31,7 +31,7 @@ router.use(
 router.get(
   '/',
   setUserFilter,
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   userController.findAllUser
 )
 

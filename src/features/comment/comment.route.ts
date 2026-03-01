@@ -6,7 +6,7 @@ import { CreateCommentDto, CreateImagesDto } from './dto/create-comment.dto'
 import { UpdateCommentDto } from './dto/update-comment.dto'
 import { DeleteCommentImagesDto } from './dto/delete-comment-images.dto'
 import { restrictToUser } from '../../middlewares/protect/restrictToUser.middleware'
-import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -27,7 +27,7 @@ router
   .get(
     // read comments of a manga, chapter, and post
     validRequiredParams(),
-    setPaginationAndSortation,
+    applyPaginationAndSorting,
     authController.getCurrentUser,
     commentController.getCommentsByEntityId
   )
@@ -49,7 +49,7 @@ router.route('/admin').get(
   validRequiredParams(),
   permissionController.restrictTo('view_all_comments'),
   restrictToUser,
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   commentController.getCommentsByEntityId
 )
 
@@ -131,7 +131,7 @@ router.get(
     { param: 'id', isNumric: true },
     { param: 'commentId', isNumric: true }
   ]),
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   authController.getCurrentUser,
   commentController.getCommentsByEntityId
 )
@@ -146,7 +146,7 @@ router.get(
   ]),
   permissionController.restrictTo('view_all_comments'),
   restrictToUser,
-  setPaginationAndSortation,
+  applyPaginationAndSorting,
   commentController.getCommentsByEntityId
 )
 

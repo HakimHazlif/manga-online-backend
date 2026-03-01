@@ -3,7 +3,7 @@ import { categoryController } from './category.module'
 import { CreateCategoryDto } from './dto/create-category.dto'
 import { permissionController } from '../permission/permission.module'
 import { UpdateCategoryDto } from './dto/update-category.dto'
-import { setPaginationAndSortation } from '../../middlewares/queries/setPaginationAndSortation.middleware'
+import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -16,7 +16,7 @@ router
   .route('/')
   .get(
     validateFilterDto(FindCategoryParams),
-    setPaginationAndSortation,
+    applyPaginationAndSorting,
     categoryController.findAll
   )
   .post(
