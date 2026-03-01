@@ -7,7 +7,6 @@
 - [Core Abstraction: BaseController](#core-abstraction-basecontroller)
   - [Generic Parameters Explained](#generic-parameters-explained)
   - [Response Classes](#response-classes)
-    - [Success Responses](#success-responses)
   - [Error Responses](#error-responses)
   - [Middleware Integration](#middleware-integration)
     - [Filter and Pagination Middleware](#filter-and-pagination-middleware)
@@ -180,46 +179,8 @@ export abstract class BaseController<
 
 ### Response Classes
 
-The controller uses standardized response classes for consistent API output:
-
-#### Success Responses
-
-```ts
-// Single entity response
-new OkResponse(res, item).send()
-// Status: 200 OK
-// Output:
-// {
-//   "status": "success",
-//   "data": {...}
-//   "message"?: "...",
-// }
-
-// Paginated response with metadata
-new OkResponseWithMetadata(res, items, offset, limit, total).send()
-// Status: 200 OK
-// Output:
-// {
-//   "status": "success",
-//   "data": {...},
-//   "metadata": {
-//     "page": 1,
-//     "resultsNumber": 20,
-//     "pages": 4,
-//     "total": 70
-//   }
-// }
-
-// Created resource response
-new CreatedResponse(res, item).send()
-// Status: 201 Created
-// {
-//   "status": "success",
-//   "data": { ... }
-// }
-```
-
-For detailed documentation, see:- Link**Response Classes**
+The controller uses standardized response classes such as `OkResponse`, `OkResponseWithMetadata`, and `CreatedResponse` for consistent API output.
+For detailed documentation, see:- Link**Response Handling**
 
 ### Error Responses
 
