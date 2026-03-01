@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { BaseFilterParams } from '../../common/filter.params'
 import { WhereCondition } from './FindOptions'
 
@@ -10,7 +10,7 @@ export interface IReadService<
   findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams
+    sortation?: SortingParams
   ): Promise<[TEntity[], number]>
 
   findOneById(id: number, joinedTable?: string): Promise<TEntity>

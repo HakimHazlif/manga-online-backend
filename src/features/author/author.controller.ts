@@ -1,7 +1,7 @@
 import catchAsync from '../../utils/catchAsync'
 import { AuthorService } from './author.service'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { FindAuthorParams } from './dto/find-author.params'
 import { IAuthor } from './author.interface'
 import { BaseController } from '../../core/controllers/base.controller'
@@ -20,7 +20,7 @@ export class AuthorController extends BaseController<
   findOwnManga = catchAsync(async (req, res, next) => {
     const { authorId, type } = req.params
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     const [manga, total] = await this.service.findMangaByAuthorAndType(
       Number(authorId),

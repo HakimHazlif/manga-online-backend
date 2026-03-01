@@ -1,6 +1,6 @@
 import { Manga } from '../../adapters/typeorm/entities/manga.entity'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { convertKeysToCamelCase, toSnakeCase } from '../../utils/helperFuns'
 import { FindAuthorParams } from './dto/find-author.params'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
@@ -22,7 +22,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
     authorId: number,
     type: string,
     pagination: PaginationParams,
-    sortation: SortationParams
+    sortation: SortingParams
   ): Promise<[Manga[], number]> {
     sortation.sortBy = toSnakeCase(sortation.sortBy)
 

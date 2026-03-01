@@ -37,7 +37,7 @@ export abstract class BaseController<
     // Extract metadata from res.locals (set by middleware)
     const filters: TFilterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     // TODO: Consider implementing Redis caching here
     // This would require discussion with project owner
@@ -226,7 +226,7 @@ For detailed documentation, see: **Error Handling**
 router.get(
   '/',
   setFilter, // Parses ?filter[op]=value to filter object
-  setPaginationAndSortation, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
+  setPaginationAndSorting, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
   mangaController.findAll
 )
 ```
@@ -278,7 +278,7 @@ When defining routes, you have three options for using controller methods:
 router.get(
   '/',
   setFilter,
-  setPaginationAndSortation,
+  setPaginationAndSorting,
   mangaController.findAll // ← Direct use of parent method
 )
 ```

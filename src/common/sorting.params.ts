@@ -1,6 +1,6 @@
 import { IsEnum, IsIn, IsOptional } from 'class-validator'
 
-export class SortationParams {
+export class SortingParams {
   @IsOptional()
   sortBy: string = 'createdAt'
 

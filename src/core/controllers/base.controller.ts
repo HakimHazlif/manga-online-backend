@@ -1,7 +1,7 @@
 import { AllService } from '../ports/allService'
 import { BaseFilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
@@ -18,7 +18,7 @@ export abstract class BaseController<
   findAll = catchAsync(async (req, res, next) => {
     const filters: TFilterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     // TODO: Consider implementing Redis caching here
     // This would require discussion with project owner

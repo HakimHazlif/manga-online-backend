@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { FindChapterParams } from './dto/find-chapter.params'
 import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
@@ -21,7 +21,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   async findAll(
     filters?: FindChapterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams,
+    sortation?: SortingParams,
     search?: string
   ): Promise<[Chapter[], number]> {
     const filterObj = filters || {}

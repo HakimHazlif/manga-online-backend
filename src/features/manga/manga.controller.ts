@@ -2,7 +2,7 @@ import { MangaService } from './manga.service'
 import catchAsync from '../../utils/catchAsync'
 import { FindMangaParams } from './dto/find-manga.params'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { IManga } from './manga.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
@@ -20,7 +20,7 @@ export class MangaController extends BaseController<
   findAll = catchAsync(async (req, res, next) => {
     const filters: FindMangaParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
     const search: string = req.query.search as string
 
     // I may use redis here to cache the data, but I must discuss with owner first

@@ -1,7 +1,7 @@
 import { AllService } from '../ports/allService'
 import { BaseFilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
@@ -29,7 +29,7 @@ export abstract class BaseService<
   async findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams
+    sortation?: SortingParams
   ): Promise<[TEntity[], number]> {
     const query = FindOptionsBuilder.create()
       .where(new QueriesFilter().giveWhere(filters || {}))

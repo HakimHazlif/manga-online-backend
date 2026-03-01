@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import catchAsync from '../../utils/catchAsync'
 import { getOffsetByPageParam } from '../../utils/helperFuns'
 
@@ -11,7 +11,7 @@ export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
     offset,
     limit: req.query.limit ? Number(req.query.limit) : 20
   }
-  const sortation: SortationParams = {
+  const sortation: SortingParams = {
     sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
     sortOrder:
       req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'

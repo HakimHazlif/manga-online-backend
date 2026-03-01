@@ -1,6 +1,6 @@
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { Op } from '../../core/constants/Operators'
 import { FavoriteService } from './favorite.service'
 import { IFavorite } from './favorite.interface'
@@ -19,7 +19,7 @@ export class FavoriteController extends UserInteractionController<
 
   findOwnFavorites = catchAsync(async (req, res, next) => {
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     const currentPath = req.baseUrl.split('/')[3]
     let bookmarkWere: {

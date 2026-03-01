@@ -1,9 +1,8 @@
 import { ChapterService } from './chapter.service'
 import { FindChapterParams } from './dto/find-chapter.params'
 import catchAsync from '../../utils/catchAsync'
-import { MangaService } from '../manga/manga.service'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { IChapter } from './chapter.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponse } from '../../utils/response/OkResponse'
@@ -21,7 +20,7 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FindChapterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     filters.mangaId = res.locals.mangaId
 

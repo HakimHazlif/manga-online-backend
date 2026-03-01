@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IComictype } from './comictype.interface'
@@ -19,7 +19,7 @@ export class ComictypeService extends BaseService<IComictype> {
   async findComictypeAndManga(
     id: number,
     pagination: PaginationParams,
-    sortation: SortationParams
+    sortation: SortingParams
   ): Promise<[IComictype, number]> {
     const comictype = await this.repository.findOneBy({ id })
 

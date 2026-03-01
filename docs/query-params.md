@@ -209,7 +209,7 @@ export abstract class BaseController<
     const filters: TFilterParams = res.locals.filterQueries
 
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     // Pass filters variable into service.findAll
     const [results, total] = await this.service.findAll(
@@ -250,7 +250,7 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FindChapterParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     filters.mangaId = res.locals.mangaId
 
@@ -294,7 +294,7 @@ export abstract class BaseService<
   async findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams
+    sortation?: SortingParams
   ): Promise<[TEntity[], number]> {
     const query = FindOptionsBuilder.create()
       .where(new QueriesFilter().giveWhere(filters || {}))

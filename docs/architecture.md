@@ -101,7 +101,7 @@ const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationAndSortation, mangaController.findAll)
+  .get(setFilter, setPaginationAndSorting, mangaController.findAll)
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_manga'),

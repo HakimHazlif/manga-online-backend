@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { FindMangaParams } from './dto/find-manga.params'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
@@ -71,7 +71,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   private async getFilteredSortedAndPaginatedManga(
     filters?: FindMangaParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams,
+    sortation?: SortingParams,
     search?: string
   ): Promise<IManga[]> {
     const query = FindOptionsBuilder.create().relations({
@@ -126,7 +126,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   async findAll(
     filters?: FindMangaParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams,
+    sortation?: SortingParams,
     search?: string
   ): Promise<[IManga[], number]> {
     // First, get the count (more efficient without all the joins)

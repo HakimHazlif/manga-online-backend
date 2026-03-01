@@ -1,7 +1,7 @@
 import { ComictypeService } from './comictype.service'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { toSnakeCase } from '../../utils/helperFuns'
 import { IComictype } from './comictype.interface'
 import { BaseController } from '../../core/controllers/base.controller'
@@ -17,7 +17,7 @@ export class ComictypeController extends BaseController<
   findComictypeAndManga = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     const [comictype, total] = await this.service.findComictypeAndManga(
       Number(id),

@@ -32,7 +32,7 @@ export interface IReadService<
   findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams
+    sortation?: SortingParams
   ): Promise<[TEntity[], number]>
 
   /**
@@ -161,7 +161,7 @@ The service layer relies on several utility types to standardize operations:
 | ------------------ | ------------------------------------------------ |
 | `TFilterParams`    | Defines available filters for findAll operations |
 | `PaginationParams` | Controls page number, page size, and offset      |
-| `SortationParams`  | Defines sorting field and direction              |
+| `SortingParams`  | Defines sorting field and direction              |
 | `WhereCondition`   | Represents custom query conditions               |
 
 For detailed documentation, see:
@@ -201,7 +201,7 @@ export abstract class BaseService<
   async findAll(
     filters?: TFilterParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams
+    sortation?: SortingParams
   ): Promise<[TEntity[], number]> {
     // Implementation
   }

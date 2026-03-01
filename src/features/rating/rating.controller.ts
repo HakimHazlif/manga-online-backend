@@ -1,5 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { RatingBodyDto } from './dto/rating-body.dto'
 import { RatingService } from './rating.service'
 import { IRating } from './rating.interface'
@@ -63,7 +63,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
   findOwnRatings = catchAsync(async (req, res, next) => {
     const filters: RatingBodyDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     let bookmarkWere: {
       userId: number

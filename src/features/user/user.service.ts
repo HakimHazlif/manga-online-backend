@@ -4,7 +4,7 @@ import { UserResponseDto } from './dto/user-response.dto'
 import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindUserParams } from './dto/find-user.params'
 import {
@@ -50,7 +50,7 @@ export class UserService {
   async findAll(
     userFilters?: FindUserParams,
     pagination?: PaginationParams,
-    sortation?: SortationParams,
+    sortation?: SortingParams,
     searcherId?: number
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {

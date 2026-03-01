@@ -3,7 +3,7 @@ import { UserService } from './user.service'
 import catchAsync from '../../utils/catchAsync'
 import { FindUserParams } from './dto/find-user.params'
 import { PaginationParams } from '../../common/pagination.params'
-import { SortationParams } from '../../common/sortation.params'
+import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
 
 import path from 'path'
@@ -18,7 +18,7 @@ export class UserController {
     const userId = req.user?.id
     const filters: FindUserParams = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sortation: SortationParams = res.locals.sortation
+    const sortation: SortingParams = res.locals.sortation
 
     const [results, total] = await this.userService.findAll(
       filters,
