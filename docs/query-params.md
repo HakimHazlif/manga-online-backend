@@ -1,5 +1,31 @@
 # Query Parameters
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Filter](#filter)
+  - [Supported Operators](#supported-operators)
+  - [Request Processing Pipeline](#request-processing-pipeline)
+  - [Validation Example](#validation-example)
+  - [Creating Filter DTOs](#creating-filter-dtos)
+    - [Base FindParams Class](#base-findparams-class)
+    - [Creating Feature-Specific DTOs](#creating-feature-specific-dtos)
+    - [DTO Creation Guidelines](#dto-creation-guidelines)
+  - [Using Filters in Business Logic](#using-filters-in-business-logic)
+    - [1. Apply Middleware](#1-apply-middleware)
+    - [2. Access Validated Filters](#2-access-validated-filters)
+    - [3. Service Layer Implementation](#3-service-layer-implementation)
+      - [The `QueriesFilter` Class](#the-queriesfilter-class)
+      - [Using QueriesFilter Methods](#using-queriesfilter-methods)
+        - [Converting to WhereCondition signature](#converting-to-wherecondition-signature)
+        - [Generating Raw SQL](#generating-raw-sql)
+- [Pagination & Sorting](#pagination--sorting)
+  - [Pagination and Sorting DTOs](#pagination-and-sorting-dtos)
+  - [Using the `applyPaginationAndSorting` Middleware](#using-the-applypaginationandsorting-middleware)
+  - [Accessing Pagination and Sorting in Controllers](#accessing-pagination-and-sorting-in-controllers)
+  - [Using Pagination and Sorting in Business Logic](#using-pagination-and-sorting-in-business-logic)
+    - [The `FindOptionsBuilder`](#the-findoptionsbuilder)
+
 ## Overview
 
 This document describes the query parameter filtering system implemented across API endpoints. The system provides a flexible way to filter data using various operators while maintaining type safety through DTO validation.
@@ -379,7 +405,16 @@ const filteredObj = queryFilter.giveWhere({
 
 ## Pagination & Sorting
 
-There are two DTOs for Pagination and Sorting:
+Pagination and sorting are essential features for any API that returns collections of data. They help:
+
+- **Improve performance** by limiting the amount of data transferred
+- **Enhance user experience** by allowing clients to navigate through large datasets
+- **Reduce server load** by preventing expensive full-table scans
+- **Provide consistent ordering** of results across requests
+
+### Pagination and Sorting DTOs
+
+Two Data Transfer Objects (DTOs) define the structure for pagination and sorting parameters:
 
 ```ts
 import { IsInt, IsOptional, Min } from 'class-validator'
@@ -513,4 +548,4 @@ export abstract class BaseService<
 
 #### The `FindOptionsBuilder`
 
-The `FindOptionsBuilder` provides a fluent API for constructing database queries. For detailed documentation on its usage and capabilities, see: **Using `FindOptionsBuilder`**
+The `FindOptionsBuilder` provides a fluent API for constructing database queries. For detailed documentation on its usage and capabilities, see: Link**Using `FindOptionsBuilder`**
