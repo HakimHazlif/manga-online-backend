@@ -1,19 +1,17 @@
-import { Expose, Type } from 'class-transformer'
-import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator'
+import { Expose } from 'class-transformer'
+import { IsEnum, IsOptional, IsString } from 'class-validator'
 import { BookmarkStatus } from '../enums/BookmarkStatus'
 import { FindParams } from '../../../common/filter.params'
 
 export class FindBookmarkParams extends FindParams {
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   mangaId?: number | null
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   chapterId?: number | null
 
   @Expose()

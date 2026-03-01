@@ -5,15 +5,11 @@ import { FindParams } from '../../../common/filter.params'
 export class FindRatingParams extends FindParams {
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  @Max(5)
-  @Min(0.5)
+  @IsString()
   score: number
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   mangaId: number | null
 }

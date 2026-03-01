@@ -1,42 +1,33 @@
-import {
-  IsBoolean,
-  IsDateString,
-  IsEmail,
-  IsEnum,
-  IsIn,
-  IsInt,
-  IsOptional,
-  IsPositive,
-  IsString
-} from 'class-validator'
+import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator'
 import { Theme } from '../enums/Theme.enum'
 import { UserStatus } from '../enums/UserStatus.enum'
-import { Expose, Type } from 'class-transformer'
+import { Expose } from 'class-transformer'
 import { FindParams } from '../../../common/filter.params'
 
 export class FindUserParams extends FindParams {
+  @Expose()
   @IsOptional()
   @IsString()
   username?: string
 
+  @Expose()
   @IsOptional()
   @IsEmail()
   email?: string
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @IsPositive()
+  @IsString()
   roleId?: number
 
+  @Expose()
   @IsOptional()
   @IsEnum(Theme)
   theme?: Theme
 
+  @Expose()
   @IsOptional()
-  @Type(() => Boolean)
-  @IsBoolean()
+  @IsString()
   notify?: boolean
 
   @Expose()

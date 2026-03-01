@@ -41,14 +41,12 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Boolean)
-  @IsBoolean()
+  @IsString()
   cover?: boolean | null
 
   @Expose()
   @IsOptional()
-  @Type(() => Boolean)
-  @IsBoolean()
+  @IsString()
   hot?: boolean | null
 
   @Expose()
@@ -58,8 +56,7 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   releaseDate?: string
 
   @Expose()

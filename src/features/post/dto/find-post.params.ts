@@ -5,8 +5,7 @@ import { Expose, Type } from 'class-transformer'
 export class FindPostParams extends FindParams {
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   userId?: number
 
   @Expose()
@@ -26,8 +25,7 @@ export class FindPostParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   mangaId: number
 
   @Expose()

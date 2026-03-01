@@ -25,19 +25,16 @@ export class FindChapterParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   views?: number
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   mangaId?: number
 
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
+  @IsString()
   userId?: number
 }
