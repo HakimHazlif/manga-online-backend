@@ -6,7 +6,6 @@ import { IComictype } from './comictype.interface'
 import { IManga } from '../manga/manga.interface'
 import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
-import { toSnakeCase } from '../../utils/helperFuns'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(

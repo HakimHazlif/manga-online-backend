@@ -9,6 +9,8 @@ import {
 export class FindOptionsBuilder {
   private options: FindOptions = {}
 
+  private constructor() {}
+
   where(conditions: WhereCondition | WhereCondition[]): this {
     this.options.where = conditions
     return this
