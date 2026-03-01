@@ -357,7 +357,6 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
 | Constructor        | Inject repository and call super()                     |
 | Method Override    | Override base methods when custom logic needed         |
 | Custom Methods     | Add feature-specific business logic                    |
-| Query Building     | Use the repository's QueryBuilder for complex queries  |
 | FindOptionsBuilder | Use `FindOptionsBuilder` for find options              |
 | User Fields        | Apply `applyUserFieldSelection` when joining user data |
 

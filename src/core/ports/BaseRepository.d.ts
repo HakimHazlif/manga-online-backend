@@ -4,7 +4,6 @@ import {
   SelectConfig,
   WhereCondition
 } from './FindOptions'
-import { QueryBuilder } from './QueryBuilder'
 
 export type AffectedRowsResult = {
   affected: number

@@ -6,7 +6,7 @@ The repository layer serves as an abstraction between the business logic and the
 
 ## Core Abstractions
 
-### 1. Base Repository Interface
+### Base Repository Interface
 
 This interface defines the standard CRUD operations that any repository implementation must provide:
 
@@ -17,7 +17,6 @@ import {
   SelectConfig,
   WhereCondition
 } from './FindOptions'
-import { QueryBuilder } from './QueryBuilder'
 
 export type AffectedRowsResult = {
   affected: number
@@ -67,99 +66,14 @@ export interface IBaseRepository<TEntity> {
 }
 ```
 
-### 2. Query Builder Interface
-
-This interface abstracts the construction of complex database queries:
-
-```ts
-import { ObjectLiteral } from './Objectliteral'
-
-export interface QueryBuilder<TEntity> {
-  select(
-    selection: string | string[],
-    selectionAliasName?: string
-  ): QueryBuilder<TEntity>
-
-  addSelect(
-    selection: string,
-    selectionAliasName?: string
-  ): QueryBuilder<TEntity>
-
-  addSelect(selection: string[]): QueryBuilder<TEntity>
-
-  where(
-    where:
-      | string
-      | ObjectLiteral
-      | ObjectLiteral[]
-      | ((qb: QueryBuilder<TEntity>) => string),
-    parameters?: ObjectLiteral
-  ): QueryBuilder<TEntity>
-
-  whereInIds(ids: any[] | any): QueryBuilder<TEntity>
-
-  andWhere(
-    where:
-      | string
-      | ObjectLiteral
-      | ObjectLiteral[]
-      | ((qb: QueryBuilder<TEntity>) => string),
-    parameters?: ObjectLiteral
-  ): QueryBuilder<TEntity>
-
-  innerJoin(
-    property: string,
-    alias: string,
-    condition?: string,
-    parameters?: ObjectLiteral
-  ): QueryBuilder<TEntity>
-
-  leftJoin(
-    property: string,
-    alias: string,
-    condition?: string,
-    parameters?: ObjectLiteral
-  ): QueryBuilder<TEntity>
-
-  leftJoinAndSelect(
-    property: string,
-    alias: string,
-    condition?: string,
-    parameters?: ObjectLiteral
-  ): QueryBuilder<TEntity>
-
-  groupBy(groupBy: string): QueryBuilder<TEntity>
-
-  orderBy(sort: string, order?: 'ASC' | 'DESC'): QueryBuilder<TEntity>
-
-  skip(skip?: number): QueryBuilder<TEntity>
-
-  limit(limit?: number): QueryBuilder<TEntity>
-
-  take(take?: number): QueryBuilder<TEntity>
-
-  getManyAndCount(): Promise<[TEntity[], number]>
-
-  getOne(): Promise<TEntity | null>
-
-  getMany(): Promise<TEntity[]>
-
-  getRawOne(): Promise<any>
-
-  getRawMany(): Promise<any[]>
-
-  getCount(): Promise<number>
-}
-```
-
 ## Creating ORM Adapters
 
 To integrate a specific ORM (like TypeORM), we need to implement these abstractions as adapters.
 
-### 1. Implementing IBaseRepository for TypeORM
+### Implementing IBaseRepository for TypeORM
 
 ```ts
-export class RepositoryAdapter<TEntity extends ObjectLiteral>
+export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity>
 {
   private typeormRepo: Repository<TEntity>
@@ -181,34 +95,4 @@ export class RepositoryAdapter<TEntity extends ObjectLiteral>
 
   // IBaseRepository implementation
 }
-```
-
-### 2. Implementing QueryBuilder for TypeORM
-
-```ts
-export class TypeOrmQueryBuilder<TEntity extends ObjectLiteral>
-  implements QueryBuilder<TEntity>
-{
-  constructor(private queryBuilder: SelectQueryBuilder<TEntity>) {}
-
-  // QueryBuilder implementation
-}
-```
-
-## How It Works Together
-
-```mermaid
-graph TD
-    A[Service<br/>Business Logic] -->|depends on| B[IBaseRepository<br/>Interface]
-    B -.->|implemented by| C[TypeORMRepositoryAdapter]
-
-    B -->|creates| D[QueryBuilder<br/>Interface]
-    D -.->|implemented by| E[TypeOrmQueryBuilder]
-
-    C -->|uses| F[(Database)]
-
-    class A core
-    class B,D interface
-    class C,E adapter
-    class F db
 ```
