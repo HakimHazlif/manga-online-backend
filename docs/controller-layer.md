@@ -171,6 +171,7 @@ The controller uses standardized response classes for consistent API output:
 ```ts
 // Single entity response
 new OkResponse(res, item).send()
+// Status: 200 OK
 // Output:
 // {
 //   "status": "success",
@@ -180,6 +181,7 @@ new OkResponse(res, item).send()
 
 // Paginated response with metadata
 new OkResponseWithMetadata(res, items, offset, limit, total).send()
+// Status: 200 OK
 // Output:
 // {
 //   "status": "success",
@@ -225,13 +227,13 @@ For detailed documentation, see: **Error Handling**
 // In your routes file
 router.get(
   '/',
-  setFilter, // Parses ?filter[op]=value to filter object
+  validateFilterDto(FindMangaParams), // Parses and validates ?filter=[op]value
   setPaginationAndSorting, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
   mangaController.findAll
 )
 ```
 
-For detailed documentation, see: **Filter and Pagination**
+For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
 #### Relation Inclusion Middleware
 
