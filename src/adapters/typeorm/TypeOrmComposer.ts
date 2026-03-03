@@ -2,7 +2,7 @@ import { EntityTarget } from 'typeorm'
 import { BaseController } from '../../core/controllers/base.controller'
 import { IUserComposer, UserComposer } from '../../core/factory/userComposer'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { LayerComposer } from '../../core/ports/LayerComposer'
+import { LayerComposer, TBaseRepository } from '../../core/ports/LayerComposer'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { RepoRegistry } from '../../core/ports/RepoRegistry'
 import { BaseService } from '../../core/services/base.service'
@@ -10,8 +10,6 @@ import { Password } from '../../features/user/auth/utils/Password'
 import { Token } from '../../features/user/auth/utils/Token'
 import { User } from './entities/users.entity'
 import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
-
-type TBaseRepository = RepoRegistry[keyof RepoRegistry]
 
 export class TypeOrmComposer implements LayerComposer {
   private readonly repoRegistry = new Map<string, TBaseRepository>()
