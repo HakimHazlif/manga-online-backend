@@ -8,6 +8,7 @@ import { EnvironmentNames } from '../../core/ports/environmentNames'
 // import { TransactionManager } from '../../core/ports/transactionManger'
 
 export class TypeOrmModule implements OrmModule<DataSource> {
+  private static instance: TypeOrmModule
   private readonly dataSourceManager: TypeOrmDataSourceManager
 
   private constructor() {
@@ -29,7 +30,9 @@ export class TypeOrmModule implements OrmModule<DataSource> {
       dataSourceManager.initialize(config)
     }
 
-    return new TypeOrmModule()
+    if (!this.instance) this.instance = new TypeOrmModule()
+
+    return this.instance
   }
 
   public getDataSource(): DataSource {
@@ -38,12 +41,6 @@ export class TypeOrmModule implements OrmModule<DataSource> {
 
   public async sqlQuery(query: string, parameters?: any[]): Promise<any> {
     return await this.getDataSource().query(query, parameters)
-  }
-
-  public createRepository<T extends ObjectLiteral>(
-    entity: EntityTarget<T>
-  ): TypeOrmRepositoryAdapter<T> {
-    return new TypeOrmRepositoryAdapter(entity)
   }
 
   public async close(): Promise<void> {
