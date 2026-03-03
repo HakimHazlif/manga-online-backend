@@ -14,7 +14,7 @@ import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 type TBaseRepository = RepoRegistry[keyof RepoRegistry]
 
 export class TypeOrmComposer implements LayerComposer {
-  private readonly repoRegistryMap = new Map<string, TBaseRepository>()
+  private readonly repoRegistry = new Map<string, TBaseRepository>()
   // private readonly repoRegistry: RepoRegistry
 
   public createRepoRegistry<T extends ObjectLiteral>(
@@ -24,7 +24,7 @@ export class TypeOrmComposer implements LayerComposer {
       const entityName =
         typeof entity === 'function' ? entity.name : String(entity)
 
-      this.repoRegistryMap.set(entityName, new TypeOrmRepositoryAdapter(entity))
+      this.repoRegistry.set(entityName, new TypeOrmRepositoryAdapter(entity))
     })
   }
 
@@ -48,7 +48,7 @@ export class TypeOrmComposer implements LayerComposer {
     service: S
     controller: C
   } => {
-    const repository = this.repoRegistryMap.get(entityName)
+    const repository = this.repoRegistry.get(entityName)
 
     if (!repository)
       throw new Error(
@@ -73,7 +73,7 @@ export class TypeOrmComposer implements LayerComposer {
       injectIntoService?: any[]
     } = {}
   ): S => {
-    const repository = this.repoRegistryMap.get(entityName)
+    const repository = this.repoRegistry.get(entityName)
 
     if (!repository)
       throw new Error(
@@ -86,7 +86,7 @@ export class TypeOrmComposer implements LayerComposer {
   }
 
   createUserComposer(password: Password, token: Token): IUserComposer {
-    const repository = this.repoRegistryMap.get('User')
+    const repository = this.repoRegistry.get('User')
 
     if (!repository)
       throw new Error(
