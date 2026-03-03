@@ -8,9 +8,6 @@ export interface OrmModule<DataSourceEquivalent = any> {
 
   sqlQuery(query: string, parameters?: any[]): Promise<any>
 
-  getTransactionManager(): TransactionManager
-
-  getRepoRegistry(): RepoRegistry
-
   close(): Promise<void>
+  // getTransactionManager(): TransactionManager
 }
