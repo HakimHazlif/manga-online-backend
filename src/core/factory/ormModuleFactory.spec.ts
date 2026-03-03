@@ -1,11 +1,33 @@
+import { Author } from '../../adapters/typeorm/entities/author.entity'
+import { Bookmark } from '../../adapters/typeorm/entities/bookmark.entity'
+import { Category } from '../../adapters/typeorm/entities/category.entity'
+import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
+import { Comictype } from '../../adapters/typeorm/entities/comictype.entity'
+import { Comment } from '../../adapters/typeorm/entities/comment.entity'
+import { CommentImage } from '../../adapters/typeorm/entities/commentImage.entity'
+import { Favorite } from '../../adapters/typeorm/entities/favorite.entity'
+import { Manga } from '../../adapters/typeorm/entities/manga.entity'
+import { Page } from '../../adapters/typeorm/entities/page.entity'
+import { PermissionRole } from '../../adapters/typeorm/entities/permissionRole.entity'
+import { Permission } from '../../adapters/typeorm/entities/permissions.entity'
+import { Post } from '../../adapters/typeorm/entities/post.entity'
+import { Rating } from '../../adapters/typeorm/entities/rating.entity'
+import { Reaction } from '../../adapters/typeorm/entities/reaction.entity'
+import { Role } from '../../adapters/typeorm/entities/role.entity'
+import { User } from '../../adapters/typeorm/entities/users.entity'
 import { TypeOrmComposer } from '../../adapters/typeorm/typeOrmComposer'
 import { TypeOrmModule } from '../../adapters/typeorm/typeOrmModule.class'
 import { mockOrmModule } from '../../test/mock/ormModule.mock'
 import { OrmModuleFactory } from './ormModuleFactory'
 
+jest.mock('../../adapters/typeorm/typeOrmModule.class.ts')
+jest.mock('../../adapters/typeorm/typeOrmComposer')
+// jest.mock('../../adapters/typeorm/typeOrmModule.class')
+// jest.mock('../../adapters/typeorm/typeOrmComposer')
+
 describe('OrmModuleFactory', () => {
   let createSpy: jest.SpyInstance
-  let composerSpy: jest.SpyInstance
+  let mockComposer: jest.Mocked<TypeOrmComposer>
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -14,16 +36,17 @@ describe('OrmModuleFactory', () => {
       .spyOn(TypeOrmModule, 'create')
       .mockReturnValue(mockOrmModule as any)
 
-    composerSpy = jest
-      .spyOn(TypeOrmComposer.prototype, 'constructor' as any)
-      .mockImplementation(function (this: any, ormModule: any) {
-        this.repoRegistry = ormModule.getRepoRegistry()
-      })
+    mockComposer = {
+      createRepoRegistry: jest.fn(),
+      getRepoRegistry: jest.fn(),
+      createModule: jest.fn(),
+      createService: jest.fn()
+    } as any
+    ;(TypeOrmComposer as jest.Mock).mockImplementation(() => mockComposer)
   })
 
   afterEach(() => {
     createSpy.mockRestore()
-    composerSpy.mockRestore()
   })
 
   describe('getModule', () => {
@@ -49,15 +72,53 @@ describe('OrmModuleFactory', () => {
       it('should return TypeOrmComposer as composer', () => {
         const { composer } = OrmModuleFactory.getModule('TypeORM')
 
-        expect(composer).toBeInstanceOf(TypeOrmComposer)
+        expect(composer).toBe(mockComposer)
       })
 
-      it('should instantiate TypeOrmComposer with ormModule', () => {
-        const { composer, ormModule } = OrmModuleFactory.getModule('TypeORM')
+      it('should instantiate TypeOrmComposer', () => {
+        OrmModuleFactory.getModule('TypeORM')
 
-        expect(mockOrmModule.getRepoRegistry).toHaveBeenCalled()
-        expect(composer).toBeInstanceOf(TypeOrmComposer)
-        expect(ormModule).toBe(mockOrmModule)
+        expect(TypeOrmComposer).toHaveBeenCalledTimes(1)
+      })
+
+      it('should call createRepoRegistry with all entities', () => {
+        OrmModuleFactory.getModule('TypeORM')
+
+        expect(mockComposer.createRepoRegistry).toHaveBeenCalledWith([
+          Author,
+          Bookmark,
+          Category,
+          Chapter,
+          Comictype,
+          Comment,
+          CommentImage,
+          Favorite,
+          Manga,
+          Page,
+          Permission,
+          PermissionRole,
+          Post,
+          Rating,
+          Reaction,
+          Role,
+          User
+        ])
+      })
+
+      it('should call createRepoRegistry with exactly 17 entities', () => {
+        OrmModuleFactory.getModule('TypeORM')
+
+        const [[entities]] = mockComposer.createRepoRegistry.mock.calls
+        expect(entities).toHaveLength(17)
+      })
+
+      it('should return both ormModule and composer', () => {
+        const result = OrmModuleFactory.getModule('TypeORM')
+
+        expect(result).toEqual({
+          ormModule: mockOrmModule,
+          composer: mockComposer
+        })
       })
     })
 
@@ -66,6 +127,10 @@ describe('OrmModuleFactory', () => {
         expect(() => OrmModuleFactory.getModule('MongoDB' as any)).toThrow(
           'the type must be one of these TypeORM'
         )
+      })
+
+      it('should throw error for undefined ORM name', () => {
+        expect(() => OrmModuleFactory.getModule(undefined as any)).toThrow()
       })
     })
   })

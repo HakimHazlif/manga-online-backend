@@ -5,7 +5,6 @@ import {
 import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 import { TypeOrmModule } from './typeOrmModule.class'
-import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 
 jest.mock('./typeOrmDataSourceManager')
 jest.mock('./config/DataSourceConfig')
@@ -19,26 +18,20 @@ describe('TypeOrmModule', () => {
     )
     // ✅ ready by default
     mockDataSourceManager.isReady.mockReturnValue(true)
+    mockDataSourceManager.getDataSource.mockReturnValue(mockDataSource)
   })
 
   describe('constructor', () => {
     it('should throw when DataSource is not initialized', () => {
       mockDataSourceManager.isReady.mockReturnValue(false)
 
-      expect(() => new TypeOrmModule()).toThrow(
+      expect(() => new (TypeOrmModule as any)()).toThrow(
         'DataSource must be initialized before creating TypOrmModule'
       )
     })
 
     it('should not throw when DataSource is ready', () => {
-      expect(() => new TypeOrmModule()).not.toThrow()
-    })
-
-    it('should create repositories for all entities', () => {
-      new TypeOrmModule()
-
-      // ✅ one call per entity in repoRegistry
-      expect(TypeOrmRepositoryAdapter).toHaveBeenCalledTimes(17)
+      expect(() => new (TypeOrmModule as any)()).not.toThrow()
     })
   })
 
@@ -92,7 +85,7 @@ describe('TypeOrmModule', () => {
 
   describe('getDataSource', () => {
     it('should return the DataSource from manager', () => {
-      const module = new TypeOrmModule()
+      const module = TypeOrmModule.create('production')
 
       const result = module.getDataSource()
 
@@ -101,68 +94,9 @@ describe('TypeOrmModule', () => {
     })
   })
 
-  describe('getRepoRegistry', () => {
-    it('should return the repo registry', () => {
-      const module = new TypeOrmModule()
-
-      const registry = module.getRepoRegistry()
-
-      expect(registry).toBeDefined()
-    })
-
-    it('should contain all expected entity repositories', () => {
-      const module = new TypeOrmModule()
-
-      const registry = module.getRepoRegistry()
-
-      const expectedKeys = [
-        'Author',
-        'Manga',
-        'Chapter',
-        'Page',
-        'Category',
-        'Permission',
-        'Role',
-        'PermissionRole',
-        'Comictype',
-        'Comment',
-        'Reaction',
-        'CommentImage',
-        'Post',
-        'Bookmark',
-        'Favorite',
-        'Rating',
-        'User'
-      ]
-
-      expectedKeys.forEach((key) => {
-        expect(registry).toHaveProperty(key)
-      })
-    })
-
-    it('should return TypeOrmRepositoryAdapter instances', () => {
-      const module = new TypeOrmModule()
-
-      const registry = module.getRepoRegistry()
-
-      Object.values(registry).forEach((repo) => {
-        expect(repo).toBeInstanceOf(TypeOrmRepositoryAdapter)
-      })
-    })
-
-    it('should return the same registry on multiple calls', () => {
-      const module = new TypeOrmModule()
-
-      const first = module.getRepoRegistry()
-      const second = module.getRepoRegistry()
-
-      expect(first).toBe(second)
-    })
-  })
-
   describe('sqlQuery', () => {
     it('should delegate query to DataSource', async () => {
-      const module = new TypeOrmModule()
+      const module = TypeOrmModule.create('production')
       const mockResult = [{ id: 1 }]
       mockDataSource.query.mockResolvedValue(mockResult)
 
@@ -176,7 +110,7 @@ describe('TypeOrmModule', () => {
     })
 
     it('should pass parameters to query', async () => {
-      const module = new TypeOrmModule()
+      const module = TypeOrmModule.create('production')
       mockDataSource.query.mockResolvedValue([])
 
       await module.sqlQuery('SELECT * FROM manga WHERE id = ?', [1])
@@ -188,7 +122,7 @@ describe('TypeOrmModule', () => {
     })
 
     it('should work without parameters', async () => {
-      const module = new TypeOrmModule()
+      const module = TypeOrmModule.create('production')
       mockDataSource.query.mockResolvedValue([])
 
       await module.sqlQuery('SELECT 1')
@@ -199,7 +133,7 @@ describe('TypeOrmModule', () => {
 
   describe('close', () => {
     it('should call dataSourceManager.close', async () => {
-      const module = new TypeOrmModule()
+      const module = TypeOrmModule.create('production')
 
       await module.close()
 

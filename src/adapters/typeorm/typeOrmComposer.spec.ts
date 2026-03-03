@@ -5,15 +5,11 @@ import { mockPassword, mockToken } from '../../test/mock/auth.mock'
 import { mockRepository } from '../../test/mock/repository.mock'
 import { TypeOrmComposer } from './typeOrmComposer'
 import * as UserComposerModule from '../../core/factory/userComposer'
+import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
+import { User } from './entities/users.entity'
+import { Manga } from './entities/manga.entity'
 
-const mockRepoRegistry = {
-  User: mockRepository<ObjectLiteral>(),
-  Manga: mockRepository<ObjectLiteral>()
-}
-
-const mockOrmModule = {
-  getRepoRegistry: jest.fn().mockReturnValue(mockRepoRegistry)
-}
+jest.mock('./typeormRepositoryAdapter')
 
 class TestService extends BaseService<ObjectLiteral> {
   constructor(repo: any, ...deps: any[]) {
@@ -32,16 +28,71 @@ describe('TypeOrmComposer', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
-    composer = new TypeOrmComposer(mockOrmModule as any)
+    composer = new TypeOrmComposer()
   })
 
-  describe('constructor', () => {
-    it('should call getRepoRegistry on ormModule', () => {
-      expect(mockOrmModule.getRepoRegistry).toHaveBeenCalled()
+  describe('createRepoRegistry', () => {
+    it('should create repositories for all provided entities', () => {
+      composer.createRepoRegistry([User, Manga])
+
+      expect(TypeOrmRepositoryAdapter).toHaveBeenCalledTimes(2)
+      expect(TypeOrmRepositoryAdapter).toHaveBeenCalledWith(User)
+      expect(TypeOrmRepositoryAdapter).toHaveBeenCalledWith(Manga)
+    })
+
+    it('should use entity name as registry key', () => {
+      const mockAdapter = mockRepository<ObjectLiteral>()
+      ;(TypeOrmRepositoryAdapter as jest.Mock).mockReturnValue(mockAdapter)
+
+      composer.createRepoRegistry([User, Manga])
+
+      const { repository: userRepo } = composer.createModule(
+        'User',
+        TestService,
+        TestController
+      )
+      const { repository: mangaRepo } = composer.createModule(
+        'Manga',
+        TestService,
+        TestController
+      )
+
+      expect(userRepo).toBe(mockAdapter)
+      expect(mangaRepo).toBe(mockAdapter)
+    })
+
+    it('should handle entities passed as strings', () => {
+      composer.createRepoRegistry(['CustomEntity' as any])
+
+      expect(TypeOrmRepositoryAdapter).toHaveBeenCalledWith('CustomEntity')
     })
   })
 
   describe('createModule', () => {
+    beforeEach(() => {
+      const mockAdapter = mockRepository<ObjectLiteral>()
+      ;(TypeOrmRepositoryAdapter as jest.Mock).mockReturnValue(mockAdapter)
+      composer.createRepoRegistry([User, Manga])
+    })
+
+    it('should throw if createRepoRegistry was not called', () => {
+      const freshComposer = new TypeOrmComposer()
+
+      expect(() =>
+        freshComposer.createModule('Manga', TestService, TestController)
+      ).toThrow(
+        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
+      )
+    })
+
+    it('should throw if entity name does not exist in registry', () => {
+      expect(() =>
+        composer.createModule('NonExistent' as any, TestService, TestController)
+      ).toThrow(
+        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
+      )
+    })
+
     it('should return repository, service and controller', () => {
       const { repository, service, controller } = composer.createModule(
         'Manga',
@@ -49,7 +100,7 @@ describe('TypeOrmComposer', () => {
         TestController
       )
 
-      expect(repository).toBe(mockRepoRegistry.Manga)
+      expect(repository).toBeDefined()
       expect(service).toBeInstanceOf(TestService)
       expect(controller).toBeInstanceOf(TestController)
     })
@@ -65,7 +116,7 @@ describe('TypeOrmComposer', () => {
         injectIntoService: [extraDep]
       })
 
-      expect(ServiceSpy).toHaveBeenCalledWith(mockRepoRegistry.Manga, extraDep)
+      expect(ServiceSpy).toHaveBeenCalledWith(expect.anything(), extraDep)
     })
 
     it('should inject dependencies into controller', () => {
@@ -86,13 +137,28 @@ describe('TypeOrmComposer', () => {
     })
 
     it('should use correct repository for given entityName', () => {
-      const { repository } = composer.createModule(
+      const userAdapter = mockRepository<ObjectLiteral>()
+      const mangaAdapter = mockRepository<ObjectLiteral>()
+
+      ;(TypeOrmRepositoryAdapter as jest.Mock)
+        .mockReturnValueOnce(userAdapter)
+        .mockReturnValueOnce(mangaAdapter)
+
+      composer.createRepoRegistry([User, Manga])
+
+      const { repository: userRepo } = composer.createModule(
         'User',
         TestService,
         TestController
       )
+      const { repository: mangaRepo } = composer.createModule(
+        'Manga',
+        TestService,
+        TestController
+      )
 
-      expect(repository).toBe(mockRepoRegistry.User)
+      expect(userRepo).toBe(userAdapter)
+      expect(mangaRepo).toBe(mangaAdapter)
     })
 
     it('should work with empty injection options', () => {
@@ -112,6 +178,28 @@ describe('TypeOrmComposer', () => {
   })
 
   describe('createService', () => {
+    beforeEach(() => {
+      const mockAdapter = mockRepository<ObjectLiteral>()
+      ;(TypeOrmRepositoryAdapter as jest.Mock).mockReturnValue(mockAdapter)
+      composer.createRepoRegistry([User, Manga])
+    })
+
+    it('should throw if createRepoRegistry was not called', () => {
+      const freshComposer = new TypeOrmComposer()
+
+      expect(() => freshComposer.createService('Manga', TestService)).toThrow(
+        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
+      )
+    })
+
+    it('should throw if entity name does not exist in registry', () => {
+      expect(() =>
+        composer.createService('NonExistent' as any, TestService)
+      ).toThrow(
+        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
+      )
+    })
+
     it('should return service instance', () => {
       const service = composer.createService('Manga', TestService)
 
@@ -123,7 +211,7 @@ describe('TypeOrmComposer', () => {
 
       composer.createService('User', ServiceSpy as any)
 
-      expect(ServiceSpy).toHaveBeenCalledWith(mockRepoRegistry.User)
+      expect(ServiceSpy).toHaveBeenCalledWith(expect.anything())
     })
 
     it('should inject dependencies into service', () => {
@@ -137,7 +225,7 @@ describe('TypeOrmComposer', () => {
         injectIntoService: [extraDep]
       })
 
-      expect(ServiceSpy).toHaveBeenCalledWith(mockRepoRegistry.Manga, extraDep)
+      expect(ServiceSpy).toHaveBeenCalledWith(expect.anything(), extraDep)
     })
 
     it('should work with default injection options', () => {
@@ -149,6 +237,10 @@ describe('TypeOrmComposer', () => {
     let userComposerSpy: jest.SpyInstance
 
     beforeEach(() => {
+      const mockAdapter = mockRepository<ObjectLiteral>()
+      ;(TypeOrmRepositoryAdapter as jest.Mock).mockReturnValue(mockAdapter)
+      composer.createRepoRegistry([User])
+
       userComposerSpy = jest
         .spyOn(UserComposerModule, 'UserComposer')
         .mockImplementation(function (repo: any, password: any, token: any) {
@@ -160,6 +252,27 @@ describe('TypeOrmComposer', () => {
       userComposerSpy.mockRestore()
     })
 
+    it('should throw if createRepoRegistry was not called', () => {
+      const freshComposer = new TypeOrmComposer()
+
+      expect(() =>
+        freshComposer.createUserComposer(mockPassword as any, mockToken as any)
+      ).toThrow(
+        "Call createRepoRegistry() first that necessarily contains 'User' entity. Ensure that 'User' entity implements 'IUser'"
+      )
+    })
+
+    it('should throw if User entity is not in registry', () => {
+      const freshComposer = new TypeOrmComposer()
+      freshComposer.createRepoRegistry([Manga])
+
+      expect(() =>
+        freshComposer.createUserComposer(mockPassword as any, mockToken as any)
+      ).toThrow(
+        "Call createRepoRegistry() first that necessarily contains 'User' entity. Ensure that 'User' entity implements 'IUser'"
+      )
+    })
+
     it('should return a UserComposer instance', () => {
       const result = composer.createUserComposer(
         mockPassword as any,
@@ -168,7 +281,7 @@ describe('TypeOrmComposer', () => {
 
       expect(result).toEqual(
         expect.objectContaining({
-          userRepository: mockRepoRegistry.User,
+          userRepository: expect.anything(),
           password: mockPassword,
           token: mockToken
         })
@@ -179,7 +292,7 @@ describe('TypeOrmComposer', () => {
       composer.createUserComposer(mockPassword as any, mockToken as any)
 
       expect(userComposerSpy).toHaveBeenCalledWith(
-        mockRepoRegistry.User,
+        expect.anything(),
         mockPassword,
         mockToken
       )
