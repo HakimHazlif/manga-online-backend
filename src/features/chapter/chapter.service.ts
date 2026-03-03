@@ -1,7 +1,6 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { FindChapterParams } from './dto/find-chapter.params'
-import { Chapter } from '../../adapters/typeorm/entities/chapter.entity'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
@@ -23,7 +22,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     pagination?: PaginationParams,
     sorting?: SortingParams,
     search?: string
-  ): Promise<[Chapter[], number]> {
+  ): Promise<[IChapter[], number]> {
     const filterObj = filters || {}
     if (search?.trim()) {
       filterObj.name = '[contains]' + search
@@ -113,7 +112,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     currentChapter: number,
     mangaId: number,
     { operator }: { operator: '>' | '<' } = { operator: '>' }
-  ): Promise<Chapter | null> {
+  ): Promise<IChapter | null> {
     const result = await this.ormModule.sqlQuery(
       `
         SELECT c.id, c.slug, c.number FROM chapter c
@@ -130,7 +129,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     return result[0]
   }
 
-  async findAllChapters(mangaId: number): Promise<Chapter[]> {
+  async findAllChapters(mangaId: number): Promise<IChapter[]> {
     const result = await this.ormModule.sqlQuery(
       `
         SELECT * FROM chapter c

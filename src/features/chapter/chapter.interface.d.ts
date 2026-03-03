@@ -1,3 +1,9 @@
+import { IBookmark } from '../bookmark/bookmark.interface'
+import { IFavorite } from '../favorite/favorite.interface'
+import { IManga } from '../manga/manga.interface'
+import { IUser } from '../user/user.interface'
+import { IPage } from './page/page.interface'
+
 export interface IChapter {
   id: number
 
