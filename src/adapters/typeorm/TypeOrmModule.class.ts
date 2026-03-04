@@ -1,5 +1,4 @@
 import { DataSource, EntityTarget, ObjectLiteral } from 'typeorm'
-import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 import { OrmModule } from '../../core/ports/OrmModule'

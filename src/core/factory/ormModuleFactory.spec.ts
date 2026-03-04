@@ -84,7 +84,7 @@ describe('OrmModuleFactory', () => {
       it('should call createRepoRegistry with all entities', () => {
         OrmModuleFactory.getModule('TypeORM')
 
-        expect(mockComposer.createRepoRegistry).toHaveBeenCalledWith([
+        expect(mockComposer.initializeRepoRegistry).toHaveBeenCalledWith([
           Author,
           Bookmark,
           Category,
@@ -108,7 +108,7 @@ describe('OrmModuleFactory', () => {
       it('should call createRepoRegistry with exactly 17 entities', () => {
         OrmModuleFactory.getModule('TypeORM')
 
-        const [[entities]] = mockComposer.createRepoRegistry.mock.calls
+        const [[entities]] = mockComposer.initializeRepoRegistry.mock.calls
         expect(entities).toHaveLength(17)
       })
 

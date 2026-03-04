@@ -41,7 +41,7 @@ export class OrmModuleFactory {
         const ormModule = TypeOrmModule.create(environment)
         const composer = new TypeOrmComposer()
 
-        composer.createRepoRegistry([
+        composer.initializeRepoRegistry([
           Author,
           Bookmark,
           Category,

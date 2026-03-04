@@ -2,7 +2,7 @@ import { EntityTarget } from 'typeorm'
 import { BaseController } from '../../core/controllers/base.controller'
 import { IUserComposer, UserComposer } from '../../core/factory/userComposer'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { LayerComposer, TBaseRepository } from '../../core/ports/LayerComposer'
+import { LayerComposer } from '../../core/ports/LayerComposer'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { RepoRegistry } from '../../core/ports/RepoRegistry'
 import { BaseService } from '../../core/services/base.service'
@@ -11,18 +11,27 @@ import { Token } from '../../features/user/auth/utils/Token'
 import { User } from './entities/users.entity'
 import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 
+export type TBaseRepository = RepoRegistry[keyof RepoRegistry]
+
 export class TypeOrmComposer implements LayerComposer {
+  //
   private readonly repoRegistry = new Map<string, TBaseRepository>()
+  private readonly repoIdentifiers = new Map<string, Symbol>()
   // private readonly repoRegistry: RepoRegistry
 
-  public createRepoRegistry<T extends ObjectLiteral>(
+  public initializeRepoRegistry<T extends ObjectLiteral>(
     entities: EntityTarget<T>[]
   ): void {
     entities.forEach((entity) => {
       const entityName =
         typeof entity === 'function' ? entity.name : String(entity)
+      const repoSymbol = Symbol(entityName)
 
-      this.repoRegistry.set(entityName, new TypeOrmRepositoryAdapter(entity))
+      this.repoIdentifiers.set(entityName, repoSymbol)
+      this.repoRegistry.set(
+        entityName,
+        new TypeOrmRepositoryAdapter(entity, repoSymbol)
+      )
     })
   }
 
@@ -32,7 +41,7 @@ export class TypeOrmComposer implements LayerComposer {
     C extends BaseController<T, S>
   >(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (repo: TBaseRepository, ...deps: any[]) => S,
+    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
     ControllerClass: new (service: S, ...deps: any[]) => C,
     {
       injectIntoService = [],
@@ -42,16 +51,11 @@ export class TypeOrmComposer implements LayerComposer {
       injectIntoController?: any[]
     } = {}
   ): {
-    repository: TBaseRepository
+    repository: IBaseRepository<T>
     service: S
     controller: C
   } => {
-    const repository = this.repoRegistry.get(entityName)
-
-    if (!repository)
-      throw new Error(
-        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
-      )
+    const repository = this.validateRepository<T>(entityName)
 
     const service = new ServiceClass(repository, ...(injectIntoService || []))
     const controller = new ControllerClass(
@@ -64,19 +68,14 @@ export class TypeOrmComposer implements LayerComposer {
 
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
-    ServiceClass: new (repo: TBaseRepository, ...deps: any[]) => S,
+    ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
     {
       injectIntoService = []
     }: {
       injectIntoService?: any[]
     } = {}
   ): S => {
-    const repository = this.repoRegistry.get(entityName)
-
-    if (!repository)
-      throw new Error(
-        'Call createRepoRegistry() first, or you have provided an entity name that does not exist in the repository registry.'
-      )
+    const repository = this.validateRepository<T>(entityName)
 
     const service = new ServiceClass(repository, ...(injectIntoService || []))
 
@@ -84,17 +83,35 @@ export class TypeOrmComposer implements LayerComposer {
   }
 
   createUserComposer(password: Password, token: Token): IUserComposer {
-    const repository = this.repoRegistry.get('User')
-
-    if (!repository)
-      throw new Error(
-        "Call createRepoRegistry() first that necessarily contains 'User' entity. Ensure that 'User' entity implements 'IUser'"
-      )
+    const repository = this.validateRepository<User>('User')
 
     return new UserComposer(
       repository as IBaseRepository<User>,
       password,
       token
     )
+  }
+
+  private validateRepository<T>(
+    entityName: keyof RepoRegistry
+  ): IBaseRepository<T> {
+    const repository = this.repoRegistry.get(entityName) as
+      | IBaseRepository<T>
+      | null
+      | undefined
+    const repositoryId = this.repoIdentifiers.get(entityName)
+
+    if (!repository)
+      throw new Error(
+        `Call createRepoRegistry() first that necessarily contains '${entityName}' entity.`
+      )
+
+    if (repository.REPOSITORY_ID !== repositoryId) {
+      throw new Error(
+        'User repository does not implement the appropriate IBaseRepository'
+      )
+    }
+
+    return repository
   }
 }
