@@ -16,13 +16,16 @@ import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity>
 {
+  public REPOSITORY_ID: symbol
   private typeormRepo: Repository<TEntity>
   private dataSourceManger: TypeOrmDataSourceManager
 
   constructor(
     protected entity: EntityTarget<TEntity>,
+    repoSymbol: symbol,
     dataSourceManger?: TypeOrmDataSourceManager
   ) {
+    this.REPOSITORY_ID = repoSymbol
     this.dataSourceManger =
       dataSourceManger || TypeOrmDataSourceManager.getInstance()
     this.typeormRepo = this.dataSourceManger

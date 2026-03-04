@@ -10,6 +10,8 @@ export type AffectedRowsResult = {
 }
 
 export interface IBaseRepository<TEntity> {
+  REPOSITORY_ID: symbol
+
   find(options?: FindOptions): Promise<TEntity[]>
 
   findAndCount(options?: FindOptions): Promise<[TEntity[], number]>
