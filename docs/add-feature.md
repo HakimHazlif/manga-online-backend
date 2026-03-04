@@ -1,0 +1,399 @@
+# How to Add a New Feature
+
+## Table of Content
+
+- [Overview](#overview)
+- [Steps](#steps)
+  - [1. Create a Feature Directory](#1-create-a-feature-directory)
+  - [2. Create an Entity Interface](#2-create-an-entity-interface)
+  - [3. Register the Entity in RepoRegistry](#3-register-the-entity-in-reporegistry)
+  - [4. Create the Service (Business Logic)](#4-create-the-service-business-logic)
+  - [5. Create the Controller](#5-create-the-controller)
+  - [6. Create the ORM Entity](#6-create-the-orm-entity) -[TypORM](#typeorm)
+    - [6.1 Define the TypeORM Entity](#61-define-the-typeorm-entity)
+    - [6.2 Register the Entity in OrmModuleFactory](#62-register-the-entity-in-ormmodulefactory)
+  - [7. Wire Up the Feature Module](#7-wire-up-the-feature-module)
+    - [Prerequisite](#prerequisite)
+    - [Create the Feature Module File](#create-the-feature-module-file)
+    - [How createModule works](#how-createmodule-works)
+  - [8. Use the Feature Layers](#8-use-the-feature-layers)
+    - [Inject a Repository into Another Service](#inject-a-repository-into-another-service)
+    - [Inject a Service into Another Controller](#inject-a-service-into-another-controller)
+    - [Wire the Controller to a Router](#wire-the-controller-to-a-router)
+- [Summary](#summary)
+
+## Overview
+
+This guide walks you through the steps required to add a new feature to the application. Each feature follows a layered architecture — interface → service → controller → ORM entity — wired together using the `composer` module factory.
+
+## Steps
+
+### 1. Create a Feature Directory
+
+Navigate to `src/features/` and create a new folder named after your feature (e.g., `chapter`).
+
+### 2. Create an Entity Interface
+
+Inside your feature folder, create an interface file (e.g., `chapter.interface.ts`). This interface defines the shape of your entity, including its own fields and any relations to other entities.
+
+```ts
+export interface IChapter {
+  id: number
+  slug: string | null
+  name: string | null
+  number: string
+  volume: number | null
+  views: number | null
+  mangaId: number
+  userId: number
+  createdAt: Date
+  updatedAt: Date
+  manga: IManga
+  user: IUser
+  pages: IPage[]
+  bookmarks: IBookmark[]
+  favorites: IFavorite[]
+}
+```
+
+### 3. Register the Entity in `RepoRegistry`
+
+Open `src/core/ports/repoRegistry.ts` and add your entity as a key with its type set to `IBaseRepository<YourInterface>`.
+
+```ts
+export interface RepoRegistry {
+  Author: IBaseRepository<IAuthor>
+  Manga: IBaseRepository<IManga>
+  Chapter: IBaseRepository<IChapter> // ← add your entity here
+  Page: IBaseRepository<IPage>
+  Category: IBaseRepository<ICategory>
+  Comictype: IBaseRepository<IComictype>
+  Post: IBaseRepository<IPost>
+  User: IBaseRepository<IUser>
+}
+```
+
+This registry is used later by `composer.createModule` to look up the correct repository at runtime.
+
+### 4. Create the Service (Business Logic)
+
+Create a service file in your feature folder (e.g., `chapter.service.ts`). Extend `BaseService` with your entity interface and its filter DTO.
+
+```ts
+import { FindChapterParams } from './dto/find-chapter.params'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
+import { IChapter } from './chapter.interface'
+import { BaseService } from '../../core/services/base.service'
+import { OrmModule } from '../../core/ports/OrmModule'
+
+export class ChapterService extends BaseService<IChapter, FindChapterParams> {
+  constructor(
+    protected readonly chapterRepository: IBaseRepository<IChapter>,
+    private readonly ormModule: OrmModule
+  ) {
+    super(chapterRepository, 'chapter')
+  }
+}
+```
+
+#### Key points:
+
+- `BaseService` requires a repository instance and an entity alias string (e.g., `'chapter'`).
+- The second generic type (`FindChapterParams`) is your filter DTO, used to filter query results. See [Creating Filter DTOs](./query-params.md#creating-filter-dtos) for details.
+- You can override built-in BaseService methods (e.g., `findAll`) or add custom methods as needed.
+- Additional dependencies (e.g., `ormModule`) can be injected via the constructor and used throughout your service logic.
+
+### 5. Create the Controller
+
+Create a controller file (e.g., `chapter.controller.ts`). Extend `BaseController` with your entity interface, service class, and filter DTO.
+
+```ts
+export class ChapterController extends BaseController<
+  IChapter,
+  ChapterService,
+  FindChapterParams
+> {
+  constructor(chapterService: ChapterService) {
+    super(chapterService)
+  }
+}
+```
+
+#### Key points:
+
+- `BaseController` requires a service instance. Always inject your feature's service class.
+- You can add extra dependencies and custom handler methods as needed.
+
+### 6. Create the ORM Entity
+
+#### TypeORM
+
+##### 6.1 Define the TypeORM Entity
+
+Create a TypeORM entity class that implements the interface you defined in Step 2. Place it in your ORM-specific directory (e.g., `src/adapters/typeorm/entities/`).
+
+```ts
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  JoinColumn,
+  ManyToOne,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn
+} from 'typeorm'
+import { IChapter } from '../../../features/chapter/chapter.interface'
+// ... other imports
+
+@Entity('chapter')
+export class Chapter implements IChapter {
+  @PrimaryGeneratedColumn('increment', {
+    type: 'int',
+    name: 'id',
+    unsigned: true
+  })
+  id: number
+
+  @Column('varchar', { name: 'slug', nullable: true, length: 250 })
+  slug: string | null
+
+  @Column('varchar', { name: 'name', nullable: true, length: 250 })
+  name: string | null
+
+  @Column('varchar', { name: 'number', length: 250 })
+  number: string
+
+  @Column('int', { name: 'volume', nullable: true })
+  volume: number | null
+
+  @Column('int', { name: 'views', nullable: true, default: () => "'0'" })
+  views: number | null
+
+  @Column('int', { name: 'manga_id', unsigned: true })
+  mangaId: number
+
+  @Column('int', { name: 'user_id', unsigned: true, default: () => "'1'" })
+  userId: number
+
+  @CreateDateColumn({
+    type: 'timestamp',
+    name: 'created_at',
+    insert: false,
+    update: false
+  })
+  createdAt: Date
+
+  @UpdateDateColumn({
+    type: 'timestamp',
+    name: 'updated_at',
+    insert: false,
+    update: false
+  })
+  updatedAt: Date
+
+  @ManyToOne(() => Manga, (manga) => manga.chapters, {
+    onDelete: 'CASCADE',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([
+    {
+      name: 'manga_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_chapter_manga'
+    }
+  ])
+  manga: Manga
+
+  @ManyToOne(() => User, (user) => user.chapters, {
+    onDelete: 'NO ACTION',
+    onUpdate: 'NO ACTION'
+  })
+  @JoinColumn([
+    {
+      name: 'user_id',
+      referencedColumnName: 'id',
+      foreignKeyConstraintName: 'fk_chapter_users'
+    }
+  ])
+  user: User
+
+  @OneToMany(() => Page, (page) => page.chapter, { cascade: true })
+  pages: Page[]
+
+  @OneToMany(() => Bookmark, (bookmarks) => bookmarks.chapter)
+  bookmarks: Bookmark[]
+
+  @OneToMany(() => Favorite, (favorite) => favorite.chapter)
+  favorites: Favorite[]
+}
+```
+
+##### 6.2 Register the Entity in `OrmModuleFactory`
+
+Open `src/core/factory/ormModuleFactory.ts` and add your TypeORM entity to the `initializeRepoRegistry` call. This ensures the entity is registered in the repository registry at startup.
+
+```ts
+case 'TypeORM':
+  const ormModule = TypeOrmModule.create(environment)
+  const composer = new TypeOrmComposer()
+
+  composer.initializeRepoRegistry([
+    Author, Category, Chapter, Comictype,  // ← add Chapter here
+    Manga, Page, Post, User
+  ])
+
+  return { ormModule, composer }
+```
+
+### 7. Wire Up the Feature Module
+
+#### Prerequisite
+
+Ensure `composer` and `ormModule` are instantiated in `src/config/ormModule.ts`:
+
+```ts src/config/ormModule.ts
+import { OrmModuleFactory } from '../core/factory/ormModuleFactory'
+import { Config } from './config'
+import { EnvironmentNames } from '../core/ports/environmentNames'
+
+const environment = Config.getInstance().nodeEnv as EnvironmentNames
+
+export const { ormModule, composer } = OrmModuleFactory.getModule(
+  'TypeORM',
+  environment
+)
+```
+
+#### Create the Feature Module File
+
+Create a module file in your feature folder (e.g., `chapter.module.ts`) to instantiate and export your repository, service, and controller:
+
+```ts
+import { composer, ormModule } from '../../config/ormModule'
+import { ChapterController } from './chapter.controller'
+import { ChapterService } from './chapter.service'
+
+const {
+  repository: chapterRepository,
+  service: chapterService,
+  controller: chapterController
+} = composer.createModule('Chapter', ChapterService, ChapterController, {
+  injectIntoService: [ormModule]
+})
+
+export { chapterService, chapterController, chapterRepository }
+```
+
+#### How `createModule` works:
+
+1. The first argument (`'Chapter'`) maps to a key in `RepoRegistry`, retrieving the correct repository.
+2. That repository is injected as the first argument into your `Service` class.
+3. Any additional entries in `injectIntoService` are injected as the remaining service constructor arguments.
+4. The resulting service instance is injected as the first argument into your `Controller` class.
+5. Any additional entries in `injectIntoController` are injected as the remaining controller constructor arguments.
+
+> **Note:** Always pass classes — not instances — to `createModule`. Instantiation is handled internally.
+
+### 8. Use the Feature Layers
+
+Once your module is set up, its exported instances can be consumed by other parts of the application.
+
+#### Inject a Repository into Another Service
+
+```ts
+import { composer } from '../../config/ormModule'
+import { mangaRepository } from '../manga/manga.module'
+import { ComictypeController } from './comictype.controller'
+import { ComictypeService } from './comictype.service'
+
+const { service: comictypeService, controller: comictypeController } =
+  composer.createModule('Comictype', ComictypeService, ComictypeController, {
+    injectIntoService: [mangaRepository]
+  })
+
+export { comictypeService, comictypeController }
+```
+
+#### Inject a Service into Another Controller
+
+```ts
+import { composer, ormModule } from '../../config/ormModule'
+import { CommentController } from './comment.controller'
+import { CommentService } from './comment.service'
+import { CommentImageService } from './commentImage.service'
+
+const commentImageService = composer.createService(
+  'CommentImage',
+  CommentImageService
+)
+
+const { service: commentService, controller: commentController } =
+  composer.createModule('Comment', CommentService, CommentController, {
+    injectIntoService: [ormModule],
+    injectIntoController: [commentImageService]
+  })
+
+export { commentService, commentController }
+```
+
+> `composer.createService` works like `createModule` but only returns `repository` and `service`. Use it for features that don't need a controller layer.
+
+#### Wire the Controller to a Router
+
+```ts
+import express from 'express'
+import { chapterController } from './chapter.module'
+import { authController } from '../user/auth/auth.module'
+// other imports
+
+const router = express.Router()
+
+router
+  .route('/')
+  .get(
+    validateFilterDto(FindChapterParams),
+    applyPaginationAndSorting,
+    chapterController.findAll
+  )
+  .post(
+    authController.authProtect,
+    validateBodyDto(CreateChapterDto),
+    permissionController.restrictTo('add_chapter'),
+    chapterController.create
+  )
+
+router
+  .route('/:id')
+  .get(
+    validRequiredParams(),
+    chapterController.includeRelations('pages'),
+    chapterController.findOneById
+  )
+  .patch(
+    authController.authProtect,
+    permissionController.restrictTo('edit_chapter'),
+    validRequiredParams(),
+    validateBodyDto(UpdateChapterDto),
+    chapterController.update
+  )
+  .delete(
+    authController.authProtect,
+    permissionController.restrictTo('delete_chapter'),
+    validRequiredParams(),
+    chapterController.delete
+  )
+```
+
+## Summary
+
+| Step | What you do                                      |
+| ---- | ------------------------------------------------ |
+| 1    | Create feature directory                         |
+| 2    | Define entity interface                          |
+| 3    | Register entity in `RepoRestry`                  |
+| 4    | Create service with business logic               |
+| 5    | Create controller                                |
+| 6    | Define ORM-specific entity & register in factory |
+| 7    | Wire up module with `createModule`               |
+| 8    | Consume repository, service, and controller      |

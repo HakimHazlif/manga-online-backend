@@ -309,7 +309,7 @@ constructor(
 
 The `BaseService` receives two dependencies:
 
-- `repository`: The data access layer implementation (following `IBaseRepository`)
+- `repository`: The data access layer implementation (following `IBaseRepository`). It's important to be the first dependency.
 
 - `table`: The database table name for building queries
 

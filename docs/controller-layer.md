@@ -246,6 +246,8 @@ export class MangaController extends BaseController<
 }
 ```
 
+> `service` must be the first dependency.
+
 ### Three Ways to Use BaseController Methods
 
 When defining routes, you have three options for using controller methods:
