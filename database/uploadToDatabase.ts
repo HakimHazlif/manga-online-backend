@@ -19,26 +19,26 @@ async function runSQLFiles() {
   //  bookmarks.sql, comments.sql, bookbase/item_ratings.sql, notif_settings.sql, notifications.sql, page_cms.sql, password_reminders.sql, permission_role.sql, permissions.sql, persistences.sql, placement.sql, posts.sql, role_users.sql.sql, roles.sql, throttle.sql, assigned_roles.sql
 
   const filesOrder = [
-    'database/createsAndInserts/author.sql',
-    'database/createsAndInserts/category.sql',
-    'database/createsAndInserts/status.sql',
-    'database/createsAndInserts/comictype.sql',
-    'database/createsAndInserts/users.sql',
-    'database/createsAndInserts/roles.sql',
-    'database/createsAndInserts/permissions.sql',
-    'database/createsAndInserts/permission_role.sql',
-    'database/createsAndInserts/manga.sql',
-    'database/createsAndInserts/posts.sql',
-    'database/createsAndInserts/author_manga.sql',
-    'database/createsAndInserts/category_manga.sql',
-    'database/createsAndInserts/chapter.sql',
-    'database/createsAndInserts/page.sql',
-    'database/createsAndInserts/ratings.sql',
-    'database/createsAndInserts/bookmarks.sql',
-    'database/createsAndInserts/favorites.sql',
-    'database/createsAndInserts/comment.sql',
-    'database/createsAndInserts/reaction.sql'
-  ]
+    'author.sql',
+    'category.sql',
+    'status.sql',
+    'comictype.sql',
+    'users.sql',
+    'roles.sql',
+    'permissions.sql',
+    'permission_role.sql',
+    'manga.sql',
+    'posts.sql',
+    'author_manga.sql',
+    'category_manga.sql',
+    'chapter.sql',
+    'page.sql',
+    'ratings.sql',
+    'bookmarks.sql',
+    'favorites.sql',
+    'comment.sql',
+    'reaction.sql'
+  ].map((r) => `database/createsAndInserts/${r}`)
 
   // const triggers = [
   //   'database/triggers/manga_trigger.sql',
