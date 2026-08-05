@@ -4,13 +4,13 @@ import {
   FindOneOptions,
   FindOptionsWhere
 } from 'typeorm'
-import { OperatorConverter } from './operatorConverter'
 import {
   FindOptions,
   RelationConfig,
   SelectConfig,
   WhereCondition
 } from '../../core/ports/FindOptions'
+import { OperatorConverter } from './OperatorConverter'
 
 export class FindOptionsTranslator {
   private static operatorConverter = new OperatorConverter()
