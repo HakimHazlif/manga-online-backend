@@ -1,0 +1,12 @@
+model Status {
+  id        Int      @id @default(autoincrement())
+
+  label     String   @db.VarChar(250)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  manga     Manga[]
+
+  @@map("status")
+}

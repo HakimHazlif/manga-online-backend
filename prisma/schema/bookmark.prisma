@@ -1,0 +1,28 @@
+model Bookmark {
+  id        Int            @id @default(autoincrement()) @db.UnsignedInt
+
+  userId    Int            @map("user_id") @db.UnsignedInt
+  mangaId   Int?           @map("manga_id") @db.UnsignedInt
+  chapterId Int?           @map("chapter_id") @db.UnsignedInt
+
+  status    BookmarkStatus @default(OnHold)
+
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime       @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  manga      Manga?  @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  chapter    Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mangaId], map: "user_manga_unique")
+  @@unique([userId, chapterId], map: "user_chapter_unique")
+
+  @@map("bookmarks")
+}
+
+enum BookmarkStatus {
+  Reading   @map("reading")
+  Completed @map("completed")
+  OnHold    @map("on_hold")
+  Planned   @map("planned")
+}

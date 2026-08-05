@@ -1,0 +1,12 @@
+model Category {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  name      String   @unique @db.VarChar(50)
+  slug      String   @unique @db.VarChar(50)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  categoryManga CategoryManga[]
+
+  @@map("category")
+}

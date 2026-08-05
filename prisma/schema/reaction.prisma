@@ -1,0 +1,29 @@
+model Reaction {
+  id           Int          @id @default(autoincrement()) @db.UnsignedInt
+
+  userId       Int          @map("user_id") @db.UnsignedInt
+  commentId    Int          @map("comment_id") @db.UnsignedInt
+
+  reactionType ReactionType @default(like) @map("reaction_type")
+
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user         User         @relation(
+    fields: [userId],
+    references: [id],
+    onDelete: NoAction,
+    onUpdate: NoAction
+  )
+
+  comment      Comment      @relation(
+    fields: [commentId],
+    references: [id],
+    onDelete: NoAction,
+    onUpdate: NoAction
+  )
+
+  @@unique([userId, commentId], map: "user_comment_unique")
+
+  @@map("reaction")
+}

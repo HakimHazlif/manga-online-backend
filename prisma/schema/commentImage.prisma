@@ -1,0 +1,17 @@
+model CommentImage {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+
+  commentId Int      @map("comment_id") @db.UnsignedInt
+  imageUrl  String   @map("image_url") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  comment   Comment  @relation(
+    fields: [commentId],
+    references: [id],
+    onDelete: Cascade
+  )
+
+  @@map("comment_images")
+}

@@ -1,0 +1,32 @@
+model Post {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+
+  userId    Int      @map("user_id") @db.UnsignedInt
+
+  title     String   @db.VarChar(255)
+
+  status    Int      @default(0) @db.TinyInt
+
+  content   String   @db.LongText
+
+  mangaId   Int?     @map("manga_id") @db.UnsignedInt
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user      User     @relation(
+    fields: [userId],
+    references: [id],
+    onDelete: NoAction,
+    onUpdate: NoAction
+  )
+
+  manga     Manga?   @relation(
+    fields: [mangaId],
+    references: [id],
+    onDelete: NoAction,
+    onUpdate: NoAction
+  )
+
+  @@map("posts")
+}

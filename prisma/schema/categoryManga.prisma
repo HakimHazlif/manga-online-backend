@@ -1,0 +1,10 @@
+model CategoryManga {
+  mangaId    Int @map("manga_id") @db.UnsignedInt
+  categoryId Int @map("category_id") @db.UnsignedInt
+
+  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([mangaId, categoryId])
+  @@unique([mangaId, categoryId], map: "unique_manga_category")
+}

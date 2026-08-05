@@ -1,0 +1,60 @@
+model User {
+  id                    Int          @id @default(autoincrement()) @db.UnsignedInt
+
+  providerId            String?      @map("provider_id") @db.VarChar(255)
+
+  authProvider          OAuthProvider? @map("auth_provider")
+
+  username              String       @unique(map: "users_username_unique") @db.VarChar(255)
+
+  email                 String?      @unique(map: "users_email_unique") @db.VarChar(255)
+
+  password              String?      @db.VarChar(255)
+
+  bio                   String?      @db.VarChar(400)
+
+  avatar                String?      @db.VarChar(255)
+
+  theme                 Theme        @default(dark)
+
+  notify                Boolean      @default(false)
+
+  roleId                Int          @default(3) @map("role_id") @db.UnsignedInt
+
+  status                UserStatus   @default(active)
+
+  refreshToken          String?      @map("refresh_token") @db.VarChar(255)
+
+  isVerified            Boolean      @default(false) @map("is_verified")
+
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
+
+  updatedAt             DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  lastLogin             DateTime     @default(now()) @map("last_login") @db.Timestamp(0)
+
+  passwordResetToken    String?      @map("password_reset_token") @db.VarChar(255)
+
+  passwordResetExpires  DateTime?    @map("password_reset_expires") @db.Timestamp(0)
+
+  passwordChangedAt     DateTime?    @map("password_changed_at") @db.Timestamp(0)
+
+
+  chapters              Chapter[]
+  manga                 Manga[]
+  reactions             Reaction[]
+  comments              Comment[]
+  ratings               Rating[]
+  posts                 Post[]
+  bookmarks             Bookmark[]
+  favorites             Favorite[]
+
+  role                  Role?        @relation(
+    fields: [roleId],
+    references: [id],
+    onDelete: NoAction,
+    onUpdate: NoAction
+  )
+
+  @@map("users")
+}

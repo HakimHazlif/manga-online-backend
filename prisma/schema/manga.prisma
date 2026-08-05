@@ -1,0 +1,50 @@
+model Manga {
+  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+
+  name         String   @db.VarChar(250)
+  slug         String   @unique(map: "unique_slug") @db.VarChar(255)
+
+  statusId     Int      @map("status_id")
+  typeId       Int?     @map("type_id") @db.UnsignedInt
+  userId       Int      @map("user_id") @db.UnsignedInt
+
+  author       String?  @db.VarChar(250)
+  otherNames   String?  @map("otherNames") @db.VarChar(250)
+  releaseDate  String?  @map("releaseDate") @db.VarChar(20)
+  summary      String?  @db.VarChar(5000)
+
+  cover        Boolean?
+  hot          Boolean?
+  caution      Boolean  @default(false)
+
+  views        Int?     @default(0)
+
+  bulkStatus   String?  @map("bulkStatus") @db.LongText
+
+  artist       String?  @db.VarChar(255)
+
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  status       Status    @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  type         Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user         User      @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  chapters     Chapter[]
+  bookmarks    Bookmark[]
+  favorites    Favorite[]
+  ratings      Rating[]
+
+  categoryMangas CategoryManga[]
+
+  // If Author uses an explicit join table
+  authorMangas AuthorManga[]
+
+  // Otherwise, if you don't have an AuthorManga model:
+  // authors Author[]
+
+  @@index([name], map: "indx_name")
+  @@index([otherNames], map: "indx_otherNames")
+
+  @@map("manga")
+}
