@@ -9,3 +9,5 @@ database/triggers/
 
 public/
 src/generated/prisma/
+
+/generated/prisma
