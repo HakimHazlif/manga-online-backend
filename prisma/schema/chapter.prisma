@@ -9,7 +9,7 @@ model Chapter {
   views     Int?     @default(0)
 
   mangaId   String   @map("manga_id")
-  userId    String   @default(1) @map("user_id")
+  userId    String   @map("user_id")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)

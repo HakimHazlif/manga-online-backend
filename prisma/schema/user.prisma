@@ -19,7 +19,7 @@ model User {
 
   notify                Boolean      @default(false)
 
-  roleId                String          @default(3) @map("role_id")
+  roleId                String       @map("role_id")
 
   status                UserStatus   @default(active)
 
