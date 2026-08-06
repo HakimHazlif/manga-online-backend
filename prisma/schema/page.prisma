@@ -1,11 +1,11 @@
 model Page {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
 
   image     String?  @db.VarChar(250)
   slug      Int
   external  Boolean  @default(false)
 
-  chapterId Int      @map("chapter_id")
+  chapterId String   @map("chapter_id")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)

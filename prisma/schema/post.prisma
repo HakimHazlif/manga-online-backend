@@ -1,7 +1,7 @@
 model Post {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
 
-  userId    Int      @map("user_id")
+  userId    String   @map("user_id")
 
   title     String   @db.VarChar(255)
 
@@ -9,7 +9,7 @@ model Post {
 
   content   String   @db.Text
 
-  mangaId   Int?     @map("manga_id")
+  mangaId   String?  @map("manga_id")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)

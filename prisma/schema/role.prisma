@@ -1,5 +1,5 @@
 model Role {
-  id        Int      @id @default(autoincrement())
+  id        String      @id @default(uuid())
 
   name      String   @unique(map: "roles_name_unique") @db.VarChar(255)
   slug      String   @unique(map: "roles_slug_unique") @db.VarChar(255)

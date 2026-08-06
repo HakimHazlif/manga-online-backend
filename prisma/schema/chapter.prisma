@@ -1,5 +1,5 @@
 model Chapter {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
 
   slug      String?  @db.VarChar(250)
   name      String?  @db.VarChar(250)
@@ -8,8 +8,8 @@ model Chapter {
   volume    Int?
   views     Int?     @default(0)
 
-  mangaId   Int      @map("manga_id")
-  userId    Int      @default(1) @map("user_id")
+  mangaId   String   @map("manga_id")
+  userId    String   @default(1) @map("user_id")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)

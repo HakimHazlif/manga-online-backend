@@ -1,5 +1,5 @@
 model User {
-  id                    Int          @id @default(autoincrement())
+  id                    String       @id @default(uuid())
 
   providerId            String?      @map("provider_id") @db.VarChar(255)
 
@@ -19,7 +19,7 @@ model User {
 
   notify                Boolean      @default(false)
 
-  roleId                Int          @default(3) @map("role_id")
+  roleId                String          @default(3) @map("role_id")
 
   status                UserStatus   @default(active)
 

@@ -1,8 +1,8 @@
 model Reaction {
-  id           Int          @id @default(autoincrement())
+  id           String      @id @default(uuid())
 
-  userId       Int          @map("user_id")
-  commentId    Int          @map("comment_id")
+  userId       String      @map("user_id")
+  commentId    String      @map("comment_id")
 
   reactionType ReactionType @default(like) @map("reaction_type")
 

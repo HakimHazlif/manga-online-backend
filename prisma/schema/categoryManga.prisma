@@ -1,6 +1,6 @@
 model CategoryManga {
-  mangaId    Int @map("manga_id")
-  categoryId Int @map("category_id")
+  mangaId    String @map("manga_id")
+  categoryId String @map("category_id")
 
   manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade)
   category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)

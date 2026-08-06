@@ -1,5 +1,5 @@
 model Status {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
 
   label     String   @db.VarChar(250)
 

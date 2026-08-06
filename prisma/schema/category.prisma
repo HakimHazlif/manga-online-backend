@@ -1,5 +1,5 @@
 model Category {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
   name      String   @unique @db.VarChar(50)
   slug      String   @unique @db.VarChar(50)
 

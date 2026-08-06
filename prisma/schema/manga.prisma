@@ -1,12 +1,12 @@
 model Manga {
-  id           Int      @id @default(autoincrement())
+  id           String   @id @default(uuid())
 
   name         String   @db.VarChar(250)
   slug         String   @unique(map: "unique_slug") @db.VarChar(255)
 
-  statusId     Int      @map("status_id")
-  typeId       Int?     @map("type_id")
-  userId       Int      @map("user_id")
+  statusId     String   @map("status_id")
+  typeId       String?  @map("type_id")
+  userId       String   @map("user_id")
 
   author       String?  @db.VarChar(250)
   otherNames   String?  @map("otherNames") @db.VarChar(250)

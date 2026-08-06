@@ -1,5 +1,5 @@
 model Comment {
-  id              Int             @id @default(autoincrement())
+  id              String          @id @default(uuid())
 
   content         String          @db.Text
 
@@ -8,7 +8,7 @@ model Comment {
 
   status          CommentStatus   @default(active)
 
-  userId           Int             @map("user_id")
+  userId           String             @map("user_id")
 
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)

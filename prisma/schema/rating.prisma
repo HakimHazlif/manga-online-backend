@@ -1,11 +1,11 @@
 model Rating {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid())
 
   score     Float    @default(5)
 
-  userId    Int?     @map("user_id")
+  userId    String?  @map("user_id")
 
-  mangaId   Int      @map("manga_id")
+  mangaId   String   @map("manga_id")
 
   ipAddress String?  @map("ip_address") @db.VarChar(255)
 
