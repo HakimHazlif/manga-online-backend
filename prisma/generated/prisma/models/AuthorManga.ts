@@ -20,31 +20,19 @@ export type AuthorMangaModel = runtime.Types.Result.DefaultSelection<Prisma.$Aut
 
 export type AggregateAuthorManga = {
   _count: AuthorMangaCountAggregateOutputType | null
-  _avg: AuthorMangaAvgAggregateOutputType | null
-  _sum: AuthorMangaSumAggregateOutputType | null
   _min: AuthorMangaMinAggregateOutputType | null
   _max: AuthorMangaMaxAggregateOutputType | null
 }
 
-export type AuthorMangaAvgAggregateOutputType = {
-  mangaId: number | null
-  authorId: number | null
-}
-
-export type AuthorMangaSumAggregateOutputType = {
-  mangaId: number | null
-  authorId: number | null
-}
-
 export type AuthorMangaMinAggregateOutputType = {
-  mangaId: number | null
-  authorId: number | null
+  mangaId: string | null
+  authorId: string | null
   type: $Enums.AuthorMangaType | null
 }
 
 export type AuthorMangaMaxAggregateOutputType = {
-  mangaId: number | null
-  authorId: number | null
+  mangaId: string | null
+  authorId: string | null
   type: $Enums.AuthorMangaType | null
 }
 
@@ -55,16 +43,6 @@ export type AuthorMangaCountAggregateOutputType = {
   _all: number
 }
 
-
-export type AuthorMangaAvgAggregateInputType = {
-  mangaId?: true
-  authorId?: true
-}
-
-export type AuthorMangaSumAggregateInputType = {
-  mangaId?: true
-  authorId?: true
-}
 
 export type AuthorMangaMinAggregateInputType = {
   mangaId?: true
@@ -123,18 +101,6 @@ export type AuthorMangaAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: AuthorMangaAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: AuthorMangaSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: AuthorMangaMinAggregateInputType
@@ -165,19 +131,15 @@ export type AuthorMangaGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   _count?: AuthorMangaCountAggregateInputType | true
-  _avg?: AuthorMangaAvgAggregateInputType
-  _sum?: AuthorMangaSumAggregateInputType
   _min?: AuthorMangaMinAggregateInputType
   _max?: AuthorMangaMaxAggregateInputType
 }
 
 export type AuthorMangaGroupByOutputType = {
-  mangaId: number
-  authorId: number
+  mangaId: string
+  authorId: string
   type: $Enums.AuthorMangaType
   _count: AuthorMangaCountAggregateOutputType | null
-  _avg: AuthorMangaAvgAggregateOutputType | null
-  _sum: AuthorMangaSumAggregateOutputType | null
   _min: AuthorMangaMinAggregateOutputType | null
   _max: AuthorMangaMaxAggregateOutputType | null
 }
@@ -201,8 +163,8 @@ export type AuthorMangaWhereInput = {
   AND?: Prisma.AuthorMangaWhereInput | Prisma.AuthorMangaWhereInput[]
   OR?: Prisma.AuthorMangaWhereInput[]
   NOT?: Prisma.AuthorMangaWhereInput | Prisma.AuthorMangaWhereInput[]
-  mangaId?: Prisma.IntFilter<"AuthorManga"> | number
-  authorId?: Prisma.IntFilter<"AuthorManga"> | number
+  mangaId?: Prisma.StringFilter<"AuthorManga"> | string
+  authorId?: Prisma.StringFilter<"AuthorManga"> | string
   type?: Prisma.EnumAuthorMangaTypeFilter<"AuthorManga"> | $Enums.AuthorMangaType
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
@@ -221,8 +183,8 @@ export type AuthorMangaWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AuthorMangaWhereInput | Prisma.AuthorMangaWhereInput[]
   OR?: Prisma.AuthorMangaWhereInput[]
   NOT?: Prisma.AuthorMangaWhereInput | Prisma.AuthorMangaWhereInput[]
-  mangaId?: Prisma.IntFilter<"AuthorManga"> | number
-  authorId?: Prisma.IntFilter<"AuthorManga"> | number
+  mangaId?: Prisma.StringFilter<"AuthorManga"> | string
+  authorId?: Prisma.StringFilter<"AuthorManga"> | string
   type?: Prisma.EnumAuthorMangaTypeFilter<"AuthorManga"> | $Enums.AuthorMangaType
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
   author?: Prisma.XOR<Prisma.AuthorScalarRelationFilter, Prisma.AuthorWhereInput>
@@ -233,18 +195,16 @@ export type AuthorMangaOrderByWithAggregationInput = {
   authorId?: Prisma.SortOrder
   type?: Prisma.SortOrder
   _count?: Prisma.AuthorMangaCountOrderByAggregateInput
-  _avg?: Prisma.AuthorMangaAvgOrderByAggregateInput
   _max?: Prisma.AuthorMangaMaxOrderByAggregateInput
   _min?: Prisma.AuthorMangaMinOrderByAggregateInput
-  _sum?: Prisma.AuthorMangaSumOrderByAggregateInput
 }
 
 export type AuthorMangaScalarWhereWithAggregatesInput = {
   AND?: Prisma.AuthorMangaScalarWhereWithAggregatesInput | Prisma.AuthorMangaScalarWhereWithAggregatesInput[]
   OR?: Prisma.AuthorMangaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuthorMangaScalarWhereWithAggregatesInput | Prisma.AuthorMangaScalarWhereWithAggregatesInput[]
-  mangaId?: Prisma.IntWithAggregatesFilter<"AuthorManga"> | number
-  authorId?: Prisma.IntWithAggregatesFilter<"AuthorManga"> | number
+  mangaId?: Prisma.StringWithAggregatesFilter<"AuthorManga"> | string
+  authorId?: Prisma.StringWithAggregatesFilter<"AuthorManga"> | string
   type?: Prisma.EnumAuthorMangaTypeWithAggregatesFilter<"AuthorManga"> | $Enums.AuthorMangaType
 }
 
@@ -255,8 +215,8 @@ export type AuthorMangaCreateInput = {
 }
 
 export type AuthorMangaUncheckedCreateInput = {
-  mangaId: number
-  authorId: number
+  mangaId: string
+  authorId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -267,14 +227,14 @@ export type AuthorMangaUpdateInput = {
 }
 
 export type AuthorMangaUncheckedUpdateInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
 export type AuthorMangaCreateManyInput = {
-  mangaId: number
-  authorId: number
+  mangaId: string
+  authorId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -283,8 +243,8 @@ export type AuthorMangaUpdateManyMutationInput = {
 }
 
 export type AuthorMangaUncheckedUpdateManyInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
@@ -299,8 +259,8 @@ export type AuthorMangaOrderByRelationAggregateInput = {
 }
 
 export type AuthorMangaMangaIdAuthorIdTypeCompoundUniqueInput = {
-  mangaId: number
-  authorId: number
+  mangaId: string
+  authorId: string
   type: $Enums.AuthorMangaType
 }
 
@@ -308,11 +268,6 @@ export type AuthorMangaCountOrderByAggregateInput = {
   mangaId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   type?: Prisma.SortOrder
-}
-
-export type AuthorMangaAvgOrderByAggregateInput = {
-  mangaId?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
 }
 
 export type AuthorMangaMaxOrderByAggregateInput = {
@@ -325,11 +280,6 @@ export type AuthorMangaMinOrderByAggregateInput = {
   mangaId?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   type?: Prisma.SortOrder
-}
-
-export type AuthorMangaSumOrderByAggregateInput = {
-  mangaId?: Prisma.SortOrder
-  authorId?: Prisma.SortOrder
 }
 
 export type AuthorMangaCreateNestedManyWithoutAuthorInput = {
@@ -426,7 +376,7 @@ export type AuthorMangaCreateWithoutAuthorInput = {
 }
 
 export type AuthorMangaUncheckedCreateWithoutAuthorInput = {
-  mangaId: number
+  mangaId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -460,8 +410,8 @@ export type AuthorMangaScalarWhereInput = {
   AND?: Prisma.AuthorMangaScalarWhereInput | Prisma.AuthorMangaScalarWhereInput[]
   OR?: Prisma.AuthorMangaScalarWhereInput[]
   NOT?: Prisma.AuthorMangaScalarWhereInput | Prisma.AuthorMangaScalarWhereInput[]
-  mangaId?: Prisma.IntFilter<"AuthorManga"> | number
-  authorId?: Prisma.IntFilter<"AuthorManga"> | number
+  mangaId?: Prisma.StringFilter<"AuthorManga"> | string
+  authorId?: Prisma.StringFilter<"AuthorManga"> | string
   type?: Prisma.EnumAuthorMangaTypeFilter<"AuthorManga"> | $Enums.AuthorMangaType
 }
 
@@ -471,7 +421,7 @@ export type AuthorMangaCreateWithoutMangaInput = {
 }
 
 export type AuthorMangaUncheckedCreateWithoutMangaInput = {
-  authorId: number
+  authorId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -502,7 +452,7 @@ export type AuthorMangaUpdateManyWithWhereWithoutMangaInput = {
 }
 
 export type AuthorMangaCreateManyAuthorInput = {
-  mangaId: number
+  mangaId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -512,17 +462,17 @@ export type AuthorMangaUpdateWithoutAuthorInput = {
 }
 
 export type AuthorMangaUncheckedUpdateWithoutAuthorInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
 export type AuthorMangaUncheckedUpdateManyWithoutAuthorInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
 export type AuthorMangaCreateManyMangaInput = {
-  authorId: number
+  authorId: string
   type?: $Enums.AuthorMangaType
 }
 
@@ -532,12 +482,12 @@ export type AuthorMangaUpdateWithoutMangaInput = {
 }
 
 export type AuthorMangaUncheckedUpdateWithoutMangaInput = {
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
 export type AuthorMangaUncheckedUpdateManyWithoutMangaInput = {
-  authorId?: Prisma.IntFieldUpdateOperationsInput | number
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
 }
 
@@ -594,8 +544,8 @@ export type $AuthorMangaPayload<ExtArgs extends runtime.Types.Extensions.Interna
     author: Prisma.$AuthorPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    mangaId: number
-    authorId: number
+    mangaId: string
+    authorId: string
     type: $Enums.AuthorMangaType
   }, ExtArgs["result"]["authorManga"]>
   composites: {}
@@ -1022,8 +972,8 @@ export interface Prisma__AuthorMangaClient<T, Null = never, ExtArgs extends runt
  * Fields of the AuthorManga model
  */
 export interface AuthorMangaFieldRefs {
-  readonly mangaId: Prisma.FieldRef<"AuthorManga", 'Int'>
-  readonly authorId: Prisma.FieldRef<"AuthorManga", 'Int'>
+  readonly mangaId: Prisma.FieldRef<"AuthorManga", 'String'>
+  readonly authorId: Prisma.FieldRef<"AuthorManga", 'String'>
   readonly type: Prisma.FieldRef<"AuthorManga", 'AuthorMangaType'>
 }
     

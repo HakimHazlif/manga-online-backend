@@ -27,43 +27,37 @@ export type AggregateChapter = {
 }
 
 export type ChapterAvgAggregateOutputType = {
-  id: number | null
   volume: number | null
   views: number | null
-  mangaId: number | null
-  userId: number | null
 }
 
 export type ChapterSumAggregateOutputType = {
-  id: number | null
   volume: number | null
   views: number | null
-  mangaId: number | null
-  userId: number | null
 }
 
 export type ChapterMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   slug: string | null
   name: string | null
   number: string | null
   volume: number | null
   views: number | null
-  mangaId: number | null
-  userId: number | null
+  mangaId: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ChapterMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   slug: string | null
   name: string | null
   number: string | null
   volume: number | null
   views: number | null
-  mangaId: number | null
-  userId: number | null
+  mangaId: string | null
+  userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -84,19 +78,13 @@ export type ChapterCountAggregateOutputType = {
 
 
 export type ChapterAvgAggregateInputType = {
-  id?: true
   volume?: true
   views?: true
-  mangaId?: true
-  userId?: true
 }
 
 export type ChapterSumAggregateInputType = {
-  id?: true
   volume?: true
   views?: true
-  mangaId?: true
-  userId?: true
 }
 
 export type ChapterMinAggregateInputType = {
@@ -226,14 +214,14 @@ export type ChapterGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 export type ChapterGroupByOutputType = {
-  id: number
+  id: string
   slug: string | null
   name: string | null
   number: string
   volume: number | null
   views: number | null
-  mangaId: number
-  userId: number
+  mangaId: string
+  userId: string
   createdAt: Date
   updatedAt: Date
   _count: ChapterCountAggregateOutputType | null
@@ -262,14 +250,14 @@ export type ChapterWhereInput = {
   AND?: Prisma.ChapterWhereInput | Prisma.ChapterWhereInput[]
   OR?: Prisma.ChapterWhereInput[]
   NOT?: Prisma.ChapterWhereInput | Prisma.ChapterWhereInput[]
-  id?: Prisma.IntFilter<"Chapter"> | number
+  id?: Prisma.StringFilter<"Chapter"> | string
   slug?: Prisma.StringNullableFilter<"Chapter"> | string | null
   name?: Prisma.StringNullableFilter<"Chapter"> | string | null
   number?: Prisma.StringFilter<"Chapter"> | string
   volume?: Prisma.IntNullableFilter<"Chapter"> | number | null
   views?: Prisma.IntNullableFilter<"Chapter"> | number | null
-  mangaId?: Prisma.IntFilter<"Chapter"> | number
-  userId?: Prisma.IntFilter<"Chapter"> | number
+  mangaId?: Prisma.StringFilter<"Chapter"> | string
+  userId?: Prisma.StringFilter<"Chapter"> | string
   createdAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
@@ -298,7 +286,7 @@ export type ChapterOrderByWithRelationInput = {
 }
 
 export type ChapterWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.ChapterWhereInput | Prisma.ChapterWhereInput[]
   OR?: Prisma.ChapterWhereInput[]
   NOT?: Prisma.ChapterWhereInput | Prisma.ChapterWhereInput[]
@@ -307,8 +295,8 @@ export type ChapterWhereUniqueInput = Prisma.AtLeast<{
   number?: Prisma.StringFilter<"Chapter"> | string
   volume?: Prisma.IntNullableFilter<"Chapter"> | number | null
   views?: Prisma.IntNullableFilter<"Chapter"> | number | null
-  mangaId?: Prisma.IntFilter<"Chapter"> | number
-  userId?: Prisma.IntFilter<"Chapter"> | number
+  mangaId?: Prisma.StringFilter<"Chapter"> | string
+  userId?: Prisma.StringFilter<"Chapter"> | string
   createdAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
@@ -340,19 +328,20 @@ export type ChapterScalarWhereWithAggregatesInput = {
   AND?: Prisma.ChapterScalarWhereWithAggregatesInput | Prisma.ChapterScalarWhereWithAggregatesInput[]
   OR?: Prisma.ChapterScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ChapterScalarWhereWithAggregatesInput | Prisma.ChapterScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Chapter"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Chapter"> | string
   slug?: Prisma.StringNullableWithAggregatesFilter<"Chapter"> | string | null
   name?: Prisma.StringNullableWithAggregatesFilter<"Chapter"> | string | null
   number?: Prisma.StringWithAggregatesFilter<"Chapter"> | string
   volume?: Prisma.IntNullableWithAggregatesFilter<"Chapter"> | number | null
   views?: Prisma.IntNullableWithAggregatesFilter<"Chapter"> | number | null
-  mangaId?: Prisma.IntWithAggregatesFilter<"Chapter"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Chapter"> | number
+  mangaId?: Prisma.StringWithAggregatesFilter<"Chapter"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"Chapter"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Chapter"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Chapter"> | Date | string
 }
 
 export type ChapterCreateInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -361,21 +350,21 @@ export type ChapterCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   manga: Prisma.MangaCreateNestedOneWithoutChaptersInput
-  user?: Prisma.UserCreateNestedOneWithoutChaptersInput
+  user: Prisma.UserCreateNestedOneWithoutChaptersInput
   pages?: Prisma.PageCreateNestedManyWithoutChapterInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutChapterInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutChapterInput
 }
 
 export type ChapterUncheckedCreateInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
-  userId?: number
+  mangaId: string
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   pages?: Prisma.PageUncheckedCreateNestedManyWithoutChapterInput
@@ -384,6 +373,7 @@ export type ChapterUncheckedCreateInput = {
 }
 
 export type ChapterUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -399,14 +389,14 @@ export type ChapterUpdateInput = {
 }
 
 export type ChapterUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pages?: Prisma.PageUncheckedUpdateManyWithoutChapterNestedInput
@@ -415,19 +405,20 @@ export type ChapterUncheckedUpdateInput = {
 }
 
 export type ChapterCreateManyInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
-  userId?: number
+  mangaId: string
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ChapterUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -438,14 +429,14 @@ export type ChapterUpdateManyMutationInput = {
 }
 
 export type ChapterUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -469,11 +460,8 @@ export type ChapterCountOrderByAggregateInput = {
 }
 
 export type ChapterAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   volume?: Prisma.SortOrder
   views?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type ChapterMaxOrderByAggregateInput = {
@@ -503,11 +491,8 @@ export type ChapterMinOrderByAggregateInput = {
 }
 
 export type ChapterSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   volume?: Prisma.SortOrder
   views?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type ChapterListRelationFilter = {
@@ -541,8 +526,12 @@ export type ChapterUpdateOneWithoutBookmarksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ChapterUpdateToOneWithWhereWithoutBookmarksInput, Prisma.ChapterUpdateWithoutBookmarksInput>, Prisma.ChapterUncheckedUpdateWithoutBookmarksInput>
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ChapterCreateNestedOneWithoutFavoritesInput = {
@@ -660,6 +649,7 @@ export type ChapterUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type ChapterCreateWithoutBookmarksInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -668,20 +658,20 @@ export type ChapterCreateWithoutBookmarksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   manga: Prisma.MangaCreateNestedOneWithoutChaptersInput
-  user?: Prisma.UserCreateNestedOneWithoutChaptersInput
+  user: Prisma.UserCreateNestedOneWithoutChaptersInput
   pages?: Prisma.PageCreateNestedManyWithoutChapterInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutChapterInput
 }
 
 export type ChapterUncheckedCreateWithoutBookmarksInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
-  userId?: number
+  mangaId: string
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   pages?: Prisma.PageUncheckedCreateNestedManyWithoutChapterInput
@@ -705,6 +695,7 @@ export type ChapterUpdateToOneWithWhereWithoutBookmarksInput = {
 }
 
 export type ChapterUpdateWithoutBookmarksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -719,14 +710,14 @@ export type ChapterUpdateWithoutBookmarksInput = {
 }
 
 export type ChapterUncheckedUpdateWithoutBookmarksInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pages?: Prisma.PageUncheckedUpdateManyWithoutChapterNestedInput
@@ -734,6 +725,7 @@ export type ChapterUncheckedUpdateWithoutBookmarksInput = {
 }
 
 export type ChapterCreateWithoutFavoritesInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -742,20 +734,20 @@ export type ChapterCreateWithoutFavoritesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   manga: Prisma.MangaCreateNestedOneWithoutChaptersInput
-  user?: Prisma.UserCreateNestedOneWithoutChaptersInput
+  user: Prisma.UserCreateNestedOneWithoutChaptersInput
   pages?: Prisma.PageCreateNestedManyWithoutChapterInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutChapterInput
 }
 
 export type ChapterUncheckedCreateWithoutFavoritesInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
-  userId?: number
+  mangaId: string
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   pages?: Prisma.PageUncheckedCreateNestedManyWithoutChapterInput
@@ -779,6 +771,7 @@ export type ChapterUpdateToOneWithWhereWithoutFavoritesInput = {
 }
 
 export type ChapterUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -793,14 +786,14 @@ export type ChapterUpdateWithoutFavoritesInput = {
 }
 
 export type ChapterUncheckedUpdateWithoutFavoritesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pages?: Prisma.PageUncheckedUpdateManyWithoutChapterNestedInput
@@ -808,6 +801,7 @@ export type ChapterUncheckedUpdateWithoutFavoritesInput = {
 }
 
 export type ChapterCreateWithoutMangaInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -815,20 +809,20 @@ export type ChapterCreateWithoutMangaInput = {
   views?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutChaptersInput
+  user: Prisma.UserCreateNestedOneWithoutChaptersInput
   pages?: Prisma.PageCreateNestedManyWithoutChapterInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutChapterInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutChapterInput
 }
 
 export type ChapterUncheckedCreateWithoutMangaInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  userId?: number
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   pages?: Prisma.PageUncheckedCreateNestedManyWithoutChapterInput
@@ -866,19 +860,20 @@ export type ChapterScalarWhereInput = {
   AND?: Prisma.ChapterScalarWhereInput | Prisma.ChapterScalarWhereInput[]
   OR?: Prisma.ChapterScalarWhereInput[]
   NOT?: Prisma.ChapterScalarWhereInput | Prisma.ChapterScalarWhereInput[]
-  id?: Prisma.IntFilter<"Chapter"> | number
+  id?: Prisma.StringFilter<"Chapter"> | string
   slug?: Prisma.StringNullableFilter<"Chapter"> | string | null
   name?: Prisma.StringNullableFilter<"Chapter"> | string | null
   number?: Prisma.StringFilter<"Chapter"> | string
   volume?: Prisma.IntNullableFilter<"Chapter"> | number | null
   views?: Prisma.IntNullableFilter<"Chapter"> | number | null
-  mangaId?: Prisma.IntFilter<"Chapter"> | number
-  userId?: Prisma.IntFilter<"Chapter"> | number
+  mangaId?: Prisma.StringFilter<"Chapter"> | string
+  userId?: Prisma.StringFilter<"Chapter"> | string
   createdAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Chapter"> | Date | string
 }
 
 export type ChapterCreateWithoutPagesInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -887,20 +882,20 @@ export type ChapterCreateWithoutPagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   manga: Prisma.MangaCreateNestedOneWithoutChaptersInput
-  user?: Prisma.UserCreateNestedOneWithoutChaptersInput
+  user: Prisma.UserCreateNestedOneWithoutChaptersInput
   bookmarks?: Prisma.BookmarkCreateNestedManyWithoutChapterInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutChapterInput
 }
 
 export type ChapterUncheckedCreateWithoutPagesInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
-  userId?: number
+  mangaId: string
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutChapterInput
@@ -924,6 +919,7 @@ export type ChapterUpdateToOneWithWhereWithoutPagesInput = {
 }
 
 export type ChapterUpdateWithoutPagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -938,14 +934,14 @@ export type ChapterUpdateWithoutPagesInput = {
 }
 
 export type ChapterUncheckedUpdateWithoutPagesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutChapterNestedInput
@@ -953,6 +949,7 @@ export type ChapterUncheckedUpdateWithoutPagesInput = {
 }
 
 export type ChapterCreateWithoutUserInput = {
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
@@ -967,13 +964,13 @@ export type ChapterCreateWithoutUserInput = {
 }
 
 export type ChapterUncheckedCreateWithoutUserInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
+  mangaId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   pages?: Prisma.PageUncheckedCreateNestedManyWithoutChapterInput
@@ -1008,18 +1005,19 @@ export type ChapterUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type ChapterCreateManyMangaInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  userId?: number
+  userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ChapterUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1034,13 +1032,13 @@ export type ChapterUpdateWithoutMangaInput = {
 }
 
 export type ChapterUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pages?: Prisma.PageUncheckedUpdateManyWithoutChapterNestedInput
@@ -1049,30 +1047,31 @@ export type ChapterUncheckedUpdateWithoutMangaInput = {
 }
 
 export type ChapterUncheckedUpdateManyWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ChapterCreateManyUserInput = {
-  id?: number
+  id?: string
   slug?: string | null
   name?: string | null
   number: string
   volume?: number | null
   views?: number | null
-  mangaId: number
+  mangaId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ChapterUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1087,13 +1086,13 @@ export type ChapterUpdateWithoutUserInput = {
 }
 
 export type ChapterUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   pages?: Prisma.PageUncheckedUpdateManyWithoutChapterNestedInput
@@ -1102,13 +1101,13 @@ export type ChapterUncheckedUpdateWithoutUserInput = {
 }
 
 export type ChapterUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   number?: Prisma.StringFieldUpdateOperationsInput | string
   volume?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   views?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1252,14 +1251,14 @@ export type $ChapterPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     favorites: Prisma.$FavoritePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     slug: string | null
     name: string | null
     number: string
     volume: number | null
     views: number | null
-    mangaId: number
-    userId: number
+    mangaId: string
+    userId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["chapter"]>
@@ -1690,14 +1689,14 @@ export interface Prisma__ChapterClient<T, Null = never, ExtArgs extends runtime.
  * Fields of the Chapter model
  */
 export interface ChapterFieldRefs {
-  readonly id: Prisma.FieldRef<"Chapter", 'Int'>
+  readonly id: Prisma.FieldRef<"Chapter", 'String'>
   readonly slug: Prisma.FieldRef<"Chapter", 'String'>
   readonly name: Prisma.FieldRef<"Chapter", 'String'>
   readonly number: Prisma.FieldRef<"Chapter", 'String'>
   readonly volume: Prisma.FieldRef<"Chapter", 'Int'>
   readonly views: Prisma.FieldRef<"Chapter", 'Int'>
-  readonly mangaId: Prisma.FieldRef<"Chapter", 'Int'>
-  readonly userId: Prisma.FieldRef<"Chapter", 'Int'>
+  readonly mangaId: Prisma.FieldRef<"Chapter", 'String'>
+  readonly userId: Prisma.FieldRef<"Chapter", 'String'>
   readonly createdAt: Prisma.FieldRef<"Chapter", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Chapter", 'DateTime'>
 }

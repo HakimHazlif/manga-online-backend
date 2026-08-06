@@ -27,33 +27,29 @@ export type AggregatePage = {
 }
 
 export type PageAvgAggregateOutputType = {
-  id: number | null
   slug: number | null
-  chapterId: number | null
 }
 
 export type PageSumAggregateOutputType = {
-  id: number | null
   slug: number | null
-  chapterId: number | null
 }
 
 export type PageMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   image: string | null
   slug: number | null
   external: boolean | null
-  chapterId: number | null
+  chapterId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PageMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   image: string | null
   slug: number | null
   external: boolean | null
-  chapterId: number | null
+  chapterId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -71,15 +67,11 @@ export type PageCountAggregateOutputType = {
 
 
 export type PageAvgAggregateInputType = {
-  id?: true
   slug?: true
-  chapterId?: true
 }
 
 export type PageSumAggregateInputType = {
-  id?: true
   slug?: true
-  chapterId?: true
 }
 
 export type PageMinAggregateInputType = {
@@ -200,11 +192,11 @@ export type PageGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type PageGroupByOutputType = {
-  id: number
+  id: string
   image: string | null
   slug: number
   external: boolean
-  chapterId: number
+  chapterId: string
   createdAt: Date
   updatedAt: Date
   _count: PageCountAggregateOutputType | null
@@ -233,11 +225,11 @@ export type PageWhereInput = {
   AND?: Prisma.PageWhereInput | Prisma.PageWhereInput[]
   OR?: Prisma.PageWhereInput[]
   NOT?: Prisma.PageWhereInput | Prisma.PageWhereInput[]
-  id?: Prisma.IntFilter<"Page"> | number
+  id?: Prisma.StringFilter<"Page"> | string
   image?: Prisma.StringNullableFilter<"Page"> | string | null
   slug?: Prisma.IntFilter<"Page"> | number
   external?: Prisma.BoolFilter<"Page"> | boolean
-  chapterId?: Prisma.IntFilter<"Page"> | number
+  chapterId?: Prisma.StringFilter<"Page"> | string
   createdAt?: Prisma.DateTimeFilter<"Page"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Page"> | Date | string
   chapter?: Prisma.XOR<Prisma.ChapterScalarRelationFilter, Prisma.ChapterWhereInput>
@@ -255,14 +247,14 @@ export type PageOrderByWithRelationInput = {
 }
 
 export type PageWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.PageWhereInput | Prisma.PageWhereInput[]
   OR?: Prisma.PageWhereInput[]
   NOT?: Prisma.PageWhereInput | Prisma.PageWhereInput[]
   image?: Prisma.StringNullableFilter<"Page"> | string | null
   slug?: Prisma.IntFilter<"Page"> | number
   external?: Prisma.BoolFilter<"Page"> | boolean
-  chapterId?: Prisma.IntFilter<"Page"> | number
+  chapterId?: Prisma.StringFilter<"Page"> | string
   createdAt?: Prisma.DateTimeFilter<"Page"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Page"> | Date | string
   chapter?: Prisma.XOR<Prisma.ChapterScalarRelationFilter, Prisma.ChapterWhereInput>
@@ -287,16 +279,17 @@ export type PageScalarWhereWithAggregatesInput = {
   AND?: Prisma.PageScalarWhereWithAggregatesInput | Prisma.PageScalarWhereWithAggregatesInput[]
   OR?: Prisma.PageScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PageScalarWhereWithAggregatesInput | Prisma.PageScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Page"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Page"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"Page"> | string | null
   slug?: Prisma.IntWithAggregatesFilter<"Page"> | number
   external?: Prisma.BoolWithAggregatesFilter<"Page"> | boolean
-  chapterId?: Prisma.IntWithAggregatesFilter<"Page"> | number
+  chapterId?: Prisma.StringWithAggregatesFilter<"Page"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Page"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Page"> | Date | string
 }
 
 export type PageCreateInput = {
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
@@ -306,16 +299,17 @@ export type PageCreateInput = {
 }
 
 export type PageUncheckedCreateInput = {
-  id?: number
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
-  chapterId: number
+  chapterId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PageUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -325,26 +319,27 @@ export type PageUpdateInput = {
 }
 
 export type PageUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  chapterId?: Prisma.IntFieldUpdateOperationsInput | number
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PageCreateManyInput = {
-  id?: number
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
-  chapterId: number
+  chapterId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PageUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -353,11 +348,11 @@ export type PageUpdateManyMutationInput = {
 }
 
 export type PageUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  chapterId?: Prisma.IntFieldUpdateOperationsInput | number
+  chapterId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -383,9 +378,7 @@ export type PageCountOrderByAggregateInput = {
 }
 
 export type PageAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
 }
 
 export type PageMaxOrderByAggregateInput = {
@@ -409,9 +402,7 @@ export type PageMinOrderByAggregateInput = {
 }
 
 export type PageSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
 }
 
 export type PageCreateNestedManyWithoutChapterInput = {
@@ -457,6 +448,7 @@ export type PageUncheckedUpdateManyWithoutChapterNestedInput = {
 }
 
 export type PageCreateWithoutChapterInput = {
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
@@ -465,7 +457,7 @@ export type PageCreateWithoutChapterInput = {
 }
 
 export type PageUncheckedCreateWithoutChapterInput = {
-  id?: number
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
@@ -503,17 +495,17 @@ export type PageScalarWhereInput = {
   AND?: Prisma.PageScalarWhereInput | Prisma.PageScalarWhereInput[]
   OR?: Prisma.PageScalarWhereInput[]
   NOT?: Prisma.PageScalarWhereInput | Prisma.PageScalarWhereInput[]
-  id?: Prisma.IntFilter<"Page"> | number
+  id?: Prisma.StringFilter<"Page"> | string
   image?: Prisma.StringNullableFilter<"Page"> | string | null
   slug?: Prisma.IntFilter<"Page"> | number
   external?: Prisma.BoolFilter<"Page"> | boolean
-  chapterId?: Prisma.IntFilter<"Page"> | number
+  chapterId?: Prisma.StringFilter<"Page"> | string
   createdAt?: Prisma.DateTimeFilter<"Page"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Page"> | Date | string
 }
 
 export type PageCreateManyChapterInput = {
-  id?: number
+  id?: string
   image?: string | null
   slug: number
   external?: boolean
@@ -522,6 +514,7 @@ export type PageCreateManyChapterInput = {
 }
 
 export type PageUpdateWithoutChapterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -530,7 +523,7 @@ export type PageUpdateWithoutChapterInput = {
 }
 
 export type PageUncheckedUpdateWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -539,7 +532,7 @@ export type PageUncheckedUpdateWithoutChapterInput = {
 }
 
 export type PageUncheckedUpdateManyWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.IntFieldUpdateOperationsInput | number
   external?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -609,11 +602,11 @@ export type $PagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     chapter: Prisma.$ChapterPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     image: string | null
     slug: number
     external: boolean
-    chapterId: number
+    chapterId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["page"]>
@@ -1040,11 +1033,11 @@ export interface Prisma__PageClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Page model
  */
 export interface PageFieldRefs {
-  readonly id: Prisma.FieldRef<"Page", 'Int'>
+  readonly id: Prisma.FieldRef<"Page", 'String'>
   readonly image: Prisma.FieldRef<"Page", 'String'>
   readonly slug: Prisma.FieldRef<"Page", 'Int'>
   readonly external: Prisma.FieldRef<"Page", 'Boolean'>
-  readonly chapterId: Prisma.FieldRef<"Page", 'Int'>
+  readonly chapterId: Prisma.FieldRef<"Page", 'String'>
   readonly createdAt: Prisma.FieldRef<"Page", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Page", 'DateTime'>
 }

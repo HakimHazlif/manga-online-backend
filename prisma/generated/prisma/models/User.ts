@@ -20,24 +20,12 @@ export type UserModel = runtime.Types.Result.DefaultSelection<Prisma.$UserPayloa
 
 export type AggregateUser = {
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
 
-export type UserAvgAggregateOutputType = {
-  id: number | null
-  roleId: number | null
-}
-
-export type UserSumAggregateOutputType = {
-  id: number | null
-  roleId: number | null
-}
-
 export type UserMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   providerId: string | null
   authProvider: $Enums.OAuthProvider | null
   username: string | null
@@ -47,7 +35,7 @@ export type UserMinAggregateOutputType = {
   avatar: string | null
   theme: $Enums.Theme | null
   notify: boolean | null
-  roleId: number | null
+  roleId: string | null
   status: $Enums.UserStatus | null
   refreshToken: string | null
   isVerified: boolean | null
@@ -60,7 +48,7 @@ export type UserMinAggregateOutputType = {
 }
 
 export type UserMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   providerId: string | null
   authProvider: $Enums.OAuthProvider | null
   username: string | null
@@ -70,7 +58,7 @@ export type UserMaxAggregateOutputType = {
   avatar: string | null
   theme: $Enums.Theme | null
   notify: boolean | null
-  roleId: number | null
+  roleId: string | null
   status: $Enums.UserStatus | null
   refreshToken: string | null
   isVerified: boolean | null
@@ -106,16 +94,6 @@ export type UserCountAggregateOutputType = {
   _all: number
 }
 
-
-export type UserAvgAggregateInputType = {
-  id?: true
-  roleId?: true
-}
-
-export type UserSumAggregateInputType = {
-  id?: true
-  roleId?: true
-}
 
 export type UserMinAggregateInputType = {
   id?: true
@@ -225,18 +203,6 @@ export type UserAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: UserAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: UserSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: UserMinAggregateInputType
@@ -267,14 +233,12 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
   take?: number
   skip?: number
   _count?: UserCountAggregateInputType | true
-  _avg?: UserAvgAggregateInputType
-  _sum?: UserSumAggregateInputType
   _min?: UserMinAggregateInputType
   _max?: UserMaxAggregateInputType
 }
 
 export type UserGroupByOutputType = {
-  id: number
+  id: string
   providerId: string | null
   authProvider: $Enums.OAuthProvider | null
   username: string
@@ -284,7 +248,7 @@ export type UserGroupByOutputType = {
   avatar: string | null
   theme: $Enums.Theme
   notify: boolean
-  roleId: number
+  roleId: string
   status: $Enums.UserStatus
   refreshToken: string | null
   isVerified: boolean
@@ -295,8 +259,6 @@ export type UserGroupByOutputType = {
   passwordResetExpires: Date | null
   passwordChangedAt: Date | null
   _count: UserCountAggregateOutputType | null
-  _avg: UserAvgAggregateOutputType | null
-  _sum: UserSumAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
 }
@@ -320,7 +282,7 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  id?: Prisma.IntFilter<"User"> | number
+  id?: Prisma.StringFilter<"User"> | string
   providerId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumOAuthProviderNullableFilter<"User"> | $Enums.OAuthProvider | null
   username?: Prisma.StringFilter<"User"> | string
@@ -330,7 +292,7 @@ export type UserWhereInput = {
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
   notify?: Prisma.BoolFilter<"User"> | boolean
-  roleId?: Prisma.IntFilter<"User"> | number
+  roleId?: Prisma.StringFilter<"User"> | string
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   refreshToken?: Prisma.StringNullableFilter<"User"> | string | null
   isVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -384,7 +346,7 @@ export type UserOrderByWithRelationInput = {
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   username?: string
   email?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -397,7 +359,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
   notify?: Prisma.BoolFilter<"User"> | boolean
-  roleId?: Prisma.IntFilter<"User"> | number
+  roleId?: Prisma.StringFilter<"User"> | string
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   refreshToken?: Prisma.StringNullableFilter<"User"> | string | null
   isVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -440,17 +402,15 @@ export type UserOrderByWithAggregationInput = {
   passwordResetExpires?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
-  _avg?: Prisma.UserAvgOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
-  _sum?: Prisma.UserSumOrderByAggregateInput
 }
 
 export type UserScalarWhereWithAggregatesInput = {
   AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"User"> | number
+  id?: Prisma.StringWithAggregatesFilter<"User"> | string
   providerId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   authProvider?: Prisma.EnumOAuthProviderNullableWithAggregatesFilter<"User"> | $Enums.OAuthProvider | null
   username?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -460,7 +420,7 @@ export type UserScalarWhereWithAggregatesInput = {
   avatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   theme?: Prisma.EnumThemeWithAggregatesFilter<"User"> | $Enums.Theme
   notify?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  roleId?: Prisma.IntWithAggregatesFilter<"User"> | number
+  roleId?: Prisma.StringWithAggregatesFilter<"User"> | string
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   refreshToken?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -473,6 +433,7 @@ export type UserScalarWhereWithAggregatesInput = {
 }
 
 export type UserCreateInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -503,7 +464,7 @@ export type UserCreateInput = {
 }
 
 export type UserUncheckedCreateInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -513,7 +474,7 @@ export type UserUncheckedCreateInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -534,6 +495,7 @@ export type UserUncheckedCreateInput = {
 }
 
 export type UserUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -564,7 +526,7 @@ export type UserUpdateInput = {
 }
 
 export type UserUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -574,7 +536,7 @@ export type UserUncheckedUpdateInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -595,7 +557,7 @@ export type UserUncheckedUpdateInput = {
 }
 
 export type UserCreateManyInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -605,7 +567,7 @@ export type UserCreateManyInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -618,6 +580,7 @@ export type UserCreateManyInput = {
 }
 
 export type UserUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -639,7 +602,7 @@ export type UserUpdateManyMutationInput = {
 }
 
 export type UserUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -649,7 +612,7 @@ export type UserUncheckedUpdateManyInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -704,11 +667,6 @@ export type UserCountOrderByAggregateInput = {
   passwordChangedAt?: Prisma.SortOrder
 }
 
-export type UserAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
-}
-
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   providerId?: Prisma.SortOrder
@@ -753,11 +711,6 @@ export type UserMinOrderByAggregateInput = {
   passwordResetToken?: Prisma.SortOrder
   passwordResetExpires?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
-}
-
-export type UserSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
 }
 
 export type UserCreateNestedOneWithoutBookmarksInput = {
@@ -933,6 +886,7 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 }
 
 export type UserCreateWithoutBookmarksInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -962,7 +916,7 @@ export type UserCreateWithoutBookmarksInput = {
 }
 
 export type UserUncheckedCreateWithoutBookmarksInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -972,7 +926,7 @@ export type UserUncheckedCreateWithoutBookmarksInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1008,6 +962,7 @@ export type UserUpdateToOneWithWhereWithoutBookmarksInput = {
 }
 
 export type UserUpdateWithoutBookmarksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1037,7 +992,7 @@ export type UserUpdateWithoutBookmarksInput = {
 }
 
 export type UserUncheckedUpdateWithoutBookmarksInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1047,7 +1002,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1067,6 +1022,7 @@ export type UserUncheckedUpdateWithoutBookmarksInput = {
 }
 
 export type UserCreateWithoutChaptersInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1096,7 +1052,7 @@ export type UserCreateWithoutChaptersInput = {
 }
 
 export type UserUncheckedCreateWithoutChaptersInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1106,7 +1062,7 @@ export type UserUncheckedCreateWithoutChaptersInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1142,6 +1098,7 @@ export type UserUpdateToOneWithWhereWithoutChaptersInput = {
 }
 
 export type UserUpdateWithoutChaptersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1171,7 +1128,7 @@ export type UserUpdateWithoutChaptersInput = {
 }
 
 export type UserUncheckedUpdateWithoutChaptersInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1181,7 +1138,7 @@ export type UserUncheckedUpdateWithoutChaptersInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1201,6 +1158,7 @@ export type UserUncheckedUpdateWithoutChaptersInput = {
 }
 
 export type UserCreateWithoutCommentsInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1230,7 +1188,7 @@ export type UserCreateWithoutCommentsInput = {
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1240,7 +1198,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1276,6 +1234,7 @@ export type UserUpdateToOneWithWhereWithoutCommentsInput = {
 }
 
 export type UserUpdateWithoutCommentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1305,7 +1264,7 @@ export type UserUpdateWithoutCommentsInput = {
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1315,7 +1274,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1335,6 +1294,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
 }
 
 export type UserCreateWithoutFavoritesInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1364,7 +1324,7 @@ export type UserCreateWithoutFavoritesInput = {
 }
 
 export type UserUncheckedCreateWithoutFavoritesInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1374,7 +1334,7 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1410,6 +1370,7 @@ export type UserUpdateToOneWithWhereWithoutFavoritesInput = {
 }
 
 export type UserUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1439,7 +1400,7 @@ export type UserUpdateWithoutFavoritesInput = {
 }
 
 export type UserUncheckedUpdateWithoutFavoritesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1449,7 +1410,7 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1469,6 +1430,7 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
 }
 
 export type UserCreateWithoutMangaInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1498,7 +1460,7 @@ export type UserCreateWithoutMangaInput = {
 }
 
 export type UserUncheckedCreateWithoutMangaInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1508,7 +1470,7 @@ export type UserUncheckedCreateWithoutMangaInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1544,6 +1506,7 @@ export type UserUpdateToOneWithWhereWithoutMangaInput = {
 }
 
 export type UserUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1573,7 +1536,7 @@ export type UserUpdateWithoutMangaInput = {
 }
 
 export type UserUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1583,7 +1546,7 @@ export type UserUncheckedUpdateWithoutMangaInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1603,6 +1566,7 @@ export type UserUncheckedUpdateWithoutMangaInput = {
 }
 
 export type UserCreateWithoutPostsInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1632,7 +1596,7 @@ export type UserCreateWithoutPostsInput = {
 }
 
 export type UserUncheckedCreateWithoutPostsInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1642,7 +1606,7 @@ export type UserUncheckedCreateWithoutPostsInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1678,6 +1642,7 @@ export type UserUpdateToOneWithWhereWithoutPostsInput = {
 }
 
 export type UserUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1707,7 +1672,7 @@ export type UserUpdateWithoutPostsInput = {
 }
 
 export type UserUncheckedUpdateWithoutPostsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1717,7 +1682,7 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1737,6 +1702,7 @@ export type UserUncheckedUpdateWithoutPostsInput = {
 }
 
 export type UserCreateWithoutRatingsInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1766,7 +1732,7 @@ export type UserCreateWithoutRatingsInput = {
 }
 
 export type UserUncheckedCreateWithoutRatingsInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1776,7 +1742,7 @@ export type UserUncheckedCreateWithoutRatingsInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1812,6 +1778,7 @@ export type UserUpdateToOneWithWhereWithoutRatingsInput = {
 }
 
 export type UserUpdateWithoutRatingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1841,7 +1808,7 @@ export type UserUpdateWithoutRatingsInput = {
 }
 
 export type UserUncheckedUpdateWithoutRatingsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1851,7 +1818,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1871,6 +1838,7 @@ export type UserUncheckedUpdateWithoutRatingsInput = {
 }
 
 export type UserCreateWithoutReactionsInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1900,7 +1868,7 @@ export type UserCreateWithoutReactionsInput = {
 }
 
 export type UserUncheckedCreateWithoutReactionsInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -1910,7 +1878,7 @@ export type UserUncheckedCreateWithoutReactionsInput = {
   avatar?: string | null
   theme?: $Enums.Theme
   notify?: boolean
-  roleId?: number
+  roleId: string
   status?: $Enums.UserStatus
   refreshToken?: string | null
   isVerified?: boolean
@@ -1946,6 +1914,7 @@ export type UserUpdateToOneWithWhereWithoutReactionsInput = {
 }
 
 export type UserUpdateWithoutReactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1975,7 +1944,7 @@ export type UserUpdateWithoutReactionsInput = {
 }
 
 export type UserUncheckedUpdateWithoutReactionsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1985,7 +1954,7 @@ export type UserUncheckedUpdateWithoutReactionsInput = {
   avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   theme?: Prisma.EnumThemeFieldUpdateOperationsInput | $Enums.Theme
   notify?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2005,6 +1974,7 @@ export type UserUncheckedUpdateWithoutReactionsInput = {
 }
 
 export type UserCreateWithoutRoleInput = {
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -2034,7 +2004,7 @@ export type UserCreateWithoutRoleInput = {
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -2093,7 +2063,7 @@ export type UserScalarWhereInput = {
   AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
   OR?: Prisma.UserScalarWhereInput[]
   NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
-  id?: Prisma.IntFilter<"User"> | number
+  id?: Prisma.StringFilter<"User"> | string
   providerId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumOAuthProviderNullableFilter<"User"> | $Enums.OAuthProvider | null
   username?: Prisma.StringFilter<"User"> | string
@@ -2103,7 +2073,7 @@ export type UserScalarWhereInput = {
   avatar?: Prisma.StringNullableFilter<"User"> | string | null
   theme?: Prisma.EnumThemeFilter<"User"> | $Enums.Theme
   notify?: Prisma.BoolFilter<"User"> | boolean
-  roleId?: Prisma.IntFilter<"User"> | number
+  roleId?: Prisma.StringFilter<"User"> | string
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   refreshToken?: Prisma.StringNullableFilter<"User"> | string | null
   isVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -2116,7 +2086,7 @@ export type UserScalarWhereInput = {
 }
 
 export type UserCreateManyRoleInput = {
-  id?: number
+  id?: string
   providerId?: string | null
   authProvider?: $Enums.OAuthProvider | null
   username: string
@@ -2138,6 +2108,7 @@ export type UserCreateManyRoleInput = {
 }
 
 export type UserUpdateWithoutRoleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2167,7 +2138,7 @@ export type UserUpdateWithoutRoleInput = {
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2197,7 +2168,7 @@ export type UserUncheckedUpdateWithoutRoleInput = {
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   providerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
   username?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2450,7 +2421,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     role: Prisma.$RolePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     providerId: string | null
     authProvider: $Enums.OAuthProvider | null
     username: string
@@ -2460,7 +2431,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     avatar: string | null
     theme: $Enums.Theme
     notify: boolean
-    roleId: number
+    roleId: string
     status: $Enums.UserStatus
     refreshToken: string | null
     isVerified: boolean
@@ -2902,7 +2873,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the User model
  */
 export interface UserFieldRefs {
-  readonly id: Prisma.FieldRef<"User", 'Int'>
+  readonly id: Prisma.FieldRef<"User", 'String'>
   readonly providerId: Prisma.FieldRef<"User", 'String'>
   readonly authProvider: Prisma.FieldRef<"User", 'OAuthProvider'>
   readonly username: Prisma.FieldRef<"User", 'String'>
@@ -2912,7 +2883,7 @@ export interface UserFieldRefs {
   readonly avatar: Prisma.FieldRef<"User", 'String'>
   readonly theme: Prisma.FieldRef<"User", 'Theme'>
   readonly notify: Prisma.FieldRef<"User", 'Boolean'>
-  readonly roleId: Prisma.FieldRef<"User", 'Int'>
+  readonly roleId: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly refreshToken: Prisma.FieldRef<"User", 'String'>
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>

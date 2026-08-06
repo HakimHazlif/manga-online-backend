@@ -20,29 +20,19 @@ export type ComictypeModel = runtime.Types.Result.DefaultSelection<Prisma.$Comic
 
 export type AggregateComictype = {
   _count: ComictypeCountAggregateOutputType | null
-  _avg: ComictypeAvgAggregateOutputType | null
-  _sum: ComictypeSumAggregateOutputType | null
   _min: ComictypeMinAggregateOutputType | null
   _max: ComictypeMaxAggregateOutputType | null
 }
 
-export type ComictypeAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type ComictypeSumAggregateOutputType = {
-  id: number | null
-}
-
 export type ComictypeMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   label: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type ComictypeMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   label: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -56,14 +46,6 @@ export type ComictypeCountAggregateOutputType = {
   _all: number
 }
 
-
-export type ComictypeAvgAggregateInputType = {
-  id?: true
-}
-
-export type ComictypeSumAggregateInputType = {
-  id?: true
-}
 
 export type ComictypeMinAggregateInputType = {
   id?: true
@@ -125,18 +107,6 @@ export type ComictypeAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: ComictypeAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: ComictypeSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: ComictypeMinAggregateInputType
@@ -167,20 +137,16 @@ export type ComictypeGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: ComictypeCountAggregateInputType | true
-  _avg?: ComictypeAvgAggregateInputType
-  _sum?: ComictypeSumAggregateInputType
   _min?: ComictypeMinAggregateInputType
   _max?: ComictypeMaxAggregateInputType
 }
 
 export type ComictypeGroupByOutputType = {
-  id: number
+  id: string
   label: string
   createdAt: Date
   updatedAt: Date
   _count: ComictypeCountAggregateOutputType | null
-  _avg: ComictypeAvgAggregateOutputType | null
-  _sum: ComictypeSumAggregateOutputType | null
   _min: ComictypeMinAggregateOutputType | null
   _max: ComictypeMaxAggregateOutputType | null
 }
@@ -204,7 +170,7 @@ export type ComictypeWhereInput = {
   AND?: Prisma.ComictypeWhereInput | Prisma.ComictypeWhereInput[]
   OR?: Prisma.ComictypeWhereInput[]
   NOT?: Prisma.ComictypeWhereInput | Prisma.ComictypeWhereInput[]
-  id?: Prisma.IntFilter<"Comictype"> | number
+  id?: Prisma.StringFilter<"Comictype"> | string
   label?: Prisma.StringFilter<"Comictype"> | string
   createdAt?: Prisma.DateTimeFilter<"Comictype"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Comictype"> | Date | string
@@ -220,7 +186,7 @@ export type ComictypeOrderByWithRelationInput = {
 }
 
 export type ComictypeWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.ComictypeWhereInput | Prisma.ComictypeWhereInput[]
   OR?: Prisma.ComictypeWhereInput[]
   NOT?: Prisma.ComictypeWhereInput | Prisma.ComictypeWhereInput[]
@@ -236,23 +202,22 @@ export type ComictypeOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ComictypeCountOrderByAggregateInput
-  _avg?: Prisma.ComictypeAvgOrderByAggregateInput
   _max?: Prisma.ComictypeMaxOrderByAggregateInput
   _min?: Prisma.ComictypeMinOrderByAggregateInput
-  _sum?: Prisma.ComictypeSumOrderByAggregateInput
 }
 
 export type ComictypeScalarWhereWithAggregatesInput = {
   AND?: Prisma.ComictypeScalarWhereWithAggregatesInput | Prisma.ComictypeScalarWhereWithAggregatesInput[]
   OR?: Prisma.ComictypeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ComictypeScalarWhereWithAggregatesInput | Prisma.ComictypeScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Comictype"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Comictype"> | string
   label?: Prisma.StringWithAggregatesFilter<"Comictype"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Comictype"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Comictype"> | Date | string
 }
 
 export type ComictypeCreateInput = {
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -260,7 +225,7 @@ export type ComictypeCreateInput = {
 }
 
 export type ComictypeUncheckedCreateInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -268,6 +233,7 @@ export type ComictypeUncheckedCreateInput = {
 }
 
 export type ComictypeUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -275,7 +241,7 @@ export type ComictypeUpdateInput = {
 }
 
 export type ComictypeUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -283,20 +249,21 @@ export type ComictypeUncheckedUpdateInput = {
 }
 
 export type ComictypeCreateManyInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ComictypeUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ComictypeUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -307,10 +274,6 @@ export type ComictypeCountOrderByAggregateInput = {
   label?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ComictypeAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type ComictypeMaxOrderByAggregateInput = {
@@ -325,10 +288,6 @@ export type ComictypeMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type ComictypeSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type ComictypeNullableScalarRelationFilter = {
@@ -353,13 +312,14 @@ export type ComictypeUpdateOneWithoutMangaNestedInput = {
 }
 
 export type ComictypeCreateWithoutMangaInput = {
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ComictypeUncheckedCreateWithoutMangaInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -382,13 +342,14 @@ export type ComictypeUpdateToOneWithWhereWithoutMangaInput = {
 }
 
 export type ComictypeUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ComictypeUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -469,7 +430,7 @@ export type $ComictypePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     manga: Prisma.$MangaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     label: string
     createdAt: Date
     updatedAt: Date
@@ -897,7 +858,7 @@ export interface Prisma__ComictypeClient<T, Null = never, ExtArgs extends runtim
  * Fields of the Comictype model
  */
 export interface ComictypeFieldRefs {
-  readonly id: Prisma.FieldRef<"Comictype", 'Int'>
+  readonly id: Prisma.FieldRef<"Comictype", 'String'>
   readonly label: Prisma.FieldRef<"Comictype", 'String'>
   readonly createdAt: Prisma.FieldRef<"Comictype", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Comictype", 'DateTime'>

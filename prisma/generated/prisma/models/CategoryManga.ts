@@ -20,30 +20,18 @@ export type CategoryMangaModel = runtime.Types.Result.DefaultSelection<Prisma.$C
 
 export type AggregateCategoryManga = {
   _count: CategoryMangaCountAggregateOutputType | null
-  _avg: CategoryMangaAvgAggregateOutputType | null
-  _sum: CategoryMangaSumAggregateOutputType | null
   _min: CategoryMangaMinAggregateOutputType | null
   _max: CategoryMangaMaxAggregateOutputType | null
 }
 
-export type CategoryMangaAvgAggregateOutputType = {
-  mangaId: number | null
-  categoryId: number | null
-}
-
-export type CategoryMangaSumAggregateOutputType = {
-  mangaId: number | null
-  categoryId: number | null
-}
-
 export type CategoryMangaMinAggregateOutputType = {
-  mangaId: number | null
-  categoryId: number | null
+  mangaId: string | null
+  categoryId: string | null
 }
 
 export type CategoryMangaMaxAggregateOutputType = {
-  mangaId: number | null
-  categoryId: number | null
+  mangaId: string | null
+  categoryId: string | null
 }
 
 export type CategoryMangaCountAggregateOutputType = {
@@ -52,16 +40,6 @@ export type CategoryMangaCountAggregateOutputType = {
   _all: number
 }
 
-
-export type CategoryMangaAvgAggregateInputType = {
-  mangaId?: true
-  categoryId?: true
-}
-
-export type CategoryMangaSumAggregateInputType = {
-  mangaId?: true
-  categoryId?: true
-}
 
 export type CategoryMangaMinAggregateInputType = {
   mangaId?: true
@@ -117,18 +95,6 @@ export type CategoryMangaAggregateArgs<ExtArgs extends runtime.Types.Extensions.
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: CategoryMangaAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: CategoryMangaSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: CategoryMangaMinAggregateInputType
@@ -159,18 +125,14 @@ export type CategoryMangaGroupByArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   _count?: CategoryMangaCountAggregateInputType | true
-  _avg?: CategoryMangaAvgAggregateInputType
-  _sum?: CategoryMangaSumAggregateInputType
   _min?: CategoryMangaMinAggregateInputType
   _max?: CategoryMangaMaxAggregateInputType
 }
 
 export type CategoryMangaGroupByOutputType = {
-  mangaId: number
-  categoryId: number
+  mangaId: string
+  categoryId: string
   _count: CategoryMangaCountAggregateOutputType | null
-  _avg: CategoryMangaAvgAggregateOutputType | null
-  _sum: CategoryMangaSumAggregateOutputType | null
   _min: CategoryMangaMinAggregateOutputType | null
   _max: CategoryMangaMaxAggregateOutputType | null
 }
@@ -194,8 +156,8 @@ export type CategoryMangaWhereInput = {
   AND?: Prisma.CategoryMangaWhereInput | Prisma.CategoryMangaWhereInput[]
   OR?: Prisma.CategoryMangaWhereInput[]
   NOT?: Prisma.CategoryMangaWhereInput | Prisma.CategoryMangaWhereInput[]
-  mangaId?: Prisma.IntFilter<"CategoryManga"> | number
-  categoryId?: Prisma.IntFilter<"CategoryManga"> | number
+  mangaId?: Prisma.StringFilter<"CategoryManga"> | string
+  categoryId?: Prisma.StringFilter<"CategoryManga"> | string
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
 }
@@ -212,8 +174,8 @@ export type CategoryMangaWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.CategoryMangaWhereInput | Prisma.CategoryMangaWhereInput[]
   OR?: Prisma.CategoryMangaWhereInput[]
   NOT?: Prisma.CategoryMangaWhereInput | Prisma.CategoryMangaWhereInput[]
-  mangaId?: Prisma.IntFilter<"CategoryManga"> | number
-  categoryId?: Prisma.IntFilter<"CategoryManga"> | number
+  mangaId?: Prisma.StringFilter<"CategoryManga"> | string
+  categoryId?: Prisma.StringFilter<"CategoryManga"> | string
   manga?: Prisma.XOR<Prisma.MangaScalarRelationFilter, Prisma.MangaWhereInput>
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
 }, "mangaId_categoryId" | "mangaId_categoryId">
@@ -222,18 +184,16 @@ export type CategoryMangaOrderByWithAggregationInput = {
   mangaId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   _count?: Prisma.CategoryMangaCountOrderByAggregateInput
-  _avg?: Prisma.CategoryMangaAvgOrderByAggregateInput
   _max?: Prisma.CategoryMangaMaxOrderByAggregateInput
   _min?: Prisma.CategoryMangaMinOrderByAggregateInput
-  _sum?: Prisma.CategoryMangaSumOrderByAggregateInput
 }
 
 export type CategoryMangaScalarWhereWithAggregatesInput = {
   AND?: Prisma.CategoryMangaScalarWhereWithAggregatesInput | Prisma.CategoryMangaScalarWhereWithAggregatesInput[]
   OR?: Prisma.CategoryMangaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CategoryMangaScalarWhereWithAggregatesInput | Prisma.CategoryMangaScalarWhereWithAggregatesInput[]
-  mangaId?: Prisma.IntWithAggregatesFilter<"CategoryManga"> | number
-  categoryId?: Prisma.IntWithAggregatesFilter<"CategoryManga"> | number
+  mangaId?: Prisma.StringWithAggregatesFilter<"CategoryManga"> | string
+  categoryId?: Prisma.StringWithAggregatesFilter<"CategoryManga"> | string
 }
 
 export type CategoryMangaCreateInput = {
@@ -242,8 +202,8 @@ export type CategoryMangaCreateInput = {
 }
 
 export type CategoryMangaUncheckedCreateInput = {
-  mangaId: number
-  categoryId: number
+  mangaId: string
+  categoryId: string
 }
 
 export type CategoryMangaUpdateInput = {
@@ -252,13 +212,13 @@ export type CategoryMangaUpdateInput = {
 }
 
 export type CategoryMangaUncheckedUpdateInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CategoryMangaCreateManyInput = {
-  mangaId: number
-  categoryId: number
+  mangaId: string
+  categoryId: string
 }
 
 export type CategoryMangaUpdateManyMutationInput = {
@@ -266,8 +226,8 @@ export type CategoryMangaUpdateManyMutationInput = {
 }
 
 export type CategoryMangaUncheckedUpdateManyInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CategoryMangaListRelationFilter = {
@@ -281,16 +241,11 @@ export type CategoryMangaOrderByRelationAggregateInput = {
 }
 
 export type CategoryMangaMangaIdCategoryIdCompoundUniqueInput = {
-  mangaId: number
-  categoryId: number
+  mangaId: string
+  categoryId: string
 }
 
 export type CategoryMangaCountOrderByAggregateInput = {
-  mangaId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-}
-
-export type CategoryMangaAvgOrderByAggregateInput = {
   mangaId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
@@ -301,11 +256,6 @@ export type CategoryMangaMaxOrderByAggregateInput = {
 }
 
 export type CategoryMangaMinOrderByAggregateInput = {
-  mangaId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-}
-
-export type CategoryMangaSumOrderByAggregateInput = {
   mangaId?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
 }
@@ -399,7 +349,7 @@ export type CategoryMangaCreateWithoutCategoryInput = {
 }
 
 export type CategoryMangaUncheckedCreateWithoutCategoryInput = {
-  mangaId: number
+  mangaId: string
 }
 
 export type CategoryMangaCreateOrConnectWithoutCategoryInput = {
@@ -432,8 +382,8 @@ export type CategoryMangaScalarWhereInput = {
   AND?: Prisma.CategoryMangaScalarWhereInput | Prisma.CategoryMangaScalarWhereInput[]
   OR?: Prisma.CategoryMangaScalarWhereInput[]
   NOT?: Prisma.CategoryMangaScalarWhereInput | Prisma.CategoryMangaScalarWhereInput[]
-  mangaId?: Prisma.IntFilter<"CategoryManga"> | number
-  categoryId?: Prisma.IntFilter<"CategoryManga"> | number
+  mangaId?: Prisma.StringFilter<"CategoryManga"> | string
+  categoryId?: Prisma.StringFilter<"CategoryManga"> | string
 }
 
 export type CategoryMangaCreateWithoutMangaInput = {
@@ -441,7 +391,7 @@ export type CategoryMangaCreateWithoutMangaInput = {
 }
 
 export type CategoryMangaUncheckedCreateWithoutMangaInput = {
-  categoryId: number
+  categoryId: string
 }
 
 export type CategoryMangaCreateOrConnectWithoutMangaInput = {
@@ -471,7 +421,7 @@ export type CategoryMangaUpdateManyWithWhereWithoutMangaInput = {
 }
 
 export type CategoryMangaCreateManyCategoryInput = {
-  mangaId: number
+  mangaId: string
 }
 
 export type CategoryMangaUpdateWithoutCategoryInput = {
@@ -479,15 +429,15 @@ export type CategoryMangaUpdateWithoutCategoryInput = {
 }
 
 export type CategoryMangaUncheckedUpdateWithoutCategoryInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CategoryMangaUncheckedUpdateManyWithoutCategoryInput = {
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CategoryMangaCreateManyMangaInput = {
-  categoryId: number
+  categoryId: string
 }
 
 export type CategoryMangaUpdateWithoutMangaInput = {
@@ -495,11 +445,11 @@ export type CategoryMangaUpdateWithoutMangaInput = {
 }
 
 export type CategoryMangaUncheckedUpdateWithoutMangaInput = {
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type CategoryMangaUncheckedUpdateManyWithoutMangaInput = {
-  categoryId?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -551,8 +501,8 @@ export type $CategoryMangaPayload<ExtArgs extends runtime.Types.Extensions.Inter
     category: Prisma.$CategoryPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    mangaId: number
-    categoryId: number
+    mangaId: string
+    categoryId: string
   }, ExtArgs["result"]["categoryManga"]>
   composites: {}
 }
@@ -978,8 +928,8 @@ export interface Prisma__CategoryMangaClient<T, Null = never, ExtArgs extends ru
  * Fields of the CategoryManga model
  */
 export interface CategoryMangaFieldRefs {
-  readonly mangaId: Prisma.FieldRef<"CategoryManga", 'Int'>
-  readonly categoryId: Prisma.FieldRef<"CategoryManga", 'Int'>
+  readonly mangaId: Prisma.FieldRef<"CategoryManga", 'String'>
+  readonly categoryId: Prisma.FieldRef<"CategoryManga", 'String'>
 }
     
 

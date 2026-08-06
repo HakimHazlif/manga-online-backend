@@ -20,29 +20,19 @@ export type AuthorModel = runtime.Types.Result.DefaultSelection<Prisma.$AuthorPa
 
 export type AggregateAuthor = {
   _count: AuthorCountAggregateOutputType | null
-  _avg: AuthorAvgAggregateOutputType | null
-  _sum: AuthorSumAggregateOutputType | null
   _min: AuthorMinAggregateOutputType | null
   _max: AuthorMaxAggregateOutputType | null
 }
 
-export type AuthorAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type AuthorSumAggregateOutputType = {
-  id: number | null
-}
-
 export type AuthorMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type AuthorMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -56,14 +46,6 @@ export type AuthorCountAggregateOutputType = {
   _all: number
 }
 
-
-export type AuthorAvgAggregateInputType = {
-  id?: true
-}
-
-export type AuthorSumAggregateInputType = {
-  id?: true
-}
 
 export type AuthorMinAggregateInputType = {
   id?: true
@@ -125,18 +107,6 @@ export type AuthorAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: AuthorAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: AuthorSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: AuthorMinAggregateInputType
@@ -167,20 +137,16 @@ export type AuthorGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: AuthorCountAggregateInputType | true
-  _avg?: AuthorAvgAggregateInputType
-  _sum?: AuthorSumAggregateInputType
   _min?: AuthorMinAggregateInputType
   _max?: AuthorMaxAggregateInputType
 }
 
 export type AuthorGroupByOutputType = {
-  id: number
+  id: string
   name: string
   createdAt: Date
   updatedAt: Date
   _count: AuthorCountAggregateOutputType | null
-  _avg: AuthorAvgAggregateOutputType | null
-  _sum: AuthorSumAggregateOutputType | null
   _min: AuthorMinAggregateOutputType | null
   _max: AuthorMaxAggregateOutputType | null
 }
@@ -204,7 +170,7 @@ export type AuthorWhereInput = {
   AND?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
   OR?: Prisma.AuthorWhereInput[]
   NOT?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
-  id?: Prisma.IntFilter<"Author"> | number
+  id?: Prisma.StringFilter<"Author"> | string
   name?: Prisma.StringFilter<"Author"> | string
   createdAt?: Prisma.DateTimeFilter<"Author"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Author"> | Date | string
@@ -220,7 +186,7 @@ export type AuthorOrderByWithRelationInput = {
 }
 
 export type AuthorWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
   OR?: Prisma.AuthorWhereInput[]
   NOT?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
@@ -236,23 +202,22 @@ export type AuthorOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AuthorCountOrderByAggregateInput
-  _avg?: Prisma.AuthorAvgOrderByAggregateInput
   _max?: Prisma.AuthorMaxOrderByAggregateInput
   _min?: Prisma.AuthorMinOrderByAggregateInput
-  _sum?: Prisma.AuthorSumOrderByAggregateInput
 }
 
 export type AuthorScalarWhereWithAggregatesInput = {
   AND?: Prisma.AuthorScalarWhereWithAggregatesInput | Prisma.AuthorScalarWhereWithAggregatesInput[]
   OR?: Prisma.AuthorScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AuthorScalarWhereWithAggregatesInput | Prisma.AuthorScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Author"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Author"> | string
   name?: Prisma.StringWithAggregatesFilter<"Author"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Author"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Author"> | Date | string
 }
 
 export type AuthorCreateInput = {
+  id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -260,7 +225,7 @@ export type AuthorCreateInput = {
 }
 
 export type AuthorUncheckedCreateInput = {
-  id?: number
+  id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -268,6 +233,7 @@ export type AuthorUncheckedCreateInput = {
 }
 
 export type AuthorUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -275,7 +241,7 @@ export type AuthorUpdateInput = {
 }
 
 export type AuthorUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -283,20 +249,21 @@ export type AuthorUncheckedUpdateInput = {
 }
 
 export type AuthorCreateManyInput = {
-  id?: number
+  id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type AuthorUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AuthorUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -307,10 +274,6 @@ export type AuthorCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type AuthorAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type AuthorMaxOrderByAggregateInput = {
@@ -327,10 +290,6 @@ export type AuthorMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type AuthorSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-}
-
 export type AuthorScalarRelationFilter = {
   is?: Prisma.AuthorWhereInput
   isNot?: Prisma.AuthorWhereInput
@@ -342,14 +301,6 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type AuthorCreateNestedOneWithoutAuthorMangasInput = {
@@ -367,13 +318,14 @@ export type AuthorUpdateOneRequiredWithoutAuthorMangasNestedInput = {
 }
 
 export type AuthorCreateWithoutAuthorMangasInput = {
+  id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type AuthorUncheckedCreateWithoutAuthorMangasInput = {
-  id?: number
+  id?: string
   name: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -396,13 +348,14 @@ export type AuthorUpdateToOneWithWhereWithoutAuthorMangasInput = {
 }
 
 export type AuthorUpdateWithoutAuthorMangasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AuthorUncheckedUpdateWithoutAuthorMangasInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -483,7 +436,7 @@ export type $AuthorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     authorMangas: Prisma.$AuthorMangaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     name: string
     createdAt: Date
     updatedAt: Date
@@ -911,7 +864,7 @@ export interface Prisma__AuthorClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Author model
  */
 export interface AuthorFieldRefs {
-  readonly id: Prisma.FieldRef<"Author", 'Int'>
+  readonly id: Prisma.FieldRef<"Author", 'String'>
   readonly name: Prisma.FieldRef<"Author", 'String'>
   readonly createdAt: Prisma.FieldRef<"Author", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Author", 'DateTime'>

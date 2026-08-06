@@ -20,40 +20,24 @@ export type FavoriteModel = runtime.Types.Result.DefaultSelection<Prisma.$Favori
 
 export type AggregateFavorite = {
   _count: FavoriteCountAggregateOutputType | null
-  _avg: FavoriteAvgAggregateOutputType | null
-  _sum: FavoriteSumAggregateOutputType | null
   _min: FavoriteMinAggregateOutputType | null
   _max: FavoriteMaxAggregateOutputType | null
 }
 
-export type FavoriteAvgAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
-}
-
-export type FavoriteSumAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
-}
-
 export type FavoriteMinAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
+  id: string | null
+  userId: string | null
+  mangaId: string | null
+  chapterId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type FavoriteMaxAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
+  id: string | null
+  userId: string | null
+  mangaId: string | null
+  chapterId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,20 +52,6 @@ export type FavoriteCountAggregateOutputType = {
   _all: number
 }
 
-
-export type FavoriteAvgAggregateInputType = {
-  id?: true
-  userId?: true
-  mangaId?: true
-  chapterId?: true
-}
-
-export type FavoriteSumAggregateInputType = {
-  id?: true
-  userId?: true
-  mangaId?: true
-  chapterId?: true
-}
 
 export type FavoriteMinAggregateInputType = {
   id?: true
@@ -149,18 +119,6 @@ export type FavoriteAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: FavoriteAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: FavoriteSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: FavoriteMinAggregateInputType
@@ -191,22 +149,18 @@ export type FavoriteGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: FavoriteCountAggregateInputType | true
-  _avg?: FavoriteAvgAggregateInputType
-  _sum?: FavoriteSumAggregateInputType
   _min?: FavoriteMinAggregateInputType
   _max?: FavoriteMaxAggregateInputType
 }
 
 export type FavoriteGroupByOutputType = {
-  id: number
-  userId: number
-  mangaId: number | null
-  chapterId: number | null
+  id: string
+  userId: string
+  mangaId: string | null
+  chapterId: string | null
   createdAt: Date
   updatedAt: Date
   _count: FavoriteCountAggregateOutputType | null
-  _avg: FavoriteAvgAggregateOutputType | null
-  _sum: FavoriteSumAggregateOutputType | null
   _min: FavoriteMinAggregateOutputType | null
   _max: FavoriteMaxAggregateOutputType | null
 }
@@ -230,10 +184,10 @@ export type FavoriteWhereInput = {
   AND?: Prisma.FavoriteWhereInput | Prisma.FavoriteWhereInput[]
   OR?: Prisma.FavoriteWhereInput[]
   NOT?: Prisma.FavoriteWhereInput | Prisma.FavoriteWhereInput[]
-  id?: Prisma.IntFilter<"Favorite"> | number
-  userId?: Prisma.IntFilter<"Favorite"> | number
-  mangaId?: Prisma.IntNullableFilter<"Favorite"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Favorite"> | number | null
+  id?: Prisma.StringFilter<"Favorite"> | string
+  userId?: Prisma.StringFilter<"Favorite"> | string
+  mangaId?: Prisma.StringNullableFilter<"Favorite"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Favorite"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -254,13 +208,13 @@ export type FavoriteOrderByWithRelationInput = {
 }
 
 export type FavoriteWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.FavoriteWhereInput | Prisma.FavoriteWhereInput[]
   OR?: Prisma.FavoriteWhereInput[]
   NOT?: Prisma.FavoriteWhereInput | Prisma.FavoriteWhereInput[]
-  userId?: Prisma.IntFilter<"Favorite"> | number
-  mangaId?: Prisma.IntNullableFilter<"Favorite"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Favorite"> | number | null
+  userId?: Prisma.StringFilter<"Favorite"> | string
+  mangaId?: Prisma.StringNullableFilter<"Favorite"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Favorite"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -276,25 +230,24 @@ export type FavoriteOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FavoriteCountOrderByAggregateInput
-  _avg?: Prisma.FavoriteAvgOrderByAggregateInput
   _max?: Prisma.FavoriteMaxOrderByAggregateInput
   _min?: Prisma.FavoriteMinOrderByAggregateInput
-  _sum?: Prisma.FavoriteSumOrderByAggregateInput
 }
 
 export type FavoriteScalarWhereWithAggregatesInput = {
   AND?: Prisma.FavoriteScalarWhereWithAggregatesInput | Prisma.FavoriteScalarWhereWithAggregatesInput[]
   OR?: Prisma.FavoriteScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FavoriteScalarWhereWithAggregatesInput | Prisma.FavoriteScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Favorite"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Favorite"> | number
-  mangaId?: Prisma.IntNullableWithAggregatesFilter<"Favorite"> | number | null
-  chapterId?: Prisma.IntNullableWithAggregatesFilter<"Favorite"> | number | null
+  id?: Prisma.StringWithAggregatesFilter<"Favorite"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"Favorite"> | string
+  mangaId?: Prisma.StringNullableWithAggregatesFilter<"Favorite"> | string | null
+  chapterId?: Prisma.StringNullableWithAggregatesFilter<"Favorite"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Favorite"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Favorite"> | Date | string
 }
 
 export type FavoriteCreateInput = {
+  id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFavoritesInput
@@ -303,15 +256,16 @@ export type FavoriteCreateInput = {
 }
 
 export type FavoriteUncheckedCreateInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FavoriteUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFavoritesNestedInput
@@ -320,33 +274,34 @@ export type FavoriteUpdateInput = {
 }
 
 export type FavoriteUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteCreateManyInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FavoriteUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -370,13 +325,6 @@ export type FavoriteCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type FavoriteAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
-}
-
 export type FavoriteMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -393,13 +341,6 @@ export type FavoriteMinOrderByAggregateInput = {
   chapterId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type FavoriteSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
 }
 
 export type FavoriteCreateNestedManyWithoutChapterInput = {
@@ -529,6 +470,7 @@ export type FavoriteUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type FavoriteCreateWithoutChapterInput = {
+  id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFavoritesInput
@@ -536,9 +478,9 @@ export type FavoriteCreateWithoutChapterInput = {
 }
 
 export type FavoriteUncheckedCreateWithoutChapterInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -573,15 +515,16 @@ export type FavoriteScalarWhereInput = {
   AND?: Prisma.FavoriteScalarWhereInput | Prisma.FavoriteScalarWhereInput[]
   OR?: Prisma.FavoriteScalarWhereInput[]
   NOT?: Prisma.FavoriteScalarWhereInput | Prisma.FavoriteScalarWhereInput[]
-  id?: Prisma.IntFilter<"Favorite"> | number
-  userId?: Prisma.IntFilter<"Favorite"> | number
-  mangaId?: Prisma.IntNullableFilter<"Favorite"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Favorite"> | number | null
+  id?: Prisma.StringFilter<"Favorite"> | string
+  userId?: Prisma.StringFilter<"Favorite"> | string
+  mangaId?: Prisma.StringNullableFilter<"Favorite"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Favorite"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Favorite"> | Date | string
 }
 
 export type FavoriteCreateWithoutMangaInput = {
+  id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutFavoritesInput
@@ -589,9 +532,9 @@ export type FavoriteCreateWithoutMangaInput = {
 }
 
 export type FavoriteUncheckedCreateWithoutMangaInput = {
-  id?: number
-  userId: number
-  chapterId?: number | null
+  id?: string
+  userId: string
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -623,6 +566,7 @@ export type FavoriteUpdateManyWithWhereWithoutMangaInput = {
 }
 
 export type FavoriteCreateWithoutUserInput = {
+  id?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   manga?: Prisma.MangaCreateNestedOneWithoutFavoritesInput
@@ -630,9 +574,9 @@ export type FavoriteCreateWithoutUserInput = {
 }
 
 export type FavoriteUncheckedCreateWithoutUserInput = {
-  id?: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  mangaId?: string | null
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -664,14 +608,15 @@ export type FavoriteUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type FavoriteCreateManyChapterInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FavoriteUpdateWithoutChapterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFavoritesNestedInput
@@ -679,30 +624,31 @@ export type FavoriteUpdateWithoutChapterInput = {
 }
 
 export type FavoriteUncheckedUpdateWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteUncheckedUpdateManyWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteCreateManyMangaInput = {
-  id?: number
-  userId: number
-  chapterId?: number | null
+  id?: string
+  userId: string
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FavoriteUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutFavoritesNestedInput
@@ -710,30 +656,31 @@ export type FavoriteUpdateWithoutMangaInput = {
 }
 
 export type FavoriteUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteUncheckedUpdateManyWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteCreateManyUserInput = {
-  id?: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  mangaId?: string | null
+  chapterId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type FavoriteUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manga?: Prisma.MangaUpdateOneWithoutFavoritesNestedInput
@@ -741,17 +688,17 @@ export type FavoriteUpdateWithoutUserInput = {
 }
 
 export type FavoriteUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type FavoriteUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -828,10 +775,10 @@ export type $FavoritePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     chapter: Prisma.$ChapterPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    userId: number
-    mangaId: number | null
-    chapterId: number | null
+    id: string
+    userId: string
+    mangaId: string | null
+    chapterId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["favorite"]>
@@ -1260,10 +1207,10 @@ export interface Prisma__FavoriteClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Favorite model
  */
 export interface FavoriteFieldRefs {
-  readonly id: Prisma.FieldRef<"Favorite", 'Int'>
-  readonly userId: Prisma.FieldRef<"Favorite", 'Int'>
-  readonly mangaId: Prisma.FieldRef<"Favorite", 'Int'>
-  readonly chapterId: Prisma.FieldRef<"Favorite", 'Int'>
+  readonly id: Prisma.FieldRef<"Favorite", 'String'>
+  readonly userId: Prisma.FieldRef<"Favorite", 'String'>
+  readonly mangaId: Prisma.FieldRef<"Favorite", 'String'>
+  readonly chapterId: Prisma.FieldRef<"Favorite", 'String'>
   readonly createdAt: Prisma.FieldRef<"Favorite", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Favorite", 'DateTime'>
 }

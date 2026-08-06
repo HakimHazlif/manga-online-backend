@@ -27,37 +27,31 @@ export type AggregatePost = {
 }
 
 export type PostAvgAggregateOutputType = {
-  id: number | null
-  userId: number | null
   status: number | null
-  mangaId: number | null
 }
 
 export type PostSumAggregateOutputType = {
-  id: number | null
-  userId: number | null
   status: number | null
-  mangaId: number | null
 }
 
 export type PostMinAggregateOutputType = {
-  id: number | null
-  userId: number | null
+  id: string | null
+  userId: string | null
   title: string | null
   status: number | null
   content: string | null
-  mangaId: number | null
+  mangaId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type PostMaxAggregateOutputType = {
-  id: number | null
-  userId: number | null
+  id: string | null
+  userId: string | null
   title: string | null
   status: number | null
   content: string | null
-  mangaId: number | null
+  mangaId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,17 +70,11 @@ export type PostCountAggregateOutputType = {
 
 
 export type PostAvgAggregateInputType = {
-  id?: true
-  userId?: true
   status?: true
-  mangaId?: true
 }
 
 export type PostSumAggregateInputType = {
-  id?: true
-  userId?: true
   status?: true
-  mangaId?: true
 }
 
 export type PostMinAggregateInputType = {
@@ -210,12 +198,12 @@ export type PostGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 export type PostGroupByOutputType = {
-  id: number
-  userId: number
+  id: string
+  userId: string
   title: string
   status: number
   content: string
-  mangaId: number | null
+  mangaId: string | null
   createdAt: Date
   updatedAt: Date
   _count: PostCountAggregateOutputType | null
@@ -244,12 +232,12 @@ export type PostWhereInput = {
   AND?: Prisma.PostWhereInput | Prisma.PostWhereInput[]
   OR?: Prisma.PostWhereInput[]
   NOT?: Prisma.PostWhereInput | Prisma.PostWhereInput[]
-  id?: Prisma.IntFilter<"Post"> | number
-  userId?: Prisma.IntFilter<"Post"> | number
+  id?: Prisma.StringFilter<"Post"> | string
+  userId?: Prisma.StringFilter<"Post"> | string
   title?: Prisma.StringFilter<"Post"> | string
   status?: Prisma.IntFilter<"Post"> | number
   content?: Prisma.StringFilter<"Post"> | string
-  mangaId?: Prisma.IntNullableFilter<"Post"> | number | null
+  mangaId?: Prisma.StringNullableFilter<"Post"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -270,15 +258,15 @@ export type PostOrderByWithRelationInput = {
 }
 
 export type PostWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.PostWhereInput | Prisma.PostWhereInput[]
   OR?: Prisma.PostWhereInput[]
   NOT?: Prisma.PostWhereInput | Prisma.PostWhereInput[]
-  userId?: Prisma.IntFilter<"Post"> | number
+  userId?: Prisma.StringFilter<"Post"> | string
   title?: Prisma.StringFilter<"Post"> | string
   status?: Prisma.IntFilter<"Post"> | number
   content?: Prisma.StringFilter<"Post"> | string
-  mangaId?: Prisma.IntNullableFilter<"Post"> | number | null
+  mangaId?: Prisma.StringNullableFilter<"Post"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -305,17 +293,18 @@ export type PostScalarWhereWithAggregatesInput = {
   AND?: Prisma.PostScalarWhereWithAggregatesInput | Prisma.PostScalarWhereWithAggregatesInput[]
   OR?: Prisma.PostScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PostScalarWhereWithAggregatesInput | Prisma.PostScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Post"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Post"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Post"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"Post"> | string
   title?: Prisma.StringWithAggregatesFilter<"Post"> | string
   status?: Prisma.IntWithAggregatesFilter<"Post"> | number
   content?: Prisma.StringWithAggregatesFilter<"Post"> | string
-  mangaId?: Prisma.IntNullableWithAggregatesFilter<"Post"> | number | null
+  mangaId?: Prisma.StringNullableWithAggregatesFilter<"Post"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Post"> | Date | string
 }
 
 export type PostCreateInput = {
+  id?: string
   title: string
   status?: number
   content: string
@@ -326,17 +315,18 @@ export type PostCreateInput = {
 }
 
 export type PostUncheckedCreateInput = {
-  id?: number
-  userId: number
+  id?: string
+  userId: string
   title: string
   status?: number
   content: string
-  mangaId?: number | null
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PostUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -347,28 +337,29 @@ export type PostUpdateInput = {
 }
 
 export type PostUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PostCreateManyInput = {
-  id?: number
-  userId: number
+  id?: string
+  userId: string
   title: string
   status?: number
   content: string
-  mangaId?: number | null
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PostUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -377,12 +368,12 @@ export type PostUpdateManyMutationInput = {
 }
 
 export type PostUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -409,10 +400,7 @@ export type PostCountOrderByAggregateInput = {
 }
 
 export type PostAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
 }
 
 export type PostMaxOrderByAggregateInput = {
@@ -438,10 +426,7 @@ export type PostMinOrderByAggregateInput = {
 }
 
 export type PostSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
 }
 
 export type PostCreateNestedManyWithoutMangaInput = {
@@ -529,6 +514,7 @@ export type PostUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type PostCreateWithoutMangaInput = {
+  id?: string
   title: string
   status?: number
   content: string
@@ -538,8 +524,8 @@ export type PostCreateWithoutMangaInput = {
 }
 
 export type PostUncheckedCreateWithoutMangaInput = {
-  id?: number
-  userId: number
+  id?: string
+  userId: string
   title: string
   status?: number
   content: string
@@ -577,17 +563,18 @@ export type PostScalarWhereInput = {
   AND?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
   OR?: Prisma.PostScalarWhereInput[]
   NOT?: Prisma.PostScalarWhereInput | Prisma.PostScalarWhereInput[]
-  id?: Prisma.IntFilter<"Post"> | number
-  userId?: Prisma.IntFilter<"Post"> | number
+  id?: Prisma.StringFilter<"Post"> | string
+  userId?: Prisma.StringFilter<"Post"> | string
   title?: Prisma.StringFilter<"Post"> | string
   status?: Prisma.IntFilter<"Post"> | number
   content?: Prisma.StringFilter<"Post"> | string
-  mangaId?: Prisma.IntNullableFilter<"Post"> | number | null
+  mangaId?: Prisma.StringNullableFilter<"Post"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Post"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Post"> | Date | string
 }
 
 export type PostCreateWithoutUserInput = {
+  id?: string
   title: string
   status?: number
   content: string
@@ -597,11 +584,11 @@ export type PostCreateWithoutUserInput = {
 }
 
 export type PostUncheckedCreateWithoutUserInput = {
-  id?: number
+  id?: string
   title: string
   status?: number
   content: string
-  mangaId?: number | null
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -633,8 +620,8 @@ export type PostUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type PostCreateManyMangaInput = {
-  id?: number
-  userId: number
+  id?: string
+  userId: string
   title: string
   status?: number
   content: string
@@ -643,6 +630,7 @@ export type PostCreateManyMangaInput = {
 }
 
 export type PostUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -652,8 +640,8 @@ export type PostUpdateWithoutMangaInput = {
 }
 
 export type PostUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -662,8 +650,8 @@ export type PostUncheckedUpdateWithoutMangaInput = {
 }
 
 export type PostUncheckedUpdateManyWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -672,16 +660,17 @@ export type PostUncheckedUpdateManyWithoutMangaInput = {
 }
 
 export type PostCreateManyUserInput = {
-  id?: number
+  id?: string
   title: string
   status?: number
   content: string
-  mangaId?: number | null
+  mangaId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type PostUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
@@ -691,21 +680,21 @@ export type PostUpdateWithoutUserInput = {
 }
 
 export type PostUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PostUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.IntFieldUpdateOperationsInput | number
   content?: Prisma.StringFieldUpdateOperationsInput | string
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -783,12 +772,12 @@ export type $PostPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     manga: Prisma.$MangaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    userId: number
+    id: string
+    userId: string
     title: string
     status: number
     content: string
-    mangaId: number | null
+    mangaId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["post"]>
@@ -1216,12 +1205,12 @@ export interface Prisma__PostClient<T, Null = never, ExtArgs extends runtime.Typ
  * Fields of the Post model
  */
 export interface PostFieldRefs {
-  readonly id: Prisma.FieldRef<"Post", 'Int'>
-  readonly userId: Prisma.FieldRef<"Post", 'Int'>
+  readonly id: Prisma.FieldRef<"Post", 'String'>
+  readonly userId: Prisma.FieldRef<"Post", 'String'>
   readonly title: Prisma.FieldRef<"Post", 'String'>
   readonly status: Prisma.FieldRef<"Post", 'Int'>
   readonly content: Prisma.FieldRef<"Post", 'String'>
-  readonly mangaId: Prisma.FieldRef<"Post", 'Int'>
+  readonly mangaId: Prisma.FieldRef<"Post", 'String'>
   readonly createdAt: Prisma.FieldRef<"Post", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Post", 'DateTime'>
 }

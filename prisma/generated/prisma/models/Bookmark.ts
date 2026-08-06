@@ -20,41 +20,25 @@ export type BookmarkModel = runtime.Types.Result.DefaultSelection<Prisma.$Bookma
 
 export type AggregateBookmark = {
   _count: BookmarkCountAggregateOutputType | null
-  _avg: BookmarkAvgAggregateOutputType | null
-  _sum: BookmarkSumAggregateOutputType | null
   _min: BookmarkMinAggregateOutputType | null
   _max: BookmarkMaxAggregateOutputType | null
 }
 
-export type BookmarkAvgAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
-}
-
-export type BookmarkSumAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
-}
-
 export type BookmarkMinAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
+  id: string | null
+  userId: string | null
+  mangaId: string | null
+  chapterId: string | null
   status: $Enums.BookmarkStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type BookmarkMaxAggregateOutputType = {
-  id: number | null
-  userId: number | null
-  mangaId: number | null
-  chapterId: number | null
+  id: string | null
+  userId: string | null
+  mangaId: string | null
+  chapterId: string | null
   status: $Enums.BookmarkStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -71,20 +55,6 @@ export type BookmarkCountAggregateOutputType = {
   _all: number
 }
 
-
-export type BookmarkAvgAggregateInputType = {
-  id?: true
-  userId?: true
-  mangaId?: true
-  chapterId?: true
-}
-
-export type BookmarkSumAggregateInputType = {
-  id?: true
-  userId?: true
-  mangaId?: true
-  chapterId?: true
-}
 
 export type BookmarkMinAggregateInputType = {
   id?: true
@@ -155,18 +125,6 @@ export type BookmarkAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: BookmarkAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: BookmarkSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: BookmarkMinAggregateInputType
@@ -197,23 +155,19 @@ export type BookmarkGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: BookmarkCountAggregateInputType | true
-  _avg?: BookmarkAvgAggregateInputType
-  _sum?: BookmarkSumAggregateInputType
   _min?: BookmarkMinAggregateInputType
   _max?: BookmarkMaxAggregateInputType
 }
 
 export type BookmarkGroupByOutputType = {
-  id: number
-  userId: number
-  mangaId: number | null
-  chapterId: number | null
+  id: string
+  userId: string
+  mangaId: string | null
+  chapterId: string | null
   status: $Enums.BookmarkStatus
   createdAt: Date
   updatedAt: Date
   _count: BookmarkCountAggregateOutputType | null
-  _avg: BookmarkAvgAggregateOutputType | null
-  _sum: BookmarkSumAggregateOutputType | null
   _min: BookmarkMinAggregateOutputType | null
   _max: BookmarkMaxAggregateOutputType | null
 }
@@ -237,10 +191,10 @@ export type BookmarkWhereInput = {
   AND?: Prisma.BookmarkWhereInput | Prisma.BookmarkWhereInput[]
   OR?: Prisma.BookmarkWhereInput[]
   NOT?: Prisma.BookmarkWhereInput | Prisma.BookmarkWhereInput[]
-  id?: Prisma.IntFilter<"Bookmark"> | number
-  userId?: Prisma.IntFilter<"Bookmark"> | number
-  mangaId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
+  id?: Prisma.StringFilter<"Bookmark"> | string
+  userId?: Prisma.StringFilter<"Bookmark"> | string
+  mangaId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
   status?: Prisma.EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
@@ -263,15 +217,15 @@ export type BookmarkOrderByWithRelationInput = {
 }
 
 export type BookmarkWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   userId_mangaId?: Prisma.BookmarkUserIdMangaIdCompoundUniqueInput
   userId_chapterId?: Prisma.BookmarkUserIdChapterIdCompoundUniqueInput
   AND?: Prisma.BookmarkWhereInput | Prisma.BookmarkWhereInput[]
   OR?: Prisma.BookmarkWhereInput[]
   NOT?: Prisma.BookmarkWhereInput | Prisma.BookmarkWhereInput[]
-  userId?: Prisma.IntFilter<"Bookmark"> | number
-  mangaId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
+  userId?: Prisma.StringFilter<"Bookmark"> | string
+  mangaId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
   status?: Prisma.EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
@@ -289,26 +243,25 @@ export type BookmarkOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BookmarkCountOrderByAggregateInput
-  _avg?: Prisma.BookmarkAvgOrderByAggregateInput
   _max?: Prisma.BookmarkMaxOrderByAggregateInput
   _min?: Prisma.BookmarkMinOrderByAggregateInput
-  _sum?: Prisma.BookmarkSumOrderByAggregateInput
 }
 
 export type BookmarkScalarWhereWithAggregatesInput = {
   AND?: Prisma.BookmarkScalarWhereWithAggregatesInput | Prisma.BookmarkScalarWhereWithAggregatesInput[]
   OR?: Prisma.BookmarkScalarWhereWithAggregatesInput[]
   NOT?: Prisma.BookmarkScalarWhereWithAggregatesInput | Prisma.BookmarkScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Bookmark"> | number
-  userId?: Prisma.IntWithAggregatesFilter<"Bookmark"> | number
-  mangaId?: Prisma.IntNullableWithAggregatesFilter<"Bookmark"> | number | null
-  chapterId?: Prisma.IntNullableWithAggregatesFilter<"Bookmark"> | number | null
+  id?: Prisma.StringWithAggregatesFilter<"Bookmark"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"Bookmark"> | string
+  mangaId?: Prisma.StringNullableWithAggregatesFilter<"Bookmark"> | string | null
+  chapterId?: Prisma.StringNullableWithAggregatesFilter<"Bookmark"> | string | null
   status?: Prisma.EnumBookmarkStatusWithAggregatesFilter<"Bookmark"> | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bookmark"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Bookmark"> | Date | string
 }
 
 export type BookmarkCreateInput = {
+  id?: string
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -318,16 +271,17 @@ export type BookmarkCreateInput = {
 }
 
 export type BookmarkUncheckedCreateInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BookmarkUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -337,49 +291,50 @@ export type BookmarkUpdateInput = {
 }
 
 export type BookmarkUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkCreateManyInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BookmarkUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkUserIdMangaIdCompoundUniqueInput = {
-  userId: number
-  mangaId: number
+  userId: string
+  mangaId: string
 }
 
 export type BookmarkUserIdChapterIdCompoundUniqueInput = {
-  userId: number
-  chapterId: number
+  userId: string
+  chapterId: string
 }
 
 export type BookmarkCountOrderByAggregateInput = {
@@ -390,13 +345,6 @@ export type BookmarkCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type BookmarkAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
 }
 
 export type BookmarkMaxOrderByAggregateInput = {
@@ -419,13 +367,6 @@ export type BookmarkMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type BookmarkSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
-  chapterId?: Prisma.SortOrder
-}
-
 export type BookmarkListRelationFilter = {
   every?: Prisma.BookmarkWhereInput
   some?: Prisma.BookmarkWhereInput
@@ -440,12 +381,8 @@ export type EnumBookmarkStatusFieldUpdateOperationsInput = {
   set?: $Enums.BookmarkStatus
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type BookmarkCreateNestedManyWithoutChapterInput = {
@@ -575,6 +512,7 @@ export type BookmarkUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type BookmarkCreateWithoutChapterInput = {
+  id?: string
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -583,9 +521,9 @@ export type BookmarkCreateWithoutChapterInput = {
 }
 
 export type BookmarkUncheckedCreateWithoutChapterInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -621,16 +559,17 @@ export type BookmarkScalarWhereInput = {
   AND?: Prisma.BookmarkScalarWhereInput | Prisma.BookmarkScalarWhereInput[]
   OR?: Prisma.BookmarkScalarWhereInput[]
   NOT?: Prisma.BookmarkScalarWhereInput | Prisma.BookmarkScalarWhereInput[]
-  id?: Prisma.IntFilter<"Bookmark"> | number
-  userId?: Prisma.IntFilter<"Bookmark"> | number
-  mangaId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
-  chapterId?: Prisma.IntNullableFilter<"Bookmark"> | number | null
+  id?: Prisma.StringFilter<"Bookmark"> | string
+  userId?: Prisma.StringFilter<"Bookmark"> | string
+  mangaId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
+  chapterId?: Prisma.StringNullableFilter<"Bookmark"> | string | null
   status?: Prisma.EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookmark"> | Date | string
 }
 
 export type BookmarkCreateWithoutMangaInput = {
+  id?: string
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -639,9 +578,9 @@ export type BookmarkCreateWithoutMangaInput = {
 }
 
 export type BookmarkUncheckedCreateWithoutMangaInput = {
-  id?: number
-  userId: number
-  chapterId?: number | null
+  id?: string
+  userId: string
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -674,6 +613,7 @@ export type BookmarkUpdateManyWithWhereWithoutMangaInput = {
 }
 
 export type BookmarkCreateWithoutUserInput = {
+  id?: string
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -682,9 +622,9 @@ export type BookmarkCreateWithoutUserInput = {
 }
 
 export type BookmarkUncheckedCreateWithoutUserInput = {
-  id?: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  mangaId?: string | null
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -717,15 +657,16 @@ export type BookmarkUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type BookmarkCreateManyChapterInput = {
-  id?: number
-  userId: number
-  mangaId?: number | null
+  id?: string
+  userId: string
+  mangaId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BookmarkUpdateWithoutChapterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,33 +675,34 @@ export type BookmarkUpdateWithoutChapterInput = {
 }
 
 export type BookmarkUncheckedUpdateWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkUncheckedUpdateManyWithoutChapterInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkCreateManyMangaInput = {
-  id?: number
-  userId: number
-  chapterId?: number | null
+  id?: string
+  userId: string
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BookmarkUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -769,33 +711,34 @@ export type BookmarkUpdateWithoutMangaInput = {
 }
 
 export type BookmarkUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkUncheckedUpdateManyWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkCreateManyUserInput = {
-  id?: number
-  mangaId?: number | null
-  chapterId?: number | null
+  id?: string
+  mangaId?: string | null
+  chapterId?: string | null
   status?: $Enums.BookmarkStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type BookmarkUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -804,18 +747,18 @@ export type BookmarkUpdateWithoutUserInput = {
 }
 
 export type BookmarkUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type BookmarkUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  mangaId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  chapterId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  mangaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  chapterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -897,10 +840,10 @@ export type $BookmarkPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     chapter: Prisma.$ChapterPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    userId: number
-    mangaId: number | null
-    chapterId: number | null
+    id: string
+    userId: string
+    mangaId: string | null
+    chapterId: string | null
     status: $Enums.BookmarkStatus
     createdAt: Date
     updatedAt: Date
@@ -1330,10 +1273,10 @@ export interface Prisma__BookmarkClient<T, Null = never, ExtArgs extends runtime
  * Fields of the Bookmark model
  */
 export interface BookmarkFieldRefs {
-  readonly id: Prisma.FieldRef<"Bookmark", 'Int'>
-  readonly userId: Prisma.FieldRef<"Bookmark", 'Int'>
-  readonly mangaId: Prisma.FieldRef<"Bookmark", 'Int'>
-  readonly chapterId: Prisma.FieldRef<"Bookmark", 'Int'>
+  readonly id: Prisma.FieldRef<"Bookmark", 'String'>
+  readonly userId: Prisma.FieldRef<"Bookmark", 'String'>
+  readonly mangaId: Prisma.FieldRef<"Bookmark", 'String'>
+  readonly chapterId: Prisma.FieldRef<"Bookmark", 'String'>
   readonly status: Prisma.FieldRef<"Bookmark", 'BookmarkStatus'>
   readonly createdAt: Prisma.FieldRef<"Bookmark", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Bookmark", 'DateTime'>

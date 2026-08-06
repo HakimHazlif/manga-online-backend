@@ -20,29 +20,19 @@ export type StatusModel = runtime.Types.Result.DefaultSelection<Prisma.$StatusPa
 
 export type AggregateStatus = {
   _count: StatusCountAggregateOutputType | null
-  _avg: StatusAvgAggregateOutputType | null
-  _sum: StatusSumAggregateOutputType | null
   _min: StatusMinAggregateOutputType | null
   _max: StatusMaxAggregateOutputType | null
 }
 
-export type StatusAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type StatusSumAggregateOutputType = {
-  id: number | null
-}
-
 export type StatusMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   label: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type StatusMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   label: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -56,14 +46,6 @@ export type StatusCountAggregateOutputType = {
   _all: number
 }
 
-
-export type StatusAvgAggregateInputType = {
-  id?: true
-}
-
-export type StatusSumAggregateInputType = {
-  id?: true
-}
 
 export type StatusMinAggregateInputType = {
   id?: true
@@ -125,18 +107,6 @@ export type StatusAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: StatusAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: StatusSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: StatusMinAggregateInputType
@@ -167,20 +137,16 @@ export type StatusGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: StatusCountAggregateInputType | true
-  _avg?: StatusAvgAggregateInputType
-  _sum?: StatusSumAggregateInputType
   _min?: StatusMinAggregateInputType
   _max?: StatusMaxAggregateInputType
 }
 
 export type StatusGroupByOutputType = {
-  id: number
+  id: string
   label: string
   createdAt: Date
   updatedAt: Date
   _count: StatusCountAggregateOutputType | null
-  _avg: StatusAvgAggregateOutputType | null
-  _sum: StatusSumAggregateOutputType | null
   _min: StatusMinAggregateOutputType | null
   _max: StatusMaxAggregateOutputType | null
 }
@@ -204,7 +170,7 @@ export type StatusWhereInput = {
   AND?: Prisma.StatusWhereInput | Prisma.StatusWhereInput[]
   OR?: Prisma.StatusWhereInput[]
   NOT?: Prisma.StatusWhereInput | Prisma.StatusWhereInput[]
-  id?: Prisma.IntFilter<"Status"> | number
+  id?: Prisma.StringFilter<"Status"> | string
   label?: Prisma.StringFilter<"Status"> | string
   createdAt?: Prisma.DateTimeFilter<"Status"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Status"> | Date | string
@@ -220,7 +186,7 @@ export type StatusOrderByWithRelationInput = {
 }
 
 export type StatusWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.StatusWhereInput | Prisma.StatusWhereInput[]
   OR?: Prisma.StatusWhereInput[]
   NOT?: Prisma.StatusWhereInput | Prisma.StatusWhereInput[]
@@ -236,23 +202,22 @@ export type StatusOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StatusCountOrderByAggregateInput
-  _avg?: Prisma.StatusAvgOrderByAggregateInput
   _max?: Prisma.StatusMaxOrderByAggregateInput
   _min?: Prisma.StatusMinOrderByAggregateInput
-  _sum?: Prisma.StatusSumOrderByAggregateInput
 }
 
 export type StatusScalarWhereWithAggregatesInput = {
   AND?: Prisma.StatusScalarWhereWithAggregatesInput | Prisma.StatusScalarWhereWithAggregatesInput[]
   OR?: Prisma.StatusScalarWhereWithAggregatesInput[]
   NOT?: Prisma.StatusScalarWhereWithAggregatesInput | Prisma.StatusScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Status"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Status"> | string
   label?: Prisma.StringWithAggregatesFilter<"Status"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Status"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Status"> | Date | string
 }
 
 export type StatusCreateInput = {
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -260,7 +225,7 @@ export type StatusCreateInput = {
 }
 
 export type StatusUncheckedCreateInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -268,6 +233,7 @@ export type StatusUncheckedCreateInput = {
 }
 
 export type StatusUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -275,7 +241,7 @@ export type StatusUpdateInput = {
 }
 
 export type StatusUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -283,20 +249,21 @@ export type StatusUncheckedUpdateInput = {
 }
 
 export type StatusCreateManyInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type StatusUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StatusUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -314,10 +281,6 @@ export type StatusCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type StatusAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-}
-
 export type StatusMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   label?: Prisma.SortOrder
@@ -330,10 +293,6 @@ export type StatusMinOrderByAggregateInput = {
   label?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type StatusSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type StatusCreateNestedOneWithoutMangaInput = {
@@ -351,13 +310,14 @@ export type StatusUpdateOneRequiredWithoutMangaNestedInput = {
 }
 
 export type StatusCreateWithoutMangaInput = {
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type StatusUncheckedCreateWithoutMangaInput = {
-  id?: number
+  id?: string
   label: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -380,13 +340,14 @@ export type StatusUpdateToOneWithWhereWithoutMangaInput = {
 }
 
 export type StatusUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type StatusUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -467,7 +428,7 @@ export type $StatusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     manga: Prisma.$MangaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     label: string
     createdAt: Date
     updatedAt: Date
@@ -895,7 +856,7 @@ export interface Prisma__StatusClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Status model
  */
 export interface StatusFieldRefs {
-  readonly id: Prisma.FieldRef<"Status", 'Int'>
+  readonly id: Prisma.FieldRef<"Status", 'String'>
   readonly label: Prisma.FieldRef<"Status", 'String'>
   readonly createdAt: Prisma.FieldRef<"Status", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Status", 'DateTime'>

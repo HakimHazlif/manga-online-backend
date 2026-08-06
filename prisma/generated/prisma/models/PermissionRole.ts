@@ -20,34 +20,20 @@ export type PermissionRoleModel = runtime.Types.Result.DefaultSelection<Prisma.$
 
 export type AggregatePermissionRole = {
   _count: PermissionRoleCountAggregateOutputType | null
-  _avg: PermissionRoleAvgAggregateOutputType | null
-  _sum: PermissionRoleSumAggregateOutputType | null
   _min: PermissionRoleMinAggregateOutputType | null
   _max: PermissionRoleMaxAggregateOutputType | null
 }
 
-export type PermissionRoleAvgAggregateOutputType = {
-  id: number | null
-  permissionId: number | null
-  roleId: number | null
-}
-
-export type PermissionRoleSumAggregateOutputType = {
-  id: number | null
-  permissionId: number | null
-  roleId: number | null
-}
-
 export type PermissionRoleMinAggregateOutputType = {
-  id: number | null
-  permissionId: number | null
-  roleId: number | null
+  id: string | null
+  permissionId: string | null
+  roleId: string | null
 }
 
 export type PermissionRoleMaxAggregateOutputType = {
-  id: number | null
-  permissionId: number | null
-  roleId: number | null
+  id: string | null
+  permissionId: string | null
+  roleId: string | null
 }
 
 export type PermissionRoleCountAggregateOutputType = {
@@ -57,18 +43,6 @@ export type PermissionRoleCountAggregateOutputType = {
   _all: number
 }
 
-
-export type PermissionRoleAvgAggregateInputType = {
-  id?: true
-  permissionId?: true
-  roleId?: true
-}
-
-export type PermissionRoleSumAggregateInputType = {
-  id?: true
-  permissionId?: true
-  roleId?: true
-}
 
 export type PermissionRoleMinAggregateInputType = {
   id?: true
@@ -127,18 +101,6 @@ export type PermissionRoleAggregateArgs<ExtArgs extends runtime.Types.Extensions
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: PermissionRoleAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: PermissionRoleSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: PermissionRoleMinAggregateInputType
@@ -169,19 +131,15 @@ export type PermissionRoleGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   _count?: PermissionRoleCountAggregateInputType | true
-  _avg?: PermissionRoleAvgAggregateInputType
-  _sum?: PermissionRoleSumAggregateInputType
   _min?: PermissionRoleMinAggregateInputType
   _max?: PermissionRoleMaxAggregateInputType
 }
 
 export type PermissionRoleGroupByOutputType = {
-  id: number
-  permissionId: number
-  roleId: number
+  id: string
+  permissionId: string
+  roleId: string
   _count: PermissionRoleCountAggregateOutputType | null
-  _avg: PermissionRoleAvgAggregateOutputType | null
-  _sum: PermissionRoleSumAggregateOutputType | null
   _min: PermissionRoleMinAggregateOutputType | null
   _max: PermissionRoleMaxAggregateOutputType | null
 }
@@ -205,9 +163,9 @@ export type PermissionRoleWhereInput = {
   AND?: Prisma.PermissionRoleWhereInput | Prisma.PermissionRoleWhereInput[]
   OR?: Prisma.PermissionRoleWhereInput[]
   NOT?: Prisma.PermissionRoleWhereInput | Prisma.PermissionRoleWhereInput[]
-  id?: Prisma.IntFilter<"PermissionRole"> | number
-  permissionId?: Prisma.IntFilter<"PermissionRole"> | number
-  roleId?: Prisma.IntFilter<"PermissionRole"> | number
+  id?: Prisma.StringFilter<"PermissionRole"> | string
+  permissionId?: Prisma.StringFilter<"PermissionRole"> | string
+  roleId?: Prisma.StringFilter<"PermissionRole"> | string
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
 }
@@ -221,13 +179,13 @@ export type PermissionRoleOrderByWithRelationInput = {
 }
 
 export type PermissionRoleWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   permissionId_roleId?: Prisma.PermissionRolePermissionIdRoleIdCompoundUniqueInput
   AND?: Prisma.PermissionRoleWhereInput | Prisma.PermissionRoleWhereInput[]
   OR?: Prisma.PermissionRoleWhereInput[]
   NOT?: Prisma.PermissionRoleWhereInput | Prisma.PermissionRoleWhereInput[]
-  permissionId?: Prisma.IntFilter<"PermissionRole"> | number
-  roleId?: Prisma.IntFilter<"PermissionRole"> | number
+  permissionId?: Prisma.StringFilter<"PermissionRole"> | string
+  roleId?: Prisma.StringFilter<"PermissionRole"> | string
   permission?: Prisma.XOR<Prisma.PermissionScalarRelationFilter, Prisma.PermissionWhereInput>
   role?: Prisma.XOR<Prisma.RoleScalarRelationFilter, Prisma.RoleWhereInput>
 }, "id" | "permissionId_roleId">
@@ -237,57 +195,57 @@ export type PermissionRoleOrderByWithAggregationInput = {
   permissionId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
   _count?: Prisma.PermissionRoleCountOrderByAggregateInput
-  _avg?: Prisma.PermissionRoleAvgOrderByAggregateInput
   _max?: Prisma.PermissionRoleMaxOrderByAggregateInput
   _min?: Prisma.PermissionRoleMinOrderByAggregateInput
-  _sum?: Prisma.PermissionRoleSumOrderByAggregateInput
 }
 
 export type PermissionRoleScalarWhereWithAggregatesInput = {
   AND?: Prisma.PermissionRoleScalarWhereWithAggregatesInput | Prisma.PermissionRoleScalarWhereWithAggregatesInput[]
   OR?: Prisma.PermissionRoleScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PermissionRoleScalarWhereWithAggregatesInput | Prisma.PermissionRoleScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"PermissionRole"> | number
-  permissionId?: Prisma.IntWithAggregatesFilter<"PermissionRole"> | number
-  roleId?: Prisma.IntWithAggregatesFilter<"PermissionRole"> | number
+  id?: Prisma.StringWithAggregatesFilter<"PermissionRole"> | string
+  permissionId?: Prisma.StringWithAggregatesFilter<"PermissionRole"> | string
+  roleId?: Prisma.StringWithAggregatesFilter<"PermissionRole"> | string
 }
 
 export type PermissionRoleCreateInput = {
+  id?: string
   permission: Prisma.PermissionCreateNestedOneWithoutPermissionRolesInput
   role: Prisma.RoleCreateNestedOneWithoutPermissionRolesInput
 }
 
 export type PermissionRoleUncheckedCreateInput = {
-  id?: number
-  permissionId: number
-  roleId: number
+  id?: string
+  permissionId: string
+  roleId: string
 }
 
 export type PermissionRoleUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   permission?: Prisma.PermissionUpdateOneRequiredWithoutPermissionRolesNestedInput
   role?: Prisma.RoleUpdateOneRequiredWithoutPermissionRolesNestedInput
 }
 
 export type PermissionRoleUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  permissionId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleCreateManyInput = {
-  id?: number
-  permissionId: number
-  roleId: number
+  id?: string
+  permissionId: string
+  roleId: string
 }
 
 export type PermissionRoleUpdateManyMutationInput = {
-
+  id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  permissionId?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleListRelationFilter = {
@@ -301,17 +259,11 @@ export type PermissionRoleOrderByRelationAggregateInput = {
 }
 
 export type PermissionRolePermissionIdRoleIdCompoundUniqueInput = {
-  permissionId: number
-  roleId: number
+  permissionId: string
+  roleId: string
 }
 
 export type PermissionRoleCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
-}
-
-export type PermissionRoleAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   permissionId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -324,12 +276,6 @@ export type PermissionRoleMaxOrderByAggregateInput = {
 }
 
 export type PermissionRoleMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  permissionId?: Prisma.SortOrder
-  roleId?: Prisma.SortOrder
-}
-
-export type PermissionRoleSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   permissionId?: Prisma.SortOrder
   roleId?: Prisma.SortOrder
@@ -420,12 +366,13 @@ export type PermissionRoleUncheckedUpdateManyWithoutRoleNestedInput = {
 }
 
 export type PermissionRoleCreateWithoutPermissionInput = {
+  id?: string
   role: Prisma.RoleCreateNestedOneWithoutPermissionRolesInput
 }
 
 export type PermissionRoleUncheckedCreateWithoutPermissionInput = {
-  id?: number
-  roleId: number
+  id?: string
+  roleId: string
 }
 
 export type PermissionRoleCreateOrConnectWithoutPermissionInput = {
@@ -458,18 +405,19 @@ export type PermissionRoleScalarWhereInput = {
   AND?: Prisma.PermissionRoleScalarWhereInput | Prisma.PermissionRoleScalarWhereInput[]
   OR?: Prisma.PermissionRoleScalarWhereInput[]
   NOT?: Prisma.PermissionRoleScalarWhereInput | Prisma.PermissionRoleScalarWhereInput[]
-  id?: Prisma.IntFilter<"PermissionRole"> | number
-  permissionId?: Prisma.IntFilter<"PermissionRole"> | number
-  roleId?: Prisma.IntFilter<"PermissionRole"> | number
+  id?: Prisma.StringFilter<"PermissionRole"> | string
+  permissionId?: Prisma.StringFilter<"PermissionRole"> | string
+  roleId?: Prisma.StringFilter<"PermissionRole"> | string
 }
 
 export type PermissionRoleCreateWithoutRoleInput = {
+  id?: string
   permission: Prisma.PermissionCreateNestedOneWithoutPermissionRolesInput
 }
 
 export type PermissionRoleUncheckedCreateWithoutRoleInput = {
-  id?: number
-  permissionId: number
+  id?: string
+  permissionId: string
 }
 
 export type PermissionRoleCreateOrConnectWithoutRoleInput = {
@@ -499,41 +447,43 @@ export type PermissionRoleUpdateManyWithWhereWithoutRoleInput = {
 }
 
 export type PermissionRoleCreateManyPermissionInput = {
-  id?: number
-  roleId: number
+  id?: string
+  roleId: string
 }
 
 export type PermissionRoleUpdateWithoutPermissionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.RoleUpdateOneRequiredWithoutPermissionRolesNestedInput
 }
 
 export type PermissionRoleUncheckedUpdateWithoutPermissionInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleUncheckedUpdateManyWithoutPermissionInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  roleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleCreateManyRoleInput = {
-  id?: number
-  permissionId: number
+  id?: string
+  permissionId: string
 }
 
 export type PermissionRoleUpdateWithoutRoleInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   permission?: Prisma.PermissionUpdateOneRequiredWithoutPermissionRolesNestedInput
 }
 
 export type PermissionRoleUncheckedUpdateWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  permissionId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type PermissionRoleUncheckedUpdateManyWithoutRoleInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  permissionId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  permissionId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -589,9 +539,9 @@ export type $PermissionRolePayload<ExtArgs extends runtime.Types.Extensions.Inte
     role: Prisma.$RolePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    permissionId: number
-    roleId: number
+    id: string
+    permissionId: string
+    roleId: string
   }, ExtArgs["result"]["permissionRole"]>
   composites: {}
 }
@@ -1017,9 +967,9 @@ export interface Prisma__PermissionRoleClient<T, Null = never, ExtArgs extends r
  * Fields of the PermissionRole model
  */
 export interface PermissionRoleFieldRefs {
-  readonly id: Prisma.FieldRef<"PermissionRole", 'Int'>
-  readonly permissionId: Prisma.FieldRef<"PermissionRole", 'Int'>
-  readonly roleId: Prisma.FieldRef<"PermissionRole", 'Int'>
+  readonly id: Prisma.FieldRef<"PermissionRole", 'String'>
+  readonly permissionId: Prisma.FieldRef<"PermissionRole", 'String'>
+  readonly roleId: Prisma.FieldRef<"PermissionRole", 'String'>
 }
     
 

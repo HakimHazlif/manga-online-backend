@@ -20,22 +20,12 @@ export type PermissionModel = runtime.Types.Result.DefaultSelection<Prisma.$Perm
 
 export type AggregatePermission = {
   _count: PermissionCountAggregateOutputType | null
-  _avg: PermissionAvgAggregateOutputType | null
-  _sum: PermissionSumAggregateOutputType | null
   _min: PermissionMinAggregateOutputType | null
   _max: PermissionMaxAggregateOutputType | null
 }
 
-export type PermissionAvgAggregateOutputType = {
-  id: number | null
-}
-
-export type PermissionSumAggregateOutputType = {
-  id: number | null
-}
-
 export type PermissionMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   displayName: string | null
   createdAt: Date | null
@@ -43,7 +33,7 @@ export type PermissionMinAggregateOutputType = {
 }
 
 export type PermissionMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   displayName: string | null
   createdAt: Date | null
@@ -59,14 +49,6 @@ export type PermissionCountAggregateOutputType = {
   _all: number
 }
 
-
-export type PermissionAvgAggregateInputType = {
-  id?: true
-}
-
-export type PermissionSumAggregateInputType = {
-  id?: true
-}
 
 export type PermissionMinAggregateInputType = {
   id?: true
@@ -131,18 +113,6 @@ export type PermissionAggregateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: PermissionAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: PermissionSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: PermissionMinAggregateInputType
@@ -173,21 +143,17 @@ export type PermissionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   _count?: PermissionCountAggregateInputType | true
-  _avg?: PermissionAvgAggregateInputType
-  _sum?: PermissionSumAggregateInputType
   _min?: PermissionMinAggregateInputType
   _max?: PermissionMaxAggregateInputType
 }
 
 export type PermissionGroupByOutputType = {
-  id: number
+  id: string
   name: string
   displayName: string
   createdAt: Date
   updatedAt: Date
   _count: PermissionCountAggregateOutputType | null
-  _avg: PermissionAvgAggregateOutputType | null
-  _sum: PermissionSumAggregateOutputType | null
   _min: PermissionMinAggregateOutputType | null
   _max: PermissionMaxAggregateOutputType | null
 }
@@ -211,7 +177,7 @@ export type PermissionWhereInput = {
   AND?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
   OR?: Prisma.PermissionWhereInput[]
   NOT?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
-  id?: Prisma.IntFilter<"Permission"> | number
+  id?: Prisma.StringFilter<"Permission"> | string
   name?: Prisma.StringFilter<"Permission"> | string
   displayName?: Prisma.StringFilter<"Permission"> | string
   createdAt?: Prisma.DateTimeFilter<"Permission"> | Date | string
@@ -229,7 +195,7 @@ export type PermissionOrderByWithRelationInput = {
 }
 
 export type PermissionWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   name?: string
   AND?: Prisma.PermissionWhereInput | Prisma.PermissionWhereInput[]
   OR?: Prisma.PermissionWhereInput[]
@@ -247,17 +213,15 @@ export type PermissionOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.PermissionCountOrderByAggregateInput
-  _avg?: Prisma.PermissionAvgOrderByAggregateInput
   _max?: Prisma.PermissionMaxOrderByAggregateInput
   _min?: Prisma.PermissionMinOrderByAggregateInput
-  _sum?: Prisma.PermissionSumOrderByAggregateInput
 }
 
 export type PermissionScalarWhereWithAggregatesInput = {
   AND?: Prisma.PermissionScalarWhereWithAggregatesInput | Prisma.PermissionScalarWhereWithAggregatesInput[]
   OR?: Prisma.PermissionScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PermissionScalarWhereWithAggregatesInput | Prisma.PermissionScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Permission"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Permission"> | string
   name?: Prisma.StringWithAggregatesFilter<"Permission"> | string
   displayName?: Prisma.StringWithAggregatesFilter<"Permission"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Permission"> | Date | string
@@ -265,6 +229,7 @@ export type PermissionScalarWhereWithAggregatesInput = {
 }
 
 export type PermissionCreateInput = {
+  id?: string
   name: string
   displayName: string
   createdAt?: Date | string
@@ -273,7 +238,7 @@ export type PermissionCreateInput = {
 }
 
 export type PermissionUncheckedCreateInput = {
-  id?: number
+  id?: string
   name: string
   displayName: string
   createdAt?: Date | string
@@ -282,6 +247,7 @@ export type PermissionUncheckedCreateInput = {
 }
 
 export type PermissionUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -290,7 +256,7 @@ export type PermissionUpdateInput = {
 }
 
 export type PermissionUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -299,7 +265,7 @@ export type PermissionUncheckedUpdateInput = {
 }
 
 export type PermissionCreateManyInput = {
-  id?: number
+  id?: string
   name: string
   displayName: string
   createdAt?: Date | string
@@ -307,6 +273,7 @@ export type PermissionCreateManyInput = {
 }
 
 export type PermissionUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -314,7 +281,7 @@ export type PermissionUpdateManyMutationInput = {
 }
 
 export type PermissionUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -327,10 +294,6 @@ export type PermissionCountOrderByAggregateInput = {
   displayName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type PermissionAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type PermissionMaxOrderByAggregateInput = {
@@ -347,10 +310,6 @@ export type PermissionMinOrderByAggregateInput = {
   displayName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type PermissionSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
 }
 
 export type PermissionScalarRelationFilter = {
@@ -373,6 +332,7 @@ export type PermissionUpdateOneRequiredWithoutPermissionRolesNestedInput = {
 }
 
 export type PermissionCreateWithoutPermissionRolesInput = {
+  id?: string
   name: string
   displayName: string
   createdAt?: Date | string
@@ -380,7 +340,7 @@ export type PermissionCreateWithoutPermissionRolesInput = {
 }
 
 export type PermissionUncheckedCreateWithoutPermissionRolesInput = {
-  id?: number
+  id?: string
   name: string
   displayName: string
   createdAt?: Date | string
@@ -404,6 +364,7 @@ export type PermissionUpdateToOneWithWhereWithoutPermissionRolesInput = {
 }
 
 export type PermissionUpdateWithoutPermissionRolesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,7 +372,7 @@ export type PermissionUpdateWithoutPermissionRolesInput = {
 }
 
 export type PermissionUncheckedUpdateWithoutPermissionRolesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -497,7 +458,7 @@ export type $PermissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
     permissionRoles: Prisma.$PermissionRolePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     name: string
     displayName: string
     createdAt: Date
@@ -926,7 +887,7 @@ export interface Prisma__PermissionClient<T, Null = never, ExtArgs extends runti
  * Fields of the Permission model
  */
 export interface PermissionFieldRefs {
-  readonly id: Prisma.FieldRef<"Permission", 'Int'>
+  readonly id: Prisma.FieldRef<"Permission", 'String'>
   readonly name: Prisma.FieldRef<"Permission", 'String'>
   readonly displayName: Prisma.FieldRef<"Permission", 'String'>
   readonly createdAt: Prisma.FieldRef<"Permission", 'DateTime'>

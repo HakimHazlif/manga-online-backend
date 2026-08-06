@@ -20,33 +20,21 @@ export type CommentImageModel = runtime.Types.Result.DefaultSelection<Prisma.$Co
 
 export type AggregateCommentImage = {
   _count: CommentImageCountAggregateOutputType | null
-  _avg: CommentImageAvgAggregateOutputType | null
-  _sum: CommentImageSumAggregateOutputType | null
   _min: CommentImageMinAggregateOutputType | null
   _max: CommentImageMaxAggregateOutputType | null
 }
 
-export type CommentImageAvgAggregateOutputType = {
-  id: number | null
-  commentId: number | null
-}
-
-export type CommentImageSumAggregateOutputType = {
-  id: number | null
-  commentId: number | null
-}
-
 export type CommentImageMinAggregateOutputType = {
-  id: number | null
-  commentId: number | null
+  id: string | null
+  commentId: string | null
   imageUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type CommentImageMaxAggregateOutputType = {
-  id: number | null
-  commentId: number | null
+  id: string | null
+  commentId: string | null
   imageUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,16 +49,6 @@ export type CommentImageCountAggregateOutputType = {
   _all: number
 }
 
-
-export type CommentImageAvgAggregateInputType = {
-  id?: true
-  commentId?: true
-}
-
-export type CommentImageSumAggregateInputType = {
-  id?: true
-  commentId?: true
-}
 
 export type CommentImageMinAggregateInputType = {
   id?: true
@@ -135,18 +113,6 @@ export type CommentImageAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: CommentImageAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: CommentImageSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: CommentImageMinAggregateInputType
@@ -177,21 +143,17 @@ export type CommentImageGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: CommentImageCountAggregateInputType | true
-  _avg?: CommentImageAvgAggregateInputType
-  _sum?: CommentImageSumAggregateInputType
   _min?: CommentImageMinAggregateInputType
   _max?: CommentImageMaxAggregateInputType
 }
 
 export type CommentImageGroupByOutputType = {
-  id: number
-  commentId: number
+  id: string
+  commentId: string
   imageUrl: string
   createdAt: Date
   updatedAt: Date
   _count: CommentImageCountAggregateOutputType | null
-  _avg: CommentImageAvgAggregateOutputType | null
-  _sum: CommentImageSumAggregateOutputType | null
   _min: CommentImageMinAggregateOutputType | null
   _max: CommentImageMaxAggregateOutputType | null
 }
@@ -215,8 +177,8 @@ export type CommentImageWhereInput = {
   AND?: Prisma.CommentImageWhereInput | Prisma.CommentImageWhereInput[]
   OR?: Prisma.CommentImageWhereInput[]
   NOT?: Prisma.CommentImageWhereInput | Prisma.CommentImageWhereInput[]
-  id?: Prisma.IntFilter<"CommentImage"> | number
-  commentId?: Prisma.IntFilter<"CommentImage"> | number
+  id?: Prisma.StringFilter<"CommentImage"> | string
+  commentId?: Prisma.StringFilter<"CommentImage"> | string
   imageUrl?: Prisma.StringFilter<"CommentImage"> | string
   createdAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
@@ -233,11 +195,11 @@ export type CommentImageOrderByWithRelationInput = {
 }
 
 export type CommentImageWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.CommentImageWhereInput | Prisma.CommentImageWhereInput[]
   OR?: Prisma.CommentImageWhereInput[]
   NOT?: Prisma.CommentImageWhereInput | Prisma.CommentImageWhereInput[]
-  commentId?: Prisma.IntFilter<"CommentImage"> | number
+  commentId?: Prisma.StringFilter<"CommentImage"> | string
   imageUrl?: Prisma.StringFilter<"CommentImage"> | string
   createdAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
@@ -251,24 +213,23 @@ export type CommentImageOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CommentImageCountOrderByAggregateInput
-  _avg?: Prisma.CommentImageAvgOrderByAggregateInput
   _max?: Prisma.CommentImageMaxOrderByAggregateInput
   _min?: Prisma.CommentImageMinOrderByAggregateInput
-  _sum?: Prisma.CommentImageSumOrderByAggregateInput
 }
 
 export type CommentImageScalarWhereWithAggregatesInput = {
   AND?: Prisma.CommentImageScalarWhereWithAggregatesInput | Prisma.CommentImageScalarWhereWithAggregatesInput[]
   OR?: Prisma.CommentImageScalarWhereWithAggregatesInput[]
   NOT?: Prisma.CommentImageScalarWhereWithAggregatesInput | Prisma.CommentImageScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"CommentImage"> | number
-  commentId?: Prisma.IntWithAggregatesFilter<"CommentImage"> | number
+  id?: Prisma.StringWithAggregatesFilter<"CommentImage"> | string
+  commentId?: Prisma.StringWithAggregatesFilter<"CommentImage"> | string
   imageUrl?: Prisma.StringWithAggregatesFilter<"CommentImage"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CommentImage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CommentImage"> | Date | string
 }
 
 export type CommentImageCreateInput = {
+  id?: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -276,14 +237,15 @@ export type CommentImageCreateInput = {
 }
 
 export type CommentImageUncheckedCreateInput = {
-  id?: number
-  commentId: number
+  id?: string
+  commentId: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CommentImageUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -291,30 +253,31 @@ export type CommentImageUpdateInput = {
 }
 
 export type CommentImageUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  commentId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CommentImageCreateManyInput = {
-  id?: number
-  commentId: number
+  id?: string
+  commentId: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CommentImageUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CommentImageUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  commentId?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  commentId?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -338,11 +301,6 @@ export type CommentImageCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type CommentImageAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  commentId?: Prisma.SortOrder
-}
-
 export type CommentImageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   commentId?: Prisma.SortOrder
@@ -357,11 +315,6 @@ export type CommentImageMinOrderByAggregateInput = {
   imageUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type CommentImageSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  commentId?: Prisma.SortOrder
 }
 
 export type CommentImageCreateNestedManyWithoutCommentInput = {
@@ -407,13 +360,14 @@ export type CommentImageUncheckedUpdateManyWithoutCommentNestedInput = {
 }
 
 export type CommentImageCreateWithoutCommentInput = {
+  id?: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CommentImageUncheckedCreateWithoutCommentInput = {
-  id?: number
+  id?: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -449,35 +403,36 @@ export type CommentImageScalarWhereInput = {
   AND?: Prisma.CommentImageScalarWhereInput | Prisma.CommentImageScalarWhereInput[]
   OR?: Prisma.CommentImageScalarWhereInput[]
   NOT?: Prisma.CommentImageScalarWhereInput | Prisma.CommentImageScalarWhereInput[]
-  id?: Prisma.IntFilter<"CommentImage"> | number
-  commentId?: Prisma.IntFilter<"CommentImage"> | number
+  id?: Prisma.StringFilter<"CommentImage"> | string
+  commentId?: Prisma.StringFilter<"CommentImage"> | string
   imageUrl?: Prisma.StringFilter<"CommentImage"> | string
   createdAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CommentImage"> | Date | string
 }
 
 export type CommentImageCreateManyCommentInput = {
-  id?: number
+  id?: string
   imageUrl: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type CommentImageUpdateWithoutCommentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CommentImageUncheckedUpdateWithoutCommentInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CommentImageUncheckedUpdateManyWithoutCommentInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -537,8 +492,8 @@ export type $CommentImagePayload<ExtArgs extends runtime.Types.Extensions.Intern
     comment: Prisma.$CommentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
-    commentId: number
+    id: string
+    commentId: string
     imageUrl: string
     createdAt: Date
     updatedAt: Date
@@ -966,8 +921,8 @@ export interface Prisma__CommentImageClient<T, Null = never, ExtArgs extends run
  * Fields of the CommentImage model
  */
 export interface CommentImageFieldRefs {
-  readonly id: Prisma.FieldRef<"CommentImage", 'Int'>
-  readonly commentId: Prisma.FieldRef<"CommentImage", 'Int'>
+  readonly id: Prisma.FieldRef<"CommentImage", 'String'>
+  readonly commentId: Prisma.FieldRef<"CommentImage", 'String'>
   readonly imageUrl: Prisma.FieldRef<"CommentImage", 'String'>
   readonly createdAt: Prisma.FieldRef<"CommentImage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CommentImage", 'DateTime'>

@@ -27,34 +27,28 @@ export type AggregateRating = {
 }
 
 export type RatingAvgAggregateOutputType = {
-  id: number | null
   score: number | null
-  userId: number | null
-  mangaId: number | null
 }
 
 export type RatingSumAggregateOutputType = {
-  id: number | null
   score: number | null
-  userId: number | null
-  mangaId: number | null
 }
 
 export type RatingMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   score: number | null
-  userId: number | null
-  mangaId: number | null
+  userId: string | null
+  mangaId: string | null
   ipAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
 
 export type RatingMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   score: number | null
-  userId: number | null
-  mangaId: number | null
+  userId: string | null
+  mangaId: string | null
   ipAddress: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -73,17 +67,11 @@ export type RatingCountAggregateOutputType = {
 
 
 export type RatingAvgAggregateInputType = {
-  id?: true
   score?: true
-  userId?: true
-  mangaId?: true
 }
 
 export type RatingSumAggregateInputType = {
-  id?: true
   score?: true
-  userId?: true
-  mangaId?: true
 }
 
 export type RatingMinAggregateInputType = {
@@ -204,10 +192,10 @@ export type RatingGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 export type RatingGroupByOutputType = {
-  id: number
+  id: string
   score: number
-  userId: number | null
-  mangaId: number
+  userId: string | null
+  mangaId: string
   ipAddress: string | null
   createdAt: Date
   updatedAt: Date
@@ -237,10 +225,10 @@ export type RatingWhereInput = {
   AND?: Prisma.RatingWhereInput | Prisma.RatingWhereInput[]
   OR?: Prisma.RatingWhereInput[]
   NOT?: Prisma.RatingWhereInput | Prisma.RatingWhereInput[]
-  id?: Prisma.IntFilter<"Rating"> | number
+  id?: Prisma.StringFilter<"Rating"> | string
   score?: Prisma.FloatFilter<"Rating"> | number
-  userId?: Prisma.IntNullableFilter<"Rating"> | number | null
-  mangaId?: Prisma.IntFilter<"Rating"> | number
+  userId?: Prisma.StringNullableFilter<"Rating"> | string | null
+  mangaId?: Prisma.StringFilter<"Rating"> | string
   ipAddress?: Prisma.StringNullableFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
@@ -261,13 +249,13 @@ export type RatingOrderByWithRelationInput = {
 }
 
 export type RatingWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   AND?: Prisma.RatingWhereInput | Prisma.RatingWhereInput[]
   OR?: Prisma.RatingWhereInput[]
   NOT?: Prisma.RatingWhereInput | Prisma.RatingWhereInput[]
   score?: Prisma.FloatFilter<"Rating"> | number
-  userId?: Prisma.IntNullableFilter<"Rating"> | number | null
-  mangaId?: Prisma.IntFilter<"Rating"> | number
+  userId?: Prisma.StringNullableFilter<"Rating"> | string | null
+  mangaId?: Prisma.StringFilter<"Rating"> | string
   ipAddress?: Prisma.StringNullableFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
@@ -294,16 +282,17 @@ export type RatingScalarWhereWithAggregatesInput = {
   AND?: Prisma.RatingScalarWhereWithAggregatesInput | Prisma.RatingScalarWhereWithAggregatesInput[]
   OR?: Prisma.RatingScalarWhereWithAggregatesInput[]
   NOT?: Prisma.RatingScalarWhereWithAggregatesInput | Prisma.RatingScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Rating"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Rating"> | string
   score?: Prisma.FloatWithAggregatesFilter<"Rating"> | number
-  userId?: Prisma.IntNullableWithAggregatesFilter<"Rating"> | number | null
-  mangaId?: Prisma.IntWithAggregatesFilter<"Rating"> | number
+  userId?: Prisma.StringNullableWithAggregatesFilter<"Rating"> | string | null
+  mangaId?: Prisma.StringWithAggregatesFilter<"Rating"> | string
   ipAddress?: Prisma.StringNullableWithAggregatesFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Rating"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Rating"> | Date | string
 }
 
 export type RatingCreateInput = {
+  id?: string
   score?: number
   ipAddress?: string | null
   createdAt?: Date | string
@@ -313,16 +302,17 @@ export type RatingCreateInput = {
 }
 
 export type RatingUncheckedCreateInput = {
-  id?: number
+  id?: string
   score?: number
-  userId?: number | null
-  mangaId: number
+  userId?: string | null
+  mangaId: string
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RatingUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -332,26 +322,27 @@ export type RatingUpdateInput = {
 }
 
 export type RatingUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RatingCreateManyInput = {
-  id?: number
+  id?: string
   score?: number
-  userId?: number | null
-  mangaId: number
+  userId?: string | null
+  mangaId: string
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RatingUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,10 +350,10 @@ export type RatingUpdateManyMutationInput = {
 }
 
 export type RatingUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -389,10 +380,7 @@ export type RatingCountOrderByAggregateInput = {
 }
 
 export type RatingAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   score?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
 }
 
 export type RatingMaxOrderByAggregateInput = {
@@ -416,10 +404,7 @@ export type RatingMinOrderByAggregateInput = {
 }
 
 export type RatingSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   score?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  mangaId?: Prisma.SortOrder
 }
 
 export type RatingCreateNestedManyWithoutMangaInput = {
@@ -515,6 +500,7 @@ export type RatingUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type RatingCreateWithoutMangaInput = {
+  id?: string
   score?: number
   ipAddress?: string | null
   createdAt?: Date | string
@@ -523,9 +509,9 @@ export type RatingCreateWithoutMangaInput = {
 }
 
 export type RatingUncheckedCreateWithoutMangaInput = {
-  id?: number
+  id?: string
   score?: number
-  userId?: number | null
+  userId?: string | null
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -561,16 +547,17 @@ export type RatingScalarWhereInput = {
   AND?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
   OR?: Prisma.RatingScalarWhereInput[]
   NOT?: Prisma.RatingScalarWhereInput | Prisma.RatingScalarWhereInput[]
-  id?: Prisma.IntFilter<"Rating"> | number
+  id?: Prisma.StringFilter<"Rating"> | string
   score?: Prisma.FloatFilter<"Rating"> | number
-  userId?: Prisma.IntNullableFilter<"Rating"> | number | null
-  mangaId?: Prisma.IntFilter<"Rating"> | number
+  userId?: Prisma.StringNullableFilter<"Rating"> | string | null
+  mangaId?: Prisma.StringFilter<"Rating"> | string
   ipAddress?: Prisma.StringNullableFilter<"Rating"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Rating"> | Date | string
 }
 
 export type RatingCreateWithoutUserInput = {
+  id?: string
   score?: number
   ipAddress?: string | null
   createdAt?: Date | string
@@ -579,9 +566,9 @@ export type RatingCreateWithoutUserInput = {
 }
 
 export type RatingUncheckedCreateWithoutUserInput = {
-  id?: number
+  id?: string
   score?: number
-  mangaId: number
+  mangaId: string
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -614,15 +601,16 @@ export type RatingUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type RatingCreateManyMangaInput = {
-  id?: number
+  id?: string
   score?: number
-  userId?: number | null
+  userId?: string | null
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RatingUpdateWithoutMangaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,33 +619,34 @@ export type RatingUpdateWithoutMangaInput = {
 }
 
 export type RatingUncheckedUpdateWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RatingUncheckedUpdateManyWithoutMangaInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RatingCreateManyUserInput = {
-  id?: number
+  id?: string
   score?: number
-  mangaId: number
+  mangaId: string
   ipAddress?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RatingUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -666,18 +655,18 @@ export type RatingUpdateWithoutUserInput = {
 }
 
 export type RatingUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type RatingUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   score?: Prisma.FloatFieldUpdateOperationsInput | number
-  mangaId?: Prisma.IntFieldUpdateOperationsInput | number
+  mangaId?: Prisma.StringFieldUpdateOperationsInput | string
   ipAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -752,10 +741,10 @@ export type $RatingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     score: number
-    userId: number | null
-    mangaId: number
+    userId: string | null
+    mangaId: string
     ipAddress: string | null
     createdAt: Date
     updatedAt: Date
@@ -1184,10 +1173,10 @@ export interface Prisma__RatingClient<T, Null = never, ExtArgs extends runtime.T
  * Fields of the Rating model
  */
 export interface RatingFieldRefs {
-  readonly id: Prisma.FieldRef<"Rating", 'Int'>
+  readonly id: Prisma.FieldRef<"Rating", 'String'>
   readonly score: Prisma.FieldRef<"Rating", 'Float'>
-  readonly userId: Prisma.FieldRef<"Rating", 'Int'>
-  readonly mangaId: Prisma.FieldRef<"Rating", 'Int'>
+  readonly userId: Prisma.FieldRef<"Rating", 'String'>
+  readonly mangaId: Prisma.FieldRef<"Rating", 'String'>
   readonly ipAddress: Prisma.FieldRef<"Rating", 'String'>
   readonly createdAt: Prisma.FieldRef<"Rating", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Rating", 'DateTime'>

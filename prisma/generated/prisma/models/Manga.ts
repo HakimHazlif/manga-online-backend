@@ -27,28 +27,20 @@ export type AggregateManga = {
 }
 
 export type MangaAvgAggregateOutputType = {
-  id: number | null
-  statusId: number | null
-  typeId: number | null
-  userId: number | null
   views: number | null
 }
 
 export type MangaSumAggregateOutputType = {
-  id: number | null
-  statusId: number | null
-  typeId: number | null
-  userId: number | null
   views: number | null
 }
 
 export type MangaMinAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   slug: string | null
-  statusId: number | null
-  typeId: number | null
-  userId: number | null
+  statusId: string | null
+  typeId: string | null
+  userId: string | null
   author: string | null
   otherNames: string | null
   releaseDate: string | null
@@ -64,12 +56,12 @@ export type MangaMinAggregateOutputType = {
 }
 
 export type MangaMaxAggregateOutputType = {
-  id: number | null
+  id: string | null
   name: string | null
   slug: string | null
-  statusId: number | null
-  typeId: number | null
-  userId: number | null
+  statusId: string | null
+  typeId: string | null
+  userId: string | null
   author: string | null
   otherNames: string | null
   releaseDate: string | null
@@ -108,18 +100,10 @@ export type MangaCountAggregateOutputType = {
 
 
 export type MangaAvgAggregateInputType = {
-  id?: true
-  statusId?: true
-  typeId?: true
-  userId?: true
   views?: true
 }
 
 export type MangaSumAggregateInputType = {
-  id?: true
-  statusId?: true
-  typeId?: true
-  userId?: true
   views?: true
 }
 
@@ -274,12 +258,12 @@ export type MangaGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 export type MangaGroupByOutputType = {
-  id: number
+  id: string
   name: string
   slug: string
-  statusId: number
-  typeId: number | null
-  userId: number
+  statusId: string
+  typeId: string | null
+  userId: string
   author: string | null
   otherNames: string | null
   releaseDate: string | null
@@ -318,12 +302,12 @@ export type MangaWhereInput = {
   AND?: Prisma.MangaWhereInput | Prisma.MangaWhereInput[]
   OR?: Prisma.MangaWhereInput[]
   NOT?: Prisma.MangaWhereInput | Prisma.MangaWhereInput[]
-  id?: Prisma.IntFilter<"Manga"> | number
+  id?: Prisma.StringFilter<"Manga"> | string
   name?: Prisma.StringFilter<"Manga"> | string
   slug?: Prisma.StringFilter<"Manga"> | string
-  statusId?: Prisma.IntFilter<"Manga"> | number
-  typeId?: Prisma.IntNullableFilter<"Manga"> | number | null
-  userId?: Prisma.IntFilter<"Manga"> | number
+  statusId?: Prisma.StringFilter<"Manga"> | string
+  typeId?: Prisma.StringNullableFilter<"Manga"> | string | null
+  userId?: Prisma.StringFilter<"Manga"> | string
   author?: Prisma.StringNullableFilter<"Manga"> | string | null
   otherNames?: Prisma.StringNullableFilter<"Manga"> | string | null
   releaseDate?: Prisma.StringNullableFilter<"Manga"> | string | null
@@ -380,15 +364,15 @@ export type MangaOrderByWithRelationInput = {
 }
 
 export type MangaWhereUniqueInput = Prisma.AtLeast<{
-  id?: number
+  id?: string
   slug?: string
   AND?: Prisma.MangaWhereInput | Prisma.MangaWhereInput[]
   OR?: Prisma.MangaWhereInput[]
   NOT?: Prisma.MangaWhereInput | Prisma.MangaWhereInput[]
   name?: Prisma.StringFilter<"Manga"> | string
-  statusId?: Prisma.IntFilter<"Manga"> | number
-  typeId?: Prisma.IntNullableFilter<"Manga"> | number | null
-  userId?: Prisma.IntFilter<"Manga"> | number
+  statusId?: Prisma.StringFilter<"Manga"> | string
+  typeId?: Prisma.StringNullableFilter<"Manga"> | string | null
+  userId?: Prisma.StringFilter<"Manga"> | string
   author?: Prisma.StringNullableFilter<"Manga"> | string | null
   otherNames?: Prisma.StringNullableFilter<"Manga"> | string | null
   releaseDate?: Prisma.StringNullableFilter<"Manga"> | string | null
@@ -443,12 +427,12 @@ export type MangaScalarWhereWithAggregatesInput = {
   AND?: Prisma.MangaScalarWhereWithAggregatesInput | Prisma.MangaScalarWhereWithAggregatesInput[]
   OR?: Prisma.MangaScalarWhereWithAggregatesInput[]
   NOT?: Prisma.MangaScalarWhereWithAggregatesInput | Prisma.MangaScalarWhereWithAggregatesInput[]
-  id?: Prisma.IntWithAggregatesFilter<"Manga"> | number
+  id?: Prisma.StringWithAggregatesFilter<"Manga"> | string
   name?: Prisma.StringWithAggregatesFilter<"Manga"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Manga"> | string
-  statusId?: Prisma.IntWithAggregatesFilter<"Manga"> | number
-  typeId?: Prisma.IntNullableWithAggregatesFilter<"Manga"> | number | null
-  userId?: Prisma.IntWithAggregatesFilter<"Manga"> | number
+  statusId?: Prisma.StringWithAggregatesFilter<"Manga"> | string
+  typeId?: Prisma.StringNullableWithAggregatesFilter<"Manga"> | string | null
+  userId?: Prisma.StringWithAggregatesFilter<"Manga"> | string
   author?: Prisma.StringNullableWithAggregatesFilter<"Manga"> | string | null
   otherNames?: Prisma.StringNullableWithAggregatesFilter<"Manga"> | string | null
   releaseDate?: Prisma.StringNullableWithAggregatesFilter<"Manga"> | string | null
@@ -464,6 +448,7 @@ export type MangaScalarWhereWithAggregatesInput = {
 }
 
 export type MangaCreateInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -491,12 +476,12 @@ export type MangaCreateInput = {
 }
 
 export type MangaUncheckedCreateInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -519,6 +504,7 @@ export type MangaUncheckedCreateInput = {
 }
 
 export type MangaUpdateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -546,12 +532,12 @@ export type MangaUpdateInput = {
 }
 
 export type MangaUncheckedUpdateInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -574,12 +560,12 @@ export type MangaUncheckedUpdateInput = {
 }
 
 export type MangaCreateManyInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -595,6 +581,7 @@ export type MangaCreateManyInput = {
 }
 
 export type MangaUpdateManyMutationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -612,12 +599,12 @@ export type MangaUpdateManyMutationInput = {
 }
 
 export type MangaUncheckedUpdateManyInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -674,10 +661,6 @@ export type MangaCountOrderByAggregateInput = {
 }
 
 export type MangaAvgOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  statusId?: Prisma.SortOrder
-  typeId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   views?: Prisma.SortOrder
 }
 
@@ -724,10 +707,6 @@ export type MangaMinOrderByAggregateInput = {
 }
 
 export type MangaSumOrderByAggregateInput = {
-  id?: Prisma.SortOrder
-  statusId?: Prisma.SortOrder
-  typeId?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   views?: Prisma.SortOrder
 }
 
@@ -970,6 +949,7 @@ export type MangaUncheckedUpdateManyWithoutUserNestedInput = {
 }
 
 export type MangaCreateWithoutAuthorMangasInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -996,12 +976,12 @@ export type MangaCreateWithoutAuthorMangasInput = {
 }
 
 export type MangaUncheckedCreateWithoutAuthorMangasInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1039,6 +1019,7 @@ export type MangaUpdateToOneWithWhereWithoutAuthorMangasInput = {
 }
 
 export type MangaUpdateWithoutAuthorMangasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1065,12 +1046,12 @@ export type MangaUpdateWithoutAuthorMangasInput = {
 }
 
 export type MangaUncheckedUpdateWithoutAuthorMangasInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1092,6 +1073,7 @@ export type MangaUncheckedUpdateWithoutAuthorMangasInput = {
 }
 
 export type MangaCreateWithoutBookmarksInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1118,12 +1100,12 @@ export type MangaCreateWithoutBookmarksInput = {
 }
 
 export type MangaUncheckedCreateWithoutBookmarksInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1161,6 +1143,7 @@ export type MangaUpdateToOneWithWhereWithoutBookmarksInput = {
 }
 
 export type MangaUpdateWithoutBookmarksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1187,12 +1170,12 @@ export type MangaUpdateWithoutBookmarksInput = {
 }
 
 export type MangaUncheckedUpdateWithoutBookmarksInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1214,6 +1197,7 @@ export type MangaUncheckedUpdateWithoutBookmarksInput = {
 }
 
 export type MangaCreateWithoutCategoryMangasInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1240,12 +1224,12 @@ export type MangaCreateWithoutCategoryMangasInput = {
 }
 
 export type MangaUncheckedCreateWithoutCategoryMangasInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1283,6 +1267,7 @@ export type MangaUpdateToOneWithWhereWithoutCategoryMangasInput = {
 }
 
 export type MangaUpdateWithoutCategoryMangasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1309,12 +1294,12 @@ export type MangaUpdateWithoutCategoryMangasInput = {
 }
 
 export type MangaUncheckedUpdateWithoutCategoryMangasInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1336,6 +1321,7 @@ export type MangaUncheckedUpdateWithoutCategoryMangasInput = {
 }
 
 export type MangaCreateWithoutChaptersInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1362,12 +1348,12 @@ export type MangaCreateWithoutChaptersInput = {
 }
 
 export type MangaUncheckedCreateWithoutChaptersInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1405,6 +1391,7 @@ export type MangaUpdateToOneWithWhereWithoutChaptersInput = {
 }
 
 export type MangaUpdateWithoutChaptersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1431,12 +1418,12 @@ export type MangaUpdateWithoutChaptersInput = {
 }
 
 export type MangaUncheckedUpdateWithoutChaptersInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1458,6 +1445,7 @@ export type MangaUncheckedUpdateWithoutChaptersInput = {
 }
 
 export type MangaCreateWithoutTypeInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1484,11 +1472,11 @@ export type MangaCreateWithoutTypeInput = {
 }
 
 export type MangaUncheckedCreateWithoutTypeInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  userId: number
+  statusId: string
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1540,12 +1528,12 @@ export type MangaScalarWhereInput = {
   AND?: Prisma.MangaScalarWhereInput | Prisma.MangaScalarWhereInput[]
   OR?: Prisma.MangaScalarWhereInput[]
   NOT?: Prisma.MangaScalarWhereInput | Prisma.MangaScalarWhereInput[]
-  id?: Prisma.IntFilter<"Manga"> | number
+  id?: Prisma.StringFilter<"Manga"> | string
   name?: Prisma.StringFilter<"Manga"> | string
   slug?: Prisma.StringFilter<"Manga"> | string
-  statusId?: Prisma.IntFilter<"Manga"> | number
-  typeId?: Prisma.IntNullableFilter<"Manga"> | number | null
-  userId?: Prisma.IntFilter<"Manga"> | number
+  statusId?: Prisma.StringFilter<"Manga"> | string
+  typeId?: Prisma.StringNullableFilter<"Manga"> | string | null
+  userId?: Prisma.StringFilter<"Manga"> | string
   author?: Prisma.StringNullableFilter<"Manga"> | string | null
   otherNames?: Prisma.StringNullableFilter<"Manga"> | string | null
   releaseDate?: Prisma.StringNullableFilter<"Manga"> | string | null
@@ -1561,6 +1549,7 @@ export type MangaScalarWhereInput = {
 }
 
 export type MangaCreateWithoutFavoritesInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1587,12 +1576,12 @@ export type MangaCreateWithoutFavoritesInput = {
 }
 
 export type MangaUncheckedCreateWithoutFavoritesInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1630,6 +1619,7 @@ export type MangaUpdateToOneWithWhereWithoutFavoritesInput = {
 }
 
 export type MangaUpdateWithoutFavoritesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1656,12 +1646,12 @@ export type MangaUpdateWithoutFavoritesInput = {
 }
 
 export type MangaUncheckedUpdateWithoutFavoritesInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1683,6 +1673,7 @@ export type MangaUncheckedUpdateWithoutFavoritesInput = {
 }
 
 export type MangaCreateWithoutPostsInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1709,12 +1700,12 @@ export type MangaCreateWithoutPostsInput = {
 }
 
 export type MangaUncheckedCreateWithoutPostsInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1752,6 +1743,7 @@ export type MangaUpdateToOneWithWhereWithoutPostsInput = {
 }
 
 export type MangaUpdateWithoutPostsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1778,12 +1770,12 @@ export type MangaUpdateWithoutPostsInput = {
 }
 
 export type MangaUncheckedUpdateWithoutPostsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1805,6 +1797,7 @@ export type MangaUncheckedUpdateWithoutPostsInput = {
 }
 
 export type MangaCreateWithoutRatingsInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1831,12 +1824,12 @@ export type MangaCreateWithoutRatingsInput = {
 }
 
 export type MangaUncheckedCreateWithoutRatingsInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
-  userId: number
+  statusId: string
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -1874,6 +1867,7 @@ export type MangaUpdateToOneWithWhereWithoutRatingsInput = {
 }
 
 export type MangaUpdateWithoutRatingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1900,12 +1894,12 @@ export type MangaUpdateWithoutRatingsInput = {
 }
 
 export type MangaUncheckedUpdateWithoutRatingsInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1927,6 +1921,7 @@ export type MangaUncheckedUpdateWithoutRatingsInput = {
 }
 
 export type MangaCreateWithoutStatusInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -1953,11 +1948,11 @@ export type MangaCreateWithoutStatusInput = {
 }
 
 export type MangaUncheckedCreateWithoutStatusInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  typeId?: number | null
-  userId: number
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -2006,6 +2001,7 @@ export type MangaUpdateManyWithWhereWithoutStatusInput = {
 }
 
 export type MangaCreateWithoutUserInput = {
+  id?: string
   name: string
   slug: string
   author?: string | null
@@ -2032,11 +2028,11 @@ export type MangaCreateWithoutUserInput = {
 }
 
 export type MangaUncheckedCreateWithoutUserInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
+  statusId: string
+  typeId?: string | null
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -2085,11 +2081,11 @@ export type MangaUpdateManyWithWhereWithoutUserInput = {
 }
 
 export type MangaCreateManyTypeInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  userId: number
+  statusId: string
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -2105,6 +2101,7 @@ export type MangaCreateManyTypeInput = {
 }
 
 export type MangaUpdateWithoutTypeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2131,11 +2128,11 @@ export type MangaUpdateWithoutTypeInput = {
 }
 
 export type MangaUncheckedUpdateWithoutTypeInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2158,11 +2155,11 @@ export type MangaUncheckedUpdateWithoutTypeInput = {
 }
 
 export type MangaUncheckedUpdateManyWithoutTypeInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2178,11 +2175,11 @@ export type MangaUncheckedUpdateManyWithoutTypeInput = {
 }
 
 export type MangaCreateManyStatusInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  typeId?: number | null
-  userId: number
+  typeId?: string | null
+  userId: string
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -2198,6 +2195,7 @@ export type MangaCreateManyStatusInput = {
 }
 
 export type MangaUpdateWithoutStatusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2224,11 +2222,11 @@ export type MangaUpdateWithoutStatusInput = {
 }
 
 export type MangaUncheckedUpdateWithoutStatusInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2251,11 +2249,11 @@ export type MangaUncheckedUpdateWithoutStatusInput = {
 }
 
 export type MangaUncheckedUpdateManyWithoutStatusInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2271,11 +2269,11 @@ export type MangaUncheckedUpdateManyWithoutStatusInput = {
 }
 
 export type MangaCreateManyUserInput = {
-  id?: number
+  id?: string
   name: string
   slug: string
-  statusId: number
-  typeId?: number | null
+  statusId: string
+  typeId?: string | null
   author?: string | null
   otherNames?: string | null
   releaseDate?: string | null
@@ -2291,6 +2289,7 @@ export type MangaCreateManyUserInput = {
 }
 
 export type MangaUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2317,11 +2316,11 @@ export type MangaUpdateWithoutUserInput = {
 }
 
 export type MangaUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2344,11 +2343,11 @@ export type MangaUncheckedUpdateWithoutUserInput = {
 }
 
 export type MangaUncheckedUpdateManyWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
+  id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
-  statusId?: Prisma.IntFieldUpdateOperationsInput | number
-  typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  typeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   author?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   otherNames?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   releaseDate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2589,12 +2588,12 @@ export type $MangaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     authorMangas: Prisma.$AuthorMangaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: number
+    id: string
     name: string
     slug: string
-    statusId: number
-    typeId: number | null
-    userId: number
+    statusId: string
+    typeId: string | null
+    userId: string
     author: string | null
     otherNames: string | null
     releaseDate: string | null
@@ -3040,12 +3039,12 @@ export interface Prisma__MangaClient<T, Null = never, ExtArgs extends runtime.Ty
  * Fields of the Manga model
  */
 export interface MangaFieldRefs {
-  readonly id: Prisma.FieldRef<"Manga", 'Int'>
+  readonly id: Prisma.FieldRef<"Manga", 'String'>
   readonly name: Prisma.FieldRef<"Manga", 'String'>
   readonly slug: Prisma.FieldRef<"Manga", 'String'>
-  readonly statusId: Prisma.FieldRef<"Manga", 'Int'>
-  readonly typeId: Prisma.FieldRef<"Manga", 'Int'>
-  readonly userId: Prisma.FieldRef<"Manga", 'Int'>
+  readonly statusId: Prisma.FieldRef<"Manga", 'String'>
+  readonly typeId: Prisma.FieldRef<"Manga", 'String'>
+  readonly userId: Prisma.FieldRef<"Manga", 'String'>
   readonly author: Prisma.FieldRef<"Manga", 'String'>
   readonly otherNames: Prisma.FieldRef<"Manga", 'String'>
   readonly releaseDate: Prisma.FieldRef<"Manga", 'String'>
