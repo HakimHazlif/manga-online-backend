@@ -1,24 +1,19 @@
 model Comment {
-  id              Int             @id @default(autoincrement()) @db.UnsignedInt
+  id              Int             @id @default(autoincrement())
 
-  content         String          @db.LongText
+  content         String          @db.Text
 
   commentableType CommentableType @default(manga) @map("commentable_type")
   commentableId   Int             @map("commentable_id")
 
   status          CommentStatus   @default(active)
 
-  userId           Int             @map("user_id") @db.UnsignedInt
+  userId           Int             @map("user_id")
 
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user             User            @relation(
-    fields: [userId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  user             User            @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction)
 
   reactions        Reaction[]
   images           CommentImage[]
@@ -26,12 +21,13 @@ model Comment {
   @@map("comment")
 }
 
-enum CommentableTypes {
+enum CommentableType {
   manga
   chapters
   posts
   replies
 }
+
 
 enum CommentStatus {
   active

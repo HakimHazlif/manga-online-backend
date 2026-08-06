@@ -1,32 +1,22 @@
 model Post {
-  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  id        Int      @id @default(autoincrement())
 
-  userId    Int      @map("user_id") @db.UnsignedInt
+  userId    Int      @map("user_id")
 
   title     String   @db.VarChar(255)
 
-  status    Int      @default(0) @db.TinyInt
+  status    Int      @default(0)
 
-  content   String   @db.LongText
+  content   String   @db.Text
 
-  mangaId   Int?     @map("manga_id") @db.UnsignedInt
+  mangaId   Int?     @map("manga_id")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user      User     @relation(
-    fields: [userId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  user      User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
-  manga     Manga?   @relation(
-    fields: [mangaId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  manga     Manga?   @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("posts")
 }

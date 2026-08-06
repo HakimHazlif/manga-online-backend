@@ -1,9 +1,9 @@
 model Bookmark {
-  id        Int            @id @default(autoincrement()) @db.UnsignedInt
+  id        Int            @id @default(autoincrement())
 
-  userId    Int            @map("user_id") @db.UnsignedInt
-  mangaId   Int?           @map("manga_id") @db.UnsignedInt
-  chapterId Int?           @map("chapter_id") @db.UnsignedInt
+  userId    Int            @map("user_id")
+  mangaId   Int?           @map("manga_id")
+  chapterId Int?           @map("chapter_id")
 
   status    BookmarkStatus @default(OnHold)
 

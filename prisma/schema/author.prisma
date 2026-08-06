@@ -1,11 +1,11 @@
 model Author {
-  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  id        Int      @id @default(autoincrement())
   name      String   @db.VarChar(255)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga     Manga[]
+  authorMangas     AuthorManga[]
 
   @@map("author")
 }

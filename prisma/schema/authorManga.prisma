@@ -1,0 +1,17 @@
+model AuthorManga {
+  mangaId  Int              @map("manga_id")
+  authorId Int              @map("author_id")
+  type     AuthorMangaType  @default(Author)
+
+  manga  Manga  @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@id([mangaId, authorId, type])
+  @@index([type], map: "idx_enum_type")
+  @@map("author_manga")
+}
+
+enum AuthorMangaType {
+  Author @map("1")
+  Artist @map("2")
+}

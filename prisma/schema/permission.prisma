@@ -1,5 +1,5 @@
 model Permission {
-  id          Int      @id @default(autoincrement()) @db.UnsignedInt
+  id          Int      @id @default(autoincrement())
 
   name        String   @unique(map: "permissions_name_unique") @db.VarChar(255)
   displayName String   @map("display_name") @db.VarChar(255)

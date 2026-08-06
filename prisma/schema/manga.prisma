@@ -1,12 +1,12 @@
 model Manga {
-  id           Int      @id @default(autoincrement()) @db.UnsignedInt
+  id           Int      @id @default(autoincrement())
 
   name         String   @db.VarChar(250)
   slug         String   @unique(map: "unique_slug") @db.VarChar(255)
 
   statusId     Int      @map("status_id")
-  typeId       Int?     @map("type_id") @db.UnsignedInt
-  userId       Int      @map("user_id") @db.UnsignedInt
+  typeId       Int?     @map("type_id")
+  userId       Int      @map("user_id")
 
   author       String?  @db.VarChar(250)
   otherNames   String?  @map("otherNames") @db.VarChar(250)
@@ -19,7 +19,7 @@ model Manga {
 
   views        Int?     @default(0)
 
-  bulkStatus   String?  @map("bulkStatus") @db.LongText
+  bulkStatus   String?  @map("bulkStatus") @db.Text
 
   artist       String?  @db.VarChar(255)
 
@@ -34,14 +34,11 @@ model Manga {
   bookmarks    Bookmark[]
   favorites    Favorite[]
   ratings      Rating[]
+  posts        Post[]
 
   categoryMangas CategoryManga[]
 
-  // If Author uses an explicit join table
   authorMangas AuthorManga[]
-
-  // Otherwise, if you don't have an AuthorManga model:
-  // authors Author[]
 
   @@index([name], map: "indx_name")
   @@index([otherNames], map: "indx_otherNames")

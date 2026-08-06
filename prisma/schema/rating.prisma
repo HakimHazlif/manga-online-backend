@@ -1,30 +1,20 @@
 model Rating {
-  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  id        Int      @id @default(autoincrement())
 
   score     Float    @default(5)
 
-  userId    Int?     @map("user_id") @db.UnsignedInt
+  userId    Int?     @map("user_id")
 
-  mangaId   Int      @map("manga_id") @db.UnsignedInt
+  mangaId   Int      @map("manga_id")
 
   ipAddress String?  @map("ip_address") @db.VarChar(255)
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga     Manga    @relation(
-    fields: [mangaId],
-    references: [id],
-    onDelete: Cascade,
-    onUpdate: NoAction
-  )
+  manga     Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-  user      User?    @relation(
-    fields: [userId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  user      User?    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("ratings")
 }

@@ -1,5 +1,5 @@
 model Role {
-  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  id        Int      @id @default(autoincrement())
 
   name      String   @unique(map: "roles_name_unique") @db.VarChar(255)
   slug      String   @unique(map: "roles_slug_unique") @db.VarChar(255)
@@ -8,6 +8,7 @@ model Role {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
   permissionRoles PermissionRole[]
+  users           User[]
 
   @@map("roles")
 }

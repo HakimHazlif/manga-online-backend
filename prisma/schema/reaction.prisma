@@ -1,29 +1,28 @@
 model Reaction {
-  id           Int          @id @default(autoincrement()) @db.UnsignedInt
+  id           Int          @id @default(autoincrement())
 
-  userId       Int          @map("user_id") @db.UnsignedInt
-  commentId    Int          @map("comment_id") @db.UnsignedInt
+  userId       Int          @map("user_id")
+  commentId    Int          @map("comment_id")
 
   reactionType ReactionType @default(like) @map("reaction_type")
 
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user         User         @relation(
-    fields: [userId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  user         User         @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction)
 
-  comment      Comment      @relation(
-    fields: [commentId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  comment      Comment      @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([userId, commentId], map: "user_comment_unique")
 
   @@map("reaction")
+}
+
+enum ReactionType {
+  like 
+  love 
+  haha 
+  wow 
+  sad 
+  angry 
 }

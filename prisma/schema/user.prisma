@@ -1,5 +1,5 @@
 model User {
-  id                    Int          @id @default(autoincrement()) @db.UnsignedInt
+  id                    Int          @id @default(autoincrement())
 
   providerId            String?      @map("provider_id") @db.VarChar(255)
 
@@ -19,7 +19,7 @@ model User {
 
   notify                Boolean      @default(false)
 
-  roleId                Int          @default(3) @map("role_id") @db.UnsignedInt
+  roleId                Int          @default(3) @map("role_id")
 
   status                UserStatus   @default(active)
 
@@ -49,12 +49,23 @@ model User {
   bookmarks             Bookmark[]
   favorites             Favorite[]
 
-  role                  Role?        @relation(
-    fields: [roleId],
-    references: [id],
-    onDelete: NoAction,
-    onUpdate: NoAction
-  )
+  role                  Role?        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("users")
+}
+
+enum OAuthProvider {
+  google
+  x
+}
+
+enum Theme {
+  dark
+  light
+}
+
+enum UserStatus {
+  active 
+  inactive 
+  banned 
 }
