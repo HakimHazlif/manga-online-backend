@@ -8,6 +8,7 @@ import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 
+// Task: add permission for write chapters. only the allowed ones can add, patch, or delete a chapter
 export class ChapterController extends BaseController<
   IChapter,
   ChapterService,
