@@ -18,6 +18,8 @@ import { OkResponse } from '../../../utils/response/OkResponse'
 import { ResponseWithToken } from '../../../utils/response/ResponseWithToken'
 import { MailProcessor } from '../../../utils/mail/MailProcessor'
 
+// Task: add default role as a user during regitering, either in auth or Oauth
+
 export class AuthController {
   constructor(
     protected readonly authService: AuthService,
