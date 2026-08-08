@@ -1,0 +1,466 @@
+model Author {
+  id   String @id @default(uuid())
+  name String @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  authorMangas AuthorManga[]
+
+  @@map("author")
+}
+
+model AuthorManga {
+  mangaId  String          @map("manga_id")
+  authorId String          @map("author_id")
+  type     AuthorMangaType @default(Author)
+
+  manga  Manga  @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@id([mangaId, authorId, type])
+  @@index([type], map: "idx_enum_type")
+  @@map("author_manga")
+}
+
+enum AuthorMangaType {
+  Author @map("1")
+  Artist @map("2")
+}
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Bookmark {
+  id String @id @default(uuid())
+
+  userId    String  @map("user_id")
+  mangaId   String? @map("manga_id")
+  chapterId String? @map("chapter_id")
+
+  status BookmarkStatus @default(OnHold)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  manga   Manga?   @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mangaId], map: "user_manga_unique")
+  @@unique([userId, chapterId], map: "user_chapter_unique")
+  @@map("bookmarks")
+}
+
+enum BookmarkStatus {
+  Reading   @map("reading")
+  Completed @map("completed")
+  OnHold    @map("on_hold")
+  Planned   @map("planned")
+}
+
+model Category {
+  id   String @id @default(uuid())
+  name String @unique @db.VarChar(50)
+  slug String @unique @db.VarChar(50)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  categoryManga CategoryManga[]
+
+  @@map("category")
+}
+
+model CategoryManga {
+  mangaId    String @map("manga_id")
+  categoryId String @map("category_id")
+
+  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([mangaId, categoryId])
+  @@unique([mangaId, categoryId], map: "unique_manga_category")
+}
+
+model Chapter {
+  id String @id @default(uuid())
+
+  slug   String? @db.VarChar(250)
+  name   String? @db.VarChar(250)
+  number String  @db.VarChar(250)
+
+  volume Int?
+  views  Int? @default(0)
+
+  mangaId String @map("manga_id")
+  userId  String @map("user_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  pages     Page[]
+  bookmarks Bookmark[]
+  favorites Favorite[]
+
+  @@map("chapter")
+}
+
+model Comictype {
+  id    String @id @default(uuid())
+  label String @db.VarChar(250)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  manga Manga[]
+
+  @@map("comictype")
+}
+
+model Comment {
+  id String @id @default(uuid())
+
+  content String @db.Text
+
+  commentableType CommentableType @default(manga) @map("commentable_type")
+  commentableId   String          @map("commentable_id")
+
+  status CommentStatus @default(active)
+
+  userId String @map("user_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  reactions Reaction[]
+  images    CommentImage[]
+
+  @@map("comment")
+}
+
+enum CommentableType {
+  manga
+  chapters
+  posts
+  replies
+}
+
+enum CommentStatus {
+  active
+  deleted
+  hidden
+}
+
+model CommentImage {
+  id String @id @default(uuid())
+
+  commentId String @map("comment_id")
+  imageUrl  String @map("image_url") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@map("comment_images")
+}
+
+model Favorite {
+  id String @id @default(uuid())
+
+  userId    String  @map("user_id")
+  mangaId   String? @map("manga_id")
+  chapterId String? @map("chapter_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+
+  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@map("favorites")
+}
+
+model Manga {
+  id String @id @default(uuid())
+
+  name String @db.VarChar(250)
+  slug String @unique(map: "unique_slug") @db.VarChar(255)
+
+  statusId String  @map("status_id")
+  typeId   String? @map("type_id")
+  userId   String  @map("user_id")
+
+  author      String? @db.VarChar(250)
+  otherNames  String? @map("otherNames") @db.VarChar(250)
+  releaseDate String? @map("releaseDate") @db.VarChar(20)
+  summary     String? @db.VarChar(5000)
+
+  cover   Boolean?
+  hot     Boolean?
+  caution Boolean  @default(false)
+
+  views Int? @default(0)
+
+  bulkStatus String? @map("bulkStatus") @db.Text
+
+  artist String? @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  status Status     @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  type   Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user   User       @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  chapters  Chapter[]
+  bookmarks Bookmark[]
+  favorites Favorite[]
+  ratings   Rating[]
+  posts     Post[]
+
+  categoryMangas CategoryManga[]
+
+  authorMangas AuthorManga[]
+
+  @@index([name], map: "indx_name")
+  @@index([otherNames], map: "indx_otherNames")
+  @@map("manga")
+}
+
+model Page {
+  id String @id @default(uuid())
+
+  image    String? @db.VarChar(250)
+  slug     Int
+  external Boolean @default(false)
+
+  chapterId String @map("chapter_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("page")
+}
+
+model Permission {
+  id String @id @default(uuid())
+
+  name        String @unique(map: "permissions_name_unique") @db.VarChar(255)
+  displayName String @map("display_name") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  permissionRoles PermissionRole[]
+
+  @@map("permissions")
+}
+
+model PermissionRole {
+  id String @id @default(uuid())
+
+  permissionId String @map("permission_id")
+  roleId       String @map("role_id")
+
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([permissionId, roleId])
+  @@map("permission_role")
+}
+
+model Post {
+  id String @id @default(uuid())
+
+  userId String @map("user_id")
+
+  title String @db.VarChar(255)
+
+  status Int @default(0)
+
+  content String @db.Text
+
+  mangaId String? @map("manga_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("posts")
+}
+
+model Rating {
+  id String @id @default(uuid())
+
+  score Float @default(5)
+
+  userId String? @map("user_id")
+
+  mangaId String @map("manga_id")
+
+  ipAddress String? @map("ip_address") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  user User? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("ratings")
+}
+
+model Reaction {
+  id String @id @default(uuid())
+
+  userId    String @map("user_id")
+  commentId String @map("comment_id")
+
+  reactionType ReactionType @default(like) @map("reaction_type")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([userId, commentId], map: "user_comment_unique")
+  @@map("reaction")
+}
+
+enum ReactionType {
+  like
+  love
+  haha
+  wow
+  sad
+  angry
+}
+
+model Role {
+  id String @id @default(uuid())
+
+  name String @unique(map: "roles_name_unique") @db.VarChar(255)
+  slug String @unique(map: "roles_slug_unique") @db.VarChar(255)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  permissionRoles PermissionRole[]
+  users           User[]
+
+  @@map("roles")
+}
+
+model Status {
+  id String @id @default(uuid())
+
+  label String @db.VarChar(250)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  manga Manga[]
+
+  @@map("status")
+}
+
+model User {
+  id String @id @default(uuid())
+
+  providerId String? @map("provider_id") @db.VarChar(255)
+
+  authProvider OAuthProvider? @map("auth_provider")
+
+  username String @unique(map: "users_username_unique") @db.VarChar(255)
+
+  email String? @unique(map: "users_email_unique") @db.VarChar(255)
+
+  password String? @db.VarChar(255)
+
+  bio String? @db.VarChar(400)
+
+  avatar String? @db.VarChar(255)
+
+  theme Theme @default(dark)
+
+  notify Boolean @default(false)
+
+  roleId String @map("role_id")
+
+  status UserStatus @default(active)
+
+  refreshToken String? @map("refresh_token") @db.VarChar(255)
+
+  isVerified Boolean @default(false) @map("is_verified")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  lastLogin DateTime @default(now()) @map("last_login") @db.Timestamp(0)
+
+  passwordResetToken String? @map("password_reset_token") @db.VarChar(255)
+
+  passwordResetExpires DateTime? @map("password_reset_expires") @db.Timestamp(0)
+
+  passwordChangedAt DateTime? @map("password_changed_at") @db.Timestamp(0)
+
+  chapters  Chapter[]
+  manga     Manga[]
+  reactions Reaction[]
+  comments  Comment[]
+  ratings   Rating[]
+  posts     Post[]
+  bookmarks Bookmark[]
+  favorites Favorite[]
+
+  role Role? @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@map("users")
+}
+
+enum OAuthProvider {
+  google
+  x
+}
+
+enum Theme {
+  dark
+  light
+}
+
+enum UserStatus {
+  active
+  inactive
+  banned
+}
