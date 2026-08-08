@@ -3,9 +3,6 @@ import { Connection } from 'mysql2/promise'
 import { PrismaClient } from '../../../../prisma/generated/prisma/client'
 import { migrateModel } from './common'
 
-export const authorMap = new Map<number, string>()
-export const mapsRegistry = ['author', 'manga', '']
-
 export async function migrateAuthors({
   mysql,
   prisma,
