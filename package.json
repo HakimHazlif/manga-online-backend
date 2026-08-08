@@ -9,6 +9,7 @@
     "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts",
     "start:e2e": "cross-env NODE_ENV=e2e nodemon src/server.ts",
     "build": "tsc",
+    "migrate:uuid": "npx tsc src/adapters/prisma/migration/migrate.ts && node src/adapters/prisma/migration/migrate.js",
     "test": "jest --config jest.config.ts",
     "test:e2e": "jest --config jest.e2e.config.ts --runInBand",
     "format": "prettier --write .",
