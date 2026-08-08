@@ -60,27 +60,26 @@ function runSQLFiles() {
                 case 1:
                     connection = _a.sent();
                     filesOrder = [
-                        'database/createsAndInserts/author.sql',
-                        'database/createsAndInserts/category.sql',
-                        'database/createsAndInserts/status.sql',
-                        'database/createsAndInserts/comictype.sql',
-                        'database/createsAndInserts/users.sql',
-                        'database/createsAndInserts/roles.sql',
-                        'database/createsAndInserts/permissions.sql',
-                        'database/createsAndInserts/permission_role.sql',
-                        'database/createsAndInserts/manga.sql',
-                        'database/createsAndInserts/posts.sql',
-                        'database/createsAndInserts/author_manga.sql',
-                        'database/createsAndInserts/category_manga.sql',
-                        'database/createsAndInserts/chapter.sql',
-                        'database/createsAndInserts/page.sql',
-                        'database/createsAndInserts/ratings.sql',
-                        'database/createsAndInserts/bookmarks.sql',
-                        'database/createsAndInserts/favorites.sql',
-                        'database/createsAndInserts/comment.sql',
-                        'database/createsAndInserts/reply.sql',
-                        'database/createsAndInserts/reaction.sql'
-                    ];
+                        'author.sql',
+                        'category.sql',
+                        'status.sql',
+                        'comictype.sql',
+                        'roles.sql',
+                        'permissions.sql',
+                        'permission_role.sql',
+                        'users.sql',
+                        'manga.sql',
+                        'posts.sql',
+                        'author_manga.sql',
+                        'category_manga.sql',
+                        'chapter.sql',
+                        'page.sql',
+                        'ratings.sql',
+                        'bookmarks.sql',
+                        'favorites.sql',
+                        'comment.sql',
+                        'reaction.sql'
+                    ].map(function (r) { return "database/createsAndInserts/".concat(r); });
                     _a.label = 2;
                 case 2:
                     _a.trys.push([2, 12, 14, 16]);
