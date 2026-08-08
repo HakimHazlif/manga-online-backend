@@ -14,7 +14,7 @@ export async function migrateModel<TCreate = any>({
   modelMap?: ModelMap
   tableName: string
   fields: Record<string, { field: string; foreignMap?: ModelMap }>
-}) {
+}): Promise<void> {
   console.log(`Migrating ${tableName}...`)
 
   // This bad practice is only exclusive to be executed out of production
