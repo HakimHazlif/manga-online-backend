@@ -4,11 +4,11 @@ model Comment {
   content         String          @db.Text
 
   commentableType CommentableType @default(manga) @map("commentable_type")
-  commentableId   Int             @map("commentable_id")
+  commentableId   String          @map("commentable_id")
 
   status          CommentStatus   @default(active)
 
-  userId           String             @map("user_id")
+  userId           String          @map("user_id")
 
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
