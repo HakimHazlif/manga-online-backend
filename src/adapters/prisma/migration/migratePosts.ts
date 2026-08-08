@@ -6,12 +6,10 @@ import { migrateModel } from './common'
 export async function migratePosts({
   mysql,
   prisma,
-  postMap,
   foreignKeys: { userMap, mangaMap }
 }: {
   mysql: Connection
   prisma: PrismaClient
-  postMap: ModelMap
   foreignKeys: {
     userMap: ModelMap
     mangaMap: ModelMap
@@ -21,7 +19,6 @@ export async function migratePosts({
     mysql,
     create: (args) => prisma.post.create(args),
     tableName: 'posts',
-    modelMap: postMap,
     fields: {
       id: {
         field: 'id'

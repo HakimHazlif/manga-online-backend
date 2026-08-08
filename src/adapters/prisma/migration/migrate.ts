@@ -15,8 +15,8 @@ import { migrateChapters } from './migrateChapter'
 import { migratePages } from './migratePages'
 import { migrateCategoryMangas } from './migrateCategoryManga'
 import { migrateCategories } from './migrateCategories'
-import { migratePosts } from './migratePosts'
 import { migrateRatings } from './migrateRatings'
+import { migratePosts } from './migratePosts'
 
 export type ModelMap = Map<number, string>
 
@@ -35,16 +35,11 @@ export const mapsRegistry: Record<string, ModelMap> = [
   'authorMap',
   'mangaMap',
   'chapterMap',
-  'pageMap',
   'categoryMap',
-  'bookmarkMap',
   'comicTypeMap',
   'statusMap',
   'permissionMap',
-  'roleMap',
-  'permissionRoleMap',
-  'postMap',
-  'ratingMap'
+  'roleMap'
 ].reduce(
   (maps, key) => ({
     ...maps,
@@ -60,16 +55,11 @@ async function migrate() {
       authorMap,
       mangaMap,
       chapterMap,
-      pageMap,
       categoryMap,
-      bookmarkMap,
       comicTypeMap,
       statusMap,
       permissionMap,
-      roleMap,
-      permissionRoleMap,
-      postMap,
-      ratingMap
+      roleMap
     } = mapsRegistry
     const mysqlDB: Connection = await initializeDB()
 
@@ -108,7 +98,6 @@ async function migrate() {
 
       await migratePermissionRoles({
         ...args,
-        permissionRoleMap,
         foreignKeys: { roleMap, permissionMap }
       })
 
@@ -136,7 +125,6 @@ async function migrate() {
 
       await migratePosts({
         ...args,
-        postMap,
         foreignKeys: { userMap, mangaMap }
       })
 
@@ -148,19 +136,16 @@ async function migrate() {
 
       await migratePages({
         ...args,
-        pageMap,
         foreignKeys: { chapterMap }
       })
 
       await migrateRatings({
         ...args,
-        ratingMap,
         foreignKeys: { userMap, mangaMap }
       })
 
       await migrateBookmarks({
         ...args,
-        bookmarkMap,
         foreignKeys: { mangaMap, userMap, chapterMap }
       })
 

@@ -6,12 +6,10 @@ import { migrateModel } from './common'
 export async function migratePages({
   mysql,
   prisma,
-  pageMap,
   foreignKeys: { chapterMap }
 }: {
   mysql: Connection
   prisma: PrismaClient
-  pageMap: ModelMap
   foreignKeys: {
     chapterMap: ModelMap
   }
@@ -27,7 +25,6 @@ export async function migratePages({
         }
       }),
     tableName: 'page',
-    modelMap: pageMap,
     fields: {
       id: {
         field: 'id'

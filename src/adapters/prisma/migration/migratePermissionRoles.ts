@@ -6,7 +6,6 @@ import { migrateModel } from './common'
 export async function migratePermissionRoles({
   mysql,
   prisma,
-  permissionRoleMap,
   foreignKeys: { permissionMap, roleMap }
 }: {
   mysql: Connection
@@ -21,7 +20,6 @@ export async function migratePermissionRoles({
     mysql,
     create: (args) => prisma.permissionRole.create(args),
     tableName: 'permission_role',
-    modelMap: permissionRoleMap,
     fields: {
       id: {
         field: 'id'

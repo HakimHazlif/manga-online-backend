@@ -6,12 +6,10 @@ import { migrateModel } from './common'
 export async function migrateBookmarks({
   mysql,
   prisma,
-  bookmarkMap,
   foreignKeys: { userMap, mangaMap, chapterMap }
 }: {
   mysql: Connection
   prisma: PrismaClient
-  bookmarkMap: ModelMap
   foreignKeys: {
     userMap: ModelMap
     mangaMap: ModelMap
@@ -22,7 +20,6 @@ export async function migrateBookmarks({
     mysql,
     create: (args) => prisma.bookmark.create(args),
     tableName: 'bookmarks',
-    modelMap: bookmarkMap,
     fields: {
       id: {
         field: 'id'
