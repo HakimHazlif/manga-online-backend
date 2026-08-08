@@ -7,12 +7,16 @@ export async function migrateMangas({
   mysql,
   prisma,
   mangaMap,
-  foreignKeys: { statusMap, typeMap, userMap }
+  foreignKeys: { statusMap, comicTypeMap, userMap }
 }: {
   mysql: Connection
   prisma: PrismaClient
   mangaMap: ModelMap
-  foreignKeys: { statusMap: ModelMap; typeMap: ModelMap; userMap: ModelMap }
+  foreignKeys: {
+    statusMap: ModelMap
+    comicTypeMap: ModelMap
+    userMap: ModelMap
+  }
 }) {
   return await migrateModel({
     mysql,
@@ -36,7 +40,7 @@ export async function migrateMangas({
       artist: { field: 'artist' },
       type_id: {
         field: 'typeId',
-        foreignMap: typeMap
+        foreignMap: comicTypeMap
       },
       user_id: {
         field: 'userId',
