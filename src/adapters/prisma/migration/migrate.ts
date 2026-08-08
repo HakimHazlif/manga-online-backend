@@ -73,107 +73,93 @@ async function migrate() {
     } = mapsRegistry
     const mysqlDB: Connection = await initializeDB()
 
+    const args = { mysql: mysqlDB, prisma }
+
     try {
       await migrateAuthors({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         authorMap
       })
 
       await migrateStatus({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         statusMap
       })
 
       await migrateComicTypes({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         comicTypeMap
       })
 
       await migrateCategories({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         categoryMap
       })
 
       await migratePermissions({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         permissionMap
       })
 
       await migrateRoles({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         roleMap
       })
 
       await migratePermissionRoles({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         permissionRoleMap,
         foreignKeys: { roleMap, permissionMap }
       })
 
       await migrateUsers({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         userMap,
         foreignKeys: { roleMap }
       })
 
       await migrateMangas({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         mangaMap,
         foreignKeys: { statusMap, comicTypeMap, userMap }
       })
 
       await migrateAuthorMangas({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         foreignKeys: { mangaMap, authorMap }
       })
 
       await migrateCategoryMangas({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         foreignKeys: { mangaMap, categoryMap }
       })
 
       await migratePosts({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         postMap,
         foreignKeys: { userMap, mangaMap }
       })
 
       await migrateChapters({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         chapterMap,
         foreignKeys: { mangaMap, userMap }
       })
 
       await migratePages({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         pageMap,
         foreignKeys: { chapterMap }
       })
 
       await migrateRatings({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         ratingMap,
         foreignKeys: { userMap, mangaMap }
       })
 
       await migrateBookmarks({
-        mysql: mysqlDB,
-        prisma,
+        ...args,
         bookmarkMap,
         foreignKeys: { mangaMap, userMap, chapterMap }
       })
