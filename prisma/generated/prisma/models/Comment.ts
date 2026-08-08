@@ -20,25 +20,15 @@ export type CommentModel = runtime.Types.Result.DefaultSelection<Prisma.$Comment
 
 export type AggregateComment = {
   _count: CommentCountAggregateOutputType | null
-  _avg: CommentAvgAggregateOutputType | null
-  _sum: CommentSumAggregateOutputType | null
   _min: CommentMinAggregateOutputType | null
   _max: CommentMaxAggregateOutputType | null
-}
-
-export type CommentAvgAggregateOutputType = {
-  commentableId: number | null
-}
-
-export type CommentSumAggregateOutputType = {
-  commentableId: number | null
 }
 
 export type CommentMinAggregateOutputType = {
   id: string | null
   content: string | null
   commentableType: $Enums.CommentableType | null
-  commentableId: number | null
+  commentableId: string | null
   status: $Enums.CommentStatus | null
   userId: string | null
   createdAt: Date | null
@@ -49,7 +39,7 @@ export type CommentMaxAggregateOutputType = {
   id: string | null
   content: string | null
   commentableType: $Enums.CommentableType | null
-  commentableId: number | null
+  commentableId: string | null
   status: $Enums.CommentStatus | null
   userId: string | null
   createdAt: Date | null
@@ -68,14 +58,6 @@ export type CommentCountAggregateOutputType = {
   _all: number
 }
 
-
-export type CommentAvgAggregateInputType = {
-  commentableId?: true
-}
-
-export type CommentSumAggregateInputType = {
-  commentableId?: true
-}
 
 export type CommentMinAggregateInputType = {
   id?: true
@@ -149,18 +131,6 @@ export type CommentAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: CommentAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: CommentSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: CommentMinAggregateInputType
@@ -191,8 +161,6 @@ export type CommentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: CommentCountAggregateInputType | true
-  _avg?: CommentAvgAggregateInputType
-  _sum?: CommentSumAggregateInputType
   _min?: CommentMinAggregateInputType
   _max?: CommentMaxAggregateInputType
 }
@@ -201,14 +169,12 @@ export type CommentGroupByOutputType = {
   id: string
   content: string
   commentableType: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status: $Enums.CommentStatus
   userId: string
   createdAt: Date
   updatedAt: Date
   _count: CommentCountAggregateOutputType | null
-  _avg: CommentAvgAggregateOutputType | null
-  _sum: CommentSumAggregateOutputType | null
   _min: CommentMinAggregateOutputType | null
   _max: CommentMaxAggregateOutputType | null
 }
@@ -235,7 +201,7 @@ export type CommentWhereInput = {
   id?: Prisma.StringFilter<"Comment"> | string
   content?: Prisma.StringFilter<"Comment"> | string
   commentableType?: Prisma.EnumCommentableTypeFilter<"Comment"> | $Enums.CommentableType
-  commentableId?: Prisma.IntFilter<"Comment"> | number
+  commentableId?: Prisma.StringFilter<"Comment"> | string
   status?: Prisma.EnumCommentStatusFilter<"Comment"> | $Enums.CommentStatus
   userId?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -266,7 +232,7 @@ export type CommentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CommentWhereInput | Prisma.CommentWhereInput[]
   content?: Prisma.StringFilter<"Comment"> | string
   commentableType?: Prisma.EnumCommentableTypeFilter<"Comment"> | $Enums.CommentableType
-  commentableId?: Prisma.IntFilter<"Comment"> | number
+  commentableId?: Prisma.StringFilter<"Comment"> | string
   status?: Prisma.EnumCommentStatusFilter<"Comment"> | $Enums.CommentStatus
   userId?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -286,10 +252,8 @@ export type CommentOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CommentCountOrderByAggregateInput
-  _avg?: Prisma.CommentAvgOrderByAggregateInput
   _max?: Prisma.CommentMaxOrderByAggregateInput
   _min?: Prisma.CommentMinOrderByAggregateInput
-  _sum?: Prisma.CommentSumOrderByAggregateInput
 }
 
 export type CommentScalarWhereWithAggregatesInput = {
@@ -299,7 +263,7 @@ export type CommentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   content?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   commentableType?: Prisma.EnumCommentableTypeWithAggregatesFilter<"Comment"> | $Enums.CommentableType
-  commentableId?: Prisma.IntWithAggregatesFilter<"Comment"> | number
+  commentableId?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   status?: Prisma.EnumCommentStatusWithAggregatesFilter<"Comment"> | $Enums.CommentStatus
   userId?: Prisma.StringWithAggregatesFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Comment"> | Date | string
@@ -310,7 +274,7 @@ export type CommentCreateInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -323,7 +287,7 @@ export type CommentUncheckedCreateInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   userId: string
   createdAt?: Date | string
@@ -336,7 +300,7 @@ export type CommentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,7 +313,7 @@ export type CommentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -362,7 +326,7 @@ export type CommentCreateManyInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   userId: string
   createdAt?: Date | string
@@ -373,7 +337,7 @@ export type CommentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,7 +347,7 @@ export type CommentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -399,10 +363,6 @@ export type CommentCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type CommentAvgOrderByAggregateInput = {
-  commentableId?: Prisma.SortOrder
 }
 
 export type CommentMaxOrderByAggregateInput = {
@@ -427,10 +387,6 @@ export type CommentMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type CommentSumOrderByAggregateInput = {
-  commentableId?: Prisma.SortOrder
-}
-
 export type CommentScalarRelationFilter = {
   is?: Prisma.CommentWhereInput
   isNot?: Prisma.CommentWhereInput
@@ -448,14 +404,6 @@ export type CommentOrderByRelationAggregateInput = {
 
 export type EnumCommentableTypeFieldUpdateOperationsInput = {
   set?: $Enums.CommentableType
-}
-
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
 }
 
 export type EnumCommentStatusFieldUpdateOperationsInput = {
@@ -536,7 +484,7 @@ export type CommentCreateWithoutImagesInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -548,7 +496,7 @@ export type CommentUncheckedCreateWithoutImagesInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   userId: string
   createdAt?: Date | string
@@ -576,7 +524,7 @@ export type CommentUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -588,7 +536,7 @@ export type CommentUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -600,7 +548,7 @@ export type CommentCreateWithoutReactionsInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -612,7 +560,7 @@ export type CommentUncheckedCreateWithoutReactionsInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   userId: string
   createdAt?: Date | string
@@ -640,7 +588,7 @@ export type CommentUpdateWithoutReactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -652,7 +600,7 @@ export type CommentUncheckedUpdateWithoutReactionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -664,7 +612,7 @@ export type CommentCreateWithoutUserInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -676,7 +624,7 @@ export type CommentUncheckedCreateWithoutUserInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -717,7 +665,7 @@ export type CommentScalarWhereInput = {
   id?: Prisma.StringFilter<"Comment"> | string
   content?: Prisma.StringFilter<"Comment"> | string
   commentableType?: Prisma.EnumCommentableTypeFilter<"Comment"> | $Enums.CommentableType
-  commentableId?: Prisma.IntFilter<"Comment"> | number
+  commentableId?: Prisma.StringFilter<"Comment"> | string
   status?: Prisma.EnumCommentStatusFilter<"Comment"> | $Enums.CommentStatus
   userId?: Prisma.StringFilter<"Comment"> | string
   createdAt?: Prisma.DateTimeFilter<"Comment"> | Date | string
@@ -728,7 +676,7 @@ export type CommentCreateManyUserInput = {
   id?: string
   content: string
   commentableType?: $Enums.CommentableType
-  commentableId: number
+  commentableId: string
   status?: $Enums.CommentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -738,7 +686,7 @@ export type CommentUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -750,7 +698,7 @@ export type CommentUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -762,7 +710,7 @@ export type CommentUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   content?: Prisma.StringFieldUpdateOperationsInput | string
   commentableType?: Prisma.EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
-  commentableId?: Prisma.IntFieldUpdateOperationsInput | number
+  commentableId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -883,7 +831,7 @@ export type $CommentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     content: string
     commentableType: $Enums.CommentableType
-    commentableId: number
+    commentableId: string
     status: $Enums.CommentStatus
     userId: string
     createdAt: Date
@@ -1317,7 +1265,7 @@ export interface CommentFieldRefs {
   readonly id: Prisma.FieldRef<"Comment", 'String'>
   readonly content: Prisma.FieldRef<"Comment", 'String'>
   readonly commentableType: Prisma.FieldRef<"Comment", 'CommentableType'>
-  readonly commentableId: Prisma.FieldRef<"Comment", 'Int'>
+  readonly commentableId: Prisma.FieldRef<"Comment", 'String'>
   readonly status: Prisma.FieldRef<"Comment", 'CommentStatus'>
   readonly userId: Prisma.FieldRef<"Comment", 'String'>
   readonly createdAt: Prisma.FieldRef<"Comment", 'DateTime'>

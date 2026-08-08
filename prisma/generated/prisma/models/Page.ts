@@ -447,6 +447,14 @@ export type PageUncheckedUpdateManyWithoutChapterNestedInput = {
   deleteMany?: Prisma.PageScalarWhereInput | Prisma.PageScalarWhereInput[]
 }
 
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type PageCreateWithoutChapterInput = {
   id?: string
   image?: string | null
