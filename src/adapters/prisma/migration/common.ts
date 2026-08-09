@@ -10,10 +10,17 @@ export async function migrateModel<TCreate = any>({
   fields
 }: {
   mysql: Connection
-  create: (args: { data: TCreate }) => Promise<unknown>
+  create: (args: { data: TCreate[] }) => Promise<unknown>
   modelMap?: ModelMap
   tableName: string
-  fields: Record<string, { field: string; foreignMap?: ModelMap }>
+  fields: Record<
+    string,
+    {
+      field: string
+      foreignMap?: ModelMap
+      transform?: (v: unknown) => unknown
+    }
+  >
 }): Promise<void> {
   console.log(`Migrating ${tableName}...`)
 
@@ -25,13 +32,19 @@ export async function migrateModel<TCreate = any>({
     `
   )
 
+  const BATCH_SIZE = 2000
+  let batch: TCreate[] = []
+
   for (const row of model) {
     const data: Record<string, unknown> = {}
 
     const newId = randomUUID()
-    for (const [col, { field, foreignMap }] of Object.entries(fields)) {
+    for (const [col, { field, foreignMap, transform }] of Object.entries(
+      fields
+    )) {
       if (field === 'id') {
         data.id = newId
+        continue
       }
 
       if (foreignMap) {
@@ -44,22 +57,30 @@ export async function migrateModel<TCreate = any>({
 
         if (!foreignKey) {
           throw new Error(
-            `${tableName} ${row.id}: ${row[col]} was not migrated`
+            `${tableName} ${row?.id ?? ''} was not migrated.\n${col} with value ${row[col]} has been failed`
           )
         }
 
         data[field] = foreignKey
-      } else data[field] = row[col]
+      } else if (transform) data[field] = transform(row[col])
+      else data[field] = row[col]
     }
-
-    await create({
-      data: data as TCreate
-    })
 
     // IMPORTANT
     // old mysql id -> postgres uuid
-
     modelMap && 'id' in fields && modelMap.set(row.id, newId)
+    batch.push(data as TCreate)
+
+    if (batch.length >= BATCH_SIZE) {
+      await create({
+        data: batch
+      })
+      batch = [] // Clear array for garbage collection
+    }
+  }
+
+  if (batch.length > 0) {
+    await create({ data: batch })
   }
 
   console.log(`${tableName} migrated: ${model.length}`)
