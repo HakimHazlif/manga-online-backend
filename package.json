@@ -13,7 +13,7 @@
     "docker:up": "sudo docker compose up -d",
     "docker:down": "sudo docker compose down -v",
     "migrate:dev": "prisma migrate dev --name",
-    "migrate:uuid": "tsc src/adapters/prisma/migration/migrate.ts && node src/adapters/prisma/migration/migrate.js",
+    "migrate:uuid": "tsx src/adapters/prisma/migration/migrate.ts",
     "test": "jest --config jest.config.ts",
     "test:e2e": "jest --config jest.e2e.config.ts --runInBand",
     "format": "prettier --write .",
@@ -80,6 +80,7 @@
     "prisma": "^7.9.1",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.11",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.0"
   }
