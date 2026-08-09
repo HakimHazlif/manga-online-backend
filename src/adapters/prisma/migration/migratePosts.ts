@@ -17,7 +17,7 @@ export async function migratePosts({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.post.create(args),
+    create: (args) => prisma.post.createMany(args),
     tableName: 'posts',
     fields: {
       id: {

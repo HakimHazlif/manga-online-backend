@@ -18,7 +18,7 @@ export async function migrateBookmarks({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.bookmark.create(args),
+    create: (args) => prisma.bookmark.createMany(args),
     tableName: 'bookmarks',
     fields: {
       id: {
@@ -41,7 +41,21 @@ export async function migrateBookmarks({
       },
 
       status: {
-        field: 'status'
+        field: 'status',
+        transform: (v) => {
+          switch (v) {
+            case 'reading':
+              return 'Reading'
+            case 'completed':
+              return 'Completed'
+            case 'on_hold':
+              return 'OnHold'
+            case 'planned':
+              return 'Planned'
+            default:
+              return 'OnHold'
+          }
+        }
       },
 
       created_at: {

@@ -14,7 +14,7 @@ export async function migrateAuthorMangas({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.authorManga.create(args),
+    create: (args) => prisma.authorManga.createMany(args),
     tableName: 'author_manga',
     fields: {
       manga_id: {
@@ -26,7 +26,8 @@ export async function migrateAuthorMangas({
         foreignMap: authorMap
       },
       type: {
-        field: 'type'
+        field: 'type',
+        transform: (v) => (v === '1' ? 'Author' : 'Artist')
       }
     }
   })

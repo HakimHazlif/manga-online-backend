@@ -19,7 +19,7 @@ export async function migrateChapters({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.chapter.create(args),
+    create: (args) => prisma.chapter.createMany(args),
     tableName: 'chapter',
     modelMap: chapterMap,
     fields: {

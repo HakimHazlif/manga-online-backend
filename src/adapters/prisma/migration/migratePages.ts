@@ -16,14 +16,7 @@ export async function migratePages({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) =>
-      prisma.page.create({
-        data: {
-          ...args.data,
-          // Convert MySQL TINYINT(1) (0 or 1) to boolean
-          external: Boolean(args.data.external)
-        }
-      }),
+    create: (args) => prisma.page.createMany(args),
     tableName: 'page',
     fields: {
       id: {
@@ -39,7 +32,8 @@ export async function migratePages({
       },
 
       external: {
-        field: 'external'
+        field: 'external',
+        transform: (v) => Boolean(v)
       },
 
       chapter_id: {

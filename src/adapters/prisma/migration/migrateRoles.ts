@@ -14,7 +14,7 @@ export async function migrateRoles({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.role.create(args),
+    create: (args) => prisma.role.createMany(args),
     tableName: 'roles',
     modelMap: roleMap,
     fields: {

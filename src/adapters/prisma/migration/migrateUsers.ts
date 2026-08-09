@@ -18,15 +18,7 @@ export async function migrateUsers({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) =>
-      prisma.user.create({
-        data: {
-          ...args.data,
-          // Convert MySQL TINYINT(1) (0 or 1) to boolean
-          notify: Boolean(args.data.notify),
-          isVerified: Boolean(args.data.isVerified)
-        }
-      }),
+    create: (args) => prisma.user.createMany(args),
     tableName: 'users',
     modelMap: userMap,
     fields: {
@@ -67,7 +59,8 @@ export async function migrateUsers({
       },
 
       notify: {
-        field: 'notify'
+        field: 'notify',
+        transform: (v) => Boolean(v)
       },
 
       role_id: {
@@ -84,7 +77,8 @@ export async function migrateUsers({
       },
 
       is_verified: {
-        field: 'isVerified'
+        field: 'isVerified',
+        transform: (v) => Boolean(v)
       },
 
       created_at: {

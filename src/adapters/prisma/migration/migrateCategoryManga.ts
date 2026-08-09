@@ -17,7 +17,7 @@ export async function migrateCategoryMangas({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.categoryManga.create(args),
+    create: (args) => prisma.categoryManga.createMany(args),
     tableName: 'category_manga',
     modelMap: new Map(),
     fields: {

@@ -14,7 +14,7 @@ export async function migratePermissions({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.permission.create(args),
+    create: (args) => prisma.permission.createMany(args),
     tableName: 'permissions',
     modelMap: permissionMap,
     fields: {

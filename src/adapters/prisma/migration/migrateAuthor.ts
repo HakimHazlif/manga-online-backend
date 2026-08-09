@@ -14,7 +14,7 @@ export async function migrateAuthors({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.author.create(args),
+    create: (args) => prisma.author.createMany(args),
     modelMap: authorMap,
     tableName: 'author',
     fields: {

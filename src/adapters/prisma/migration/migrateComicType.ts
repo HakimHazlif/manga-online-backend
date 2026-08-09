@@ -14,7 +14,7 @@ export async function migrateComicTypes({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.comictype.create(args),
+    create: (args) => prisma.comictype.createMany(args),
     tableName: 'comictype',
     modelMap: comicTypeMap,
     fields: {

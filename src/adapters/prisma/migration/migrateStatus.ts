@@ -14,7 +14,7 @@ export async function migrateStatus({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.status.create(args),
+    create: (args) => prisma.status.createMany(args),
     tableName: 'status',
     modelMap: statusMap,
     fields: {

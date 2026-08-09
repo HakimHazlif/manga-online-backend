@@ -18,7 +18,7 @@ export async function migratePermissionRoles({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.permissionRole.create(args),
+    create: (args) => prisma.permissionRole.createMany(args),
     tableName: 'permission_role',
     fields: {
       id: {

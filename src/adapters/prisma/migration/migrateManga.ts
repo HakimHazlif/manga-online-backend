@@ -20,7 +20,7 @@ export async function migrateMangas({
 }) {
   return await migrateModel({
     mysql,
-    create: (args) => prisma.manga.create(args),
+    create: (args) => prisma.manga.createMany(args),
     tableName: 'manga',
     modelMap: mangaMap,
     fields: {
@@ -32,9 +32,9 @@ export async function migrateMangas({
       otherNames: { field: 'otherNames' },
       releaseDate: { field: 'releaseDate' },
       summary: { field: 'summary' },
-      cover: { field: 'cover' },
-      hot: { field: 'hot' },
-      caution: { field: 'caution' },
+      cover: { field: 'cover', transform: (v) => Boolean(v) },
+      hot: { field: 'hot', transform: (v) => Boolean(v) },
+      caution: { field: 'caution', transform: (v) => Boolean(v) },
       views: { field: 'views' },
       bulkStatus: { field: 'bulkStatus' },
       artist: { field: 'artist' },
