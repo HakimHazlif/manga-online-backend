@@ -1,4 +1,4 @@
-import mysql, { Connection } from 'mysql2/promise'
+import { createConnection, Connection } from 'mysql2/promise'
 import 'dotenv/config'
 import { prisma } from '../prisma'
 import { migrateAuthors } from './migrateAuthor'
@@ -21,12 +21,13 @@ import { migratePosts } from './migratePosts'
 export type ModelMap = Map<number, string>
 
 async function initializeDB(): Promise<Connection> {
-  return await mysql.createConnection({
-    host: process.env.MYSQL_HOST || 'localhost',
-    port: parseInt(process.env.MYSQL_PORT || '3306', 10),
+  return await createConnection({
+    host: process.env.MYSQL_HOST,
+    port: Number(process.env.MYSQL_PORT) || 3306,
     user: process.env.MYSQL_USER,
     password: process.env.MYSQL_PASSWORD,
-    database: process.env.MYSQL_DATABASE
+    database: process.env.MYSQL_DATABASE,
+    multipleStatements: true
   })
 }
 
