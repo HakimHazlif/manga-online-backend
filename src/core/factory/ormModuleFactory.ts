@@ -1,9 +1,7 @@
 import { DataSource } from 'typeorm'
-import { TypeOrmModule } from '../../adapters/typeorm/typeOrmModule.class'
 import { OrmModule } from '../ports/OrmModule'
 import { EnvironmentNames } from '../ports/environmentNames'
 import { LayerComposer } from '../ports/LayerComposer'
-import { TypeOrmComposer } from '../../adapters/typeorm/typeOrmComposer'
 import { Author } from '../../adapters/typeorm/entities/author.entity'
 import { Bookmark } from '../../adapters/typeorm/entities/bookmark.entity'
 import { Category } from '../../adapters/typeorm/entities/category.entity'
@@ -21,12 +19,15 @@ import { Rating } from '../../adapters/typeorm/entities/rating.entity'
 import { Reaction } from '../../adapters/typeorm/entities/reaction.entity'
 import { Role } from '../../adapters/typeorm/entities/role.entity'
 import { User } from '../../adapters/typeorm/entities/users.entity'
+import { TypeOrmModule } from '../../adapters/typeorm/TypeOrmModule.class'
+import { TypeOrmComposer } from '../../adapters/typeorm/TypeOrmComposer'
+import { PrismaClient } from '../../../prisma/generated/prisma/client'
 
 export interface OrmEquivalentMap {
   TypeORM: DataSource
 }
 export type OrmNames = keyof OrmEquivalentMap
-export const ORM_NAMES = ['TypeORM'] as const // ['TypeORM', 'Drizzle', 'Prisma', 'MongoDB']
+export const ORM_NAMES = ['TypeORM', 'Prisma'] as const // ['TypeORM', 'Drizzle', 'Prisma', 'MongoDB']
 
 export type OrmEquivalent<T extends keyof OrmEquivalentMap> =
   OrmEquivalentMap[T]
@@ -65,6 +66,7 @@ export class OrmModuleFactory {
           ormModule,
           composer
         }
+
       default:
         throw new Error(`the type must be one of these ${ORM_NAMES.join(', ')}`)
     }
