@@ -22,9 +22,12 @@ import { User } from '../../adapters/typeorm/entities/users.entity'
 import { TypeOrmModule } from '../../adapters/typeorm/TypeOrmModule.class'
 import { TypeOrmComposer } from '../../adapters/typeorm/TypeOrmComposer'
 import { PrismaClient } from '../../../prisma/generated/prisma/client'
+import { PrismaModule } from '../../adapters/prisma/prisma.module'
+import { PrismaComposer } from '../../adapters/prisma/prisma.composer'
 
 export interface OrmEquivalentMap {
   TypeORM: DataSource
+  Prisma: PrismaClient
 }
 export type OrmNames = keyof OrmEquivalentMap
 export const ORM_NAMES = ['TypeORM', 'Prisma'] as const // ['TypeORM', 'Drizzle', 'Prisma', 'MongoDB']
@@ -65,8 +68,49 @@ export class OrmModuleFactory {
         return {
           ormModule,
           composer
+        } as unknown as {
+          ormModule: OrmModule<OrmEquivalent<T>>
+          composer: LayerComposer
         }
 
+      case 'Prisma':
+        const prismaOrmModule = PrismaModule.create(environment)
+        const prismaComposer = new PrismaComposer()
+
+        // NOTE: registry keys here mirror the TypeORM case's entity list
+        // one-for-one, so `RepoRegistry` (repoRegistry.ts) needs an entry
+        // for each of these too — the version shown to me earlier only
+        // had Author/Manga/Chapter/Page/Category/Comictype/Post/User, so
+        // Bookmark/Comment/CommentImage/Favorite/Permission/
+        // PermissionRole/Rating/Reaction/Role are likely missing there
+        // and need adding for this to type-check.
+        prismaComposer.initializeRepoRegistry([
+          'Author',
+          'Bookmark',
+          'Category',
+          'Chapter',
+          'Comictype',
+          'Comment',
+          'CommentImage',
+          'Favorite',
+          'Manga',
+          'Page',
+          'Permission',
+          'PermissionRole',
+          'Post',
+          'Rating',
+          'Reaction',
+          'Role',
+          'User'
+        ])
+
+        return {
+          ormModule: prismaOrmModule,
+          composer: prismaComposer
+        } as unknown as {
+          ormModule: OrmModule<OrmEquivalent<T>>
+          composer: LayerComposer
+        }
       default:
         throw new Error(`the type must be one of these ${ORM_NAMES.join(', ')}`)
     }
