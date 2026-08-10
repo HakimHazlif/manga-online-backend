@@ -7,3 +7,13 @@ export interface ICategoryManga {
 
   category: ICategory
 }
+
+export interface TCategoryManga {
+  mangaId: number
+
+  categoryId: number
+
+  manga: TManga
+
+  category: TCategory
+}

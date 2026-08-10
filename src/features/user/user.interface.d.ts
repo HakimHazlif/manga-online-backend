@@ -1,3 +1,4 @@
+import { TRole } from '../permission/role/role.interface'
 import { Theme } from './enums/Theme.enum'
 import { UserStatus } from './enums/UserStatus.enum'
 
@@ -80,6 +81,8 @@ export interface TUser {
   notify: boolean
 
   roleId: string
+
+  role: TRole
 
   status: UserStatus
 
