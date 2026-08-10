@@ -7,6 +7,7 @@ import { TPermission } from '../../../features/permission/permission.interface'
 import { TPermissionRole } from '../../../features/permission/permissionRole/permissionRole.interface'
 import { TRole } from '../../../features/permission/role/role.interface'
 import { TUser } from '../../../features/user/user.interface'
+import { ModelSelectorConfig, PrismaSelectorsMap } from '../prisma.selectors'
 import { authorSelector } from './author.selector'
 import { bookmarkSelector } from './bookmark.selector'
 import { categorySelector } from './category.selector'
@@ -30,7 +31,10 @@ const common = {
   updatedAt: true
 }
 
-export const prismaSelectors = new Map([
+export const prismaSelectors: PrismaSelectorsMap = new Map<
+  string,
+  ModelSelectorConfig
+>([
   [
     'user',
     {
@@ -82,7 +86,7 @@ export const prismaSelectors = new Map([
       },
       relations: {
         categories: {
-          select: { category: categorySelector },
+          select: { category: { select: categorySelector } },
           refine: (data: TManga) => ({
             ...data,
             categories: data.categories.map((el: TCategoryManga) => el.category)
@@ -137,7 +141,7 @@ export const prismaSelectors = new Map([
       },
       relations: {
         manga: {
-          select: { manga: mangaSelector },
+          select: { manga: { select: mangaSelector } },
           refine: (data: TCategory) => ({
             ...data,
             manga: data.manga.map((el: TCategoryManga) => el.manga)
