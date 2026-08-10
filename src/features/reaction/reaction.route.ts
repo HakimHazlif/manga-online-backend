@@ -8,25 +8,27 @@ import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 
+const requiredParams = [{ param: 'commentId', isNumric: false }]
+
 router
   .route('/:commentId')
   .post(
     authController.authProtect,
-    validRequiredParams([{ param: 'commentId', isNumric: true }]),
+    validRequiredParams(requiredParams),
     validateBodyDto(ReactionDto),
     commentController.doesTheCommentExist,
     reactionController.creat
   )
   .patch(
     authController.authProtect,
-    validRequiredParams([{ param: 'commentId', isNumric: true }]),
+    validRequiredParams(requiredParams),
     validateBodyDto(ReactionDto),
     commentController.doesTheCommentExist,
     reactionController.update
   )
   .delete(
     authController.authProtect,
-    validRequiredParams([{ param: 'commentId', isNumric: true }]),
+    validRequiredParams(requiredParams),
     commentController.doesTheCommentExist,
     reactionController.delete
   )

@@ -8,7 +8,7 @@ type ReqParams = {
 }
 
 export const validRequiredParams = (
-  requiredParams: ReqParams[] = [{ param: 'id', isNumric: true }]
+  requiredParams: ReqParams[] = [{ param: 'id', isNumric: false }]
 ) =>
   catchAsync(async (req, res, next) => {
     requiredParams.forEach((r) => {

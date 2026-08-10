@@ -24,6 +24,8 @@ import { FindChapterParams } from '../chapter/dto/find-chapter.params'
 
 const router = express.Router()
 
+const requiredParams = [{ param: 'slug', isNumric: false }]
+
 router
   .route('/')
   .get(
@@ -68,13 +70,13 @@ router.get(
 )
 router.get(
   '/slug/:slug',
-  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  validRequiredParams(requiredParams),
   mangaController.includeRelations('categories', 'status'),
   mangaController.findOneBySlug
 )
 router.get(
   '/slug/:slug/chapters',
-  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  validRequiredParams(requiredParams),
   validateFilterDto(FindChapterParams),
   applyPaginationAndSorting,
   mangaController.getMangaByItsSlug,
@@ -83,14 +85,14 @@ router.get(
 
 router.get(
   '/slug/:slug/chapters/:chapterSlug',
-  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  validRequiredParams(requiredParams),
   mangaController.getMangaByItsSlug,
   chapterController.getChapterBySlug
 )
 
 router.get(
   '/slug/:slug/all-chapters',
-  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  validRequiredParams(requiredParams),
   mangaController.getMangaByItsSlug,
   chapterController.getAllMangaChapters
 )
@@ -113,7 +115,7 @@ router
 
 router.get(
   '/slug/:slug/similar',
-  validRequiredParams([{ param: 'slug', isNumric: false }]),
+  validRequiredParams(requiredParams),
   mangaController.getSimilarManga
 )
 

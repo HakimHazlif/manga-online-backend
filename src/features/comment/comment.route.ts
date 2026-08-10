@@ -22,6 +22,11 @@ chapters/:id/comments/admin (GET)
 chapters/:id/comments/:commentId/admin (GET, PATCH, DELETE)
 */
 
+const requiredParams = [
+  { param: 'id', isNumric: false },
+  { param: 'commentId', isNumric: false }
+]
+
 router
   .route('/')
   .get(
@@ -57,10 +62,7 @@ router
   .route('/:commentId')
   .get(
     // read a comment or reply
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     authController.getCurrentUser,
     commentController.getComment
   )
@@ -77,10 +79,7 @@ router
   .patch(
     // update a comment or reply
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('edit_comment'),
     validateBodyDto(UpdateCommentDto),
     commentController.updateOwnComment
@@ -88,10 +87,7 @@ router
   .delete(
     // delete a comment or reply
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('edit_comment'),
     commentController.deleteOwnComment
   )
@@ -101,10 +97,7 @@ router
   .route('/:commentId/images')
   .post(
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('edit_comment'),
     commentController.doesTheCommentExist,
     commentImageUploader.uploadCommentImages,
@@ -114,10 +107,7 @@ router
   )
   .delete(
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('edit_comment'),
     commentController.doesTheCommentExist,
     validateBodyDto(DeleteCommentImagesDto),
@@ -127,10 +117,7 @@ router
 router.get(
   // read replies of a comment or reply
   '/:commentId/replies',
-  validRequiredParams([
-    { param: 'id', isNumric: true },
-    { param: 'commentId', isNumric: true }
-  ]),
+  validRequiredParams(requiredParams),
   applyPaginationAndSorting,
   authController.getCurrentUser,
   commentController.getCommentsByEntityId
@@ -140,10 +127,7 @@ router.get(
   // read replies of a comment or reply
   '/:commentId/replies/admin',
   authController.authProtect,
-  validRequiredParams([
-    { param: 'id', isNumric: true },
-    { param: 'commentId', isNumric: true }
-  ]),
+  validRequiredParams(requiredParams),
   permissionController.restrictTo('view_all_comments'),
   restrictToUser,
   applyPaginationAndSorting,
@@ -155,10 +139,7 @@ router
   .get(
     // read a comment by admin
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('view_all_comments'),
     restrictToUser,
     commentController.getComment
@@ -166,10 +147,7 @@ router
   .patch(
     // update the status of a comment by admin
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('edit_comment'),
     restrictToUser,
     commentController.updateCommentStatusByAdmin
@@ -177,10 +155,7 @@ router
   .delete(
     // delete a comment by admin
     authController.authProtect,
-    validRequiredParams([
-      { param: 'id', isNumric: true },
-      { param: 'commentId', isNumric: true }
-    ]),
+    validRequiredParams(requiredParams),
     permissionController.restrictTo('delete_comment'),
     restrictToUser,
     commentController.deleteCommentByAdmin
