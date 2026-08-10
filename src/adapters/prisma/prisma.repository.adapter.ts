@@ -5,6 +5,7 @@ import {
   IBaseRepository,
   AffectedRowsResult
 } from '../../core/ports/BaseRepository'
+import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
 
 /**
  * PrismaRepositoryAdapter
@@ -44,6 +45,7 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
   private readonly converter = new PrismaConverter()
   private readonly manager: PrismaManager
   private readonly delegate: PrismaModelDelegate<TEntity>
+  private readonly selectorConfig?: ModelSelectorConfig
 
   /**
    * @param model - camelCase Prisma model name, exactly as it appears on
@@ -53,11 +55,15 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
    */
   constructor(
     private readonly model: string,
-    prismaManager?: PrismaManager
+    prismaManager?: PrismaManager,
+    selectors?: PrismaSelectorsMap
   ) {
     this.manager = prismaManager ?? PrismaManager.getInstance()
+    this.selectorConfig = selectors?.get(model)
+    // console.log('selectorConfig',)
 
-    const client = this.manager.getClient() as unknown as Record<
+    const manager = prismaManager ?? PrismaManager.getInstance()
+    const client = manager.getClient() as unknown as Record<
       string,
       PrismaModelDelegate<TEntity>
     >
@@ -74,8 +80,14 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
   // ============== Read Operations ==============
 
   async find(options: FindOptions = {}): Promise<TEntity[]> {
-    const args = this.converter.convert(options)
-    return this.delegate.findMany(args)
+    const args = this.converter.convert(options, this.selectorConfig)
+    console.log('find many arguments', args)
+    const results = await this.delegate.findMany(args)
+    const transforms = this.converter.resolveTransforms(
+      options.relations,
+      this.selectorConfig
+    )
+    return this.converter.applyTransforms(results, transforms) as TEntity[]
   }
 
   /**
@@ -85,17 +97,30 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
    * satisfy that existing contract — flag if this should live elsewhere.
    */
   async findAndCount(options: FindOptions = {}): Promise<[TEntity[], number]> {
-    const args = this.converter.convert(options)
+    const args = this.converter.convert(options, this.selectorConfig)
     const [results, total] = await Promise.all([
       this.delegate.findMany(args),
       this.delegate.count({ where: args.where })
     ])
-    return [results, total]
+    const transforms = this.converter.resolveTransforms(
+      options.relations,
+      this.selectorConfig
+    )
+    return [
+      this.converter.applyTransforms(results, transforms) as TEntity[],
+      total
+    ]
   }
 
   async findOne(options: FindOptions): Promise<TEntity | null> {
-    const args = this.converter.convert(options)
-    return this.delegate.findFirst(args)
+    const args = this.converter.convert(options, this.selectorConfig)
+    const result = await this.delegate.findFirst(args)
+
+    const transforms = this.converter.resolveTransforms(
+      options.relations,
+      this.selectorConfig
+    )
+    return this.converter.applyTransforms(result, transforms) as TEntity | null
   }
 
   async findOneBy(
@@ -113,7 +138,7 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
 
   /** See assumption 4. */
   async getCount(options: FindOptions = {}): Promise<number> {
-    const args = this.converter.convert(options)
+    const args = this.converter.convert(options, this.selectorConfig)
     return this.delegate.count({ where: args.where })
   }
 
