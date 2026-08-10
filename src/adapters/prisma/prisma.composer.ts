@@ -10,6 +10,7 @@ import { Token } from '../../features/user/auth/utils/Token'
 import { IUser } from '../../features/user/user.interface'
 import { PrismaRepositoryAdapter } from './prisma.repository.adapter'
 import { PrismaManager } from './prisma.manager'
+import { prismaSelectors } from './selectors/selectors'
 
 /**
  * PrismaComposer
@@ -75,7 +76,8 @@ export class PrismaComposer implements LayerComposer {
 
       this.repoRegistry[key] = new PrismaRepositoryAdapter(
         modelName,
-        this.prismaManager
+        this.prismaManager,
+        prismaSelectors
       )
     }
   }
