@@ -6,6 +6,7 @@ import {
   RelationConfig,
   OrderConfig
 } from '../../core/ports/FindOptions'
+import { ModelSelectorConfig } from './prisma.selectors'
 
 /**
  * PrismaConverter
@@ -30,13 +31,22 @@ export interface PrismaFindArgs {
   take?: number
 }
 
+export interface RelationTransform {
+  refine: (data: any) => any
+}
+
 type RelationEntryConfig = Exclude<RelationConfig[string], boolean>
 
 export class PrismaConverter {
   private translator = new PrismaTranslator()
 
-  convert(options: FindOptions): PrismaFindArgs {
+  convert(
+    options: FindOptions,
+    selectorConfig?: ModelSelectorConfig
+  ): PrismaFindArgs {
     const args: PrismaFindArgs = {}
+
+    console.log('options:', options)
 
     if (options.where) {
       args.where = this.convertWhere(options.where)
@@ -48,12 +58,16 @@ export class PrismaConverter {
     if (options.select && options.relations) {
       args.select = {
         ...this.convertSelect(options.select),
-        ...this.convertRelations(options.relations, 'select')
+        ...this.convertRelations(options.relations, 'select', selectorConfig)
       }
     } else if (options.select) {
       args.select = this.convertSelect(options.select)
     } else if (options.relations) {
-      args.include = this.convertRelations(options.relations, 'include')
+      args.include = this.convertRelations(
+        options.relations,
+        'include',
+        selectorConfig
+      )
     }
 
     if (options.orderBy) {
@@ -157,19 +171,31 @@ export class PrismaConverter {
    */
   convertRelations(
     relations: RelationConfig,
-    mode: 'select' | 'include'
+    mode: 'select' | 'include',
+    selectorConfig?: ModelSelectorConfig
   ): Record<string, any> {
     const result: Record<string, any> = {}
 
     for (const [key, value] of Object.entries(relations)) {
-      if (value === true) {
-        result[key] = true
-        continue
-      }
       if (value === false) {
         // Explicitly excluded relation — nothing to include, skip it
         // rather than emitting `key: false`, which Prisma doesn't accept
         // for relation fields under `include`/`select`.
+        continue
+      }
+
+      const predefined = selectorConfig?.relations[key]
+      console.log('key', key)
+      console.log('selectorConfig', selectorConfig)
+      if (predefined) {
+        // `{ select: {...} }` is valid Prisma syntax for a relation
+        // field under both `include` and `select` — no mode branching
+        // needed here.
+        result[key] = { select: predefined.select }
+        continue
+      }
+      if (value === true) {
+        result[key] = true
         continue
       }
       result[key] = this.convertRelationConfigEntry(value, mode)
@@ -191,6 +217,7 @@ export class PrismaConverter {
       // also live under that relation's own `select` (same Prisma rule
       // applied recursively).
       const nestedMode = value.select ? 'select' : mode
+      console.log('nested mode', nestedMode)
       entry[nestedMode === 'select' ? 'select' : 'include'] = {
         ...entry[nestedMode === 'select' ? 'select' : 'include'],
         ...this.convertRelations(value.relations, nestedMode)
@@ -213,5 +240,49 @@ export class PrismaConverter {
     return Object.entries(orderBy).map(([field, direction]) => ({
       [field]: direction.toLowerCase()
     }))
+  }
+
+  // ---------------- POST-QUERY TRANSFORMS ----------------
+
+  /**
+   * Collects the `refine` reshape functions for whichever requested
+   * relation keys have a selectorConfig entry defining one. Called by
+   * the Repository Adapter AFTER the query args were built (this class
+   * never executes queries or sees result rows itself).
+   */
+  resolveTransforms(
+    relations: RelationConfig | undefined,
+    selectorConfig?: ModelSelectorConfig
+  ): RelationTransform[] {
+    if (!relations || !selectorConfig) return []
+
+    const transforms: RelationTransform[] = []
+
+    for (const [key, value] of Object.entries(relations)) {
+      if (value === false) continue
+
+      const predefined = selectorConfig.relations[key]
+      if (predefined?.refine) {
+        transforms.push({ refine: predefined.refine })
+      }
+    }
+
+    return transforms
+  }
+
+  /**
+   * Applies collected `refine` transforms, in order, to one row or an
+   * array of rows.
+   */
+  applyTransforms<T>(
+    data: T | T[] | null,
+    transforms: RelationTransform[]
+  ): T | T[] | null {
+    if (!data || transforms.length === 0) return data
+
+    const applyToOne = (row: any): any =>
+      transforms.reduce((acc, transform) => transform.refine(acc), row)
+
+    return Array.isArray(data) ? data.map(applyToOne) : applyToOne(data)
   }
 }
