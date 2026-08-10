@@ -1,3 +1,12 @@
+import { TAuthor } from '../../../features/author/author.interface'
+import { TAuthorManaga } from '../../../features/category/authorManga.interface'
+import { TCategory } from '../../../features/category/category.interface'
+import { TCategoryManga } from '../../../features/category/categoryManga.interface'
+import { TManga } from '../../../features/manga/manga.interface'
+import { TPermission } from '../../../features/permission/permission.interface'
+import { TPermissionRole } from '../../../features/permission/permissionRole/permissionRole.interface'
+import { TRole } from '../../../features/permission/role/role.interface'
+import { TUser } from '../../../features/user/user.interface'
 import { authorSelector } from './author.selector'
 import { bookmarkSelector } from './bookmark.selector'
 import { categorySelector } from './category.selector'
@@ -42,12 +51,14 @@ export const prismaSelectors = new Map([
               }
             }
           },
-          refine: (data: any) => {
+          refine: (data: TUser & TRole) => {
             const { permissionRoles, ...role } = data.role
             return {
               ...data,
               role,
-              permissions: permissionRoles.map((el: any) => el.permission)
+              permissions: permissionRoles.map(
+                (el: TPermissionRole) => el.permission
+              )
             }
           }
         },
@@ -72,9 +83,9 @@ export const prismaSelectors = new Map([
       relations: {
         categories: {
           select: { category: categorySelector },
-          format: (data: any) => ({
+          refine: (data: TManga) => ({
             ...data,
-            categories: data.categories.map((el: any) => el.category)
+            categories: data.categories.map((el: TCategoryManga) => el.category)
           })
         },
         authors: {
@@ -82,9 +93,12 @@ export const prismaSelectors = new Map([
             type: true,
             author: { select: authorSelector }
           },
-          format: (data: any) => ({
+          refine: (data: TManga) => ({
             ...data,
-            authors: data.authors.map((el: any) => ({ ...el, ...el.category }))
+            authors: data.authors.map((el: TAuthorManaga) => ({
+              ...el,
+              ...el.author
+            }))
           })
         }
       }
@@ -124,9 +138,9 @@ export const prismaSelectors = new Map([
       relations: {
         manga: {
           select: { manga: mangaSelector },
-          format: (data: any) => ({
+          refine: (data: TCategory) => ({
             ...data,
-            manga: data.manga.map((el: any) => el.manga)
+            manga: data.manga.map((el: TCategoryManga) => el.manga)
           })
         }
       }
@@ -162,9 +176,9 @@ export const prismaSelectors = new Map([
       relations: {
         manga: {
           select: { manga: { select: mangaSelector } },
-          format: (data: any) => ({
+          refine: (data: TAuthor) => ({
             ...data,
-            manga: data.manga.map((el: any) => el.manga)
+            manga: data.manga.map((el: TAuthorManaga) => el.manga)
           })
         }
       }
@@ -253,9 +267,9 @@ export const prismaSelectors = new Map([
           select: {
             role: { select: roleSelector }
           },
-          format: (data: any) => ({
+          refine: (data: TPermission) => ({
             ...data,
-            roles: data.permissionRoles.map((el: any) => el.role)
+            roles: data.permissionRoles.map((el: TPermissionRole) => el.role)
           })
         }
       }
@@ -268,9 +282,11 @@ export const prismaSelectors = new Map([
       relations: {
         permissionRoles: {
           select: { permission: { select: roleSelector } },
-          format: (data: any) => ({
+          refine: (data: TRole) => ({
             ...data,
-            permissions: data.permissionRoles.map((el: any) => el.permission)
+            permissions: data.permissionRoles.map(
+              (el: TPermissionRole) => el.permission
+            )
           })
         }
       }
