@@ -1,8 +1,8 @@
 import axios from 'axios'
 import { configController } from '../../../../config/instances'
 import AppError from '../../../../utils/error/AppError'
-import { OAuthProvider, OAuthTokens } from './oAuthProvider'
-import { OAuthSecurityService } from '../oauthSecurity.service'
+import { OAuthProvider, OAuthTokens } from './OAuthProvider'
+import { OAuthSecurityService } from '../OauthSecurity.service'
 
 export class XOAuthProvider implements OAuthProvider {
   constructor(private readonly oauthSecurityService: OAuthSecurityService) {}

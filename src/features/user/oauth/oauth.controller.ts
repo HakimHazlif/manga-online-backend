@@ -9,10 +9,10 @@ import { UserService } from '../user.service'
 import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
 import { Op } from '../../../core/constants/Operators'
-import { OAuthSecurityService } from './oauthSecurity.service'
-import { OAuthService } from './oauth.service'
-import { GoogleOAuthProvider } from './providers/googleOAuthProvider'
-import { XOAuthProvider } from './providers/xOAuthProvider'
+import { OAuthService } from './OAuth.service'
+import { OAuthSecurityService } from './OauthSecurity.service'
+import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
+import { XOAuthProvider } from './providers/XOAuthProvider'
 
 export class OAuthController extends AuthController {
   constructor(

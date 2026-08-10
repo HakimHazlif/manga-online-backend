@@ -1,15 +1,11 @@
 import { AuthController } from '../../features/user/auth/auth.controller'
 import { AuthService } from '../../features/user/auth/auth.service'
 import { OAuthController } from '../../features/user/oauth/oauth.controller'
-import { OAuthService } from '../../features/user/oauth/oauth.service'
+import { OAuthService } from '../../features/user/oauth/OAuth.service'
 import { UserController } from '../../features/user/user.controller'
 import { UserService } from '../../features/user/user.service'
 import { mockPassword, mockToken } from '../../test/mock/auth.mock'
-import {
-  mockGoogleProvider,
-  mockOAuthSecurityService,
-  mockXProvider
-} from '../../test/mock/oauth.mock'
+import { mockGoogleProvider, mockXProvider } from '../../test/mock/oauth.mock'
 import { mockRepository } from '../../test/mock/repository.mock'
 import { UserComposer } from './userComposer'
 

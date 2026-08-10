@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { configController } from '../../../../config/instances'
 import AppError from '../../../../utils/error/AppError'
-import { OAuthProvider, OAuthTokens } from './oAuthProvider'
+import { OAuthProvider, OAuthTokens } from './OAuthProvider'
 
 export class GoogleOAuthProvider implements OAuthProvider {
   public async getOAuthTokens(code: string): Promise<OAuthTokens> {

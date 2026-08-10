@@ -1,4 +1,4 @@
-import { OAuthStateService } from './oauthState.service'
+import { OAuthStateService } from './OAuthState.service'
 import { PKCEService } from './PKCE.service'
 
 export class OAuthSecurityService {
