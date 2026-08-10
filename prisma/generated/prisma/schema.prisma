@@ -5,7 +5,7 @@ model Author {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  authorMangas AuthorManga[]
+  manga AuthorManga[]
 
   @@map("author")
 }
@@ -78,7 +78,7 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  categoryManga CategoryManga[]
+  manga CategoryManga[]
 
   @@map("category")
 }
@@ -240,9 +240,8 @@ model Manga {
   ratings   Rating[]
   posts     Post[]
 
-  categoryMangas CategoryManga[]
-
-  authorMangas AuthorManga[]
+  categories CategoryManga[]
+  authors    AuthorManga[]
 
   @@index([name], map: "indx_name")
   @@index([otherNames], map: "indx_otherNames")

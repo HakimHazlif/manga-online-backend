@@ -104,7 +104,7 @@ CREATE TABLE "comment" (
     "id" TEXT NOT NULL,
     "content" TEXT NOT NULL,
     "commentable_type" "CommentableType" NOT NULL DEFAULT 'manga',
-    "commentable_id" INTEGER NOT NULL,
+    "commentable_id" TEXT NOT NULL,
     "status" "CommentStatus" NOT NULL DEFAULT 'active',
     "user_id" TEXT NOT NULL,
     "created_at" TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,

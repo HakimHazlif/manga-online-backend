@@ -36,9 +36,8 @@ model Manga {
   ratings      Rating[]
   posts        Post[]
 
-  categoryMangas CategoryManga[]
-
-  authorMangas AuthorManga[]
+  categories   CategoryManga[]
+  authors      AuthorManga[]
 
   @@index([name], map: "indx_name")
   @@index([otherNames], map: "indx_otherNames")
