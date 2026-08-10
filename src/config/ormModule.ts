@@ -7,6 +7,6 @@ const environment = Config.getInstance().nodeEnv as EnvironmentNames
 console.log('Current environment:', environment)
 
 export const { ormModule, composer } = OrmModuleFactory.getModule(
-  'TypeORM',
+  'Prisma',
   environment
 )
