@@ -62,3 +62,59 @@ export type MangaStatics = {
   bookmarksCount: number
   favoritesCount: number
 }
+
+export interface TManga {
+  id: string
+
+  name: string
+
+  slug: string
+
+  statusId: string
+
+  author: string | null
+
+  otherNames: string | null
+
+  releaseDate: string | null
+
+  summary: string | null
+
+  cover: boolean | null
+
+  hot: boolean | null
+
+  caution: boolean
+
+  views: number | null
+
+  bulkStatus: string | null
+
+  artist: string | null
+
+  typeId: string | null
+
+  userId: string
+
+  createdAt: Date
+
+  updatedAt: Date
+
+  authors: TAuthor[]
+
+  categories: TCategory[]
+
+  chapters: TChapter[]
+
+  status: TStatus
+
+  type: TComictype
+
+  user: TUser
+
+  bookmarks: TBookmark[]
+
+  favorites: TFavorite[]
+
+  ratings: TRating[]
+}
