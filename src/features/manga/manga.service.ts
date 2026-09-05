@@ -65,8 +65,6 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       [mangaIds]
     )
 
-    console.log('subQuery', subQuery)
-
     return subQuery
   }
 
