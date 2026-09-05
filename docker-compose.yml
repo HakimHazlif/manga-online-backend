@@ -29,5 +29,9 @@ services:
     ports:
       - '${DOCKER_IP}:3306:3306'
 
+networks:
+  manga-network:
+    driver: bridge
+
 volumes:
   postgres_data:
