@@ -45,7 +45,7 @@ function migrateAuthorMangas(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.authorManga.create(args); },
+                        create: function (args) { return prisma.authorManga.createMany(args); },
                         tableName: 'author_manga',
                         fields: {
                             manga_id: {
@@ -57,7 +57,8 @@ function migrateAuthorMangas(_a) {
                                 foreignMap: authorMap
                             },
                             type: {
-                                field: 'type'
+                                field: 'type',
+                                transform: function (v) { return (v === '1' ? 'Author' : 'Artist'); }
                             }
                         }
                     })];

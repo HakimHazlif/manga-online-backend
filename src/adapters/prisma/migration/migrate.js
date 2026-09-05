@@ -72,11 +72,12 @@ function initializeDB() {
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0: return [4 /*yield*/, (0, promise_1.createConnection)({
-                        host: process.env.MYSQL_HOST || 'localhost',
-                        port: parseInt(process.env.MYSQL_PORT || '3306', 10),
+                        host: process.env.MYSQL_HOST,
+                        port: Number(process.env.MYSQL_PORT) || 3306,
                         user: process.env.MYSQL_USER,
                         password: process.env.MYSQL_PASSWORD,
-                        database: process.env.MYSQL_DATABASE
+                        database: process.env.MYSQL_DATABASE,
+                        multipleStatements: true
                     })];
                 case 1: return [2 /*return*/, _a.sent()];
             }

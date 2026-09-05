@@ -45,7 +45,7 @@ function migratePermissionRoles(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.permissionRole.create(args); },
+                        create: function (args) { return prisma.permissionRole.createMany(args); },
                         tableName: 'permission_role',
                         fields: {
                             id: {

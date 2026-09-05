@@ -1,15 +1,4 @@
 "use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -56,13 +45,7 @@ function migratePages(_a) {
             switch (_c.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) {
-                            return prisma.page.create({
-                                data: __assign(__assign({}, args.data), { 
-                                    // Convert MySQL TINYINT(1) (0 or 1) to boolean
-                                    external: Boolean(args.data.external) })
-                            });
-                        },
+                        create: function (args) { return prisma.page.createMany(args); },
                         tableName: 'page',
                         fields: {
                             id: {
@@ -75,7 +58,8 @@ function migratePages(_a) {
                                 field: 'slug'
                             },
                             external: {
-                                field: 'external'
+                                field: 'external',
+                                transform: function (v) { return Boolean(v); }
                             },
                             chapter_id: {
                                 field: 'chapterId',

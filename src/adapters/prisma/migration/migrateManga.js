@@ -45,7 +45,7 @@ function migrateMangas(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.manga.create(args); },
+                        create: function (args) { return prisma.manga.createMany(args); },
                         tableName: 'manga',
                         modelMap: mangaMap,
                         fields: {
@@ -57,9 +57,9 @@ function migrateMangas(_a) {
                             otherNames: { field: 'otherNames' },
                             releaseDate: { field: 'releaseDate' },
                             summary: { field: 'summary' },
-                            cover: { field: 'cover' },
-                            hot: { field: 'hot' },
-                            caution: { field: 'caution' },
+                            cover: { field: 'cover', transform: function (v) { return Boolean(v); } },
+                            hot: { field: 'hot', transform: function (v) { return Boolean(v); } },
+                            caution: { field: 'caution', transform: function (v) { return Boolean(v); } },
                             views: { field: 'views' },
                             bulkStatus: { field: 'bulkStatus' },
                             artist: { field: 'artist' },

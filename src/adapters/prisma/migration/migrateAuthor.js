@@ -45,7 +45,7 @@ function migrateAuthors(_a) {
             switch (_c.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.author.create(args); },
+                        create: function (args) { return prisma.author.createMany(args); },
                         modelMap: authorMap,
                         tableName: 'author',
                         fields: {

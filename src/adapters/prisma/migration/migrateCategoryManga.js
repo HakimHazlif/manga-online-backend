@@ -45,7 +45,7 @@ function migrateCategoryMangas(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.categoryManga.create(args); },
+                        create: function (args) { return prisma.categoryManga.createMany(args); },
                         tableName: 'category_manga',
                         modelMap: new Map(),
                         fields: {

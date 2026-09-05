@@ -45,7 +45,7 @@ function migrateBookmarks(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.bookmark.create(args); },
+                        create: function (args) { return prisma.bookmark.createMany(args); },
                         tableName: 'bookmarks',
                         fields: {
                             id: {
@@ -64,7 +64,21 @@ function migrateBookmarks(_a) {
                                 foreignMap: chapterMap
                             },
                             status: {
-                                field: 'status'
+                                field: 'status',
+                                transform: function (v) {
+                                    switch (v) {
+                                        case 'reading':
+                                            return 'Reading';
+                                        case 'completed':
+                                            return 'Completed';
+                                        case 'on_hold':
+                                            return 'OnHold';
+                                        case 'planned':
+                                            return 'Planned';
+                                        default:
+                                            return 'OnHold';
+                                    }
+                                }
                             },
                             created_at: {
                                 field: 'createdAt'

@@ -45,7 +45,7 @@ function migrateRoles(_a) {
             switch (_c.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.role.create(args); },
+                        create: function (args) { return prisma.role.createMany(args); },
                         tableName: 'roles',
                         modelMap: roleMap,
                         fields: {

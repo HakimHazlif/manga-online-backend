@@ -45,7 +45,7 @@ function migrateStatus(_a) {
             switch (_c.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.status.create(args); },
+                        create: function (args) { return prisma.status.createMany(args); },
                         tableName: 'status',
                         modelMap: statusMap,
                         fields: {

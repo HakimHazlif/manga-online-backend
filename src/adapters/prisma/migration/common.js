@@ -40,26 +40,30 @@ exports.migrateModel = migrateModel;
 var crypto_1 = require("crypto");
 function migrateModel(_a) {
     return __awaiter(this, arguments, void 0, function (_b) {
-        var model, _i, model_1, row, data, newId, _c, _d, _e, col, _f, field, foreignMap, foreignKey;
+        var model, BATCH_SIZE, batch, _i, model_1, row, data, newId, _c, _d, _e, col, _f, field, foreignMap, transform, foreignKey;
+        var _g;
         var mysql = _b.mysql, create = _b.create, modelMap = _b.modelMap, tableName = _b.tableName, fields = _b.fields;
-        return __generator(this, function (_g) {
-            switch (_g.label) {
+        return __generator(this, function (_h) {
+            switch (_h.label) {
                 case 0:
                     console.log("Migrating ".concat(tableName, "..."));
                     return [4 /*yield*/, mysql.query("\n    SELECT ".concat(Object.keys(fields).join(', '), "\n    FROM ").concat(tableName, "\n    "))];
                 case 1:
-                    model = (_g.sent())[0];
+                    model = (_h.sent())[0];
+                    BATCH_SIZE = 2000;
+                    batch = [];
                     _i = 0, model_1 = model;
-                    _g.label = 2;
+                    _h.label = 2;
                 case 2:
                     if (!(_i < model_1.length)) return [3 /*break*/, 5];
                     row = model_1[_i];
                     data = {};
                     newId = (0, crypto_1.randomUUID)();
                     for (_c = 0, _d = Object.entries(fields); _c < _d.length; _c++) {
-                        _e = _d[_c], col = _e[0], _f = _e[1], field = _f.field, foreignMap = _f.foreignMap;
+                        _e = _d[_c], col = _e[0], _f = _e[1], field = _f.field, foreignMap = _f.foreignMap, transform = _f.transform;
                         if (field === 'id') {
                             data.id = newId;
+                            continue;
                         }
                         if (foreignMap) {
                             if (row[col] == null) {
@@ -68,29 +72,37 @@ function migrateModel(_a) {
                             }
                             foreignKey = foreignMap.get(row[col]);
                             if (!foreignKey) {
-                                throw new Error("".concat(tableName, " ").concat(row.id, ": ").concat(row[col], " was not migrated"));
+                                throw new Error("".concat(tableName, " ").concat((_g = row === null || row === void 0 ? void 0 : row.id) !== null && _g !== void 0 ? _g : '', " was not migrated.\n").concat(col, " with value ").concat(row[col], " has been failed"));
                             }
                             data[field] = foreignKey;
                         }
+                        else if (transform)
+                            data[field] = transform(row[col]);
                         else
                             data[field] = row[col];
                     }
-                    return [4 /*yield*/, create({
-                            data: data
-                        })
-                        // IMPORTANT
-                        // old mysql id -> postgres uuid
-                    ];
-                case 3:
-                    _g.sent();
                     // IMPORTANT
                     // old mysql id -> postgres uuid
                     modelMap && 'id' in fields && modelMap.set(row.id, newId);
-                    _g.label = 4;
+                    batch.push(data);
+                    if (!(batch.length >= BATCH_SIZE)) return [3 /*break*/, 4];
+                    return [4 /*yield*/, create({
+                            data: batch
+                        })];
+                case 3:
+                    _h.sent();
+                    batch = []; // Clear array for garbage collection
+                    _h.label = 4;
                 case 4:
                     _i++;
                     return [3 /*break*/, 2];
                 case 5:
+                    if (!(batch.length > 0)) return [3 /*break*/, 7];
+                    return [4 /*yield*/, create({ data: batch })];
+                case 6:
+                    _h.sent();
+                    _h.label = 7;
+                case 7:
                     console.log("".concat(tableName, " migrated: ").concat(model.length));
                     return [2 /*return*/];
             }

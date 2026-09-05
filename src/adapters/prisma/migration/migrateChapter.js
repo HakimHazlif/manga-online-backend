@@ -45,7 +45,7 @@ function migrateChapters(_a) {
             switch (_d.label) {
                 case 0: return [4 /*yield*/, (0, common_1.migrateModel)({
                         mysql: mysql,
-                        create: function (args) { return prisma.chapter.create(args); },
+                        create: function (args) { return prisma.chapter.createMany(args); },
                         tableName: 'chapter',
                         modelMap: chapterMap,
                         fields: {
