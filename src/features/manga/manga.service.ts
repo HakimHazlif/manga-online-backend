@@ -65,7 +65,9 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       [mangaIds]
     )
 
-    return await subQuery
+    console.log('subQuery', subQuery)
+
+    return subQuery
   }
 
   private async getFilteredSortedAndPaginatedManga(
@@ -146,7 +148,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     // Merge the data
     const result = await this.mergeMangaStats(mangas)
 
-    return [result, totalCount]
+    return [mangas, totalCount]
   }
 
   async findSimilarManga(
