@@ -153,10 +153,12 @@ export abstract class BaseService<
         404
       )
 
+    // Task: after moving increaseViews method to manga service and chapter service, remove this line
     this.increaseViews(item.id)
     return item
   }
 
+  // Task: move this method to manga service and chapter service, because not all entities have views property
   private async increaseViews(id: number): Promise<void> {
     if (this.table === 'manga' || this.table === 'chapter')
       await this.repository.increment({ id } as WhereCondition, 'views', 1)
