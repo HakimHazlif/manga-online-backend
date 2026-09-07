@@ -37,7 +37,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     return await this.repository.getCount(query.build())
   }
 
-  private async getAggregatedData(mangaIds?: number[]): Promise<
+  private async getAggregatedData(mangaIds: number[]): Promise<
     Array<
       IManga & {
         rating_score: string
@@ -64,6 +64,12 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       `,
       [mangaIds]
     )
+
+    const ratings = await this.repository.groupBy({
+      where: { mangaId: Op.in(mangaIds) },
+      count: { id: true },
+      average: { score: true }
+    })
 
     return subQuery
   }
