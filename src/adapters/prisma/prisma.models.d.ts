@@ -1,44 +1,44 @@
 import {
-  AuthorMangaModel,
-  AuthorModel,
-  BookmarkModel,
-  CategoryMangaModel,
-  CategoryModel,
-  ChapterModel,
-  ComictypeModel,
-  CommentImageModel,
-  CommentModel,
-  FavoriteModel,
-  MangaModel,
-  PageModel,
-  PermissionModel,
-  PermissionRoleModel,
-  PostModel,
-  RatingModel,
-  ReactionModel,
-  RoleModel,
-  StatusModel,
-  UserModel
-} from '../../../prisma/generated/prisma/models'
+  Author,
+  AuthorManga,
+  Bookmark,
+  Category,
+  CategoryManga,
+  Chapter,
+  Comictype,
+  CommentImage,
+  Comment,
+  Favorite,
+  Manga,
+  Page,
+  Permission,
+  PermissionRole,
+  Post,
+  Rating,
+  Reaction,
+  Role,
+  Status,
+  User
+} from '../../../prisma/generated/prisma/client'
 
-type GenericModel =
-  | AuthorModel
-  | AuthorMangaModel
-  | BookmarkModel
-  | CategoryModel
-  | CategoryMangaModel
-  | ChapterModel
-  | ComictypeModel
-  | CommentModel
-  | CommentImageModel
-  | FavoriteModel
-  | MangaModel
-  | PageModel
-  | PermissionModel
-  | PermissionRoleModel
-  | PostModel
-  | RatingModel
-  | ReactionModel
-  | RoleModel
-  | StatusModel
-  | UserModel
+type PrismaGenericModel =
+  | Author
+  | AuthorManga
+  | Bookmark
+  | Category
+  | CategoryManga
+  | Chapter
+  | Comictype
+  | Comment
+  | CommentImage
+  | Favorite
+  | Manga
+  | Page
+  | Permission
+  | PermissionRole
+  | Post
+  | Rating
+  | Reaction
+  | Role
+  | Status
+  | User
