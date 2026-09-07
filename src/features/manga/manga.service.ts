@@ -65,11 +65,11 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       [mangaIds]
     )
 
-    const ratings = await this.repository.groupBy({
-      where: { mangaId: Op.in(mangaIds) },
-      count: { id: true },
-      average: { score: true }
-    })
+    // const ratings = await this.repository.groupBy({
+    //   where: { mangaId: Op.in(mangaIds) },
+    //   count: { id: true },
+    //   average: { score: true }
+    // })
 
     return subQuery
   }
