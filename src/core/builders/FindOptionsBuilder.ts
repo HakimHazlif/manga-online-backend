@@ -4,7 +4,7 @@ import {
   RelationConfig,
   SelectConfig,
   WhereCondition
-} from '../ports/FindOptions'
+} from '../ports/RepositoryOptions'
 
 export class FindOptionsBuilder {
   private options: FindOptions = {}
