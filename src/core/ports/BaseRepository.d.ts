@@ -1,13 +1,20 @@
+import { LiteralObject } from '../../adapters/prisma/prisma.args'
+import { PrismaGenericModel } from '../../adapters/prisma/prisma.models'
 import {
+  CreateOptions,
+  FindAndUpdateOptions,
   FindOptions,
   FindOptionsBuilder,
   SelectConfig,
+  UpdateOptions,
   WhereCondition
-} from './FindOptions'
+} from './RepositoryOptions'
 
 export type AffectedRowsResult = {
   affected: number
 }
+
+// export type TEntity = PrismaGenericModel
 
 export interface IBaseRepository<TEntity> {
   REPOSITORY_ID?: symbol
@@ -25,23 +32,15 @@ export interface IBaseRepository<TEntity> {
   // create(entityLike: Partial<TEntity>): Promise<TEntity>
   // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
 
-  create<E extends Partial<TEntity> | Partial<TEntity>[]>(
-    entityLike: E
-  ): E extends Partial<TEntity>[] ? Promise<TEntity[]> : Promise<TEntity>
+  create(options: CreateOptions): Promise<TEntity[]> | Promise<TEntity>
 
-  createOne(entitylike: Partial<TEntity>): Promise<TEntity>
+  createOne(options: { data: Partial<TEntity> }): Promise<TEntity>
 
-  createMany(entitylike: Partial<TEntity>[]): Promise<TEntity[]>
+  createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
 
-  update(
-    where: WhereCondition,
-    entityLike: Partial<TEntity>
-  ): Promise<TEntity | TEntity[]>
+  update(options: UpdateOptions): Promise<TEntity | TEntity[]>
 
-  findOneAndUpdate(
-    findOptions: FindOptions,
-    entityLike: Partial<TEntity>
-  ): Promise<TEntity | null>
+  findOneAndUpdate(options: FindAndUpdateOptions): Promise<TEntity | null>
 
   findOneAndDelete(where: WhereCondition): Promise<AffectedRowsResult | null>
 
@@ -49,11 +48,11 @@ export interface IBaseRepository<TEntity> {
     criteria: WhereCondition | WhereCondition[]
   ): Promise<AffectedRowsResult>
 
-  increment(
-    conditions: WhereCondition,
-    propertyPath: string,
+  increment(options: {
+    where: WhereCondition
+    propertyPath: string
     value: number | string
-  ): Promise<AffectedRowsResult>
+  }): Promise<AffectedRowsResult>
 
   getCount(options: FindOptions): Promise<number>
 }
