@@ -87,11 +87,11 @@ export abstract class BaseService<
   }
 
   async createOne(createItemDto: Partial<TEntity>): Promise<TEntity> {
-    return (await this.repository.create(createItemDto)) as TEntity
+    return await this.repository.createOne({ data: createItemDto })
   }
 
   async createMany(createItemsDto: Partial<TEntity>[]): Promise<TEntity[]> {
-    return await this.repository.create(createItemsDto)
+    return await this.repository.createMany({ data: createItemsDto })
   }
 
   async update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity> {
@@ -102,10 +102,10 @@ export abstract class BaseService<
       }
     }
 
-    const updatedItem = await this.repository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id }).build(),
-      updateItemDto
-    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    const updatedItem = await this.repository.findOneAndUpdate({
+      findOptions: FindOptionsBuilder.create().where({ id }).build(),
+      data: updateItemDto
+    }) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
   }
 
@@ -123,10 +123,10 @@ export abstract class BaseService<
       }
     }
 
-    const updatedItem = await this.repository.findOneAndUpdate(
-      options,
-      updateItemDto
-    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
+    const updatedItem = await this.repository.findOneAndUpdate({
+      findOptions: options,
+      data: updateItemDto
+    }) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
   }
 
@@ -161,7 +161,11 @@ export abstract class BaseService<
   // Task: move this method to manga service and chapter service, because not all entities have views property
   private async increaseViews(id: number): Promise<void> {
     if (this.table === 'manga' || this.table === 'chapter')
-      await this.repository.increment({ id } as WhereCondition, 'views', 1)
+      await this.repository.increment({
+        where: { id },
+        propertyPath: 'views',
+        value: 1
+      })
   }
 
   private refactorFindOptions(
