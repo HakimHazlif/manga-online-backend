@@ -1,3 +1,5 @@
+import { PrismaCreateArgs } from '../../adapters/prisma/prisma.methodArgs'
+import { TEntity } from './BaseRepository'
 import { ObjectLiteral } from './Objectliteral'
 
 export interface WhereCondition {
@@ -30,4 +32,18 @@ export interface FindOptions {
   orderBy?: OrderConfig
   skip?: number
   take?: number
+}
+
+export interface CreateOptions<TEntity> {
+  data: Partial<TEntity> | Partial<TEntity>[]
+}
+
+export interface UpdateOptions {
+  where: WhereCondition | WhereCondition[]
+  data: Partial<TEntity>
+}
+
+export interface FindAndUpdateOptions {
+  findOptions: FindOptions
+  data: Partial<TEntity>
 }

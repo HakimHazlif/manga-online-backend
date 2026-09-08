@@ -1,6 +1,6 @@
 import { OperatorValue } from '../core/constants/OperatorValue.type'
 import { Op } from '../core/constants/Operators'
-import { WhereCondition } from '../core/ports/FindOptions'
+import { WhereCondition } from '../core/ports/RepositoryOptions'
 import { toSnakeCase } from './helperFuns'
 import { BaseFilterParams } from '../common/filter.params'
 

@@ -1,11 +1,25 @@
 import { PrismaManager } from './prisma.manager'
 import { PrismaConverter } from './prisma.converter'
-import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
+import {
+  CreateOptions,
+  FindAndUpdateOptions,
+  FindOptions,
+  UpdateOptions,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import {
   IBaseRepository,
   AffectedRowsResult
 } from '../../core/ports/BaseRepository'
 import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
+import {
+  LiteralObject,
+  PrismaCountArgs,
+  PrismaCreateArgs,
+  PrismaDeleteArgs,
+  PrismaFindArgs,
+  PrismaUpdateArgs
+} from './prisma.args'
 
 /**
  * PrismaRepositoryAdapter
@@ -39,7 +53,8 @@ import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
  *    table and needed for `BaseService`-style consumers — implemented
  *    here for parity; remove if it's genuinely out of contract.
  */
-export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
+
+export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   implements IBaseRepository<TEntity>
 {
   private readonly converter = new PrismaConverter()
@@ -98,6 +113,7 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
    */
   async findAndCount(options: FindOptions = {}): Promise<[TEntity[], number]> {
     const args = this.converter.convert(options, this.selectorConfig)
+    if (!args.where) return [[], 0] // what user expect when they pass empty where? nothing!
     const [results, total] = await Promise.all([
       this.delegate.findMany(args),
       this.delegate.count({ where: args.where })
@@ -139,43 +155,47 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
   /** See assumption 4. */
   async getCount(options: FindOptions = {}): Promise<number> {
     const args = this.converter.convert(options, this.selectorConfig)
+    if (!args.where) return 0 // what user expect when they pass empty where? nothing!
     return this.delegate.count({ where: args.where })
   }
 
   // ============== Write Operations ==============
 
-  create<E extends Partial<TEntity> | Partial<TEntity>[]>(
-    entityLike: E
-  ): E extends Partial<TEntity>[] ? Promise<TEntity[]> : Promise<TEntity> {
-    const result = Array.isArray(entityLike)
-      ? this.createMany(entityLike as Partial<TEntity>[])
-      : this.createOne(entityLike as Partial<TEntity>)
+  create(
+    options: CreateOptions<TEntity>
+  ): Promise<TEntity[]> | Promise<TEntity> {
+    const result = Array.isArray(options.data)
+      ? this.createMany({ data: options.data })
+      : this.createOne({ data: options.data })
 
-    return result as E extends Partial<TEntity>[]
-      ? Promise<TEntity[]>
-      : Promise<TEntity>
+    return result
   }
 
-  async createOne(entityLike: Partial<TEntity>): Promise<TEntity> {
-    return this.delegate.create({ data: entityLike })
-  }
-
-  async createMany(entityLike: Partial<TEntity>[]): Promise<TEntity[]> {
-    // See assumption 3.
-    if (typeof this.delegate.createManyAndReturn === 'function') {
-      return this.delegate.createManyAndReturn({ data: entityLike })
+  async createOne(options: { data: Partial<TEntity> }): Promise<TEntity> {
+    const args: PrismaCreateArgs = {
+      data: options.data as LiteralObject
     }
+    return this.delegate.create(args)
+  }
+
+  async createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]> {
+    // See assumption 3.
+    const args: PrismaCreateArgs = {
+      data: options.data as LiteralObject[]
+    }
+
+    return this.delegate.createMany(args)
 
     // Fallback for generated clients without `createManyAndReturn`.
     // NOTE: this architecture doesn't support transactions yet, so this
     // is deliberately sequential and NON-ATOMIC — if a create fails
     // partway through, earlier rows in the batch remain committed.
     // Revisit with `$transaction` if/when transaction support is added.
-    const created: TEntity[] = []
-    for (const item of entityLike) {
-      created.push(await this.delegate.create({ data: item }))
-    }
-    return created
+    // const created: TEntity[] = []
+    // for (const item of entityLike) {
+    //   created.push(await this.delegate.create({ data: item }))
+    // }
+    // return created
   }
 
   /**
@@ -185,12 +205,9 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
    * re-fetch matching rows, trading one extra round trip for a result
    * that works regardless of whether `where` targets one row or many.
    */
-  async update(
-    where: WhereCondition,
-    entityLike: Partial<TEntity>
-  ): Promise<TEntity | TEntity[]> {
-    const whereClause = this.converter.convertWhere(where)
-    await this.delegate.updateMany({ where: whereClause, data: entityLike })
+  async update(options: UpdateOptions): Promise<TEntity | TEntity[]> {
+    const whereClause = this.converter.convertWhere(options.where)
+    await this.delegate.updateMany({ where: whereClause, data: options.data })
     const updated = await this.delegate.findMany({ where: whereClause })
     return updated.length === 1 ? updated[0] : updated
   }
@@ -203,16 +220,15 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
    * throwing — matching the interface's `TEntity | null` contract.
    */
   async findOneAndUpdate(
-    where: WhereCondition,
-    entityLike: Partial<TEntity>
+    options: FindAndUpdateOptions
   ): Promise<TEntity | null> {
-    const whereClause = this.converter.convertWhere(where)
+    const whereClause = this.converter.convertWhere(options.findOptions.where)
     const existing = await this.delegate.findFirst({ where: whereClause })
     if (!existing) return null
 
     return this.delegate.update({
       where: { id: existing.id },
-      data: entityLike
+      data: options.data
     })
   }
 
@@ -243,12 +259,16 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
   }
 
   /** See assumption 2 re: flat propertyPath only. */
-  async increment(
-    conditions: WhereCondition,
-    propertyPath: string,
+  async increment({
+    where,
+    propertyPath,
+    value
+  }: {
+    where: WhereCondition
+    propertyPath: string
     value: number | string
-  ): Promise<AffectedRowsResult> {
-    const whereClause = this.converter.convertWhere(conditions)
+  }): Promise<AffectedRowsResult> {
+    const whereClause = this.converter.convertWhere(where)
     const result = await this.delegate.updateMany({
       where: whereClause,
       data: {
@@ -265,14 +285,22 @@ export class PrismaRepositoryAdapter<TEntity extends Record<string, any>>
  * rather than importing Prisma's generated per-model types, since this
  * adapter is meant to work generically across any model passed in by name.
  */
+
 interface PrismaModelDelegate<TEntity> {
-  findMany(args?: any): Promise<TEntity[]>
-  findFirst(args?: any): Promise<TEntity | null>
-  count(args?: any): Promise<number>
-  create(args: { data: any }): Promise<TEntity>
-  createManyAndReturn?(args: { data: any[] }): Promise<TEntity[]>
-  update(args: { where: any; data: any }): Promise<TEntity>
-  updateMany(args: { where: any; data: any }): Promise<{ count: number }>
-  delete(args: { where: any }): Promise<TEntity>
-  deleteMany(args: { where: any }): Promise<{ count: number }>
+  findMany(args?: PrismaFindArgs): Promise<TEntity[]>
+  findFirst(
+    args?: Omit<PrismaFindArgs, 'take' | 'skip' | 'orderBy'>
+  ): Promise<TEntity | null>
+  count(args: PrismaCountArgs): Promise<number>
+  create(args: PrismaCreateArgs): Promise<TEntity>
+  createOne(args: PrismaCreateArgs): Promise<TEntity[]>
+  createMany(args: PrismaCreateArgs): Promise<TEntity[]>
+  update(args: PrismaUpdateArgs): Promise<TEntity>
+  updateMany(
+    args: Omit<PrismaUpdateArgs, 'select' | 'omit' | 'include'>
+  ): Promise<{ count: number }>
+  delete(args: PrismaDeleteArgs): Promise<TEntity>
+  deleteMany(
+    args: Omit<PrismaDeleteArgs, 'select' | 'omit' | 'include'>
+  ): Promise<{ count: number }>
 }

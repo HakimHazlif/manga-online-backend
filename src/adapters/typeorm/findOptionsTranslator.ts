@@ -9,7 +9,7 @@ import {
   RelationConfig,
   SelectConfig,
   WhereCondition
-} from '../../core/ports/FindOptions'
+} from '../../core/ports/RepositoryOptions'
 import { OperatorConverter } from './OperatorConverter'
 
 export class FindOptionsTranslator {

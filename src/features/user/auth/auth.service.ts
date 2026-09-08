@@ -10,7 +10,7 @@ import {
 import { IBaseRepository } from '../../../core/ports/BaseRepository'
 import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
-import { WhereCondition } from '../../../core/ports/FindOptions'
+import { WhereCondition } from '../../../core/ports/RepositoryOptions'
 
 export class AuthService {
   constructor(

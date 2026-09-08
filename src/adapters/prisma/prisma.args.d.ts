@@ -1,4 +1,4 @@
-import { SelectConfig } from '../../core/ports/FindOptions'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
 interface LiteralObject {
   [key: string]: any

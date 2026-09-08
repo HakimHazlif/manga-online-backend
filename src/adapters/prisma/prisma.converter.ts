@@ -5,8 +5,9 @@ import {
   SelectConfig,
   RelationConfig,
   OrderConfig
-} from '../../core/ports/FindOptions'
+} from '../../core/ports/RepositoryOptions'
 import { ModelSelectorConfig } from './prisma.selectors'
+import { PrismaFindArgs } from './prisma.args'
 
 /**
  * PrismaConverter
@@ -22,15 +23,6 @@ import { ModelSelectorConfig } from './prisma.selectors'
  * AND/OR nesting, select vs include, and orderBy/pagination shape.
  */
 
-export interface PrismaFindArgs {
-  where?: Record<string, any>
-  select?: Record<string, any>
-  include?: Record<string, any>
-  orderBy?: Record<string, any> | Record<string, any>[]
-  skip?: number
-  take?: number
-}
-
 export interface RelationTransform {
   refine: (data: any) => any
 }
@@ -45,8 +37,6 @@ export class PrismaConverter {
     selectorConfig?: ModelSelectorConfig
   ): PrismaFindArgs {
     const args: PrismaFindArgs = {}
-
-    console.log('options:', options)
 
     if (options.where) {
       args.where = this.convertWhere(options.where)

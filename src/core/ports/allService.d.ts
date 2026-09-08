@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { BaseFilterParams } from '../../common/filter.params'
-import { WhereCondition } from './FindOptions'
+import { WhereCondition } from './RepositoryOptions'
 
 export interface IReadService<
   TEntity,

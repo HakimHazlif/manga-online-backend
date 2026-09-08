@@ -14,7 +14,7 @@ import {
 import { IUser } from './user.interface'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
-import { WhereCondition } from '../../core/ports/FindOptions'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 
 export class UserService {

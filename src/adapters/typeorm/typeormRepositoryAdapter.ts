@@ -9,7 +9,7 @@ import {
   IBaseRepository
 } from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
-import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
+import { FindOptions, WhereCondition } from '../../core/ports/RepositoryOptions'
 import { FindOptionsTranslator } from './findOptionsTranslator'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 

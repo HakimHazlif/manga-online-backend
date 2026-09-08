@@ -1,4 +1,4 @@
-import { OrderConfig, SelectConfig, WhereCondition } from './FindOptions'
+import { OrderConfig, SelectConfig, WhereCondition } from './RepositoryOptions'
 
 export interface AggregateConfig {
   [field: string]: boolean

@@ -7,7 +7,7 @@ import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
-import { FindOptions, WhereCondition } from '../ports/FindOptions'
+import { FindOptions, WhereCondition } from '../ports/RepositoryOptions'
 
 export abstract class BaseService<
   TEntity extends ObjectLiteral,

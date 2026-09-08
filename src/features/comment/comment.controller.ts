@@ -14,7 +14,7 @@ import { CommentableTypes } from './enums/CommentableTypes'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { WhereCondition } from '../../core/ports/FindOptions'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
 
 export class CommentController extends BaseController<
   IComment,
