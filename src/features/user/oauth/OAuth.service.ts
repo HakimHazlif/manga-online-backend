@@ -9,7 +9,7 @@ export class OAuthService {
   async createUser(
     createUserDto: CreateUserViaOAuthDto
   ): Promise<UserResponseDto> {
-    const user = await this.userRepository.create(createUserDto)
+    const user = await this.userRepository.createOne({ data: createUserDto })
 
     return new UserResponseDto(user)
   }

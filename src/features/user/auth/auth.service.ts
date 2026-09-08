@@ -40,15 +40,15 @@ export class AuthService {
   ): Promise<UserResponseDto> {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      { where: { id: user.id } },
-      {
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      findOptions: { where: { id: user.id } },
+      data: {
         password: hashedPassword,
         passwordResetToken: null,
         passwordResetExpires: null,
         passwordChangedAt: new Date(Date.now() - 1000)
       }
-    )
+    })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
@@ -93,10 +93,10 @@ export class AuthService {
     user: UserResponseDto,
     updatedAuthDto: UpdateAuthDto
   ): Promise<UserResponseDto> {
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      { where: { id: user.id } },
-      updatedAuthDto
-    )
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      findOptions: { where: { id: user.id } },
+      data: updatedAuthDto
+    })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 

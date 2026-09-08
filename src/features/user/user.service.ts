@@ -42,7 +42,7 @@ export class UserService {
         )
     }
 
-    const user = await this.userRepository.create(createUserDto)
+    const user = await this.userRepository.createOne({ data: createUserDto })
 
     return new UserResponseDto(user)
   }
@@ -147,10 +147,10 @@ export class UserService {
         delete updateUserDto[key as keyof UpdateUserDto]
     }
 
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id: user.id }).build(),
-      updateUserDto
-    )
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      findOptions: FindOptionsBuilder.create().where({ id: user.id }).build(),
+      data: updateUserDto
+    })
 
     if (!updatedUser) throw new AppError('لم يتم العثور على المستخدم', 404)
 
@@ -158,10 +158,10 @@ export class UserService {
   }
 
   async deleteUser(user: UserResponseDto): Promise<void> {
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id: user.id }).build(),
-      { status: UserStatus.inactive }
-    )
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      findOptions: FindOptionsBuilder.create().where({ id: user.id }).build(),
+      data: { status: UserStatus.inactive }
+    })
 
     if (!updatedUser) throw new AppError('فشل حذف المستخدم', 404)
 
