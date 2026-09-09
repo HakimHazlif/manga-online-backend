@@ -1,7 +1,18 @@
+import {
+  MangaCountAggregateInputType,
+  MangaScalarFieldEnum,
+  MangaScalarWhereWithAggregatesInput
+} from '../../../prisma/generated/prisma/internal/prismaNamespace'
 import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
+type Primitive = string | number | bigint | Date | null | undefined | boolean
+
 interface LiteralObject {
-  [key: string]: any
+  [key: string]:
+    | Primitive
+    | Array<Primitive>
+    | Array<LiteralObject>
+    | LiteralObject
 }
 
 interface OrderConfig {
@@ -22,7 +33,7 @@ export interface PrismaCreateArgs {
   select?: SelectConfig | null
   include?: SelectConfig | null
   omit?: SelectConfig | null
-  data: LiteralObject | null
+  data: LiteralObject | LiteralObject[] | null
 }
 
 export interface PrismaUpdateArgs {
@@ -41,6 +52,24 @@ export interface PrismaDeleteArgs {
 }
 
 export interface PrismaCountArgs {
-  where: LiteralObject
+  where?: LiteralObject
   select?: SelectConfig | null
+}
+
+export interface PrismaGroupByArgs {
+  where?: LiteralObject
+  orderBy?: OrderConfig | OrderConfig[]
+  by: string | string[]
+  having?: LiteralObject
+  take?: number
+  skip?: number
+  _count?: (LiteralObject & { _all?: true }) | true
+  _avg?: LiteralObject | true
+  _sum?: LiteralObject | true
+  _min?: LiteralObject | true
+  _max?: LiteralObject | true
+}
+
+export interface AggregateResult {
+  [key: string]: Primitive
 }
