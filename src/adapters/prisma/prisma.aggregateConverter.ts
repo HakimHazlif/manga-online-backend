@@ -1,6 +1,6 @@
+import { aggregateOperators } from '../../core/aggergates'
 import {
   AggregateConfig,
-  aggregateOperators,
   AggregateOptions
 } from '../../core/ports/AggregateOptions'
 import { PrismaGroupByArgs } from './prisma.args'

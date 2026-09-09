@@ -23,10 +23,8 @@ import {
   PrismaUpdateArgs
 } from './prisma.args'
 import { PrismaAggregateConverter } from './prisma.aggregateConverter'
-import {
-  aggregateOperators,
-  AggregateOptions
-} from '../../core/ports/AggregateOptions'
+import { AggregateOptions } from '../../core/ports/AggregateOptions'
+import { aggregateOperators } from '../../core/aggergates'
 
 /**
  * PrismaRepositoryAdapter
