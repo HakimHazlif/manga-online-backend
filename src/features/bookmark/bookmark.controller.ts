@@ -69,4 +69,26 @@ export class BookmarkController extends UserInteractionController<
 
     new OkResponse(res, updatedBookmark).send()
   })
+
+  // GET /api/v1/manga/[id]/bookmarks/count
+  // GET /api/v1/chapters/[id]/bookmarks/count
+  getBookmarkedCount = catchAsync(async (req, res, next) => {
+    const currentPath = req.baseUrl.split('/')
+    const currentCategory = currentPath[3]
+    const correctCategories = ['manga', 'chapters']
+
+    if (!correctCategories.includes(currentCategory))
+      return next(new AppError('لا يمكن إيجاد طلبك سوى للفصول أو المانجا', 400))
+
+    let count
+    if (currentCategory === 'manga') {
+      count = await this.service.getBookmarkedMangaCount(Number(req.params.id))
+    } else {
+      count = await this.service.getBookmarkedChaptersCount(
+        Number(req.params.id)
+      )
+    }
+
+    new OkResponse(res, { count }).send()
+  })
 }

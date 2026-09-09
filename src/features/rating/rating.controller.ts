@@ -8,6 +8,7 @@ import { BaseController } from '../../core/controllers/base.controller'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
+import AppError from '../../utils/error/AppError'
 
 export class RatingController extends BaseController<IRating, RatingService> {
   constructor(ratingService: RatingService) {
@@ -134,5 +135,19 @@ export class RatingController extends BaseController<IRating, RatingService> {
     )
 
     new OkResponse(res, ratingAvrage).send()
+  })
+
+  // GET /api/v1/manga/[id]/rating/count
+  getBookmarkedCount = catchAsync(async (req, res, next) => {
+    const currentPath = req.baseUrl.split('/')
+    const currentCategory = currentPath[3]
+    const correctCategories = ['manga']
+
+    if (!correctCategories.includes(currentCategory))
+      return next(new AppError('لا يمكن إيجاد طلبك سوي للمانجا', 400))
+
+    const count = await this.service.getRatedMangaCount(Number(req.params.id))
+
+    new OkResponse(res, { count }).send()
   })
 }
