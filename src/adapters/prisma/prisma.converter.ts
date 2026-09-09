@@ -30,7 +30,7 @@ export interface RelationTransform {
 type RelationEntryConfig = Exclude<RelationConfig[string], boolean>
 
 export class PrismaConverter {
-  private translator = new PrismaTranslator()
+  protected translator = new PrismaTranslator()
 
   convert(
     options: FindOptions,
