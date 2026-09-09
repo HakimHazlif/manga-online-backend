@@ -26,4 +26,14 @@ export class RatingService extends BaseService<IRating> {
       ratingAvrage: ratings.ratingAvrage || 0
     }
   }
+
+  async getRatedMangaCount(id: number): Promise<number> {
+    const result = (await this.repository.aggregate({
+      groupBy: ['id'],
+      where: { mangaId: id },
+      count: { id: true }
+    })) as { id: string; count_id: number }[]
+
+    return result[0]['count_id'] ?? 0
+  }
 }
