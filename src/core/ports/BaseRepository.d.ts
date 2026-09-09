@@ -1,5 +1,9 @@
-import { LiteralObject } from '../../adapters/prisma/prisma.args'
+import {
+  AggregateResult,
+  LiteralObject
+} from '../../adapters/prisma/prisma.args'
 import { PrismaGenericModel } from '../../adapters/prisma/prisma.models'
+import { AggregateOptions } from './AggregateOptions'
 import {
   CreateOptions,
   FindAndUpdateOptions,
@@ -31,6 +35,8 @@ export interface IBaseRepository<TEntity> {
 
   // create(entityLike: Partial<TEntity>): Promise<TEntity>
   // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
+
+  aggregate(options: AggregateOptions): Promise<AggregateResult[]>
 
   create(options: CreateOptions): Promise<TEntity[]> | Promise<TEntity>
 
