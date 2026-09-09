@@ -13,13 +13,20 @@ import {
 } from '../../core/ports/BaseRepository'
 import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
 import {
+  AggregateResult,
   LiteralObject,
   PrismaCountArgs,
   PrismaCreateArgs,
   PrismaDeleteArgs,
   PrismaFindArgs,
+  PrismaGroupByArgs,
   PrismaUpdateArgs
 } from './prisma.args'
+import { PrismaAggregateConverter } from './prisma.aggregateConverter'
+import {
+  aggregateOperators,
+  AggregateOptions
+} from '../../core/ports/AggregateOptions'
 
 /**
  * PrismaRepositoryAdapter
@@ -57,7 +64,7 @@ import {
 export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   implements IBaseRepository<TEntity>
 {
-  private readonly converter = new PrismaConverter()
+  private readonly converter = new PrismaAggregateConverter()
   private readonly manager: PrismaManager
   private readonly delegate: PrismaModelDelegate<TEntity>
   private readonly selectorConfig?: ModelSelectorConfig
@@ -77,8 +84,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     this.selectorConfig = selectors?.get(model)
     // console.log('selectorConfig',)
 
-    const manager = prismaManager ?? PrismaManager.getInstance()
-    const client = manager.getClient() as unknown as Record<
+    const client = this.manager.getClient() as unknown as Record<
       string,
       PrismaModelDelegate<TEntity>
     >
@@ -113,10 +119,9 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    */
   async findAndCount(options: FindOptions = {}): Promise<[TEntity[], number]> {
     const args = this.converter.convert(options, this.selectorConfig)
-    if (!args.where) return [[], 0] // what user expect when they pass empty where? nothing!
     const [results, total] = await Promise.all([
       this.delegate.findMany(args),
-      this.delegate.count({ where: args.where })
+      this.delegate.count({ where: args.where || undefined })
     ])
     const transforms = this.converter.resolveTransforms(
       options.relations,
@@ -159,6 +164,40 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     return this.delegate.count({ where: args.where })
   }
 
+  /**
+   * Same-model grouped aggregation (`IBaseRepository.aggregate` /
+   * `Aggregate.ts` port). See `PrismaAggregateConverter.convertAggregate`
+   * for the args-building side; this method only runs the query and
+   * reshapes Prisma's `_avg`/`_count`/etc row shape into the flat,
+   * `as`-keyed `AggregateResult` the port promises.
+   */
+  async aggregate(options: AggregateOptions): Promise<AggregateResult[]> {
+    const args = this.converter.convertAggregate(options)
+    const rows = await this.delegate.groupBy(args)
+
+    return rows.map((row: any) => {
+      const result: AggregateResult = {}
+
+      for (const field of options.groupBy) {
+        result[field] = row[field]
+      }
+
+      for (const op of aggregateOperators) {
+        if (options[op])
+          Object.entries(options[op]).forEach(([key, value]) => {
+            const extracted = row[`_${op}`]?.[key] ?? null
+            if (typeof value === 'object') {
+              result[value.AS] = extracted
+            } else {
+              result[`${op}_${key}`] = extracted
+            }
+          })
+      }
+
+      return result
+    })
+  }
+
   // ============== Write Operations ==============
 
   create(
@@ -173,7 +212,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
 
   async createOne(options: { data: Partial<TEntity> }): Promise<TEntity> {
     const args: PrismaCreateArgs = {
-      data: options.data as LiteralObject
+      data: options.data
     }
     return this.delegate.create(args)
   }
@@ -181,10 +220,10 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   async createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]> {
     // See assumption 3.
     const args: PrismaCreateArgs = {
-      data: options.data as LiteralObject[]
+      data: options.data
     }
 
-    return this.delegate.createMany(args)
+    return this.delegate.createManyAndReturn(args)
 
     // Fallback for generated clients without `createManyAndReturn`.
     // NOTE: this architecture doesn't support transactions yet, so this
@@ -292,9 +331,10 @@ interface PrismaModelDelegate<TEntity> {
     args?: Omit<PrismaFindArgs, 'take' | 'skip' | 'orderBy'>
   ): Promise<TEntity | null>
   count(args: PrismaCountArgs): Promise<number>
+  groupBy(args: PrismaGroupByArgs): Promise<LiteralObject[]>
   create(args: PrismaCreateArgs): Promise<TEntity>
   createOne(args: PrismaCreateArgs): Promise<TEntity[]>
-  createMany(args: PrismaCreateArgs): Promise<TEntity[]>
+  createManyAndReturn(args: PrismaCreateArgs): Promise<TEntity[]>
   update(args: PrismaUpdateArgs): Promise<TEntity>
   updateMany(
     args: Omit<PrismaUpdateArgs, 'select' | 'omit' | 'include'>
