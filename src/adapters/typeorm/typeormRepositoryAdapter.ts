@@ -17,6 +17,8 @@ import {
 } from '../../core/ports/RepositoryOptions'
 import { FindOptionsTranslator } from './findOptionsTranslator'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
+import { AggregateResult } from '../prisma/prisma.args'
+import { AggregateOptions } from '../../core/ports/AggregateOptions'
 
 export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   implements IBaseRepository<TEntity>
@@ -215,5 +217,9 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
 
   getTypeOrmRepository(): Repository<TEntity> {
     return this.typeormRepo
+  }
+
+  aggregate(options: AggregateOptions): Promise<AggregateResult[]> {
+    return Promise.resolve([] as AggregateResult[])
   }
 }
