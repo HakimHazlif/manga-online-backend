@@ -1,18 +1,26 @@
 import { OrderConfig, SelectConfig, WhereCondition } from './RepositoryOptions'
 
 export interface AggregateConfig {
-  [field: string]: boolean
+  [field: string]: boolean | { AS: string }
 }
 
 export interface AggregateOptions {
-  by: string[]
-  where?: WhereCondition | WherCondition[]
+  groupBy: string[]
+  where?: WhereCondition | WhereCondition[]
   orderBy?: OrderConfig
   skip?: number
   take?: number
   count?: AggregateConfig
-  average?: AggregateConfig
+  avg?: AggregateConfig
   sum?: AggregateConfig
   min?: AggregateConfig
   max?: AggregateConfig
 }
+
+export const aggregateOperators: ('count' | 'avg' | 'sum' | 'max' | 'min')[] = [
+  'count',
+  'avg',
+  'sum',
+  'max',
+  'min'
+]
