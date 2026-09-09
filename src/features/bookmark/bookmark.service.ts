@@ -1,4 +1,3 @@
-import { AggregateResult } from '../../adapters/prisma/prisma.args'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { UserInteractionService } from '../../core/services/userInteraction.service'
