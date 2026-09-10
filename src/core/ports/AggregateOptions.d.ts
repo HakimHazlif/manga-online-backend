@@ -5,7 +5,7 @@ export interface AggregateConfig {
 }
 
 export interface AggregateOptions {
-  groupBy: string[]
+  groupBy?: string[]
   where?: WhereCondition | WhereCondition[]
   orderBy?: OrderConfig
   skip?: number
