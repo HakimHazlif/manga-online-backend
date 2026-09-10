@@ -108,12 +108,12 @@ io.on('connection', (socket: Socket) => {
   const rooms = Object.values(CommentableTypes)
 
   for (let room of rooms) {
-    socket.on(`join_${room}_room`, (itemId: number) => {
+    socket.on(`join_${room}_room`, (itemId: string) => {
       socket.join(`${room}_${itemId}`)
       console.log(`User ${socket.id} joined ${room} ${itemId}`)
     })
 
-    socket.on(`leave_${room}_room`, (itemId: number) => {
+    socket.on(`leave_${room}_room`, (itemId: string) => {
       socket.leave(`${room}_${itemId}`)
       console.log(`User ${socket.id} left ${room} ${itemId}`)
     })
