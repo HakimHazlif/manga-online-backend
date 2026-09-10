@@ -15,16 +15,3 @@ export interface IRole {
 
   users: IUser[]
 }
-export interface TRole {
-  id: string
-
-  name: string
-
-  slug: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  permissionRoles: TPermissionRole[]
-}

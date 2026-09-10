@@ -17,22 +17,3 @@ export interface IPost {
 
   user: IUser
 }
-export interface TPost {
-  id: string
-
-  userId: string
-
-  title: string
-
-  status: number
-
-  content: string
-
-  mangaId: string | null
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  user: TUser
-}

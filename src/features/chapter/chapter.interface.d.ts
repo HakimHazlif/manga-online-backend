@@ -35,34 +35,3 @@ export interface IChapter {
 
   favorites: IFavorite[]
 }
-export interface TChapter {
-  id: string
-
-  slug: string | null
-
-  name: string | null
-
-  number: string
-
-  volume: number | null
-
-  views: number | null
-
-  mangaId: string
-
-  userId: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  manga: TManga
-
-  user: TUser
-
-  pages: TPage[]
-
-  bookmarks: TBookmark[]
-
-  favorites: TFavorite[]
-}
