@@ -8,11 +8,17 @@ import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { IRating } from '../rating/rating.interface'
+import { IBookmark } from '../bookmark/bookmark.interface'
+import { IFavorite } from '../favorite/favorite.interface'
 
 export class MangaService extends BaseService<IManga, FindMangaParams> {
   constructor(
     protected readonly mangaRepository: IBaseRepository<IManga>,
-    private readonly ormModule: OrmModule
+    private readonly ormModule: OrmModule,
+    private readonly ratingRepository: IBaseRepository<IRating>,
+    private readonly bookmarkRepository: IBaseRepository<IBookmark>,
+    private readonly favoriteRepository: IBaseRepository<IFavorite>
   ) {
     super(mangaRepository, 'manga')
   }
@@ -47,31 +53,72 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
       }
     >
   > {
-    const subQuery = await this.ormModule.sqlQuery(
-      `
-      SELECT 
-        manga.id                    AS id,
-        AVG(r.score)                AS rating_score,
-        COUNT(DISTINCT r.id)        AS ratings_count,
-        COUNT(DISTINCT b.id)        AS bookmarks_count,
-        COUNT(DISTINCT f.id)        AS favorites_count
-      FROM manga manga
-      LEFT JOIN ratings r   ON manga.id = r.manga_id
-      LEFT JOIN bookmarks b ON manga.id = b.manga_id
-      LEFT JOIN favorites f ON manga.id = f.manga_id
-      WHERE manga.id IN (?)
-      GROUP BY manga.id
-      `,
-      [mangaIds]
-    )
+    // const subQuery = await this.ormModule.sqlQuery(
+    //   `
+    //   SELECT
+    //     manga.id                    AS id,
+    //     AVG(r.score)                AS rating_score,
+    //     COUNT(DISTINCT r.id)        AS ratings_count,
+    //     COUNT(DISTINCT b.id)        AS bookmarks_count,
+    //     COUNT(DISTINCT f.id)        AS favorites_count
+    //   FROM manga manga
+    //   LEFT JOIN ratings r   ON manga.id = r.manga_id
+    //   LEFT JOIN bookmarks b ON manga.id = b.manga_id
+    //   LEFT JOIN favorites f ON manga.id = f.manga_id
+    //   WHERE manga.id IN (?)
+    //   GROUP BY manga.id
+    //   `,
+    //   [mangaIds]
+    // )
 
-    // const ratings = await this.repository.groupBy({
-    //   where: { mangaId: Op.in(mangaIds) },
-    //   count: { id: true },
-    //   average: { score: true }
-    // })
+    const where = { mangaId: Op.in(mangaIds) }
+    const groupBy = ['mangaId']
 
-    return subQuery
+    const [ratingsArr, bookmarksArr, favoritesArr] = (await Promise.all([
+      this.ratingRepository.aggregate({
+        groupBy,
+        where,
+        count: { id: { AS: 'ratings_count' } },
+        avg: { score: { AS: 'rating_score' } }
+      }),
+      this.bookmarkRepository.aggregate({
+        groupBy,
+        where,
+        count: { id: { AS: 'bookmarks_count' } }
+      }),
+      this.favoriteRepository.aggregate({
+        groupBy,
+        where,
+        count: { id: { AS: 'favorites_count' } }
+      })
+    ])) as [
+      Array<{ rating_score: number; ratings_count: number; mangaId: number }>,
+      Array<{ bookmarks_count: number; mangaId: number }>,
+      Array<{ favorites_count: number; mangaId: number }>
+    ]
+
+    const map = new Map<number, Record<string, number>>()
+
+    for (const arr of [ratingsArr, bookmarksArr, favoritesArr]) {
+      for (const { mangaId, ...rest } of arr) {
+        map.set(mangaId, { ...map.get(mangaId), ...rest })
+      }
+    }
+
+    return Array.from(map, ([id, stats]) => ({
+      id,
+      rating_score: String(stats.rating_score ?? 0),
+      ratings_count: String(stats.ratings_count ?? 0),
+      bookmarks_count: String(stats.bookmarks_count ?? 0),
+      favorites_count: String(stats.favorites_count ?? 0)
+    })) as Array<
+      IManga & {
+        rating_score: string
+        ratings_count: string
+        bookmarks_count: string
+        favorites_count: string
+      }
+    >
   }
 
   private async getFilteredSortedAndPaginatedManga(
