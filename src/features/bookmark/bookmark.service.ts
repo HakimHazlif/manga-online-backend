@@ -13,21 +13,25 @@ export class BookmarkService extends UserInteractionService<IBookmark> {
 
   async getBookmarkedMangaCount(id: string): Promise<number> {
     const result = await this.repository.aggregate({
-      groupBy: ['id'],
       where: { mangaId: id },
       count: { id: true }
     })
 
-    return 0
+    if (!result) return 0
+    if (!result?.count_id || typeof result.count_id !== 'number') return 0
+
+    return result.count_id
   }
 
   async getBookmarkedChaptersCount(id: string): Promise<number> {
-    const result = (await this.repository.aggregate({
-      groupBy: ['id'],
+    const result = await this.repository.aggregate({
       where: { chapterId: id },
       count: { id: true }
-    })) as { id: string; count_id: number }[]
+    })
 
-    return result[0]['count_id'] ?? 0
+    if (!result) return 0
+    if (!result?.count_id || typeof result.count_id !== 'number') return 0
+
+    return result.count_id
   }
 }
