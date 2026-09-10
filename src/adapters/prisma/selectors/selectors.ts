@@ -1,12 +1,3 @@
-import { TAuthor } from '../../../features/author/author.interface'
-import { TAuthorManaga } from '../../../features/category/authorManga.interface'
-import { TCategory } from '../../../features/category/category.interface'
-import { TCategoryManga } from '../../../features/category/categoryManga.interface'
-import { TManga } from '../../../features/manga/manga.interface'
-import { TPermission } from '../../../features/permission/permission.interface'
-import { TPermissionRole } from '../../../features/permission/permissionRole/permissionRole.interface'
-import { TRole } from '../../../features/permission/role/role.interface'
-import { TUser } from '../../../features/user/user.interface'
 import { ModelSelectorConfig, PrismaSelectorsMap } from '../prisma.selectors'
 import { authorSelector } from './author.selector'
 import { bookmarkSelector } from './bookmark.selector'
@@ -24,6 +15,16 @@ import { reactionSelector } from './reaction.selector'
 import { roleSelector } from './role.selector'
 import { statusSelector } from './status.selector'
 import { userSelector } from './user.selector'
+
+import { IRole } from '../../../features/permission/role/role.interface'
+import { IUser } from '../../../features/user/user.interface'
+import { IPermissionRole } from '../../../features/permission/permissionRole/permissionRole.interface'
+import { IManga } from '../../../features/manga/manga.interface'
+import { ICategoryManga } from '../../../features/category/categoryManga.interface'
+import { IAuthorManaga } from '../../../features/category/authorManga.interface'
+import { ICategory } from '../../../features/category/category.interface'
+import { IAuthor } from '../../../features/author/author.interface'
+import { IPermission } from '../../../features/permission/permission.interface'
 
 const common = {
   id: true,
@@ -55,13 +56,13 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
               }
             }
           },
-          refine: (data: TUser & TRole) => {
+          refine: (data: IUser & IRole) => {
             const { permissionRoles, ...role } = data.role
             return {
               ...data,
               role,
               permissions: permissionRoles.map(
-                (el: TPermissionRole) => el.permission
+                (el: IPermissionRole) => el.permission
               )
             }
           }
@@ -87,9 +88,9 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       relations: {
         categories: {
           select: { category: { select: categorySelector } },
-          refine: (data: TManga) => ({
+          refine: (data: IManga) => ({
             ...data,
-            categories: data.categories.map((el: TCategoryManga) => el.category)
+            categories: data.categories.map((el: ICategoryManga) => el.category)
           })
         },
         authors: {
@@ -97,9 +98,9 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
             type: true,
             author: { select: authorSelector }
           },
-          refine: (data: TManga) => ({
+          refine: (data: IManga) => ({
             ...data,
-            authors: data.authors.map((el: TAuthorManaga) => ({
+            authors: data.authors.map((el: IAuthorManaga) => ({
               ...el,
               ...el.author
             }))
@@ -142,9 +143,9 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       relations: {
         manga: {
           select: { manga: { select: mangaSelector } },
-          refine: (data: TCategory) => ({
+          refine: (data: ICategory) => ({
             ...data,
-            manga: data.manga.map((el: TCategoryManga) => el.manga)
+            manga: data.manga.map((el: ICategoryManga) => el.manga)
           })
         }
       }
@@ -180,9 +181,9 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       relations: {
         manga: {
           select: { manga: { select: mangaSelector } },
-          refine: (data: TAuthor) => ({
+          refine: (data: IAuthor) => ({
             ...data,
-            manga: data.manga.map((el: TAuthorManaga) => el.manga)
+            manga: data.manga.map((el: IAuthorManaga) => el.manga)
           })
         }
       }
@@ -271,9 +272,9 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
           select: {
             role: { select: roleSelector }
           },
-          refine: (data: TPermission) => ({
+          refine: (data: IPermission) => ({
             ...data,
-            roles: data.permissionRoles.map((el: TPermissionRole) => el.role)
+            roles: data.permissionRoles.map((el: IPermissionRole) => el.role)
           })
         }
       }
@@ -286,10 +287,10 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       relations: {
         permissionRoles: {
           select: { permission: { select: roleSelector } },
-          refine: (data: TRole) => ({
+          refine: (data: IRole) => ({
             ...data,
             permissions: data.permissionRoles.map(
-              (el: TPermissionRole) => el.permission
+              (el: IPermissionRole) => el.permission
             )
           })
         }
