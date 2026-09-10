@@ -35,8 +35,15 @@ export interface IBaseRepository<TEntity> {
 
   // create(entityLike: Partial<TEntity>): Promise<TEntity>
   // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
-
-  aggregate(options: AggregateOptions): Promise<AggregateResult[]>
+  aggregate(
+    options: AggregateOptions & { groupBy: string | string[] }
+  ): Promise<AggregateResult[]>
+  aggregate(
+    options: AggregateOptions & { groupBy?: undefined }
+  ): Promise<AggregateResult>
+  aggregate(
+    options: AggregateOptions
+  ): Promise<AggregateResult | AggregateResult[]>
 
   create(options: CreateOptions): Promise<TEntity[]> | Promise<TEntity>
 

@@ -15,6 +15,7 @@ import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
 import {
   AggregateResult,
   LiteralObject,
+  Primitive,
   PrismaCountArgs,
   PrismaCreateArgs,
   PrismaDeleteArgs,
@@ -169,31 +170,30 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * reshapes Prisma's `_avg`/`_count`/etc row shape into the flat,
    * `as`-keyed `AggregateResult` the port promises.
    */
-  async aggregate(options: AggregateOptions): Promise<AggregateResult[]> {
+  async aggregate(
+    options: AggregateOptions & { groupBy: string | string[] }
+  ): Promise<AggregateResult[]>
+  async aggregate(
+    options: AggregateOptions & { groupBy?: undefined }
+  ): Promise<AggregateResult>
+  async aggregate(
+    options: AggregateOptions
+  ): Promise<AggregateResult | AggregateResult[]>
+  async aggregate(
+    options: AggregateOptions
+  ): Promise<AggregateResult | AggregateResult[]> {
     const args = this.converter.convertAggregate(options)
-    const rows = await this.delegate.groupBy(args)
 
-    return rows.map((row: any) => {
-      const result: AggregateResult = {}
+    if (options.groupBy) {
+      const rows = await this.delegate.groupBy({ ...args, by: args.by! })
 
-      for (const field of options.groupBy) {
-        result[field] = row[field]
-      }
-
-      for (const op of aggregateOperators) {
-        if (options[op])
-          Object.entries(options[op]).forEach(([key, value]) => {
-            const extracted = row[`_${op}`]?.[key] ?? null
-            if (typeof value === 'object') {
-              result[value.AS] = extracted
-            } else {
-              result[`${op}_${key}`] = extracted
-            }
-          })
-      }
-
-      return result
-    })
+      return rows.map((row) =>
+        this.converter.buildAggregateResult(row, options)
+      )
+    } else {
+      const row = await this.delegate.aggregate(args)
+      return this.converter.buildAggregateResult(row, options)
+    }
   }
 
   // ============== Write Operations ==============
@@ -329,6 +329,7 @@ interface PrismaModelDelegate<TEntity> {
     args?: Omit<PrismaFindArgs, 'take' | 'skip' | 'orderBy'>
   ): Promise<TEntity | null>
   count(args: PrismaCountArgs): Promise<number>
+  aggregate(args: Omit<PrismaGroupByArgs, 'by'>): Promise<LiteralObject>
   groupBy(args: PrismaGroupByArgs): Promise<LiteralObject[]>
   create(args: PrismaCreateArgs): Promise<TEntity>
   createOne(args: PrismaCreateArgs): Promise<TEntity[]>
