@@ -43,7 +43,7 @@ export abstract class BaseController<
 
     const relations = req.relations || []
 
-    const result = await this.service.findOneById(Number(id), ...relations)
+    const result = await this.service.findOneById(id, ...relations)
 
     if (!result)
       return next(
@@ -79,7 +79,7 @@ export abstract class BaseController<
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const updatedItem = req.body
-    const item = await this.service.update(Number(id), updatedItem)
+    const item = await this.service.update(id, updatedItem)
 
     new OkResponse(res, item).send()
   })
@@ -87,7 +87,7 @@ export abstract class BaseController<
   delete = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    await this.service.deleteById(Number(id))
+    await this.service.deleteById(id)
 
     res.sendStatus(204)
   })
