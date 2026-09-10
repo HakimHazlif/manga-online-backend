@@ -168,10 +168,10 @@ export class CommentService extends BaseService<IComment> {
     commentId: number,
     userId: number
   ): Promise<Comment> {
-    const updatedComment = await this.repository.findOneAndUpdate(
-      { where: { id: commentId, userId } },
-      { status: CommentStatus.deleted }
-    )
+    const updatedComment = await this.repository.findOneAndUpdate({
+      findOptions: { where: { id: commentId, userId } },
+      data: { status: CommentStatus.deleted }
+    })
 
     if (!updatedComment)
       throw new AppError('لم يتم العثور على التعليق المتوخى حذفه', 404)
@@ -184,10 +184,13 @@ export class CommentService extends BaseService<IComment> {
     // 2.  Adding an `if` statement to verify how many rows were affected is not appropriate to complete this logic, because there are cases where a comment/reply has zero replies.
     // 3. In the frontend UI, if a comment/reply is deleted, it won't be displayed, and consequently, its replies won't be displayed either, even if they are NOT deleted in database.
     // I realize that ignoring whether replies have been deleted or not is a bad practice. But that is the cost of trade-off. making the application adaptable prevents us from using transactions, at least for now.
-    await this.repository.update(
-      { commentableId: commentId, commentableType: CommentableTypes.replies },
-      { status: CommentStatus.deleted }
-    )
+    await this.repository.update({
+      where: {
+        commentableId: commentId,
+        commentableType: CommentableTypes.replies
+      },
+      data: { status: CommentStatus.deleted }
+    })
 
     const comment = await this.repository.findOneBy({ id: commentId })
 
@@ -202,10 +205,10 @@ export class CommentService extends BaseService<IComment> {
     commentId: number,
     newStatus: CommentStatus
   ): Promise<IComment> {
-    const comment = await this.repository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id: commentId }).build(),
-      { status: newStatus }
-    )
+    const comment = await this.repository.findOneAndUpdate({
+      findOptions: FindOptionsBuilder.create().where({ id: commentId }).build(),
+      data: { status: newStatus }
+    })
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 
     if (comment && !this.isValidStatusTransition(comment.status))
