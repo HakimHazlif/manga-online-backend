@@ -101,7 +101,6 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
 
   async find(options: FindOptions = {}): Promise<TEntity[]> {
     const args = this.converter.convert(options, this.selectorConfig)
-    console.log('find many arguments', args)
     const results = await this.delegate.findMany(args)
     const transforms = this.converter.resolveTransforms(
       options.relations,
@@ -183,6 +182,8 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     options: AggregateOptions
   ): Promise<AggregateResult | AggregateResult[]> {
     const args = this.converter.convertAggregate(options)
+
+    console.log('aggregate args', args)
 
     if (options.groupBy) {
       const rows = await this.delegate.groupBy({ ...args, by: args.by! })
