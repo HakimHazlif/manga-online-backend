@@ -5,7 +5,7 @@ import { IUser } from '../user/user.interface'
 import { IPage } from './page/page.interface'
 
 export interface IChapter {
-  id: number
+  id: string
 
   slug: string | null
 
@@ -17,9 +17,9 @@ export interface IChapter {
 
   views: number | null
 
-  mangaId: number
+  mangaId: string
 
-  userId: number
+  userId: string
 
   createdAt: Date
 

@@ -1,9 +1,9 @@
-import { TRole } from '../permission/role/role.interface'
+import { IRole, TRole } from '../permission/role/role.interface'
 import { Theme } from './enums/Theme.enum'
 import { UserStatus } from './enums/UserStatus.enum'
 
 export interface IUser {
-  id: number
+  id: string
 
   providerId: string | null
 
@@ -23,7 +23,7 @@ export interface IUser {
 
   notify: boolean
 
-  roleId: number
+  roleId: string
 
   status: UserStatus
 
@@ -42,6 +42,8 @@ export interface IUser {
   passwordResetExpires: Date | null
 
   passwordChangedAt: Date | null
+
+  role: IRole
 
   chapters: IChapter[]
 

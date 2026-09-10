@@ -5,13 +5,13 @@ export enum NotificationTypes {
 }
 
 export interface Notifaction {
-  id: number
+  id: string
 
   title: string
 
   message: string
 
-  userId: number
+  userId: string
 
   type: NotificationTypes
 

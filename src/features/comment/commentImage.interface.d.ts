@@ -1,7 +1,7 @@
 export interface ICommentImage {
-  id: number
+  id: string
 
-  commentId: number
+  commentId: string
 
   imageUrl: string
 

@@ -1,5 +1,5 @@
 export interface IPermission {
-  id: number
+  id: string
 
   name: string
 

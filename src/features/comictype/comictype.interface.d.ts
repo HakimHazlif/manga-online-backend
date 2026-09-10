@@ -1,5 +1,5 @@
 export interface IComictype {
-  id: number
+  id: string
 
   label: string
 

@@ -1,9 +1,9 @@
 export interface IPermissionRole {
-  id: number
+  id: string
 
-  permissionId: number
+  permissionId: string
 
-  roleId: number
+  roleId: string
 
   permission: IPermissions
 

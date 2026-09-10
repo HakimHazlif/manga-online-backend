@@ -1,15 +1,15 @@
 export interface IComment {
-  id: number
+  id: string
 
   content: string
 
   commentableType: CommentableTypes
 
-  commentableId: number
+  commentableId: string
 
   status: CommentStatus
 
-  userId: number
+  userId: string
 
   createdAt: Date
 

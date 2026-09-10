@@ -1,5 +1,7 @@
+import { IUser } from '../../user/user.interface'
+
 export interface IRole {
-  id: number
+  id: string
 
   name: string
 
@@ -10,6 +12,8 @@ export interface IRole {
   updatedAt: Date
 
   permissionRoles: IPermissionRole[]
+
+  users: IUser[]
 }
 export interface TRole {
   id: string

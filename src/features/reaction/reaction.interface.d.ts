@@ -1,9 +1,9 @@
 export interface IReaction {
-  id: number
+  id: string
 
-  userId: number
+  userId: string
 
-  commentId: number
+  commentId: string
 
   reactionType: ReactionTypes
 

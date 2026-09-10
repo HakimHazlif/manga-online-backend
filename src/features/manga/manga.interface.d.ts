@@ -1,11 +1,11 @@
 export interface IManga {
-  id: number
+  id: string
 
   name: string
 
   slug: string
 
-  statusId: number
+  statusId: string
 
   author: string | null
 
@@ -27,9 +27,9 @@ export interface IManga {
 
   artist: string | null
 
-  typeId: number | null
+  typeId: string | null
 
-  userId: number
+  userId: string
 
   createdAt: Date
 

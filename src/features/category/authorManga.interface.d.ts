@@ -3,8 +3,8 @@ import { TAuthor } from '../author/author.interface'
 import { TManga } from '../manga/manga.interface'
 
 export interface TAuthorManaga {
-  mangaId: String
-  authorId: String
+  mangaId: string
+  authorId: string
   type: AuthorMangaType
 
   manga: TManga

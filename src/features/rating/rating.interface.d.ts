@@ -1,11 +1,11 @@
 export interface IRating {
-  id: number
+  id: string
 
   score: number
 
-  userId: number
+  userId: string
 
-  mangaId: number
+  mangaId: string
 
   ipAddress: string | null
 

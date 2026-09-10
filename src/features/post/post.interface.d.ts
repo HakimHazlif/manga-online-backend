@@ -1,7 +1,7 @@
 export interface IPost {
-  id: number
+  id: string
 
-  userId: number
+  userId: string
 
   title: string
 
@@ -9,7 +9,7 @@ export interface IPost {
 
   content: string
 
-  mangaId: number | null
+  mangaId: string | null
 
   createdAt: Date
 

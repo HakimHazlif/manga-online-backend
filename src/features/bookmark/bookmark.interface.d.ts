@@ -1,11 +1,11 @@
 export interface IBookmark {
-  id: number
+  id: string
 
-  userId: number
+  userId: string
 
-  mangaId: number | null
+  mangaId: string | null
 
-  chapterId: number | null
+  chapterId: string | null
 
   status: BookmarkStatus
 
