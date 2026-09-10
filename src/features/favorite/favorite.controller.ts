@@ -22,13 +22,17 @@ export class FavoriteController extends UserInteractionController<
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
     const currentPath = req.baseUrl.split('/')[3]
     let bookmarkWere: {
       userId: string
       chapterId?: string | null
       mangaId?: string | null
     } = {
-      userId: req.user!.id
+      userId: req.user.id
     }
 
     if (currentPath === 'manga') bookmarkWere.chapterId = null

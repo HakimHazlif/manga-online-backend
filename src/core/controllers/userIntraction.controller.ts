@@ -22,10 +22,14 @@ export abstract class UserInteractionController<
     const currentPath = req.baseUrl.split('/')
     const currentCategory = currentPath[3]
 
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
     const newCollection: Partial<TEntity> = {
-      userId: req.user!.id as number,
-      mangaId: currentCategory === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentCategory === 'chapters' ? Number(req.params.id) : null
+      userId: req.user.id,
+      mangaId: currentCategory === 'manga' ? req.params.id : null,
+      chapterId: currentCategory === 'chapters' ? req.params.id : null
     } as Partial<TEntity>
 
     if (currentCategory === 'bookmarks')
@@ -40,10 +44,14 @@ export abstract class UserInteractionController<
   findOwn = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
 
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
     const whereItem = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      userId: req.user?.id,
+      mangaId: currentPath === 'manga' ? req.params.id : null,
+      chapterId: currentPath === 'chapters' ? req.params.id : null
     }
 
     const item = await this.service.findOneBy(whereItem)
@@ -80,10 +88,15 @@ export abstract class UserInteractionController<
 
   removeFromCollection = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
+
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
     const item = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      userId: req.user?.id,
+      mangaId: currentPath === 'manga' ? req.params.id : null,
+      chapterId: currentPath === 'chapters' ? req.params.id : null
     }
 
     await this.service.deleteBy(item)
