@@ -219,7 +219,18 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return this.typeormRepo
   }
 
-  aggregate(options: AggregateOptions): Promise<AggregateResult[]> {
+  aggregate(
+    options: AggregateOptions & { groupBy: string | string[] }
+  ): Promise<AggregateResult[]>
+  aggregate(
+    options: AggregateOptions & { groupBy?: undefined }
+  ): Promise<AggregateResult>
+  aggregate(
+    options: AggregateOptions
+  ): Promise<AggregateResult | AggregateResult[]>
+  aggregate(
+    options: AggregateOptions
+  ): Promise<AggregateResult | AggregateResult[]> {
     return Promise.resolve([] as AggregateResult[])
   }
 }
