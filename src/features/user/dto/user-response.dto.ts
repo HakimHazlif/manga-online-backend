@@ -3,7 +3,7 @@ import { Theme } from '../enums/Theme.enum'
 import { OAuthProviders } from '../oauth/enums/OAuthProviders.enum'
 
 export class UserResponseDto {
-  id: number
+  id: string
   providerId: string | null | undefined
   authProvider: OAuthProviders | null | undefined
   username: string
@@ -12,7 +12,8 @@ export class UserResponseDto {
   avatar: string | null
   theme: Theme
   notify: boolean
-  roleId: number
+  roleId: string
+  role: { name: string }
   createdAt: Date
   updatedAt: Date
   lastLogin: Date
@@ -32,6 +33,7 @@ export class UserResponseDto {
     this.createdAt = user.createdAt
     this.updatedAt = user.updatedAt
     this.lastLogin = user.lastLogin
+    this.role = { name: user.role.name }
     this.password = addPassword ? user.password : undefined
   }
 }
