@@ -13,7 +13,7 @@ export interface IReadService<
     sorting?: SortingParams
   ): Promise<[TEntity[], number]>
 
-  findOneById(id: number, joinedTable?: string): Promise<TEntity>
+  findOneById(id: string, joinedTable?: string): Promise<TEntity>
 
   findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity>
 
@@ -33,7 +33,7 @@ export interface IWriteService<TEntity> {
 
   createMany(createItemDto: Partial<TEntity>[]): Promise<TEntity[]>
 
-  update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity>
+  update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity>
 
   findOneAndUpdate(
     where: WhereCondition,
@@ -42,7 +42,7 @@ export interface IWriteService<TEntity> {
 }
 
 export interface IDeleteService {
-  deleteById(id: number): Promise<void>
+  deleteById(id: string): Promise<void>
 
   deleteBy(where: WhereCondition): Promise<void>
 }
