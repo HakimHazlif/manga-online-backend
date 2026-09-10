@@ -13,13 +13,19 @@ export class RatingService extends BaseService<IRating> {
   }
 
   async getMangaRatingAvrage(mangaId: number): Promise<RatingsAvg> {
-    const ratings = await this.ormModule.sqlQuery(
-      `
-        SELECT COUNT(r.id) ratingsCount, AVG(r.score) ratingAvrage FROM ratings r
-        WHERE r.manga_id = ?
-      `,
-      [mangaId]
-    )
+    const ratings = (await this.repository.aggregate({
+      where: { mangaId },
+      count: { id: { AS: 'ratingsCount' } },
+      avg: { score: { AS: 'ratingAvrage' } }
+    })) as { ratingsCount: number; ratingAvrage: number }
+
+    // const ratings = await this.ormModule.sqlQuery(
+    //   `
+    //     SELECT COUNT(r.id) ratingsCount, AVG(r.score) ratingAvrage FROM ratings r
+    //     WHERE r.manga_id = ?
+    //   `,
+    //   [mangaId]
+    // )
 
     return {
       ratingsCount: ratings.ratingsCount || 0,
