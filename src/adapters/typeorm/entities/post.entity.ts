@@ -13,15 +13,13 @@ import { IPost } from '../../../features/post/post.interface'
 
 @Entity('posts', { schema: 'manga_online' })
 export class Post implements IPost {
-  @PrimaryGeneratedColumn({
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
-  @Column('int', { name: 'user_id', unsigned: true })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
   @Column('varchar', { name: 'title', length: 255 })
   title: string
@@ -32,8 +30,8 @@ export class Post implements IPost {
   @Column('longtext', { name: 'content' })
   content: string
 
-  @Column('int', { name: 'manga_id', unsigned: true, nullable: true })
-  mangaId: number | null
+  @Column('uuid', { name: 'manga_id', nullable: true })
+  mangaId: string | null
 
   @CreateDateColumn({
     type: 'timestamp',

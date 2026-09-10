@@ -4,22 +4,22 @@ import {
   Entity,
   Index,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from 'typeorm'
 import { PermissionRole } from './permissionRole.entity'
 import { IRole } from '../../../features/permission/role/role.interface'
+import { User } from './users.entity'
 
 @Index('roles_name_unique', ['name'], { unique: true })
 @Index('roles_slug_unique', ['slug'], { unique: true })
 @Entity('roles', { schema: 'manga_online' })
 export class Role implements IRole {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'name', unique: true, length: 255 })
   name: string
@@ -45,4 +45,7 @@ export class Role implements IRole {
 
   @OneToMany(() => PermissionRole, (permissionRole) => permissionRole.role)
   permissionRoles: PermissionRole[]
+
+  @OneToMany(() => User, (user) => user.role)
+  users: User[]
 }

@@ -19,12 +19,10 @@ import { IChapter } from '../../../features/chapter/chapter.interface'
 // @Index('fk_chapter_manga', ['mangaId'], {})
 @Entity('chapter', { schema: 'manga_online' })
 export class Chapter implements IChapter {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'slug', nullable: true, length: 250 })
   slug: string | null
@@ -41,11 +39,11 @@ export class Chapter implements IChapter {
   @Column('int', { name: 'views', nullable: true, default: () => "'0'" })
   views: number | null
 
-  @Column('int', { name: 'manga_id', unsigned: true })
-  mangaId: number
+  @Column('uuid', { name: 'manga_id' })
+  mangaId: string
 
-  @Column('int', { name: 'user_id', unsigned: true, default: () => "'1'" })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
   @CreateDateColumn({
     type: 'timestamp',

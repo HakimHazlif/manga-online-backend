@@ -13,12 +13,10 @@ import { IPermission } from '../../../features/permission/permission.interface'
 @Index('permissions_name_unique', ['name'], { unique: true })
 @Entity('permissions', { schema: 'manga_online' })
 export class Permission implements IPermission {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'name', unique: true, length: 255 })
   name: string

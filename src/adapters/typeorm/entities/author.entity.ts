@@ -13,12 +13,10 @@ import { IAuthor } from '../../../features/author/author.interface'
 
 @Entity('author', { schema: 'manga_online' })
 export class Author implements IAuthor {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'name', length: 255 })
   name: string

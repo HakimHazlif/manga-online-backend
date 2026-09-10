@@ -4,7 +4,9 @@ import {
   CreateDateColumn,
   Entity,
   Index,
+  ManyToOne,
   OneToMany,
+  OneToOne,
   PrimaryGeneratedColumn,
   Unique,
   UpdateDateColumn
@@ -21,6 +23,7 @@ import { IUser } from '../../../features/user/user.interface'
 import { Theme } from '../../../features/user/enums/Theme.enum'
 import { UserStatus } from '../../../features/user/enums/UserStatus.enum'
 import { OAuthProviders } from '../../../features/user/oauth/enums/OAuthProviders.enum'
+import { Role } from './role.entity'
 
 @Entity('users', { schema: 'manga_online' })
 @Check(
@@ -28,12 +31,10 @@ import { OAuthProviders } from '../../../features/user/oauth/enums/OAuthProvider
   "('email' IS NOT NULL) OR ('provider_id' IS NOT NULL AND 'auth_provider' = 'x')"
 )
 export class User implements IUser {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', {
     name: 'provider_id',
@@ -93,13 +94,11 @@ export class User implements IUser {
   })
   notify: boolean
 
-  @Column('int', {
-    name: 'role_id',
-    width: 10,
-    unsigned: true,
-    default: 3
+  // Task: add a default User role to sign up handler
+  @Column('uuid', {
+    name: 'role_id'
   })
-  roleId: number
+  roleId: string
 
   @Column({ type: 'enum', enum: UserStatus, default: UserStatus.active })
   status: UserStatus
@@ -158,6 +157,9 @@ export class User implements IUser {
 
   // @OneToMany(() => CommentLikes, (commentLikes) => commentLikes.user)
   // commentLikes: CommentLikes[]
+
+  @ManyToOne(() => Role, (role) => role.users)
+  role: Role
 
   @OneToMany(() => Reaction, (reaction) => reaction.user)
   reactions: Reaction[]

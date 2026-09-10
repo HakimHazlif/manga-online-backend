@@ -11,8 +11,8 @@ import { IStatus } from '../../../features/manga/status.interface'
 
 @Entity('status', { schema: 'manga_online' })
 export class Status implements IStatus {
-  @PrimaryGeneratedColumn('increment', { type: 'int', name: 'id' })
-  id: number
+  @PrimaryGeneratedColumn('uuid', { name: 'id' })
+  id: string
 
   @Column('varchar', { name: 'label', length: 250 })
   label: string

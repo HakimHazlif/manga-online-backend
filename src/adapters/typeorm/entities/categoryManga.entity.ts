@@ -17,11 +17,11 @@ import { ICategoryManga } from '../../../features/category/categoryManga.interfa
 })
 @Entity()
 export class CategoryManga implements ICategoryManga {
-  @PrimaryColumn({ name: 'manga_id', type: 'int', unsigned: true })
-  mangaId: number
+  @PrimaryColumn({ name: 'manga_id', type: 'uuid' })
+  mangaId: string
 
-  @PrimaryColumn({ name: 'category_id', type: 'int', unsigned: true })
-  categoryId: number
+  @PrimaryColumn({ name: 'category_id', type: 'uuid' })
+  categoryId: string
 
   @ManyToOne(() => Manga, (manga) => manga.categories, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'manga_id', referencedColumnName: 'id' })

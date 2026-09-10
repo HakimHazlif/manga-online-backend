@@ -12,15 +12,13 @@ import { ICommentImage } from '../../../features/comment/commentImage.interface'
 
 @Entity('comment_images')
 export class CommentImage implements ICommentImage {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
-  @Column('int', { name: 'comment_id', unsigned: true })
-  commentId: number
+  @Column('uuid', { name: 'comment_id' })
+  commentId: string
 
   @Column('varchar', { name: 'image_url' })
   imageUrl: string

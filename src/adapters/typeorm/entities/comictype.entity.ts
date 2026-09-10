@@ -11,12 +11,10 @@ import { IComictype } from '../../../features/comictype/comictype.interface'
 
 @Entity('comictype', { schema: 'manga_online' })
 export class Comictype implements IComictype {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'label', length: 250 })
   label: string
