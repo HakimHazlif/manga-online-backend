@@ -51,7 +51,7 @@ export class ChapterController extends BaseController<
 
     const chapter = await this.service.findChapterBySlug(
       chapterSlug,
-      Number(res.locals.mangaId)
+      res.locals.mangaId
     )
 
     new OkResponse(res, chapter).send()

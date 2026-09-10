@@ -29,7 +29,7 @@ export class CommentController extends BaseController<
 
   create = catchAsync(async (req, res, next) => {
     const { id, commentId } = req.params
-    const userId = Number(req.user?.id)
+    const userId = req.user?.id
     const type = req.originalUrl.split('/')[3]
     const { content, newImages } = req.body
 
@@ -38,12 +38,12 @@ export class CommentController extends BaseController<
       commentableType: commentId
         ? CommentableTypes.replies
         : (type as CommentableTypes),
-      commentableId: commentId ? Number(commentId) : Number(id),
+      commentableId: commentId ? commentId : id,
       userId,
       images:
         newImages?.map((image: string) => ({
           imageUrl: image,
-          commentId: commentId ? Number(commentId) : Number(id)
+          commentId: commentId ? commentId : id
         })) || []
     })
 
@@ -53,7 +53,7 @@ export class CommentController extends BaseController<
   doesTheCommentExist = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    const comment = await this.service.findOneById(Number(commentId), 'images')
+    const comment = await this.service.findOneById(commentId, 'images')
 
     if (!comment) return next(new AppError('التعليق غير موجود', 404))
 
@@ -111,7 +111,7 @@ export class CommentController extends BaseController<
     const pagination: PaginationParams = res.locals.pagination
 
     const [comments, total] = await this.service.findCommentsByEntityId(
-      commentId ? Number(commentId) : Number(id),
+      commentId ? commentId : id,
       user?.id,
       commentId ? CommentableTypes.replies : (type as CommentableTypes),
       pagination,
@@ -150,10 +150,14 @@ export class CommentController extends BaseController<
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
-    const userId = Number(req.user?.id)
 
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
+    const userId = req.user?.id
     const deletedComment = await this.service.deleteCommentAndReplies(
-      Number(commentId),
+      commentId,
       userId
     )
 
@@ -180,7 +184,7 @@ export class CommentController extends BaseController<
       return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
     const updatedComment = await this.service.updateCommentStatusByAdmin(
-      Number(commentId),
+      commentId,
       status
     )
 
@@ -225,7 +229,7 @@ export class CommentController extends BaseController<
         })
       )
 
-    await this.service.deleteById(Number(commentId))
+    await this.service.deleteById(commentId)
 
     await this.respondAndEmitSocket(req, res, item, 'comment_delete')
   })
@@ -256,7 +260,7 @@ export class CommentController extends BaseController<
     )
 
     const updatedComment = await this.service.findOneById(
-      Number(commentId),
+      commentId,
       'user',
       'images',
       'reactions'
@@ -272,7 +276,7 @@ export class CommentController extends BaseController<
     if (images) await this.commentImageService.deleteImages(images)
 
     const updatedComment = await this.service.findOneById(
-      Number(commentId),
+      commentId,
       'user',
       'images',
       'reactions'

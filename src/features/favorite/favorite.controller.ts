@@ -24,9 +24,9 @@ export class FavoriteController extends UserInteractionController<
 
     const currentPath = req.baseUrl.split('/')[3]
     let bookmarkWere: {
-      userId: number
-      chapterId?: number | null
-      mangaId?: number | null
+      userId: string
+      chapterId?: string | null
+      mangaId?: string | null
     } = {
       userId: req.user!.id
     }
@@ -61,9 +61,9 @@ export class FavoriteController extends UserInteractionController<
 
     let count
     if (currentCategory === 'manga') {
-      count = await this.service.getFavoriteMangaCount(Number(req.params.id))
+      count = await this.service.getFavoriteMangaCount(req.params.id)
     } else {
-      count = await this.service.getFavoriteChaptersCount(Number(req.params.id))
+      count = await this.service.getFavoriteChaptersCount(req.params.id)
     }
 
     new OkResponse(res, { count }).send()

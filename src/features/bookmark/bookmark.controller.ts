@@ -24,13 +24,17 @@ export class BookmarkController extends UserInteractionController<
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
+    if (!req.user?.id) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
     const currentPath = req.baseUrl.split('/')[3]
     let bookmarkWere: {
-      userId: number
-      chapterId?: number | null
-      mangaId?: number | null
+      userId: string
+      chapterId?: string | null
+      mangaId?: string | null
     } & CreateOrUpdateBookmarkDto = {
-      userId: req.user?.id as number,
+      userId: req.user.id,
       ...filters
     }
 
@@ -56,9 +60,9 @@ export class BookmarkController extends UserInteractionController<
     const currentPath = req.baseUrl.split('/')[3]
 
     const bookmarkProps = {
-      userId: req.user?.id as number,
-      mangaId: currentPath === 'manga' ? Number(req.params.id) : null,
-      chapterId: currentPath === 'chapters' ? Number(req.params.id) : null
+      userId: req.user?.id,
+      mangaId: currentPath === 'manga' ? req.params.id : null,
+      chapterId: currentPath === 'chapters' ? req.params.id : null
     }
 
     const bookmark = await this.service.findOneBy(bookmarkProps)
@@ -82,11 +86,9 @@ export class BookmarkController extends UserInteractionController<
 
     let count
     if (currentCategory === 'manga') {
-      count = await this.service.getBookmarkedMangaCount(Number(req.params.id))
+      count = await this.service.getBookmarkedMangaCount(req.params.id)
     } else {
-      count = await this.service.getBookmarkedChaptersCount(
-        Number(req.params.id)
-      )
+      count = await this.service.getBookmarkedChaptersCount(req.params.id)
     }
 
     new OkResponse(res, { count }).send()
