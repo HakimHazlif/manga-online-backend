@@ -12,6 +12,8 @@ import { IRating } from '../rating/rating.interface'
 import { IBookmark } from '../bookmark/bookmark.interface'
 import { IFavorite } from '../favorite/favorite.interface'
 
+// Task: imporve filter of query parameters, pass a callback. use explicity instead of implicity
+
 export class MangaService extends BaseService<IManga, FindMangaParams> {
   constructor(
     protected readonly mangaRepository: IBaseRepository<IManga>,
@@ -199,7 +201,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     // Merge the data
     const result = await this.mergeMangaStats(mangas)
 
-    return [mangas, totalCount]
+    return [result, totalCount]
   }
 
   async findSimilarManga(
