@@ -46,7 +46,7 @@ export abstract class BaseService<
     return this.repository.findAndCount(query.build())
   }
 
-  async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
+  async findOneById(id: string, ...joinedTables: string[]): Promise<TEntity> {
     let options = this.refactorFindOptions({ id }, joinedTables)
 
     return await this.findOneOrFail(options)
@@ -94,7 +94,7 @@ export abstract class BaseService<
     return await this.repository.createMany({ data: createItemsDto })
   }
 
-  async update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+  async update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity> {
     // clean the updateItemDto from undefineds to protect our data
     for (const key in updateItemDto) {
       if (updateItemDto[key] === undefined) {
@@ -130,7 +130,7 @@ export abstract class BaseService<
     return updatedItem as TEntity
   }
 
-  async deleteById(id: number): Promise<void> {
+  async deleteById(id: string): Promise<void> {
     // await this.findOneOrFail({
     //   where: {id}
     // })

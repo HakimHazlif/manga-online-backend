@@ -43,7 +43,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
     return await this.repository.getCount(query.build())
   }
 
-  private async getAggregatedData(mangaIds: number[]): Promise<
+  private async getAggregatedData(mangaIds: string[]): Promise<
     Array<
       IManga & {
         rating_score: string
@@ -92,12 +92,12 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
         count: { id: { AS: 'favorites_count' } }
       })
     ])) as [
-      Array<{ rating_score: number; ratings_count: number; mangaId: number }>,
-      Array<{ bookmarks_count: number; mangaId: number }>,
-      Array<{ favorites_count: number; mangaId: number }>
+      Array<{ rating_score: number; ratings_count: number; mangaId: string }>,
+      Array<{ bookmarks_count: number; mangaId: string }>,
+      Array<{ favorites_count: number; mangaId: string }>
     ]
 
-    const map = new Map<number, Record<string, number>>()
+    const map = new Map<string, Record<string, number>>()
 
     for (const arr of [ratingsArr, bookmarksArr, favoritesArr]) {
       for (const { mangaId, ...rest } of arr) {
@@ -153,7 +153,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   private async mergeMangaStats(
     mangas: IManga[]
   ): Promise<Array<IManga & MangaStatics>> {
-    const mangaIds: number[] = mangas.map((row) => row.id)
+    const mangaIds: string[] = mangas.map((row) => row.id)
 
     // Get the aggregated data
     const aggregatedData = await this.getAggregatedData(mangaIds)
@@ -203,9 +203,9 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   }
 
   async findSimilarManga(
-    mangaId: number,
-    typeId: number | null,
-    categoryIds: number[]
+    mangaId: string,
+    typeId: string | null,
+    categoryIds: string[]
   ): Promise<IManga[]> {
     const mangas = await this.ormModule.sqlQuery(
       `

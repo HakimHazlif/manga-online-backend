@@ -17,6 +17,9 @@ import { UserStatus } from './enums/UserStatus.enum'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 
+// Task: this class should be refactored to meet the security standards.
+// - Use widely select property.
+// - Create a specific method that carefuly exposes sensetive data for limited purposes (sign up, log in, etc)
 export class UserService {
   constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
 
@@ -85,7 +88,7 @@ export class UserService {
   }
 
   async findUserById(
-    id: number,
+    id: string,
     {
       addPassword = false
     }: {
@@ -130,7 +133,7 @@ export class UserService {
   }
 
   async findUserAndUpdate(
-    id: number,
+    id: string,
     updateUserDto: UpdateUserDto
   ): Promise<UserResponseDto> {
     const user = await this.findUser({ id })
@@ -168,7 +171,7 @@ export class UserService {
     return
   }
 
-  async deleteUserFromDatabase(id: number): Promise<void> {
+  async deleteUserFromDatabase(id: string): Promise<void> {
     await this.userRepository.delete({ id })
   }
 
@@ -176,7 +179,8 @@ export class UserService {
     where: WhereCondition | WhereCondition[]
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
-      where
+      where,
+      relations: { role: true }
     })
 
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)

@@ -19,7 +19,7 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
   }
 
   async findMangaByAuthorAndType(
-    authorId: number,
+    authorId: string,
     type: string,
     pagination: PaginationParams,
     sorting: SortingParams
@@ -53,8 +53,8 @@ export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
   }
 
   async sepecifyAuthorOfManga(
-    authorId: number,
-    mangaId: number,
+    authorId: string,
+    mangaId: string,
     type: string
   ): Promise<void> {
     const result = await this.ormModule.sqlQuery(

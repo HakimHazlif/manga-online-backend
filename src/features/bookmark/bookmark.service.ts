@@ -11,17 +11,17 @@ export class BookmarkService extends UserInteractionService<IBookmark> {
     super(bookmarkRepository, 'bookmarks', ormModule)
   }
 
-  async getBookmarkedMangaCount(id: number): Promise<number> {
-    const result = (await this.repository.aggregate({
+  async getBookmarkedMangaCount(id: string): Promise<number> {
+    const result = await this.repository.aggregate({
       groupBy: ['id'],
       where: { mangaId: id },
       count: { id: true }
-    })) as { id: string; count_id: number }[]
+    })
 
-    return result[0]['count_id'] ?? 0
+    return 0
   }
 
-  async getBookmarkedChaptersCount(id: number): Promise<number> {
+  async getBookmarkedChaptersCount(id: string): Promise<number> {
     const result = (await this.repository.aggregate({
       groupBy: ['id'],
       where: { chapterId: id },

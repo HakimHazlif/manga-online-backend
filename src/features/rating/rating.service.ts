@@ -12,7 +12,7 @@ export class RatingService extends BaseService<IRating> {
     super(ratingRepository, 'ratings')
   }
 
-  async getMangaRatingAvrage(mangaId: number): Promise<RatingsAvg> {
+  async getMangaRatingAvrage(mangaId: string): Promise<RatingsAvg> {
     const ratings = (await this.repository.aggregate({
       where: { mangaId },
       count: { id: { AS: 'ratingsCount' } },
@@ -33,7 +33,7 @@ export class RatingService extends BaseService<IRating> {
     }
   }
 
-  async getRatedMangaCount(id: number): Promise<number> {
+  async getRatedMangaCount(id: string): Promise<number> {
     const result = (await this.repository.aggregate({
       groupBy: ['id'],
       where: { mangaId: id },

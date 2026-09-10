@@ -70,7 +70,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
     // return this.repository.findAndCount(query.build())
   }
 
-  async findChapterBySlug(slug: string, mangaId: number) {
+  async findChapterBySlug(slug: string, mangaId: string) {
     const options = FindOptionsBuilder.create()
       .where({ slug, mangaId })
       .relations({ pages: true })
@@ -91,14 +91,14 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   }
 
   private async findPrevNextSlugs(
-    currentChpterId: number,
-    mangaId: number
+    currentChpter: number,
+    mangaId: string
   ): Promise<{ nextSlug: string | null; prevSlug: string | null }> {
-    const nextSlug = await this.getSlug(currentChpterId, mangaId, {
+    const nextSlug = await this.getSlug(currentChpter, mangaId, {
       operator: '>'
     })
 
-    const prevSlug = await this.getSlug(currentChpterId, mangaId, {
+    const prevSlug = await this.getSlug(currentChpter, mangaId, {
       operator: '<'
     })
 
@@ -110,7 +110,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
 
   private async getSlug(
     currentChapter: number,
-    mangaId: number,
+    mangaId: string,
     { operator }: { operator: '>' | '<' } = { operator: '>' }
   ): Promise<IChapter | null> {
     const result = await this.ormModule.sqlQuery(

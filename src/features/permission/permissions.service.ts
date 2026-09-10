@@ -13,7 +13,7 @@ export class PermissionsService extends BaseService<IPermission> {
   }
 
   async findPermissionByRoleId(
-    roleId: number,
+    roleId: string,
     names: string[]
   ): Promise<IPermission[] | null> {
     const query = await this.ormModule.sqlQuery(

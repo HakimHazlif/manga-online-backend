@@ -18,17 +18,17 @@ export class CommentService extends BaseService<IComment> {
     super(commentRepository, 'comment')
   }
 
-  async findCommentById(commentId: number): Promise<Comment | null> {
+  async findCommentById(commentId: string): Promise<IComment | null> {
     return await this.repository.findOneBy({ id: commentId })
   }
 
   async findCommentsByEntityId(
-    id: number,
-    currentUserId: number | undefined,
+    id: string,
+    currentUserId: string | undefined,
     commentableType: CommentableTypes,
     pagination: PaginationParams,
     isAllComment: boolean = false
-  ): Promise<[Comment[], number]> {
+  ): Promise<[IComment[], number]> {
     const queryBuilder = FindOptionsBuilder.create()
       .where({
         commentableId: id,
@@ -70,11 +70,11 @@ export class CommentService extends BaseService<IComment> {
     if (!comments.length) return [[], total]
 
     let repliesCountMap = await this.getRepliesCountMap(
-      comments.map((c: Comment) => c.id),
+      comments.map((c: IComment) => c.id),
       currentUserId
     )
 
-    const enrichedComments = comments.map((comment: Comment) => ({
+    const enrichedComments = comments.map((comment: IComment) => ({
       ...comment,
       repliesCount: repliesCountMap[comment.id] || 0
     }))
@@ -83,9 +83,9 @@ export class CommentService extends BaseService<IComment> {
   }
 
   private async getRepliesCountMap(
-    commentIds: number[],
-    currentUserId: number | undefined
-  ): Promise<Record<number, number>> {
+    commentIds: string[],
+    currentUserId: string | undefined
+  ): Promise<Record<string, number>> {
     let sqlString = `
         SELECT 
           reply.commentable_id AS commentId, 
@@ -95,7 +95,7 @@ export class CommentService extends BaseService<IComment> {
         AND reply.commentable_id IN (?)
       `
 
-    const sqlParameters: (CommentableTypes | number | number[])[] = [
+    const sqlParameters: (CommentableTypes | string | string[])[] = [
       CommentableTypes.replies,
       commentIds
     ]
@@ -124,23 +124,23 @@ export class CommentService extends BaseService<IComment> {
 
     return repliesCountRaw.reduce(
       (
-        map: Record<number, number>,
-        row: { commentId: number; count: string }
+        map: Record<string, number>,
+        row: { commentId: string; count: string }
       ) => {
         map[row.commentId] = parseInt(row.count, 10)
         return map
       },
-      {} as Record<number, number>
+      {} as Record<string, number>
     )
   }
 
   private applyStatusFilter(
     queryBuilder: FindOptionsBuilder,
     commentRequirements: {
-      commentableId: number
+      commentableId: string
       commentableType: CommentableTypes
     },
-    currentUserId: number | undefined,
+    currentUserId: string | undefined,
     isAllComment: boolean
   ) {
     if (isAllComment) return queryBuilder.where(commentRequirements)
@@ -165,9 +165,9 @@ export class CommentService extends BaseService<IComment> {
   }
 
   async deleteCommentAndReplies(
-    commentId: number,
-    userId: number
-  ): Promise<Comment> {
+    commentId: string,
+    userId: string
+  ): Promise<IComment> {
     const updatedComment = await this.repository.findOneAndUpdate({
       findOptions: { where: { id: commentId, userId } },
       data: { status: CommentStatus.deleted }
@@ -202,7 +202,7 @@ export class CommentService extends BaseService<IComment> {
   }
 
   async updateCommentStatusByAdmin(
-    commentId: number,
+    commentId: string,
     newStatus: CommentStatus
   ): Promise<IComment> {
     const comment = await this.repository.findOneAndUpdate({

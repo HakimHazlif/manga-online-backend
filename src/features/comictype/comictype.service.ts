@@ -16,7 +16,7 @@ export class ComictypeService extends BaseService<IComictype> {
   }
 
   async findComictypeAndManga(
-    id: number,
+    id: string,
     pagination: PaginationParams,
     sorting: SortingParams
   ): Promise<[IComictype, number]> {
