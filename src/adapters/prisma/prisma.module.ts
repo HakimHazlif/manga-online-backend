@@ -2,6 +2,9 @@ import { PrismaManager, PrismaManagerOptions } from './prisma.manager'
 import { EnvironmentNames } from '../../core/ports/environmentNames'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { PrismaClient } from '../../../prisma/generated/prisma/client'
+import { PrismaTransactionManager } from './prisma.transaction'
+import { prismaSelectors } from './selectors/selectors'
+import { TransactionManager } from '../../core/ports/transaction'
 
 type Paramater = number | string | boolean | null | undefined | Paramater[]
 
@@ -138,6 +141,10 @@ export class PrismaModule implements OrmModule<PrismaClient> {
       typeof candidate.toNumber === 'function' &&
       typeof candidate.toFixed === 'function'
     )
+  }
+
+  getTransactionManager(): TransactionManager {
+    return new PrismaTransactionManager(this.manager, prismaSelectors)
   }
 
   /**
