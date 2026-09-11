@@ -3,6 +3,8 @@ import { TypeOrmDataSourceConfig } from './config/DataSourceConfig'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { EnvironmentNames } from '../../core/ports/environmentNames'
+import { TransactionManager } from '../../core/ports/transaction'
+import { PrismaTransactionManager } from './typeOrmTransactionManager'
 
 // import { TransactionManager } from '../../core/ports/transactionManger'
 
@@ -40,6 +42,10 @@ export class TypeOrmModule implements OrmModule<DataSource> {
 
   public async sqlQuery(query: string, parameters?: any[]): Promise<any> {
     return await this.getDataSource().query(query, parameters)
+  }
+
+  getTransactionManager(): TransactionManager {
+    return new PrismaTransactionManager()
   }
 
   public async close(): Promise<void> {
