@@ -63,10 +63,10 @@ import { aggregateOperators } from '../../core/aggergates'
 export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   implements IBaseRepository<TEntity>
 {
-  private readonly converter = new PrismaAggregateConverter()
-  private readonly manager: PrismaManager
-  private readonly delegate: PrismaModelDelegate<TEntity>
-  private readonly selectorConfig?: ModelSelectorConfig
+  protected readonly converter = new PrismaAggregateConverter()
+  protected manager: PrismaManager
+  protected delegate: PrismaModelDelegate<TEntity>
+  protected selectorConfig?: ModelSelectorConfig
 
   /**
    * @param model - camelCase Prisma model name, exactly as it appears on
@@ -83,18 +83,27 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     this.selectorConfig = selectors?.get(model)
     // console.log('selectorConfig',)
 
-    const client = this.manager.getClient() as unknown as Record<
+    this.delegate = this.resolveDelegate(this.manager, model)
+  }
+
+  protected resolveDelegate(
+    provider: { getClient(): unknown },
+    model: string
+  ): PrismaModelDelegate<TEntity> {
+    const client = provider.getClient() as unknown as Record<
       string,
       PrismaModelDelegate<TEntity>
     >
-    this.delegate = client[this.model]
+    const delegate = client[model]
 
-    if (!this.delegate) {
+    if (!delegate) {
       throw new Error(
-        `PrismaRepositoryAdapter: no model delegate found for "${this.model}". ` +
+        `PrismaRepositoryAdapter: no model delegate found for "${model}". ` +
           `Check that this matches the camelCase model name in your Prisma schema.`
       )
     }
+
+    return delegate
   }
 
   // ============== Read Operations ==============
@@ -324,7 +333,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
  * adapter is meant to work generically across any model passed in by name.
  */
 
-interface PrismaModelDelegate<TEntity> {
+export interface PrismaModelDelegate<TEntity> {
   findMany(args?: PrismaFindArgs): Promise<TEntity[]>
   findFirst(
     args?: Omit<PrismaFindArgs, 'take' | 'skip' | 'orderBy'>
