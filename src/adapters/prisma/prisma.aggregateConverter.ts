@@ -10,8 +10,8 @@ type PrismaAggregateArgs = Omit<PrismaGroupByArgs, 'by'> & {
   by?: string | string[]
 }
 
-export class PrismaAggregateConverter extends PrismaConverter {
-  convertAggregate(options: AggregateOptions): PrismaAggregateArgs {
+export class PrismaAggregateConverter<T> extends PrismaConverter<T> {
+  convertAggregate(options: AggregateOptions<T>): PrismaAggregateArgs {
     const args: PrismaAggregateArgs = {}
 
     if (options.groupBy) {
@@ -31,7 +31,9 @@ export class PrismaAggregateConverter extends PrismaConverter {
     return args
   }
 
-  private simplifyAggregate(aggergate: AggregateConfig): Record<string, true> {
+  private simplifyAggregate(
+    aggergate: AggregateConfig<T>
+  ): Record<string, true> {
     return Object.keys(aggergate).reduce(
       (acc: Record<string, true>, key: string) => {
         acc[key] = true
@@ -43,7 +45,7 @@ export class PrismaAggregateConverter extends PrismaConverter {
 
   public buildAggregateResult(
     row: Record<string, unknown>,
-    options: AggregateOptions
+    options: AggregateOptions<T>
   ): AggregateResult {
     const result: AggregateResult = {}
 
@@ -67,7 +69,12 @@ export class PrismaAggregateConverter extends PrismaConverter {
               ? ((rowOp as Record<string, Primitive>)[key] ?? null)
               : null
 
-          if (typeof value === 'object' && value !== null && 'AS' in value) {
+          if (
+            typeof value === 'object' &&
+            value !== null &&
+            'AS' in value &&
+            typeof value.AS === 'string'
+          ) {
             result[value.AS] = extracted
           } else {
             result[`${op}_${key}`] = extracted

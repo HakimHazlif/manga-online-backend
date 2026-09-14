@@ -108,7 +108,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
 
   // ============== Read Operations ==============
 
-  async find(options: FindOptions = {}): Promise<TEntity[]> {
+  async find(options: FindOptions<TEntity> = {}): Promise<TEntity[]> {
     const args = this.converter.convert(options, this.selectorConfig)
     const results = await this.delegate.findMany(args)
     const transforms = this.converter.resolveTransforms(
@@ -124,7 +124,9 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * `this.repository.findAndCount(query.build())`. Implemented here to
    * satisfy that existing contract — flag if this should live elsewhere.
    */
-  async findAndCount(options: FindOptions = {}): Promise<[TEntity[], number]> {
+  async findAndCount(
+    options: FindOptions<TEntity> = {}
+  ): Promise<[TEntity[], number]> {
     const args = this.converter.convert(options, this.selectorConfig)
     const [results, total] = await Promise.all([
       this.delegate.findMany(args),
@@ -134,13 +136,10 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
       options.relations,
       this.selectorConfig
     )
-    return [
-      this.converter.applyTransforms(results, transforms) as TEntity[],
-      total
-    ]
+    return [this.converter.applyTransforms(results, transforms), total]
   }
 
-  async findOne(options: FindOptions): Promise<TEntity | null> {
+  async findOne(options: FindOptions<TEntity>): Promise<TEntity | null> {
     const args = this.converter.convert(options, this.selectorConfig)
     const result = await this.delegate.findFirst(args)
 
@@ -152,7 +151,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   }
 
   async findOneBy(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<TEntity | null> {
     return this.delegate.findFirst({
       where: this.converter.convertWhere(where)
@@ -161,11 +160,11 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
 
   async findOneById(id: string | number | symbol): Promise<TEntity | null> {
     // Prisma's findUnique requires a unique-field where — see assumption 1.
-    return this.delegate.findFirst({ where: { id } as WhereCondition })
+    return this.delegate.findFirst({ where: { id } })
   }
 
   /** See assumption 4. */
-  async getCount(options: FindOptions = {}): Promise<number> {
+  async getCount(options: FindOptions<TEntity> = {}): Promise<number> {
     const args = this.converter.convert(options, this.selectorConfig)
     if (!args.where) return 0 // what user expect when they pass empty where? nothing!
     return this.delegate.count({ where: args.where })
@@ -179,20 +178,18 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * `as`-keyed `AggregateResult` the port promises.
    */
   async aggregate(
-    options: AggregateOptions & { groupBy: string | string[] }
+    options: AggregateOptions<TEntity> & { groupBy: string | string[] }
   ): Promise<AggregateResult[]>
   async aggregate(
-    options: AggregateOptions & { groupBy?: undefined }
+    options: AggregateOptions<TEntity> & { groupBy?: undefined }
   ): Promise<AggregateResult>
   async aggregate(
-    options: AggregateOptions
+    options: AggregateOptions<TEntity>
   ): Promise<AggregateResult | AggregateResult[]>
   async aggregate(
-    options: AggregateOptions
+    options: AggregateOptions<TEntity>
   ): Promise<AggregateResult | AggregateResult[]> {
     const args = this.converter.convertAggregate(options)
-
-    console.log('aggregate args', args)
 
     if (options.groupBy) {
       const rows = await this.delegate.groupBy({ ...args, by: args.by! })
@@ -208,6 +205,8 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
 
   // ============== Write Operations ==============
 
+  create(options: { data: Partial<TEntity> }): Promise<TEntity>
+  create(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
   create(
     options: CreateOptions<TEntity>
   ): Promise<TEntity[]> | Promise<TEntity> {
@@ -252,7 +251,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * re-fetch matching rows, trading one extra round trip for a result
    * that works regardless of whether `where` targets one row or many.
    */
-  async update(options: UpdateOptions): Promise<TEntity | TEntity[]> {
+  async update(options: UpdateOptions<TEntity>): Promise<TEntity | TEntity[]> {
     const whereClause = this.converter.convertWhere(options.where)
     await this.delegate.updateMany({ where: whereClause, data: options.data })
     const updated = await this.delegate.findMany({ where: whereClause })
@@ -267,9 +266,11 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * throwing — matching the interface's `TEntity | null` contract.
    */
   async findOneAndUpdate(
-    options: FindAndUpdateOptions
+    options: FindAndUpdateOptions<TEntity>
   ): Promise<TEntity | null> {
-    const whereClause = this.converter.convertWhere(options.findOptions.where)
+    const { where } = options.findOptions
+
+    const whereClause = this.converter.convertWhere(where)
     const existing = await this.delegate.findFirst({ where: whereClause })
     if (!existing) return null
 
@@ -287,7 +288,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
    * `id`, and returns `{ affected: 1 }` — or `null` if nothing matched.
    */
   async findOneAndDelete(
-    where: WhereCondition
+    where: WhereCondition<TEntity>
   ): Promise<AffectedRowsResult | null> {
     const whereClause = this.converter.convertWhere(where)
     const existing = await this.delegate.findFirst({ where: whereClause })
@@ -298,7 +299,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   }
 
   async delete(
-    criteria: WhereCondition | WhereCondition[]
+    criteria: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<AffectedRowsResult> {
     const whereClause = this.converter.convertWhere(criteria)
     const result = await this.delegate.deleteMany({ where: whereClause })
@@ -311,7 +312,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     propertyPath,
     value
   }: {
-    where: WhereCondition
+    where: WhereCondition<TEntity>
     propertyPath: string
     value: number | string
   }): Promise<AffectedRowsResult> {
