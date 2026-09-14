@@ -1,11 +1,22 @@
 import { LiteralObject, Primitive } from '../../adapters/prisma/prisma.args'
 import { PrismaCreateArgs } from '../../adapters/prisma/prisma.methodArgs'
+import { OperatorValue } from '../constants/OperatorValue.type'
 import { ObjectLiteral } from './Objectliteral'
 
+export type WhereFieldValue<T> =
+  | Primitive
+  | OperatorValue
+  | WhereCondition<T>
+  | WhereCondition<T>[]
+  | {
+      AND: (OperatorValue | WhereCondition<T>)[]
+    }
+  | {
+      OR: (OperatorValue | WhereCondition<T>)[]
+    }
+
 export type WhereCondition<T> = {
-  [K in keyof T]?: T[K] extends Record<string, unknown>
-    ? Primitive | WhereCondition<T[K]> | WhereCondition<T[K]>[]
-    : Primitive
+  [K in keyof T]?: WhereFieldValue<T[K]>
 }
 
 type SelectValue<T> =
