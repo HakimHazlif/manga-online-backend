@@ -10,6 +10,7 @@ import {
 } from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import {
+  CreateOptions,
   FindAndUpdateOptions,
   FindOptions,
   UpdateOptions,
@@ -40,21 +41,23 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
       .getRepository(entity)
   }
 
-  async find(options?: FindOptions): Promise<TEntity[]> {
+  async find(options?: FindOptions<TEntity>): Promise<TEntity[]> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.find(typeormFindOptions)
   }
 
-  async findAndCount(options?: FindOptions): Promise<[TEntity[], number]> {
+  async findAndCount(
+    options?: FindOptions<TEntity>
+  ): Promise<[TEntity[], number]> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.findAndCount(typeormFindOptions)
   }
 
-  async findOne(options: FindOptions): Promise<TEntity | null> {
+  async findOne(options: FindOptions<TEntity>): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOne<TEntity>(options || {})
 
@@ -62,7 +65,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async findOneBy(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
@@ -77,7 +80,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  async getCount(options: FindOptions): Promise<number> {
+  async getCount(options: FindOptions<TEntity>): Promise<number> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
@@ -87,14 +90,12 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return count
   }
 
-  create(entityLike: Partial<TEntity>): Promise<TEntity>
-  create(entityLike: Partial<TEntity>[]): Promise<TEntity[]>
+  create(options: { data: Partial<TEntity> }): Promise<TEntity>
+  create(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
 
-  async create(
-    data: Partial<TEntity> | Partial<TEntity>[]
-  ): Promise<TEntity | TEntity[]> {
+  async create(options: CreateOptions<TEntity>): Promise<TEntity | TEntity[]> {
     const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
-      FindOptionsTranslator.translateForDeepPartial(data)
+      FindOptionsTranslator.translateForDeepPartial(options.data)
 
     if (Array.isArray(translatedData)) {
       const createdItems = this.typeormRepo.create(translatedData)
@@ -125,7 +126,10 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.save(createdItem)
   }
 
-  async update({ data, where }: UpdateOptions): Promise<TEntity | TEntity[]> {
+  async update({
+    data,
+    where
+  }: UpdateOptions<TEntity>): Promise<TEntity | TEntity[]> {
     const translatedWhere =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
     const translatedData: DeepPartial<TEntity> =
@@ -152,7 +156,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   async findOneAndUpdate({
     findOptions,
     data
-  }: FindAndUpdateOptions): Promise<TEntity | null> {
+  }: FindAndUpdateOptions<TEntity>): Promise<TEntity | null> {
     const one = await this.findOne(findOptions)
 
     if (!one) return null
@@ -170,7 +174,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   // const updatedItem = this.typeormRepo.update(translatedWhere, translatedData)
 
   async findOneAndDelete(
-    where: FindOptionsWhere<TEntity>
+    where: WhereCondition<TEntity>
   ): Promise<AffectedRowsResult | null> {
     const one = await this.findOne({ where })
 
@@ -182,7 +186,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async delete(
-    criteria: WhereCondition | WhereCondition[]
+    criteria: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<AffectedRowsResult> {
     const translatedWhere =
       FindOptionsTranslator.translateToFindOptionsWhere(criteria)
@@ -197,7 +201,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     propertyPath,
     value
   }: {
-    where: WhereCondition
+    where: WhereCondition<TEntity>
     propertyPath: string
     value: number | string
   }): Promise<AffectedRowsResult> {
@@ -220,16 +224,16 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   aggregate(
-    options: AggregateOptions & { groupBy: string | string[] }
+    options: AggregateOptions<TEntity> & { groupBy: string | string[] }
   ): Promise<AggregateResult[]>
   aggregate(
-    options: AggregateOptions & { groupBy?: undefined }
+    options: AggregateOptions<TEntity> & { groupBy?: undefined }
   ): Promise<AggregateResult>
   aggregate(
-    options: AggregateOptions
+    options: AggregateOptions<TEntity>
   ): Promise<AggregateResult | AggregateResult[]>
   aggregate(
-    options: AggregateOptions
+    options: AggregateOptions<TEntity>
   ): Promise<AggregateResult | AggregateResult[]> {
     return Promise.resolve([] as AggregateResult[])
   }
