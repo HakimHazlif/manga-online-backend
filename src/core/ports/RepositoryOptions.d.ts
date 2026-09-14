@@ -1,49 +1,62 @@
+import { LiteralObject, Primitive } from '../../adapters/prisma/prisma.args'
 import { PrismaCreateArgs } from '../../adapters/prisma/prisma.methodArgs'
-import { TEntity } from './BaseRepository'
 import { ObjectLiteral } from './Objectliteral'
 
-export interface WhereCondition {
-  [field: string]: any | WherCondition | WherCondition[]
+export type WhereCondition<T> = {
+  [K in keyof T]?: T[K] extends Record<string, unknown>
+    ? Primitive | WhereCondition<T[K]> | WhereCondition<T[K]>[]
+    : Primitive
 }
 
-export interface SelectConfig {
-  [field: string]: boolean | SelectConfig
+type SelectValue<T> =
+  T extends Record<string, unknown> ? boolean | SelectConfig<T> : boolean
+
+export type SelectConfig<T> = {
+  [K in keyof T]?: SelectValue<T[K]>
 }
 
-export interface RelationConfig {
-  [field: string]:
-    | boolean
-    | {
-        where?: WhereCondition
-        select?: SelectConfig
-        relations?: RelationConfig
-        orderBy?: OrderConfig
-      }
+export type RelationConfig<TEntity> = {
+  [K in keyof TEntity]?: TEntity[K] extends Record<string, unknown>
+    ?
+        | boolean
+        | {
+            where?: WhereCondition<TEntity[K]>
+            select?: SelectConfig<TEntity[K]>
+            relations?: RelationConfig<TEntity[K]>
+            orderBy?: OrderConfig<TEntity[K]>
+          }
+    : boolean
 }
 
-export interface OrderConfig {
-  [field: string]: 'ASC' | 'DESC'
+export type OrderConfig<T> = {
+  [K in keyof T]?: 'ASC' | 'DESC'
 }
 
-export interface FindOptions {
-  where?: WherCondition | WherCondition[]
-  select?: SelectConfig
-  relations?: RelationConfig
-  orderBy?: OrderConfig
+export interface FindOptions<T> {
+  where?: WhereCondition<T> | WhereCondition<T>[]
+  select?: SelectConfig<T>
+  relations?: RelationConfig<T>
+  orderBy?: OrderConfig<T>
   skip?: number
   take?: number
 }
 
-export interface CreateOptions<TEntity> {
-  data: Partial<TEntity> | Partial<TEntity>[]
+export type CreateOptions<TEntity> =
+  | {
+      data: Partial<TEntity>
+    }
+  | {
+      data: Partial<TEntity>[]
+    }
+
+export interface UpdateOptions<T> {
+  where: WhereCondition<T> | WhereCondition<T>[]
+  data: Partial<T>
 }
 
-export interface UpdateOptions {
-  where: WhereCondition | WhereCondition[]
-  data: Partial<TEntity>
-}
-
-export interface FindAndUpdateOptions {
-  findOptions: FindOptions
-  data: Partial<TEntity>
+export interface FindAndUpdateOptions<T> {
+  findOptions: FindOptions<T> & {
+    where: WhereCondition<T> | WhereCondition<T>[]
+  }
+  data: Partial<T>
 }

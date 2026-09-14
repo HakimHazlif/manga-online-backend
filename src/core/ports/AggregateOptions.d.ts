@@ -1,18 +1,18 @@
 import { OrderConfig, SelectConfig, WhereCondition } from './RepositoryOptions'
 
-export interface AggregateConfig {
-  [field: string]: boolean | { AS: string }
+export type AggregateConfig<T> = {
+  [K in keyof T]?: boolean | { AS: string }
 }
 
-export interface AggregateOptions {
+export interface AggregateOptions<T> {
   groupBy?: string[]
-  where?: WhereCondition | WhereCondition[]
-  orderBy?: OrderConfig
+  where?: WhereCondition<T> | WhereCondition<T>[]
+  orderBy?: OrderConfig<T>
   skip?: number
   take?: number
-  count?: AggregateConfig
-  avg?: AggregateConfig
-  sum?: AggregateConfig
-  min?: AggregateConfig
-  max?: AggregateConfig
+  count?: AggregateConfig<T>
+  avg?: AggregateConfig<T>
+  sum?: AggregateConfig<T>
+  min?: AggregateConfig<T>
+  max?: AggregateConfig<T>
 }
