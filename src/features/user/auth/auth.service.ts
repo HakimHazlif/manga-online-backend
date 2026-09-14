@@ -60,7 +60,7 @@ export class AuthService {
     email: string,
     password: string
   ): Promise<UserResponseDto | null> {
-    const where: WhereCondition[] = [
+    const where: WhereCondition<IUser>[] = [
       { email },
       { username: email }
       // user can input their email or username only in one field input called email by defaul
