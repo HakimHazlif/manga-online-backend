@@ -70,7 +70,7 @@ export class UserService {
         updatedAt: true,
         lastLogin: true
       })
-      .where(new QueriesFilter().giveWhere(userFilters || {}))
+      .where(new QueriesFilter<IUser>().giveWhere(userFilters || {}))
       .andWhere({
         id: searcherId
       })
@@ -102,7 +102,7 @@ export class UserService {
   }
 
   async findUser(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -110,7 +110,7 @@ export class UserService {
   }
 
   async findActiveVerifiedUser(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
   ): Promise<UserResponseDto> {
     const user = await this.findUserOrFail(where)
 
@@ -121,7 +121,7 @@ export class UserService {
   }
 
   async findPotentialUser(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
   ): Promise<UserResponseDto | null> {
     const user = await this.userRepository.findOne({
       where
@@ -176,7 +176,7 @@ export class UserService {
   }
 
   private async findUserOrFail(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
       where,

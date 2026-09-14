@@ -4,7 +4,7 @@ import { WhereCondition } from '../core/ports/RepositoryOptions'
 import { toSnakeCase } from './helperFuns'
 import { BaseFilterParams } from '../common/filter.params'
 
-export class QueriesFilter {
+export class QueriesFilter<T> {
   obj: { where: string; value: BaseFilterParams }[] = []
 
   private readonly squareBracketsRegex = /^\[([^\]]+)\]([^\[]+)$/
@@ -51,21 +51,24 @@ export class QueriesFilter {
     return this.operatorMap[opKey](actaulValue)
   }
 
-  giveWhere(filters: BaseFilterParams): WhereCondition {
-    const result: WhereCondition = {}
+  giveWhere(filters: BaseFilterParams): WhereCondition<T> {
+    const result: WhereCondition<T> = {}
 
     Object.entries(filters).forEach(([key, value]) => {
+      const field = key as keyof T
+
       if (Array.isArray(value)) {
-        // ✅ split array into individual clauses e.g. ["[lt]2020", "[gt]2010"]
         const condition = value.map((v: string) => {
           const { opKey, actualValue } = this.parseValue(v)
           return this.buildOperatorValue(opKey, actualValue)
         })
 
-        result[key] = condition.length === 1 ? condition[0] : { AND: condition }
+        result[field] =
+          condition.length === 1 ? condition[0] : { AND: condition }
       } else {
         const { opKey, actualValue } = this.parseValue(value)
-        result[key] = this.buildOperatorValue(opKey, actualValue)
+
+        result[field] = this.buildOperatorValue(opKey, actualValue)
       }
     })
 
