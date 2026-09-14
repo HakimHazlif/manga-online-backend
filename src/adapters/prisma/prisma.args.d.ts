@@ -5,7 +5,15 @@ import {
 } from '../../../prisma/generated/prisma/internal/prismaNamespace'
 import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
-type Primitive = string | number | bigint | Date | null | undefined | boolean
+type Primitive =
+  | string
+  | number
+  | bigint
+  | Date
+  | symbol
+  | null
+  | undefined
+  | boolean
 
 interface LiteralObject {
   [key: string]:
