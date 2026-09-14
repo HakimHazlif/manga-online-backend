@@ -12,10 +12,21 @@ import {
 } from '../../core/ports/RepositoryOptions'
 import { OperatorConverter } from './OperatorConverter'
 
+type RelationEntry = {
+  where?: unknown
+  select?: unknown
+  relations?: unknown
+  orderBy?: unknown
+}
+
+function isRelationEntry(value: unknown): value is RelationEntry {
+  return typeof value === 'object' && value !== null
+}
+
 export class FindOptionsTranslator {
   private static operatorConverter = new OperatorConverter()
 
-  static translateToFindMany<T>(options: FindOptions): FindManyOptions<T> {
+  static translateToFindMany<T>(options: FindOptions<T>): FindManyOptions<T> {
     const typeormOptions: FindManyOptions<T> = {}
 
     if (options.where !== undefined) {
@@ -56,7 +67,7 @@ export class FindOptionsTranslator {
     return typeormOptions
   }
 
-  static translateToFindOne<T>(options: FindOptions): FindOneOptions<T> {
+  static translateToFindOne<T>(options: FindOptions<T>): FindOneOptions<T> {
     const findManyOptions = this.translateToFindMany<T>(options)
 
     const { skip, take, ...findOneOptions } = findManyOptions as any
@@ -65,7 +76,7 @@ export class FindOptionsTranslator {
   }
 
   static translateToFindOptionsWhere<T>(
-    options: WhereCondition | WhereCondition[]
+    options: WhereCondition<T> | WhereCondition<T>[]
   ): FindOptionsWhere<T> {
     return this.translateWhere(options) as any
   }
@@ -84,7 +95,9 @@ export class FindOptionsTranslator {
     return this.operatorConverter.convertDeepPartial(data)
   }
 
-  private static translateWhere(where: WhereCondition | WhereCondition[]): any {
+  private static translateWhere<T>(
+    where: WhereCondition<T> | WhereCondition<T>[]
+  ): any {
     if (Array.isArray(where)) {
       return where.map((w) => this.translateWhereCondition(w))
     }
@@ -119,7 +132,7 @@ export class FindOptionsTranslator {
 
   */
 
-  private static translateWhereCondition(condition: WhereCondition): any {
+  private static translateWhereCondition<T>(condition: WhereCondition<T>): any {
     const result: any = {}
 
     for (const [key, value] of Object.entries(condition)) {
@@ -172,14 +185,14 @@ export class FindOptionsTranslator {
   
   */
 
-  private static translateSelect(select: SelectConfig): any {
+  private static translateSelect<T>(select: SelectConfig<T>): any {
     const result: any = {}
 
     for (const [key, value] of Object.entries(select)) {
       if (typeof value === 'boolean') {
         result[key] = value
-      } else if (typeof value === 'object') {
-        result[key] = this.translateSelect(value)
+      } else if (typeof value === 'object' && value !== null) {
+        result[key] = this.translateSelect<T>(value)
       }
     }
 
@@ -217,7 +230,7 @@ export class FindOptionsTranslator {
 
   */
 
-  private static translateRelations(relations: RelationConfig): {
+  private static translateRelations<T>(relations: RelationConfig<T>): {
     relations: string[] | Record<string, any>
     relationSelects?: any
   } {
@@ -233,8 +246,8 @@ export class FindOptionsTranslator {
     }
   }
 
-  private static extactRelationPaths(
-    relations: RelationConfig,
+  private static extactRelationPaths<T>(
+    relations: RelationConfig<T>,
     paths: string[],
     selects: any,
     prefix: string
@@ -244,15 +257,20 @@ export class FindOptionsTranslator {
 
       if (value === true) {
         paths.push(currentPath)
-      } else if (typeof value === 'object') {
+      } else if (isRelationEntry(value)) {
         paths.push(currentPath)
 
         if (value.select) {
-          selects[key] = this.translateSelect(value.select)
+          selects[key] = this.translateSelect<T>(value.select)
         }
 
         if (value.relations) {
-          this.extactRelationPaths(value.relations, paths, selects, currentPath)
+          this.extactRelationPaths<T>(
+            value.relations,
+            paths,
+            selects,
+            currentPath
+          )
         }
       }
     }
