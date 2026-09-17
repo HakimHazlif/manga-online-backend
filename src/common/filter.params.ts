@@ -1,20 +1,21 @@
 import { Expose, Type } from 'class-transformer'
-import { IsDate, IsNumber, IsOptional, IsString } from 'class-validator'
+import { IsDate, IsOptional, IsString } from 'class-validator'
 
 export interface BaseFilterParams {
-  id?: number
+  id?: string
   createdAt?: Date
   updatedAt?: Date
-
-  [key: string]: any // Index Signature
 }
 
-export class FindParams implements Partial<BaseFilterParams> {
+export type FilterParams<T> = BaseFilterParams & {
+  [K in keyof T]?: T[K]
+}
+
+export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  id?: number
+  @IsString()
+  id?: string
 
   @Expose()
   @IsOptional()
