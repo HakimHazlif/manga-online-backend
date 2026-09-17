@@ -13,6 +13,8 @@ export async function validateDto(
 
   const errors = await validate(dtoObj)
 
+  // Task: don't return strings, return plain object instead. allow client to read them as unordered list.
+  // You must to change the AppError's first argument to accept plain object as well
   if (errors.length > 0) {
     const formatted = errors.map((err) => {
       const constraints = getAllConstraints(err)
