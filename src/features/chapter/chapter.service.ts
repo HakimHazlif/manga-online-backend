@@ -8,8 +8,9 @@ import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
 import { camelizeSqlResult, toSnakeCase } from '../../utils/helperFuns'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { FilterParams } from '../../common/filter.params'
 
-export class ChapterService extends BaseService<IChapter, FindChapterParams> {
+export class ChapterService extends BaseService<IChapter> {
   constructor(
     protected readonly chapterRepository: IBaseRepository<IChapter>,
     private readonly ormModule: OrmModule
@@ -18,7 +19,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   }
 
   async findAll(
-    filters?: FindChapterParams,
+    filters?: FilterParams<IChapter>,
     pagination?: PaginationParams,
     sorting?: SortingParams,
     search?: string
@@ -71,7 +72,7 @@ export class ChapterService extends BaseService<IChapter, FindChapterParams> {
   }
 
   async findChapterBySlug(slug: string, mangaId: string) {
-    const options = FindOptionsBuilder.create()
+    const options = FindOptionsBuilder.create<IChapter>()
       .where({ slug, mangaId })
       .relations({ pages: true })
       .build()

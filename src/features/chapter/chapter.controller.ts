@@ -7,19 +7,19 @@ import { IChapter } from './chapter.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { FilterParams } from '../../common/filter.params'
 
 // Task: add permission for write chapters. only the allowed ones can add, patch, or delete a chapter
 export class ChapterController extends BaseController<
   IChapter,
-  ChapterService,
-  FindChapterParams
+  ChapterService
 > {
   constructor(chapterService: ChapterService) {
     super(chapterService)
   }
 
   getMangaChapters = catchAsync(async (req, res, next) => {
-    const filters: FindChapterParams = res.locals.filterQueries
+    const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
