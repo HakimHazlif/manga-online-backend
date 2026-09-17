@@ -18,5 +18,7 @@ model Post {
 
   manga     Manga?   @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
+  comments   PostComment[]
+
   @@map("posts")
 }
