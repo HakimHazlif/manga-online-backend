@@ -11,10 +11,11 @@ import { OrmModule } from '../../core/ports/OrmModule'
 import { IRating } from '../rating/rating.interface'
 import { IBookmark } from '../bookmark/bookmark.interface'
 import { IFavorite } from '../favorite/favorite.interface'
+import { FilterParams } from '../../common/filter.params'
 
 // Task: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
-export class MangaService extends BaseService<IManga, FindMangaParams> {
+export class MangaService extends BaseService<IManga> {
   constructor(
     protected readonly mangaRepository: IBaseRepository<IManga>,
     private readonly ormModule: OrmModule,
@@ -26,10 +27,10 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   }
 
   private async getTotalCount(
-    filters?: FindMangaParams,
+    filters?: FilterParams<IManga>,
     search?: string
   ): Promise<number> {
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<IManga>()
 
     if (filters) query.where(new QueriesFilter().giveWhere(filters))
 
@@ -124,12 +125,12 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   }
 
   private async getFilteredSortedAndPaginatedManga(
-    filters?: FindMangaParams,
+    filters?: FilterParams<IManga>,
     pagination?: PaginationParams,
     sorting?: SortingParams,
     search?: string
   ): Promise<IManga[]> {
-    const query = FindOptionsBuilder.create().relations({
+    const query = FindOptionsBuilder.create<IManga>().relations({
       categories: true
     })
 
@@ -179,7 +180,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
   }
 
   async findAll(
-    filters?: FindMangaParams,
+    filters?: FilterParams<IManga>,
     pagination?: PaginationParams,
     sorting?: SortingParams,
     search?: string
