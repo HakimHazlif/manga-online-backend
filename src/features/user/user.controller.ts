@@ -10,13 +10,15 @@ import path from 'path'
 import { UserResponseDto } from './dto/user-response.dto'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
+import { FilterParams } from '../../common/filter.params'
+import { IUser } from './user.interface'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
   findAllUser = catchAsync(async (req, res, next) => {
     const userId = req.user?.id
-    const filters: FindUserParams = res.locals.filterQueries
+    const filters: FilterParams<IUser> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 

@@ -16,6 +16,7 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { FilterParams } from '../../common/filter.params'
 
 // Task: this class should be refactored to meet the security standards.
 // - Use widely select property.
@@ -51,13 +52,13 @@ export class UserService {
   }
 
   async findAll(
-    userFilters?: FindUserParams,
+    userFilters?: FilterParams<IUser>,
     pagination?: PaginationParams,
     sorting?: SortingParams,
     searcherId?: number
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<IUser>()
       .select({
         id: true,
         username: true,
@@ -70,7 +71,7 @@ export class UserService {
         updatedAt: true,
         lastLogin: true
       })
-      .where(new QueriesFilter<IUser>().giveWhere(userFilters || {}))
+      .where(new QueriesFilter().giveWhere(userFilters || {}))
       .andWhere({
         id: searcherId
       })
@@ -151,7 +152,9 @@ export class UserService {
     }
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create().where({ id: user.id }).build(),
+      findOptions: FindOptionsBuilder.create<IUser>()
+        .where({ id: user.id })
+        .build(),
       data: updateUserDto
     })
 
@@ -162,7 +165,9 @@ export class UserService {
 
   async deleteUser(user: UserResponseDto): Promise<void> {
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create().where({ id: user.id }).build(),
+      findOptions: FindOptionsBuilder.create<IUser>()
+        .where({ id: user.id })
+        .build(),
       data: { status: UserStatus.inactive }
     })
 
