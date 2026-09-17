@@ -1,11 +1,13 @@
-export interface IComment {
+import { IManga } from '../../manga/manga.interface'
+
+export interface IComment<FEntity, FReaction, FImage> {
   id: string
 
   content: string
 
-  commentableType: CommentableTypes
+  parentId: string
 
-  commentableId: string
+  referenceId: string
 
   status: CommentStatus
 
@@ -17,7 +19,13 @@ export interface IComment {
 
   user: IUser
 
-  reactions: IReaction[]
+  reference: IEntity
 
-  images: ICommentImage[]
+  parent?: IComment<FEntity, FReaction, FImage>
+
+  replies: IComment<FEntity, FReaction, FImage>[]
+
+  reactions: FReaction[]
+
+  images: FImage[]
 }
