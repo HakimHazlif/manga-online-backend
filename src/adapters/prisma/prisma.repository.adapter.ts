@@ -270,7 +270,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
   ): Promise<TEntity | null> {
     const { where } = options.findOptions
 
-    const whereClause = this.converter.convertWhere(where)
+    const whereClause = where ? this.converter.convertWhere(where) : undefined
     const existing = await this.delegate.findFirst({ where: whereClause })
     if (!existing) return null
 
