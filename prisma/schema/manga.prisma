@@ -35,6 +35,7 @@ model Manga {
   favorites    Favorite[]
   ratings      Rating[]
   posts        Post[]
+  comments     MangaComment[]
 
   categories   CategoryManga[]
   authors      AuthorManga[]
