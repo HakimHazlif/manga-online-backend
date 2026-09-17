@@ -21,6 +21,7 @@ model Chapter {
   pages      Page[]
   bookmarks  Bookmark[]
   favorites  Favorite[]
+  comments   ChapterComment[]
 
   @@map("chapter")
 }
