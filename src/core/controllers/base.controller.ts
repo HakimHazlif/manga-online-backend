@@ -1,5 +1,5 @@
 import { AllService } from '../ports/allService'
-import { BaseFilterParams } from '../../common/filter.params'
+import { BaseFilterParams, FilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
@@ -10,13 +10,12 @@ import { CreatedResponse } from '../../utils/response/CreateResponse'
 
 export abstract class BaseController<
   TEntity,
-  TService extends AllService<TEntity>,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
+  TService extends AllService<TEntity>
 > {
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: TFilterParams = res.locals.filterQueries
+    const filters: FilterParams<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
