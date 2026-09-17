@@ -11,9 +11,8 @@ import { BaseController } from './base.controller'
 
 export abstract class UserInteractionController<
   TEntity extends IBookmark | IFavorite,
-  IUserInractionService extends UserInteractionService<TEntity, TFilterParams>,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> extends BaseController<TEntity, IUserInractionService, TFilterParams> {
+  IUserInractionService extends UserInteractionService<TEntity>
+> extends BaseController<TEntity, IUserInractionService> {
   constructor(protected readonly service: IUserInractionService) {
     super(service)
   }

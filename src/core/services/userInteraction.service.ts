@@ -5,9 +5,8 @@ import { OrmModule } from '../ports/OrmModule'
 import { BaseService } from './base.service'
 
 export abstract class UserInteractionService<
-  TEntity extends ObjectLiteral,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> extends BaseService<TEntity, TFilterParams> {
+  TEntity extends ObjectLiteral
+> extends BaseService<TEntity> {
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
     public table: string,
