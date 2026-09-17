@@ -35,10 +35,10 @@ type RelationEntryConfig<T> = {
   orderBy?: OrderConfig<T>
 }
 
-export class PrismaConverter<T> {
+export class PrismaConverter {
   protected translator = new PrismaTranslator()
 
-  convert(
+  convert<T>(
     options: FindOptions<T>,
     selectorConfig?: ModelSelectorConfig
   ): PrismaFindArgs {
@@ -85,7 +85,7 @@ export class PrismaConverter<T> {
    *  - an array         -> OR between its elements
    *  - explicit `AND` / `OR` keys -> nested logical grouping
    */
-  convertWhere(
+  convertWhere<T>(
     where: WhereCondition<T> | WhereCondition<T>[]
   ): Record<string, any> {
     if (Array.isArray(where)) {
@@ -94,7 +94,7 @@ export class PrismaConverter<T> {
     return this.convertWhereObject(where)
   }
 
-  private convertWhereObject(
+  private convertWhereObject<T>(
     condition: WhereCondition<T>
   ): Record<string, any> {
     const result: Record<string, any> = {}
@@ -148,7 +148,7 @@ export class PrismaConverter<T> {
    * versions) layered in separately — not implemented here yet, flagged
    * for follow-up rather than silently mishandled.
    */
-  convertSelect(select: SelectConfig<T>): Record<string, any> {
+  convertSelect<T>(select: SelectConfig<T>): Record<string, any> {
     const result: Record<string, any> = {}
 
     for (const key of Object.keys(select) as Array<keyof T>) {
@@ -176,7 +176,7 @@ export class PrismaConverter<T> {
    * shape, depending on the mode the caller is operating in (Prisma
    * disallows mixing the two at the same query level — see `convert()`).
    */
-  convertRelations(
+  convertRelations<T>(
     relations: RelationConfig<T>,
     mode: 'select' | 'include',
     selectorConfig?: ModelSelectorConfig
@@ -213,7 +213,7 @@ export class PrismaConverter<T> {
     return result
   }
 
-  private convertRelationConfigEntry(
+  private convertRelationConfigEntry<T>(
     value: RelationEntryConfig<T>,
     mode: 'select' | 'include'
   ): Record<string, any> {
@@ -245,7 +245,7 @@ export class PrismaConverter<T> {
    * precedence. We always emit an array so field order is never left
    * ambiguous, regardless of how many fields are being sorted.
    */
-  convertOrderBy(orderBy: OrderConfig<T>): Record<string, any>[] {
+  convertOrderBy<T>(orderBy: OrderConfig<T>): Record<string, any>[] {
     const result: Record<string, any>[] = []
 
     for (const field of Object.keys(orderBy) as Array<keyof T>) {
@@ -261,7 +261,7 @@ export class PrismaConverter<T> {
     return result
   }
 
-  convertCreateQuery(createQuery: CreateOptions<T>) {
+  convertCreateQuery<T>(createQuery: CreateOptions<T>) {
     return Object.entries(createQuery.data).reduce<LiteralObject>(
       (obj, [key, value]) => {
         if (typeof value === 'object' || Array.isArray(value)) {
@@ -288,7 +288,7 @@ export class PrismaConverter<T> {
    * the Repository Adapter AFTER the query args were built (this class
    * never executes queries or sees result rows itself).
    */
-  resolveTransforms(
+  resolveTransforms<T>(
     relations: RelationConfig<T> | undefined,
     selectorConfig?: ModelSelectorConfig
   ): RelationTransform[] {
