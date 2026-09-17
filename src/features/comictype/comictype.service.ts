@@ -24,7 +24,7 @@ export class ComictypeService extends BaseService<IComictype> {
 
     if (!comictype) throw new AppError(`The item with ID ${id} not found`, 404)
 
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<IManga>()
       .where({
         typeId: id
       })
