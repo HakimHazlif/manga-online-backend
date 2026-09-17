@@ -1,4 +1,8 @@
-export interface ICommentImage {
+import { IChapterCommentImage } from './chapter/chapterCommentImage.interface'
+import { IMangaCommentImage } from './manga/mangaCommentImage.interface'
+import { IPostCommentImage } from './post/postCommentImage.interface'
+
+export interface ICommentImage<FComment> {
   id: string
 
   commentId: string
@@ -9,5 +13,5 @@ export interface ICommentImage {
 
   updatedAt: Date
 
-  comment: IComment
+  comment: FComment
 }
