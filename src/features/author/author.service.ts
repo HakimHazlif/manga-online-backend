@@ -9,8 +9,9 @@ import { ObjectLiteral } from '../../core/ports/Objectliteral'
 // import ormModule from '../../config/ormModule'
 import { BaseService } from '../../core/services/base.service'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { FilterParams } from '../../common/filter.params'
 
-export class AuthorService extends BaseService<IAuthor, FindAuthorParams> {
+export class AuthorService extends BaseService<IAuthor> {
   constructor(
     protected readonly authorRepository: IBaseRepository<IAuthor>,
     private readonly ormModule: OrmModule
