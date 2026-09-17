@@ -8,15 +8,12 @@ export type WhereFieldValue<T> =
   | OperatorValue
   | WhereCondition<T>
   | WhereCondition<T>[]
-  | {
-      AND: (OperatorValue | WhereCondition<T>)[]
-    }
-  | {
-      OR: (OperatorValue | WhereCondition<T>)[]
-    }
 
 export type WhereCondition<T> = {
-  [K in keyof T]?: WhereFieldValue<T[K]>
+  [K in keyof T]?: WhereFieldValue<T[K]> | OperatorValue
+} & {
+  AND?: (OperatorValue | WhereFieldValue<T>)[]
+  OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
 
 type SelectValue<T> =
@@ -66,8 +63,6 @@ export interface UpdateOptions<T> {
 }
 
 export interface FindAndUpdateOptions<T> {
-  findOptions: FindOptions<T> & {
-    where: WhereCondition<T> | WhereCondition<T>[]
-  }
+  findOptions: FindOptions<T>
   data: Partial<T>
 }
