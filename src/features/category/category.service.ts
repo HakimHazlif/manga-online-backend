@@ -3,10 +3,7 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { ICategory } from './category.interface'
 import { BaseService } from '../../core/services/base.service'
 
-export class CategoryService extends BaseService<
-  ICategory,
-  FindCategoryParams
-> {
+export class CategoryService extends BaseService<ICategory> {
   constructor(
     protected readonly categoryRepository: IBaseRepository<ICategory>
   ) {
