@@ -1,8 +1,6 @@
 import fs from 'fs'
 import { CommentImageDto } from './dto/delete-comment-images.dto'
-import {
-  IBaseRepository,
-} from '../../core/ports/BaseRepository'
+import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { ICommentImage } from './commentImage.interface'
 import { BaseService } from '../../core/services/base.service'
 
@@ -13,8 +11,8 @@ export class CommentImageService extends BaseService<ICommentImage> {
     super(commentImageRepository, 'commentImage')
   }
 
-  async insertImages(newImages: { imageUrl: string; commentId: number }[]) {
-    return this.repository.create(newImages)
+  async insertImages(newImages: { imageUrl: string; commentId: string }[]) {
+    return this.repository.create({ data: newImages })
   }
 
   async deleteImages(images: CommentImageDto[]) {
