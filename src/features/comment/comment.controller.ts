@@ -67,7 +67,7 @@ export class CommentController extends BaseController<
     const splitedUrl = req.originalUrl.split('/')
     const isAdmin = splitedUrl?.[7] ?? false
 
-    let where: WhereCondition | WhereCondition[]
+    let where: WhereCondition<IComment> | WhereCondition<IComment>[]
 
     if (isAdmin)
       where = {

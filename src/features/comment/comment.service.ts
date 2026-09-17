@@ -29,7 +29,7 @@ export class CommentService extends BaseService<IComment> {
     pagination: PaginationParams,
     isAllComment: boolean = false
   ): Promise<[IComment[], number]> {
-    const queryBuilder = FindOptionsBuilder.create()
+    const queryBuilder = FindOptionsBuilder.create<IComment>()
       .where({
         commentableId: id,
         commentableType
@@ -135,7 +135,7 @@ export class CommentService extends BaseService<IComment> {
   }
 
   private applyStatusFilter(
-    queryBuilder: FindOptionsBuilder,
+    queryBuilder: FindOptionsBuilder<IComment>,
     commentRequirements: {
       commentableId: string
       commentableType: CommentableTypes
@@ -206,7 +206,9 @@ export class CommentService extends BaseService<IComment> {
     newStatus: CommentStatus
   ): Promise<IComment> {
     const comment = await this.repository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create().where({ id: commentId }).build(),
+      findOptions: FindOptionsBuilder.create<IComment>()
+        .where({ id: commentId })
+        .build(),
       data: { status: newStatus }
     })
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
