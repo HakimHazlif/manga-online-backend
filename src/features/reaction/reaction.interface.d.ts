@@ -1,4 +1,4 @@
-export interface IReaction {
+export interface IReaction<FComment> {
   id: string
 
   userId: string
@@ -13,5 +13,5 @@ export interface IReaction {
 
   user: IUser
 
-  comment: IComment
+  comment: FComment
 }
