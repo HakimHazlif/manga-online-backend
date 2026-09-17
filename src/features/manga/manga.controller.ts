@@ -7,18 +7,15 @@ import { IManga } from './manga.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
+import { FilterParams } from '../../common/filter.params'
 
-export class MangaController extends BaseController<
-  IManga,
-  MangaService,
-  FindMangaParams
-> {
+export class MangaController extends BaseController<IManga, MangaService> {
   constructor(mangaService: MangaService) {
     super(mangaService)
   }
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: FindMangaParams = res.locals.filterQueries
+    const filters: FilterParams<IManga> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
     const search: string = req.query.search as string
