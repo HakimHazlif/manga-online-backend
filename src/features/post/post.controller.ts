@@ -3,11 +3,7 @@ import { PostService } from './post.service'
 import { IPost } from './post.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 
-export class PostController extends BaseController<
-  IPost,
-  PostService,
-  FindPostParams
-> {
+export class PostController extends BaseController<IPost, PostService> {
   constructor(PostService: PostService) {
     super(PostService)
   }
