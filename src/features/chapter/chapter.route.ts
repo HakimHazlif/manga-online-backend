@@ -1,5 +1,5 @@
 import express from 'express'
-import commentRouter from '../../features/comment/comment.route'
+import { createCommentRouter } from '../../features/comment/comment.route'
 import bookmarkRouter from '../bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
 import { CreateChapterDto } from './dto/create-chapter.dto'
@@ -16,6 +16,7 @@ import { authController } from '../user/auth/auth.module'
 import { FindChapterParams } from './dto/find-chapter.params'
 import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
+import { chapterCommentController } from '../comment/chapter/chapterComment.module'
 
 const router = express.Router()
 
@@ -69,7 +70,7 @@ router
     chapterController.delete
   )
 
-router.use('/:id/comments', commentRouter)
+router.use('/:id/comments', createCommentRouter(chapterCommentController))
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
 

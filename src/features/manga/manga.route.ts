@@ -1,5 +1,5 @@
 import express from 'express'
-import commentRouter from '../../features/comment/comment.route'
+import { createCommentRouter } from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
 import ratingRouter from '../rating/rating.route'
@@ -21,6 +21,7 @@ import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 import { FindRatingParams } from '../rating/dto/find-rating-params.dto'
 import { FindChapterParams } from '../chapter/dto/find-chapter.params'
+import { mangaCommentController } from '../comment/manga/mangaComment.module'
 
 const router = express.Router()
 
@@ -119,7 +120,7 @@ router.get(
   mangaController.getSimilarManga
 )
 
-router.use('/:id/comments', commentRouter)
+router.use('/:id/comments', createCommentRouter(mangaCommentController))
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
 router.use('/:id/ratings', ratingRouter)

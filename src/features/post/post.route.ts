@@ -31,4 +31,7 @@ router.post(
   postController.create
 )
 
+// Task: add comment here
+// router.use('/:id/comments', createCommentRouter(postCommentController))
+
 export default router
