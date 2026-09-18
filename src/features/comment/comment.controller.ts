@@ -1,5 +1,9 @@
 import fs from 'fs'
-import { CommentService } from './comment.service'
+import {
+  CommentModel,
+  CommentModelName,
+  CommentService
+} from './comment.service'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
@@ -7,22 +11,22 @@ import { CommentImageService } from './commentImage.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
 import { CommentStatus } from './enums/CommentStatus'
-import { IComment } from './comment.interface'
 import { Op } from '../../core/constants/Operators'
 import { BaseController } from '../../core/controllers/base.controller'
-import { CommentableTypes } from './enums/CommentableTypes'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 
-export class CommentController extends BaseController<
-  IComment,
-  CommentService
-> {
+export class CommentController<
+  TModelName extends CommentModelName,
+  TService extends CommentService<TModelName>
+> extends BaseController<CommentModel<TModelName>, TService> {
   constructor(
-    commentService: CommentService,
-    private readonly commentImageService: CommentImageService
+    commentService: TService,
+    private readonly commentImageService: CommentImageService<
+      CommentModel<TModelName>
+    >
   ) {
     super(commentService)
   }
@@ -30,22 +34,24 @@ export class CommentController extends BaseController<
   create = catchAsync(async (req, res, next) => {
     const { id, commentId } = req.params
     const userId = req.user?.id
-    const type = req.originalUrl.split('/')[3]
     const { content, newImages } = req.body
 
-    const newComment = await this.service.createOne({
+    const data: Partial<CommentModel<TModelName>> = {
       content,
-      commentableType: commentId
-        ? CommentableTypes.replies
-        : (type as CommentableTypes),
-      commentableId: commentId ? commentId : id,
       userId,
       images:
         newImages?.map((image: string) => ({
           imageUrl: image,
           commentId: commentId ? commentId : id
-        })) || []
-    })
+        })) || [],
+      referenceId: id
+    }
+
+    if (commentId) {
+      data.parentId = commentId
+    }
+
+    const newComment = await this.service.createOne(data)
 
     await this.respondAndEmitSocket(req, res, newComment, 'new_comment')
   })
@@ -61,32 +67,28 @@ export class CommentController extends BaseController<
     next()
   })
 
-  getComment = catchAsync(async (req, res, next) => {
+  getUserScopedComment = catchAsync(async (req, res, next) => {
     const user = req.user
     const { commentId } = req.params
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl?.[7] ?? false
 
-    let where: WhereCondition<IComment> | WhereCondition<IComment>[]
+    let where:
+      | WhereCondition<CommentModel<TModelName>>
+      | WhereCondition<CommentModel<TModelName>>[]
 
-    if (isAdmin)
+    if (!user?.id)
       where = {
-        id: Number(commentId)
-      }
-    else if (!user?.id)
-      where = {
-        id: Number(commentId),
+        id: commentId,
         status: CommentStatus.active
       }
     else
       where = [
         {
-          id: Number(commentId),
+          id: commentId,
           userId: user.id,
           status: Op.not(CommentStatus.deleted)
         },
         {
-          id: Number(commentId),
+          id: commentId,
           userId: Op.not(user.id),
           status: CommentStatus.active
         }
@@ -102,28 +104,69 @@ export class CommentController extends BaseController<
     new OkResponse(res, comment).send()
   })
 
-  getCommentsByEntityId = catchAsync(async (req, res, next) => {
-    const user = req.user
-    const { id, commentId } = req.params
-    const splitedUrl = req.originalUrl.split('/')
-    const type = splitedUrl[3]
-    const isAdmin = splitedUrl?.[splitedUrl.length - 1]
-    const pagination: PaginationParams = res.locals.pagination
+  getComment = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
 
-    const [comments, total] = await this.service.findCommentsByEntityId(
-      commentId ? commentId : id,
-      user?.id,
-      commentId ? CommentableTypes.replies : (type as CommentableTypes),
-      pagination,
-      isAdmin === 'admin'
+    let where: WhereCondition<CommentModel<TModelName>> = {
+      id: commentId
+    }
+
+    const comment = await this.service.findOneBy(
+      where,
+      'user',
+      'images',
+      'reactions'
     )
 
-    if (!comments)
-      return next(new AppError(`ID: ${id} لا وجود لتعليق مرتبط بـ`, 404))
+    new OkResponse(res, comment).send()
+  })
+
+  getUserScopedCommentsByResource = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id, commentId } = req.params
+    const pagination: PaginationParams = res.locals.pagination
+
+    const commentQueryProps = {
+      where: {
+        referenceId: id,
+        parentId: commentId ?? null,
+        userId: user?.id
+      },
+      pagination
+    }
+
+    const [comments, total] =
+      await this.service.findUserScopedComments(commentQueryProps)
 
     new OkResponseWithMetadata(
       res,
-      comments,
+      comments || [],
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  getAllCommentsByResource = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id, commentId } = req.params
+    const pagination: PaginationParams = res.locals.pagination
+
+    const commentQueryProps = {
+      where: {
+        referenceId: id,
+        parentId: commentId ?? null,
+        userId: user?.id
+      },
+      pagination
+    }
+
+    const [comments, total] =
+      await this.service.findAllComments(commentQueryProps)
+
+    new OkResponseWithMetadata(
+      res,
+      comments || [],
       pagination.offset,
       pagination.limit,
       total
@@ -237,7 +280,7 @@ export class CommentController extends BaseController<
   updateCommentBycreateImages = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
     const { newImages } = req.body
-    const comment = res.locals.comment as IComment
+    const comment = res.locals.comment as CommentModel<TModelName>
 
     const allImages = [...comment.images, ...newImages]
 
@@ -288,7 +331,7 @@ export class CommentController extends BaseController<
   private respondAndEmitSocket = async (
     req: HttpRequest,
     res: Response,
-    comment: IComment,
+    comment: CommentModel<TModelName>,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'
   ) => {
     // if null that means it's not a reply.
