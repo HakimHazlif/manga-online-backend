@@ -37,13 +37,13 @@ export interface IBaseRepository<TEntity> {
 
   // create(entityLike: Partial<TEntity>): Promise<TEntity>
   // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
-  aggregate(
+  aggregate<AggregateResult>(
     options: AggregateOptions<TEntity> & { groupBy: string | string[] }
   ): Promise<AggregateResult[]>
-  aggregate(
+  aggregate<AggregateResult>(
     options: AggregateOptions<TEntity> & { groupBy?: undefined }
   ): Promise<AggregateResult>
-  aggregate(
+  aggregate<AggregateResult>(
     options: AggregateOptions<TEntity>
   ): Promise<AggregateResult | AggregateResult[]>
 
