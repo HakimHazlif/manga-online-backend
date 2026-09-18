@@ -4,11 +4,16 @@ import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { ICommentImage } from './commentImage.interface'
 import { BaseService } from '../../core/services/base.service'
 
-export class CommentImageService extends BaseService<ICommentImage> {
+export class CommentImageService<FComment> extends BaseService<
+  ICommentImage<FComment>
+> {
   constructor(
-    protected readonly commentImageRepository: IBaseRepository<ICommentImage>
+    protected readonly commentImageRepository: IBaseRepository<
+      ICommentImage<FComment>
+    >,
+    table: 'mangaCommentImage' | 'chapterCommentImage' | 'postCommentImage'
   ) {
-    super(commentImageRepository, 'commentImage')
+    super(commentImageRepository, table)
   }
 
   async insertImages(newImages: { imageUrl: string; commentId: string }[]) {
