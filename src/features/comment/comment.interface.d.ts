@@ -1,5 +1,3 @@
-import { IManga } from '../../manga/manga.interface'
-
 export interface IComment<FEntity, FReaction, FImage> {
   id: string
 
