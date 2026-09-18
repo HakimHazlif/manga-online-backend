@@ -1,4 +1,5 @@
 import { IPost } from '../../post/post.interface'
+import { IComment } from '../comment.interface'
 import { IPostCommentImage } from './postCommentImage.interface'
 import { IPostReaction } from './postReaction.interface'
 
