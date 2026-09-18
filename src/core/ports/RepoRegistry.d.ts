@@ -16,6 +16,12 @@ import { IBookmark } from '../../features/bookmark/bookmark.interface'
 import { IFavorite } from '../../features/favorite/favorite.interface'
 import { IRating } from '../../features/rating/rating.interface'
 import { IUser } from '../../features/user/user.interface'
+import { IChapterComment } from '../../features/comment/chapter/chapterComment.inteface'
+import { IMangaComment } from '../../features/comment/manga/mangaComment.inteface'
+import { IPostComment } from '../../features/comment/post/postComment.inteface'
+import { IMangaCommentImage } from '../../features/comment/manga/mangaCommentImage.interface'
+import { IChapterCommentImage } from '../../features/comment/chapter/chapterCommentImage.interface'
+import { IPostCommentImage } from '../../features/comment/post/postCommentImage.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>
@@ -35,4 +41,10 @@ export interface RepoRegistry {
   Favorite: IBaseRepository<IFavorite>
   Rating: IBaseRepository<IRating>
   User: IBaseRepository<IUser>
+  MangaComment: IBaseRepository<IMangaComment>
+  ChapterComment: IBaseRepository<IChapterComment>
+  PostComment: IBaseRepository<IPostComment>
+  MangaCommentImage: IBaseRepository<IMangaCommentImage>
+  ChapterCommentImage: IBaseRepository<IChapterCommentImage>
+  PostCommentImage: IBaseRepository<IPostCommentImage>
 }
