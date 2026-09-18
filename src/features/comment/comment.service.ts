@@ -1,4 +1,3 @@
-import { Comment } from '../../adapters/typeorm/entities/comment.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
@@ -6,168 +5,376 @@ import { CommentStatus } from './enums/CommentStatus'
 import { IComment } from './comment.interface'
 import { BaseService } from '../../core/services/base.service'
 import { CommentableTypes } from './enums/CommentableTypes'
-import { OrmModule } from '../../core/ports/OrmModule'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import { IManga } from '../manga/manga.interface'
+import { IMangaReaction } from './manga/mangaReaction.interface'
+import { IMangaCommentImage } from './manga/mangaCommentImage.interface'
+import { IChapter } from '../chapter/chapter.interface'
+import { IChapterReaction } from './chapter/chapterReaction.interface'
+import { IChapterCommentImage } from './chapter/chapterCommentImage.interface'
+import { IPost } from '../post/post.interface'
+import { IPostCommentImage } from './post/postCommentImage.interface'
+import { IPostReaction } from './post/postReaction.interface'
 
-export class CommentService extends BaseService<IComment> {
-  constructor(
-    protected readonly commentRepository: IBaseRepository<IComment>,
-    private readonly ormModule: OrmModule
-  ) {
-    super(commentRepository, 'comment')
+export type CommentModelName = 'mangaComment' | 'chapterComment' | 'postComment'
+
+export type CommentConfig = {
+  mangaComment: {
+    entity: IManga
+    reaction: IMangaReaction
+    image: IMangaCommentImage
   }
 
-  async findCommentById(commentId: string): Promise<IComment | null> {
+  chapterComment: {
+    entity: IChapter
+    reaction: IChapterReaction
+    image: IChapterCommentImage
+  }
+
+  postComment: {
+    entity: IPost
+    reaction: IPostReaction
+    image: IPostCommentImage
+  }
+}
+
+export type CommentModel<T extends CommentModelName> = IComment<
+  CommentConfig[T]['entity'],
+  CommentConfig[T]['reaction'],
+  CommentConfig[T]['image']
+>
+
+export class CommentService<
+  TModelName extends CommentModelName
+> extends BaseService<CommentModel<TModelName>> {
+  constructor(
+    protected readonly commentRepository: IBaseRepository<
+      CommentModel<TModelName>
+    >,
+    table: TModelName
+  ) {
+    super(commentRepository, table)
+  }
+
+  async findCommentById(
+    commentId: string
+  ): Promise<CommentModel<TModelName> | null> {
     return await this.repository.findOneBy({ id: commentId })
   }
 
-  async findCommentsByEntityId(
-    id: string,
-    currentUserId: string | undefined,
-    commentableType: CommentableTypes,
-    pagination: PaginationParams,
-    isAllComment: boolean = false
-  ): Promise<[IComment[], number]> {
-    const queryBuilder = FindOptionsBuilder.create<IComment>()
-      .where({
-        commentableId: id,
-        commentableType
-      })
-      .relations({
-        user: true,
-        images: true,
-        reactions: true
-      })
-      .select({
-        user: {
-          id: true,
-          username: true,
-          avatar: true,
-          providerId: true
-        }
+  // Find manga, chapter, or post's comments using referenceId
+  async findUserScopedComments({
+    where: { referenceId, parentId = null, userId },
+    pagination
+  }: {
+    where: {
+      referenceId: string
+      parentId: string | null
+      userId: string | undefined
+    }
+    pagination: PaginationParams
+  }): Promise<[CommentModel<TModelName>[], number]> {
+    const queryBuilder = FindOptionsBuilder.create<
+      CommentModel<TModelName>
+    >().where({ referenceId, parentId })
+
+    if (!userId) queryBuilder.andWhere({ status: 'active' })
+    else
+      queryBuilder.andWhere({
+        OR: [
+          {
+            userId,
+            status: Op.not('deleted')
+          },
+          {
+            userId: Op.not(userId),
+            status: 'active'
+          }
+        ]
       })
 
-    this.applyStatusFilter(
-      queryBuilder,
-      {
-        commentableId: id,
-        commentableType
-      },
-      currentUserId,
-      isAllComment
-    )
+    return this.findComments(queryBuilder, { userId }, pagination)
+  }
 
-    queryBuilder
-      .orderBy({ createdAt: 'DESC' })
-      .skip(pagination.offset)
-      .take(pagination.limit)
+  // Find manga, chapter, or post's comments using referenceId
+  async findAllComments({
+    where: { referenceId },
+    pagination
+  }: {
+    where: {
+      referenceId: string
+    }
+    pagination: PaginationParams
+  }): Promise<[CommentModel<TModelName>[], number]> {
+    const queryBuilder = FindOptionsBuilder.create<
+      CommentModel<TModelName>
+    >().where({ referenceId })
 
+    return this.findComments(queryBuilder, { userId: undefined }, pagination)
+  }
+
+  private async findComments(
+    queryBuilder: FindOptionsBuilder<CommentModel<TModelName>>,
+    { userId }: { userId: string | undefined },
+    pagination: PaginationParams
+  ): Promise<[CommentModel<TModelName>[], number]> {
     const [comments, total] = await this.repository.findAndCount(
-      queryBuilder.build()
+      queryBuilder
+        .relations({
+          user: true,
+          images: true,
+          reactions: true
+        })
+        .select({
+          user: {
+            id: true,
+            username: true,
+            avatar: true,
+            providerId: true
+          }
+        })
+        .orderBy({ createdAt: 'DESC' })
+        .skip(pagination.offset)
+        .take(pagination.limit)
+        .build()
     )
 
     if (!comments.length) return [[], total]
 
     let repliesCountMap = await this.getRepliesCountMap(
-      comments.map((c: IComment) => c.id),
-      currentUserId
+      {
+        commentIds: comments.map((c) => c.id),
+        userId
+      },
+      true
     )
 
-    const enrichedComments = comments.map((comment: IComment) => ({
-      ...comment,
-      repliesCount: repliesCountMap[comment.id] || 0
-    }))
+    const enrichedComments = comments.map(
+      (comment: CommentModel<TModelName>) => ({
+        ...comment,
+        repliesCount: repliesCountMap[comment.id] || 0
+      })
+    )
 
     return [enrichedComments, total]
   }
 
+  // Task: remove this method after replaced it
+  // async findCommentsByEntityId(
+  //   id: string,
+  //   currentUserId: string | undefined,
+  //   commentableType: CommentableTypes,
+  //   pagination: PaginationParams,
+  //   isAllComment: boolean = false
+  // ): Promise<[CommentModel<TModelName>[], number]> {
+  //   const where: WhereCondition<CommentModel<TModelName>> = {}
+
+  //   if (commentableType === CommentableTypes.replies) {
+  //     where.parentId = id
+  //   } else {
+  //     where.referenceId = id
+  //   }
+
+  //   const queryBuilder = FindOptionsBuilder.create<
+  //     CommentModel<TModelName>
+  //   >()
+  //     .where(where)
+  //     .relations({
+  //       user: true,
+  //       images: true,
+  //       reactions: true
+  //     })
+  //     .select({
+  //       user: {
+  //         id: true,
+  //         username: true,
+  //         avatar: true,
+  //         providerId: true
+  //       }
+  //     })
+
+  //   this.applyStatusFilter(
+  //     queryBuilder,
+  //     {
+  //       commentableId: id,
+  //       commentableType
+  //     },
+  //     currentUserId,
+  //     isAllComment
+  //   )
+
+  //   queryBuilder
+  //     .orderBy({ createdAt: 'DESC' })
+  //     .skip(pagination.offset)
+  //     .take(pagination.limit)
+
+  //   const [comments, total] = await this.repository.findAndCount(
+  //     queryBuilder.build()
+  //   )
+
+  //   if (!comments.length) return [[], total]
+
+  //   let repliesCountMap = await this.getRepliesCountMap(
+  //     comments.map((c: CommentModel<TModelName>) => c.id),
+  //     currentUserId
+  //   )
+
+  //   const enrichedComments = comments.map(
+  //     (comment: CommentModel<TModelName>) => ({
+  //       ...comment,
+  //       repliesCount: repliesCountMap[comment.id] || 0
+  //     })
+  //   )
+
+  //   return [enrichedComments, total]
+  // }
+
   private async getRepliesCountMap(
-    commentIds: string[],
-    currentUserId: string | undefined
-  ): Promise<Record<string, number>> {
-    let sqlString = `
-        SELECT 
-          reply.commentable_id AS commentId, 
-          COUNT(reply.id) AS count 
-        FROM comment reply
-        WHERE reply.commentable_type = ?
-        AND reply.commentable_id IN (?)
-      `
-
-    const sqlParameters: (CommentableTypes | string | string[])[] = [
-      CommentableTypes.replies,
-      commentIds
-    ]
-
-    if (!currentUserId) {
-      sqlString += ` AND reply.status = "active"`
-    }
-    // queryBuilder.andWhere({ status: 'active' })
-    else {
-      sqlString += ` AND (
-          reply.user_id = ? AND reply.status != "deleted"
-          OR reply.user_id != ? AND reply.status = "active"
-        )
-      `
-
-      sqlParameters.push(currentUserId)
-      sqlParameters.push(currentUserId)
-    }
-
-    sqlString += ` GROUP BY reply.commentable_id`
-
-    const repliesCountRaw = await this.ormModule.sqlQuery(
-      sqlString,
-      sqlParameters
-    )
-
-    return repliesCountRaw.reduce(
-      (
-        map: Record<string, number>,
-        row: { commentId: string; count: string }
-      ) => {
-        map[row.commentId] = parseInt(row.count, 10)
-        return map
-      },
-      {} as Record<string, number>
-    )
-  }
-
-  private applyStatusFilter(
-    queryBuilder: FindOptionsBuilder<IComment>,
-    commentRequirements: {
-      commentableId: string
-      commentableType: CommentableTypes
+    {
+      commentIds,
+      userId
+    }: {
+      commentIds: string[]
+      userId: string | undefined
     },
-    currentUserId: string | undefined,
-    isAllComment: boolean
-  ) {
-    if (isAllComment) return queryBuilder.where(commentRequirements)
+    all: boolean = false
+  ): Promise<Record<string, number>> {
+    const repliesCount = await this.repository.aggregate<{
+      parentId: string
+      count: number
+    }>({
+      groupBy: ['parentId'],
+      where: this.buildRepliesCountWhere({ userId, commentIds }, all),
+      count: { id: { AS: 'count' } }
+    })
 
-    if (!currentUserId)
-      queryBuilder.andWhere({ ...commentRequirements, status: 'active' })
-    else
-      queryBuilder.andWhere({
-        OR: [
-          {
-            ...commentRequirements,
-            userId: currentUserId,
-            status: Op.not('deleted')
-          },
-          {
-            ...commentRequirements,
-            userId: Op.not(currentUserId),
-            status: 'active'
-          }
-        ]
-      })
+    return repliesCount.reduce<Record<string, number>>((map, row) => {
+      map[row.parentId] = row.count
+      return map
+    }, {})
   }
+
+  private buildRepliesCountWhere(
+    {
+      userId,
+      commentIds
+    }: { userId: string | undefined; commentIds: string[] },
+    all: boolean = false
+  ): WhereCondition<CommentModel<TModelName>> {
+    const where: WhereCondition<CommentModel<TModelName>> = {
+      parentId: Op.in(commentIds)
+    }
+
+    if (all) return where
+
+    if (!userId) where.status = 'active'
+    else {
+      where['OR'] = [
+        {
+          userId,
+          status: Op.not('deleted')
+        },
+        {
+          userId: Op.not(userId),
+          status: 'active'
+        }
+      ]
+    }
+
+    return where
+  }
+
+  // private async getRepliesCountMap(
+  //   commentIds: string[],
+  //   currentUserId: string | undefined
+  // ): Promise<Record<string, number>> {
+  //   let sqlString = `
+  //       SELECT
+  //         reply.commentable_id AS commentId,
+  //         COUNT(reply.id) AS count
+  //       FROM comment reply
+  //       WHERE reply.commentable_type = ?
+  //       AND reply.commentable_id IN (?)
+  //     `
+
+  //   const sqlParameters: (CommentableTypes | string | string[])[] = [
+  //     CommentableTypes.replies,
+  //     commentIds
+  //   ]
+
+  //   if (!currentUserId) {
+  //     sqlString += ` AND reply.status = "active"`
+  //   }
+  //   // queryBuilder.andWhere({ status: 'active' })
+  //   else {
+  //     sqlString += ` AND (
+  //         reply.user_id = ? AND reply.status != "deleted"
+  //         OR reply.user_id != ? AND reply.status = "active"
+  //       )
+  //     `
+
+  //     sqlParameters.push(currentUserId)
+  //     sqlParameters.push(currentUserId)
+  //   }
+
+  //   sqlString += ` GROUP BY reply.commentable_id`
+
+  //   const repliesCountRaw = await this.ormModule.sqlQuery(
+  //     sqlString,
+  //     sqlParameters
+  //   )
+
+  //   return repliesCountRaw.reduce(
+  //     (
+  //       map: Record<string, number>,
+  //       row: { commentId: string; count: string }
+  //     ) => {
+  //       map[row.commentId] = parseInt(row.count, 10)
+  //       return map
+  //     },
+  //     {} as Record<string, number>
+  //   )
+  // }
+
+  // private applyStatusFilter(
+  //   queryBuilder: FindOptionsBuilder<CommentModel<TModelName>>,
+  //   commentRequirements: {
+  //     commentableId: string
+  //     commentableType: CommentableTypes
+  //   },
+  //   currentUserId: string | undefined,
+  //   isAllComment: boolean
+  // ): void {
+  //   if (isAllComment) {
+  //     queryBuilder.where(commentRequirements)
+  //     return
+  //   }
+
+  //   if (!currentUserId)
+  //     queryBuilder.andWhere({ ...commentRequirements, status: 'active' })
+  //   else
+  //     queryBuilder.andWhere({
+  //       OR: [
+  //         {
+  //           ...commentRequirements,
+  //           userId: currentUserId,
+  //           status: Op.not('deleted')
+  //         },
+  //         {
+  //           ...commentRequirements,
+  //           userId: Op.not(currentUserId),
+  //           status: 'active'
+  //         }
+  //       ]
+  //     })
+  // }
 
   async deleteCommentAndReplies(
     commentId: string,
     userId: string
-  ): Promise<IComment> {
+  ): Promise<CommentModel<TModelName>> {
     const updatedComment = await this.repository.findOneAndUpdate({
       findOptions: { where: { id: commentId, userId } },
       data: { status: CommentStatus.deleted }
@@ -204,9 +411,9 @@ export class CommentService extends BaseService<IComment> {
   async updateCommentStatusByAdmin(
     commentId: string,
     newStatus: CommentStatus
-  ): Promise<IComment> {
+  ): Promise<CommentModel<TModelName>> {
     const comment = await this.repository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create<IComment>()
+      findOptions: FindOptionsBuilder.create<CommentModel<TModelName>>()
         .where({ id: commentId })
         .build(),
       data: { status: newStatus }
