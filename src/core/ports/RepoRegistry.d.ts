@@ -22,6 +22,9 @@ import { IPostComment } from '../../features/comment/post/postComment.inteface'
 import { IMangaCommentImage } from '../../features/comment/manga/mangaCommentImage.interface'
 import { IChapterCommentImage } from '../../features/comment/chapter/chapterCommentImage.interface'
 import { IPostCommentImage } from '../../features/comment/post/postCommentImage.interface'
+import { IMangaReaction } from '../../features/comment/manga/mangaReaction.interface'
+import { IChapterReaction } from '../../features/comment/chapter/chapterReaction.interface'
+import { IPostReaction } from '../../features/comment/post/postReaction.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>
@@ -47,4 +50,7 @@ export interface RepoRegistry {
   MangaCommentImage: IBaseRepository<IMangaCommentImage>
   ChapterCommentImage: IBaseRepository<IChapterCommentImage>
   PostCommentImage: IBaseRepository<IPostCommentImage>
+  MangaReaction: IBaseRepository<IMangaReaction>
+  ChapterReaction: IBaseRepository<IChapterReaction>
+  PostReaction: IBaseRepository<IPostReaction>
 }
