@@ -1,4 +1,4 @@
-import { composer } from '../../config/ormModule'
+import { composer } from '../../../config/ormModule'
 import { ReactionController } from './reaction.controller'
 import { ReactionService } from './reaction.service'
 

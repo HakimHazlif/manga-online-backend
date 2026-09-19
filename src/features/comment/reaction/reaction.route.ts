@@ -1,10 +1,10 @@
 import express from 'express'
 import { ReactionDto } from './dto/reaction.dto'
-import { commentController } from '../comment/comment.module'
+import { commentController } from '../comment.module'
 import { reactionController } from './reaction.module'
-import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
-import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
-import { authController } from '../user/auth/auth.module'
+import { validRequiredParams } from '../../../middlewares/requests/validateRequestParams'
+import { validateBodyDto } from '../../../middlewares/requests/validateBodyDto.middleware'
+import { authController } from '../../user/auth/auth.module'
 
 const router = express.Router()
 

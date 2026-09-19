@@ -1,8 +1,8 @@
-import { BaseController } from '../../core/controllers/base.controller'
-import catchAsync from '../../utils/catchAsync'
-import AppError from '../../utils/error/AppError'
-import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { OkResponse } from '../../utils/response/OkResponse'
+import { BaseController } from '../../../core/controllers/base.controller'
+import catchAsync from '../../../utils/catchAsync'
+import AppError from '../../../utils/error/AppError'
+import { CreatedResponse } from '../../../utils/response/CreateResponse'
+import { OkResponse } from '../../../utils/response/OkResponse'
 import { IReaction } from './reaction.interface'
 import { ReactionService } from './reaction.service'
 
