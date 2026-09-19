@@ -11,6 +11,8 @@ import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.midd
 import { authController } from '../user/auth/auth.module'
 import { CommentModelName, CommentService } from './comment.service'
 import { CommentController } from './comment.controller'
+import { ReactionController } from './reaction/reaction.controller'
+import { ReactionModelName, ReactionService } from './reaction/reaction.service'
 
 /* 
 chapters/:id/comments (GET - POST)
@@ -41,6 +43,10 @@ export function createCommentRouter(
   commentController: CommentController<
     CommentModelName,
     CommentService<CommentModelName>
+  >,
+  reactionController: ReactionController<
+    ReactionModelName,
+    ReactionService<ReactionModelName>
   >
 ) {
   const router = express.Router({ mergeParams: true })
@@ -182,6 +188,11 @@ export function createCommentRouter(
       restrictToUser,
       commentController.deleteCommentByAdmin
     )
+
+  router.use(
+    '/:commentId',
+    createCommentRouter(commentController, reactionController)
+  )
 
   return router
 }

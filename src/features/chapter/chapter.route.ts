@@ -17,6 +17,7 @@ import { FindChapterParams } from './dto/find-chapter.params'
 import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 import { chapterCommentController } from '../comment/chapter/chapterComment.module'
+import { chapterReactionController } from '../comment/chapter/chapterReaction.module'
 
 const router = express.Router()
 
@@ -70,7 +71,10 @@ router
     chapterController.delete
   )
 
-router.use('/:id/comments', createCommentRouter(chapterCommentController))
+router.use(
+  '/:id/comments',
+  createCommentRouter(chapterCommentController, chapterReactionController)
+)
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
 
