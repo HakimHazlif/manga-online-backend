@@ -24,13 +24,6 @@ model ChapterComment {
   images           ChapterCommentImage[]
 
   @@index([parentId])
-  @@index([chapterId])
+  @@index([referenceId])
   @@map("chapter_comment")
-}
-
-
-enum CommentStatus {
-  active
-  deleted
-  hidden
 }

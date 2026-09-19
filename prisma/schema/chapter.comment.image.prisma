@@ -1,4 +1,4 @@
-model MangaCommentImage {
+model ChapterCommentImage {
   id           String     @id @default(uuid())
 
   commentId    String     @map("comment_id")
