@@ -28,9 +28,3 @@ enum CommentableType {
   replies
 }
 
-
-enum CommentStatus {
-  active
-  deleted
-  hidden
-}
