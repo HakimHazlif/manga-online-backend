@@ -39,11 +39,17 @@ model User {
 
   passwordChangedAt     DateTime?    @map("password_changed_at") @db.Timestamp(0)
 
-
+  // Task: remove Comment and Reaction models
   chapters              Chapter[]
   manga                 Manga[]
-  reactions             Reaction[]
   comments              Comment[]
+  mangaComments         MangaComment[]
+  chapterComments       ChapterComment[]
+  postComments          PostComment[]
+  reactions             Reaction[]
+  mangaReactions        MangaReaction[]
+  chapterReactions      ChapterReaction[]
+  postReactions         PostReaction[]
   ratings               Rating[]
   posts                 Post[]
   bookmarks             Bookmark[]
