@@ -174,8 +174,8 @@ export class CommentController<
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
-    const commentId = Number(req.params.commentId)
-    const userId = Number(req.user?.id)
+    const commentId = req.params.commentId
+    const userId = req.user?.id
 
     const updatedComment = await this.service.findOneAndUpdate(
       {
@@ -194,11 +194,11 @@ export class CommentController<
   deleteOwnComment = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    if (!req.user?.id) {
+    if (!req.user) {
       return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
     }
 
-    const userId = req.user?.id
+    const userId = req.user.id
     const deletedComment = await this.service.deleteCommentAndReplies(
       commentId,
       userId
@@ -208,8 +208,6 @@ export class CommentController<
   })
 
   updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl[7]
     const { commentId } = req.params
     const { status } = req.body
 
@@ -221,10 +219,6 @@ export class CommentController<
           400
         )
       )
-
-    if (!isAdmin)
-      // aditional layer of security
-      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
 
     const updatedComment = await this.service.updateCommentStatusByAdmin(
       commentId,
@@ -252,18 +246,11 @@ export class CommentController<
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl[7]
     const { commentId } = req.params
 
-    if (!isAdmin)
-      // aditional layer of security
-      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
+    const item = await this.service.findOneBy({ id: commentId }, 'images')
 
-    const item = await this.service.findOneBy(
-      { id: Number(commentId) },
-      'images'
-    )
+    await this.service.deleteById(commentId)
 
     if (item.images.length)
       item.images.forEach((img) =>
@@ -271,8 +258,6 @@ export class CommentController<
           if (err) console.error('Error deleting image file:', err)
         })
       )
-
-    await this.service.deleteById(commentId)
 
     await this.respondAndEmitSocket(req, res, item, 'comment_delete')
   })
@@ -334,39 +319,33 @@ export class CommentController<
     comment: CommentModel<TModelName>,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'
   ) => {
-    // if null that means it's not a reply.
-    // if reply, the container will be invalidated by react query.
-    const containerComment = await this.service.findCommentById(
-      comment.commentableId
-    )
+    const commentId = comment.parentId || comment.referenceId
+    const parentComment = await this.service.findCommentById(commentId)
+    const parentCommentId =
+      parentComment?.parentId || parentComment?.referenceId
 
+    // Task: Update frontend side to recieve this new version of data
     const modifiedComment =
       eventName === 'comment_delete'
         ? {
-            commentableId: comment.commentableId,
-            commentableType: comment.commentableType,
-            containerComment: containerComment
+            commentId,
+            parentComment: parentCommentId
               ? {
-                  commentableId: containerComment.commentableId,
-                  commentableType: containerComment.commentableType
+                  parentCommentId
                 }
               : null
           }
         : {
             ...comment,
-            containerComment: containerComment
+            parentComment: parentCommentId
               ? {
-                  commentableId: containerComment.commentableId,
-                  commentableType: containerComment.commentableType
+                  parentCommentId
                 }
               : null
           }
 
     const io = req.app.get('io')
-    io.to(`${comment.commentableType}_${comment.commentableId}`).emit(
-      eventName,
-      modifiedComment
-    )
+    io.to(`comments_${commentId}`).emit(eventName, modifiedComment)
 
     if (eventName === 'new_comment')
       new CreatedResponse(res, modifiedComment).send()
