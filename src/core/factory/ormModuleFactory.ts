@@ -107,7 +107,10 @@ export class OrmModuleFactory {
           'PostComment',
           'MangaCommentImage',
           'ChapterCommentImage',
-          'PostCommentImage'
+          'PostCommentImage',
+          'MangaReaction',
+          'ChapterReaction',
+          'PostReaction'
         ])
 
         return {
