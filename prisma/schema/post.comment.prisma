@@ -1,4 +1,4 @@
-model MangaComment {
+model PostComment {
   id              String          @id @default(uuid())
 
   content         String          @db.Text
@@ -24,13 +24,6 @@ model MangaComment {
   images           PostCommentImage[]
 
   @@index([parentId])
-  @@index([postId])
+  @@index([referenceId])
   @@map("post_comment")
-}
-
-
-enum CommentStatus {
-  active
-  deleted
-  hidden
 }
