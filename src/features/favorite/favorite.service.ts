@@ -12,7 +12,10 @@ export class FavoriteService extends UserInteractionService<IFavorite> {
   }
 
   async getFavoriteMangaCount(id: string): Promise<number> {
-    const result = await this.repository.aggregate({
+    const result = await this.repository.aggregate<{
+      mangaId: string
+      count_id: number
+    }>({
       where: { mangaId: id },
       count: { id: true }
     })
@@ -24,7 +27,10 @@ export class FavoriteService extends UserInteractionService<IFavorite> {
   }
 
   async getFavoriteChaptersCount(id: string): Promise<number> {
-    const result = await this.repository.aggregate({
+    const result = await this.repository.aggregate<{
+      chapterId: string
+      count_id: number
+    }>({
       where: { chapterId: id },
       count: { id: true }
     })

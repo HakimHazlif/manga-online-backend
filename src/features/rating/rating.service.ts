@@ -34,7 +34,10 @@ export class RatingService extends BaseService<IRating> {
   }
 
   async getRatedMangaCount(id: string): Promise<number> {
-    const result = await this.repository.aggregate({
+    const result = await this.repository.aggregate<{
+      mangaId: string
+      count_id: number
+    }>({
       where: { mangaId: id },
       count: { id: true }
     })
