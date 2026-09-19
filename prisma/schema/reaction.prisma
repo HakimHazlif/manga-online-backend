@@ -17,12 +17,3 @@ model Reaction {
 
   @@map("reaction")
 }
-
-enum ReactionType {
-  like 
-  love 
-  haha 
-  wow 
-  sad 
-  angry 
-}
