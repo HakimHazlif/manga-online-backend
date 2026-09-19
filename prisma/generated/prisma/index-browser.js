@@ -156,6 +156,25 @@ exports.Prisma.CategoryMangaScalarFieldEnum = {
   categoryId: 'categoryId'
 };
 
+exports.Prisma.ChapterCommentImageScalarFieldEnum = {
+  id: 'id',
+  commentId: 'commentId',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ChapterCommentScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  status: 'status',
+  userId: 'userId',
+  parentId: 'parentId',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.ChapterScalarFieldEnum = {
   id: 'id',
   slug: 'slug',
@@ -165,6 +184,15 @@ exports.Prisma.ChapterScalarFieldEnum = {
   views: 'views',
   mangaId: 'mangaId',
   userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ChapterReactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  commentId: 'commentId',
+  reactionType: 'reactionType',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -204,6 +232,25 @@ exports.Prisma.FavoriteScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.MangaCommentImageScalarFieldEnum = {
+  id: 'id',
+  commentId: 'commentId',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MangaCommentScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  status: 'status',
+  userId: 'userId',
+  parentId: 'parentId',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.MangaScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -221,6 +268,15 @@ exports.Prisma.MangaScalarFieldEnum = {
   views: 'views',
   bulkStatus: 'bulkStatus',
   artist: 'artist',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MangaReactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  commentId: 'commentId',
+  reactionType: 'reactionType',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -249,6 +305,25 @@ exports.Prisma.PermissionRoleScalarFieldEnum = {
   roleId: 'roleId'
 };
 
+exports.Prisma.PostCommentImageScalarFieldEnum = {
+  id: 'id',
+  commentId: 'commentId',
+  imageUrl: 'imageUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PostCommentScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  status: 'status',
+  userId: 'userId',
+  parentId: 'parentId',
+  referenceId: 'referenceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.PostScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
@@ -256,6 +331,15 @@ exports.Prisma.PostScalarFieldEnum = {
   status: 'status',
   content: 'content',
   mangaId: 'mangaId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PostReactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  commentId: 'commentId',
+  reactionType: 'reactionType',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -343,13 +427,6 @@ exports.BookmarkStatus = exports.$Enums.BookmarkStatus = {
   Planned: 'Planned'
 };
 
-exports.CommentableType = exports.$Enums.CommentableType = {
-  manga: 'manga',
-  chapters: 'chapters',
-  posts: 'posts',
-  replies: 'replies'
-};
-
 exports.CommentStatus = exports.$Enums.CommentStatus = {
   active: 'active',
   deleted: 'deleted',
@@ -363,6 +440,13 @@ exports.ReactionType = exports.$Enums.ReactionType = {
   wow: 'wow',
   sad: 'sad',
   angry: 'angry'
+};
+
+exports.CommentableType = exports.$Enums.CommentableType = {
+  manga: 'manga',
+  chapters: 'chapters',
+  posts: 'posts',
+  replies: 'replies'
 };
 
 exports.OAuthProvider = exports.$Enums.OAuthProvider = {
@@ -387,16 +471,25 @@ exports.Prisma.ModelName = {
   Bookmark: 'Bookmark',
   Category: 'Category',
   CategoryManga: 'CategoryManga',
+  ChapterCommentImage: 'ChapterCommentImage',
+  ChapterComment: 'ChapterComment',
   Chapter: 'Chapter',
+  ChapterReaction: 'ChapterReaction',
   Comictype: 'Comictype',
   Comment: 'Comment',
   CommentImage: 'CommentImage',
   Favorite: 'Favorite',
+  MangaCommentImage: 'MangaCommentImage',
+  MangaComment: 'MangaComment',
   Manga: 'Manga',
+  MangaReaction: 'MangaReaction',
   Page: 'Page',
   Permission: 'Permission',
   PermissionRole: 'PermissionRole',
+  PostCommentImage: 'PostCommentImage',
+  PostComment: 'PostComment',
   Post: 'Post',
+  PostReaction: 'PostReaction',
   Rating: 'Rating',
   Reaction: 'Reaction',
   Role: 'Role',

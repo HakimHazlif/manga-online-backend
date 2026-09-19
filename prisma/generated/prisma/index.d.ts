@@ -39,10 +39,25 @@ export type Category = $Result.DefaultSelection<Prisma.$CategoryPayload>
  */
 export type CategoryManga = $Result.DefaultSelection<Prisma.$CategoryMangaPayload>
 /**
+ * Model ChapterCommentImage
+ * 
+ */
+export type ChapterCommentImage = $Result.DefaultSelection<Prisma.$ChapterCommentImagePayload>
+/**
+ * Model ChapterComment
+ * 
+ */
+export type ChapterComment = $Result.DefaultSelection<Prisma.$ChapterCommentPayload>
+/**
  * Model Chapter
  * 
  */
 export type Chapter = $Result.DefaultSelection<Prisma.$ChapterPayload>
+/**
+ * Model ChapterReaction
+ * 
+ */
+export type ChapterReaction = $Result.DefaultSelection<Prisma.$ChapterReactionPayload>
 /**
  * Model Comictype
  * 
@@ -64,10 +79,25 @@ export type CommentImage = $Result.DefaultSelection<Prisma.$CommentImagePayload>
  */
 export type Favorite = $Result.DefaultSelection<Prisma.$FavoritePayload>
 /**
+ * Model MangaCommentImage
+ * 
+ */
+export type MangaCommentImage = $Result.DefaultSelection<Prisma.$MangaCommentImagePayload>
+/**
+ * Model MangaComment
+ * 
+ */
+export type MangaComment = $Result.DefaultSelection<Prisma.$MangaCommentPayload>
+/**
  * Model Manga
  * 
  */
 export type Manga = $Result.DefaultSelection<Prisma.$MangaPayload>
+/**
+ * Model MangaReaction
+ * 
+ */
+export type MangaReaction = $Result.DefaultSelection<Prisma.$MangaReactionPayload>
 /**
  * Model Page
  * 
@@ -84,10 +114,25 @@ export type Permission = $Result.DefaultSelection<Prisma.$PermissionPayload>
  */
 export type PermissionRole = $Result.DefaultSelection<Prisma.$PermissionRolePayload>
 /**
+ * Model PostCommentImage
+ * 
+ */
+export type PostCommentImage = $Result.DefaultSelection<Prisma.$PostCommentImagePayload>
+/**
+ * Model PostComment
+ * 
+ */
+export type PostComment = $Result.DefaultSelection<Prisma.$PostCommentPayload>
+/**
  * Model Post
  * 
  */
 export type Post = $Result.DefaultSelection<Prisma.$PostPayload>
+/**
+ * Model PostReaction
+ * 
+ */
+export type PostReaction = $Result.DefaultSelection<Prisma.$PostReactionPayload>
 /**
  * Model Rating
  * 
@@ -397,6 +442,26 @@ export class PrismaClient<
   get categoryManga(): Prisma.CategoryMangaDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.chapterCommentImage`: Exposes CRUD operations for the **ChapterCommentImage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChapterCommentImages
+    * const chapterCommentImages = await prisma.chapterCommentImage.findMany()
+    * ```
+    */
+  get chapterCommentImage(): Prisma.ChapterCommentImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chapterComment`: Exposes CRUD operations for the **ChapterComment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChapterComments
+    * const chapterComments = await prisma.chapterComment.findMany()
+    * ```
+    */
+  get chapterComment(): Prisma.ChapterCommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.chapter`: Exposes CRUD operations for the **Chapter** model.
     * Example usage:
     * ```ts
@@ -405,6 +470,16 @@ export class PrismaClient<
     * ```
     */
   get chapter(): Prisma.ChapterDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chapterReaction`: Exposes CRUD operations for the **ChapterReaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChapterReactions
+    * const chapterReactions = await prisma.chapterReaction.findMany()
+    * ```
+    */
+  get chapterReaction(): Prisma.ChapterReactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.comictype`: Exposes CRUD operations for the **Comictype** model.
@@ -447,6 +522,26 @@ export class PrismaClient<
   get favorite(): Prisma.FavoriteDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.mangaCommentImage`: Exposes CRUD operations for the **MangaCommentImage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MangaCommentImages
+    * const mangaCommentImages = await prisma.mangaCommentImage.findMany()
+    * ```
+    */
+  get mangaCommentImage(): Prisma.MangaCommentImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.mangaComment`: Exposes CRUD operations for the **MangaComment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MangaComments
+    * const mangaComments = await prisma.mangaComment.findMany()
+    * ```
+    */
+  get mangaComment(): Prisma.MangaCommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.manga`: Exposes CRUD operations for the **Manga** model.
     * Example usage:
     * ```ts
@@ -455,6 +550,16 @@ export class PrismaClient<
     * ```
     */
   get manga(): Prisma.MangaDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.mangaReaction`: Exposes CRUD operations for the **MangaReaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MangaReactions
+    * const mangaReactions = await prisma.mangaReaction.findMany()
+    * ```
+    */
+  get mangaReaction(): Prisma.MangaReactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.page`: Exposes CRUD operations for the **Page** model.
@@ -487,6 +592,26 @@ export class PrismaClient<
   get permissionRole(): Prisma.PermissionRoleDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.postCommentImage`: Exposes CRUD operations for the **PostCommentImage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PostCommentImages
+    * const postCommentImages = await prisma.postCommentImage.findMany()
+    * ```
+    */
+  get postCommentImage(): Prisma.PostCommentImageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.postComment`: Exposes CRUD operations for the **PostComment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PostComments
+    * const postComments = await prisma.postComment.findMany()
+    * ```
+    */
+  get postComment(): Prisma.PostCommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.post`: Exposes CRUD operations for the **Post** model.
     * Example usage:
     * ```ts
@@ -495,6 +620,16 @@ export class PrismaClient<
     * ```
     */
   get post(): Prisma.PostDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.postReaction`: Exposes CRUD operations for the **PostReaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PostReactions
+    * const postReactions = await prisma.postReaction.findMany()
+    * ```
+    */
+  get postReaction(): Prisma.PostReactionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.rating`: Exposes CRUD operations for the **Rating** model.
@@ -997,16 +1132,25 @@ export namespace Prisma {
     Bookmark: 'Bookmark',
     Category: 'Category',
     CategoryManga: 'CategoryManga',
+    ChapterCommentImage: 'ChapterCommentImage',
+    ChapterComment: 'ChapterComment',
     Chapter: 'Chapter',
+    ChapterReaction: 'ChapterReaction',
     Comictype: 'Comictype',
     Comment: 'Comment',
     CommentImage: 'CommentImage',
     Favorite: 'Favorite',
+    MangaCommentImage: 'MangaCommentImage',
+    MangaComment: 'MangaComment',
     Manga: 'Manga',
+    MangaReaction: 'MangaReaction',
     Page: 'Page',
     Permission: 'Permission',
     PermissionRole: 'PermissionRole',
+    PostCommentImage: 'PostCommentImage',
+    PostComment: 'PostComment',
     Post: 'Post',
+    PostReaction: 'PostReaction',
     Rating: 'Rating',
     Reaction: 'Reaction',
     Role: 'Role',
@@ -1027,7 +1171,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "author" | "authorManga" | "bookmark" | "category" | "categoryManga" | "chapter" | "comictype" | "comment" | "commentImage" | "favorite" | "manga" | "page" | "permission" | "permissionRole" | "post" | "rating" | "reaction" | "role" | "status" | "user"
+      modelProps: "author" | "authorManga" | "bookmark" | "category" | "categoryManga" | "chapterCommentImage" | "chapterComment" | "chapter" | "chapterReaction" | "comictype" | "comment" | "commentImage" | "favorite" | "mangaCommentImage" | "mangaComment" | "manga" | "mangaReaction" | "page" | "permission" | "permissionRole" | "postCommentImage" | "postComment" | "post" | "postReaction" | "rating" | "reaction" | "role" | "status" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1401,6 +1545,154 @@ export namespace Prisma {
           }
         }
       }
+      ChapterCommentImage: {
+        payload: Prisma.$ChapterCommentImagePayload<ExtArgs>
+        fields: Prisma.ChapterCommentImageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChapterCommentImageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChapterCommentImageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          findFirst: {
+            args: Prisma.ChapterCommentImageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChapterCommentImageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          findMany: {
+            args: Prisma.ChapterCommentImageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>[]
+          }
+          create: {
+            args: Prisma.ChapterCommentImageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          createMany: {
+            args: Prisma.ChapterCommentImageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChapterCommentImageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>[]
+          }
+          delete: {
+            args: Prisma.ChapterCommentImageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          update: {
+            args: Prisma.ChapterCommentImageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          deleteMany: {
+            args: Prisma.ChapterCommentImageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChapterCommentImageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChapterCommentImageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>[]
+          }
+          upsert: {
+            args: Prisma.ChapterCommentImageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentImagePayload>
+          }
+          aggregate: {
+            args: Prisma.ChapterCommentImageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChapterCommentImage>
+          }
+          groupBy: {
+            args: Prisma.ChapterCommentImageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChapterCommentImageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChapterCommentImageCountArgs<ExtArgs>
+            result: $Utils.Optional<ChapterCommentImageCountAggregateOutputType> | number
+          }
+        }
+      }
+      ChapterComment: {
+        payload: Prisma.$ChapterCommentPayload<ExtArgs>
+        fields: Prisma.ChapterCommentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChapterCommentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChapterCommentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          findFirst: {
+            args: Prisma.ChapterCommentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChapterCommentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          findMany: {
+            args: Prisma.ChapterCommentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>[]
+          }
+          create: {
+            args: Prisma.ChapterCommentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          createMany: {
+            args: Prisma.ChapterCommentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChapterCommentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>[]
+          }
+          delete: {
+            args: Prisma.ChapterCommentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          update: {
+            args: Prisma.ChapterCommentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChapterCommentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChapterCommentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChapterCommentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChapterCommentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterCommentPayload>
+          }
+          aggregate: {
+            args: Prisma.ChapterCommentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChapterComment>
+          }
+          groupBy: {
+            args: Prisma.ChapterCommentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChapterCommentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChapterCommentCountArgs<ExtArgs>
+            result: $Utils.Optional<ChapterCommentCountAggregateOutputType> | number
+          }
+        }
+      }
       Chapter: {
         payload: Prisma.$ChapterPayload<ExtArgs>
         fields: Prisma.ChapterFieldRefs
@@ -1472,6 +1764,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ChapterCountArgs<ExtArgs>
             result: $Utils.Optional<ChapterCountAggregateOutputType> | number
+          }
+        }
+      }
+      ChapterReaction: {
+        payload: Prisma.$ChapterReactionPayload<ExtArgs>
+        fields: Prisma.ChapterReactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChapterReactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChapterReactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          findFirst: {
+            args: Prisma.ChapterReactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChapterReactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          findMany: {
+            args: Prisma.ChapterReactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>[]
+          }
+          create: {
+            args: Prisma.ChapterReactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          createMany: {
+            args: Prisma.ChapterReactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChapterReactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>[]
+          }
+          delete: {
+            args: Prisma.ChapterReactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          update: {
+            args: Prisma.ChapterReactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChapterReactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChapterReactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChapterReactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChapterReactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterReactionPayload>
+          }
+          aggregate: {
+            args: Prisma.ChapterReactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChapterReaction>
+          }
+          groupBy: {
+            args: Prisma.ChapterReactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChapterReactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChapterReactionCountArgs<ExtArgs>
+            result: $Utils.Optional<ChapterReactionCountAggregateOutputType> | number
           }
         }
       }
@@ -1771,6 +2137,154 @@ export namespace Prisma {
           }
         }
       }
+      MangaCommentImage: {
+        payload: Prisma.$MangaCommentImagePayload<ExtArgs>
+        fields: Prisma.MangaCommentImageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MangaCommentImageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MangaCommentImageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          findFirst: {
+            args: Prisma.MangaCommentImageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MangaCommentImageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          findMany: {
+            args: Prisma.MangaCommentImageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>[]
+          }
+          create: {
+            args: Prisma.MangaCommentImageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          createMany: {
+            args: Prisma.MangaCommentImageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MangaCommentImageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>[]
+          }
+          delete: {
+            args: Prisma.MangaCommentImageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          update: {
+            args: Prisma.MangaCommentImageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          deleteMany: {
+            args: Prisma.MangaCommentImageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MangaCommentImageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MangaCommentImageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>[]
+          }
+          upsert: {
+            args: Prisma.MangaCommentImageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentImagePayload>
+          }
+          aggregate: {
+            args: Prisma.MangaCommentImageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMangaCommentImage>
+          }
+          groupBy: {
+            args: Prisma.MangaCommentImageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MangaCommentImageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MangaCommentImageCountArgs<ExtArgs>
+            result: $Utils.Optional<MangaCommentImageCountAggregateOutputType> | number
+          }
+        }
+      }
+      MangaComment: {
+        payload: Prisma.$MangaCommentPayload<ExtArgs>
+        fields: Prisma.MangaCommentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MangaCommentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MangaCommentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          findFirst: {
+            args: Prisma.MangaCommentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MangaCommentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          findMany: {
+            args: Prisma.MangaCommentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>[]
+          }
+          create: {
+            args: Prisma.MangaCommentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          createMany: {
+            args: Prisma.MangaCommentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MangaCommentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>[]
+          }
+          delete: {
+            args: Prisma.MangaCommentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          update: {
+            args: Prisma.MangaCommentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          deleteMany: {
+            args: Prisma.MangaCommentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MangaCommentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MangaCommentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>[]
+          }
+          upsert: {
+            args: Prisma.MangaCommentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaCommentPayload>
+          }
+          aggregate: {
+            args: Prisma.MangaCommentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMangaComment>
+          }
+          groupBy: {
+            args: Prisma.MangaCommentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MangaCommentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MangaCommentCountArgs<ExtArgs>
+            result: $Utils.Optional<MangaCommentCountAggregateOutputType> | number
+          }
+        }
+      }
       Manga: {
         payload: Prisma.$MangaPayload<ExtArgs>
         fields: Prisma.MangaFieldRefs
@@ -1842,6 +2356,80 @@ export namespace Prisma {
           count: {
             args: Prisma.MangaCountArgs<ExtArgs>
             result: $Utils.Optional<MangaCountAggregateOutputType> | number
+          }
+        }
+      }
+      MangaReaction: {
+        payload: Prisma.$MangaReactionPayload<ExtArgs>
+        fields: Prisma.MangaReactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MangaReactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MangaReactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          findFirst: {
+            args: Prisma.MangaReactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MangaReactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          findMany: {
+            args: Prisma.MangaReactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>[]
+          }
+          create: {
+            args: Prisma.MangaReactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          createMany: {
+            args: Prisma.MangaReactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MangaReactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>[]
+          }
+          delete: {
+            args: Prisma.MangaReactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          update: {
+            args: Prisma.MangaReactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MangaReactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MangaReactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MangaReactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MangaReactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaReactionPayload>
+          }
+          aggregate: {
+            args: Prisma.MangaReactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMangaReaction>
+          }
+          groupBy: {
+            args: Prisma.MangaReactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MangaReactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MangaReactionCountArgs<ExtArgs>
+            result: $Utils.Optional<MangaReactionCountAggregateOutputType> | number
           }
         }
       }
@@ -2067,6 +2655,154 @@ export namespace Prisma {
           }
         }
       }
+      PostCommentImage: {
+        payload: Prisma.$PostCommentImagePayload<ExtArgs>
+        fields: Prisma.PostCommentImageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PostCommentImageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PostCommentImageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          findFirst: {
+            args: Prisma.PostCommentImageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PostCommentImageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          findMany: {
+            args: Prisma.PostCommentImageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>[]
+          }
+          create: {
+            args: Prisma.PostCommentImageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          createMany: {
+            args: Prisma.PostCommentImageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PostCommentImageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>[]
+          }
+          delete: {
+            args: Prisma.PostCommentImageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          update: {
+            args: Prisma.PostCommentImageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          deleteMany: {
+            args: Prisma.PostCommentImageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PostCommentImageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PostCommentImageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>[]
+          }
+          upsert: {
+            args: Prisma.PostCommentImageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentImagePayload>
+          }
+          aggregate: {
+            args: Prisma.PostCommentImageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePostCommentImage>
+          }
+          groupBy: {
+            args: Prisma.PostCommentImageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PostCommentImageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PostCommentImageCountArgs<ExtArgs>
+            result: $Utils.Optional<PostCommentImageCountAggregateOutputType> | number
+          }
+        }
+      }
+      PostComment: {
+        payload: Prisma.$PostCommentPayload<ExtArgs>
+        fields: Prisma.PostCommentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PostCommentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PostCommentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          findFirst: {
+            args: Prisma.PostCommentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PostCommentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          findMany: {
+            args: Prisma.PostCommentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>[]
+          }
+          create: {
+            args: Prisma.PostCommentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          createMany: {
+            args: Prisma.PostCommentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PostCommentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>[]
+          }
+          delete: {
+            args: Prisma.PostCommentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          update: {
+            args: Prisma.PostCommentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PostCommentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PostCommentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PostCommentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>[]
+          }
+          upsert: {
+            args: Prisma.PostCommentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostCommentPayload>
+          }
+          aggregate: {
+            args: Prisma.PostCommentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePostComment>
+          }
+          groupBy: {
+            args: Prisma.PostCommentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PostCommentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PostCommentCountArgs<ExtArgs>
+            result: $Utils.Optional<PostCommentCountAggregateOutputType> | number
+          }
+        }
+      }
       Post: {
         payload: Prisma.$PostPayload<ExtArgs>
         fields: Prisma.PostFieldRefs
@@ -2138,6 +2874,80 @@ export namespace Prisma {
           count: {
             args: Prisma.PostCountArgs<ExtArgs>
             result: $Utils.Optional<PostCountAggregateOutputType> | number
+          }
+        }
+      }
+      PostReaction: {
+        payload: Prisma.$PostReactionPayload<ExtArgs>
+        fields: Prisma.PostReactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PostReactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PostReactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          findFirst: {
+            args: Prisma.PostReactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PostReactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          findMany: {
+            args: Prisma.PostReactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>[]
+          }
+          create: {
+            args: Prisma.PostReactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          createMany: {
+            args: Prisma.PostReactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PostReactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>[]
+          }
+          delete: {
+            args: Prisma.PostReactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          update: {
+            args: Prisma.PostReactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PostReactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PostReactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PostReactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.PostReactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PostReactionPayload>
+          }
+          aggregate: {
+            args: Prisma.PostReactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePostReaction>
+          }
+          groupBy: {
+            args: Prisma.PostReactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PostReactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PostReactionCountArgs<ExtArgs>
+            result: $Utils.Optional<PostReactionCountAggregateOutputType> | number
           }
         }
       }
@@ -2639,16 +3449,25 @@ export namespace Prisma {
     bookmark?: BookmarkOmit
     category?: CategoryOmit
     categoryManga?: CategoryMangaOmit
+    chapterCommentImage?: ChapterCommentImageOmit
+    chapterComment?: ChapterCommentOmit
     chapter?: ChapterOmit
+    chapterReaction?: ChapterReactionOmit
     comictype?: ComictypeOmit
     comment?: CommentOmit
     commentImage?: CommentImageOmit
     favorite?: FavoriteOmit
+    mangaCommentImage?: MangaCommentImageOmit
+    mangaComment?: MangaCommentOmit
     manga?: MangaOmit
+    mangaReaction?: MangaReactionOmit
     page?: PageOmit
     permission?: PermissionOmit
     permissionRole?: PermissionRoleOmit
+    postCommentImage?: PostCommentImageOmit
+    postComment?: PostCommentOmit
     post?: PostOmit
+    postReaction?: PostReactionOmit
     rating?: RatingOmit
     reaction?: ReactionOmit
     role?: RoleOmit
@@ -2792,6 +3611,55 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ChapterCommentCountOutputType
+   */
+
+  export type ChapterCommentCountOutputType = {
+    replies: number
+    reactions: number
+    images: number
+  }
+
+  export type ChapterCommentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    replies?: boolean | ChapterCommentCountOutputTypeCountRepliesArgs
+    reactions?: boolean | ChapterCommentCountOutputTypeCountReactionsArgs
+    images?: boolean | ChapterCommentCountOutputTypeCountImagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ChapterCommentCountOutputType without action
+   */
+  export type ChapterCommentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentCountOutputType
+     */
+    select?: ChapterCommentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ChapterCommentCountOutputType without action
+   */
+  export type ChapterCommentCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentWhereInput
+  }
+
+  /**
+   * ChapterCommentCountOutputType without action
+   */
+  export type ChapterCommentCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterReactionWhereInput
+  }
+
+  /**
+   * ChapterCommentCountOutputType without action
+   */
+  export type ChapterCommentCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentImageWhereInput
+  }
+
+
+  /**
    * Count Type ChapterCountOutputType
    */
 
@@ -2799,12 +3667,14 @@ export namespace Prisma {
     pages: number
     bookmarks: number
     favorites: number
+    comments: number
   }
 
   export type ChapterCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pages?: boolean | ChapterCountOutputTypeCountPagesArgs
     bookmarks?: boolean | ChapterCountOutputTypeCountBookmarksArgs
     favorites?: boolean | ChapterCountOutputTypeCountFavoritesArgs
+    comments?: boolean | ChapterCountOutputTypeCountCommentsArgs
   }
 
   // Custom InputTypes
@@ -2837,6 +3707,13 @@ export namespace Prisma {
    */
   export type ChapterCountOutputTypeCountFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FavoriteWhereInput
+  }
+
+  /**
+   * ChapterCountOutputType without action
+   */
+  export type ChapterCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentWhereInput
   }
 
 
@@ -2912,6 +3789,55 @@ export namespace Prisma {
 
 
   /**
+   * Count Type MangaCommentCountOutputType
+   */
+
+  export type MangaCommentCountOutputType = {
+    replies: number
+    reactions: number
+    images: number
+  }
+
+  export type MangaCommentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    replies?: boolean | MangaCommentCountOutputTypeCountRepliesArgs
+    reactions?: boolean | MangaCommentCountOutputTypeCountReactionsArgs
+    images?: boolean | MangaCommentCountOutputTypeCountImagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * MangaCommentCountOutputType without action
+   */
+  export type MangaCommentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentCountOutputType
+     */
+    select?: MangaCommentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * MangaCommentCountOutputType without action
+   */
+  export type MangaCommentCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentWhereInput
+  }
+
+  /**
+   * MangaCommentCountOutputType without action
+   */
+  export type MangaCommentCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaReactionWhereInput
+  }
+
+  /**
+   * MangaCommentCountOutputType without action
+   */
+  export type MangaCommentCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentImageWhereInput
+  }
+
+
+  /**
    * Count Type MangaCountOutputType
    */
 
@@ -2921,6 +3847,7 @@ export namespace Prisma {
     favorites: number
     ratings: number
     posts: number
+    comments: number
     categories: number
     authors: number
   }
@@ -2931,6 +3858,7 @@ export namespace Prisma {
     favorites?: boolean | MangaCountOutputTypeCountFavoritesArgs
     ratings?: boolean | MangaCountOutputTypeCountRatingsArgs
     posts?: boolean | MangaCountOutputTypeCountPostsArgs
+    comments?: boolean | MangaCountOutputTypeCountCommentsArgs
     categories?: boolean | MangaCountOutputTypeCountCategoriesArgs
     authors?: boolean | MangaCountOutputTypeCountAuthorsArgs
   }
@@ -2984,6 +3912,13 @@ export namespace Prisma {
   /**
    * MangaCountOutputType without action
    */
+  export type MangaCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentWhereInput
+  }
+
+  /**
+   * MangaCountOutputType without action
+   */
   export type MangaCountOutputTypeCountCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CategoryMangaWhereInput
   }
@@ -3024,6 +3959,86 @@ export namespace Prisma {
    */
   export type PermissionCountOutputTypeCountPermissionRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PermissionRoleWhereInput
+  }
+
+
+  /**
+   * Count Type PostCommentCountOutputType
+   */
+
+  export type PostCommentCountOutputType = {
+    replies: number
+    reactions: number
+    images: number
+  }
+
+  export type PostCommentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    replies?: boolean | PostCommentCountOutputTypeCountRepliesArgs
+    reactions?: boolean | PostCommentCountOutputTypeCountReactionsArgs
+    images?: boolean | PostCommentCountOutputTypeCountImagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PostCommentCountOutputType without action
+   */
+  export type PostCommentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentCountOutputType
+     */
+    select?: PostCommentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PostCommentCountOutputType without action
+   */
+  export type PostCommentCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentWhereInput
+  }
+
+  /**
+   * PostCommentCountOutputType without action
+   */
+  export type PostCommentCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostReactionWhereInput
+  }
+
+  /**
+   * PostCommentCountOutputType without action
+   */
+  export type PostCommentCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentImageWhereInput
+  }
+
+
+  /**
+   * Count Type PostCountOutputType
+   */
+
+  export type PostCountOutputType = {
+    comments: number
+  }
+
+  export type PostCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comments?: boolean | PostCountOutputTypeCountCommentsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PostCountOutputType without action
+   */
+  export type PostCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCountOutputType
+     */
+    select?: PostCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PostCountOutputType without action
+   */
+  export type PostCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentWhereInput
   }
 
 
@@ -3105,8 +4120,14 @@ export namespace Prisma {
   export type UserCountOutputType = {
     chapters: number
     manga: number
-    reactions: number
     comments: number
+    mangaComments: number
+    chapterComments: number
+    postComments: number
+    reactions: number
+    mangaReactions: number
+    chapterReactions: number
+    postReactions: number
     ratings: number
     posts: number
     bookmarks: number
@@ -3116,8 +4137,14 @@ export namespace Prisma {
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chapters?: boolean | UserCountOutputTypeCountChaptersArgs
     manga?: boolean | UserCountOutputTypeCountMangaArgs
-    reactions?: boolean | UserCountOutputTypeCountReactionsArgs
     comments?: boolean | UserCountOutputTypeCountCommentsArgs
+    mangaComments?: boolean | UserCountOutputTypeCountMangaCommentsArgs
+    chapterComments?: boolean | UserCountOutputTypeCountChapterCommentsArgs
+    postComments?: boolean | UserCountOutputTypeCountPostCommentsArgs
+    reactions?: boolean | UserCountOutputTypeCountReactionsArgs
+    mangaReactions?: boolean | UserCountOutputTypeCountMangaReactionsArgs
+    chapterReactions?: boolean | UserCountOutputTypeCountChapterReactionsArgs
+    postReactions?: boolean | UserCountOutputTypeCountPostReactionsArgs
     ratings?: boolean | UserCountOutputTypeCountRatingsArgs
     posts?: boolean | UserCountOutputTypeCountPostsArgs
     bookmarks?: boolean | UserCountOutputTypeCountBookmarksArgs
@@ -3152,6 +4179,34 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CommentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMangaCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChapterCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPostCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReactionWhereInput
   }
@@ -3159,8 +4214,22 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: CommentWhereInput
+  export type UserCountOutputTypeCountMangaReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaReactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChapterReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterReactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountPostReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostReactionWhereInput
   }
 
   /**
@@ -8554,6 +9623,2311 @@ export namespace Prisma {
 
 
   /**
+   * Model ChapterCommentImage
+   */
+
+  export type AggregateChapterCommentImage = {
+    _count: ChapterCommentImageCountAggregateOutputType | null
+    _min: ChapterCommentImageMinAggregateOutputType | null
+    _max: ChapterCommentImageMaxAggregateOutputType | null
+  }
+
+  export type ChapterCommentImageMinAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterCommentImageMaxAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterCommentImageCountAggregateOutputType = {
+    id: number
+    commentId: number
+    imageUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChapterCommentImageMinAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterCommentImageMaxAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterCommentImageCountAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChapterCommentImageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterCommentImage to aggregate.
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterCommentImages to fetch.
+     */
+    orderBy?: ChapterCommentImageOrderByWithRelationInput | ChapterCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChapterCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChapterCommentImages
+    **/
+    _count?: true | ChapterCommentImageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChapterCommentImageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChapterCommentImageMaxAggregateInputType
+  }
+
+  export type GetChapterCommentImageAggregateType<T extends ChapterCommentImageAggregateArgs> = {
+        [P in keyof T & keyof AggregateChapterCommentImage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChapterCommentImage[P]>
+      : GetScalarType<T[P], AggregateChapterCommentImage[P]>
+  }
+
+
+
+
+  export type ChapterCommentImageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentImageWhereInput
+    orderBy?: ChapterCommentImageOrderByWithAggregationInput | ChapterCommentImageOrderByWithAggregationInput[]
+    by: ChapterCommentImageScalarFieldEnum[] | ChapterCommentImageScalarFieldEnum
+    having?: ChapterCommentImageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChapterCommentImageCountAggregateInputType | true
+    _min?: ChapterCommentImageMinAggregateInputType
+    _max?: ChapterCommentImageMaxAggregateInputType
+  }
+
+  export type ChapterCommentImageGroupByOutputType = {
+    id: string
+    commentId: string
+    imageUrl: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ChapterCommentImageCountAggregateOutputType | null
+    _min: ChapterCommentImageMinAggregateOutputType | null
+    _max: ChapterCommentImageMaxAggregateOutputType | null
+  }
+
+  type GetChapterCommentImageGroupByPayload<T extends ChapterCommentImageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChapterCommentImageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChapterCommentImageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChapterCommentImageGroupByOutputType[P]>
+            : GetScalarType<T[P], ChapterCommentImageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChapterCommentImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterCommentImage"]>
+
+  export type ChapterCommentImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterCommentImage"]>
+
+  export type ChapterCommentImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterCommentImage"]>
+
+  export type ChapterCommentImageSelectScalar = {
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChapterCommentImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "commentId" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["chapterCommentImage"]>
+  export type ChapterCommentImageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+  export type ChapterCommentImageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+  export type ChapterCommentImageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $ChapterCommentImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChapterCommentImage"
+    objects: {
+      comment: Prisma.$ChapterCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      commentId: string
+      imageUrl: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chapterCommentImage"]>
+    composites: {}
+  }
+
+  type ChapterCommentImageGetPayload<S extends boolean | null | undefined | ChapterCommentImageDefaultArgs> = $Result.GetResult<Prisma.$ChapterCommentImagePayload, S>
+
+  type ChapterCommentImageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChapterCommentImageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChapterCommentImageCountAggregateInputType | true
+    }
+
+  export interface ChapterCommentImageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChapterCommentImage'], meta: { name: 'ChapterCommentImage' } }
+    /**
+     * Find zero or one ChapterCommentImage that matches the filter.
+     * @param {ChapterCommentImageFindUniqueArgs} args - Arguments to find a ChapterCommentImage
+     * @example
+     * // Get one ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChapterCommentImageFindUniqueArgs>(args: SelectSubset<T, ChapterCommentImageFindUniqueArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChapterCommentImage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChapterCommentImageFindUniqueOrThrowArgs} args - Arguments to find a ChapterCommentImage
+     * @example
+     * // Get one ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChapterCommentImageFindUniqueOrThrowArgs>(args: SelectSubset<T, ChapterCommentImageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterCommentImage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageFindFirstArgs} args - Arguments to find a ChapterCommentImage
+     * @example
+     * // Get one ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChapterCommentImageFindFirstArgs>(args?: SelectSubset<T, ChapterCommentImageFindFirstArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterCommentImage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageFindFirstOrThrowArgs} args - Arguments to find a ChapterCommentImage
+     * @example
+     * // Get one ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChapterCommentImageFindFirstOrThrowArgs>(args?: SelectSubset<T, ChapterCommentImageFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChapterCommentImages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChapterCommentImages
+     * const chapterCommentImages = await prisma.chapterCommentImage.findMany()
+     * 
+     * // Get first 10 ChapterCommentImages
+     * const chapterCommentImages = await prisma.chapterCommentImage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chapterCommentImageWithIdOnly = await prisma.chapterCommentImage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChapterCommentImageFindManyArgs>(args?: SelectSubset<T, ChapterCommentImageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChapterCommentImage.
+     * @param {ChapterCommentImageCreateArgs} args - Arguments to create a ChapterCommentImage.
+     * @example
+     * // Create one ChapterCommentImage
+     * const ChapterCommentImage = await prisma.chapterCommentImage.create({
+     *   data: {
+     *     // ... data to create a ChapterCommentImage
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChapterCommentImageCreateArgs>(args: SelectSubset<T, ChapterCommentImageCreateArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChapterCommentImages.
+     * @param {ChapterCommentImageCreateManyArgs} args - Arguments to create many ChapterCommentImages.
+     * @example
+     * // Create many ChapterCommentImages
+     * const chapterCommentImage = await prisma.chapterCommentImage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChapterCommentImageCreateManyArgs>(args?: SelectSubset<T, ChapterCommentImageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChapterCommentImages and returns the data saved in the database.
+     * @param {ChapterCommentImageCreateManyAndReturnArgs} args - Arguments to create many ChapterCommentImages.
+     * @example
+     * // Create many ChapterCommentImages
+     * const chapterCommentImage = await prisma.chapterCommentImage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChapterCommentImages and only return the `id`
+     * const chapterCommentImageWithIdOnly = await prisma.chapterCommentImage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChapterCommentImageCreateManyAndReturnArgs>(args?: SelectSubset<T, ChapterCommentImageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChapterCommentImage.
+     * @param {ChapterCommentImageDeleteArgs} args - Arguments to delete one ChapterCommentImage.
+     * @example
+     * // Delete one ChapterCommentImage
+     * const ChapterCommentImage = await prisma.chapterCommentImage.delete({
+     *   where: {
+     *     // ... filter to delete one ChapterCommentImage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChapterCommentImageDeleteArgs>(args: SelectSubset<T, ChapterCommentImageDeleteArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChapterCommentImage.
+     * @param {ChapterCommentImageUpdateArgs} args - Arguments to update one ChapterCommentImage.
+     * @example
+     * // Update one ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChapterCommentImageUpdateArgs>(args: SelectSubset<T, ChapterCommentImageUpdateArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChapterCommentImages.
+     * @param {ChapterCommentImageDeleteManyArgs} args - Arguments to filter ChapterCommentImages to delete.
+     * @example
+     * // Delete a few ChapterCommentImages
+     * const { count } = await prisma.chapterCommentImage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChapterCommentImageDeleteManyArgs>(args?: SelectSubset<T, ChapterCommentImageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChapterCommentImages
+     * const chapterCommentImage = await prisma.chapterCommentImage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChapterCommentImageUpdateManyArgs>(args: SelectSubset<T, ChapterCommentImageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterCommentImages and returns the data updated in the database.
+     * @param {ChapterCommentImageUpdateManyAndReturnArgs} args - Arguments to update many ChapterCommentImages.
+     * @example
+     * // Update many ChapterCommentImages
+     * const chapterCommentImage = await prisma.chapterCommentImage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChapterCommentImages and only return the `id`
+     * const chapterCommentImageWithIdOnly = await prisma.chapterCommentImage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChapterCommentImageUpdateManyAndReturnArgs>(args: SelectSubset<T, ChapterCommentImageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChapterCommentImage.
+     * @param {ChapterCommentImageUpsertArgs} args - Arguments to update or create a ChapterCommentImage.
+     * @example
+     * // Update or create a ChapterCommentImage
+     * const chapterCommentImage = await prisma.chapterCommentImage.upsert({
+     *   create: {
+     *     // ... data to create a ChapterCommentImage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChapterCommentImage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChapterCommentImageUpsertArgs>(args: SelectSubset<T, ChapterCommentImageUpsertArgs<ExtArgs>>): Prisma__ChapterCommentImageClient<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChapterCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageCountArgs} args - Arguments to filter ChapterCommentImages to count.
+     * @example
+     * // Count the number of ChapterCommentImages
+     * const count = await prisma.chapterCommentImage.count({
+     *   where: {
+     *     // ... the filter for the ChapterCommentImages we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChapterCommentImageCountArgs>(
+      args?: Subset<T, ChapterCommentImageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChapterCommentImageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChapterCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChapterCommentImageAggregateArgs>(args: Subset<T, ChapterCommentImageAggregateArgs>): Prisma.PrismaPromise<GetChapterCommentImageAggregateType<T>>
+
+    /**
+     * Group by ChapterCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentImageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChapterCommentImageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChapterCommentImageGroupByArgs['orderBy'] }
+        : { orderBy?: ChapterCommentImageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChapterCommentImageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChapterCommentImageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChapterCommentImage model
+   */
+  readonly fields: ChapterCommentImageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChapterCommentImage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChapterCommentImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    comment<T extends ChapterCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChapterCommentDefaultArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChapterCommentImage model
+   */
+  interface ChapterCommentImageFieldRefs {
+    readonly id: FieldRef<"ChapterCommentImage", 'String'>
+    readonly commentId: FieldRef<"ChapterCommentImage", 'String'>
+    readonly imageUrl: FieldRef<"ChapterCommentImage", 'String'>
+    readonly createdAt: FieldRef<"ChapterCommentImage", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChapterCommentImage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChapterCommentImage findUnique
+   */
+  export type ChapterCommentImageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterCommentImage to fetch.
+     */
+    where: ChapterCommentImageWhereUniqueInput
+  }
+
+  /**
+   * ChapterCommentImage findUniqueOrThrow
+   */
+  export type ChapterCommentImageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterCommentImage to fetch.
+     */
+    where: ChapterCommentImageWhereUniqueInput
+  }
+
+  /**
+   * ChapterCommentImage findFirst
+   */
+  export type ChapterCommentImageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterCommentImage to fetch.
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterCommentImages to fetch.
+     */
+    orderBy?: ChapterCommentImageOrderByWithRelationInput | ChapterCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterCommentImages.
+     */
+    cursor?: ChapterCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterCommentImages.
+     */
+    distinct?: ChapterCommentImageScalarFieldEnum | ChapterCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterCommentImage findFirstOrThrow
+   */
+  export type ChapterCommentImageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterCommentImage to fetch.
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterCommentImages to fetch.
+     */
+    orderBy?: ChapterCommentImageOrderByWithRelationInput | ChapterCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterCommentImages.
+     */
+    cursor?: ChapterCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterCommentImages.
+     */
+    distinct?: ChapterCommentImageScalarFieldEnum | ChapterCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterCommentImage findMany
+   */
+  export type ChapterCommentImageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterCommentImages to fetch.
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterCommentImages to fetch.
+     */
+    orderBy?: ChapterCommentImageOrderByWithRelationInput | ChapterCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChapterCommentImages.
+     */
+    cursor?: ChapterCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterCommentImages.
+     */
+    distinct?: ChapterCommentImageScalarFieldEnum | ChapterCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterCommentImage create
+   */
+  export type ChapterCommentImageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChapterCommentImage.
+     */
+    data: XOR<ChapterCommentImageCreateInput, ChapterCommentImageUncheckedCreateInput>
+  }
+
+  /**
+   * ChapterCommentImage createMany
+   */
+  export type ChapterCommentImageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChapterCommentImages.
+     */
+    data: ChapterCommentImageCreateManyInput | ChapterCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChapterCommentImage createManyAndReturn
+   */
+  export type ChapterCommentImageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChapterCommentImages.
+     */
+    data: ChapterCommentImageCreateManyInput | ChapterCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterCommentImage update
+   */
+  export type ChapterCommentImageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChapterCommentImage.
+     */
+    data: XOR<ChapterCommentImageUpdateInput, ChapterCommentImageUncheckedUpdateInput>
+    /**
+     * Choose, which ChapterCommentImage to update.
+     */
+    where: ChapterCommentImageWhereUniqueInput
+  }
+
+  /**
+   * ChapterCommentImage updateMany
+   */
+  export type ChapterCommentImageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChapterCommentImages.
+     */
+    data: XOR<ChapterCommentImageUpdateManyMutationInput, ChapterCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterCommentImages to update
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * Limit how many ChapterCommentImages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterCommentImage updateManyAndReturn
+   */
+  export type ChapterCommentImageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to update ChapterCommentImages.
+     */
+    data: XOR<ChapterCommentImageUpdateManyMutationInput, ChapterCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterCommentImages to update
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * Limit how many ChapterCommentImages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterCommentImage upsert
+   */
+  export type ChapterCommentImageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChapterCommentImage to update in case it exists.
+     */
+    where: ChapterCommentImageWhereUniqueInput
+    /**
+     * In case the ChapterCommentImage found by the `where` argument doesn't exist, create a new ChapterCommentImage with this data.
+     */
+    create: XOR<ChapterCommentImageCreateInput, ChapterCommentImageUncheckedCreateInput>
+    /**
+     * In case the ChapterCommentImage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChapterCommentImageUpdateInput, ChapterCommentImageUncheckedUpdateInput>
+  }
+
+  /**
+   * ChapterCommentImage delete
+   */
+  export type ChapterCommentImageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter which ChapterCommentImage to delete.
+     */
+    where: ChapterCommentImageWhereUniqueInput
+  }
+
+  /**
+   * ChapterCommentImage deleteMany
+   */
+  export type ChapterCommentImageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterCommentImages to delete
+     */
+    where?: ChapterCommentImageWhereInput
+    /**
+     * Limit how many ChapterCommentImages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterCommentImage without action
+   */
+  export type ChapterCommentImageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChapterComment
+   */
+
+  export type AggregateChapterComment = {
+    _count: ChapterCommentCountAggregateOutputType | null
+    _min: ChapterCommentMinAggregateOutputType | null
+    _max: ChapterCommentMaxAggregateOutputType | null
+  }
+
+  export type ChapterCommentMinAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterCommentMaxAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterCommentCountAggregateOutputType = {
+    id: number
+    content: number
+    status: number
+    userId: number
+    parentId: number
+    referenceId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChapterCommentMinAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterCommentMaxAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterCommentCountAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChapterCommentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterComment to aggregate.
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterComments to fetch.
+     */
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChapterCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChapterComments
+    **/
+    _count?: true | ChapterCommentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChapterCommentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChapterCommentMaxAggregateInputType
+  }
+
+  export type GetChapterCommentAggregateType<T extends ChapterCommentAggregateArgs> = {
+        [P in keyof T & keyof AggregateChapterComment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChapterComment[P]>
+      : GetScalarType<T[P], AggregateChapterComment[P]>
+  }
+
+
+
+
+  export type ChapterCommentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterCommentWhereInput
+    orderBy?: ChapterCommentOrderByWithAggregationInput | ChapterCommentOrderByWithAggregationInput[]
+    by: ChapterCommentScalarFieldEnum[] | ChapterCommentScalarFieldEnum
+    having?: ChapterCommentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChapterCommentCountAggregateInputType | true
+    _min?: ChapterCommentMinAggregateInputType
+    _max?: ChapterCommentMaxAggregateInputType
+  }
+
+  export type ChapterCommentGroupByOutputType = {
+    id: string
+    content: string
+    status: $Enums.CommentStatus
+    userId: string
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ChapterCommentCountAggregateOutputType | null
+    _min: ChapterCommentMinAggregateOutputType | null
+    _max: ChapterCommentMaxAggregateOutputType | null
+  }
+
+  type GetChapterCommentGroupByPayload<T extends ChapterCommentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChapterCommentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChapterCommentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChapterCommentGroupByOutputType[P]>
+            : GetScalarType<T[P], ChapterCommentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChapterCommentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+    replies?: boolean | ChapterComment$repliesArgs<ExtArgs>
+    reactions?: boolean | ChapterComment$reactionsArgs<ExtArgs>
+    images?: boolean | ChapterComment$imagesArgs<ExtArgs>
+    _count?: boolean | ChapterCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterComment"]>
+
+  export type ChapterCommentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterComment"]>
+
+  export type ChapterCommentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterComment"]>
+
+  export type ChapterCommentSelectScalar = {
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChapterCommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "content" | "status" | "userId" | "parentId" | "referenceId" | "createdAt" | "updatedAt", ExtArgs["result"]["chapterComment"]>
+  export type ChapterCommentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+    replies?: boolean | ChapterComment$repliesArgs<ExtArgs>
+    reactions?: boolean | ChapterComment$reactionsArgs<ExtArgs>
+    images?: boolean | ChapterComment$imagesArgs<ExtArgs>
+    _count?: boolean | ChapterCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ChapterCommentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+  }
+  export type ChapterCommentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | ChapterComment$referenceArgs<ExtArgs>
+    parent?: boolean | ChapterComment$parentArgs<ExtArgs>
+  }
+
+  export type $ChapterCommentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChapterComment"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      reference: Prisma.$ChapterPayload<ExtArgs> | null
+      parent: Prisma.$ChapterCommentPayload<ExtArgs> | null
+      replies: Prisma.$ChapterCommentPayload<ExtArgs>[]
+      reactions: Prisma.$ChapterReactionPayload<ExtArgs>[]
+      images: Prisma.$ChapterCommentImagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      content: string
+      status: $Enums.CommentStatus
+      userId: string
+      parentId: string | null
+      referenceId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chapterComment"]>
+    composites: {}
+  }
+
+  type ChapterCommentGetPayload<S extends boolean | null | undefined | ChapterCommentDefaultArgs> = $Result.GetResult<Prisma.$ChapterCommentPayload, S>
+
+  type ChapterCommentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChapterCommentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChapterCommentCountAggregateInputType | true
+    }
+
+  export interface ChapterCommentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChapterComment'], meta: { name: 'ChapterComment' } }
+    /**
+     * Find zero or one ChapterComment that matches the filter.
+     * @param {ChapterCommentFindUniqueArgs} args - Arguments to find a ChapterComment
+     * @example
+     * // Get one ChapterComment
+     * const chapterComment = await prisma.chapterComment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChapterCommentFindUniqueArgs>(args: SelectSubset<T, ChapterCommentFindUniqueArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChapterComment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChapterCommentFindUniqueOrThrowArgs} args - Arguments to find a ChapterComment
+     * @example
+     * // Get one ChapterComment
+     * const chapterComment = await prisma.chapterComment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChapterCommentFindUniqueOrThrowArgs>(args: SelectSubset<T, ChapterCommentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterComment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentFindFirstArgs} args - Arguments to find a ChapterComment
+     * @example
+     * // Get one ChapterComment
+     * const chapterComment = await prisma.chapterComment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChapterCommentFindFirstArgs>(args?: SelectSubset<T, ChapterCommentFindFirstArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterComment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentFindFirstOrThrowArgs} args - Arguments to find a ChapterComment
+     * @example
+     * // Get one ChapterComment
+     * const chapterComment = await prisma.chapterComment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChapterCommentFindFirstOrThrowArgs>(args?: SelectSubset<T, ChapterCommentFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChapterComments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChapterComments
+     * const chapterComments = await prisma.chapterComment.findMany()
+     * 
+     * // Get first 10 ChapterComments
+     * const chapterComments = await prisma.chapterComment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chapterCommentWithIdOnly = await prisma.chapterComment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChapterCommentFindManyArgs>(args?: SelectSubset<T, ChapterCommentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChapterComment.
+     * @param {ChapterCommentCreateArgs} args - Arguments to create a ChapterComment.
+     * @example
+     * // Create one ChapterComment
+     * const ChapterComment = await prisma.chapterComment.create({
+     *   data: {
+     *     // ... data to create a ChapterComment
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChapterCommentCreateArgs>(args: SelectSubset<T, ChapterCommentCreateArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChapterComments.
+     * @param {ChapterCommentCreateManyArgs} args - Arguments to create many ChapterComments.
+     * @example
+     * // Create many ChapterComments
+     * const chapterComment = await prisma.chapterComment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChapterCommentCreateManyArgs>(args?: SelectSubset<T, ChapterCommentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChapterComments and returns the data saved in the database.
+     * @param {ChapterCommentCreateManyAndReturnArgs} args - Arguments to create many ChapterComments.
+     * @example
+     * // Create many ChapterComments
+     * const chapterComment = await prisma.chapterComment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChapterComments and only return the `id`
+     * const chapterCommentWithIdOnly = await prisma.chapterComment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChapterCommentCreateManyAndReturnArgs>(args?: SelectSubset<T, ChapterCommentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChapterComment.
+     * @param {ChapterCommentDeleteArgs} args - Arguments to delete one ChapterComment.
+     * @example
+     * // Delete one ChapterComment
+     * const ChapterComment = await prisma.chapterComment.delete({
+     *   where: {
+     *     // ... filter to delete one ChapterComment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChapterCommentDeleteArgs>(args: SelectSubset<T, ChapterCommentDeleteArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChapterComment.
+     * @param {ChapterCommentUpdateArgs} args - Arguments to update one ChapterComment.
+     * @example
+     * // Update one ChapterComment
+     * const chapterComment = await prisma.chapterComment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChapterCommentUpdateArgs>(args: SelectSubset<T, ChapterCommentUpdateArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChapterComments.
+     * @param {ChapterCommentDeleteManyArgs} args - Arguments to filter ChapterComments to delete.
+     * @example
+     * // Delete a few ChapterComments
+     * const { count } = await prisma.chapterComment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChapterCommentDeleteManyArgs>(args?: SelectSubset<T, ChapterCommentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChapterComments
+     * const chapterComment = await prisma.chapterComment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChapterCommentUpdateManyArgs>(args: SelectSubset<T, ChapterCommentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterComments and returns the data updated in the database.
+     * @param {ChapterCommentUpdateManyAndReturnArgs} args - Arguments to update many ChapterComments.
+     * @example
+     * // Update many ChapterComments
+     * const chapterComment = await prisma.chapterComment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChapterComments and only return the `id`
+     * const chapterCommentWithIdOnly = await prisma.chapterComment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChapterCommentUpdateManyAndReturnArgs>(args: SelectSubset<T, ChapterCommentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChapterComment.
+     * @param {ChapterCommentUpsertArgs} args - Arguments to update or create a ChapterComment.
+     * @example
+     * // Update or create a ChapterComment
+     * const chapterComment = await prisma.chapterComment.upsert({
+     *   create: {
+     *     // ... data to create a ChapterComment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChapterComment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChapterCommentUpsertArgs>(args: SelectSubset<T, ChapterCommentUpsertArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChapterComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentCountArgs} args - Arguments to filter ChapterComments to count.
+     * @example
+     * // Count the number of ChapterComments
+     * const count = await prisma.chapterComment.count({
+     *   where: {
+     *     // ... the filter for the ChapterComments we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChapterCommentCountArgs>(
+      args?: Subset<T, ChapterCommentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChapterCommentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChapterComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChapterCommentAggregateArgs>(args: Subset<T, ChapterCommentAggregateArgs>): Prisma.PrismaPromise<GetChapterCommentAggregateType<T>>
+
+    /**
+     * Group by ChapterComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterCommentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChapterCommentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChapterCommentGroupByArgs['orderBy'] }
+        : { orderBy?: ChapterCommentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChapterCommentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChapterCommentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChapterComment model
+   */
+  readonly fields: ChapterCommentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChapterComment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChapterCommentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reference<T extends ChapterComment$referenceArgs<ExtArgs> = {}>(args?: Subset<T, ChapterComment$referenceArgs<ExtArgs>>): Prisma__ChapterClient<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parent<T extends ChapterComment$parentArgs<ExtArgs> = {}>(args?: Subset<T, ChapterComment$parentArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    replies<T extends ChapterComment$repliesArgs<ExtArgs> = {}>(args?: Subset<T, ChapterComment$repliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reactions<T extends ChapterComment$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, ChapterComment$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    images<T extends ChapterComment$imagesArgs<ExtArgs> = {}>(args?: Subset<T, ChapterComment$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChapterComment model
+   */
+  interface ChapterCommentFieldRefs {
+    readonly id: FieldRef<"ChapterComment", 'String'>
+    readonly content: FieldRef<"ChapterComment", 'String'>
+    readonly status: FieldRef<"ChapterComment", 'CommentStatus'>
+    readonly userId: FieldRef<"ChapterComment", 'String'>
+    readonly parentId: FieldRef<"ChapterComment", 'String'>
+    readonly referenceId: FieldRef<"ChapterComment", 'String'>
+    readonly createdAt: FieldRef<"ChapterComment", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChapterComment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChapterComment findUnique
+   */
+  export type ChapterCommentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterComment to fetch.
+     */
+    where: ChapterCommentWhereUniqueInput
+  }
+
+  /**
+   * ChapterComment findUniqueOrThrow
+   */
+  export type ChapterCommentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterComment to fetch.
+     */
+    where: ChapterCommentWhereUniqueInput
+  }
+
+  /**
+   * ChapterComment findFirst
+   */
+  export type ChapterCommentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterComment to fetch.
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterComments to fetch.
+     */
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterComments.
+     */
+    cursor?: ChapterCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterComments.
+     */
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment findFirstOrThrow
+   */
+  export type ChapterCommentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterComment to fetch.
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterComments to fetch.
+     */
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterComments.
+     */
+    cursor?: ChapterCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterComments.
+     */
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment findMany
+   */
+  export type ChapterCommentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterComments to fetch.
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterComments to fetch.
+     */
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChapterComments.
+     */
+    cursor?: ChapterCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterComments.
+     */
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment create
+   */
+  export type ChapterCommentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChapterComment.
+     */
+    data: XOR<ChapterCommentCreateInput, ChapterCommentUncheckedCreateInput>
+  }
+
+  /**
+   * ChapterComment createMany
+   */
+  export type ChapterCommentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChapterComments.
+     */
+    data: ChapterCommentCreateManyInput | ChapterCommentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChapterComment createManyAndReturn
+   */
+  export type ChapterCommentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChapterComments.
+     */
+    data: ChapterCommentCreateManyInput | ChapterCommentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterComment update
+   */
+  export type ChapterCommentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChapterComment.
+     */
+    data: XOR<ChapterCommentUpdateInput, ChapterCommentUncheckedUpdateInput>
+    /**
+     * Choose, which ChapterComment to update.
+     */
+    where: ChapterCommentWhereUniqueInput
+  }
+
+  /**
+   * ChapterComment updateMany
+   */
+  export type ChapterCommentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChapterComments.
+     */
+    data: XOR<ChapterCommentUpdateManyMutationInput, ChapterCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterComments to update
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * Limit how many ChapterComments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterComment updateManyAndReturn
+   */
+  export type ChapterCommentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * The data used to update ChapterComments.
+     */
+    data: XOR<ChapterCommentUpdateManyMutationInput, ChapterCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterComments to update
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * Limit how many ChapterComments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterComment upsert
+   */
+  export type ChapterCommentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChapterComment to update in case it exists.
+     */
+    where: ChapterCommentWhereUniqueInput
+    /**
+     * In case the ChapterComment found by the `where` argument doesn't exist, create a new ChapterComment with this data.
+     */
+    create: XOR<ChapterCommentCreateInput, ChapterCommentUncheckedCreateInput>
+    /**
+     * In case the ChapterComment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChapterCommentUpdateInput, ChapterCommentUncheckedUpdateInput>
+  }
+
+  /**
+   * ChapterComment delete
+   */
+  export type ChapterCommentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    /**
+     * Filter which ChapterComment to delete.
+     */
+    where: ChapterCommentWhereUniqueInput
+  }
+
+  /**
+   * ChapterComment deleteMany
+   */
+  export type ChapterCommentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterComments to delete
+     */
+    where?: ChapterCommentWhereInput
+    /**
+     * Limit how many ChapterComments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterComment.reference
+   */
+  export type ChapterComment$referenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Chapter
+     */
+    select?: ChapterSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Chapter
+     */
+    omit?: ChapterOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterInclude<ExtArgs> | null
+    where?: ChapterWhereInput
+  }
+
+  /**
+   * ChapterComment.parent
+   */
+  export type ChapterComment$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    where?: ChapterCommentWhereInput
+  }
+
+  /**
+   * ChapterComment.replies
+   */
+  export type ChapterComment$repliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    where?: ChapterCommentWhereInput
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    cursor?: ChapterCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment.reactions
+   */
+  export type ChapterComment$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    where?: ChapterReactionWhereInput
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    cursor?: ChapterReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterReactionScalarFieldEnum | ChapterReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment.images
+   */
+  export type ChapterComment$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterCommentImage
+     */
+    select?: ChapterCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterCommentImage
+     */
+    omit?: ChapterCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentImageInclude<ExtArgs> | null
+    where?: ChapterCommentImageWhereInput
+    orderBy?: ChapterCommentImageOrderByWithRelationInput | ChapterCommentImageOrderByWithRelationInput[]
+    cursor?: ChapterCommentImageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterCommentImageScalarFieldEnum | ChapterCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterComment without action
+   */
+  export type ChapterCommentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Chapter
    */
 
@@ -8800,6 +12174,7 @@ export namespace Prisma {
     pages?: boolean | Chapter$pagesArgs<ExtArgs>
     bookmarks?: boolean | Chapter$bookmarksArgs<ExtArgs>
     favorites?: boolean | Chapter$favoritesArgs<ExtArgs>
+    comments?: boolean | Chapter$commentsArgs<ExtArgs>
     _count?: boolean | ChapterCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["chapter"]>
 
@@ -8853,6 +12228,7 @@ export namespace Prisma {
     pages?: boolean | Chapter$pagesArgs<ExtArgs>
     bookmarks?: boolean | Chapter$bookmarksArgs<ExtArgs>
     favorites?: boolean | Chapter$favoritesArgs<ExtArgs>
+    comments?: boolean | Chapter$commentsArgs<ExtArgs>
     _count?: boolean | ChapterCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ChapterIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8872,6 +12248,7 @@ export namespace Prisma {
       pages: Prisma.$PagePayload<ExtArgs>[]
       bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
       favorites: Prisma.$FavoritePayload<ExtArgs>[]
+      comments: Prisma.$ChapterCommentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9283,6 +12660,7 @@ export namespace Prisma {
     pages<T extends Chapter$pagesArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$pagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bookmarks<T extends Chapter$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     favorites<T extends Chapter$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    comments<T extends Chapter$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9795,6 +13173,30 @@ export namespace Prisma {
   }
 
   /**
+   * Chapter.comments
+   */
+  export type Chapter$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    where?: ChapterCommentWhereInput
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    cursor?: ChapterCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
    * Chapter without action
    */
   export type ChapterDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9810,6 +13212,1090 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ChapterInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChapterReaction
+   */
+
+  export type AggregateChapterReaction = {
+    _count: ChapterReactionCountAggregateOutputType | null
+    _min: ChapterReactionMinAggregateOutputType | null
+    _max: ChapterReactionMaxAggregateOutputType | null
+  }
+
+  export type ChapterReactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterReactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterReactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    commentId: number
+    reactionType: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChapterReactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterReactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterReactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChapterReactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterReaction to aggregate.
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterReactions to fetch.
+     */
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChapterReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChapterReactions
+    **/
+    _count?: true | ChapterReactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChapterReactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChapterReactionMaxAggregateInputType
+  }
+
+  export type GetChapterReactionAggregateType<T extends ChapterReactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateChapterReaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChapterReaction[P]>
+      : GetScalarType<T[P], AggregateChapterReaction[P]>
+  }
+
+
+
+
+  export type ChapterReactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterReactionWhereInput
+    orderBy?: ChapterReactionOrderByWithAggregationInput | ChapterReactionOrderByWithAggregationInput[]
+    by: ChapterReactionScalarFieldEnum[] | ChapterReactionScalarFieldEnum
+    having?: ChapterReactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChapterReactionCountAggregateInputType | true
+    _min?: ChapterReactionMinAggregateInputType
+    _max?: ChapterReactionMaxAggregateInputType
+  }
+
+  export type ChapterReactionGroupByOutputType = {
+    id: string
+    userId: string
+    commentId: string
+    reactionType: $Enums.ReactionType
+    createdAt: Date
+    updatedAt: Date
+    _count: ChapterReactionCountAggregateOutputType | null
+    _min: ChapterReactionMinAggregateOutputType | null
+    _max: ChapterReactionMaxAggregateOutputType | null
+  }
+
+  type GetChapterReactionGroupByPayload<T extends ChapterReactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChapterReactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChapterReactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChapterReactionGroupByOutputType[P]>
+            : GetScalarType<T[P], ChapterReactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChapterReactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterReaction"]>
+
+  export type ChapterReactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterReaction"]>
+
+  export type ChapterReactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterReaction"]>
+
+  export type ChapterReactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChapterReactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "commentId" | "reactionType" | "createdAt" | "updatedAt", ExtArgs["result"]["chapterReaction"]>
+  export type ChapterReactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+  export type ChapterReactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+  export type ChapterReactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | ChapterCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $ChapterReactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChapterReaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      comment: Prisma.$ChapterCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      commentId: string
+      reactionType: $Enums.ReactionType
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chapterReaction"]>
+    composites: {}
+  }
+
+  type ChapterReactionGetPayload<S extends boolean | null | undefined | ChapterReactionDefaultArgs> = $Result.GetResult<Prisma.$ChapterReactionPayload, S>
+
+  type ChapterReactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChapterReactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChapterReactionCountAggregateInputType | true
+    }
+
+  export interface ChapterReactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChapterReaction'], meta: { name: 'ChapterReaction' } }
+    /**
+     * Find zero or one ChapterReaction that matches the filter.
+     * @param {ChapterReactionFindUniqueArgs} args - Arguments to find a ChapterReaction
+     * @example
+     * // Get one ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChapterReactionFindUniqueArgs>(args: SelectSubset<T, ChapterReactionFindUniqueArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChapterReaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChapterReactionFindUniqueOrThrowArgs} args - Arguments to find a ChapterReaction
+     * @example
+     * // Get one ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChapterReactionFindUniqueOrThrowArgs>(args: SelectSubset<T, ChapterReactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterReaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionFindFirstArgs} args - Arguments to find a ChapterReaction
+     * @example
+     * // Get one ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChapterReactionFindFirstArgs>(args?: SelectSubset<T, ChapterReactionFindFirstArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterReaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionFindFirstOrThrowArgs} args - Arguments to find a ChapterReaction
+     * @example
+     * // Get one ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChapterReactionFindFirstOrThrowArgs>(args?: SelectSubset<T, ChapterReactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChapterReactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChapterReactions
+     * const chapterReactions = await prisma.chapterReaction.findMany()
+     * 
+     * // Get first 10 ChapterReactions
+     * const chapterReactions = await prisma.chapterReaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chapterReactionWithIdOnly = await prisma.chapterReaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChapterReactionFindManyArgs>(args?: SelectSubset<T, ChapterReactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChapterReaction.
+     * @param {ChapterReactionCreateArgs} args - Arguments to create a ChapterReaction.
+     * @example
+     * // Create one ChapterReaction
+     * const ChapterReaction = await prisma.chapterReaction.create({
+     *   data: {
+     *     // ... data to create a ChapterReaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChapterReactionCreateArgs>(args: SelectSubset<T, ChapterReactionCreateArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChapterReactions.
+     * @param {ChapterReactionCreateManyArgs} args - Arguments to create many ChapterReactions.
+     * @example
+     * // Create many ChapterReactions
+     * const chapterReaction = await prisma.chapterReaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChapterReactionCreateManyArgs>(args?: SelectSubset<T, ChapterReactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChapterReactions and returns the data saved in the database.
+     * @param {ChapterReactionCreateManyAndReturnArgs} args - Arguments to create many ChapterReactions.
+     * @example
+     * // Create many ChapterReactions
+     * const chapterReaction = await prisma.chapterReaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChapterReactions and only return the `id`
+     * const chapterReactionWithIdOnly = await prisma.chapterReaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChapterReactionCreateManyAndReturnArgs>(args?: SelectSubset<T, ChapterReactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChapterReaction.
+     * @param {ChapterReactionDeleteArgs} args - Arguments to delete one ChapterReaction.
+     * @example
+     * // Delete one ChapterReaction
+     * const ChapterReaction = await prisma.chapterReaction.delete({
+     *   where: {
+     *     // ... filter to delete one ChapterReaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChapterReactionDeleteArgs>(args: SelectSubset<T, ChapterReactionDeleteArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChapterReaction.
+     * @param {ChapterReactionUpdateArgs} args - Arguments to update one ChapterReaction.
+     * @example
+     * // Update one ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChapterReactionUpdateArgs>(args: SelectSubset<T, ChapterReactionUpdateArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChapterReactions.
+     * @param {ChapterReactionDeleteManyArgs} args - Arguments to filter ChapterReactions to delete.
+     * @example
+     * // Delete a few ChapterReactions
+     * const { count } = await prisma.chapterReaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChapterReactionDeleteManyArgs>(args?: SelectSubset<T, ChapterReactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChapterReactions
+     * const chapterReaction = await prisma.chapterReaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChapterReactionUpdateManyArgs>(args: SelectSubset<T, ChapterReactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterReactions and returns the data updated in the database.
+     * @param {ChapterReactionUpdateManyAndReturnArgs} args - Arguments to update many ChapterReactions.
+     * @example
+     * // Update many ChapterReactions
+     * const chapterReaction = await prisma.chapterReaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChapterReactions and only return the `id`
+     * const chapterReactionWithIdOnly = await prisma.chapterReaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChapterReactionUpdateManyAndReturnArgs>(args: SelectSubset<T, ChapterReactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChapterReaction.
+     * @param {ChapterReactionUpsertArgs} args - Arguments to update or create a ChapterReaction.
+     * @example
+     * // Update or create a ChapterReaction
+     * const chapterReaction = await prisma.chapterReaction.upsert({
+     *   create: {
+     *     // ... data to create a ChapterReaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChapterReaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChapterReactionUpsertArgs>(args: SelectSubset<T, ChapterReactionUpsertArgs<ExtArgs>>): Prisma__ChapterReactionClient<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChapterReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionCountArgs} args - Arguments to filter ChapterReactions to count.
+     * @example
+     * // Count the number of ChapterReactions
+     * const count = await prisma.chapterReaction.count({
+     *   where: {
+     *     // ... the filter for the ChapterReactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChapterReactionCountArgs>(
+      args?: Subset<T, ChapterReactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChapterReactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChapterReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChapterReactionAggregateArgs>(args: Subset<T, ChapterReactionAggregateArgs>): Prisma.PrismaPromise<GetChapterReactionAggregateType<T>>
+
+    /**
+     * Group by ChapterReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterReactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChapterReactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChapterReactionGroupByArgs['orderBy'] }
+        : { orderBy?: ChapterReactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChapterReactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChapterReactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChapterReaction model
+   */
+  readonly fields: ChapterReactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChapterReaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChapterReactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    comment<T extends ChapterCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChapterCommentDefaultArgs<ExtArgs>>): Prisma__ChapterCommentClient<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChapterReaction model
+   */
+  interface ChapterReactionFieldRefs {
+    readonly id: FieldRef<"ChapterReaction", 'String'>
+    readonly userId: FieldRef<"ChapterReaction", 'String'>
+    readonly commentId: FieldRef<"ChapterReaction", 'String'>
+    readonly reactionType: FieldRef<"ChapterReaction", 'ReactionType'>
+    readonly createdAt: FieldRef<"ChapterReaction", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChapterReaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChapterReaction findUnique
+   */
+  export type ChapterReactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterReaction to fetch.
+     */
+    where: ChapterReactionWhereUniqueInput
+  }
+
+  /**
+   * ChapterReaction findUniqueOrThrow
+   */
+  export type ChapterReactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterReaction to fetch.
+     */
+    where: ChapterReactionWhereUniqueInput
+  }
+
+  /**
+   * ChapterReaction findFirst
+   */
+  export type ChapterReactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterReaction to fetch.
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterReactions to fetch.
+     */
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterReactions.
+     */
+    cursor?: ChapterReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterReactions.
+     */
+    distinct?: ChapterReactionScalarFieldEnum | ChapterReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterReaction findFirstOrThrow
+   */
+  export type ChapterReactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterReaction to fetch.
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterReactions to fetch.
+     */
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterReactions.
+     */
+    cursor?: ChapterReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterReactions.
+     */
+    distinct?: ChapterReactionScalarFieldEnum | ChapterReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterReaction findMany
+   */
+  export type ChapterReactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterReactions to fetch.
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterReactions to fetch.
+     */
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChapterReactions.
+     */
+    cursor?: ChapterReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterReactions.
+     */
+    distinct?: ChapterReactionScalarFieldEnum | ChapterReactionScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterReaction create
+   */
+  export type ChapterReactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChapterReaction.
+     */
+    data: XOR<ChapterReactionCreateInput, ChapterReactionUncheckedCreateInput>
+  }
+
+  /**
+   * ChapterReaction createMany
+   */
+  export type ChapterReactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChapterReactions.
+     */
+    data: ChapterReactionCreateManyInput | ChapterReactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChapterReaction createManyAndReturn
+   */
+  export type ChapterReactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChapterReactions.
+     */
+    data: ChapterReactionCreateManyInput | ChapterReactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterReaction update
+   */
+  export type ChapterReactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChapterReaction.
+     */
+    data: XOR<ChapterReactionUpdateInput, ChapterReactionUncheckedUpdateInput>
+    /**
+     * Choose, which ChapterReaction to update.
+     */
+    where: ChapterReactionWhereUniqueInput
+  }
+
+  /**
+   * ChapterReaction updateMany
+   */
+  export type ChapterReactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChapterReactions.
+     */
+    data: XOR<ChapterReactionUpdateManyMutationInput, ChapterReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterReactions to update
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * Limit how many ChapterReactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterReaction updateManyAndReturn
+   */
+  export type ChapterReactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * The data used to update ChapterReactions.
+     */
+    data: XOR<ChapterReactionUpdateManyMutationInput, ChapterReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterReactions to update
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * Limit how many ChapterReactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterReaction upsert
+   */
+  export type ChapterReactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChapterReaction to update in case it exists.
+     */
+    where: ChapterReactionWhereUniqueInput
+    /**
+     * In case the ChapterReaction found by the `where` argument doesn't exist, create a new ChapterReaction with this data.
+     */
+    create: XOR<ChapterReactionCreateInput, ChapterReactionUncheckedCreateInput>
+    /**
+     * In case the ChapterReaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChapterReactionUpdateInput, ChapterReactionUncheckedUpdateInput>
+  }
+
+  /**
+   * ChapterReaction delete
+   */
+  export type ChapterReactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    /**
+     * Filter which ChapterReaction to delete.
+     */
+    where: ChapterReactionWhereUniqueInput
+  }
+
+  /**
+   * ChapterReaction deleteMany
+   */
+  export type ChapterReactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterReactions to delete
+     */
+    where?: ChapterReactionWhereInput
+    /**
+     * Limit how many ChapterReactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterReaction without action
+   */
+  export type ChapterReactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
   }
 
 
@@ -14229,6 +18715,2311 @@ export namespace Prisma {
 
 
   /**
+   * Model MangaCommentImage
+   */
+
+  export type AggregateMangaCommentImage = {
+    _count: MangaCommentImageCountAggregateOutputType | null
+    _min: MangaCommentImageMinAggregateOutputType | null
+    _max: MangaCommentImageMaxAggregateOutputType | null
+  }
+
+  export type MangaCommentImageMinAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaCommentImageMaxAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaCommentImageCountAggregateOutputType = {
+    id: number
+    commentId: number
+    imageUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MangaCommentImageMinAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaCommentImageMaxAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaCommentImageCountAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MangaCommentImageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaCommentImage to aggregate.
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaCommentImages to fetch.
+     */
+    orderBy?: MangaCommentImageOrderByWithRelationInput | MangaCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MangaCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MangaCommentImages
+    **/
+    _count?: true | MangaCommentImageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MangaCommentImageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MangaCommentImageMaxAggregateInputType
+  }
+
+  export type GetMangaCommentImageAggregateType<T extends MangaCommentImageAggregateArgs> = {
+        [P in keyof T & keyof AggregateMangaCommentImage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMangaCommentImage[P]>
+      : GetScalarType<T[P], AggregateMangaCommentImage[P]>
+  }
+
+
+
+
+  export type MangaCommentImageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentImageWhereInput
+    orderBy?: MangaCommentImageOrderByWithAggregationInput | MangaCommentImageOrderByWithAggregationInput[]
+    by: MangaCommentImageScalarFieldEnum[] | MangaCommentImageScalarFieldEnum
+    having?: MangaCommentImageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MangaCommentImageCountAggregateInputType | true
+    _min?: MangaCommentImageMinAggregateInputType
+    _max?: MangaCommentImageMaxAggregateInputType
+  }
+
+  export type MangaCommentImageGroupByOutputType = {
+    id: string
+    commentId: string
+    imageUrl: string
+    createdAt: Date
+    updatedAt: Date
+    _count: MangaCommentImageCountAggregateOutputType | null
+    _min: MangaCommentImageMinAggregateOutputType | null
+    _max: MangaCommentImageMaxAggregateOutputType | null
+  }
+
+  type GetMangaCommentImageGroupByPayload<T extends MangaCommentImageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MangaCommentImageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MangaCommentImageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MangaCommentImageGroupByOutputType[P]>
+            : GetScalarType<T[P], MangaCommentImageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MangaCommentImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaCommentImage"]>
+
+  export type MangaCommentImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaCommentImage"]>
+
+  export type MangaCommentImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaCommentImage"]>
+
+  export type MangaCommentImageSelectScalar = {
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MangaCommentImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "commentId" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["mangaCommentImage"]>
+  export type MangaCommentImageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+  export type MangaCommentImageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+  export type MangaCommentImageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $MangaCommentImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MangaCommentImage"
+    objects: {
+      comment: Prisma.$MangaCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      commentId: string
+      imageUrl: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["mangaCommentImage"]>
+    composites: {}
+  }
+
+  type MangaCommentImageGetPayload<S extends boolean | null | undefined | MangaCommentImageDefaultArgs> = $Result.GetResult<Prisma.$MangaCommentImagePayload, S>
+
+  type MangaCommentImageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MangaCommentImageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MangaCommentImageCountAggregateInputType | true
+    }
+
+  export interface MangaCommentImageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MangaCommentImage'], meta: { name: 'MangaCommentImage' } }
+    /**
+     * Find zero or one MangaCommentImage that matches the filter.
+     * @param {MangaCommentImageFindUniqueArgs} args - Arguments to find a MangaCommentImage
+     * @example
+     * // Get one MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MangaCommentImageFindUniqueArgs>(args: SelectSubset<T, MangaCommentImageFindUniqueArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MangaCommentImage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MangaCommentImageFindUniqueOrThrowArgs} args - Arguments to find a MangaCommentImage
+     * @example
+     * // Get one MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MangaCommentImageFindUniqueOrThrowArgs>(args: SelectSubset<T, MangaCommentImageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaCommentImage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageFindFirstArgs} args - Arguments to find a MangaCommentImage
+     * @example
+     * // Get one MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MangaCommentImageFindFirstArgs>(args?: SelectSubset<T, MangaCommentImageFindFirstArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaCommentImage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageFindFirstOrThrowArgs} args - Arguments to find a MangaCommentImage
+     * @example
+     * // Get one MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MangaCommentImageFindFirstOrThrowArgs>(args?: SelectSubset<T, MangaCommentImageFindFirstOrThrowArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MangaCommentImages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MangaCommentImages
+     * const mangaCommentImages = await prisma.mangaCommentImage.findMany()
+     * 
+     * // Get first 10 MangaCommentImages
+     * const mangaCommentImages = await prisma.mangaCommentImage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mangaCommentImageWithIdOnly = await prisma.mangaCommentImage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MangaCommentImageFindManyArgs>(args?: SelectSubset<T, MangaCommentImageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MangaCommentImage.
+     * @param {MangaCommentImageCreateArgs} args - Arguments to create a MangaCommentImage.
+     * @example
+     * // Create one MangaCommentImage
+     * const MangaCommentImage = await prisma.mangaCommentImage.create({
+     *   data: {
+     *     // ... data to create a MangaCommentImage
+     *   }
+     * })
+     * 
+     */
+    create<T extends MangaCommentImageCreateArgs>(args: SelectSubset<T, MangaCommentImageCreateArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MangaCommentImages.
+     * @param {MangaCommentImageCreateManyArgs} args - Arguments to create many MangaCommentImages.
+     * @example
+     * // Create many MangaCommentImages
+     * const mangaCommentImage = await prisma.mangaCommentImage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MangaCommentImageCreateManyArgs>(args?: SelectSubset<T, MangaCommentImageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MangaCommentImages and returns the data saved in the database.
+     * @param {MangaCommentImageCreateManyAndReturnArgs} args - Arguments to create many MangaCommentImages.
+     * @example
+     * // Create many MangaCommentImages
+     * const mangaCommentImage = await prisma.mangaCommentImage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MangaCommentImages and only return the `id`
+     * const mangaCommentImageWithIdOnly = await prisma.mangaCommentImage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MangaCommentImageCreateManyAndReturnArgs>(args?: SelectSubset<T, MangaCommentImageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MangaCommentImage.
+     * @param {MangaCommentImageDeleteArgs} args - Arguments to delete one MangaCommentImage.
+     * @example
+     * // Delete one MangaCommentImage
+     * const MangaCommentImage = await prisma.mangaCommentImage.delete({
+     *   where: {
+     *     // ... filter to delete one MangaCommentImage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MangaCommentImageDeleteArgs>(args: SelectSubset<T, MangaCommentImageDeleteArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MangaCommentImage.
+     * @param {MangaCommentImageUpdateArgs} args - Arguments to update one MangaCommentImage.
+     * @example
+     * // Update one MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MangaCommentImageUpdateArgs>(args: SelectSubset<T, MangaCommentImageUpdateArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MangaCommentImages.
+     * @param {MangaCommentImageDeleteManyArgs} args - Arguments to filter MangaCommentImages to delete.
+     * @example
+     * // Delete a few MangaCommentImages
+     * const { count } = await prisma.mangaCommentImage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MangaCommentImageDeleteManyArgs>(args?: SelectSubset<T, MangaCommentImageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MangaCommentImages
+     * const mangaCommentImage = await prisma.mangaCommentImage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MangaCommentImageUpdateManyArgs>(args: SelectSubset<T, MangaCommentImageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaCommentImages and returns the data updated in the database.
+     * @param {MangaCommentImageUpdateManyAndReturnArgs} args - Arguments to update many MangaCommentImages.
+     * @example
+     * // Update many MangaCommentImages
+     * const mangaCommentImage = await prisma.mangaCommentImage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MangaCommentImages and only return the `id`
+     * const mangaCommentImageWithIdOnly = await prisma.mangaCommentImage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MangaCommentImageUpdateManyAndReturnArgs>(args: SelectSubset<T, MangaCommentImageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MangaCommentImage.
+     * @param {MangaCommentImageUpsertArgs} args - Arguments to update or create a MangaCommentImage.
+     * @example
+     * // Update or create a MangaCommentImage
+     * const mangaCommentImage = await prisma.mangaCommentImage.upsert({
+     *   create: {
+     *     // ... data to create a MangaCommentImage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MangaCommentImage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MangaCommentImageUpsertArgs>(args: SelectSubset<T, MangaCommentImageUpsertArgs<ExtArgs>>): Prisma__MangaCommentImageClient<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MangaCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageCountArgs} args - Arguments to filter MangaCommentImages to count.
+     * @example
+     * // Count the number of MangaCommentImages
+     * const count = await prisma.mangaCommentImage.count({
+     *   where: {
+     *     // ... the filter for the MangaCommentImages we want to count
+     *   }
+     * })
+    **/
+    count<T extends MangaCommentImageCountArgs>(
+      args?: Subset<T, MangaCommentImageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MangaCommentImageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MangaCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MangaCommentImageAggregateArgs>(args: Subset<T, MangaCommentImageAggregateArgs>): Prisma.PrismaPromise<GetMangaCommentImageAggregateType<T>>
+
+    /**
+     * Group by MangaCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentImageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MangaCommentImageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MangaCommentImageGroupByArgs['orderBy'] }
+        : { orderBy?: MangaCommentImageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MangaCommentImageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMangaCommentImageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MangaCommentImage model
+   */
+  readonly fields: MangaCommentImageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MangaCommentImage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MangaCommentImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    comment<T extends MangaCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MangaCommentDefaultArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MangaCommentImage model
+   */
+  interface MangaCommentImageFieldRefs {
+    readonly id: FieldRef<"MangaCommentImage", 'String'>
+    readonly commentId: FieldRef<"MangaCommentImage", 'String'>
+    readonly imageUrl: FieldRef<"MangaCommentImage", 'String'>
+    readonly createdAt: FieldRef<"MangaCommentImage", 'DateTime'>
+    readonly updatedAt: FieldRef<"MangaCommentImage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MangaCommentImage findUnique
+   */
+  export type MangaCommentImageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaCommentImage to fetch.
+     */
+    where: MangaCommentImageWhereUniqueInput
+  }
+
+  /**
+   * MangaCommentImage findUniqueOrThrow
+   */
+  export type MangaCommentImageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaCommentImage to fetch.
+     */
+    where: MangaCommentImageWhereUniqueInput
+  }
+
+  /**
+   * MangaCommentImage findFirst
+   */
+  export type MangaCommentImageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaCommentImage to fetch.
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaCommentImages to fetch.
+     */
+    orderBy?: MangaCommentImageOrderByWithRelationInput | MangaCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaCommentImages.
+     */
+    cursor?: MangaCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaCommentImages.
+     */
+    distinct?: MangaCommentImageScalarFieldEnum | MangaCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * MangaCommentImage findFirstOrThrow
+   */
+  export type MangaCommentImageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaCommentImage to fetch.
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaCommentImages to fetch.
+     */
+    orderBy?: MangaCommentImageOrderByWithRelationInput | MangaCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaCommentImages.
+     */
+    cursor?: MangaCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaCommentImages.
+     */
+    distinct?: MangaCommentImageScalarFieldEnum | MangaCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * MangaCommentImage findMany
+   */
+  export type MangaCommentImageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaCommentImages to fetch.
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaCommentImages to fetch.
+     */
+    orderBy?: MangaCommentImageOrderByWithRelationInput | MangaCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MangaCommentImages.
+     */
+    cursor?: MangaCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaCommentImages.
+     */
+    distinct?: MangaCommentImageScalarFieldEnum | MangaCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * MangaCommentImage create
+   */
+  export type MangaCommentImageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MangaCommentImage.
+     */
+    data: XOR<MangaCommentImageCreateInput, MangaCommentImageUncheckedCreateInput>
+  }
+
+  /**
+   * MangaCommentImage createMany
+   */
+  export type MangaCommentImageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MangaCommentImages.
+     */
+    data: MangaCommentImageCreateManyInput | MangaCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MangaCommentImage createManyAndReturn
+   */
+  export type MangaCommentImageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to create many MangaCommentImages.
+     */
+    data: MangaCommentImageCreateManyInput | MangaCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaCommentImage update
+   */
+  export type MangaCommentImageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MangaCommentImage.
+     */
+    data: XOR<MangaCommentImageUpdateInput, MangaCommentImageUncheckedUpdateInput>
+    /**
+     * Choose, which MangaCommentImage to update.
+     */
+    where: MangaCommentImageWhereUniqueInput
+  }
+
+  /**
+   * MangaCommentImage updateMany
+   */
+  export type MangaCommentImageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MangaCommentImages.
+     */
+    data: XOR<MangaCommentImageUpdateManyMutationInput, MangaCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaCommentImages to update
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * Limit how many MangaCommentImages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaCommentImage updateManyAndReturn
+   */
+  export type MangaCommentImageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to update MangaCommentImages.
+     */
+    data: XOR<MangaCommentImageUpdateManyMutationInput, MangaCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaCommentImages to update
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * Limit how many MangaCommentImages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaCommentImage upsert
+   */
+  export type MangaCommentImageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MangaCommentImage to update in case it exists.
+     */
+    where: MangaCommentImageWhereUniqueInput
+    /**
+     * In case the MangaCommentImage found by the `where` argument doesn't exist, create a new MangaCommentImage with this data.
+     */
+    create: XOR<MangaCommentImageCreateInput, MangaCommentImageUncheckedCreateInput>
+    /**
+     * In case the MangaCommentImage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MangaCommentImageUpdateInput, MangaCommentImageUncheckedUpdateInput>
+  }
+
+  /**
+   * MangaCommentImage delete
+   */
+  export type MangaCommentImageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter which MangaCommentImage to delete.
+     */
+    where: MangaCommentImageWhereUniqueInput
+  }
+
+  /**
+   * MangaCommentImage deleteMany
+   */
+  export type MangaCommentImageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaCommentImages to delete
+     */
+    where?: MangaCommentImageWhereInput
+    /**
+     * Limit how many MangaCommentImages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaCommentImage without action
+   */
+  export type MangaCommentImageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MangaComment
+   */
+
+  export type AggregateMangaComment = {
+    _count: MangaCommentCountAggregateOutputType | null
+    _min: MangaCommentMinAggregateOutputType | null
+    _max: MangaCommentMaxAggregateOutputType | null
+  }
+
+  export type MangaCommentMinAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaCommentMaxAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaCommentCountAggregateOutputType = {
+    id: number
+    content: number
+    status: number
+    userId: number
+    parentId: number
+    referenceId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MangaCommentMinAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaCommentMaxAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaCommentCountAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MangaCommentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaComment to aggregate.
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaComments to fetch.
+     */
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MangaCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MangaComments
+    **/
+    _count?: true | MangaCommentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MangaCommentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MangaCommentMaxAggregateInputType
+  }
+
+  export type GetMangaCommentAggregateType<T extends MangaCommentAggregateArgs> = {
+        [P in keyof T & keyof AggregateMangaComment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMangaComment[P]>
+      : GetScalarType<T[P], AggregateMangaComment[P]>
+  }
+
+
+
+
+  export type MangaCommentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaCommentWhereInput
+    orderBy?: MangaCommentOrderByWithAggregationInput | MangaCommentOrderByWithAggregationInput[]
+    by: MangaCommentScalarFieldEnum[] | MangaCommentScalarFieldEnum
+    having?: MangaCommentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MangaCommentCountAggregateInputType | true
+    _min?: MangaCommentMinAggregateInputType
+    _max?: MangaCommentMaxAggregateInputType
+  }
+
+  export type MangaCommentGroupByOutputType = {
+    id: string
+    content: string
+    status: $Enums.CommentStatus
+    userId: string
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: MangaCommentCountAggregateOutputType | null
+    _min: MangaCommentMinAggregateOutputType | null
+    _max: MangaCommentMaxAggregateOutputType | null
+  }
+
+  type GetMangaCommentGroupByPayload<T extends MangaCommentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MangaCommentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MangaCommentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MangaCommentGroupByOutputType[P]>
+            : GetScalarType<T[P], MangaCommentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MangaCommentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+    replies?: boolean | MangaComment$repliesArgs<ExtArgs>
+    reactions?: boolean | MangaComment$reactionsArgs<ExtArgs>
+    images?: boolean | MangaComment$imagesArgs<ExtArgs>
+    _count?: boolean | MangaCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaComment"]>
+
+  export type MangaCommentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaComment"]>
+
+  export type MangaCommentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaComment"]>
+
+  export type MangaCommentSelectScalar = {
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MangaCommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "content" | "status" | "userId" | "parentId" | "referenceId" | "createdAt" | "updatedAt", ExtArgs["result"]["mangaComment"]>
+  export type MangaCommentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+    replies?: boolean | MangaComment$repliesArgs<ExtArgs>
+    reactions?: boolean | MangaComment$reactionsArgs<ExtArgs>
+    images?: boolean | MangaComment$imagesArgs<ExtArgs>
+    _count?: boolean | MangaCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type MangaCommentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+  }
+  export type MangaCommentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | MangaComment$referenceArgs<ExtArgs>
+    parent?: boolean | MangaComment$parentArgs<ExtArgs>
+  }
+
+  export type $MangaCommentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MangaComment"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      reference: Prisma.$MangaPayload<ExtArgs> | null
+      parent: Prisma.$MangaCommentPayload<ExtArgs> | null
+      replies: Prisma.$MangaCommentPayload<ExtArgs>[]
+      reactions: Prisma.$MangaReactionPayload<ExtArgs>[]
+      images: Prisma.$MangaCommentImagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      content: string
+      status: $Enums.CommentStatus
+      userId: string
+      parentId: string | null
+      referenceId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["mangaComment"]>
+    composites: {}
+  }
+
+  type MangaCommentGetPayload<S extends boolean | null | undefined | MangaCommentDefaultArgs> = $Result.GetResult<Prisma.$MangaCommentPayload, S>
+
+  type MangaCommentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MangaCommentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MangaCommentCountAggregateInputType | true
+    }
+
+  export interface MangaCommentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MangaComment'], meta: { name: 'MangaComment' } }
+    /**
+     * Find zero or one MangaComment that matches the filter.
+     * @param {MangaCommentFindUniqueArgs} args - Arguments to find a MangaComment
+     * @example
+     * // Get one MangaComment
+     * const mangaComment = await prisma.mangaComment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MangaCommentFindUniqueArgs>(args: SelectSubset<T, MangaCommentFindUniqueArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MangaComment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MangaCommentFindUniqueOrThrowArgs} args - Arguments to find a MangaComment
+     * @example
+     * // Get one MangaComment
+     * const mangaComment = await prisma.mangaComment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MangaCommentFindUniqueOrThrowArgs>(args: SelectSubset<T, MangaCommentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaComment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentFindFirstArgs} args - Arguments to find a MangaComment
+     * @example
+     * // Get one MangaComment
+     * const mangaComment = await prisma.mangaComment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MangaCommentFindFirstArgs>(args?: SelectSubset<T, MangaCommentFindFirstArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaComment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentFindFirstOrThrowArgs} args - Arguments to find a MangaComment
+     * @example
+     * // Get one MangaComment
+     * const mangaComment = await prisma.mangaComment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MangaCommentFindFirstOrThrowArgs>(args?: SelectSubset<T, MangaCommentFindFirstOrThrowArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MangaComments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MangaComments
+     * const mangaComments = await prisma.mangaComment.findMany()
+     * 
+     * // Get first 10 MangaComments
+     * const mangaComments = await prisma.mangaComment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mangaCommentWithIdOnly = await prisma.mangaComment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MangaCommentFindManyArgs>(args?: SelectSubset<T, MangaCommentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MangaComment.
+     * @param {MangaCommentCreateArgs} args - Arguments to create a MangaComment.
+     * @example
+     * // Create one MangaComment
+     * const MangaComment = await prisma.mangaComment.create({
+     *   data: {
+     *     // ... data to create a MangaComment
+     *   }
+     * })
+     * 
+     */
+    create<T extends MangaCommentCreateArgs>(args: SelectSubset<T, MangaCommentCreateArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MangaComments.
+     * @param {MangaCommentCreateManyArgs} args - Arguments to create many MangaComments.
+     * @example
+     * // Create many MangaComments
+     * const mangaComment = await prisma.mangaComment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MangaCommentCreateManyArgs>(args?: SelectSubset<T, MangaCommentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MangaComments and returns the data saved in the database.
+     * @param {MangaCommentCreateManyAndReturnArgs} args - Arguments to create many MangaComments.
+     * @example
+     * // Create many MangaComments
+     * const mangaComment = await prisma.mangaComment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MangaComments and only return the `id`
+     * const mangaCommentWithIdOnly = await prisma.mangaComment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MangaCommentCreateManyAndReturnArgs>(args?: SelectSubset<T, MangaCommentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MangaComment.
+     * @param {MangaCommentDeleteArgs} args - Arguments to delete one MangaComment.
+     * @example
+     * // Delete one MangaComment
+     * const MangaComment = await prisma.mangaComment.delete({
+     *   where: {
+     *     // ... filter to delete one MangaComment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MangaCommentDeleteArgs>(args: SelectSubset<T, MangaCommentDeleteArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MangaComment.
+     * @param {MangaCommentUpdateArgs} args - Arguments to update one MangaComment.
+     * @example
+     * // Update one MangaComment
+     * const mangaComment = await prisma.mangaComment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MangaCommentUpdateArgs>(args: SelectSubset<T, MangaCommentUpdateArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MangaComments.
+     * @param {MangaCommentDeleteManyArgs} args - Arguments to filter MangaComments to delete.
+     * @example
+     * // Delete a few MangaComments
+     * const { count } = await prisma.mangaComment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MangaCommentDeleteManyArgs>(args?: SelectSubset<T, MangaCommentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MangaComments
+     * const mangaComment = await prisma.mangaComment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MangaCommentUpdateManyArgs>(args: SelectSubset<T, MangaCommentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaComments and returns the data updated in the database.
+     * @param {MangaCommentUpdateManyAndReturnArgs} args - Arguments to update many MangaComments.
+     * @example
+     * // Update many MangaComments
+     * const mangaComment = await prisma.mangaComment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MangaComments and only return the `id`
+     * const mangaCommentWithIdOnly = await prisma.mangaComment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MangaCommentUpdateManyAndReturnArgs>(args: SelectSubset<T, MangaCommentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MangaComment.
+     * @param {MangaCommentUpsertArgs} args - Arguments to update or create a MangaComment.
+     * @example
+     * // Update or create a MangaComment
+     * const mangaComment = await prisma.mangaComment.upsert({
+     *   create: {
+     *     // ... data to create a MangaComment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MangaComment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MangaCommentUpsertArgs>(args: SelectSubset<T, MangaCommentUpsertArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MangaComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentCountArgs} args - Arguments to filter MangaComments to count.
+     * @example
+     * // Count the number of MangaComments
+     * const count = await prisma.mangaComment.count({
+     *   where: {
+     *     // ... the filter for the MangaComments we want to count
+     *   }
+     * })
+    **/
+    count<T extends MangaCommentCountArgs>(
+      args?: Subset<T, MangaCommentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MangaCommentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MangaComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MangaCommentAggregateArgs>(args: Subset<T, MangaCommentAggregateArgs>): Prisma.PrismaPromise<GetMangaCommentAggregateType<T>>
+
+    /**
+     * Group by MangaComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaCommentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MangaCommentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MangaCommentGroupByArgs['orderBy'] }
+        : { orderBy?: MangaCommentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MangaCommentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMangaCommentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MangaComment model
+   */
+  readonly fields: MangaCommentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MangaComment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MangaCommentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reference<T extends MangaComment$referenceArgs<ExtArgs> = {}>(args?: Subset<T, MangaComment$referenceArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parent<T extends MangaComment$parentArgs<ExtArgs> = {}>(args?: Subset<T, MangaComment$parentArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    replies<T extends MangaComment$repliesArgs<ExtArgs> = {}>(args?: Subset<T, MangaComment$repliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reactions<T extends MangaComment$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, MangaComment$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    images<T extends MangaComment$imagesArgs<ExtArgs> = {}>(args?: Subset<T, MangaComment$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MangaComment model
+   */
+  interface MangaCommentFieldRefs {
+    readonly id: FieldRef<"MangaComment", 'String'>
+    readonly content: FieldRef<"MangaComment", 'String'>
+    readonly status: FieldRef<"MangaComment", 'CommentStatus'>
+    readonly userId: FieldRef<"MangaComment", 'String'>
+    readonly parentId: FieldRef<"MangaComment", 'String'>
+    readonly referenceId: FieldRef<"MangaComment", 'String'>
+    readonly createdAt: FieldRef<"MangaComment", 'DateTime'>
+    readonly updatedAt: FieldRef<"MangaComment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MangaComment findUnique
+   */
+  export type MangaCommentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaComment to fetch.
+     */
+    where: MangaCommentWhereUniqueInput
+  }
+
+  /**
+   * MangaComment findUniqueOrThrow
+   */
+  export type MangaCommentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaComment to fetch.
+     */
+    where: MangaCommentWhereUniqueInput
+  }
+
+  /**
+   * MangaComment findFirst
+   */
+  export type MangaCommentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaComment to fetch.
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaComments to fetch.
+     */
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaComments.
+     */
+    cursor?: MangaCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaComments.
+     */
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment findFirstOrThrow
+   */
+  export type MangaCommentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaComment to fetch.
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaComments to fetch.
+     */
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaComments.
+     */
+    cursor?: MangaCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaComments.
+     */
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment findMany
+   */
+  export type MangaCommentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaComments to fetch.
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaComments to fetch.
+     */
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MangaComments.
+     */
+    cursor?: MangaCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaComments.
+     */
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment create
+   */
+  export type MangaCommentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MangaComment.
+     */
+    data: XOR<MangaCommentCreateInput, MangaCommentUncheckedCreateInput>
+  }
+
+  /**
+   * MangaComment createMany
+   */
+  export type MangaCommentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MangaComments.
+     */
+    data: MangaCommentCreateManyInput | MangaCommentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MangaComment createManyAndReturn
+   */
+  export type MangaCommentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * The data used to create many MangaComments.
+     */
+    data: MangaCommentCreateManyInput | MangaCommentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaComment update
+   */
+  export type MangaCommentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MangaComment.
+     */
+    data: XOR<MangaCommentUpdateInput, MangaCommentUncheckedUpdateInput>
+    /**
+     * Choose, which MangaComment to update.
+     */
+    where: MangaCommentWhereUniqueInput
+  }
+
+  /**
+   * MangaComment updateMany
+   */
+  export type MangaCommentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MangaComments.
+     */
+    data: XOR<MangaCommentUpdateManyMutationInput, MangaCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaComments to update
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * Limit how many MangaComments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaComment updateManyAndReturn
+   */
+  export type MangaCommentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * The data used to update MangaComments.
+     */
+    data: XOR<MangaCommentUpdateManyMutationInput, MangaCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaComments to update
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * Limit how many MangaComments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaComment upsert
+   */
+  export type MangaCommentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MangaComment to update in case it exists.
+     */
+    where: MangaCommentWhereUniqueInput
+    /**
+     * In case the MangaComment found by the `where` argument doesn't exist, create a new MangaComment with this data.
+     */
+    create: XOR<MangaCommentCreateInput, MangaCommentUncheckedCreateInput>
+    /**
+     * In case the MangaComment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MangaCommentUpdateInput, MangaCommentUncheckedUpdateInput>
+  }
+
+  /**
+   * MangaComment delete
+   */
+  export type MangaCommentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    /**
+     * Filter which MangaComment to delete.
+     */
+    where: MangaCommentWhereUniqueInput
+  }
+
+  /**
+   * MangaComment deleteMany
+   */
+  export type MangaCommentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaComments to delete
+     */
+    where?: MangaCommentWhereInput
+    /**
+     * Limit how many MangaComments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaComment.reference
+   */
+  export type MangaComment$referenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Manga
+     */
+    select?: MangaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Manga
+     */
+    omit?: MangaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaInclude<ExtArgs> | null
+    where?: MangaWhereInput
+  }
+
+  /**
+   * MangaComment.parent
+   */
+  export type MangaComment$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    where?: MangaCommentWhereInput
+  }
+
+  /**
+   * MangaComment.replies
+   */
+  export type MangaComment$repliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    where?: MangaCommentWhereInput
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    cursor?: MangaCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment.reactions
+   */
+  export type MangaComment$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    where?: MangaReactionWhereInput
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    cursor?: MangaReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaReactionScalarFieldEnum | MangaReactionScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment.images
+   */
+  export type MangaComment$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaCommentImage
+     */
+    select?: MangaCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaCommentImage
+     */
+    omit?: MangaCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentImageInclude<ExtArgs> | null
+    where?: MangaCommentImageWhereInput
+    orderBy?: MangaCommentImageOrderByWithRelationInput | MangaCommentImageOrderByWithRelationInput[]
+    cursor?: MangaCommentImageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaCommentImageScalarFieldEnum | MangaCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * MangaComment without action
+   */
+  export type MangaCommentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Manga
    */
 
@@ -14538,6 +21329,7 @@ export namespace Prisma {
     favorites?: boolean | Manga$favoritesArgs<ExtArgs>
     ratings?: boolean | Manga$ratingsArgs<ExtArgs>
     posts?: boolean | Manga$postsArgs<ExtArgs>
+    comments?: boolean | Manga$commentsArgs<ExtArgs>
     categories?: boolean | Manga$categoriesArgs<ExtArgs>
     authors?: boolean | Manga$authorsArgs<ExtArgs>
     _count?: boolean | MangaCountOutputTypeDefaultArgs<ExtArgs>
@@ -14622,6 +21414,7 @@ export namespace Prisma {
     favorites?: boolean | Manga$favoritesArgs<ExtArgs>
     ratings?: boolean | Manga$ratingsArgs<ExtArgs>
     posts?: boolean | Manga$postsArgs<ExtArgs>
+    comments?: boolean | Manga$commentsArgs<ExtArgs>
     categories?: boolean | Manga$categoriesArgs<ExtArgs>
     authors?: boolean | Manga$authorsArgs<ExtArgs>
     _count?: boolean | MangaCountOutputTypeDefaultArgs<ExtArgs>
@@ -14648,6 +21441,7 @@ export namespace Prisma {
       favorites: Prisma.$FavoritePayload<ExtArgs>[]
       ratings: Prisma.$RatingPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
+      comments: Prisma.$MangaCommentPayload<ExtArgs>[]
       categories: Prisma.$CategoryMangaPayload<ExtArgs>[]
       authors: Prisma.$AuthorMangaPayload<ExtArgs>[]
     }
@@ -15072,6 +21866,7 @@ export namespace Prisma {
     favorites<T extends Manga$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Manga$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ratings<T extends Manga$ratingsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends Manga$postsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    comments<T extends Manga$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     categories<T extends Manga$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, Manga$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     authors<T extends Manga$authorsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$authorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthorMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -15661,6 +22456,30 @@ export namespace Prisma {
   }
 
   /**
+   * Manga.comments
+   */
+  export type Manga$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    where?: MangaCommentWhereInput
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    cursor?: MangaCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
    * Manga.categories
    */
   export type Manga$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -15724,6 +22543,1090 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: MangaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MangaReaction
+   */
+
+  export type AggregateMangaReaction = {
+    _count: MangaReactionCountAggregateOutputType | null
+    _min: MangaReactionMinAggregateOutputType | null
+    _max: MangaReactionMaxAggregateOutputType | null
+  }
+
+  export type MangaReactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaReactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaReactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    commentId: number
+    reactionType: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MangaReactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaReactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaReactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MangaReactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaReaction to aggregate.
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaReactions to fetch.
+     */
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MangaReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MangaReactions
+    **/
+    _count?: true | MangaReactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MangaReactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MangaReactionMaxAggregateInputType
+  }
+
+  export type GetMangaReactionAggregateType<T extends MangaReactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMangaReaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMangaReaction[P]>
+      : GetScalarType<T[P], AggregateMangaReaction[P]>
+  }
+
+
+
+
+  export type MangaReactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaReactionWhereInput
+    orderBy?: MangaReactionOrderByWithAggregationInput | MangaReactionOrderByWithAggregationInput[]
+    by: MangaReactionScalarFieldEnum[] | MangaReactionScalarFieldEnum
+    having?: MangaReactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MangaReactionCountAggregateInputType | true
+    _min?: MangaReactionMinAggregateInputType
+    _max?: MangaReactionMaxAggregateInputType
+  }
+
+  export type MangaReactionGroupByOutputType = {
+    id: string
+    userId: string
+    commentId: string
+    reactionType: $Enums.ReactionType
+    createdAt: Date
+    updatedAt: Date
+    _count: MangaReactionCountAggregateOutputType | null
+    _min: MangaReactionMinAggregateOutputType | null
+    _max: MangaReactionMaxAggregateOutputType | null
+  }
+
+  type GetMangaReactionGroupByPayload<T extends MangaReactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MangaReactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MangaReactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MangaReactionGroupByOutputType[P]>
+            : GetScalarType<T[P], MangaReactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MangaReactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaReaction"]>
+
+  export type MangaReactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaReaction"]>
+
+  export type MangaReactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaReaction"]>
+
+  export type MangaReactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MangaReactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "commentId" | "reactionType" | "createdAt" | "updatedAt", ExtArgs["result"]["mangaReaction"]>
+  export type MangaReactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+  export type MangaReactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+  export type MangaReactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | MangaCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $MangaReactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MangaReaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      comment: Prisma.$MangaCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      commentId: string
+      reactionType: $Enums.ReactionType
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["mangaReaction"]>
+    composites: {}
+  }
+
+  type MangaReactionGetPayload<S extends boolean | null | undefined | MangaReactionDefaultArgs> = $Result.GetResult<Prisma.$MangaReactionPayload, S>
+
+  type MangaReactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MangaReactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MangaReactionCountAggregateInputType | true
+    }
+
+  export interface MangaReactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MangaReaction'], meta: { name: 'MangaReaction' } }
+    /**
+     * Find zero or one MangaReaction that matches the filter.
+     * @param {MangaReactionFindUniqueArgs} args - Arguments to find a MangaReaction
+     * @example
+     * // Get one MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MangaReactionFindUniqueArgs>(args: SelectSubset<T, MangaReactionFindUniqueArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MangaReaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MangaReactionFindUniqueOrThrowArgs} args - Arguments to find a MangaReaction
+     * @example
+     * // Get one MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MangaReactionFindUniqueOrThrowArgs>(args: SelectSubset<T, MangaReactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaReaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionFindFirstArgs} args - Arguments to find a MangaReaction
+     * @example
+     * // Get one MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MangaReactionFindFirstArgs>(args?: SelectSubset<T, MangaReactionFindFirstArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaReaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionFindFirstOrThrowArgs} args - Arguments to find a MangaReaction
+     * @example
+     * // Get one MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MangaReactionFindFirstOrThrowArgs>(args?: SelectSubset<T, MangaReactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MangaReactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MangaReactions
+     * const mangaReactions = await prisma.mangaReaction.findMany()
+     * 
+     * // Get first 10 MangaReactions
+     * const mangaReactions = await prisma.mangaReaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mangaReactionWithIdOnly = await prisma.mangaReaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MangaReactionFindManyArgs>(args?: SelectSubset<T, MangaReactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MangaReaction.
+     * @param {MangaReactionCreateArgs} args - Arguments to create a MangaReaction.
+     * @example
+     * // Create one MangaReaction
+     * const MangaReaction = await prisma.mangaReaction.create({
+     *   data: {
+     *     // ... data to create a MangaReaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends MangaReactionCreateArgs>(args: SelectSubset<T, MangaReactionCreateArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MangaReactions.
+     * @param {MangaReactionCreateManyArgs} args - Arguments to create many MangaReactions.
+     * @example
+     * // Create many MangaReactions
+     * const mangaReaction = await prisma.mangaReaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MangaReactionCreateManyArgs>(args?: SelectSubset<T, MangaReactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MangaReactions and returns the data saved in the database.
+     * @param {MangaReactionCreateManyAndReturnArgs} args - Arguments to create many MangaReactions.
+     * @example
+     * // Create many MangaReactions
+     * const mangaReaction = await prisma.mangaReaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MangaReactions and only return the `id`
+     * const mangaReactionWithIdOnly = await prisma.mangaReaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MangaReactionCreateManyAndReturnArgs>(args?: SelectSubset<T, MangaReactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MangaReaction.
+     * @param {MangaReactionDeleteArgs} args - Arguments to delete one MangaReaction.
+     * @example
+     * // Delete one MangaReaction
+     * const MangaReaction = await prisma.mangaReaction.delete({
+     *   where: {
+     *     // ... filter to delete one MangaReaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MangaReactionDeleteArgs>(args: SelectSubset<T, MangaReactionDeleteArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MangaReaction.
+     * @param {MangaReactionUpdateArgs} args - Arguments to update one MangaReaction.
+     * @example
+     * // Update one MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MangaReactionUpdateArgs>(args: SelectSubset<T, MangaReactionUpdateArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MangaReactions.
+     * @param {MangaReactionDeleteManyArgs} args - Arguments to filter MangaReactions to delete.
+     * @example
+     * // Delete a few MangaReactions
+     * const { count } = await prisma.mangaReaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MangaReactionDeleteManyArgs>(args?: SelectSubset<T, MangaReactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MangaReactions
+     * const mangaReaction = await prisma.mangaReaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MangaReactionUpdateManyArgs>(args: SelectSubset<T, MangaReactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaReactions and returns the data updated in the database.
+     * @param {MangaReactionUpdateManyAndReturnArgs} args - Arguments to update many MangaReactions.
+     * @example
+     * // Update many MangaReactions
+     * const mangaReaction = await prisma.mangaReaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MangaReactions and only return the `id`
+     * const mangaReactionWithIdOnly = await prisma.mangaReaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MangaReactionUpdateManyAndReturnArgs>(args: SelectSubset<T, MangaReactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MangaReaction.
+     * @param {MangaReactionUpsertArgs} args - Arguments to update or create a MangaReaction.
+     * @example
+     * // Update or create a MangaReaction
+     * const mangaReaction = await prisma.mangaReaction.upsert({
+     *   create: {
+     *     // ... data to create a MangaReaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MangaReaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MangaReactionUpsertArgs>(args: SelectSubset<T, MangaReactionUpsertArgs<ExtArgs>>): Prisma__MangaReactionClient<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MangaReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionCountArgs} args - Arguments to filter MangaReactions to count.
+     * @example
+     * // Count the number of MangaReactions
+     * const count = await prisma.mangaReaction.count({
+     *   where: {
+     *     // ... the filter for the MangaReactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends MangaReactionCountArgs>(
+      args?: Subset<T, MangaReactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MangaReactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MangaReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MangaReactionAggregateArgs>(args: Subset<T, MangaReactionAggregateArgs>): Prisma.PrismaPromise<GetMangaReactionAggregateType<T>>
+
+    /**
+     * Group by MangaReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaReactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MangaReactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MangaReactionGroupByArgs['orderBy'] }
+        : { orderBy?: MangaReactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MangaReactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMangaReactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MangaReaction model
+   */
+  readonly fields: MangaReactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MangaReaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MangaReactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    comment<T extends MangaCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MangaCommentDefaultArgs<ExtArgs>>): Prisma__MangaCommentClient<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MangaReaction model
+   */
+  interface MangaReactionFieldRefs {
+    readonly id: FieldRef<"MangaReaction", 'String'>
+    readonly userId: FieldRef<"MangaReaction", 'String'>
+    readonly commentId: FieldRef<"MangaReaction", 'String'>
+    readonly reactionType: FieldRef<"MangaReaction", 'ReactionType'>
+    readonly createdAt: FieldRef<"MangaReaction", 'DateTime'>
+    readonly updatedAt: FieldRef<"MangaReaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MangaReaction findUnique
+   */
+  export type MangaReactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaReaction to fetch.
+     */
+    where: MangaReactionWhereUniqueInput
+  }
+
+  /**
+   * MangaReaction findUniqueOrThrow
+   */
+  export type MangaReactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaReaction to fetch.
+     */
+    where: MangaReactionWhereUniqueInput
+  }
+
+  /**
+   * MangaReaction findFirst
+   */
+  export type MangaReactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaReaction to fetch.
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaReactions to fetch.
+     */
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaReactions.
+     */
+    cursor?: MangaReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaReactions.
+     */
+    distinct?: MangaReactionScalarFieldEnum | MangaReactionScalarFieldEnum[]
+  }
+
+  /**
+   * MangaReaction findFirstOrThrow
+   */
+  export type MangaReactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaReaction to fetch.
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaReactions to fetch.
+     */
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaReactions.
+     */
+    cursor?: MangaReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaReactions.
+     */
+    distinct?: MangaReactionScalarFieldEnum | MangaReactionScalarFieldEnum[]
+  }
+
+  /**
+   * MangaReaction findMany
+   */
+  export type MangaReactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaReactions to fetch.
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaReactions to fetch.
+     */
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MangaReactions.
+     */
+    cursor?: MangaReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaReactions.
+     */
+    distinct?: MangaReactionScalarFieldEnum | MangaReactionScalarFieldEnum[]
+  }
+
+  /**
+   * MangaReaction create
+   */
+  export type MangaReactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MangaReaction.
+     */
+    data: XOR<MangaReactionCreateInput, MangaReactionUncheckedCreateInput>
+  }
+
+  /**
+   * MangaReaction createMany
+   */
+  export type MangaReactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MangaReactions.
+     */
+    data: MangaReactionCreateManyInput | MangaReactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MangaReaction createManyAndReturn
+   */
+  export type MangaReactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MangaReactions.
+     */
+    data: MangaReactionCreateManyInput | MangaReactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaReaction update
+   */
+  export type MangaReactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MangaReaction.
+     */
+    data: XOR<MangaReactionUpdateInput, MangaReactionUncheckedUpdateInput>
+    /**
+     * Choose, which MangaReaction to update.
+     */
+    where: MangaReactionWhereUniqueInput
+  }
+
+  /**
+   * MangaReaction updateMany
+   */
+  export type MangaReactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MangaReactions.
+     */
+    data: XOR<MangaReactionUpdateManyMutationInput, MangaReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaReactions to update
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * Limit how many MangaReactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaReaction updateManyAndReturn
+   */
+  export type MangaReactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * The data used to update MangaReactions.
+     */
+    data: XOR<MangaReactionUpdateManyMutationInput, MangaReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaReactions to update
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * Limit how many MangaReactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaReaction upsert
+   */
+  export type MangaReactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MangaReaction to update in case it exists.
+     */
+    where: MangaReactionWhereUniqueInput
+    /**
+     * In case the MangaReaction found by the `where` argument doesn't exist, create a new MangaReaction with this data.
+     */
+    create: XOR<MangaReactionCreateInput, MangaReactionUncheckedCreateInput>
+    /**
+     * In case the MangaReaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MangaReactionUpdateInput, MangaReactionUncheckedUpdateInput>
+  }
+
+  /**
+   * MangaReaction delete
+   */
+  export type MangaReactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
+    /**
+     * Filter which MangaReaction to delete.
+     */
+    where: MangaReactionWhereUniqueInput
+  }
+
+  /**
+   * MangaReaction deleteMany
+   */
+  export type MangaReactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaReactions to delete
+     */
+    where?: MangaReactionWhereInput
+    /**
+     * Limit how many MangaReactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaReaction without action
+   */
+  export type MangaReactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaReaction
+     */
+    select?: MangaReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaReaction
+     */
+    omit?: MangaReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaReactionInclude<ExtArgs> | null
   }
 
 
@@ -18971,6 +26874,2311 @@ export namespace Prisma {
 
 
   /**
+   * Model PostCommentImage
+   */
+
+  export type AggregatePostCommentImage = {
+    _count: PostCommentImageCountAggregateOutputType | null
+    _min: PostCommentImageMinAggregateOutputType | null
+    _max: PostCommentImageMaxAggregateOutputType | null
+  }
+
+  export type PostCommentImageMinAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostCommentImageMaxAggregateOutputType = {
+    id: string | null
+    commentId: string | null
+    imageUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostCommentImageCountAggregateOutputType = {
+    id: number
+    commentId: number
+    imageUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PostCommentImageMinAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostCommentImageMaxAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostCommentImageCountAggregateInputType = {
+    id?: true
+    commentId?: true
+    imageUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PostCommentImageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostCommentImage to aggregate.
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostCommentImages to fetch.
+     */
+    orderBy?: PostCommentImageOrderByWithRelationInput | PostCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PostCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PostCommentImages
+    **/
+    _count?: true | PostCommentImageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PostCommentImageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PostCommentImageMaxAggregateInputType
+  }
+
+  export type GetPostCommentImageAggregateType<T extends PostCommentImageAggregateArgs> = {
+        [P in keyof T & keyof AggregatePostCommentImage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePostCommentImage[P]>
+      : GetScalarType<T[P], AggregatePostCommentImage[P]>
+  }
+
+
+
+
+  export type PostCommentImageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentImageWhereInput
+    orderBy?: PostCommentImageOrderByWithAggregationInput | PostCommentImageOrderByWithAggregationInput[]
+    by: PostCommentImageScalarFieldEnum[] | PostCommentImageScalarFieldEnum
+    having?: PostCommentImageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PostCommentImageCountAggregateInputType | true
+    _min?: PostCommentImageMinAggregateInputType
+    _max?: PostCommentImageMaxAggregateInputType
+  }
+
+  export type PostCommentImageGroupByOutputType = {
+    id: string
+    commentId: string
+    imageUrl: string
+    createdAt: Date
+    updatedAt: Date
+    _count: PostCommentImageCountAggregateOutputType | null
+    _min: PostCommentImageMinAggregateOutputType | null
+    _max: PostCommentImageMaxAggregateOutputType | null
+  }
+
+  type GetPostCommentImageGroupByPayload<T extends PostCommentImageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PostCommentImageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PostCommentImageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PostCommentImageGroupByOutputType[P]>
+            : GetScalarType<T[P], PostCommentImageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PostCommentImageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postCommentImage"]>
+
+  export type PostCommentImageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postCommentImage"]>
+
+  export type PostCommentImageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postCommentImage"]>
+
+  export type PostCommentImageSelectScalar = {
+    id?: boolean
+    commentId?: boolean
+    imageUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PostCommentImageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "commentId" | "imageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["postCommentImage"]>
+  export type PostCommentImageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+  export type PostCommentImageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+  export type PostCommentImageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $PostCommentImagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PostCommentImage"
+    objects: {
+      comment: Prisma.$PostCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      commentId: string
+      imageUrl: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["postCommentImage"]>
+    composites: {}
+  }
+
+  type PostCommentImageGetPayload<S extends boolean | null | undefined | PostCommentImageDefaultArgs> = $Result.GetResult<Prisma.$PostCommentImagePayload, S>
+
+  type PostCommentImageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PostCommentImageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PostCommentImageCountAggregateInputType | true
+    }
+
+  export interface PostCommentImageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PostCommentImage'], meta: { name: 'PostCommentImage' } }
+    /**
+     * Find zero or one PostCommentImage that matches the filter.
+     * @param {PostCommentImageFindUniqueArgs} args - Arguments to find a PostCommentImage
+     * @example
+     * // Get one PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PostCommentImageFindUniqueArgs>(args: SelectSubset<T, PostCommentImageFindUniqueArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PostCommentImage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PostCommentImageFindUniqueOrThrowArgs} args - Arguments to find a PostCommentImage
+     * @example
+     * // Get one PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PostCommentImageFindUniqueOrThrowArgs>(args: SelectSubset<T, PostCommentImageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostCommentImage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageFindFirstArgs} args - Arguments to find a PostCommentImage
+     * @example
+     * // Get one PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PostCommentImageFindFirstArgs>(args?: SelectSubset<T, PostCommentImageFindFirstArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostCommentImage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageFindFirstOrThrowArgs} args - Arguments to find a PostCommentImage
+     * @example
+     * // Get one PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PostCommentImageFindFirstOrThrowArgs>(args?: SelectSubset<T, PostCommentImageFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PostCommentImages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PostCommentImages
+     * const postCommentImages = await prisma.postCommentImage.findMany()
+     * 
+     * // Get first 10 PostCommentImages
+     * const postCommentImages = await prisma.postCommentImage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const postCommentImageWithIdOnly = await prisma.postCommentImage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PostCommentImageFindManyArgs>(args?: SelectSubset<T, PostCommentImageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PostCommentImage.
+     * @param {PostCommentImageCreateArgs} args - Arguments to create a PostCommentImage.
+     * @example
+     * // Create one PostCommentImage
+     * const PostCommentImage = await prisma.postCommentImage.create({
+     *   data: {
+     *     // ... data to create a PostCommentImage
+     *   }
+     * })
+     * 
+     */
+    create<T extends PostCommentImageCreateArgs>(args: SelectSubset<T, PostCommentImageCreateArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PostCommentImages.
+     * @param {PostCommentImageCreateManyArgs} args - Arguments to create many PostCommentImages.
+     * @example
+     * // Create many PostCommentImages
+     * const postCommentImage = await prisma.postCommentImage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PostCommentImageCreateManyArgs>(args?: SelectSubset<T, PostCommentImageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PostCommentImages and returns the data saved in the database.
+     * @param {PostCommentImageCreateManyAndReturnArgs} args - Arguments to create many PostCommentImages.
+     * @example
+     * // Create many PostCommentImages
+     * const postCommentImage = await prisma.postCommentImage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PostCommentImages and only return the `id`
+     * const postCommentImageWithIdOnly = await prisma.postCommentImage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PostCommentImageCreateManyAndReturnArgs>(args?: SelectSubset<T, PostCommentImageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PostCommentImage.
+     * @param {PostCommentImageDeleteArgs} args - Arguments to delete one PostCommentImage.
+     * @example
+     * // Delete one PostCommentImage
+     * const PostCommentImage = await prisma.postCommentImage.delete({
+     *   where: {
+     *     // ... filter to delete one PostCommentImage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PostCommentImageDeleteArgs>(args: SelectSubset<T, PostCommentImageDeleteArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PostCommentImage.
+     * @param {PostCommentImageUpdateArgs} args - Arguments to update one PostCommentImage.
+     * @example
+     * // Update one PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PostCommentImageUpdateArgs>(args: SelectSubset<T, PostCommentImageUpdateArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PostCommentImages.
+     * @param {PostCommentImageDeleteManyArgs} args - Arguments to filter PostCommentImages to delete.
+     * @example
+     * // Delete a few PostCommentImages
+     * const { count } = await prisma.postCommentImage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PostCommentImageDeleteManyArgs>(args?: SelectSubset<T, PostCommentImageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PostCommentImages
+     * const postCommentImage = await prisma.postCommentImage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PostCommentImageUpdateManyArgs>(args: SelectSubset<T, PostCommentImageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostCommentImages and returns the data updated in the database.
+     * @param {PostCommentImageUpdateManyAndReturnArgs} args - Arguments to update many PostCommentImages.
+     * @example
+     * // Update many PostCommentImages
+     * const postCommentImage = await prisma.postCommentImage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PostCommentImages and only return the `id`
+     * const postCommentImageWithIdOnly = await prisma.postCommentImage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PostCommentImageUpdateManyAndReturnArgs>(args: SelectSubset<T, PostCommentImageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PostCommentImage.
+     * @param {PostCommentImageUpsertArgs} args - Arguments to update or create a PostCommentImage.
+     * @example
+     * // Update or create a PostCommentImage
+     * const postCommentImage = await prisma.postCommentImage.upsert({
+     *   create: {
+     *     // ... data to create a PostCommentImage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PostCommentImage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PostCommentImageUpsertArgs>(args: SelectSubset<T, PostCommentImageUpsertArgs<ExtArgs>>): Prisma__PostCommentImageClient<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PostCommentImages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageCountArgs} args - Arguments to filter PostCommentImages to count.
+     * @example
+     * // Count the number of PostCommentImages
+     * const count = await prisma.postCommentImage.count({
+     *   where: {
+     *     // ... the filter for the PostCommentImages we want to count
+     *   }
+     * })
+    **/
+    count<T extends PostCommentImageCountArgs>(
+      args?: Subset<T, PostCommentImageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PostCommentImageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PostCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PostCommentImageAggregateArgs>(args: Subset<T, PostCommentImageAggregateArgs>): Prisma.PrismaPromise<GetPostCommentImageAggregateType<T>>
+
+    /**
+     * Group by PostCommentImage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentImageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PostCommentImageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PostCommentImageGroupByArgs['orderBy'] }
+        : { orderBy?: PostCommentImageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PostCommentImageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostCommentImageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PostCommentImage model
+   */
+  readonly fields: PostCommentImageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PostCommentImage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PostCommentImageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    comment<T extends PostCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PostCommentDefaultArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PostCommentImage model
+   */
+  interface PostCommentImageFieldRefs {
+    readonly id: FieldRef<"PostCommentImage", 'String'>
+    readonly commentId: FieldRef<"PostCommentImage", 'String'>
+    readonly imageUrl: FieldRef<"PostCommentImage", 'String'>
+    readonly createdAt: FieldRef<"PostCommentImage", 'DateTime'>
+    readonly updatedAt: FieldRef<"PostCommentImage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PostCommentImage findUnique
+   */
+  export type PostCommentImageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which PostCommentImage to fetch.
+     */
+    where: PostCommentImageWhereUniqueInput
+  }
+
+  /**
+   * PostCommentImage findUniqueOrThrow
+   */
+  export type PostCommentImageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which PostCommentImage to fetch.
+     */
+    where: PostCommentImageWhereUniqueInput
+  }
+
+  /**
+   * PostCommentImage findFirst
+   */
+  export type PostCommentImageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which PostCommentImage to fetch.
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostCommentImages to fetch.
+     */
+    orderBy?: PostCommentImageOrderByWithRelationInput | PostCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostCommentImages.
+     */
+    cursor?: PostCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostCommentImages.
+     */
+    distinct?: PostCommentImageScalarFieldEnum | PostCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * PostCommentImage findFirstOrThrow
+   */
+  export type PostCommentImageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which PostCommentImage to fetch.
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostCommentImages to fetch.
+     */
+    orderBy?: PostCommentImageOrderByWithRelationInput | PostCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostCommentImages.
+     */
+    cursor?: PostCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostCommentImages.
+     */
+    distinct?: PostCommentImageScalarFieldEnum | PostCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * PostCommentImage findMany
+   */
+  export type PostCommentImageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter, which PostCommentImages to fetch.
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostCommentImages to fetch.
+     */
+    orderBy?: PostCommentImageOrderByWithRelationInput | PostCommentImageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PostCommentImages.
+     */
+    cursor?: PostCommentImageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostCommentImages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostCommentImages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostCommentImages.
+     */
+    distinct?: PostCommentImageScalarFieldEnum | PostCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * PostCommentImage create
+   */
+  export type PostCommentImageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PostCommentImage.
+     */
+    data: XOR<PostCommentImageCreateInput, PostCommentImageUncheckedCreateInput>
+  }
+
+  /**
+   * PostCommentImage createMany
+   */
+  export type PostCommentImageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PostCommentImages.
+     */
+    data: PostCommentImageCreateManyInput | PostCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PostCommentImage createManyAndReturn
+   */
+  export type PostCommentImageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to create many PostCommentImages.
+     */
+    data: PostCommentImageCreateManyInput | PostCommentImageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostCommentImage update
+   */
+  export type PostCommentImageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PostCommentImage.
+     */
+    data: XOR<PostCommentImageUpdateInput, PostCommentImageUncheckedUpdateInput>
+    /**
+     * Choose, which PostCommentImage to update.
+     */
+    where: PostCommentImageWhereUniqueInput
+  }
+
+  /**
+   * PostCommentImage updateMany
+   */
+  export type PostCommentImageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PostCommentImages.
+     */
+    data: XOR<PostCommentImageUpdateManyMutationInput, PostCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which PostCommentImages to update
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * Limit how many PostCommentImages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostCommentImage updateManyAndReturn
+   */
+  export type PostCommentImageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * The data used to update PostCommentImages.
+     */
+    data: XOR<PostCommentImageUpdateManyMutationInput, PostCommentImageUncheckedUpdateManyInput>
+    /**
+     * Filter which PostCommentImages to update
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * Limit how many PostCommentImages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostCommentImage upsert
+   */
+  export type PostCommentImageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PostCommentImage to update in case it exists.
+     */
+    where: PostCommentImageWhereUniqueInput
+    /**
+     * In case the PostCommentImage found by the `where` argument doesn't exist, create a new PostCommentImage with this data.
+     */
+    create: XOR<PostCommentImageCreateInput, PostCommentImageUncheckedCreateInput>
+    /**
+     * In case the PostCommentImage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PostCommentImageUpdateInput, PostCommentImageUncheckedUpdateInput>
+  }
+
+  /**
+   * PostCommentImage delete
+   */
+  export type PostCommentImageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    /**
+     * Filter which PostCommentImage to delete.
+     */
+    where: PostCommentImageWhereUniqueInput
+  }
+
+  /**
+   * PostCommentImage deleteMany
+   */
+  export type PostCommentImageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostCommentImages to delete
+     */
+    where?: PostCommentImageWhereInput
+    /**
+     * Limit how many PostCommentImages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostCommentImage without action
+   */
+  export type PostCommentImageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PostComment
+   */
+
+  export type AggregatePostComment = {
+    _count: PostCommentCountAggregateOutputType | null
+    _min: PostCommentMinAggregateOutputType | null
+    _max: PostCommentMaxAggregateOutputType | null
+  }
+
+  export type PostCommentMinAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostCommentMaxAggregateOutputType = {
+    id: string | null
+    content: string | null
+    status: $Enums.CommentStatus | null
+    userId: string | null
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostCommentCountAggregateOutputType = {
+    id: number
+    content: number
+    status: number
+    userId: number
+    parentId: number
+    referenceId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PostCommentMinAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostCommentMaxAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostCommentCountAggregateInputType = {
+    id?: true
+    content?: true
+    status?: true
+    userId?: true
+    parentId?: true
+    referenceId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PostCommentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostComment to aggregate.
+     */
+    where?: PostCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostComments to fetch.
+     */
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PostCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PostComments
+    **/
+    _count?: true | PostCommentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PostCommentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PostCommentMaxAggregateInputType
+  }
+
+  export type GetPostCommentAggregateType<T extends PostCommentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePostComment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePostComment[P]>
+      : GetScalarType<T[P], AggregatePostComment[P]>
+  }
+
+
+
+
+  export type PostCommentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostCommentWhereInput
+    orderBy?: PostCommentOrderByWithAggregationInput | PostCommentOrderByWithAggregationInput[]
+    by: PostCommentScalarFieldEnum[] | PostCommentScalarFieldEnum
+    having?: PostCommentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PostCommentCountAggregateInputType | true
+    _min?: PostCommentMinAggregateInputType
+    _max?: PostCommentMaxAggregateInputType
+  }
+
+  export type PostCommentGroupByOutputType = {
+    id: string
+    content: string
+    status: $Enums.CommentStatus
+    userId: string
+    parentId: string | null
+    referenceId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PostCommentCountAggregateOutputType | null
+    _min: PostCommentMinAggregateOutputType | null
+    _max: PostCommentMaxAggregateOutputType | null
+  }
+
+  type GetPostCommentGroupByPayload<T extends PostCommentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PostCommentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PostCommentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PostCommentGroupByOutputType[P]>
+            : GetScalarType<T[P], PostCommentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PostCommentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+    replies?: boolean | PostComment$repliesArgs<ExtArgs>
+    reactions?: boolean | PostComment$reactionsArgs<ExtArgs>
+    images?: boolean | PostComment$imagesArgs<ExtArgs>
+    _count?: boolean | PostCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postComment"]>
+
+  export type PostCommentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["postComment"]>
+
+  export type PostCommentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["postComment"]>
+
+  export type PostCommentSelectScalar = {
+    id?: boolean
+    content?: boolean
+    status?: boolean
+    userId?: boolean
+    parentId?: boolean
+    referenceId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PostCommentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "content" | "status" | "userId" | "parentId" | "referenceId" | "createdAt" | "updatedAt", ExtArgs["result"]["postComment"]>
+  export type PostCommentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+    replies?: boolean | PostComment$repliesArgs<ExtArgs>
+    reactions?: boolean | PostComment$reactionsArgs<ExtArgs>
+    images?: boolean | PostComment$imagesArgs<ExtArgs>
+    _count?: boolean | PostCommentCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PostCommentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+  }
+  export type PostCommentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    reference?: boolean | PostComment$referenceArgs<ExtArgs>
+    parent?: boolean | PostComment$parentArgs<ExtArgs>
+  }
+
+  export type $PostCommentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PostComment"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      reference: Prisma.$PostPayload<ExtArgs> | null
+      parent: Prisma.$PostCommentPayload<ExtArgs> | null
+      replies: Prisma.$PostCommentPayload<ExtArgs>[]
+      reactions: Prisma.$PostReactionPayload<ExtArgs>[]
+      images: Prisma.$PostCommentImagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      content: string
+      status: $Enums.CommentStatus
+      userId: string
+      parentId: string | null
+      referenceId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["postComment"]>
+    composites: {}
+  }
+
+  type PostCommentGetPayload<S extends boolean | null | undefined | PostCommentDefaultArgs> = $Result.GetResult<Prisma.$PostCommentPayload, S>
+
+  type PostCommentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PostCommentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PostCommentCountAggregateInputType | true
+    }
+
+  export interface PostCommentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PostComment'], meta: { name: 'PostComment' } }
+    /**
+     * Find zero or one PostComment that matches the filter.
+     * @param {PostCommentFindUniqueArgs} args - Arguments to find a PostComment
+     * @example
+     * // Get one PostComment
+     * const postComment = await prisma.postComment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PostCommentFindUniqueArgs>(args: SelectSubset<T, PostCommentFindUniqueArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PostComment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PostCommentFindUniqueOrThrowArgs} args - Arguments to find a PostComment
+     * @example
+     * // Get one PostComment
+     * const postComment = await prisma.postComment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PostCommentFindUniqueOrThrowArgs>(args: SelectSubset<T, PostCommentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostComment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentFindFirstArgs} args - Arguments to find a PostComment
+     * @example
+     * // Get one PostComment
+     * const postComment = await prisma.postComment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PostCommentFindFirstArgs>(args?: SelectSubset<T, PostCommentFindFirstArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostComment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentFindFirstOrThrowArgs} args - Arguments to find a PostComment
+     * @example
+     * // Get one PostComment
+     * const postComment = await prisma.postComment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PostCommentFindFirstOrThrowArgs>(args?: SelectSubset<T, PostCommentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PostComments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PostComments
+     * const postComments = await prisma.postComment.findMany()
+     * 
+     * // Get first 10 PostComments
+     * const postComments = await prisma.postComment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const postCommentWithIdOnly = await prisma.postComment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PostCommentFindManyArgs>(args?: SelectSubset<T, PostCommentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PostComment.
+     * @param {PostCommentCreateArgs} args - Arguments to create a PostComment.
+     * @example
+     * // Create one PostComment
+     * const PostComment = await prisma.postComment.create({
+     *   data: {
+     *     // ... data to create a PostComment
+     *   }
+     * })
+     * 
+     */
+    create<T extends PostCommentCreateArgs>(args: SelectSubset<T, PostCommentCreateArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PostComments.
+     * @param {PostCommentCreateManyArgs} args - Arguments to create many PostComments.
+     * @example
+     * // Create many PostComments
+     * const postComment = await prisma.postComment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PostCommentCreateManyArgs>(args?: SelectSubset<T, PostCommentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PostComments and returns the data saved in the database.
+     * @param {PostCommentCreateManyAndReturnArgs} args - Arguments to create many PostComments.
+     * @example
+     * // Create many PostComments
+     * const postComment = await prisma.postComment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PostComments and only return the `id`
+     * const postCommentWithIdOnly = await prisma.postComment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PostCommentCreateManyAndReturnArgs>(args?: SelectSubset<T, PostCommentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PostComment.
+     * @param {PostCommentDeleteArgs} args - Arguments to delete one PostComment.
+     * @example
+     * // Delete one PostComment
+     * const PostComment = await prisma.postComment.delete({
+     *   where: {
+     *     // ... filter to delete one PostComment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PostCommentDeleteArgs>(args: SelectSubset<T, PostCommentDeleteArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PostComment.
+     * @param {PostCommentUpdateArgs} args - Arguments to update one PostComment.
+     * @example
+     * // Update one PostComment
+     * const postComment = await prisma.postComment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PostCommentUpdateArgs>(args: SelectSubset<T, PostCommentUpdateArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PostComments.
+     * @param {PostCommentDeleteManyArgs} args - Arguments to filter PostComments to delete.
+     * @example
+     * // Delete a few PostComments
+     * const { count } = await prisma.postComment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PostCommentDeleteManyArgs>(args?: SelectSubset<T, PostCommentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PostComments
+     * const postComment = await prisma.postComment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PostCommentUpdateManyArgs>(args: SelectSubset<T, PostCommentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostComments and returns the data updated in the database.
+     * @param {PostCommentUpdateManyAndReturnArgs} args - Arguments to update many PostComments.
+     * @example
+     * // Update many PostComments
+     * const postComment = await prisma.postComment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PostComments and only return the `id`
+     * const postCommentWithIdOnly = await prisma.postComment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PostCommentUpdateManyAndReturnArgs>(args: SelectSubset<T, PostCommentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PostComment.
+     * @param {PostCommentUpsertArgs} args - Arguments to update or create a PostComment.
+     * @example
+     * // Update or create a PostComment
+     * const postComment = await prisma.postComment.upsert({
+     *   create: {
+     *     // ... data to create a PostComment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PostComment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PostCommentUpsertArgs>(args: SelectSubset<T, PostCommentUpsertArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PostComments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentCountArgs} args - Arguments to filter PostComments to count.
+     * @example
+     * // Count the number of PostComments
+     * const count = await prisma.postComment.count({
+     *   where: {
+     *     // ... the filter for the PostComments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PostCommentCountArgs>(
+      args?: Subset<T, PostCommentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PostCommentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PostComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PostCommentAggregateArgs>(args: Subset<T, PostCommentAggregateArgs>): Prisma.PrismaPromise<GetPostCommentAggregateType<T>>
+
+    /**
+     * Group by PostComment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostCommentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PostCommentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PostCommentGroupByArgs['orderBy'] }
+        : { orderBy?: PostCommentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PostCommentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostCommentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PostComment model
+   */
+  readonly fields: PostCommentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PostComment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PostCommentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reference<T extends PostComment$referenceArgs<ExtArgs> = {}>(args?: Subset<T, PostComment$referenceArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    parent<T extends PostComment$parentArgs<ExtArgs> = {}>(args?: Subset<T, PostComment$parentArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    replies<T extends PostComment$repliesArgs<ExtArgs> = {}>(args?: Subset<T, PostComment$repliesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reactions<T extends PostComment$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, PostComment$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    images<T extends PostComment$imagesArgs<ExtArgs> = {}>(args?: Subset<T, PostComment$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PostComment model
+   */
+  interface PostCommentFieldRefs {
+    readonly id: FieldRef<"PostComment", 'String'>
+    readonly content: FieldRef<"PostComment", 'String'>
+    readonly status: FieldRef<"PostComment", 'CommentStatus'>
+    readonly userId: FieldRef<"PostComment", 'String'>
+    readonly parentId: FieldRef<"PostComment", 'String'>
+    readonly referenceId: FieldRef<"PostComment", 'String'>
+    readonly createdAt: FieldRef<"PostComment", 'DateTime'>
+    readonly updatedAt: FieldRef<"PostComment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PostComment findUnique
+   */
+  export type PostCommentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which PostComment to fetch.
+     */
+    where: PostCommentWhereUniqueInput
+  }
+
+  /**
+   * PostComment findUniqueOrThrow
+   */
+  export type PostCommentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which PostComment to fetch.
+     */
+    where: PostCommentWhereUniqueInput
+  }
+
+  /**
+   * PostComment findFirst
+   */
+  export type PostCommentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which PostComment to fetch.
+     */
+    where?: PostCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostComments to fetch.
+     */
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostComments.
+     */
+    cursor?: PostCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostComments.
+     */
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment findFirstOrThrow
+   */
+  export type PostCommentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which PostComment to fetch.
+     */
+    where?: PostCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostComments to fetch.
+     */
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostComments.
+     */
+    cursor?: PostCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostComments.
+     */
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment findMany
+   */
+  export type PostCommentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter, which PostComments to fetch.
+     */
+    where?: PostCommentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostComments to fetch.
+     */
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PostComments.
+     */
+    cursor?: PostCommentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostComments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostComments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostComments.
+     */
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment create
+   */
+  export type PostCommentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PostComment.
+     */
+    data: XOR<PostCommentCreateInput, PostCommentUncheckedCreateInput>
+  }
+
+  /**
+   * PostComment createMany
+   */
+  export type PostCommentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PostComments.
+     */
+    data: PostCommentCreateManyInput | PostCommentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PostComment createManyAndReturn
+   */
+  export type PostCommentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * The data used to create many PostComments.
+     */
+    data: PostCommentCreateManyInput | PostCommentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostComment update
+   */
+  export type PostCommentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PostComment.
+     */
+    data: XOR<PostCommentUpdateInput, PostCommentUncheckedUpdateInput>
+    /**
+     * Choose, which PostComment to update.
+     */
+    where: PostCommentWhereUniqueInput
+  }
+
+  /**
+   * PostComment updateMany
+   */
+  export type PostCommentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PostComments.
+     */
+    data: XOR<PostCommentUpdateManyMutationInput, PostCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which PostComments to update
+     */
+    where?: PostCommentWhereInput
+    /**
+     * Limit how many PostComments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostComment updateManyAndReturn
+   */
+  export type PostCommentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * The data used to update PostComments.
+     */
+    data: XOR<PostCommentUpdateManyMutationInput, PostCommentUncheckedUpdateManyInput>
+    /**
+     * Filter which PostComments to update
+     */
+    where?: PostCommentWhereInput
+    /**
+     * Limit how many PostComments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostComment upsert
+   */
+  export type PostCommentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PostComment to update in case it exists.
+     */
+    where: PostCommentWhereUniqueInput
+    /**
+     * In case the PostComment found by the `where` argument doesn't exist, create a new PostComment with this data.
+     */
+    create: XOR<PostCommentCreateInput, PostCommentUncheckedCreateInput>
+    /**
+     * In case the PostComment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PostCommentUpdateInput, PostCommentUncheckedUpdateInput>
+  }
+
+  /**
+   * PostComment delete
+   */
+  export type PostCommentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    /**
+     * Filter which PostComment to delete.
+     */
+    where: PostCommentWhereUniqueInput
+  }
+
+  /**
+   * PostComment deleteMany
+   */
+  export type PostCommentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostComments to delete
+     */
+    where?: PostCommentWhereInput
+    /**
+     * Limit how many PostComments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostComment.reference
+   */
+  export type PostComment$referenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Post
+     */
+    select?: PostSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Post
+     */
+    omit?: PostOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostInclude<ExtArgs> | null
+    where?: PostWhereInput
+  }
+
+  /**
+   * PostComment.parent
+   */
+  export type PostComment$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    where?: PostCommentWhereInput
+  }
+
+  /**
+   * PostComment.replies
+   */
+  export type PostComment$repliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    where?: PostCommentWhereInput
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    cursor?: PostCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment.reactions
+   */
+  export type PostComment$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    where?: PostReactionWhereInput
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    cursor?: PostReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostReactionScalarFieldEnum | PostReactionScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment.images
+   */
+  export type PostComment$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostCommentImage
+     */
+    select?: PostCommentImageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostCommentImage
+     */
+    omit?: PostCommentImageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentImageInclude<ExtArgs> | null
+    where?: PostCommentImageWhereInput
+    orderBy?: PostCommentImageOrderByWithRelationInput | PostCommentImageOrderByWithRelationInput[]
+    cursor?: PostCommentImageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostCommentImageScalarFieldEnum | PostCommentImageScalarFieldEnum[]
+  }
+
+  /**
+   * PostComment without action
+   */
+  export type PostCommentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Post
    */
 
@@ -19194,6 +29402,8 @@ export namespace Prisma {
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     manga?: boolean | Post$mangaArgs<ExtArgs>
+    comments?: boolean | Post$commentsArgs<ExtArgs>
+    _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["post"]>
 
   export type PostSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -19237,6 +29447,8 @@ export namespace Prisma {
   export type PostInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     manga?: boolean | Post$mangaArgs<ExtArgs>
+    comments?: boolean | Post$commentsArgs<ExtArgs>
+    _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PostIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -19252,6 +29464,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       manga: Prisma.$MangaPayload<ExtArgs> | null
+      comments: Prisma.$PostCommentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19658,6 +29871,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     manga<T extends Post$mangaArgs<ExtArgs> = {}>(args?: Subset<T, Post$mangaArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    comments<T extends Post$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Post$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20115,6 +30329,30 @@ export namespace Prisma {
   }
 
   /**
+   * Post.comments
+   */
+  export type Post$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    where?: PostCommentWhereInput
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    cursor?: PostCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
    * Post without action
    */
   export type PostDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -20130,6 +30368,1090 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PostInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PostReaction
+   */
+
+  export type AggregatePostReaction = {
+    _count: PostReactionCountAggregateOutputType | null
+    _min: PostReactionMinAggregateOutputType | null
+    _max: PostReactionMaxAggregateOutputType | null
+  }
+
+  export type PostReactionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostReactionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    commentId: string | null
+    reactionType: $Enums.ReactionType | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PostReactionCountAggregateOutputType = {
+    id: number
+    userId: number
+    commentId: number
+    reactionType: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PostReactionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostReactionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PostReactionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    commentId?: true
+    reactionType?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PostReactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostReaction to aggregate.
+     */
+    where?: PostReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostReactions to fetch.
+     */
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PostReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PostReactions
+    **/
+    _count?: true | PostReactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PostReactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PostReactionMaxAggregateInputType
+  }
+
+  export type GetPostReactionAggregateType<T extends PostReactionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePostReaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePostReaction[P]>
+      : GetScalarType<T[P], AggregatePostReaction[P]>
+  }
+
+
+
+
+  export type PostReactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostReactionWhereInput
+    orderBy?: PostReactionOrderByWithAggregationInput | PostReactionOrderByWithAggregationInput[]
+    by: PostReactionScalarFieldEnum[] | PostReactionScalarFieldEnum
+    having?: PostReactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PostReactionCountAggregateInputType | true
+    _min?: PostReactionMinAggregateInputType
+    _max?: PostReactionMaxAggregateInputType
+  }
+
+  export type PostReactionGroupByOutputType = {
+    id: string
+    userId: string
+    commentId: string
+    reactionType: $Enums.ReactionType
+    createdAt: Date
+    updatedAt: Date
+    _count: PostReactionCountAggregateOutputType | null
+    _min: PostReactionMinAggregateOutputType | null
+    _max: PostReactionMaxAggregateOutputType | null
+  }
+
+  type GetPostReactionGroupByPayload<T extends PostReactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PostReactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PostReactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PostReactionGroupByOutputType[P]>
+            : GetScalarType<T[P], PostReactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PostReactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postReaction"]>
+
+  export type PostReactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postReaction"]>
+
+  export type PostReactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["postReaction"]>
+
+  export type PostReactionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    commentId?: boolean
+    reactionType?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PostReactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "commentId" | "reactionType" | "createdAt" | "updatedAt", ExtArgs["result"]["postReaction"]>
+  export type PostReactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+  export type PostReactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+  export type PostReactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    comment?: boolean | PostCommentDefaultArgs<ExtArgs>
+  }
+
+  export type $PostReactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PostReaction"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      comment: Prisma.$PostCommentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      commentId: string
+      reactionType: $Enums.ReactionType
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["postReaction"]>
+    composites: {}
+  }
+
+  type PostReactionGetPayload<S extends boolean | null | undefined | PostReactionDefaultArgs> = $Result.GetResult<Prisma.$PostReactionPayload, S>
+
+  type PostReactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PostReactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PostReactionCountAggregateInputType | true
+    }
+
+  export interface PostReactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PostReaction'], meta: { name: 'PostReaction' } }
+    /**
+     * Find zero or one PostReaction that matches the filter.
+     * @param {PostReactionFindUniqueArgs} args - Arguments to find a PostReaction
+     * @example
+     * // Get one PostReaction
+     * const postReaction = await prisma.postReaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PostReactionFindUniqueArgs>(args: SelectSubset<T, PostReactionFindUniqueArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PostReaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PostReactionFindUniqueOrThrowArgs} args - Arguments to find a PostReaction
+     * @example
+     * // Get one PostReaction
+     * const postReaction = await prisma.postReaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PostReactionFindUniqueOrThrowArgs>(args: SelectSubset<T, PostReactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostReaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionFindFirstArgs} args - Arguments to find a PostReaction
+     * @example
+     * // Get one PostReaction
+     * const postReaction = await prisma.postReaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PostReactionFindFirstArgs>(args?: SelectSubset<T, PostReactionFindFirstArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PostReaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionFindFirstOrThrowArgs} args - Arguments to find a PostReaction
+     * @example
+     * // Get one PostReaction
+     * const postReaction = await prisma.postReaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PostReactionFindFirstOrThrowArgs>(args?: SelectSubset<T, PostReactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PostReactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PostReactions
+     * const postReactions = await prisma.postReaction.findMany()
+     * 
+     * // Get first 10 PostReactions
+     * const postReactions = await prisma.postReaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const postReactionWithIdOnly = await prisma.postReaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PostReactionFindManyArgs>(args?: SelectSubset<T, PostReactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PostReaction.
+     * @param {PostReactionCreateArgs} args - Arguments to create a PostReaction.
+     * @example
+     * // Create one PostReaction
+     * const PostReaction = await prisma.postReaction.create({
+     *   data: {
+     *     // ... data to create a PostReaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends PostReactionCreateArgs>(args: SelectSubset<T, PostReactionCreateArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PostReactions.
+     * @param {PostReactionCreateManyArgs} args - Arguments to create many PostReactions.
+     * @example
+     * // Create many PostReactions
+     * const postReaction = await prisma.postReaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PostReactionCreateManyArgs>(args?: SelectSubset<T, PostReactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PostReactions and returns the data saved in the database.
+     * @param {PostReactionCreateManyAndReturnArgs} args - Arguments to create many PostReactions.
+     * @example
+     * // Create many PostReactions
+     * const postReaction = await prisma.postReaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PostReactions and only return the `id`
+     * const postReactionWithIdOnly = await prisma.postReaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PostReactionCreateManyAndReturnArgs>(args?: SelectSubset<T, PostReactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PostReaction.
+     * @param {PostReactionDeleteArgs} args - Arguments to delete one PostReaction.
+     * @example
+     * // Delete one PostReaction
+     * const PostReaction = await prisma.postReaction.delete({
+     *   where: {
+     *     // ... filter to delete one PostReaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PostReactionDeleteArgs>(args: SelectSubset<T, PostReactionDeleteArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PostReaction.
+     * @param {PostReactionUpdateArgs} args - Arguments to update one PostReaction.
+     * @example
+     * // Update one PostReaction
+     * const postReaction = await prisma.postReaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PostReactionUpdateArgs>(args: SelectSubset<T, PostReactionUpdateArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PostReactions.
+     * @param {PostReactionDeleteManyArgs} args - Arguments to filter PostReactions to delete.
+     * @example
+     * // Delete a few PostReactions
+     * const { count } = await prisma.postReaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PostReactionDeleteManyArgs>(args?: SelectSubset<T, PostReactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PostReactions
+     * const postReaction = await prisma.postReaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PostReactionUpdateManyArgs>(args: SelectSubset<T, PostReactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PostReactions and returns the data updated in the database.
+     * @param {PostReactionUpdateManyAndReturnArgs} args - Arguments to update many PostReactions.
+     * @example
+     * // Update many PostReactions
+     * const postReaction = await prisma.postReaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PostReactions and only return the `id`
+     * const postReactionWithIdOnly = await prisma.postReaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PostReactionUpdateManyAndReturnArgs>(args: SelectSubset<T, PostReactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PostReaction.
+     * @param {PostReactionUpsertArgs} args - Arguments to update or create a PostReaction.
+     * @example
+     * // Update or create a PostReaction
+     * const postReaction = await prisma.postReaction.upsert({
+     *   create: {
+     *     // ... data to create a PostReaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PostReaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PostReactionUpsertArgs>(args: SelectSubset<T, PostReactionUpsertArgs<ExtArgs>>): Prisma__PostReactionClient<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PostReactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionCountArgs} args - Arguments to filter PostReactions to count.
+     * @example
+     * // Count the number of PostReactions
+     * const count = await prisma.postReaction.count({
+     *   where: {
+     *     // ... the filter for the PostReactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PostReactionCountArgs>(
+      args?: Subset<T, PostReactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PostReactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PostReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PostReactionAggregateArgs>(args: Subset<T, PostReactionAggregateArgs>): Prisma.PrismaPromise<GetPostReactionAggregateType<T>>
+
+    /**
+     * Group by PostReaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PostReactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PostReactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PostReactionGroupByArgs['orderBy'] }
+        : { orderBy?: PostReactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PostReactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostReactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PostReaction model
+   */
+  readonly fields: PostReactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PostReaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PostReactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    comment<T extends PostCommentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PostCommentDefaultArgs<ExtArgs>>): Prisma__PostCommentClient<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PostReaction model
+   */
+  interface PostReactionFieldRefs {
+    readonly id: FieldRef<"PostReaction", 'String'>
+    readonly userId: FieldRef<"PostReaction", 'String'>
+    readonly commentId: FieldRef<"PostReaction", 'String'>
+    readonly reactionType: FieldRef<"PostReaction", 'ReactionType'>
+    readonly createdAt: FieldRef<"PostReaction", 'DateTime'>
+    readonly updatedAt: FieldRef<"PostReaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PostReaction findUnique
+   */
+  export type PostReactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which PostReaction to fetch.
+     */
+    where: PostReactionWhereUniqueInput
+  }
+
+  /**
+   * PostReaction findUniqueOrThrow
+   */
+  export type PostReactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which PostReaction to fetch.
+     */
+    where: PostReactionWhereUniqueInput
+  }
+
+  /**
+   * PostReaction findFirst
+   */
+  export type PostReactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which PostReaction to fetch.
+     */
+    where?: PostReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostReactions to fetch.
+     */
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostReactions.
+     */
+    cursor?: PostReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostReactions.
+     */
+    distinct?: PostReactionScalarFieldEnum | PostReactionScalarFieldEnum[]
+  }
+
+  /**
+   * PostReaction findFirstOrThrow
+   */
+  export type PostReactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which PostReaction to fetch.
+     */
+    where?: PostReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostReactions to fetch.
+     */
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PostReactions.
+     */
+    cursor?: PostReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostReactions.
+     */
+    distinct?: PostReactionScalarFieldEnum | PostReactionScalarFieldEnum[]
+  }
+
+  /**
+   * PostReaction findMany
+   */
+  export type PostReactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter, which PostReactions to fetch.
+     */
+    where?: PostReactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PostReactions to fetch.
+     */
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PostReactions.
+     */
+    cursor?: PostReactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PostReactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PostReactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PostReactions.
+     */
+    distinct?: PostReactionScalarFieldEnum | PostReactionScalarFieldEnum[]
+  }
+
+  /**
+   * PostReaction create
+   */
+  export type PostReactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PostReaction.
+     */
+    data: XOR<PostReactionCreateInput, PostReactionUncheckedCreateInput>
+  }
+
+  /**
+   * PostReaction createMany
+   */
+  export type PostReactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PostReactions.
+     */
+    data: PostReactionCreateManyInput | PostReactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PostReaction createManyAndReturn
+   */
+  export type PostReactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many PostReactions.
+     */
+    data: PostReactionCreateManyInput | PostReactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostReaction update
+   */
+  export type PostReactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PostReaction.
+     */
+    data: XOR<PostReactionUpdateInput, PostReactionUncheckedUpdateInput>
+    /**
+     * Choose, which PostReaction to update.
+     */
+    where: PostReactionWhereUniqueInput
+  }
+
+  /**
+   * PostReaction updateMany
+   */
+  export type PostReactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PostReactions.
+     */
+    data: XOR<PostReactionUpdateManyMutationInput, PostReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which PostReactions to update
+     */
+    where?: PostReactionWhereInput
+    /**
+     * Limit how many PostReactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostReaction updateManyAndReturn
+   */
+  export type PostReactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * The data used to update PostReactions.
+     */
+    data: XOR<PostReactionUpdateManyMutationInput, PostReactionUncheckedUpdateManyInput>
+    /**
+     * Filter which PostReactions to update
+     */
+    where?: PostReactionWhereInput
+    /**
+     * Limit how many PostReactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PostReaction upsert
+   */
+  export type PostReactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PostReaction to update in case it exists.
+     */
+    where: PostReactionWhereUniqueInput
+    /**
+     * In case the PostReaction found by the `where` argument doesn't exist, create a new PostReaction with this data.
+     */
+    create: XOR<PostReactionCreateInput, PostReactionUncheckedCreateInput>
+    /**
+     * In case the PostReaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PostReactionUpdateInput, PostReactionUncheckedUpdateInput>
+  }
+
+  /**
+   * PostReaction delete
+   */
+  export type PostReactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    /**
+     * Filter which PostReaction to delete.
+     */
+    where: PostReactionWhereUniqueInput
+  }
+
+  /**
+   * PostReaction deleteMany
+   */
+  export type PostReactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PostReactions to delete
+     */
+    where?: PostReactionWhereInput
+    /**
+     * Limit how many PostReactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PostReaction without action
+   */
+  export type PostReactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
   }
 
 
@@ -24818,8 +36140,14 @@ export namespace Prisma {
     passwordChangedAt?: boolean
     chapters?: boolean | User$chaptersArgs<ExtArgs>
     manga?: boolean | User$mangaArgs<ExtArgs>
-    reactions?: boolean | User$reactionsArgs<ExtArgs>
     comments?: boolean | User$commentsArgs<ExtArgs>
+    mangaComments?: boolean | User$mangaCommentsArgs<ExtArgs>
+    chapterComments?: boolean | User$chapterCommentsArgs<ExtArgs>
+    postComments?: boolean | User$postCommentsArgs<ExtArgs>
+    reactions?: boolean | User$reactionsArgs<ExtArgs>
+    mangaReactions?: boolean | User$mangaReactionsArgs<ExtArgs>
+    chapterReactions?: boolean | User$chapterReactionsArgs<ExtArgs>
+    postReactions?: boolean | User$postReactionsArgs<ExtArgs>
     ratings?: boolean | User$ratingsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     bookmarks?: boolean | User$bookmarksArgs<ExtArgs>
@@ -24903,8 +36231,14 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chapters?: boolean | User$chaptersArgs<ExtArgs>
     manga?: boolean | User$mangaArgs<ExtArgs>
-    reactions?: boolean | User$reactionsArgs<ExtArgs>
     comments?: boolean | User$commentsArgs<ExtArgs>
+    mangaComments?: boolean | User$mangaCommentsArgs<ExtArgs>
+    chapterComments?: boolean | User$chapterCommentsArgs<ExtArgs>
+    postComments?: boolean | User$postCommentsArgs<ExtArgs>
+    reactions?: boolean | User$reactionsArgs<ExtArgs>
+    mangaReactions?: boolean | User$mangaReactionsArgs<ExtArgs>
+    chapterReactions?: boolean | User$chapterReactionsArgs<ExtArgs>
+    postReactions?: boolean | User$postReactionsArgs<ExtArgs>
     ratings?: boolean | User$ratingsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
     bookmarks?: boolean | User$bookmarksArgs<ExtArgs>
@@ -24924,8 +36258,14 @@ export namespace Prisma {
     objects: {
       chapters: Prisma.$ChapterPayload<ExtArgs>[]
       manga: Prisma.$MangaPayload<ExtArgs>[]
-      reactions: Prisma.$ReactionPayload<ExtArgs>[]
       comments: Prisma.$CommentPayload<ExtArgs>[]
+      mangaComments: Prisma.$MangaCommentPayload<ExtArgs>[]
+      chapterComments: Prisma.$ChapterCommentPayload<ExtArgs>[]
+      postComments: Prisma.$PostCommentPayload<ExtArgs>[]
+      reactions: Prisma.$ReactionPayload<ExtArgs>[]
+      mangaReactions: Prisma.$MangaReactionPayload<ExtArgs>[]
+      chapterReactions: Prisma.$ChapterReactionPayload<ExtArgs>[]
+      postReactions: Prisma.$PostReactionPayload<ExtArgs>[]
       ratings: Prisma.$RatingPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
       bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
@@ -25349,8 +36689,14 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     chapters<T extends User$chaptersArgs<ExtArgs> = {}>(args?: Subset<T, User$chaptersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     manga<T extends User$mangaArgs<ExtArgs> = {}>(args?: Subset<T, User$mangaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    reactions<T extends User$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends User$commentsArgs<ExtArgs> = {}>(args?: Subset<T, User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mangaComments<T extends User$mangaCommentsArgs<ExtArgs> = {}>(args?: Subset<T, User$mangaCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chapterComments<T extends User$chapterCommentsArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    postComments<T extends User$postCommentsArgs<ExtArgs> = {}>(args?: Subset<T, User$postCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    reactions<T extends User$reactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$reactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mangaReactions<T extends User$mangaReactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$mangaReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chapterReactions<T extends User$chapterReactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    postReactions<T extends User$postReactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$postReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ratings<T extends User$ratingsArgs<ExtArgs> = {}>(args?: Subset<T, User$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bookmarks<T extends User$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -25854,6 +37200,102 @@ export namespace Prisma {
   }
 
   /**
+   * User.comments
+   */
+  export type User$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Comment
+     */
+    select?: CommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Comment
+     */
+    omit?: CommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CommentInclude<ExtArgs> | null
+    where?: CommentWhereInput
+    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
+    cursor?: CommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
+   * User.mangaComments
+   */
+  export type User$mangaCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaComment
+     */
+    select?: MangaCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaComment
+     */
+    omit?: MangaCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaCommentInclude<ExtArgs> | null
+    where?: MangaCommentWhereInput
+    orderBy?: MangaCommentOrderByWithRelationInput | MangaCommentOrderByWithRelationInput[]
+    cursor?: MangaCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaCommentScalarFieldEnum | MangaCommentScalarFieldEnum[]
+  }
+
+  /**
+   * User.chapterComments
+   */
+  export type User$chapterCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterComment
+     */
+    select?: ChapterCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterComment
+     */
+    omit?: ChapterCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterCommentInclude<ExtArgs> | null
+    where?: ChapterCommentWhereInput
+    orderBy?: ChapterCommentOrderByWithRelationInput | ChapterCommentOrderByWithRelationInput[]
+    cursor?: ChapterCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterCommentScalarFieldEnum | ChapterCommentScalarFieldEnum[]
+  }
+
+  /**
+   * User.postComments
+   */
+  export type User$postCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostComment
+     */
+    select?: PostCommentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostComment
+     */
+    omit?: PostCommentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostCommentInclude<ExtArgs> | null
+    where?: PostCommentWhereInput
+    orderBy?: PostCommentOrderByWithRelationInput | PostCommentOrderByWithRelationInput[]
+    cursor?: PostCommentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostCommentScalarFieldEnum | PostCommentScalarFieldEnum[]
+  }
+
+  /**
    * User.reactions
    */
   export type User$reactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -25878,27 +37320,75 @@ export namespace Prisma {
   }
 
   /**
-   * User.comments
+   * User.mangaReactions
    */
-  export type User$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$mangaReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Comment
+     * Select specific fields to fetch from the MangaReaction
      */
-    select?: CommentSelect<ExtArgs> | null
+    select?: MangaReactionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Comment
+     * Omit specific fields from the MangaReaction
      */
-    omit?: CommentOmit<ExtArgs> | null
+    omit?: MangaReactionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: CommentInclude<ExtArgs> | null
-    where?: CommentWhereInput
-    orderBy?: CommentOrderByWithRelationInput | CommentOrderByWithRelationInput[]
-    cursor?: CommentWhereUniqueInput
+    include?: MangaReactionInclude<ExtArgs> | null
+    where?: MangaReactionWhereInput
+    orderBy?: MangaReactionOrderByWithRelationInput | MangaReactionOrderByWithRelationInput[]
+    cursor?: MangaReactionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+    distinct?: MangaReactionScalarFieldEnum | MangaReactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.chapterReactions
+   */
+  export type User$chapterReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterReaction
+     */
+    select?: ChapterReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterReaction
+     */
+    omit?: ChapterReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterReactionInclude<ExtArgs> | null
+    where?: ChapterReactionWhereInput
+    orderBy?: ChapterReactionOrderByWithRelationInput | ChapterReactionOrderByWithRelationInput[]
+    cursor?: ChapterReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterReactionScalarFieldEnum | ChapterReactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.postReactions
+   */
+  export type User$postReactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PostReaction
+     */
+    select?: PostReactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PostReaction
+     */
+    omit?: PostReactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostReactionInclude<ExtArgs> | null
+    where?: PostReactionWhereInput
+    orderBy?: PostReactionOrderByWithRelationInput | PostReactionOrderByWithRelationInput[]
+    cursor?: PostReactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostReactionScalarFieldEnum | PostReactionScalarFieldEnum[]
   }
 
   /**
@@ -26100,6 +37590,31 @@ export namespace Prisma {
   export type CategoryMangaScalarFieldEnum = (typeof CategoryMangaScalarFieldEnum)[keyof typeof CategoryMangaScalarFieldEnum]
 
 
+  export const ChapterCommentImageScalarFieldEnum: {
+    id: 'id',
+    commentId: 'commentId',
+    imageUrl: 'imageUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChapterCommentImageScalarFieldEnum = (typeof ChapterCommentImageScalarFieldEnum)[keyof typeof ChapterCommentImageScalarFieldEnum]
+
+
+  export const ChapterCommentScalarFieldEnum: {
+    id: 'id',
+    content: 'content',
+    status: 'status',
+    userId: 'userId',
+    parentId: 'parentId',
+    referenceId: 'referenceId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChapterCommentScalarFieldEnum = (typeof ChapterCommentScalarFieldEnum)[keyof typeof ChapterCommentScalarFieldEnum]
+
+
   export const ChapterScalarFieldEnum: {
     id: 'id',
     slug: 'slug',
@@ -26114,6 +37629,18 @@ export namespace Prisma {
   };
 
   export type ChapterScalarFieldEnum = (typeof ChapterScalarFieldEnum)[keyof typeof ChapterScalarFieldEnum]
+
+
+  export const ChapterReactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    commentId: 'commentId',
+    reactionType: 'reactionType',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChapterReactionScalarFieldEnum = (typeof ChapterReactionScalarFieldEnum)[keyof typeof ChapterReactionScalarFieldEnum]
 
 
   export const ComictypeScalarFieldEnum: {
@@ -26163,6 +37690,31 @@ export namespace Prisma {
   export type FavoriteScalarFieldEnum = (typeof FavoriteScalarFieldEnum)[keyof typeof FavoriteScalarFieldEnum]
 
 
+  export const MangaCommentImageScalarFieldEnum: {
+    id: 'id',
+    commentId: 'commentId',
+    imageUrl: 'imageUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MangaCommentImageScalarFieldEnum = (typeof MangaCommentImageScalarFieldEnum)[keyof typeof MangaCommentImageScalarFieldEnum]
+
+
+  export const MangaCommentScalarFieldEnum: {
+    id: 'id',
+    content: 'content',
+    status: 'status',
+    userId: 'userId',
+    parentId: 'parentId',
+    referenceId: 'referenceId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MangaCommentScalarFieldEnum = (typeof MangaCommentScalarFieldEnum)[keyof typeof MangaCommentScalarFieldEnum]
+
+
   export const MangaScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -26185,6 +37737,18 @@ export namespace Prisma {
   };
 
   export type MangaScalarFieldEnum = (typeof MangaScalarFieldEnum)[keyof typeof MangaScalarFieldEnum]
+
+
+  export const MangaReactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    commentId: 'commentId',
+    reactionType: 'reactionType',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MangaReactionScalarFieldEnum = (typeof MangaReactionScalarFieldEnum)[keyof typeof MangaReactionScalarFieldEnum]
 
 
   export const PageScalarFieldEnum: {
@@ -26220,6 +37784,31 @@ export namespace Prisma {
   export type PermissionRoleScalarFieldEnum = (typeof PermissionRoleScalarFieldEnum)[keyof typeof PermissionRoleScalarFieldEnum]
 
 
+  export const PostCommentImageScalarFieldEnum: {
+    id: 'id',
+    commentId: 'commentId',
+    imageUrl: 'imageUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PostCommentImageScalarFieldEnum = (typeof PostCommentImageScalarFieldEnum)[keyof typeof PostCommentImageScalarFieldEnum]
+
+
+  export const PostCommentScalarFieldEnum: {
+    id: 'id',
+    content: 'content',
+    status: 'status',
+    userId: 'userId',
+    parentId: 'parentId',
+    referenceId: 'referenceId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PostCommentScalarFieldEnum = (typeof PostCommentScalarFieldEnum)[keyof typeof PostCommentScalarFieldEnum]
+
+
   export const PostScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -26232,6 +37821,18 @@ export namespace Prisma {
   };
 
   export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
+
+
+  export const PostReactionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    commentId: 'commentId',
+    reactionType: 'reactionType',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PostReactionScalarFieldEnum = (typeof PostReactionScalarFieldEnum)[keyof typeof PostReactionScalarFieldEnum]
 
 
   export const RatingScalarFieldEnum: {
@@ -26392,6 +37993,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CommentStatus'
+   */
+  export type EnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CommentStatus[]'
+   */
+  export type ListEnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -26406,6 +38021,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'ReactionType'
+   */
+  export type EnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReactionType[]'
+   */
+  export type ListEnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType[]'>
+    
+
+
+  /**
    * Reference to a field of type 'CommentableType'
    */
   export type EnumCommentableTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentableType'>
@@ -26416,20 +38045,6 @@ export namespace Prisma {
    * Reference to a field of type 'CommentableType[]'
    */
   export type ListEnumCommentableTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentableType[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'CommentStatus'
-   */
-  export type EnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'CommentStatus[]'
-   */
-  export type ListEnumCommentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommentStatus[]'>
     
 
 
@@ -26451,20 +38066,6 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'ReactionType'
-   */
-  export type EnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType'>
-    
-
-
-  /**
-   * Reference to a field of type 'ReactionType[]'
-   */
-  export type ListEnumReactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReactionType[]'>
     
 
 
@@ -26784,6 +38385,146 @@ export namespace Prisma {
     categoryId?: StringWithAggregatesFilter<"CategoryManga"> | string
   }
 
+  export type ChapterCommentImageWhereInput = {
+    AND?: ChapterCommentImageWhereInput | ChapterCommentImageWhereInput[]
+    OR?: ChapterCommentImageWhereInput[]
+    NOT?: ChapterCommentImageWhereInput | ChapterCommentImageWhereInput[]
+    id?: StringFilter<"ChapterCommentImage"> | string
+    commentId?: StringFilter<"ChapterCommentImage"> | string
+    imageUrl?: StringFilter<"ChapterCommentImage"> | string
+    createdAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+    comment?: XOR<ChapterCommentScalarRelationFilter, ChapterCommentWhereInput>
+  }
+
+  export type ChapterCommentImageOrderByWithRelationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    comment?: ChapterCommentOrderByWithRelationInput
+  }
+
+  export type ChapterCommentImageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ChapterCommentImageWhereInput | ChapterCommentImageWhereInput[]
+    OR?: ChapterCommentImageWhereInput[]
+    NOT?: ChapterCommentImageWhereInput | ChapterCommentImageWhereInput[]
+    commentId?: StringFilter<"ChapterCommentImage"> | string
+    imageUrl?: StringFilter<"ChapterCommentImage"> | string
+    createdAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+    comment?: XOR<ChapterCommentScalarRelationFilter, ChapterCommentWhereInput>
+  }, "id">
+
+  export type ChapterCommentImageOrderByWithAggregationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChapterCommentImageCountOrderByAggregateInput
+    _max?: ChapterCommentImageMaxOrderByAggregateInput
+    _min?: ChapterCommentImageMinOrderByAggregateInput
+  }
+
+  export type ChapterCommentImageScalarWhereWithAggregatesInput = {
+    AND?: ChapterCommentImageScalarWhereWithAggregatesInput | ChapterCommentImageScalarWhereWithAggregatesInput[]
+    OR?: ChapterCommentImageScalarWhereWithAggregatesInput[]
+    NOT?: ChapterCommentImageScalarWhereWithAggregatesInput | ChapterCommentImageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChapterCommentImage"> | string
+    commentId?: StringWithAggregatesFilter<"ChapterCommentImage"> | string
+    imageUrl?: StringWithAggregatesFilter<"ChapterCommentImage"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ChapterCommentImage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChapterCommentImage"> | Date | string
+  }
+
+  export type ChapterCommentWhereInput = {
+    AND?: ChapterCommentWhereInput | ChapterCommentWhereInput[]
+    OR?: ChapterCommentWhereInput[]
+    NOT?: ChapterCommentWhereInput | ChapterCommentWhereInput[]
+    id?: StringFilter<"ChapterComment"> | string
+    content?: StringFilter<"ChapterComment"> | string
+    status?: EnumCommentStatusFilter<"ChapterComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"ChapterComment"> | string
+    parentId?: StringNullableFilter<"ChapterComment"> | string | null
+    referenceId?: StringNullableFilter<"ChapterComment"> | string | null
+    createdAt?: DateTimeFilter<"ChapterComment"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
+    parent?: XOR<ChapterCommentNullableScalarRelationFilter, ChapterCommentWhereInput> | null
+    replies?: ChapterCommentListRelationFilter
+    reactions?: ChapterReactionListRelationFilter
+    images?: ChapterCommentImageListRelationFilter
+  }
+
+  export type ChapterCommentOrderByWithRelationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    reference?: ChapterOrderByWithRelationInput
+    parent?: ChapterCommentOrderByWithRelationInput
+    replies?: ChapterCommentOrderByRelationAggregateInput
+    reactions?: ChapterReactionOrderByRelationAggregateInput
+    images?: ChapterCommentImageOrderByRelationAggregateInput
+  }
+
+  export type ChapterCommentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ChapterCommentWhereInput | ChapterCommentWhereInput[]
+    OR?: ChapterCommentWhereInput[]
+    NOT?: ChapterCommentWhereInput | ChapterCommentWhereInput[]
+    content?: StringFilter<"ChapterComment"> | string
+    status?: EnumCommentStatusFilter<"ChapterComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"ChapterComment"> | string
+    parentId?: StringNullableFilter<"ChapterComment"> | string | null
+    referenceId?: StringNullableFilter<"ChapterComment"> | string | null
+    createdAt?: DateTimeFilter<"ChapterComment"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
+    parent?: XOR<ChapterCommentNullableScalarRelationFilter, ChapterCommentWhereInput> | null
+    replies?: ChapterCommentListRelationFilter
+    reactions?: ChapterReactionListRelationFilter
+    images?: ChapterCommentImageListRelationFilter
+  }, "id">
+
+  export type ChapterCommentOrderByWithAggregationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChapterCommentCountOrderByAggregateInput
+    _max?: ChapterCommentMaxOrderByAggregateInput
+    _min?: ChapterCommentMinOrderByAggregateInput
+  }
+
+  export type ChapterCommentScalarWhereWithAggregatesInput = {
+    AND?: ChapterCommentScalarWhereWithAggregatesInput | ChapterCommentScalarWhereWithAggregatesInput[]
+    OR?: ChapterCommentScalarWhereWithAggregatesInput[]
+    NOT?: ChapterCommentScalarWhereWithAggregatesInput | ChapterCommentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChapterComment"> | string
+    content?: StringWithAggregatesFilter<"ChapterComment"> | string
+    status?: EnumCommentStatusWithAggregatesFilter<"ChapterComment"> | $Enums.CommentStatus
+    userId?: StringWithAggregatesFilter<"ChapterComment"> | string
+    parentId?: StringNullableWithAggregatesFilter<"ChapterComment"> | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"ChapterComment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ChapterComment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChapterComment"> | Date | string
+  }
+
   export type ChapterWhereInput = {
     AND?: ChapterWhereInput | ChapterWhereInput[]
     OR?: ChapterWhereInput[]
@@ -26803,6 +38544,7 @@ export namespace Prisma {
     pages?: PageListRelationFilter
     bookmarks?: BookmarkListRelationFilter
     favorites?: FavoriteListRelationFilter
+    comments?: ChapterCommentListRelationFilter
   }
 
   export type ChapterOrderByWithRelationInput = {
@@ -26821,6 +38563,7 @@ export namespace Prisma {
     pages?: PageOrderByRelationAggregateInput
     bookmarks?: BookmarkOrderByRelationAggregateInput
     favorites?: FavoriteOrderByRelationAggregateInput
+    comments?: ChapterCommentOrderByRelationAggregateInput
   }
 
   export type ChapterWhereUniqueInput = Prisma.AtLeast<{
@@ -26842,6 +38585,7 @@ export namespace Prisma {
     pages?: PageListRelationFilter
     bookmarks?: BookmarkListRelationFilter
     favorites?: FavoriteListRelationFilter
+    comments?: ChapterCommentListRelationFilter
   }, "id">
 
   export type ChapterOrderByWithAggregationInput = {
@@ -26876,6 +38620,70 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"Chapter"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Chapter"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Chapter"> | Date | string
+  }
+
+  export type ChapterReactionWhereInput = {
+    AND?: ChapterReactionWhereInput | ChapterReactionWhereInput[]
+    OR?: ChapterReactionWhereInput[]
+    NOT?: ChapterReactionWhereInput | ChapterReactionWhereInput[]
+    id?: StringFilter<"ChapterReaction"> | string
+    userId?: StringFilter<"ChapterReaction"> | string
+    commentId?: StringFilter<"ChapterReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"ChapterReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<ChapterCommentScalarRelationFilter, ChapterCommentWhereInput>
+  }
+
+  export type ChapterReactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    comment?: ChapterCommentOrderByWithRelationInput
+  }
+
+  export type ChapterReactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_commentId?: ChapterReactionUserIdCommentIdCompoundUniqueInput
+    AND?: ChapterReactionWhereInput | ChapterReactionWhereInput[]
+    OR?: ChapterReactionWhereInput[]
+    NOT?: ChapterReactionWhereInput | ChapterReactionWhereInput[]
+    userId?: StringFilter<"ChapterReaction"> | string
+    commentId?: StringFilter<"ChapterReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"ChapterReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<ChapterCommentScalarRelationFilter, ChapterCommentWhereInput>
+  }, "id" | "userId_commentId">
+
+  export type ChapterReactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChapterReactionCountOrderByAggregateInput
+    _max?: ChapterReactionMaxOrderByAggregateInput
+    _min?: ChapterReactionMinOrderByAggregateInput
+  }
+
+  export type ChapterReactionScalarWhereWithAggregatesInput = {
+    AND?: ChapterReactionScalarWhereWithAggregatesInput | ChapterReactionScalarWhereWithAggregatesInput[]
+    OR?: ChapterReactionScalarWhereWithAggregatesInput[]
+    NOT?: ChapterReactionScalarWhereWithAggregatesInput | ChapterReactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChapterReaction"> | string
+    userId?: StringWithAggregatesFilter<"ChapterReaction"> | string
+    commentId?: StringWithAggregatesFilter<"ChapterReaction"> | string
+    reactionType?: EnumReactionTypeWithAggregatesFilter<"ChapterReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeWithAggregatesFilter<"ChapterReaction"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChapterReaction"> | Date | string
   }
 
   export type ComictypeWhereInput = {
@@ -27125,6 +38933,146 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Favorite"> | Date | string
   }
 
+  export type MangaCommentImageWhereInput = {
+    AND?: MangaCommentImageWhereInput | MangaCommentImageWhereInput[]
+    OR?: MangaCommentImageWhereInput[]
+    NOT?: MangaCommentImageWhereInput | MangaCommentImageWhereInput[]
+    id?: StringFilter<"MangaCommentImage"> | string
+    commentId?: StringFilter<"MangaCommentImage"> | string
+    imageUrl?: StringFilter<"MangaCommentImage"> | string
+    createdAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
+    comment?: XOR<MangaCommentScalarRelationFilter, MangaCommentWhereInput>
+  }
+
+  export type MangaCommentImageOrderByWithRelationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    comment?: MangaCommentOrderByWithRelationInput
+  }
+
+  export type MangaCommentImageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MangaCommentImageWhereInput | MangaCommentImageWhereInput[]
+    OR?: MangaCommentImageWhereInput[]
+    NOT?: MangaCommentImageWhereInput | MangaCommentImageWhereInput[]
+    commentId?: StringFilter<"MangaCommentImage"> | string
+    imageUrl?: StringFilter<"MangaCommentImage"> | string
+    createdAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
+    comment?: XOR<MangaCommentScalarRelationFilter, MangaCommentWhereInput>
+  }, "id">
+
+  export type MangaCommentImageOrderByWithAggregationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MangaCommentImageCountOrderByAggregateInput
+    _max?: MangaCommentImageMaxOrderByAggregateInput
+    _min?: MangaCommentImageMinOrderByAggregateInput
+  }
+
+  export type MangaCommentImageScalarWhereWithAggregatesInput = {
+    AND?: MangaCommentImageScalarWhereWithAggregatesInput | MangaCommentImageScalarWhereWithAggregatesInput[]
+    OR?: MangaCommentImageScalarWhereWithAggregatesInput[]
+    NOT?: MangaCommentImageScalarWhereWithAggregatesInput | MangaCommentImageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MangaCommentImage"> | string
+    commentId?: StringWithAggregatesFilter<"MangaCommentImage"> | string
+    imageUrl?: StringWithAggregatesFilter<"MangaCommentImage"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MangaCommentImage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MangaCommentImage"> | Date | string
+  }
+
+  export type MangaCommentWhereInput = {
+    AND?: MangaCommentWhereInput | MangaCommentWhereInput[]
+    OR?: MangaCommentWhereInput[]
+    NOT?: MangaCommentWhereInput | MangaCommentWhereInput[]
+    id?: StringFilter<"MangaComment"> | string
+    content?: StringFilter<"MangaComment"> | string
+    status?: EnumCommentStatusFilter<"MangaComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"MangaComment"> | string
+    parentId?: StringNullableFilter<"MangaComment"> | string | null
+    referenceId?: StringNullableFilter<"MangaComment"> | string | null
+    createdAt?: DateTimeFilter<"MangaComment"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
+    parent?: XOR<MangaCommentNullableScalarRelationFilter, MangaCommentWhereInput> | null
+    replies?: MangaCommentListRelationFilter
+    reactions?: MangaReactionListRelationFilter
+    images?: MangaCommentImageListRelationFilter
+  }
+
+  export type MangaCommentOrderByWithRelationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    reference?: MangaOrderByWithRelationInput
+    parent?: MangaCommentOrderByWithRelationInput
+    replies?: MangaCommentOrderByRelationAggregateInput
+    reactions?: MangaReactionOrderByRelationAggregateInput
+    images?: MangaCommentImageOrderByRelationAggregateInput
+  }
+
+  export type MangaCommentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MangaCommentWhereInput | MangaCommentWhereInput[]
+    OR?: MangaCommentWhereInput[]
+    NOT?: MangaCommentWhereInput | MangaCommentWhereInput[]
+    content?: StringFilter<"MangaComment"> | string
+    status?: EnumCommentStatusFilter<"MangaComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"MangaComment"> | string
+    parentId?: StringNullableFilter<"MangaComment"> | string | null
+    referenceId?: StringNullableFilter<"MangaComment"> | string | null
+    createdAt?: DateTimeFilter<"MangaComment"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
+    parent?: XOR<MangaCommentNullableScalarRelationFilter, MangaCommentWhereInput> | null
+    replies?: MangaCommentListRelationFilter
+    reactions?: MangaReactionListRelationFilter
+    images?: MangaCommentImageListRelationFilter
+  }, "id">
+
+  export type MangaCommentOrderByWithAggregationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MangaCommentCountOrderByAggregateInput
+    _max?: MangaCommentMaxOrderByAggregateInput
+    _min?: MangaCommentMinOrderByAggregateInput
+  }
+
+  export type MangaCommentScalarWhereWithAggregatesInput = {
+    AND?: MangaCommentScalarWhereWithAggregatesInput | MangaCommentScalarWhereWithAggregatesInput[]
+    OR?: MangaCommentScalarWhereWithAggregatesInput[]
+    NOT?: MangaCommentScalarWhereWithAggregatesInput | MangaCommentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MangaComment"> | string
+    content?: StringWithAggregatesFilter<"MangaComment"> | string
+    status?: EnumCommentStatusWithAggregatesFilter<"MangaComment"> | $Enums.CommentStatus
+    userId?: StringWithAggregatesFilter<"MangaComment"> | string
+    parentId?: StringNullableWithAggregatesFilter<"MangaComment"> | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"MangaComment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MangaComment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MangaComment"> | Date | string
+  }
+
   export type MangaWhereInput = {
     AND?: MangaWhereInput | MangaWhereInput[]
     OR?: MangaWhereInput[]
@@ -27155,6 +39103,7 @@ export namespace Prisma {
     favorites?: FavoriteListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
+    comments?: MangaCommentListRelationFilter
     categories?: CategoryMangaListRelationFilter
     authors?: AuthorMangaListRelationFilter
   }
@@ -27186,6 +39135,7 @@ export namespace Prisma {
     favorites?: FavoriteOrderByRelationAggregateInput
     ratings?: RatingOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
+    comments?: MangaCommentOrderByRelationAggregateInput
     categories?: CategoryMangaOrderByRelationAggregateInput
     authors?: AuthorMangaOrderByRelationAggregateInput
   }
@@ -27220,6 +39170,7 @@ export namespace Prisma {
     favorites?: FavoriteListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
+    comments?: MangaCommentListRelationFilter
     categories?: CategoryMangaListRelationFilter
     authors?: AuthorMangaListRelationFilter
   }, "id" | "slug">
@@ -27272,6 +39223,70 @@ export namespace Prisma {
     artist?: StringNullableWithAggregatesFilter<"Manga"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Manga"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Manga"> | Date | string
+  }
+
+  export type MangaReactionWhereInput = {
+    AND?: MangaReactionWhereInput | MangaReactionWhereInput[]
+    OR?: MangaReactionWhereInput[]
+    NOT?: MangaReactionWhereInput | MangaReactionWhereInput[]
+    id?: StringFilter<"MangaReaction"> | string
+    userId?: StringFilter<"MangaReaction"> | string
+    commentId?: StringFilter<"MangaReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"MangaReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"MangaReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<MangaCommentScalarRelationFilter, MangaCommentWhereInput>
+  }
+
+  export type MangaReactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    comment?: MangaCommentOrderByWithRelationInput
+  }
+
+  export type MangaReactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_commentId?: MangaReactionUserIdCommentIdCompoundUniqueInput
+    AND?: MangaReactionWhereInput | MangaReactionWhereInput[]
+    OR?: MangaReactionWhereInput[]
+    NOT?: MangaReactionWhereInput | MangaReactionWhereInput[]
+    userId?: StringFilter<"MangaReaction"> | string
+    commentId?: StringFilter<"MangaReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"MangaReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"MangaReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<MangaCommentScalarRelationFilter, MangaCommentWhereInput>
+  }, "id" | "userId_commentId">
+
+  export type MangaReactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MangaReactionCountOrderByAggregateInput
+    _max?: MangaReactionMaxOrderByAggregateInput
+    _min?: MangaReactionMinOrderByAggregateInput
+  }
+
+  export type MangaReactionScalarWhereWithAggregatesInput = {
+    AND?: MangaReactionScalarWhereWithAggregatesInput | MangaReactionScalarWhereWithAggregatesInput[]
+    OR?: MangaReactionScalarWhereWithAggregatesInput[]
+    NOT?: MangaReactionScalarWhereWithAggregatesInput | MangaReactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MangaReaction"> | string
+    userId?: StringWithAggregatesFilter<"MangaReaction"> | string
+    commentId?: StringWithAggregatesFilter<"MangaReaction"> | string
+    reactionType?: EnumReactionTypeWithAggregatesFilter<"MangaReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeWithAggregatesFilter<"MangaReaction"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MangaReaction"> | Date | string
   }
 
   export type PageWhereInput = {
@@ -27445,6 +39460,146 @@ export namespace Prisma {
     roleId?: StringWithAggregatesFilter<"PermissionRole"> | string
   }
 
+  export type PostCommentImageWhereInput = {
+    AND?: PostCommentImageWhereInput | PostCommentImageWhereInput[]
+    OR?: PostCommentImageWhereInput[]
+    NOT?: PostCommentImageWhereInput | PostCommentImageWhereInput[]
+    id?: StringFilter<"PostCommentImage"> | string
+    commentId?: StringFilter<"PostCommentImage"> | string
+    imageUrl?: StringFilter<"PostCommentImage"> | string
+    createdAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+    comment?: XOR<PostCommentScalarRelationFilter, PostCommentWhereInput>
+  }
+
+  export type PostCommentImageOrderByWithRelationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    comment?: PostCommentOrderByWithRelationInput
+  }
+
+  export type PostCommentImageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PostCommentImageWhereInput | PostCommentImageWhereInput[]
+    OR?: PostCommentImageWhereInput[]
+    NOT?: PostCommentImageWhereInput | PostCommentImageWhereInput[]
+    commentId?: StringFilter<"PostCommentImage"> | string
+    imageUrl?: StringFilter<"PostCommentImage"> | string
+    createdAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+    comment?: XOR<PostCommentScalarRelationFilter, PostCommentWhereInput>
+  }, "id">
+
+  export type PostCommentImageOrderByWithAggregationInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PostCommentImageCountOrderByAggregateInput
+    _max?: PostCommentImageMaxOrderByAggregateInput
+    _min?: PostCommentImageMinOrderByAggregateInput
+  }
+
+  export type PostCommentImageScalarWhereWithAggregatesInput = {
+    AND?: PostCommentImageScalarWhereWithAggregatesInput | PostCommentImageScalarWhereWithAggregatesInput[]
+    OR?: PostCommentImageScalarWhereWithAggregatesInput[]
+    NOT?: PostCommentImageScalarWhereWithAggregatesInput | PostCommentImageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PostCommentImage"> | string
+    commentId?: StringWithAggregatesFilter<"PostCommentImage"> | string
+    imageUrl?: StringWithAggregatesFilter<"PostCommentImage"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PostCommentImage"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PostCommentImage"> | Date | string
+  }
+
+  export type PostCommentWhereInput = {
+    AND?: PostCommentWhereInput | PostCommentWhereInput[]
+    OR?: PostCommentWhereInput[]
+    NOT?: PostCommentWhereInput | PostCommentWhereInput[]
+    id?: StringFilter<"PostComment"> | string
+    content?: StringFilter<"PostComment"> | string
+    status?: EnumCommentStatusFilter<"PostComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"PostComment"> | string
+    parentId?: StringNullableFilter<"PostComment"> | string | null
+    referenceId?: StringNullableFilter<"PostComment"> | string | null
+    createdAt?: DateTimeFilter<"PostComment"> | Date | string
+    updatedAt?: DateTimeFilter<"PostComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<PostNullableScalarRelationFilter, PostWhereInput> | null
+    parent?: XOR<PostCommentNullableScalarRelationFilter, PostCommentWhereInput> | null
+    replies?: PostCommentListRelationFilter
+    reactions?: PostReactionListRelationFilter
+    images?: PostCommentImageListRelationFilter
+  }
+
+  export type PostCommentOrderByWithRelationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    reference?: PostOrderByWithRelationInput
+    parent?: PostCommentOrderByWithRelationInput
+    replies?: PostCommentOrderByRelationAggregateInput
+    reactions?: PostReactionOrderByRelationAggregateInput
+    images?: PostCommentImageOrderByRelationAggregateInput
+  }
+
+  export type PostCommentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PostCommentWhereInput | PostCommentWhereInput[]
+    OR?: PostCommentWhereInput[]
+    NOT?: PostCommentWhereInput | PostCommentWhereInput[]
+    content?: StringFilter<"PostComment"> | string
+    status?: EnumCommentStatusFilter<"PostComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"PostComment"> | string
+    parentId?: StringNullableFilter<"PostComment"> | string | null
+    referenceId?: StringNullableFilter<"PostComment"> | string | null
+    createdAt?: DateTimeFilter<"PostComment"> | Date | string
+    updatedAt?: DateTimeFilter<"PostComment"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    reference?: XOR<PostNullableScalarRelationFilter, PostWhereInput> | null
+    parent?: XOR<PostCommentNullableScalarRelationFilter, PostCommentWhereInput> | null
+    replies?: PostCommentListRelationFilter
+    reactions?: PostReactionListRelationFilter
+    images?: PostCommentImageListRelationFilter
+  }, "id">
+
+  export type PostCommentOrderByWithAggregationInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PostCommentCountOrderByAggregateInput
+    _max?: PostCommentMaxOrderByAggregateInput
+    _min?: PostCommentMinOrderByAggregateInput
+  }
+
+  export type PostCommentScalarWhereWithAggregatesInput = {
+    AND?: PostCommentScalarWhereWithAggregatesInput | PostCommentScalarWhereWithAggregatesInput[]
+    OR?: PostCommentScalarWhereWithAggregatesInput[]
+    NOT?: PostCommentScalarWhereWithAggregatesInput | PostCommentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PostComment"> | string
+    content?: StringWithAggregatesFilter<"PostComment"> | string
+    status?: EnumCommentStatusWithAggregatesFilter<"PostComment"> | $Enums.CommentStatus
+    userId?: StringWithAggregatesFilter<"PostComment"> | string
+    parentId?: StringNullableWithAggregatesFilter<"PostComment"> | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"PostComment"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PostComment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PostComment"> | Date | string
+  }
+
   export type PostWhereInput = {
     AND?: PostWhereInput | PostWhereInput[]
     OR?: PostWhereInput[]
@@ -27459,6 +39614,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Post"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
+    comments?: PostCommentListRelationFilter
   }
 
   export type PostOrderByWithRelationInput = {
@@ -27472,6 +39628,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     manga?: MangaOrderByWithRelationInput
+    comments?: PostCommentOrderByRelationAggregateInput
   }
 
   export type PostWhereUniqueInput = Prisma.AtLeast<{
@@ -27488,6 +39645,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Post"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
+    comments?: PostCommentListRelationFilter
   }, "id">
 
   export type PostOrderByWithAggregationInput = {
@@ -27518,6 +39676,70 @@ export namespace Prisma {
     mangaId?: StringNullableWithAggregatesFilter<"Post"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
+  }
+
+  export type PostReactionWhereInput = {
+    AND?: PostReactionWhereInput | PostReactionWhereInput[]
+    OR?: PostReactionWhereInput[]
+    NOT?: PostReactionWhereInput | PostReactionWhereInput[]
+    id?: StringFilter<"PostReaction"> | string
+    userId?: StringFilter<"PostReaction"> | string
+    commentId?: StringFilter<"PostReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"PostReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"PostReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"PostReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<PostCommentScalarRelationFilter, PostCommentWhereInput>
+  }
+
+  export type PostReactionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    comment?: PostCommentOrderByWithRelationInput
+  }
+
+  export type PostReactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_commentId?: PostReactionUserIdCommentIdCompoundUniqueInput
+    AND?: PostReactionWhereInput | PostReactionWhereInput[]
+    OR?: PostReactionWhereInput[]
+    NOT?: PostReactionWhereInput | PostReactionWhereInput[]
+    userId?: StringFilter<"PostReaction"> | string
+    commentId?: StringFilter<"PostReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"PostReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"PostReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"PostReaction"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    comment?: XOR<PostCommentScalarRelationFilter, PostCommentWhereInput>
+  }, "id" | "userId_commentId">
+
+  export type PostReactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PostReactionCountOrderByAggregateInput
+    _max?: PostReactionMaxOrderByAggregateInput
+    _min?: PostReactionMinOrderByAggregateInput
+  }
+
+  export type PostReactionScalarWhereWithAggregatesInput = {
+    AND?: PostReactionScalarWhereWithAggregatesInput | PostReactionScalarWhereWithAggregatesInput[]
+    OR?: PostReactionScalarWhereWithAggregatesInput[]
+    NOT?: PostReactionScalarWhereWithAggregatesInput | PostReactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PostReaction"> | string
+    userId?: StringWithAggregatesFilter<"PostReaction"> | string
+    commentId?: StringWithAggregatesFilter<"PostReaction"> | string
+    reactionType?: EnumReactionTypeWithAggregatesFilter<"PostReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeWithAggregatesFilter<"PostReaction"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PostReaction"> | Date | string
   }
 
   export type RatingWhereInput = {
@@ -27788,8 +40010,14 @@ export namespace Prisma {
     passwordChangedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     chapters?: ChapterListRelationFilter
     manga?: MangaListRelationFilter
-    reactions?: ReactionListRelationFilter
     comments?: CommentListRelationFilter
+    mangaComments?: MangaCommentListRelationFilter
+    chapterComments?: ChapterCommentListRelationFilter
+    postComments?: PostCommentListRelationFilter
+    reactions?: ReactionListRelationFilter
+    mangaReactions?: MangaReactionListRelationFilter
+    chapterReactions?: ChapterReactionListRelationFilter
+    postReactions?: PostReactionListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     bookmarks?: BookmarkListRelationFilter
@@ -27820,8 +40048,14 @@ export namespace Prisma {
     passwordChangedAt?: SortOrderInput | SortOrder
     chapters?: ChapterOrderByRelationAggregateInput
     manga?: MangaOrderByRelationAggregateInput
-    reactions?: ReactionOrderByRelationAggregateInput
     comments?: CommentOrderByRelationAggregateInput
+    mangaComments?: MangaCommentOrderByRelationAggregateInput
+    chapterComments?: ChapterCommentOrderByRelationAggregateInput
+    postComments?: PostCommentOrderByRelationAggregateInput
+    reactions?: ReactionOrderByRelationAggregateInput
+    mangaReactions?: MangaReactionOrderByRelationAggregateInput
+    chapterReactions?: ChapterReactionOrderByRelationAggregateInput
+    postReactions?: PostReactionOrderByRelationAggregateInput
     ratings?: RatingOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
     bookmarks?: BookmarkOrderByRelationAggregateInput
@@ -27855,8 +40089,14 @@ export namespace Prisma {
     passwordChangedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     chapters?: ChapterListRelationFilter
     manga?: MangaListRelationFilter
-    reactions?: ReactionListRelationFilter
     comments?: CommentListRelationFilter
+    mangaComments?: MangaCommentListRelationFilter
+    chapterComments?: ChapterCommentListRelationFilter
+    postComments?: PostCommentListRelationFilter
+    reactions?: ReactionListRelationFilter
+    mangaReactions?: MangaReactionListRelationFilter
+    chapterReactions?: ChapterReactionListRelationFilter
+    postReactions?: PostReactionListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     bookmarks?: BookmarkListRelationFilter
@@ -28170,6 +40410,147 @@ export namespace Prisma {
     categoryId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ChapterCommentImageCreateInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: ChapterCommentCreateNestedOneWithoutImagesInput
+  }
+
+  export type ChapterCommentImageUncheckedCreateInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentImageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: ChapterCommentUpdateOneRequiredWithoutImagesNestedInput
+  }
+
+  export type ChapterCommentImageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentImageCreateManyInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentImageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentImageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentCreateManyInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ChapterCreateInput = {
     id?: string
     slug?: string | null
@@ -28184,6 +40565,7 @@ export namespace Prisma {
     pages?: PageCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
     favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateInput = {
@@ -28200,6 +40582,7 @@ export namespace Prisma {
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUpdateInput = {
@@ -28216,6 +40599,7 @@ export namespace Prisma {
     pages?: PageUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateInput = {
@@ -28232,6 +40616,7 @@ export namespace Prisma {
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterCreateManyInput = {
@@ -28267,6 +40652,67 @@ export namespace Prisma {
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionCreateInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterReactionsInput
+    comment: ChapterCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ChapterReactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterReactionsNestedInput
+    comment?: ChapterCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ChapterReactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionCreateManyInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28523,6 +40969,147 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MangaCommentImageCreateInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: MangaCommentCreateNestedOneWithoutImagesInput
+  }
+
+  export type MangaCommentImageUncheckedCreateInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentImageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: MangaCommentUpdateOneRequiredWithoutImagesNestedInput
+  }
+
+  export type MangaCommentImageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentImageCreateManyInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentImageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentImageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentCreateManyInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MangaCreateInput = {
     id?: string
     name: string
@@ -28547,6 +41134,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -28575,6 +41163,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -28603,6 +41192,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -28631,6 +41221,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -28691,6 +41282,67 @@ export namespace Prisma {
     views?: NullableIntFieldUpdateOperationsInput | number | null
     bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
     artist?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionCreateInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaReactionsInput
+    comment: MangaCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type MangaReactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaReactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaReactionsNestedInput
+    comment?: MangaCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type MangaReactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionCreateManyInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaReactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -28864,6 +41516,147 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type PostCommentImageCreateInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: PostCommentCreateNestedOneWithoutImagesInput
+  }
+
+  export type PostCommentImageUncheckedCreateInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentImageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: PostCommentUpdateOneRequiredWithoutImagesNestedInput
+  }
+
+  export type PostCommentImageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentImageCreateManyInput = {
+    id?: string
+    commentId: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentImageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentImageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentCreateManyInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PostCreateInput = {
     id?: string
     title: string
@@ -28873,6 +41666,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutPostsInput
     manga?: MangaCreateNestedOneWithoutPostsInput
+    comments?: PostCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type PostUncheckedCreateInput = {
@@ -28884,6 +41678,7 @@ export namespace Prisma {
     mangaId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    comments?: PostCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type PostUpdateInput = {
@@ -28895,6 +41690,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPostsNestedInput
     manga?: MangaUpdateOneWithoutPostsNestedInput
+    comments?: PostCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostUncheckedUpdateInput = {
@@ -28906,6 +41702,7 @@ export namespace Prisma {
     mangaId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: PostCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostCreateManyInput = {
@@ -28935,6 +41732,67 @@ export namespace Prisma {
     status?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
     mangaId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionCreateInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostReactionsInput
+    comment: PostCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type PostReactionUncheckedCreateInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostReactionsNestedInput
+    comment?: PostCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type PostReactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionCreateManyInput = {
+    id?: string
+    userId: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -29207,8 +42065,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -29239,8 +42103,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -29269,8 +42139,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -29301,8 +42177,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -29686,6 +42568,120 @@ export namespace Prisma {
     categoryId?: SortOrder
   }
 
+  export type ChapterCommentScalarRelationFilter = {
+    is?: ChapterCommentWhereInput
+    isNot?: ChapterCommentWhereInput
+  }
+
+  export type ChapterCommentImageCountOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterCommentImageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterCommentImageMinOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumCommentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
+  }
+
+  export type ChapterCommentNullableScalarRelationFilter = {
+    is?: ChapterCommentWhereInput | null
+    isNot?: ChapterCommentWhereInput | null
+  }
+
+  export type ChapterCommentListRelationFilter = {
+    every?: ChapterCommentWhereInput
+    some?: ChapterCommentWhereInput
+    none?: ChapterCommentWhereInput
+  }
+
+  export type ChapterReactionListRelationFilter = {
+    every?: ChapterReactionWhereInput
+    some?: ChapterReactionWhereInput
+    none?: ChapterReactionWhereInput
+  }
+
+  export type ChapterCommentImageListRelationFilter = {
+    every?: ChapterCommentImageWhereInput
+    some?: ChapterCommentImageWhereInput
+    none?: ChapterCommentImageWhereInput
+  }
+
+  export type ChapterCommentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChapterReactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChapterCommentImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ChapterCommentCountOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterCommentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterCommentMinOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
+  }
+
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -29792,6 +42788,55 @@ export namespace Prisma {
     _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
+  export type EnumReactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
+  }
+
+  export type ChapterReactionUserIdCommentIdCompoundUniqueInput = {
+    userId: string
+    commentId: string
+  }
+
+  export type ChapterReactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterReactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterReactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
+  }
+
   export type MangaListRelationFilter = {
     every?: MangaWhereInput
     some?: MangaWhereInput
@@ -29828,13 +42873,6 @@ export namespace Prisma {
     in?: $Enums.CommentableType[] | ListEnumCommentableTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.CommentableType[] | ListEnumCommentableTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumCommentableTypeFilter<$PrismaModel> | $Enums.CommentableType
-  }
-
-  export type EnumCommentStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
   }
 
   export type ReactionListRelationFilter = {
@@ -29900,16 +42938,6 @@ export namespace Prisma {
     _max?: NestedEnumCommentableTypeFilter<$PrismaModel>
   }
 
-  export type EnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
-    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
-  }
-
   export type CommentScalarRelationFilter = {
     is?: CommentWhereInput
     isNot?: CommentWhereInput
@@ -29962,6 +42990,103 @@ export namespace Prisma {
     userId?: SortOrder
     mangaId?: SortOrder
     chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentScalarRelationFilter = {
+    is?: MangaCommentWhereInput
+    isNot?: MangaCommentWhereInput
+  }
+
+  export type MangaCommentImageCountOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentImageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentImageMinOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentNullableScalarRelationFilter = {
+    is?: MangaCommentWhereInput | null
+    isNot?: MangaCommentWhereInput | null
+  }
+
+  export type MangaCommentListRelationFilter = {
+    every?: MangaCommentWhereInput
+    some?: MangaCommentWhereInput
+    none?: MangaCommentWhereInput
+  }
+
+  export type MangaReactionListRelationFilter = {
+    every?: MangaReactionWhereInput
+    some?: MangaReactionWhereInput
+    none?: MangaReactionWhereInput
+  }
+
+  export type MangaCommentImageListRelationFilter = {
+    every?: MangaCommentImageWhereInput
+    some?: MangaCommentImageWhereInput
+    none?: MangaCommentImageWhereInput
+  }
+
+  export type MangaCommentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MangaReactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MangaCommentImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MangaCommentCountOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaCommentMinOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -30103,6 +43228,38 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type MangaReactionUserIdCommentIdCompoundUniqueInput = {
+    userId: string
+    commentId: string
+  }
+
+  export type MangaReactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaReactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaReactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -30240,6 +43397,108 @@ export namespace Prisma {
     roleId?: SortOrder
   }
 
+  export type PostCommentScalarRelationFilter = {
+    is?: PostCommentWhereInput
+    isNot?: PostCommentWhereInput
+  }
+
+  export type PostCommentImageCountOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostCommentImageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostCommentImageMinOrderByAggregateInput = {
+    id?: SortOrder
+    commentId?: SortOrder
+    imageUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostNullableScalarRelationFilter = {
+    is?: PostWhereInput | null
+    isNot?: PostWhereInput | null
+  }
+
+  export type PostCommentNullableScalarRelationFilter = {
+    is?: PostCommentWhereInput | null
+    isNot?: PostCommentWhereInput | null
+  }
+
+  export type PostCommentListRelationFilter = {
+    every?: PostCommentWhereInput
+    some?: PostCommentWhereInput
+    none?: PostCommentWhereInput
+  }
+
+  export type PostReactionListRelationFilter = {
+    every?: PostReactionWhereInput
+    some?: PostReactionWhereInput
+    none?: PostReactionWhereInput
+  }
+
+  export type PostCommentImageListRelationFilter = {
+    every?: PostCommentImageWhereInput
+    some?: PostCommentImageWhereInput
+    none?: PostCommentImageWhereInput
+  }
+
+  export type PostCommentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PostReactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PostCommentImageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PostCommentCountOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostCommentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostCommentMinOrderByAggregateInput = {
+    id?: SortOrder
+    content?: SortOrder
+    status?: SortOrder
+    userId?: SortOrder
+    parentId?: SortOrder
+    referenceId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type PostCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -30279,6 +43538,38 @@ export namespace Prisma {
 
   export type PostSumOrderByAggregateInput = {
     status?: SortOrder
+  }
+
+  export type PostReactionUserIdCommentIdCompoundUniqueInput = {
+    userId: string
+    commentId: string
+  }
+
+  export type PostReactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostReactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PostReactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    commentId?: SortOrder
+    reactionType?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -30351,13 +43642,6 @@ export namespace Prisma {
     _max?: NestedFloatFilter<$PrismaModel>
   }
 
-  export type EnumReactionTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
-  }
-
   export type ReactionUserIdCommentIdCompoundUniqueInput = {
     userId: string
     commentId: string
@@ -30388,16 +43672,6 @@ export namespace Prisma {
     reactionType?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type EnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
-    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
   }
 
   export type UserListRelationFilter = {
@@ -30821,6 +44095,196 @@ export namespace Prisma {
     update?: XOR<XOR<CategoryUpdateToOneWithWhereWithoutMangaInput, CategoryUpdateWithoutMangaInput>, CategoryUncheckedUpdateWithoutMangaInput>
   }
 
+  export type ChapterCommentCreateNestedOneWithoutImagesInput = {
+    create?: XOR<ChapterCommentCreateWithoutImagesInput, ChapterCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutImagesInput
+    connect?: ChapterCommentWhereUniqueInput
+  }
+
+  export type ChapterCommentUpdateOneRequiredWithoutImagesNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutImagesInput, ChapterCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutImagesInput
+    upsert?: ChapterCommentUpsertWithoutImagesInput
+    connect?: ChapterCommentWhereUniqueInput
+    update?: XOR<XOR<ChapterCommentUpdateToOneWithWhereWithoutImagesInput, ChapterCommentUpdateWithoutImagesInput>, ChapterCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type UserCreateNestedOneWithoutChapterCommentsInput = {
+    create?: XOR<UserCreateWithoutChapterCommentsInput, UserUncheckedCreateWithoutChapterCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterCommentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChapterCreateNestedOneWithoutCommentsInput = {
+    create?: XOR<ChapterCreateWithoutCommentsInput, ChapterUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutCommentsInput
+    connect?: ChapterWhereUniqueInput
+  }
+
+  export type ChapterCommentCreateNestedOneWithoutRepliesInput = {
+    create?: XOR<ChapterCommentCreateWithoutRepliesInput, ChapterCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutRepliesInput
+    connect?: ChapterCommentWhereUniqueInput
+  }
+
+  export type ChapterCommentCreateNestedManyWithoutParentInput = {
+    create?: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput> | ChapterCommentCreateWithoutParentInput[] | ChapterCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutParentInput | ChapterCommentCreateOrConnectWithoutParentInput[]
+    createMany?: ChapterCommentCreateManyParentInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+  }
+
+  export type ChapterReactionCreateNestedManyWithoutCommentInput = {
+    create?: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput> | ChapterReactionCreateWithoutCommentInput[] | ChapterReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutCommentInput | ChapterReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: ChapterReactionCreateManyCommentInputEnvelope
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+  }
+
+  export type ChapterCommentImageCreateNestedManyWithoutCommentInput = {
+    create?: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput> | ChapterCommentImageCreateWithoutCommentInput[] | ChapterCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterCommentImageCreateOrConnectWithoutCommentInput | ChapterCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: ChapterCommentImageCreateManyCommentInputEnvelope
+    connect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+  }
+
+  export type ChapterCommentUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput> | ChapterCommentCreateWithoutParentInput[] | ChapterCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutParentInput | ChapterCommentCreateOrConnectWithoutParentInput[]
+    createMany?: ChapterCommentCreateManyParentInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+  }
+
+  export type ChapterReactionUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput> | ChapterReactionCreateWithoutCommentInput[] | ChapterReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutCommentInput | ChapterReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: ChapterReactionCreateManyCommentInputEnvelope
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+  }
+
+  export type ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput> | ChapterCommentImageCreateWithoutCommentInput[] | ChapterCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterCommentImageCreateOrConnectWithoutCommentInput | ChapterCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: ChapterCommentImageCreateManyCommentInputEnvelope
+    connect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+  }
+
+  export type EnumCommentStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CommentStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutChapterCommentsNestedInput = {
+    create?: XOR<UserCreateWithoutChapterCommentsInput, UserUncheckedCreateWithoutChapterCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterCommentsInput
+    upsert?: UserUpsertWithoutChapterCommentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChapterCommentsInput, UserUpdateWithoutChapterCommentsInput>, UserUncheckedUpdateWithoutChapterCommentsInput>
+  }
+
+  export type ChapterUpdateOneWithoutCommentsNestedInput = {
+    create?: XOR<ChapterCreateWithoutCommentsInput, ChapterUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutCommentsInput
+    upsert?: ChapterUpsertWithoutCommentsInput
+    disconnect?: ChapterWhereInput | boolean
+    delete?: ChapterWhereInput | boolean
+    connect?: ChapterWhereUniqueInput
+    update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutCommentsInput, ChapterUpdateWithoutCommentsInput>, ChapterUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type ChapterCommentUpdateOneWithoutRepliesNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutRepliesInput, ChapterCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutRepliesInput
+    upsert?: ChapterCommentUpsertWithoutRepliesInput
+    disconnect?: ChapterCommentWhereInput | boolean
+    delete?: ChapterCommentWhereInput | boolean
+    connect?: ChapterCommentWhereUniqueInput
+    update?: XOR<XOR<ChapterCommentUpdateToOneWithWhereWithoutRepliesInput, ChapterCommentUpdateWithoutRepliesInput>, ChapterCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type ChapterCommentUpdateManyWithoutParentNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput> | ChapterCommentCreateWithoutParentInput[] | ChapterCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutParentInput | ChapterCommentCreateOrConnectWithoutParentInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutParentInput | ChapterCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: ChapterCommentCreateManyParentInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutParentInput | ChapterCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutParentInput | ChapterCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
+  export type ChapterReactionUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput> | ChapterReactionCreateWithoutCommentInput[] | ChapterReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutCommentInput | ChapterReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: ChapterReactionUpsertWithWhereUniqueWithoutCommentInput | ChapterReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: ChapterReactionCreateManyCommentInputEnvelope
+    set?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    disconnect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    delete?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    update?: ChapterReactionUpdateWithWhereUniqueWithoutCommentInput | ChapterReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: ChapterReactionUpdateManyWithWhereWithoutCommentInput | ChapterReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+  }
+
+  export type ChapterCommentImageUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput> | ChapterCommentImageCreateWithoutCommentInput[] | ChapterCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterCommentImageCreateOrConnectWithoutCommentInput | ChapterCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: ChapterCommentImageUpsertWithWhereUniqueWithoutCommentInput | ChapterCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: ChapterCommentImageCreateManyCommentInputEnvelope
+    set?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    disconnect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    delete?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    connect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    update?: ChapterCommentImageUpdateWithWhereUniqueWithoutCommentInput | ChapterCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: ChapterCommentImageUpdateManyWithWhereWithoutCommentInput | ChapterCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput> | ChapterCommentCreateWithoutParentInput[] | ChapterCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutParentInput | ChapterCommentCreateOrConnectWithoutParentInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutParentInput | ChapterCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: ChapterCommentCreateManyParentInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutParentInput | ChapterCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutParentInput | ChapterCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
+  export type ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput> | ChapterReactionCreateWithoutCommentInput[] | ChapterReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutCommentInput | ChapterReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: ChapterReactionUpsertWithWhereUniqueWithoutCommentInput | ChapterReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: ChapterReactionCreateManyCommentInputEnvelope
+    set?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    disconnect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    delete?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    update?: ChapterReactionUpdateWithWhereUniqueWithoutCommentInput | ChapterReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: ChapterReactionUpdateManyWithWhereWithoutCommentInput | ChapterReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+  }
+
+  export type ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput> | ChapterCommentImageCreateWithoutCommentInput[] | ChapterCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: ChapterCommentImageCreateOrConnectWithoutCommentInput | ChapterCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: ChapterCommentImageUpsertWithWhereUniqueWithoutCommentInput | ChapterCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: ChapterCommentImageCreateManyCommentInputEnvelope
+    set?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    disconnect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    delete?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    connect?: ChapterCommentImageWhereUniqueInput | ChapterCommentImageWhereUniqueInput[]
+    update?: ChapterCommentImageUpdateWithWhereUniqueWithoutCommentInput | ChapterCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: ChapterCommentImageUpdateManyWithWhereWithoutCommentInput | ChapterCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
+  }
+
   export type MangaCreateNestedOneWithoutChaptersInput = {
     create?: XOR<MangaCreateWithoutChaptersInput, MangaUncheckedCreateWithoutChaptersInput>
     connectOrCreate?: MangaCreateOrConnectWithoutChaptersInput
@@ -30854,6 +44318,13 @@ export namespace Prisma {
     connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
   }
 
+  export type ChapterCommentCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput> | ChapterCommentCreateWithoutReferenceInput[] | ChapterCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReferenceInput | ChapterCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: ChapterCommentCreateManyReferenceInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+  }
+
   export type PageUncheckedCreateNestedManyWithoutChapterInput = {
     create?: XOR<PageCreateWithoutChapterInput, PageUncheckedCreateWithoutChapterInput> | PageCreateWithoutChapterInput[] | PageUncheckedCreateWithoutChapterInput[]
     connectOrCreate?: PageCreateOrConnectWithoutChapterInput | PageCreateOrConnectWithoutChapterInput[]
@@ -30873,6 +44344,13 @@ export namespace Prisma {
     connectOrCreate?: FavoriteCreateOrConnectWithoutChapterInput | FavoriteCreateOrConnectWithoutChapterInput[]
     createMany?: FavoriteCreateManyChapterInputEnvelope
     connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  }
+
+  export type ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput> | ChapterCommentCreateWithoutReferenceInput[] | ChapterCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReferenceInput | ChapterCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: ChapterCommentCreateManyReferenceInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
   }
 
   export type NullableIntFieldUpdateOperationsInput = {
@@ -30941,6 +44419,20 @@ export namespace Prisma {
     deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
   }
 
+  export type ChapterCommentUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput> | ChapterCommentCreateWithoutReferenceInput[] | ChapterCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReferenceInput | ChapterCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput | ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: ChapterCommentCreateManyReferenceInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutReferenceInput | ChapterCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutReferenceInput | ChapterCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
   export type PageUncheckedUpdateManyWithoutChapterNestedInput = {
     create?: XOR<PageCreateWithoutChapterInput, PageUncheckedCreateWithoutChapterInput> | PageCreateWithoutChapterInput[] | PageUncheckedCreateWithoutChapterInput[]
     connectOrCreate?: PageCreateOrConnectWithoutChapterInput | PageCreateOrConnectWithoutChapterInput[]
@@ -30981,6 +44473,52 @@ export namespace Prisma {
     update?: FavoriteUpdateWithWhereUniqueWithoutChapterInput | FavoriteUpdateWithWhereUniqueWithoutChapterInput[]
     updateMany?: FavoriteUpdateManyWithWhereWithoutChapterInput | FavoriteUpdateManyWithWhereWithoutChapterInput[]
     deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput> | ChapterCommentCreateWithoutReferenceInput[] | ChapterCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReferenceInput | ChapterCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput | ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: ChapterCommentCreateManyReferenceInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutReferenceInput | ChapterCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutReferenceInput | ChapterCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutChapterReactionsInput = {
+    create?: XOR<UserCreateWithoutChapterReactionsInput, UserUncheckedCreateWithoutChapterReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterReactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChapterCommentCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<ChapterCommentCreateWithoutReactionsInput, ChapterCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReactionsInput
+    connect?: ChapterCommentWhereUniqueInput
+  }
+
+  export type EnumReactionTypeFieldUpdateOperationsInput = {
+    set?: $Enums.ReactionType
+  }
+
+  export type UserUpdateOneRequiredWithoutChapterReactionsNestedInput = {
+    create?: XOR<UserCreateWithoutChapterReactionsInput, UserUncheckedCreateWithoutChapterReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterReactionsInput
+    upsert?: UserUpsertWithoutChapterReactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChapterReactionsInput, UserUpdateWithoutChapterReactionsInput>, UserUncheckedUpdateWithoutChapterReactionsInput>
+  }
+
+  export type ChapterCommentUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutReactionsInput, ChapterCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutReactionsInput
+    upsert?: ChapterCommentUpsertWithoutReactionsInput
+    connect?: ChapterCommentWhereUniqueInput
+    update?: XOR<XOR<ChapterCommentUpdateToOneWithWhereWithoutReactionsInput, ChapterCommentUpdateWithoutReactionsInput>, ChapterCommentUncheckedUpdateWithoutReactionsInput>
   }
 
   export type MangaCreateNestedManyWithoutTypeInput = {
@@ -31061,10 +44599,6 @@ export namespace Prisma {
 
   export type EnumCommentableTypeFieldUpdateOperationsInput = {
     set?: $Enums.CommentableType
-  }
-
-  export type EnumCommentStatusFieldUpdateOperationsInput = {
-    set?: $Enums.CommentStatus
   }
 
   export type UserUpdateOneRequiredWithoutCommentsNestedInput = {
@@ -31191,6 +44725,192 @@ export namespace Prisma {
     update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutFavoritesInput, ChapterUpdateWithoutFavoritesInput>, ChapterUncheckedUpdateWithoutFavoritesInput>
   }
 
+  export type MangaCommentCreateNestedOneWithoutImagesInput = {
+    create?: XOR<MangaCommentCreateWithoutImagesInput, MangaCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutImagesInput
+    connect?: MangaCommentWhereUniqueInput
+  }
+
+  export type MangaCommentUpdateOneRequiredWithoutImagesNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutImagesInput, MangaCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutImagesInput
+    upsert?: MangaCommentUpsertWithoutImagesInput
+    connect?: MangaCommentWhereUniqueInput
+    update?: XOR<XOR<MangaCommentUpdateToOneWithWhereWithoutImagesInput, MangaCommentUpdateWithoutImagesInput>, MangaCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type UserCreateNestedOneWithoutMangaCommentsInput = {
+    create?: XOR<UserCreateWithoutMangaCommentsInput, UserUncheckedCreateWithoutMangaCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaCommentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MangaCreateNestedOneWithoutCommentsInput = {
+    create?: XOR<MangaCreateWithoutCommentsInput, MangaUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutCommentsInput
+    connect?: MangaWhereUniqueInput
+  }
+
+  export type MangaCommentCreateNestedOneWithoutRepliesInput = {
+    create?: XOR<MangaCommentCreateWithoutRepliesInput, MangaCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutRepliesInput
+    connect?: MangaCommentWhereUniqueInput
+  }
+
+  export type MangaCommentCreateNestedManyWithoutParentInput = {
+    create?: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput> | MangaCommentCreateWithoutParentInput[] | MangaCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutParentInput | MangaCommentCreateOrConnectWithoutParentInput[]
+    createMany?: MangaCommentCreateManyParentInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+  }
+
+  export type MangaReactionCreateNestedManyWithoutCommentInput = {
+    create?: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput> | MangaReactionCreateWithoutCommentInput[] | MangaReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutCommentInput | MangaReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: MangaReactionCreateManyCommentInputEnvelope
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+  }
+
+  export type MangaCommentImageCreateNestedManyWithoutCommentInput = {
+    create?: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput> | MangaCommentImageCreateWithoutCommentInput[] | MangaCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaCommentImageCreateOrConnectWithoutCommentInput | MangaCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: MangaCommentImageCreateManyCommentInputEnvelope
+    connect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+  }
+
+  export type MangaCommentUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput> | MangaCommentCreateWithoutParentInput[] | MangaCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutParentInput | MangaCommentCreateOrConnectWithoutParentInput[]
+    createMany?: MangaCommentCreateManyParentInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+  }
+
+  export type MangaReactionUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput> | MangaReactionCreateWithoutCommentInput[] | MangaReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutCommentInput | MangaReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: MangaReactionCreateManyCommentInputEnvelope
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+  }
+
+  export type MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput> | MangaCommentImageCreateWithoutCommentInput[] | MangaCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaCommentImageCreateOrConnectWithoutCommentInput | MangaCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: MangaCommentImageCreateManyCommentInputEnvelope
+    connect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutMangaCommentsNestedInput = {
+    create?: XOR<UserCreateWithoutMangaCommentsInput, UserUncheckedCreateWithoutMangaCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaCommentsInput
+    upsert?: UserUpsertWithoutMangaCommentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMangaCommentsInput, UserUpdateWithoutMangaCommentsInput>, UserUncheckedUpdateWithoutMangaCommentsInput>
+  }
+
+  export type MangaUpdateOneWithoutCommentsNestedInput = {
+    create?: XOR<MangaCreateWithoutCommentsInput, MangaUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutCommentsInput
+    upsert?: MangaUpsertWithoutCommentsInput
+    disconnect?: MangaWhereInput | boolean
+    delete?: MangaWhereInput | boolean
+    connect?: MangaWhereUniqueInput
+    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutCommentsInput, MangaUpdateWithoutCommentsInput>, MangaUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type MangaCommentUpdateOneWithoutRepliesNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutRepliesInput, MangaCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutRepliesInput
+    upsert?: MangaCommentUpsertWithoutRepliesInput
+    disconnect?: MangaCommentWhereInput | boolean
+    delete?: MangaCommentWhereInput | boolean
+    connect?: MangaCommentWhereUniqueInput
+    update?: XOR<XOR<MangaCommentUpdateToOneWithWhereWithoutRepliesInput, MangaCommentUpdateWithoutRepliesInput>, MangaCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type MangaCommentUpdateManyWithoutParentNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput> | MangaCommentCreateWithoutParentInput[] | MangaCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutParentInput | MangaCommentCreateOrConnectWithoutParentInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutParentInput | MangaCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: MangaCommentCreateManyParentInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutParentInput | MangaCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutParentInput | MangaCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
+  export type MangaReactionUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput> | MangaReactionCreateWithoutCommentInput[] | MangaReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutCommentInput | MangaReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: MangaReactionUpsertWithWhereUniqueWithoutCommentInput | MangaReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: MangaReactionCreateManyCommentInputEnvelope
+    set?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    disconnect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    delete?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    update?: MangaReactionUpdateWithWhereUniqueWithoutCommentInput | MangaReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: MangaReactionUpdateManyWithWhereWithoutCommentInput | MangaReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+  }
+
+  export type MangaCommentImageUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput> | MangaCommentImageCreateWithoutCommentInput[] | MangaCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaCommentImageCreateOrConnectWithoutCommentInput | MangaCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: MangaCommentImageUpsertWithWhereUniqueWithoutCommentInput | MangaCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: MangaCommentImageCreateManyCommentInputEnvelope
+    set?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    disconnect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    delete?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    connect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    update?: MangaCommentImageUpdateWithWhereUniqueWithoutCommentInput | MangaCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: MangaCommentImageUpdateManyWithWhereWithoutCommentInput | MangaCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: MangaCommentImageScalarWhereInput | MangaCommentImageScalarWhereInput[]
+  }
+
+  export type MangaCommentUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput> | MangaCommentCreateWithoutParentInput[] | MangaCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutParentInput | MangaCommentCreateOrConnectWithoutParentInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutParentInput | MangaCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: MangaCommentCreateManyParentInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutParentInput | MangaCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutParentInput | MangaCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
+  export type MangaReactionUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput> | MangaReactionCreateWithoutCommentInput[] | MangaReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutCommentInput | MangaReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: MangaReactionUpsertWithWhereUniqueWithoutCommentInput | MangaReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: MangaReactionCreateManyCommentInputEnvelope
+    set?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    disconnect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    delete?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    update?: MangaReactionUpdateWithWhereUniqueWithoutCommentInput | MangaReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: MangaReactionUpdateManyWithWhereWithoutCommentInput | MangaReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+  }
+
+  export type MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput> | MangaCommentImageCreateWithoutCommentInput[] | MangaCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: MangaCommentImageCreateOrConnectWithoutCommentInput | MangaCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: MangaCommentImageUpsertWithWhereUniqueWithoutCommentInput | MangaCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: MangaCommentImageCreateManyCommentInputEnvelope
+    set?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    disconnect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    delete?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    connect?: MangaCommentImageWhereUniqueInput | MangaCommentImageWhereUniqueInput[]
+    update?: MangaCommentImageUpdateWithWhereUniqueWithoutCommentInput | MangaCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: MangaCommentImageUpdateManyWithWhereWithoutCommentInput | MangaCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: MangaCommentImageScalarWhereInput | MangaCommentImageScalarWhereInput[]
+  }
+
   export type StatusCreateNestedOneWithoutMangaInput = {
     create?: XOR<StatusCreateWithoutMangaInput, StatusUncheckedCreateWithoutMangaInput>
     connectOrCreate?: StatusCreateOrConnectWithoutMangaInput
@@ -31244,6 +44964,13 @@ export namespace Prisma {
     connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
   }
 
+  export type MangaCommentCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput> | MangaCommentCreateWithoutReferenceInput[] | MangaCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReferenceInput | MangaCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: MangaCommentCreateManyReferenceInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+  }
+
   export type CategoryMangaCreateNestedManyWithoutMangaInput = {
     create?: XOR<CategoryMangaCreateWithoutMangaInput, CategoryMangaUncheckedCreateWithoutMangaInput> | CategoryMangaCreateWithoutMangaInput[] | CategoryMangaUncheckedCreateWithoutMangaInput[]
     connectOrCreate?: CategoryMangaCreateOrConnectWithoutMangaInput | CategoryMangaCreateOrConnectWithoutMangaInput[]
@@ -31291,6 +45018,13 @@ export namespace Prisma {
     connectOrCreate?: PostCreateOrConnectWithoutMangaInput | PostCreateOrConnectWithoutMangaInput[]
     createMany?: PostCreateManyMangaInputEnvelope
     connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+  }
+
+  export type MangaCommentUncheckedCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput> | MangaCommentCreateWithoutReferenceInput[] | MangaCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReferenceInput | MangaCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: MangaCommentCreateManyReferenceInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
   }
 
   export type CategoryMangaUncheckedCreateNestedManyWithoutMangaInput = {
@@ -31411,6 +45145,20 @@ export namespace Prisma {
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
   }
 
+  export type MangaCommentUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput> | MangaCommentCreateWithoutReferenceInput[] | MangaCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReferenceInput | MangaCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutReferenceInput | MangaCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: MangaCommentCreateManyReferenceInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutReferenceInput | MangaCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutReferenceInput | MangaCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
   export type CategoryMangaUpdateManyWithoutMangaNestedInput = {
     create?: XOR<CategoryMangaCreateWithoutMangaInput, CategoryMangaUncheckedCreateWithoutMangaInput> | CategoryMangaCreateWithoutMangaInput[] | CategoryMangaUncheckedCreateWithoutMangaInput[]
     connectOrCreate?: CategoryMangaCreateOrConnectWithoutMangaInput | CategoryMangaCreateOrConnectWithoutMangaInput[]
@@ -31509,6 +45257,20 @@ export namespace Prisma {
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
   }
 
+  export type MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput> | MangaCommentCreateWithoutReferenceInput[] | MangaCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReferenceInput | MangaCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutReferenceInput | MangaCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: MangaCommentCreateManyReferenceInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutReferenceInput | MangaCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutReferenceInput | MangaCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
   export type CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput = {
     create?: XOR<CategoryMangaCreateWithoutMangaInput, CategoryMangaUncheckedCreateWithoutMangaInput> | CategoryMangaCreateWithoutMangaInput[] | CategoryMangaUncheckedCreateWithoutMangaInput[]
     connectOrCreate?: CategoryMangaCreateOrConnectWithoutMangaInput | CategoryMangaCreateOrConnectWithoutMangaInput[]
@@ -31535,6 +45297,34 @@ export namespace Prisma {
     update?: AuthorMangaUpdateWithWhereUniqueWithoutMangaInput | AuthorMangaUpdateWithWhereUniqueWithoutMangaInput[]
     updateMany?: AuthorMangaUpdateManyWithWhereWithoutMangaInput | AuthorMangaUpdateManyWithWhereWithoutMangaInput[]
     deleteMany?: AuthorMangaScalarWhereInput | AuthorMangaScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutMangaReactionsInput = {
+    create?: XOR<UserCreateWithoutMangaReactionsInput, UserUncheckedCreateWithoutMangaReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaReactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MangaCommentCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<MangaCommentCreateWithoutReactionsInput, MangaCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReactionsInput
+    connect?: MangaCommentWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutMangaReactionsNestedInput = {
+    create?: XOR<UserCreateWithoutMangaReactionsInput, UserUncheckedCreateWithoutMangaReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaReactionsInput
+    upsert?: UserUpsertWithoutMangaReactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMangaReactionsInput, UserUpdateWithoutMangaReactionsInput>, UserUncheckedUpdateWithoutMangaReactionsInput>
+  }
+
+  export type MangaCommentUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutReactionsInput, MangaCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutReactionsInput
+    upsert?: MangaCommentUpsertWithoutReactionsInput
+    connect?: MangaCommentWhereUniqueInput
+    update?: XOR<XOR<MangaCommentUpdateToOneWithWhereWithoutReactionsInput, MangaCommentUpdateWithoutReactionsInput>, MangaCommentUncheckedUpdateWithoutReactionsInput>
   }
 
   export type ChapterCreateNestedOneWithoutPagesInput = {
@@ -31629,6 +45419,192 @@ export namespace Prisma {
     update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutPermissionRolesInput, RoleUpdateWithoutPermissionRolesInput>, RoleUncheckedUpdateWithoutPermissionRolesInput>
   }
 
+  export type PostCommentCreateNestedOneWithoutImagesInput = {
+    create?: XOR<PostCommentCreateWithoutImagesInput, PostCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutImagesInput
+    connect?: PostCommentWhereUniqueInput
+  }
+
+  export type PostCommentUpdateOneRequiredWithoutImagesNestedInput = {
+    create?: XOR<PostCommentCreateWithoutImagesInput, PostCommentUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutImagesInput
+    upsert?: PostCommentUpsertWithoutImagesInput
+    connect?: PostCommentWhereUniqueInput
+    update?: XOR<XOR<PostCommentUpdateToOneWithWhereWithoutImagesInput, PostCommentUpdateWithoutImagesInput>, PostCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type UserCreateNestedOneWithoutPostCommentsInput = {
+    create?: XOR<UserCreateWithoutPostCommentsInput, UserUncheckedCreateWithoutPostCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPostCommentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PostCreateNestedOneWithoutCommentsInput = {
+    create?: XOR<PostCreateWithoutCommentsInput, PostUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: PostCreateOrConnectWithoutCommentsInput
+    connect?: PostWhereUniqueInput
+  }
+
+  export type PostCommentCreateNestedOneWithoutRepliesInput = {
+    create?: XOR<PostCommentCreateWithoutRepliesInput, PostCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutRepliesInput
+    connect?: PostCommentWhereUniqueInput
+  }
+
+  export type PostCommentCreateNestedManyWithoutParentInput = {
+    create?: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput> | PostCommentCreateWithoutParentInput[] | PostCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutParentInput | PostCommentCreateOrConnectWithoutParentInput[]
+    createMany?: PostCommentCreateManyParentInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+  }
+
+  export type PostReactionCreateNestedManyWithoutCommentInput = {
+    create?: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput> | PostReactionCreateWithoutCommentInput[] | PostReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutCommentInput | PostReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: PostReactionCreateManyCommentInputEnvelope
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+  }
+
+  export type PostCommentImageCreateNestedManyWithoutCommentInput = {
+    create?: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput> | PostCommentImageCreateWithoutCommentInput[] | PostCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostCommentImageCreateOrConnectWithoutCommentInput | PostCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: PostCommentImageCreateManyCommentInputEnvelope
+    connect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+  }
+
+  export type PostCommentUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput> | PostCommentCreateWithoutParentInput[] | PostCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutParentInput | PostCommentCreateOrConnectWithoutParentInput[]
+    createMany?: PostCommentCreateManyParentInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+  }
+
+  export type PostReactionUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput> | PostReactionCreateWithoutCommentInput[] | PostReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutCommentInput | PostReactionCreateOrConnectWithoutCommentInput[]
+    createMany?: PostReactionCreateManyCommentInputEnvelope
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+  }
+
+  export type PostCommentImageUncheckedCreateNestedManyWithoutCommentInput = {
+    create?: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput> | PostCommentImageCreateWithoutCommentInput[] | PostCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostCommentImageCreateOrConnectWithoutCommentInput | PostCommentImageCreateOrConnectWithoutCommentInput[]
+    createMany?: PostCommentImageCreateManyCommentInputEnvelope
+    connect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+  }
+
+  export type UserUpdateOneRequiredWithoutPostCommentsNestedInput = {
+    create?: XOR<UserCreateWithoutPostCommentsInput, UserUncheckedCreateWithoutPostCommentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPostCommentsInput
+    upsert?: UserUpsertWithoutPostCommentsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPostCommentsInput, UserUpdateWithoutPostCommentsInput>, UserUncheckedUpdateWithoutPostCommentsInput>
+  }
+
+  export type PostUpdateOneWithoutCommentsNestedInput = {
+    create?: XOR<PostCreateWithoutCommentsInput, PostUncheckedCreateWithoutCommentsInput>
+    connectOrCreate?: PostCreateOrConnectWithoutCommentsInput
+    upsert?: PostUpsertWithoutCommentsInput
+    disconnect?: PostWhereInput | boolean
+    delete?: PostWhereInput | boolean
+    connect?: PostWhereUniqueInput
+    update?: XOR<XOR<PostUpdateToOneWithWhereWithoutCommentsInput, PostUpdateWithoutCommentsInput>, PostUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type PostCommentUpdateOneWithoutRepliesNestedInput = {
+    create?: XOR<PostCommentCreateWithoutRepliesInput, PostCommentUncheckedCreateWithoutRepliesInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutRepliesInput
+    upsert?: PostCommentUpsertWithoutRepliesInput
+    disconnect?: PostCommentWhereInput | boolean
+    delete?: PostCommentWhereInput | boolean
+    connect?: PostCommentWhereUniqueInput
+    update?: XOR<XOR<PostCommentUpdateToOneWithWhereWithoutRepliesInput, PostCommentUpdateWithoutRepliesInput>, PostCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type PostCommentUpdateManyWithoutParentNestedInput = {
+    create?: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput> | PostCommentCreateWithoutParentInput[] | PostCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutParentInput | PostCommentCreateOrConnectWithoutParentInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutParentInput | PostCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: PostCommentCreateManyParentInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutParentInput | PostCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutParentInput | PostCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
+  export type PostReactionUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput> | PostReactionCreateWithoutCommentInput[] | PostReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutCommentInput | PostReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: PostReactionUpsertWithWhereUniqueWithoutCommentInput | PostReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: PostReactionCreateManyCommentInputEnvelope
+    set?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    disconnect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    delete?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    update?: PostReactionUpdateWithWhereUniqueWithoutCommentInput | PostReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: PostReactionUpdateManyWithWhereWithoutCommentInput | PostReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
+  }
+
+  export type PostCommentImageUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput> | PostCommentImageCreateWithoutCommentInput[] | PostCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostCommentImageCreateOrConnectWithoutCommentInput | PostCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: PostCommentImageUpsertWithWhereUniqueWithoutCommentInput | PostCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: PostCommentImageCreateManyCommentInputEnvelope
+    set?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    disconnect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    delete?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    connect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    update?: PostCommentImageUpdateWithWhereUniqueWithoutCommentInput | PostCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: PostCommentImageUpdateManyWithWhereWithoutCommentInput | PostCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: PostCommentImageScalarWhereInput | PostCommentImageScalarWhereInput[]
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput> | PostCommentCreateWithoutParentInput[] | PostCommentUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutParentInput | PostCommentCreateOrConnectWithoutParentInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutParentInput | PostCommentUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: PostCommentCreateManyParentInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutParentInput | PostCommentUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutParentInput | PostCommentUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
+  export type PostReactionUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput> | PostReactionCreateWithoutCommentInput[] | PostReactionUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutCommentInput | PostReactionCreateOrConnectWithoutCommentInput[]
+    upsert?: PostReactionUpsertWithWhereUniqueWithoutCommentInput | PostReactionUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: PostReactionCreateManyCommentInputEnvelope
+    set?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    disconnect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    delete?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    update?: PostReactionUpdateWithWhereUniqueWithoutCommentInput | PostReactionUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: PostReactionUpdateManyWithWhereWithoutCommentInput | PostReactionUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
+  }
+
+  export type PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput = {
+    create?: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput> | PostCommentImageCreateWithoutCommentInput[] | PostCommentImageUncheckedCreateWithoutCommentInput[]
+    connectOrCreate?: PostCommentImageCreateOrConnectWithoutCommentInput | PostCommentImageCreateOrConnectWithoutCommentInput[]
+    upsert?: PostCommentImageUpsertWithWhereUniqueWithoutCommentInput | PostCommentImageUpsertWithWhereUniqueWithoutCommentInput[]
+    createMany?: PostCommentImageCreateManyCommentInputEnvelope
+    set?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    disconnect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    delete?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    connect?: PostCommentImageWhereUniqueInput | PostCommentImageWhereUniqueInput[]
+    update?: PostCommentImageUpdateWithWhereUniqueWithoutCommentInput | PostCommentImageUpdateWithWhereUniqueWithoutCommentInput[]
+    updateMany?: PostCommentImageUpdateManyWithWhereWithoutCommentInput | PostCommentImageUpdateManyWithWhereWithoutCommentInput[]
+    deleteMany?: PostCommentImageScalarWhereInput | PostCommentImageScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutPostsInput = {
     create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
     connectOrCreate?: UserCreateOrConnectWithoutPostsInput
@@ -31639,6 +45615,20 @@ export namespace Prisma {
     create?: XOR<MangaCreateWithoutPostsInput, MangaUncheckedCreateWithoutPostsInput>
     connectOrCreate?: MangaCreateOrConnectWithoutPostsInput
     connect?: MangaWhereUniqueInput
+  }
+
+  export type PostCommentCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput> | PostCommentCreateWithoutReferenceInput[] | PostCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReferenceInput | PostCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: PostCommentCreateManyReferenceInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+  }
+
+  export type PostCommentUncheckedCreateNestedManyWithoutReferenceInput = {
+    create?: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput> | PostCommentCreateWithoutReferenceInput[] | PostCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReferenceInput | PostCommentCreateOrConnectWithoutReferenceInput[]
+    createMany?: PostCommentCreateManyReferenceInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
   }
 
   export type UserUpdateOneRequiredWithoutPostsNestedInput = {
@@ -31657,6 +45647,62 @@ export namespace Prisma {
     delete?: MangaWhereInput | boolean
     connect?: MangaWhereUniqueInput
     update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutPostsInput, MangaUpdateWithoutPostsInput>, MangaUncheckedUpdateWithoutPostsInput>
+  }
+
+  export type PostCommentUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput> | PostCommentCreateWithoutReferenceInput[] | PostCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReferenceInput | PostCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutReferenceInput | PostCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: PostCommentCreateManyReferenceInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutReferenceInput | PostCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutReferenceInput | PostCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutReferenceNestedInput = {
+    create?: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput> | PostCommentCreateWithoutReferenceInput[] | PostCommentUncheckedCreateWithoutReferenceInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReferenceInput | PostCommentCreateOrConnectWithoutReferenceInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutReferenceInput | PostCommentUpsertWithWhereUniqueWithoutReferenceInput[]
+    createMany?: PostCommentCreateManyReferenceInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutReferenceInput | PostCommentUpdateWithWhereUniqueWithoutReferenceInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutReferenceInput | PostCommentUpdateManyWithWhereWithoutReferenceInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutPostReactionsInput = {
+    create?: XOR<UserCreateWithoutPostReactionsInput, UserUncheckedCreateWithoutPostReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPostReactionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type PostCommentCreateNestedOneWithoutReactionsInput = {
+    create?: XOR<PostCommentCreateWithoutReactionsInput, PostCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReactionsInput
+    connect?: PostCommentWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutPostReactionsNestedInput = {
+    create?: XOR<UserCreateWithoutPostReactionsInput, UserUncheckedCreateWithoutPostReactionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutPostReactionsInput
+    upsert?: UserUpsertWithoutPostReactionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPostReactionsInput, UserUpdateWithoutPostReactionsInput>, UserUncheckedUpdateWithoutPostReactionsInput>
+  }
+
+  export type PostCommentUpdateOneRequiredWithoutReactionsNestedInput = {
+    create?: XOR<PostCommentCreateWithoutReactionsInput, PostCommentUncheckedCreateWithoutReactionsInput>
+    connectOrCreate?: PostCommentCreateOrConnectWithoutReactionsInput
+    upsert?: PostCommentUpsertWithoutReactionsInput
+    connect?: PostCommentWhereUniqueInput
+    update?: XOR<XOR<PostCommentUpdateToOneWithWhereWithoutReactionsInput, PostCommentUpdateWithoutReactionsInput>, PostCommentUncheckedUpdateWithoutReactionsInput>
   }
 
   export type MangaCreateNestedOneWithoutRatingsInput = {
@@ -31707,10 +45753,6 @@ export namespace Prisma {
     create?: XOR<CommentCreateWithoutReactionsInput, CommentUncheckedCreateWithoutReactionsInput>
     connectOrCreate?: CommentCreateOrConnectWithoutReactionsInput
     connect?: CommentWhereUniqueInput
-  }
-
-  export type EnumReactionTypeFieldUpdateOperationsInput = {
-    set?: $Enums.ReactionType
   }
 
   export type UserUpdateOneRequiredWithoutReactionsNestedInput = {
@@ -31869,6 +45911,34 @@ export namespace Prisma {
     connect?: MangaWhereUniqueInput | MangaWhereUniqueInput[]
   }
 
+  export type CommentCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
+    createMany?: CommentCreateManyUserInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
+  export type MangaCommentCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput> | MangaCommentCreateWithoutUserInput[] | MangaCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutUserInput | MangaCommentCreateOrConnectWithoutUserInput[]
+    createMany?: MangaCommentCreateManyUserInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+  }
+
+  export type ChapterCommentCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput> | ChapterCommentCreateWithoutUserInput[] | ChapterCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutUserInput | ChapterCommentCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterCommentCreateManyUserInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+  }
+
+  export type PostCommentCreateNestedManyWithoutUserInput = {
+    create?: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput> | PostCommentCreateWithoutUserInput[] | PostCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutUserInput | PostCommentCreateOrConnectWithoutUserInput[]
+    createMany?: PostCommentCreateManyUserInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+  }
+
   export type ReactionCreateNestedManyWithoutUserInput = {
     create?: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput> | ReactionCreateWithoutUserInput[] | ReactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReactionCreateOrConnectWithoutUserInput | ReactionCreateOrConnectWithoutUserInput[]
@@ -31876,11 +45946,25 @@ export namespace Prisma {
     connect?: ReactionWhereUniqueInput | ReactionWhereUniqueInput[]
   }
 
-  export type CommentCreateNestedManyWithoutUserInput = {
-    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
-    createMany?: CommentCreateManyUserInputEnvelope
-    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  export type MangaReactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput> | MangaReactionCreateWithoutUserInput[] | MangaReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutUserInput | MangaReactionCreateOrConnectWithoutUserInput[]
+    createMany?: MangaReactionCreateManyUserInputEnvelope
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+  }
+
+  export type ChapterReactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput> | ChapterReactionCreateWithoutUserInput[] | ChapterReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutUserInput | ChapterReactionCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterReactionCreateManyUserInputEnvelope
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+  }
+
+  export type PostReactionCreateNestedManyWithoutUserInput = {
+    create?: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput> | PostReactionCreateWithoutUserInput[] | PostReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutUserInput | PostReactionCreateOrConnectWithoutUserInput[]
+    createMany?: PostReactionCreateManyUserInputEnvelope
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
   }
 
   export type RatingCreateNestedManyWithoutUserInput = {
@@ -31931,6 +46015,34 @@ export namespace Prisma {
     connect?: MangaWhereUniqueInput | MangaWhereUniqueInput[]
   }
 
+  export type CommentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
+    createMany?: CommentCreateManyUserInputEnvelope
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
+  export type MangaCommentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput> | MangaCommentCreateWithoutUserInput[] | MangaCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutUserInput | MangaCommentCreateOrConnectWithoutUserInput[]
+    createMany?: MangaCommentCreateManyUserInputEnvelope
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+  }
+
+  export type ChapterCommentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput> | ChapterCommentCreateWithoutUserInput[] | ChapterCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutUserInput | ChapterCommentCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterCommentCreateManyUserInputEnvelope
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+  }
+
+  export type PostCommentUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput> | PostCommentCreateWithoutUserInput[] | PostCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutUserInput | PostCommentCreateOrConnectWithoutUserInput[]
+    createMany?: PostCommentCreateManyUserInputEnvelope
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+  }
+
   export type ReactionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput> | ReactionCreateWithoutUserInput[] | ReactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReactionCreateOrConnectWithoutUserInput | ReactionCreateOrConnectWithoutUserInput[]
@@ -31938,11 +46050,25 @@ export namespace Prisma {
     connect?: ReactionWhereUniqueInput | ReactionWhereUniqueInput[]
   }
 
-  export type CommentUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
-    createMany?: CommentCreateManyUserInputEnvelope
-    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  export type MangaReactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput> | MangaReactionCreateWithoutUserInput[] | MangaReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutUserInput | MangaReactionCreateOrConnectWithoutUserInput[]
+    createMany?: MangaReactionCreateManyUserInputEnvelope
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+  }
+
+  export type ChapterReactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput> | ChapterReactionCreateWithoutUserInput[] | ChapterReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutUserInput | ChapterReactionCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterReactionCreateManyUserInputEnvelope
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+  }
+
+  export type PostReactionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput> | PostReactionCreateWithoutUserInput[] | PostReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutUserInput | PostReactionCreateOrConnectWithoutUserInput[]
+    createMany?: PostReactionCreateManyUserInputEnvelope
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
   }
 
   export type RatingUncheckedCreateNestedManyWithoutUserInput = {
@@ -32017,6 +46143,62 @@ export namespace Prisma {
     deleteMany?: MangaScalarWhereInput | MangaScalarWhereInput[]
   }
 
+  export type CommentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutUserInput | CommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommentCreateManyUserInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutUserInput | CommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutUserInput | CommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
+  export type MangaCommentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput> | MangaCommentCreateWithoutUserInput[] | MangaCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutUserInput | MangaCommentCreateOrConnectWithoutUserInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutUserInput | MangaCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaCommentCreateManyUserInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutUserInput | MangaCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutUserInput | MangaCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
+  export type ChapterCommentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput> | ChapterCommentCreateWithoutUserInput[] | ChapterCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutUserInput | ChapterCommentCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutUserInput | ChapterCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterCommentCreateManyUserInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutUserInput | ChapterCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutUserInput | ChapterCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
+  export type PostCommentUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput> | PostCommentCreateWithoutUserInput[] | PostCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutUserInput | PostCommentCreateOrConnectWithoutUserInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutUserInput | PostCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PostCommentCreateManyUserInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutUserInput | PostCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutUserInput | PostCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
   export type ReactionUpdateManyWithoutUserNestedInput = {
     create?: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput> | ReactionCreateWithoutUserInput[] | ReactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReactionCreateOrConnectWithoutUserInput | ReactionCreateOrConnectWithoutUserInput[]
@@ -32031,18 +46213,46 @@ export namespace Prisma {
     deleteMany?: ReactionScalarWhereInput | ReactionScalarWhereInput[]
   }
 
-  export type CommentUpdateManyWithoutUserNestedInput = {
-    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
-    upsert?: CommentUpsertWithWhereUniqueWithoutUserInput | CommentUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: CommentCreateManyUserInputEnvelope
-    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    update?: CommentUpdateWithWhereUniqueWithoutUserInput | CommentUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: CommentUpdateManyWithWhereWithoutUserInput | CommentUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  export type MangaReactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput> | MangaReactionCreateWithoutUserInput[] | MangaReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutUserInput | MangaReactionCreateOrConnectWithoutUserInput[]
+    upsert?: MangaReactionUpsertWithWhereUniqueWithoutUserInput | MangaReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaReactionCreateManyUserInputEnvelope
+    set?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    disconnect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    delete?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    update?: MangaReactionUpdateWithWhereUniqueWithoutUserInput | MangaReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaReactionUpdateManyWithWhereWithoutUserInput | MangaReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+  }
+
+  export type ChapterReactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput> | ChapterReactionCreateWithoutUserInput[] | ChapterReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutUserInput | ChapterReactionCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterReactionUpsertWithWhereUniqueWithoutUserInput | ChapterReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterReactionCreateManyUserInputEnvelope
+    set?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    disconnect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    delete?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    update?: ChapterReactionUpdateWithWhereUniqueWithoutUserInput | ChapterReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterReactionUpdateManyWithWhereWithoutUserInput | ChapterReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+  }
+
+  export type PostReactionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput> | PostReactionCreateWithoutUserInput[] | PostReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutUserInput | PostReactionCreateOrConnectWithoutUserInput[]
+    upsert?: PostReactionUpsertWithWhereUniqueWithoutUserInput | PostReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PostReactionCreateManyUserInputEnvelope
+    set?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    disconnect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    delete?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    update?: PostReactionUpdateWithWhereUniqueWithoutUserInput | PostReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PostReactionUpdateManyWithWhereWithoutUserInput | PostReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
   }
 
   export type RatingUpdateManyWithoutUserNestedInput = {
@@ -32139,6 +46349,62 @@ export namespace Prisma {
     deleteMany?: MangaScalarWhereInput | MangaScalarWhereInput[]
   }
 
+  export type CommentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
+    upsert?: CommentUpsertWithWhereUniqueWithoutUserInput | CommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CommentCreateManyUserInputEnvelope
+    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+    update?: CommentUpdateWithWhereUniqueWithoutUserInput | CommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CommentUpdateManyWithWhereWithoutUserInput | CommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
+  export type MangaCommentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput> | MangaCommentCreateWithoutUserInput[] | MangaCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaCommentCreateOrConnectWithoutUserInput | MangaCommentCreateOrConnectWithoutUserInput[]
+    upsert?: MangaCommentUpsertWithWhereUniqueWithoutUserInput | MangaCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaCommentCreateManyUserInputEnvelope
+    set?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    disconnect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    delete?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    connect?: MangaCommentWhereUniqueInput | MangaCommentWhereUniqueInput[]
+    update?: MangaCommentUpdateWithWhereUniqueWithoutUserInput | MangaCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaCommentUpdateManyWithWhereWithoutUserInput | MangaCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput> | ChapterCommentCreateWithoutUserInput[] | ChapterCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterCommentCreateOrConnectWithoutUserInput | ChapterCommentCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterCommentUpsertWithWhereUniqueWithoutUserInput | ChapterCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterCommentCreateManyUserInputEnvelope
+    set?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    disconnect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    delete?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
+    update?: ChapterCommentUpdateWithWhereUniqueWithoutUserInput | ChapterCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterCommentUpdateManyWithWhereWithoutUserInput | ChapterCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput> | PostCommentCreateWithoutUserInput[] | PostCommentUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostCommentCreateOrConnectWithoutUserInput | PostCommentCreateOrConnectWithoutUserInput[]
+    upsert?: PostCommentUpsertWithWhereUniqueWithoutUserInput | PostCommentUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PostCommentCreateManyUserInputEnvelope
+    set?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    disconnect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    delete?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
+    update?: PostCommentUpdateWithWhereUniqueWithoutUserInput | PostCommentUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PostCommentUpdateManyWithWhereWithoutUserInput | PostCommentUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+  }
+
   export type ReactionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput> | ReactionCreateWithoutUserInput[] | ReactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReactionCreateOrConnectWithoutUserInput | ReactionCreateOrConnectWithoutUserInput[]
@@ -32153,18 +46419,46 @@ export namespace Prisma {
     deleteMany?: ReactionScalarWhereInput | ReactionScalarWhereInput[]
   }
 
-  export type CommentUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<CommentCreateWithoutUserInput, CommentUncheckedCreateWithoutUserInput> | CommentCreateWithoutUserInput[] | CommentUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: CommentCreateOrConnectWithoutUserInput | CommentCreateOrConnectWithoutUserInput[]
-    upsert?: CommentUpsertWithWhereUniqueWithoutUserInput | CommentUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: CommentCreateManyUserInputEnvelope
-    set?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    disconnect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    delete?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
-    update?: CommentUpdateWithWhereUniqueWithoutUserInput | CommentUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: CommentUpdateManyWithWhereWithoutUserInput | CommentUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  export type MangaReactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput> | MangaReactionCreateWithoutUserInput[] | MangaReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaReactionCreateOrConnectWithoutUserInput | MangaReactionCreateOrConnectWithoutUserInput[]
+    upsert?: MangaReactionUpsertWithWhereUniqueWithoutUserInput | MangaReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaReactionCreateManyUserInputEnvelope
+    set?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    disconnect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    delete?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    connect?: MangaReactionWhereUniqueInput | MangaReactionWhereUniqueInput[]
+    update?: MangaReactionUpdateWithWhereUniqueWithoutUserInput | MangaReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaReactionUpdateManyWithWhereWithoutUserInput | MangaReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+  }
+
+  export type ChapterReactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput> | ChapterReactionCreateWithoutUserInput[] | ChapterReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterReactionCreateOrConnectWithoutUserInput | ChapterReactionCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterReactionUpsertWithWhereUniqueWithoutUserInput | ChapterReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterReactionCreateManyUserInputEnvelope
+    set?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    disconnect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    delete?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    connect?: ChapterReactionWhereUniqueInput | ChapterReactionWhereUniqueInput[]
+    update?: ChapterReactionUpdateWithWhereUniqueWithoutUserInput | ChapterReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterReactionUpdateManyWithWhereWithoutUserInput | ChapterReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+  }
+
+  export type PostReactionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput> | PostReactionCreateWithoutUserInput[] | PostReactionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: PostReactionCreateOrConnectWithoutUserInput | PostReactionCreateOrConnectWithoutUserInput[]
+    upsert?: PostReactionUpsertWithWhereUniqueWithoutUserInput | PostReactionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: PostReactionCreateManyUserInputEnvelope
+    set?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    disconnect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    delete?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    connect?: PostReactionWhereUniqueInput | PostReactionWhereUniqueInput[]
+    update?: PostReactionUpdateWithWhereUniqueWithoutUserInput | PostReactionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: PostReactionUpdateManyWithWhereWithoutUserInput | PostReactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
   }
 
   export type RatingUncheckedUpdateManyWithoutUserNestedInput = {
@@ -32366,6 +46660,23 @@ export namespace Prisma {
     _max?: NestedEnumBookmarkStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumCommentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
+  }
+
+  export type NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
+  }
+
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -32393,18 +46704,28 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumReactionTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
+  }
+
+  export type NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
+    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
+  }
+
   export type NestedEnumCommentableTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.CommentableType | EnumCommentableTypeFieldRefInput<$PrismaModel>
     in?: $Enums.CommentableType[] | ListEnumCommentableTypeFieldRefInput<$PrismaModel>
     notIn?: $Enums.CommentableType[] | ListEnumCommentableTypeFieldRefInput<$PrismaModel>
     not?: NestedEnumCommentableTypeFilter<$PrismaModel> | $Enums.CommentableType
-  }
-
-  export type NestedEnumCommentStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
   }
 
   export type NestedEnumCommentableTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -32415,16 +46736,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumCommentableTypeFilter<$PrismaModel>
     _max?: NestedEnumCommentableTypeFilter<$PrismaModel>
-  }
-
-  export type NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
-    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
   }
 
   export type NestedBoolNullableFilter<$PrismaModel = never> = {
@@ -32494,23 +46805,6 @@ export namespace Prisma {
     _sum?: NestedFloatFilter<$PrismaModel>
     _min?: NestedFloatFilter<$PrismaModel>
     _max?: NestedFloatFilter<$PrismaModel>
-  }
-
-  export type NestedEnumReactionTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumReactionTypeFilter<$PrismaModel> | $Enums.ReactionType
-  }
-
-  export type NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.ReactionType | EnumReactionTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.ReactionType[] | ListEnumReactionTypeFieldRefInput<$PrismaModel>
-    not?: NestedEnumReactionTypeWithAggregatesFilter<$PrismaModel> | $Enums.ReactionType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumReactionTypeFilter<$PrismaModel>
-    _max?: NestedEnumReactionTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumOAuthProviderNullableFilter<$PrismaModel = never> = {
@@ -32658,6 +46952,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -32685,6 +46980,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -32747,6 +47043,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -32774,6 +47071,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -32824,8 +47122,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     favorites?: FavoriteCreateNestedManyWithoutUserInput
@@ -32855,8 +47159,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
@@ -32890,6 +47200,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -32917,6 +47228,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -32939,6 +47251,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
     favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateWithoutBookmarksInput = {
@@ -32954,6 +47267,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterCreateOrConnectWithoutBookmarksInput = {
@@ -32994,8 +47308,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUpdateManyWithoutUserNestedInput
@@ -33025,8 +47345,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
@@ -33066,6 +47392,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -33093,6 +47420,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -33121,6 +47449,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutBookmarksInput = {
@@ -33136,6 +47465,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type CategoryMangaCreateWithoutCategoryInput = {
@@ -33204,6 +47534,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -33231,6 +47562,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -33295,6 +47627,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -33322,6 +47655,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -33352,6 +47686,553 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ChapterCommentCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutImagesInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutImagesInput, ChapterCommentUncheckedCreateWithoutImagesInput>
+  }
+
+  export type ChapterCommentUpsertWithoutImagesInput = {
+    update: XOR<ChapterCommentUpdateWithoutImagesInput, ChapterCommentUncheckedUpdateWithoutImagesInput>
+    create: XOR<ChapterCommentCreateWithoutImagesInput, ChapterCommentUncheckedCreateWithoutImagesInput>
+    where?: ChapterCommentWhereInput
+  }
+
+  export type ChapterCommentUpdateToOneWithWhereWithoutImagesInput = {
+    where?: ChapterCommentWhereInput
+    data: XOR<ChapterCommentUpdateWithoutImagesInput, ChapterCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type ChapterCommentUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type UserCreateWithoutChapterCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutChapterCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChapterCommentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChapterCommentsInput, UserUncheckedCreateWithoutChapterCommentsInput>
+  }
+
+  export type ChapterCreateWithoutCommentsInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    manga: MangaCreateNestedOneWithoutChaptersInput
+    user: UserCreateNestedOneWithoutChaptersInput
+    pages?: PageCreateNestedManyWithoutChapterInput
+    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
+    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+  }
+
+  export type ChapterUncheckedCreateWithoutCommentsInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    mangaId: string
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+  }
+
+  export type ChapterCreateOrConnectWithoutCommentsInput = {
+    where: ChapterWhereUniqueInput
+    create: XOR<ChapterCreateWithoutCommentsInput, ChapterUncheckedCreateWithoutCommentsInput>
+  }
+
+  export type ChapterCommentCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutRepliesInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutRepliesInput, ChapterCommentUncheckedCreateWithoutRepliesInput>
+  }
+
+  export type ChapterCommentCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutParentInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type ChapterCommentCreateManyParentInputEnvelope = {
+    data: ChapterCommentCreateManyParentInput | ChapterCommentCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChapterReactionCreateWithoutCommentInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterReactionsInput
+  }
+
+  export type ChapterReactionUncheckedCreateWithoutCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionCreateOrConnectWithoutCommentInput = {
+    where: ChapterReactionWhereUniqueInput
+    create: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type ChapterReactionCreateManyCommentInputEnvelope = {
+    data: ChapterReactionCreateManyCommentInput | ChapterReactionCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChapterCommentImageCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentImageUncheckedCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentImageCreateOrConnectWithoutCommentInput = {
+    where: ChapterCommentImageWhereUniqueInput
+    create: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type ChapterCommentImageCreateManyCommentInputEnvelope = {
+    data: ChapterCommentImageCreateManyCommentInput | ChapterCommentImageCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutChapterCommentsInput = {
+    update: XOR<UserUpdateWithoutChapterCommentsInput, UserUncheckedUpdateWithoutChapterCommentsInput>
+    create: XOR<UserCreateWithoutChapterCommentsInput, UserUncheckedCreateWithoutChapterCommentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChapterCommentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChapterCommentsInput, UserUncheckedUpdateWithoutChapterCommentsInput>
+  }
+
+  export type UserUpdateWithoutChapterCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChapterCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChapterUpsertWithoutCommentsInput = {
+    update: XOR<ChapterUpdateWithoutCommentsInput, ChapterUncheckedUpdateWithoutCommentsInput>
+    create: XOR<ChapterCreateWithoutCommentsInput, ChapterUncheckedCreateWithoutCommentsInput>
+    where?: ChapterWhereInput
+  }
+
+  export type ChapterUpdateToOneWithWhereWithoutCommentsInput = {
+    where?: ChapterWhereInput
+    data: XOR<ChapterUpdateWithoutCommentsInput, ChapterUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type ChapterUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
+    user?: UserUpdateOneRequiredWithoutChaptersNestedInput
+    pages?: PageUpdateManyWithoutChapterNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+  }
+
+  export type ChapterUncheckedUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    mangaId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+  }
+
+  export type ChapterCommentUpsertWithoutRepliesInput = {
+    update: XOR<ChapterCommentUpdateWithoutRepliesInput, ChapterCommentUncheckedUpdateWithoutRepliesInput>
+    create: XOR<ChapterCommentCreateWithoutRepliesInput, ChapterCommentUncheckedCreateWithoutRepliesInput>
+    where?: ChapterCommentWhereInput
+  }
+
+  export type ChapterCommentUpdateToOneWithWhereWithoutRepliesInput = {
+    where?: ChapterCommentWhereInput
+    data: XOR<ChapterCommentUpdateWithoutRepliesInput, ChapterCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type ChapterCommentUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUpsertWithWhereUniqueWithoutParentInput = {
+    where: ChapterCommentWhereUniqueInput
+    update: XOR<ChapterCommentUpdateWithoutParentInput, ChapterCommentUncheckedUpdateWithoutParentInput>
+    create: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type ChapterCommentUpdateWithWhereUniqueWithoutParentInput = {
+    where: ChapterCommentWhereUniqueInput
+    data: XOR<ChapterCommentUpdateWithoutParentInput, ChapterCommentUncheckedUpdateWithoutParentInput>
+  }
+
+  export type ChapterCommentUpdateManyWithWhereWithoutParentInput = {
+    where: ChapterCommentScalarWhereInput
+    data: XOR<ChapterCommentUpdateManyMutationInput, ChapterCommentUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type ChapterCommentScalarWhereInput = {
+    AND?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+    OR?: ChapterCommentScalarWhereInput[]
+    NOT?: ChapterCommentScalarWhereInput | ChapterCommentScalarWhereInput[]
+    id?: StringFilter<"ChapterComment"> | string
+    content?: StringFilter<"ChapterComment"> | string
+    status?: EnumCommentStatusFilter<"ChapterComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"ChapterComment"> | string
+    parentId?: StringNullableFilter<"ChapterComment"> | string | null
+    referenceId?: StringNullableFilter<"ChapterComment"> | string | null
+    createdAt?: DateTimeFilter<"ChapterComment"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterComment"> | Date | string
+  }
+
+  export type ChapterReactionUpsertWithWhereUniqueWithoutCommentInput = {
+    where: ChapterReactionWhereUniqueInput
+    update: XOR<ChapterReactionUpdateWithoutCommentInput, ChapterReactionUncheckedUpdateWithoutCommentInput>
+    create: XOR<ChapterReactionCreateWithoutCommentInput, ChapterReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type ChapterReactionUpdateWithWhereUniqueWithoutCommentInput = {
+    where: ChapterReactionWhereUniqueInput
+    data: XOR<ChapterReactionUpdateWithoutCommentInput, ChapterReactionUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type ChapterReactionUpdateManyWithWhereWithoutCommentInput = {
+    where: ChapterReactionScalarWhereInput
+    data: XOR<ChapterReactionUpdateManyMutationInput, ChapterReactionUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type ChapterReactionScalarWhereInput = {
+    AND?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+    OR?: ChapterReactionScalarWhereInput[]
+    NOT?: ChapterReactionScalarWhereInput | ChapterReactionScalarWhereInput[]
+    id?: StringFilter<"ChapterReaction"> | string
+    userId?: StringFilter<"ChapterReaction"> | string
+    commentId?: StringFilter<"ChapterReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"ChapterReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterReaction"> | Date | string
+  }
+
+  export type ChapterCommentImageUpsertWithWhereUniqueWithoutCommentInput = {
+    where: ChapterCommentImageWhereUniqueInput
+    update: XOR<ChapterCommentImageUpdateWithoutCommentInput, ChapterCommentImageUncheckedUpdateWithoutCommentInput>
+    create: XOR<ChapterCommentImageCreateWithoutCommentInput, ChapterCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type ChapterCommentImageUpdateWithWhereUniqueWithoutCommentInput = {
+    where: ChapterCommentImageWhereUniqueInput
+    data: XOR<ChapterCommentImageUpdateWithoutCommentInput, ChapterCommentImageUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type ChapterCommentImageUpdateManyWithWhereWithoutCommentInput = {
+    where: ChapterCommentImageScalarWhereInput
+    data: XOR<ChapterCommentImageUpdateManyMutationInput, ChapterCommentImageUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type ChapterCommentImageScalarWhereInput = {
+    AND?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
+    OR?: ChapterCommentImageScalarWhereInput[]
+    NOT?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
+    id?: StringFilter<"ChapterCommentImage"> | string
+    commentId?: StringFilter<"ChapterCommentImage"> | string
+    imageUrl?: StringFilter<"ChapterCommentImage"> | string
+    createdAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
+  }
+
   export type MangaCreateWithoutChaptersInput = {
     id?: string
     name: string
@@ -33375,6 +48256,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -33402,6 +48284,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -33432,8 +48315,14 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -33463,8 +48352,14 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -33558,6 +48453,42 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ChapterCommentCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutReferenceInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type ChapterCommentCreateManyReferenceInputEnvelope = {
+    data: ChapterCommentCreateManyReferenceInput | ChapterCommentCreateManyReferenceInput[]
+    skipDuplicates?: boolean
+  }
+
   export type MangaUpsertWithoutChaptersInput = {
     update: XOR<MangaUpdateWithoutChaptersInput, MangaUncheckedUpdateWithoutChaptersInput>
     create: XOR<MangaCreateWithoutChaptersInput, MangaUncheckedCreateWithoutChaptersInput>
@@ -33592,6 +48523,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -33619,6 +48551,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -33655,8 +48588,14 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -33686,8 +48625,14 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -33780,6 +48725,250 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Favorite"> | Date | string
   }
 
+  export type ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput = {
+    where: ChapterCommentWhereUniqueInput
+    update: XOR<ChapterCommentUpdateWithoutReferenceInput, ChapterCommentUncheckedUpdateWithoutReferenceInput>
+    create: XOR<ChapterCommentCreateWithoutReferenceInput, ChapterCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type ChapterCommentUpdateWithWhereUniqueWithoutReferenceInput = {
+    where: ChapterCommentWhereUniqueInput
+    data: XOR<ChapterCommentUpdateWithoutReferenceInput, ChapterCommentUncheckedUpdateWithoutReferenceInput>
+  }
+
+  export type ChapterCommentUpdateManyWithWhereWithoutReferenceInput = {
+    where: ChapterCommentScalarWhereInput
+    data: XOR<ChapterCommentUpdateManyMutationInput, ChapterCommentUncheckedUpdateManyWithoutReferenceInput>
+  }
+
+  export type UserCreateWithoutChapterReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutChapterReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChapterReactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChapterReactionsInput, UserUncheckedCreateWithoutChapterReactionsInput>
+  }
+
+  export type ChapterCommentCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterCommentsInput
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutReactionsInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutReactionsInput, ChapterCommentUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type UserUpsertWithoutChapterReactionsInput = {
+    update: XOR<UserUpdateWithoutChapterReactionsInput, UserUncheckedUpdateWithoutChapterReactionsInput>
+    create: XOR<UserCreateWithoutChapterReactionsInput, UserUncheckedCreateWithoutChapterReactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChapterReactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChapterReactionsInput, UserUncheckedUpdateWithoutChapterReactionsInput>
+  }
+
+  export type UserUpdateWithoutChapterReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChapterReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChapterCommentUpsertWithoutReactionsInput = {
+    update: XOR<ChapterCommentUpdateWithoutReactionsInput, ChapterCommentUncheckedUpdateWithoutReactionsInput>
+    create: XOR<ChapterCommentCreateWithoutReactionsInput, ChapterCommentUncheckedCreateWithoutReactionsInput>
+    where?: ChapterCommentWhereInput
+  }
+
+  export type ChapterCommentUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: ChapterCommentWhereInput
+    data: XOR<ChapterCommentUpdateWithoutReactionsInput, ChapterCommentUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type ChapterCommentUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
   export type MangaCreateWithoutTypeInput = {
     id?: string
     name: string
@@ -33803,6 +48992,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -33830,6 +49020,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -33906,7 +49097,13 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
     reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -33937,7 +49134,13 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
     reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -34032,7 +49235,13 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
     reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -34063,7 +49272,13 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
     reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -34211,8 +49426,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -34242,8 +49463,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -34277,6 +49504,7 @@ export namespace Prisma {
     bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -34304,6 +49532,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -34326,6 +49555,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateWithoutFavoritesInput = {
@@ -34341,6 +49571,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterCreateOrConnectWithoutFavoritesInput = {
@@ -34381,8 +49612,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -34412,8 +49649,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -34453,6 +49696,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -34480,6 +49724,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -34508,6 +49753,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutFavoritesInput = {
@@ -34523,6 +49769,602 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
+  }
+
+  export type MangaCommentCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutImagesInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutImagesInput, MangaCommentUncheckedCreateWithoutImagesInput>
+  }
+
+  export type MangaCommentUpsertWithoutImagesInput = {
+    update: XOR<MangaCommentUpdateWithoutImagesInput, MangaCommentUncheckedUpdateWithoutImagesInput>
+    create: XOR<MangaCommentCreateWithoutImagesInput, MangaCommentUncheckedCreateWithoutImagesInput>
+    where?: MangaCommentWhereInput
+  }
+
+  export type MangaCommentUpdateToOneWithWhereWithoutImagesInput = {
+    where?: MangaCommentWhereInput
+    data: XOR<MangaCommentUpdateWithoutImagesInput, MangaCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type MangaCommentUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type UserCreateWithoutMangaCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutMangaCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutMangaCommentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMangaCommentsInput, UserUncheckedCreateWithoutMangaCommentsInput>
+  }
+
+  export type MangaCreateWithoutCommentsInput = {
+    id?: string
+    name: string
+    slug: string
+    author?: string | null
+    otherNames?: string | null
+    releaseDate?: string | null
+    summary?: string | null
+    cover?: boolean | null
+    hot?: boolean | null
+    caution?: boolean
+    views?: number | null
+    bulkStatus?: string | null
+    artist?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status: StatusCreateNestedOneWithoutMangaInput
+    type?: ComictypeCreateNestedOneWithoutMangaInput
+    user: UserCreateNestedOneWithoutMangaInput
+    chapters?: ChapterCreateNestedManyWithoutMangaInput
+    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
+    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    ratings?: RatingCreateNestedManyWithoutMangaInput
+    posts?: PostCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
+    authors?: AuthorMangaCreateNestedManyWithoutMangaInput
+  }
+
+  export type MangaUncheckedCreateWithoutCommentsInput = {
+    id?: string
+    name: string
+    slug: string
+    statusId: string
+    typeId?: string | null
+    userId: string
+    author?: string | null
+    otherNames?: string | null
+    releaseDate?: string | null
+    summary?: string | null
+    cover?: boolean | null
+    hot?: boolean | null
+    caution?: boolean
+    views?: number | null
+    bulkStatus?: string | null
+    artist?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
+    posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
+  }
+
+  export type MangaCreateOrConnectWithoutCommentsInput = {
+    where: MangaWhereUniqueInput
+    create: XOR<MangaCreateWithoutCommentsInput, MangaUncheckedCreateWithoutCommentsInput>
+  }
+
+  export type MangaCommentCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutRepliesInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutRepliesInput, MangaCommentUncheckedCreateWithoutRepliesInput>
+  }
+
+  export type MangaCommentCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutParentInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type MangaCommentCreateManyParentInputEnvelope = {
+    data: MangaCommentCreateManyParentInput | MangaCommentCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaReactionCreateWithoutCommentInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaReactionsInput
+  }
+
+  export type MangaReactionUncheckedCreateWithoutCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaReactionCreateOrConnectWithoutCommentInput = {
+    where: MangaReactionWhereUniqueInput
+    create: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type MangaReactionCreateManyCommentInputEnvelope = {
+    data: MangaReactionCreateManyCommentInput | MangaReactionCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaCommentImageCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentImageUncheckedCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentImageCreateOrConnectWithoutCommentInput = {
+    where: MangaCommentImageWhereUniqueInput
+    create: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type MangaCommentImageCreateManyCommentInputEnvelope = {
+    data: MangaCommentImageCreateManyCommentInput | MangaCommentImageCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutMangaCommentsInput = {
+    update: XOR<UserUpdateWithoutMangaCommentsInput, UserUncheckedUpdateWithoutMangaCommentsInput>
+    create: XOR<UserCreateWithoutMangaCommentsInput, UserUncheckedCreateWithoutMangaCommentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMangaCommentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMangaCommentsInput, UserUncheckedUpdateWithoutMangaCommentsInput>
+  }
+
+  export type UserUpdateWithoutMangaCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMangaCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type MangaUpsertWithoutCommentsInput = {
+    update: XOR<MangaUpdateWithoutCommentsInput, MangaUncheckedUpdateWithoutCommentsInput>
+    create: XOR<MangaCreateWithoutCommentsInput, MangaUncheckedCreateWithoutCommentsInput>
+    where?: MangaWhereInput
+  }
+
+  export type MangaUpdateToOneWithWhereWithoutCommentsInput = {
+    where?: MangaWhereInput
+    data: XOR<MangaUpdateWithoutCommentsInput, MangaUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type MangaUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    author?: NullableStringFieldUpdateOperationsInput | string | null
+    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
+    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    caution?: BoolFieldUpdateOperationsInput | boolean
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    artist?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StatusUpdateOneRequiredWithoutMangaNestedInput
+    type?: ComictypeUpdateOneWithoutMangaNestedInput
+    user?: UserUpdateOneRequiredWithoutMangaNestedInput
+    chapters?: ChapterUpdateManyWithoutMangaNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    ratings?: RatingUpdateManyWithoutMangaNestedInput
+    posts?: PostUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
+  }
+
+  export type MangaUncheckedUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    statusId?: StringFieldUpdateOperationsInput | string
+    typeId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    author?: NullableStringFieldUpdateOperationsInput | string | null
+    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
+    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    caution?: BoolFieldUpdateOperationsInput | boolean
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    artist?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
+    posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
+  }
+
+  export type MangaCommentUpsertWithoutRepliesInput = {
+    update: XOR<MangaCommentUpdateWithoutRepliesInput, MangaCommentUncheckedUpdateWithoutRepliesInput>
+    create: XOR<MangaCommentCreateWithoutRepliesInput, MangaCommentUncheckedCreateWithoutRepliesInput>
+    where?: MangaCommentWhereInput
+  }
+
+  export type MangaCommentUpdateToOneWithWhereWithoutRepliesInput = {
+    where?: MangaCommentWhereInput
+    data: XOR<MangaCommentUpdateWithoutRepliesInput, MangaCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type MangaCommentUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUpsertWithWhereUniqueWithoutParentInput = {
+    where: MangaCommentWhereUniqueInput
+    update: XOR<MangaCommentUpdateWithoutParentInput, MangaCommentUncheckedUpdateWithoutParentInput>
+    create: XOR<MangaCommentCreateWithoutParentInput, MangaCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type MangaCommentUpdateWithWhereUniqueWithoutParentInput = {
+    where: MangaCommentWhereUniqueInput
+    data: XOR<MangaCommentUpdateWithoutParentInput, MangaCommentUncheckedUpdateWithoutParentInput>
+  }
+
+  export type MangaCommentUpdateManyWithWhereWithoutParentInput = {
+    where: MangaCommentScalarWhereInput
+    data: XOR<MangaCommentUpdateManyMutationInput, MangaCommentUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type MangaCommentScalarWhereInput = {
+    AND?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+    OR?: MangaCommentScalarWhereInput[]
+    NOT?: MangaCommentScalarWhereInput | MangaCommentScalarWhereInput[]
+    id?: StringFilter<"MangaComment"> | string
+    content?: StringFilter<"MangaComment"> | string
+    status?: EnumCommentStatusFilter<"MangaComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"MangaComment"> | string
+    parentId?: StringNullableFilter<"MangaComment"> | string | null
+    referenceId?: StringNullableFilter<"MangaComment"> | string | null
+    createdAt?: DateTimeFilter<"MangaComment"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaComment"> | Date | string
+  }
+
+  export type MangaReactionUpsertWithWhereUniqueWithoutCommentInput = {
+    where: MangaReactionWhereUniqueInput
+    update: XOR<MangaReactionUpdateWithoutCommentInput, MangaReactionUncheckedUpdateWithoutCommentInput>
+    create: XOR<MangaReactionCreateWithoutCommentInput, MangaReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type MangaReactionUpdateWithWhereUniqueWithoutCommentInput = {
+    where: MangaReactionWhereUniqueInput
+    data: XOR<MangaReactionUpdateWithoutCommentInput, MangaReactionUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type MangaReactionUpdateManyWithWhereWithoutCommentInput = {
+    where: MangaReactionScalarWhereInput
+    data: XOR<MangaReactionUpdateManyMutationInput, MangaReactionUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type MangaReactionScalarWhereInput = {
+    AND?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+    OR?: MangaReactionScalarWhereInput[]
+    NOT?: MangaReactionScalarWhereInput | MangaReactionScalarWhereInput[]
+    id?: StringFilter<"MangaReaction"> | string
+    userId?: StringFilter<"MangaReaction"> | string
+    commentId?: StringFilter<"MangaReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"MangaReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"MangaReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaReaction"> | Date | string
+  }
+
+  export type MangaCommentImageUpsertWithWhereUniqueWithoutCommentInput = {
+    where: MangaCommentImageWhereUniqueInput
+    update: XOR<MangaCommentImageUpdateWithoutCommentInput, MangaCommentImageUncheckedUpdateWithoutCommentInput>
+    create: XOR<MangaCommentImageCreateWithoutCommentInput, MangaCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type MangaCommentImageUpdateWithWhereUniqueWithoutCommentInput = {
+    where: MangaCommentImageWhereUniqueInput
+    data: XOR<MangaCommentImageUpdateWithoutCommentInput, MangaCommentImageUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type MangaCommentImageUpdateManyWithWhereWithoutCommentInput = {
+    where: MangaCommentImageScalarWhereInput
+    data: XOR<MangaCommentImageUpdateManyMutationInput, MangaCommentImageUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type MangaCommentImageScalarWhereInput = {
+    AND?: MangaCommentImageScalarWhereInput | MangaCommentImageScalarWhereInput[]
+    OR?: MangaCommentImageScalarWhereInput[]
+    NOT?: MangaCommentImageScalarWhereInput | MangaCommentImageScalarWhereInput[]
+    id?: StringFilter<"MangaCommentImage"> | string
+    commentId?: StringFilter<"MangaCommentImage"> | string
+    imageUrl?: StringFilter<"MangaCommentImage"> | string
+    createdAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
   }
 
   export type StatusCreateWithoutMangaInput = {
@@ -34584,8 +50426,14 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -34615,8 +50463,14 @@ export namespace Prisma {
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -34641,6 +50495,7 @@ export namespace Prisma {
     pages?: PageCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
     favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateWithoutMangaInput = {
@@ -34656,6 +50511,7 @@ export namespace Prisma {
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterCreateOrConnectWithoutMangaInput = {
@@ -34758,6 +50614,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutPostsInput
+    comments?: PostCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type PostUncheckedCreateWithoutMangaInput = {
@@ -34768,6 +50625,7 @@ export namespace Prisma {
     content: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    comments?: PostCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type PostCreateOrConnectWithoutMangaInput = {
@@ -34777,6 +50635,42 @@ export namespace Prisma {
 
   export type PostCreateManyMangaInputEnvelope = {
     data: PostCreateManyMangaInput | PostCreateManyMangaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaCommentCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutReferenceInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type MangaCommentCreateManyReferenceInputEnvelope = {
+    data: MangaCommentCreateManyReferenceInput | MangaCommentCreateManyReferenceInput[]
     skipDuplicates?: boolean
   }
 
@@ -34900,8 +50794,14 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -34931,8 +50831,14 @@ export namespace Prisma {
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -35062,6 +50968,22 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Post"> | Date | string
   }
 
+  export type MangaCommentUpsertWithWhereUniqueWithoutReferenceInput = {
+    where: MangaCommentWhereUniqueInput
+    update: XOR<MangaCommentUpdateWithoutReferenceInput, MangaCommentUncheckedUpdateWithoutReferenceInput>
+    create: XOR<MangaCommentCreateWithoutReferenceInput, MangaCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type MangaCommentUpdateWithWhereUniqueWithoutReferenceInput = {
+    where: MangaCommentWhereUniqueInput
+    data: XOR<MangaCommentUpdateWithoutReferenceInput, MangaCommentUncheckedUpdateWithoutReferenceInput>
+  }
+
+  export type MangaCommentUpdateManyWithWhereWithoutReferenceInput = {
+    where: MangaCommentScalarWhereInput
+    data: XOR<MangaCommentUpdateManyMutationInput, MangaCommentUncheckedUpdateManyWithoutReferenceInput>
+  }
+
   export type CategoryMangaUpsertWithWhereUniqueWithoutMangaInput = {
     where: CategoryMangaWhereUniqueInput
     update: XOR<CategoryMangaUpdateWithoutMangaInput, CategoryMangaUncheckedUpdateWithoutMangaInput>
@@ -35094,6 +51016,234 @@ export namespace Prisma {
     data: XOR<AuthorMangaUpdateManyMutationInput, AuthorMangaUncheckedUpdateManyWithoutMangaInput>
   }
 
+  export type UserCreateWithoutMangaReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutMangaReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutMangaReactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMangaReactionsInput, UserUncheckedCreateWithoutMangaReactionsInput>
+  }
+
+  export type MangaCommentCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaCommentsInput
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutReactionsInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutReactionsInput, MangaCommentUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type UserUpsertWithoutMangaReactionsInput = {
+    update: XOR<UserUpdateWithoutMangaReactionsInput, UserUncheckedUpdateWithoutMangaReactionsInput>
+    create: XOR<UserCreateWithoutMangaReactionsInput, UserUncheckedCreateWithoutMangaReactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMangaReactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMangaReactionsInput, UserUncheckedUpdateWithoutMangaReactionsInput>
+  }
+
+  export type UserUpdateWithoutMangaReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMangaReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type MangaCommentUpsertWithoutReactionsInput = {
+    update: XOR<MangaCommentUpdateWithoutReactionsInput, MangaCommentUncheckedUpdateWithoutReactionsInput>
+    create: XOR<MangaCommentCreateWithoutReactionsInput, MangaCommentUncheckedCreateWithoutReactionsInput>
+    where?: MangaCommentWhereInput
+  }
+
+  export type MangaCommentUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: MangaCommentWhereInput
+    data: XOR<MangaCommentUpdateWithoutReactionsInput, MangaCommentUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type MangaCommentUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
   export type ChapterCreateWithoutPagesInput = {
     id?: string
     slug?: string | null
@@ -35107,6 +51257,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutChaptersInput
     bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
     favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateWithoutPagesInput = {
@@ -35122,6 +51273,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterCreateOrConnectWithoutPagesInput = {
@@ -35153,6 +51305,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutPagesInput = {
@@ -35168,6 +51321,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type PermissionRoleCreateWithoutPermissionInput = {
@@ -35315,6 +51469,533 @@ export namespace Prisma {
     users?: UserUncheckedUpdateManyWithoutRoleNestedInput
   }
 
+  export type PostCommentCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutImagesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutImagesInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutImagesInput, PostCommentUncheckedCreateWithoutImagesInput>
+  }
+
+  export type PostCommentUpsertWithoutImagesInput = {
+    update: XOR<PostCommentUpdateWithoutImagesInput, PostCommentUncheckedUpdateWithoutImagesInput>
+    create: XOR<PostCommentCreateWithoutImagesInput, PostCommentUncheckedCreateWithoutImagesInput>
+    where?: PostCommentWhereInput
+  }
+
+  export type PostCommentUpdateToOneWithWhereWithoutImagesInput = {
+    where?: PostCommentWhereInput
+    data: XOR<PostCommentUpdateWithoutImagesInput, PostCommentUncheckedUpdateWithoutImagesInput>
+  }
+
+  export type PostCommentUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutImagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type UserCreateWithoutPostCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutPostCommentsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPostCommentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPostCommentsInput, UserUncheckedCreateWithoutPostCommentsInput>
+  }
+
+  export type PostCreateWithoutCommentsInput = {
+    id?: string
+    title: string
+    status?: number
+    content: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostsInput
+    manga?: MangaCreateNestedOneWithoutPostsInput
+  }
+
+  export type PostUncheckedCreateWithoutCommentsInput = {
+    id?: string
+    userId: string
+    title: string
+    status?: number
+    content: string
+    mangaId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCreateOrConnectWithoutCommentsInput = {
+    where: PostWhereUniqueInput
+    create: XOR<PostCreateWithoutCommentsInput, PostUncheckedCreateWithoutCommentsInput>
+  }
+
+  export type PostCommentCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutRepliesInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutRepliesInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutRepliesInput, PostCommentUncheckedCreateWithoutRepliesInput>
+  }
+
+  export type PostCommentCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutParentInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type PostCommentCreateManyParentInputEnvelope = {
+    data: PostCommentCreateManyParentInput | PostCommentCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PostReactionCreateWithoutCommentInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostReactionsInput
+  }
+
+  export type PostReactionUncheckedCreateWithoutCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionCreateOrConnectWithoutCommentInput = {
+    where: PostReactionWhereUniqueInput
+    create: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type PostReactionCreateManyCommentInputEnvelope = {
+    data: PostReactionCreateManyCommentInput | PostReactionCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PostCommentImageCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentImageUncheckedCreateWithoutCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentImageCreateOrConnectWithoutCommentInput = {
+    where: PostCommentImageWhereUniqueInput
+    create: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type PostCommentImageCreateManyCommentInputEnvelope = {
+    data: PostCommentImageCreateManyCommentInput | PostCommentImageCreateManyCommentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutPostCommentsInput = {
+    update: XOR<UserUpdateWithoutPostCommentsInput, UserUncheckedUpdateWithoutPostCommentsInput>
+    create: XOR<UserCreateWithoutPostCommentsInput, UserUncheckedCreateWithoutPostCommentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPostCommentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPostCommentsInput, UserUncheckedUpdateWithoutPostCommentsInput>
+  }
+
+  export type UserUpdateWithoutPostCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPostCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type PostUpsertWithoutCommentsInput = {
+    update: XOR<PostUpdateWithoutCommentsInput, PostUncheckedUpdateWithoutCommentsInput>
+    create: XOR<PostCreateWithoutCommentsInput, PostUncheckedCreateWithoutCommentsInput>
+    where?: PostWhereInput
+  }
+
+  export type PostUpdateToOneWithWhereWithoutCommentsInput = {
+    where?: PostWhereInput
+    data: XOR<PostUpdateWithoutCommentsInput, PostUncheckedUpdateWithoutCommentsInput>
+  }
+
+  export type PostUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    status?: IntFieldUpdateOperationsInput | number
+    content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostsNestedInput
+    manga?: MangaUpdateOneWithoutPostsNestedInput
+  }
+
+  export type PostUncheckedUpdateWithoutCommentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    status?: IntFieldUpdateOperationsInput | number
+    content?: StringFieldUpdateOperationsInput | string
+    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentUpsertWithoutRepliesInput = {
+    update: XOR<PostCommentUpdateWithoutRepliesInput, PostCommentUncheckedUpdateWithoutRepliesInput>
+    create: XOR<PostCommentCreateWithoutRepliesInput, PostCommentUncheckedCreateWithoutRepliesInput>
+    where?: PostCommentWhereInput
+  }
+
+  export type PostCommentUpdateToOneWithWhereWithoutRepliesInput = {
+    where?: PostCommentWhereInput
+    data: XOR<PostCommentUpdateWithoutRepliesInput, PostCommentUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type PostCommentUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutRepliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUpsertWithWhereUniqueWithoutParentInput = {
+    where: PostCommentWhereUniqueInput
+    update: XOR<PostCommentUpdateWithoutParentInput, PostCommentUncheckedUpdateWithoutParentInput>
+    create: XOR<PostCommentCreateWithoutParentInput, PostCommentUncheckedCreateWithoutParentInput>
+  }
+
+  export type PostCommentUpdateWithWhereUniqueWithoutParentInput = {
+    where: PostCommentWhereUniqueInput
+    data: XOR<PostCommentUpdateWithoutParentInput, PostCommentUncheckedUpdateWithoutParentInput>
+  }
+
+  export type PostCommentUpdateManyWithWhereWithoutParentInput = {
+    where: PostCommentScalarWhereInput
+    data: XOR<PostCommentUpdateManyMutationInput, PostCommentUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type PostCommentScalarWhereInput = {
+    AND?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+    OR?: PostCommentScalarWhereInput[]
+    NOT?: PostCommentScalarWhereInput | PostCommentScalarWhereInput[]
+    id?: StringFilter<"PostComment"> | string
+    content?: StringFilter<"PostComment"> | string
+    status?: EnumCommentStatusFilter<"PostComment"> | $Enums.CommentStatus
+    userId?: StringFilter<"PostComment"> | string
+    parentId?: StringNullableFilter<"PostComment"> | string | null
+    referenceId?: StringNullableFilter<"PostComment"> | string | null
+    createdAt?: DateTimeFilter<"PostComment"> | Date | string
+    updatedAt?: DateTimeFilter<"PostComment"> | Date | string
+  }
+
+  export type PostReactionUpsertWithWhereUniqueWithoutCommentInput = {
+    where: PostReactionWhereUniqueInput
+    update: XOR<PostReactionUpdateWithoutCommentInput, PostReactionUncheckedUpdateWithoutCommentInput>
+    create: XOR<PostReactionCreateWithoutCommentInput, PostReactionUncheckedCreateWithoutCommentInput>
+  }
+
+  export type PostReactionUpdateWithWhereUniqueWithoutCommentInput = {
+    where: PostReactionWhereUniqueInput
+    data: XOR<PostReactionUpdateWithoutCommentInput, PostReactionUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type PostReactionUpdateManyWithWhereWithoutCommentInput = {
+    where: PostReactionScalarWhereInput
+    data: XOR<PostReactionUpdateManyMutationInput, PostReactionUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type PostReactionScalarWhereInput = {
+    AND?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
+    OR?: PostReactionScalarWhereInput[]
+    NOT?: PostReactionScalarWhereInput | PostReactionScalarWhereInput[]
+    id?: StringFilter<"PostReaction"> | string
+    userId?: StringFilter<"PostReaction"> | string
+    commentId?: StringFilter<"PostReaction"> | string
+    reactionType?: EnumReactionTypeFilter<"PostReaction"> | $Enums.ReactionType
+    createdAt?: DateTimeFilter<"PostReaction"> | Date | string
+    updatedAt?: DateTimeFilter<"PostReaction"> | Date | string
+  }
+
+  export type PostCommentImageUpsertWithWhereUniqueWithoutCommentInput = {
+    where: PostCommentImageWhereUniqueInput
+    update: XOR<PostCommentImageUpdateWithoutCommentInput, PostCommentImageUncheckedUpdateWithoutCommentInput>
+    create: XOR<PostCommentImageCreateWithoutCommentInput, PostCommentImageUncheckedCreateWithoutCommentInput>
+  }
+
+  export type PostCommentImageUpdateWithWhereUniqueWithoutCommentInput = {
+    where: PostCommentImageWhereUniqueInput
+    data: XOR<PostCommentImageUpdateWithoutCommentInput, PostCommentImageUncheckedUpdateWithoutCommentInput>
+  }
+
+  export type PostCommentImageUpdateManyWithWhereWithoutCommentInput = {
+    where: PostCommentImageScalarWhereInput
+    data: XOR<PostCommentImageUpdateManyMutationInput, PostCommentImageUncheckedUpdateManyWithoutCommentInput>
+  }
+
+  export type PostCommentImageScalarWhereInput = {
+    AND?: PostCommentImageScalarWhereInput | PostCommentImageScalarWhereInput[]
+    OR?: PostCommentImageScalarWhereInput[]
+    NOT?: PostCommentImageScalarWhereInput | PostCommentImageScalarWhereInput[]
+    id?: StringFilter<"PostCommentImage"> | string
+    commentId?: StringFilter<"PostCommentImage"> | string
+    imageUrl?: StringFilter<"PostCommentImage"> | string
+    createdAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+    updatedAt?: DateTimeFilter<"PostCommentImage"> | Date | string
+  }
+
   export type UserCreateWithoutPostsInput = {
     id?: string
     providerId?: string | null
@@ -35337,8 +52018,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
     favorites?: FavoriteCreateNestedManyWithoutUserInput
@@ -35368,8 +52055,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
@@ -35403,6 +52096,7 @@ export namespace Prisma {
     bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -35430,6 +52124,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -35437,6 +52132,42 @@ export namespace Prisma {
   export type MangaCreateOrConnectWithoutPostsInput = {
     where: MangaWhereUniqueInput
     create: XOR<MangaCreateWithoutPostsInput, MangaUncheckedCreateWithoutPostsInput>
+  }
+
+  export type PostCommentCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutReferenceInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type PostCommentCreateManyReferenceInputEnvelope = {
+    data: PostCommentCreateManyReferenceInput | PostCommentCreateManyReferenceInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutPostsInput = {
@@ -35472,8 +52203,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUpdateManyWithoutUserNestedInput
@@ -35503,8 +52240,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
@@ -35544,6 +52287,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -35571,8 +52315,253 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
+  }
+
+  export type PostCommentUpsertWithWhereUniqueWithoutReferenceInput = {
+    where: PostCommentWhereUniqueInput
+    update: XOR<PostCommentUpdateWithoutReferenceInput, PostCommentUncheckedUpdateWithoutReferenceInput>
+    create: XOR<PostCommentCreateWithoutReferenceInput, PostCommentUncheckedCreateWithoutReferenceInput>
+  }
+
+  export type PostCommentUpdateWithWhereUniqueWithoutReferenceInput = {
+    where: PostCommentWhereUniqueInput
+    data: XOR<PostCommentUpdateWithoutReferenceInput, PostCommentUncheckedUpdateWithoutReferenceInput>
+  }
+
+  export type PostCommentUpdateManyWithWhereWithoutReferenceInput = {
+    where: PostCommentScalarWhereInput
+    data: XOR<PostCommentUpdateManyMutationInput, PostCommentUncheckedUpdateManyWithoutReferenceInput>
+  }
+
+  export type UserCreateWithoutPostReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutPostReactionsInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutPostReactionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutPostReactionsInput, UserUncheckedCreateWithoutPostReactionsInput>
+  }
+
+  export type PostCommentCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutPostCommentsInput
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutReactionsInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutReactionsInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutReactionsInput, PostCommentUncheckedCreateWithoutReactionsInput>
+  }
+
+  export type UserUpsertWithoutPostReactionsInput = {
+    update: XOR<UserUpdateWithoutPostReactionsInput, UserUncheckedUpdateWithoutPostReactionsInput>
+    create: XOR<UserCreateWithoutPostReactionsInput, UserUncheckedCreateWithoutPostReactionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutPostReactionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutPostReactionsInput, UserUncheckedUpdateWithoutPostReactionsInput>
+  }
+
+  export type UserUpdateWithoutPostReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutPostReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type PostCommentUpsertWithoutReactionsInput = {
+    update: XOR<PostCommentUpdateWithoutReactionsInput, PostCommentUncheckedUpdateWithoutReactionsInput>
+    create: XOR<PostCommentCreateWithoutReactionsInput, PostCommentUncheckedCreateWithoutReactionsInput>
+    where?: PostCommentWhereInput
+  }
+
+  export type PostCommentUpdateToOneWithWhereWithoutReactionsInput = {
+    where?: PostCommentWhereInput
+    data: XOR<PostCommentUpdateWithoutReactionsInput, PostCommentUncheckedUpdateWithoutReactionsInput>
+  }
+
+  export type PostCommentUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutReactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
   }
 
   export type MangaCreateWithoutRatingsInput = {
@@ -35598,6 +52587,7 @@ export namespace Prisma {
     bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -35625,6 +52615,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -35656,8 +52647,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
     favorites?: FavoriteCreateNestedManyWithoutUserInput
@@ -35687,8 +52684,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
@@ -35733,6 +52736,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -35760,6 +52764,7 @@ export namespace Prisma {
     bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -35797,8 +52802,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUpdateManyWithoutUserNestedInput
@@ -35828,8 +52839,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
@@ -35858,6 +52875,12 @@ export namespace Prisma {
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -35889,6 +52912,12 @@ export namespace Prisma {
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -35963,6 +52992,12 @@ export namespace Prisma {
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -35994,6 +53029,12 @@ export namespace Prisma {
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -36077,8 +53118,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterCreateNestedManyWithoutUserInput
     manga?: MangaCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
     comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkCreateNestedManyWithoutUserInput
@@ -36107,8 +53154,14 @@ export namespace Prisma {
     passwordChangedAt?: Date | string | null
     chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
     manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
     comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
@@ -36206,6 +53259,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -36233,6 +53287,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -36276,6 +53331,7 @@ export namespace Prisma {
     pages?: PageCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
     favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterUncheckedCreateWithoutUserInput = {
@@ -36291,6 +53347,7 @@ export namespace Prisma {
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
     bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
     favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type ChapterCreateOrConnectWithoutUserInput = {
@@ -36326,6 +53383,7 @@ export namespace Prisma {
     favorites?: FavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
@@ -36353,6 +53411,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
@@ -36364,32 +53423,6 @@ export namespace Prisma {
 
   export type MangaCreateManyUserInputEnvelope = {
     data: MangaCreateManyUserInput | MangaCreateManyUserInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type ReactionCreateWithoutUserInput = {
-    id?: string
-    reactionType?: $Enums.ReactionType
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    comment: CommentCreateNestedOneWithoutReactionsInput
-  }
-
-  export type ReactionUncheckedCreateWithoutUserInput = {
-    id?: string
-    commentId: string
-    reactionType?: $Enums.ReactionType
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type ReactionCreateOrConnectWithoutUserInput = {
-    where: ReactionWhereUniqueInput
-    create: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput>
-  }
-
-  export type ReactionCreateManyUserInputEnvelope = {
-    data: ReactionCreateManyUserInput | ReactionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -36424,6 +53457,218 @@ export namespace Prisma {
 
   export type CommentCreateManyUserInputEnvelope = {
     data: CommentCreateManyUserInput | CommentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaCommentCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reference?: MangaCreateNestedOneWithoutCommentsInput
+    parent?: MangaCommentCreateNestedOneWithoutRepliesInput
+    replies?: MangaCommentCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentUncheckedCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: MangaCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: MangaReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: MangaCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type MangaCommentCreateOrConnectWithoutUserInput = {
+    where: MangaCommentWhereUniqueInput
+    create: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type MangaCommentCreateManyUserInputEnvelope = {
+    data: MangaCommentCreateManyUserInput | MangaCommentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChapterCommentCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reference?: ChapterCreateNestedOneWithoutCommentsInput
+    parent?: ChapterCommentCreateNestedOneWithoutRepliesInput
+    replies?: ChapterCommentCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentUncheckedCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: ChapterCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: ChapterReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: ChapterCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type ChapterCommentCreateOrConnectWithoutUserInput = {
+    where: ChapterCommentWhereUniqueInput
+    create: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterCommentCreateManyUserInputEnvelope = {
+    data: ChapterCommentCreateManyUserInput | ChapterCommentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PostCommentCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    reference?: PostCreateNestedOneWithoutCommentsInput
+    parent?: PostCommentCreateNestedOneWithoutRepliesInput
+    replies?: PostCommentCreateNestedManyWithoutParentInput
+    reactions?: PostReactionCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentUncheckedCreateWithoutUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    replies?: PostCommentUncheckedCreateNestedManyWithoutParentInput
+    reactions?: PostReactionUncheckedCreateNestedManyWithoutCommentInput
+    images?: PostCommentImageUncheckedCreateNestedManyWithoutCommentInput
+  }
+
+  export type PostCommentCreateOrConnectWithoutUserInput = {
+    where: PostCommentWhereUniqueInput
+    create: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type PostCommentCreateManyUserInputEnvelope = {
+    data: PostCommentCreateManyUserInput | PostCommentCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReactionCreateWithoutUserInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: CommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ReactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReactionCreateOrConnectWithoutUserInput = {
+    where: ReactionWhereUniqueInput
+    create: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReactionCreateManyUserInputEnvelope = {
+    data: ReactionCreateManyUserInput | ReactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaReactionCreateWithoutUserInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: MangaCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type MangaReactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaReactionCreateOrConnectWithoutUserInput = {
+    where: MangaReactionWhereUniqueInput
+    create: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type MangaReactionCreateManyUserInputEnvelope = {
+    data: MangaReactionCreateManyUserInput | MangaReactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChapterReactionCreateWithoutUserInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: ChapterCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type ChapterReactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionCreateOrConnectWithoutUserInput = {
+    where: ChapterReactionWhereUniqueInput
+    create: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterReactionCreateManyUserInputEnvelope = {
+    data: ChapterReactionCreateManyUserInput | ChapterReactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PostReactionCreateWithoutUserInput = {
+    id?: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comment: PostCommentCreateNestedOneWithoutReactionsInput
+  }
+
+  export type PostReactionUncheckedCreateWithoutUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionCreateOrConnectWithoutUserInput = {
+    where: PostReactionWhereUniqueInput
+    create: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type PostReactionCreateManyUserInputEnvelope = {
+    data: PostReactionCreateManyUserInput | PostReactionCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -36463,6 +53708,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     manga?: MangaCreateNestedOneWithoutPostsInput
+    comments?: PostCommentCreateNestedManyWithoutReferenceInput
   }
 
   export type PostUncheckedCreateWithoutUserInput = {
@@ -36473,6 +53719,7 @@ export namespace Prisma {
     mangaId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    comments?: PostCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
   export type PostCreateOrConnectWithoutUserInput = {
@@ -36594,22 +53841,6 @@ export namespace Prisma {
     data: XOR<MangaUpdateManyMutationInput, MangaUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type ReactionUpsertWithWhereUniqueWithoutUserInput = {
-    where: ReactionWhereUniqueInput
-    update: XOR<ReactionUpdateWithoutUserInput, ReactionUncheckedUpdateWithoutUserInput>
-    create: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput>
-  }
-
-  export type ReactionUpdateWithWhereUniqueWithoutUserInput = {
-    where: ReactionWhereUniqueInput
-    data: XOR<ReactionUpdateWithoutUserInput, ReactionUncheckedUpdateWithoutUserInput>
-  }
-
-  export type ReactionUpdateManyWithWhereWithoutUserInput = {
-    where: ReactionScalarWhereInput
-    data: XOR<ReactionUpdateManyMutationInput, ReactionUncheckedUpdateManyWithoutUserInput>
-  }
-
   export type CommentUpsertWithWhereUniqueWithoutUserInput = {
     where: CommentWhereUniqueInput
     update: XOR<CommentUpdateWithoutUserInput, CommentUncheckedUpdateWithoutUserInput>
@@ -36638,6 +53869,118 @@ export namespace Prisma {
     userId?: StringFilter<"Comment"> | string
     createdAt?: DateTimeFilter<"Comment"> | Date | string
     updatedAt?: DateTimeFilter<"Comment"> | Date | string
+  }
+
+  export type MangaCommentUpsertWithWhereUniqueWithoutUserInput = {
+    where: MangaCommentWhereUniqueInput
+    update: XOR<MangaCommentUpdateWithoutUserInput, MangaCommentUncheckedUpdateWithoutUserInput>
+    create: XOR<MangaCommentCreateWithoutUserInput, MangaCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type MangaCommentUpdateWithWhereUniqueWithoutUserInput = {
+    where: MangaCommentWhereUniqueInput
+    data: XOR<MangaCommentUpdateWithoutUserInput, MangaCommentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MangaCommentUpdateManyWithWhereWithoutUserInput = {
+    where: MangaCommentScalarWhereInput
+    data: XOR<MangaCommentUpdateManyMutationInput, MangaCommentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ChapterCommentUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChapterCommentWhereUniqueInput
+    update: XOR<ChapterCommentUpdateWithoutUserInput, ChapterCommentUncheckedUpdateWithoutUserInput>
+    create: XOR<ChapterCommentCreateWithoutUserInput, ChapterCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterCommentUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChapterCommentWhereUniqueInput
+    data: XOR<ChapterCommentUpdateWithoutUserInput, ChapterCommentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ChapterCommentUpdateManyWithWhereWithoutUserInput = {
+    where: ChapterCommentScalarWhereInput
+    data: XOR<ChapterCommentUpdateManyMutationInput, ChapterCommentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PostCommentUpsertWithWhereUniqueWithoutUserInput = {
+    where: PostCommentWhereUniqueInput
+    update: XOR<PostCommentUpdateWithoutUserInput, PostCommentUncheckedUpdateWithoutUserInput>
+    create: XOR<PostCommentCreateWithoutUserInput, PostCommentUncheckedCreateWithoutUserInput>
+  }
+
+  export type PostCommentUpdateWithWhereUniqueWithoutUserInput = {
+    where: PostCommentWhereUniqueInput
+    data: XOR<PostCommentUpdateWithoutUserInput, PostCommentUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PostCommentUpdateManyWithWhereWithoutUserInput = {
+    where: PostCommentScalarWhereInput
+    data: XOR<PostCommentUpdateManyMutationInput, PostCommentUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ReactionWhereUniqueInput
+    update: XOR<ReactionUpdateWithoutUserInput, ReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<ReactionCreateWithoutUserInput, ReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ReactionWhereUniqueInput
+    data: XOR<ReactionUpdateWithoutUserInput, ReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ReactionUpdateManyWithWhereWithoutUserInput = {
+    where: ReactionScalarWhereInput
+    data: XOR<ReactionUpdateManyMutationInput, ReactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type MangaReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: MangaReactionWhereUniqueInput
+    update: XOR<MangaReactionUpdateWithoutUserInput, MangaReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<MangaReactionCreateWithoutUserInput, MangaReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type MangaReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: MangaReactionWhereUniqueInput
+    data: XOR<MangaReactionUpdateWithoutUserInput, MangaReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MangaReactionUpdateManyWithWhereWithoutUserInput = {
+    where: MangaReactionScalarWhereInput
+    data: XOR<MangaReactionUpdateManyMutationInput, MangaReactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ChapterReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChapterReactionWhereUniqueInput
+    update: XOR<ChapterReactionUpdateWithoutUserInput, ChapterReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<ChapterReactionCreateWithoutUserInput, ChapterReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChapterReactionWhereUniqueInput
+    data: XOR<ChapterReactionUpdateWithoutUserInput, ChapterReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ChapterReactionUpdateManyWithWhereWithoutUserInput = {
+    where: ChapterReactionScalarWhereInput
+    data: XOR<ChapterReactionUpdateManyMutationInput, ChapterReactionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type PostReactionUpsertWithWhereUniqueWithoutUserInput = {
+    where: PostReactionWhereUniqueInput
+    update: XOR<PostReactionUpdateWithoutUserInput, PostReactionUncheckedUpdateWithoutUserInput>
+    create: XOR<PostReactionCreateWithoutUserInput, PostReactionUncheckedCreateWithoutUserInput>
+  }
+
+  export type PostReactionUpdateWithWhereUniqueWithoutUserInput = {
+    where: PostReactionWhereUniqueInput
+    data: XOR<PostReactionUpdateWithoutUserInput, PostReactionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type PostReactionUpdateManyWithWhereWithoutUserInput = {
+    where: PostReactionScalarWhereInput
+    data: XOR<PostReactionUpdateManyMutationInput, PostReactionUncheckedUpdateManyWithoutUserInput>
   }
 
   export type RatingUpsertWithWhereUniqueWithoutUserInput = {
@@ -36769,6 +54112,112 @@ export namespace Prisma {
     mangaId?: StringFieldUpdateOperationsInput | string
   }
 
+  export type ChapterCommentCreateManyParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionCreateManyCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentImageCreateManyCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterReactionsNestedInput
+  }
+
+  export type ChapterReactionUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentImageUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentImageUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentImageUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PageCreateManyChapterInput = {
     id?: string
     image?: string | null
@@ -36791,6 +54240,16 @@ export namespace Prisma {
     id?: string
     userId: string
     mangaId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentCreateManyReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -36873,6 +54332,42 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ChapterCommentUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MangaCreateManyTypeInput = {
     id?: string
     name: string
@@ -36916,6 +54411,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -36943,6 +54439,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -37027,6 +54524,112 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MangaCommentCreateManyParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaReactionCreateManyCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentImageCreateManyCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaReactionsNestedInput
+  }
+
+  export type MangaReactionUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentImageUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentImageUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentImageUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ChapterCreateManyMangaInput = {
     id?: string
     slug?: string | null
@@ -37075,6 +54678,16 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type MangaCommentCreateManyReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type CategoryMangaCreateManyMangaInput = {
     categoryId: string
   }
@@ -37097,6 +54710,7 @@ export namespace Prisma {
     pages?: PageUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutMangaInput = {
@@ -37112,6 +54726,7 @@ export namespace Prisma {
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateManyWithoutMangaInput = {
@@ -37212,6 +54827,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutPostsNestedInput
+    comments?: PostCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostUncheckedUpdateWithoutMangaInput = {
@@ -37222,6 +54838,7 @@ export namespace Prisma {
     content?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: PostCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostUncheckedUpdateManyWithoutMangaInput = {
@@ -37230,6 +54847,42 @@ export namespace Prisma {
     title?: StringFieldUpdateOperationsInput | string
     status?: IntFieldUpdateOperationsInput | number
     content?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateManyWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -37279,6 +54932,158 @@ export namespace Prisma {
   export type PermissionRoleUncheckedUpdateManyWithoutPermissionInput = {
     id?: StringFieldUpdateOperationsInput | string
     roleId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PostCommentCreateManyParentInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionCreateManyCommentInput = {
+    id?: string
+    userId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentImageCreateManyCommentInput = {
+    id?: string
+    imageUrl: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostReactionsNestedInput
+  }
+
+  export type PostReactionUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentImageUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentImageUncheckedUpdateWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentImageUncheckedUpdateManyWithoutCommentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    imageUrl?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentCreateManyReferenceInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    userId: string
+    parentId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutPostCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutReferenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    userId?: StringFieldUpdateOperationsInput | string
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PermissionRoleCreateManyRoleInput = {
@@ -37345,8 +55150,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUpdateManyWithoutUserNestedInput
     manga?: MangaUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
     comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
@@ -37375,8 +55186,14 @@ export namespace Prisma {
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
     manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
     comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
@@ -37448,6 +55265,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -37475,6 +55293,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -37531,6 +55350,46 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type CommentCreateManyUserInput = {
+    id?: string
+    content: string
+    commentableType?: $Enums.CommentableType
+    commentableId: string
+    status?: $Enums.CommentStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaCommentCreateManyUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterCommentCreateManyUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostCommentCreateManyUserInput = {
+    id?: string
+    content: string
+    status?: $Enums.CommentStatus
+    parentId?: string | null
+    referenceId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type ReactionCreateManyUserInput = {
     id?: string
     commentId: string
@@ -37539,12 +55398,26 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type CommentCreateManyUserInput = {
+  export type MangaReactionCreateManyUserInput = {
     id?: string
-    content: string
-    commentableType?: $Enums.CommentableType
-    commentableId: string
-    status?: $Enums.CommentStatus
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterReactionCreateManyUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PostReactionCreateManyUserInput = {
+    id?: string
+    commentId: string
+    reactionType?: $Enums.ReactionType
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -37598,6 +55471,7 @@ export namespace Prisma {
     pages?: PageUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutUserInput = {
@@ -37613,6 +55487,7 @@ export namespace Prisma {
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
     bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
     favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterUncheckedUpdateManyWithoutUserInput = {
@@ -37650,6 +55525,7 @@ export namespace Prisma {
     favorites?: FavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
@@ -37677,6 +55553,7 @@ export namespace Prisma {
     favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
@@ -37697,30 +55574,6 @@ export namespace Prisma {
     views?: NullableIntFieldUpdateOperationsInput | number | null
     bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
     artist?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type ReactionUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    comment?: CommentUpdateOneRequiredWithoutReactionsNestedInput
-  }
-
-  export type ReactionUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    commentId?: StringFieldUpdateOperationsInput | string
-    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type ReactionUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    commentId?: StringFieldUpdateOperationsInput | string
-    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -37755,6 +55608,210 @@ export namespace Prisma {
     commentableType?: EnumCommentableTypeFieldUpdateOperationsInput | $Enums.CommentableType
     commentableId?: StringFieldUpdateOperationsInput | string
     status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaCommentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: MangaUpdateOneWithoutCommentsNestedInput
+    parent?: MangaCommentUpdateOneWithoutRepliesNestedInput
+    replies?: MangaCommentUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: MangaCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: MangaReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: MangaCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type MangaCommentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterCommentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: ChapterUpdateOneWithoutCommentsNestedInput
+    parent?: ChapterCommentUpdateOneWithoutRepliesNestedInput
+    replies?: ChapterCommentUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: ChapterCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: ChapterReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: ChapterCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type ChapterCommentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostCommentUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference?: PostUpdateOneWithoutCommentsNestedInput
+    parent?: PostCommentUpdateOneWithoutRepliesNestedInput
+    replies?: PostCommentUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    replies?: PostCommentUncheckedUpdateManyWithoutParentNestedInput
+    reactions?: PostReactionUncheckedUpdateManyWithoutCommentNestedInput
+    images?: PostCommentImageUncheckedUpdateManyWithoutCommentNestedInput
+  }
+
+  export type PostCommentUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    status?: EnumCommentStatusFieldUpdateOperationsInput | $Enums.CommentStatus
+    parentId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: CommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ReactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: MangaCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type MangaReactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: ChapterCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type ChapterReactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comment?: PostCommentUpdateOneRequiredWithoutReactionsNestedInput
+  }
+
+  export type PostReactionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostReactionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    commentId?: StringFieldUpdateOperationsInput | string
+    reactionType?: EnumReactionTypeFieldUpdateOperationsInput | $Enums.ReactionType
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -37794,6 +55851,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manga?: MangaUpdateOneWithoutPostsNestedInput
+    comments?: PostCommentUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostUncheckedUpdateWithoutUserInput = {
@@ -37804,6 +55862,7 @@ export namespace Prisma {
     mangaId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: PostCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type PostUncheckedUpdateManyWithoutUserInput = {
