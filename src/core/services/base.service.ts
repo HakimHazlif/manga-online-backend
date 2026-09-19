@@ -104,6 +104,8 @@ export abstract class BaseService<TEntity extends ObjectLiteral>
     return updatedItem as TEntity
   }
 
+  // Task: for clarity, use one object as an parameter instead of three.
+  // Apply the same idea across all methods
   async findOneAndUpdate(
     where: WhereCondition<TEntity>,
     updateItemDto: Partial<TEntity>,
