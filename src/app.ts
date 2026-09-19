@@ -7,7 +7,6 @@ import authorRouter from './features/author/author.route'
 import userRouter from './features/user/user.route'
 import categoryRouter from './features/category/category.route'
 import permissionRouter from './features/permission/permission.route'
-import commentRouter from './features/comment/comment.route'
 import reactionRouter from './features/reaction/reaction.route'
 import authRouter from './features/user/auth/auth.route'
 import oauthRouter from './features/user/oauth/oauth.route'
@@ -105,19 +104,15 @@ app.use(express.static(publicPath))
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
-  const rooms = Object.values(CommentableTypes)
+  socket.on(`join_comments_room`, (itemId: string) => {
+    socket.join(`comments_${itemId}`)
+    console.log(`User ${socket.id} joined comment ${itemId}`)
+  })
 
-  for (let room of rooms) {
-    socket.on(`join_${room}_room`, (itemId: string) => {
-      socket.join(`${room}_${itemId}`)
-      console.log(`User ${socket.id} joined ${room} ${itemId}`)
-    })
-
-    socket.on(`leave_${room}_room`, (itemId: string) => {
-      socket.leave(`${room}_${itemId}`)
-      console.log(`User ${socket.id} left ${room} ${itemId}`)
-    })
-  }
+  socket.on(`leave_comments_room`, (itemId: string) => {
+    socket.leave(`comments_${itemId}`)
+    console.log(`User ${socket.id} left comment ${itemId}`)
+  })
 
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id)
@@ -139,7 +134,6 @@ app.use('/api/v4/posts', postRouter)
 app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/favorites', favoriteRouter)
 app.use('/api/v4/ratings', ratingRouter)
-app.use('/api/v4/comments', commentRouter)
 app.use('/api/v4/reactions', reactionRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 
