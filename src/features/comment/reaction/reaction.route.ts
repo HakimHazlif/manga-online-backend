@@ -1,36 +1,51 @@
 import express from 'express'
 import { ReactionDto } from './dto/reaction.dto'
-import { commentController } from '../comment.module'
-import { reactionController } from './reaction.module'
 import { validRequiredParams } from '../../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../../user/auth/auth.module'
+import { CommentController } from '../comment.controller'
+import { CommentModelName, CommentService } from '../comment.service'
+import { ReactionController } from './reaction.controller'
+import { ReactionModelName, ReactionService } from './reaction.service'
 
-const router = express.Router()
+export function createReactionRouter(
+  commentController: CommentController<
+    CommentModelName,
+    CommentService<CommentModelName>
+  >,
+  reactionController: ReactionController<
+    ReactionModelName,
+    ReactionService<ReactionModelName>
+  >
+) {
+  const router = express.Router({ mergeParams: true })
 
-const requiredParams = [{ param: 'commentId', isNumric: false }]
+  const requiredParams = [
+    { param: 'id', isNumric: false },
+    { param: 'commentId', isNumric: false }
+  ]
 
-router
-  .route('/:commentId')
-  .post(
-    authController.authProtect,
-    validRequiredParams(requiredParams),
-    validateBodyDto(ReactionDto),
-    commentController.doesTheCommentExist,
-    reactionController.creat
-  )
-  .patch(
-    authController.authProtect,
-    validRequiredParams(requiredParams),
-    validateBodyDto(ReactionDto),
-    commentController.doesTheCommentExist,
-    reactionController.update
-  )
-  .delete(
-    authController.authProtect,
-    validRequiredParams(requiredParams),
-    commentController.doesTheCommentExist,
-    reactionController.delete
-  )
-
-export default router
+  router
+    .route('/')
+    .post(
+      authController.authProtect,
+      validRequiredParams(requiredParams),
+      validateBodyDto(ReactionDto),
+      commentController.doesTheCommentExist,
+      reactionController.create
+    )
+    .patch(
+      authController.authProtect,
+      validRequiredParams(requiredParams),
+      validateBodyDto(ReactionDto),
+      commentController.doesTheCommentExist,
+      reactionController.update
+    )
+    .delete(
+      authController.authProtect,
+      validRequiredParams(requiredParams),
+      commentController.doesTheCommentExist,
+      reactionController.delete
+    )
+  return router
+}
