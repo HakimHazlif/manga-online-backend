@@ -3,18 +3,21 @@ import catchAsync from '../../../utils/catchAsync'
 import AppError from '../../../utils/error/AppError'
 import { CreatedResponse } from '../../../utils/response/CreateResponse'
 import { OkResponse } from '../../../utils/response/OkResponse'
-import { IReaction } from './reaction.interface'
-import { ReactionService } from './reaction.service'
-
-export class ReactionController extends BaseController<
-  IReaction,
+import {
+  ReactionConfig,
+  ReactionModelName,
   ReactionService
-> {
-  constructor(reactionService: ReactionService) {
+} from './reaction.service'
+
+export class ReactionController<
+  TModel extends ReactionModelName,
+  TService extends ReactionService<TModel>
+> extends BaseController<ReactionConfig[TModel], TService> {
+  constructor(reactionService: TService) {
     super(reactionService)
   }
 
-  creat = catchAsync(async (req, res, next) => {
+  create = catchAsync(async (req, res, next) => {
     if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
     const newReact = {
