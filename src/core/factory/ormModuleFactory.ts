@@ -101,7 +101,13 @@ export class OrmModuleFactory {
           'Rating',
           'Reaction',
           'Role',
-          'User'
+          'User',
+          'MangaComment',
+          'ChapterComment',
+          'PostComment',
+          'MangaCommentImage',
+          'ChapterCommentImage',
+          'PostCommentImage'
         ])
 
         return {
