@@ -375,37 +375,22 @@ export class CommentService<
     commentId: string,
     userId: string
   ): Promise<CommentModel<TModelName>> {
-    const updatedComment = await this.repository.findOneAndUpdate({
-      findOptions: { where: { id: commentId, userId } },
-      data: { status: CommentStatus.deleted }
-    })
-
-    if (!updatedComment)
-      throw new AppError('لم يتم العثور على التعليق المتوخى حذفه', 404)
-
-    if (updatedComment.status !== CommentStatus.deleted)
-      throw new AppError('حذف التعليق فشل', 404)
-
-    // The one of the cons of decoupling the business logic from a specific ORM module is that you cannot use transations. Here, at least we gruarantee that if the main comment/reply is deleted, its replies may will be deleted as well. I said 'may' because there is possibility of failure, but from my perspective, that doesn't make a significant difference right now for the following reasons:
-    // 1. The replies are nested across multiple levels (each reply can, in turn, has its own replies) and it would be costly to update the status of each one individually.
-    // 2.  Adding an `if` statement to verify how many rows were affected is not appropriate to complete this logic, because there are cases where a comment/reply has zero replies.
-    // 3. In the frontend UI, if a comment/reply is deleted, it won't be displayed, and consequently, its replies won't be displayed either, even if they are NOT deleted in database.
-    // I realize that ignoring whether replies have been deleted or not is a bad practice. But that is the cost of trade-off. making the application adaptable prevents us from using transactions, at least for now.
-    await this.repository.update({
-      where: {
-        commentableId: commentId,
-        commentableType: CommentableTypes.replies
-      },
-      data: { status: CommentStatus.deleted }
-    })
-
     const comment = await this.repository.findOneBy({ id: commentId })
 
     if (!comment) {
       throw new AppError('لم يتم العثور على التعليق المتوخى حذفه', 404)
     }
 
-    return comment
+    // The database trigger takes the responsibility to cascaded update for parentage status
+    const updatedComment = await this.repository.findOneAndUpdate({
+      findOptions: { where: { id: commentId, userId } },
+      data: { status: CommentStatus.deleted }
+    })
+
+    if (!updatedComment || updatedComment.status !== CommentStatus.deleted)
+      throw new AppError('حذف التعليق فشل', 404)
+
+    return { ...comment, status: CommentStatus.deleted }
   }
 
   async updateCommentStatusByAdmin(
@@ -413,9 +398,7 @@ export class CommentService<
     newStatus: CommentStatus
   ): Promise<CommentModel<TModelName>> {
     const comment = await this.repository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create<CommentModel<TModelName>>()
-        .where({ id: commentId })
-        .build(),
+      findOptions: { where: { id: commentId } },
       data: { status: newStatus }
     })
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
