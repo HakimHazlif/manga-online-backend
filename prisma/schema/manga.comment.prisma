@@ -8,7 +8,7 @@ model MangaComment {
   userId           String          @map("user_id")
 
   parentId         String?         @map("parent_id")
-  referenceId          String?         @map("manga_id")
+  referenceId      String?         @map("manga_id")
 
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
@@ -24,7 +24,7 @@ model MangaComment {
   images           MangaCommentImage[]
 
   @@index([parentId])
-  @@index([mangaId])
+  @@index([referenceId])
   @@map("manga_comment")
 }
 
