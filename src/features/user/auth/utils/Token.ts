@@ -4,22 +4,23 @@ import { UserResponseDto } from '../../dto/user-response.dto'
 import { configController } from '../../../../config/instances'
 
 export class Token {
-  signToken(user: UserResponseDto, isRefresh: boolean) {
-    const secret = isRefresh
-      ? (configController.jwtRefreshSecret as string)
-      : (configController.jwtAccessSecret as string)
-
-    const expiresIn = isRefresh
-      ? configController.jwtRefreshExpiration
-      : configController.jwtAccessExpiration
-
-    const unit = isRefresh ? 'd' : 'm'
-
-    const userJWT = isRefresh
-      ? { id: user.id }
-      : { id: user.id, username: user.username, email: user.email }
+  signToken(user: UserResponseDto) {
+    const secret = configController.jwtAccessSecret
+    const expiresIn = configController.jwtAccessExpiration
+    const unit = 'm'
+    const userJWT = { id: user.id, username: user.username, email: user.email }
 
     return jwt.sign(userJWT, secret, {
+      expiresIn: `${expiresIn}${unit}`
+    })
+  }
+
+  signRefreshToken(user: UserResponseDto) {
+    const secret = configController.jwtRefreshSecret
+    const expiresIn = configController.jwtRefreshExpiration
+    const unit = 'd'
+
+    return jwt.sign({ id: user.id }, secret, {
       expiresIn: `${expiresIn}${unit}`
     })
   }
