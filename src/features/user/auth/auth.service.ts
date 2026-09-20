@@ -53,7 +53,7 @@ export class AuthService {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: { where: { id: user.id } },
+      findOptions: { where: { id: user.id }, relations: { role: true } },
       data: {
         password: hashedPassword,
         passwordResetToken: null,
@@ -110,9 +110,11 @@ export class AuthService {
     updatedAuthDto: UpdateAuthDto
   ): Promise<UserResponseDto> {
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: { where: { id: user.id } },
+      findOptions: { where: { id: user.id }, relations: { role: true } },
       data: updatedAuthDto
     })
+
+    console.log('updateUser:', updatedUser)
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
@@ -123,7 +125,10 @@ export class AuthService {
     userId: number,
     hashedrefreshToken: string
   ): Promise<UserResponseDto> {
-    const user = await this.userRepository.findOneBy({ id: userId })
+    const user = await this.userRepository.findOne({
+      where: { id: userId },
+      relations: { role: true }
+    })
 
     if (!user) throw new AppError('مستخدم غير موجود', 401)
 

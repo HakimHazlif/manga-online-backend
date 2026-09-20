@@ -45,7 +45,6 @@ export class AuthController {
       password: hashedPassword,
       roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
     }
-
     // create new user
     const user = await this.userService.createUser(createUserDto)
 
@@ -92,6 +91,9 @@ export class AuthController {
     // returns user if token is correct
     const user = await this.userService.findUserById(decoded.id)
 
+    if (user.isVerified)
+      return next(new AppError('المستخدم الحالي مفعَّل مسبقا', 400))
+
     // if returns null
     req.user = user
     res.locals.email = decoded.email
@@ -99,7 +101,9 @@ export class AuthController {
   })
 
   confirmSignup = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
+
+    if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {

@@ -165,6 +165,7 @@ export class UserService {
     const updatedUser = await this.userRepository.findOneAndUpdate({
       findOptions: FindOptionsBuilder.create<IUser>()
         .where({ id: user.id })
+        .relations({ role: true })
         .build(),
       data: updateUserDto
     })
