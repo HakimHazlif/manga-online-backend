@@ -17,6 +17,7 @@ import { UserStatus } from './enums/UserStatus.enum'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { FilterParams } from '../../common/filter.params'
+import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
 
 // Task: this class should be refactored to meet the security standards.
 // - Use widely select property.
@@ -133,7 +134,9 @@ export class UserService {
     where: WhereCondition<IUser> | WhereCondition<IUser>[]
   ): Promise<UserResponseDto | null> {
     const user = await this.userRepository.findOne({
-      where
+      where,
+      select: safeUserSelector,
+      relations: { role: true }
     })
 
     if (!user) return null
@@ -193,6 +196,7 @@ export class UserService {
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
       where,
+      select: safeUserSelector,
       relations: { role: true }
     })
 

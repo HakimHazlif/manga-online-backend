@@ -9,3 +9,13 @@ export const userSelector = {
   status: true,
   isVerified: true
 }
+
+export const safeUserSelector = {
+  ...userSelector,
+  providerId: true,
+  authProvider: true,
+  createdAt: true,
+  updatedAt: true,
+  lastLogin: true,
+  passwordChangedAt: true
+}
