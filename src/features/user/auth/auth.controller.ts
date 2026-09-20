@@ -300,20 +300,22 @@ export class AuthController {
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
-      // sameSite: 'strict',
+      sameSite: 'strict',
       maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
     })
 
     res.cookie('refreshToken', refreshToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
-      // sameSite: 'strict',
+      sameSite: 'strict',
       maxAge:
         Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
     })
 
+    const hashedRefreshToken = this.token.tokenHash(refreshToken)
+
     const updatedUser = await this.authService.updateAuth(user, {
-      refreshToken
+      refreshToken: hashedRefreshToken
     })
 
     new ResponseWithToken(
@@ -360,7 +362,7 @@ export class AuthController {
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
       secure: configController.nodeEnv === 'production',
-      // sameSite: 'strict',
+      sameSite: 'strict',
       maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
     })
 
