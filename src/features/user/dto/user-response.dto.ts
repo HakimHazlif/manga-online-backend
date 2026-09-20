@@ -11,9 +11,10 @@ export class UserResponseDto {
   bio: string | null
   avatar: string | null
   theme: Theme
+  isVerified: boolean
   notify: boolean
   roleId: string
-  role: { name: string }
+  role: { name?: string }
   createdAt: Date
   updatedAt: Date
   lastLogin: Date
@@ -29,12 +30,13 @@ export class UserResponseDto {
     this.bio = user.bio
     this.avatar = user.avatar
     this.theme = user.theme
+    this.isVerified = user.isVerified
     this.notify = user.notify
     this.roleId = user.roleId
     this.createdAt = user.createdAt
     this.updatedAt = user.updatedAt
     this.lastLogin = user.lastLogin
-    this.role = { name: user.role.name }
+    this.role = { name: user.role?.name }
     this.passwordChangedAt = user.passwordChangedAt
     this.password = addPassword ? user.password : undefined
   }
