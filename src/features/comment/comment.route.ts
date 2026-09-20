@@ -13,6 +13,7 @@ import { CommentModelName, CommentService } from './comment.service'
 import { CommentController } from './comment.controller'
 import { ReactionController } from './reaction/reaction.controller'
 import { ReactionModelName, ReactionService } from './reaction/reaction.service'
+import { createReactionRouter } from './reaction/reaction.route'
 
 /* 
 chapters/:id/comments (GET - POST)
@@ -191,7 +192,7 @@ export function createCommentRouter(
 
   router.use(
     '/:commentId',
-    createCommentRouter(commentController, reactionController)
+    createReactionRouter(commentController, reactionController)
   )
 
   return router
