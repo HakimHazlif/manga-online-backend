@@ -17,6 +17,14 @@ export class Config {
     process.env.JWT_REFRESH_EXPIRATION || '90',
     10
   )
+
+  public readonly jwtVerificationSecret: string =
+    process.env.JWT_VERIFICATION_SECRET || ''
+  public readonly jwtVerificationExpiration: number = parseInt(
+    process.env.JWT_VERIFICATION_EXPIRATION || '10',
+    10
+  )
+
   public readonly jwtResetPasswordExpiration: number = parseInt(
     process.env.JWT_RESET_PASSWORD_EXPIRATION || '10',
     10
