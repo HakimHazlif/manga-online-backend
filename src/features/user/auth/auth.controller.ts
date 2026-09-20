@@ -35,6 +35,8 @@ export class AuthController {
   singup = catchAsync(async (req, res, next) => {
     let createUserDto: CreateUserDto & { roleId: string } = req.body
 
+    await this.userService.checkTakenAccount(createUserDto)
+
     // hashed password
     const hashedPassword: string = await this.password.hashPassword(
       createUserDto.password
@@ -80,7 +82,7 @@ export class AuthController {
   verifySendedToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
     // verifies token
-    const decoded: JwtPayload | null = await this.token.verifyToken(
+    const decoded: JwtPayload | null = await this.token.verify(
       token,
       String(configController.jwtAccessSecret)
     )
@@ -298,8 +300,8 @@ export class AuthController {
     codeStatus: number,
     res: Response
   ) {
-    const accessToken = this.token.signToken(user)
-    const refreshToken = this.token.signRefreshToken(user)
+    const accessToken = this.token.generateAccessToken(user)
+    const refreshToken = this.token.generateRefreshToken(user)
 
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -337,7 +339,7 @@ export class AuthController {
     process: string,
     currentEmail?: string
   ) => {
-    const token = this.token.signToken(user)
+    const token = this.token.generateVerificationToken(user)
 
     try {
       const mailProcessor = new MailProcessor(user, token)
@@ -361,7 +363,7 @@ export class AuthController {
   }
 
   private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
-    const accessToken = user && this.token.signToken(user)
+    const accessToken = user && this.token.generateAccessToken(user)
 
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -390,7 +392,7 @@ export class AuthController {
         new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
       )
 
-    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
+    const decoded: JwtPayload | undefined = (await this.token.verify(
       token,
       configController.jwtAccessSecret
     )) as JwtPayload | undefined
@@ -429,7 +431,7 @@ export class AuthController {
 
     if (!token) return next()
 
-    const decoded: JwtPayload | undefined = (await this.token.verifyToken(
+    const decoded: JwtPayload | undefined = (await this.token.verify(
       token,
       configController.jwtAccessSecret
     )) as JwtPayload | undefined
