@@ -17,6 +17,10 @@ import { TemplateNames } from '../../../utils/mail/MailTemplate'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { ResponseWithToken } from '../../../utils/response/ResponseWithToken'
 import { MailProcessor } from '../../../utils/mail/MailProcessor'
+import {
+  isPasswordChangedAfterToken,
+  throwIfPasswordChangedAfterToken
+} from './utils/password.helper'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
@@ -29,7 +33,7 @@ export class AuthController {
   ) {}
 
   singup = catchAsync(async (req, res, next) => {
-    let createUserDto: CreateUserDto = req.body
+    let createUserDto: CreateUserDto & { roleId: string } = req.body
 
     // hashed password
     const hashedPassword: string = await this.password.hashPassword(
@@ -38,7 +42,8 @@ export class AuthController {
 
     createUserDto = {
       ...createUserDto,
-      password: hashedPassword
+      password: hashedPassword,
+      roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
     }
 
     // create new user
@@ -192,6 +197,15 @@ export class AuthController {
       { username: email }
     ])
 
+    if (user.authProvider) {
+      return next(
+        new AppError(
+          'هذا الحساب مرتبط بخدمة تسجيل دخول خارجية ولا يمكن إعادة تعيين كلمة المرور له',
+          400
+        )
+      )
+    }
+
     const newToken = await this.token.generatePasswordResetToken()
 
     await this.authService.updateAuth(user, {
@@ -199,9 +213,13 @@ export class AuthController {
       passwordResetExpires: newToken.passwordResetExpires
     })
 
-    await new MailProcessor(user, newToken.resetToken).sendMail(
-      TemplateNames.passwordReset
-    )
+    try {
+      await new MailProcessor(user, newToken.resetToken).sendMail(
+        TemplateNames.passwordReset
+      )
+    } catch (e) {
+      console.error('Mail processor error:', e)
+    }
 
     new AcceptedResponse(
       res,
@@ -269,8 +287,8 @@ export class AuthController {
     codeStatus: number,
     res: Response
   ) {
-    const accessToken = this.token.signToken(user, false)
-    const refreshToken = this.token.signToken(user, true)
+    const accessToken = this.token.signToken(user)
+    const refreshToken = this.token.signRefreshToken(user)
 
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -306,17 +324,21 @@ export class AuthController {
     process: string,
     currentEmail?: string
   ) => {
-    const token = this.token.signToken(user, false)
+    const token = this.token.signToken(user)
 
-    const mailProcessor = new MailProcessor(user, token)
+    try {
+      const mailProcessor = new MailProcessor(user, token)
 
-    if (process === 'confirm-signup')
-      await mailProcessor.sendMail(TemplateNames.confirmSignup)
-    else if (process === 'confirm-update-email')
-      await mailProcessor.sendMail(
-        TemplateNames.confirmUpdateEmail,
-        currentEmail
-      )
+      if (process === 'confirm-signup')
+        await mailProcessor.sendMail(TemplateNames.confirmSignup)
+      else if (process === 'confirm-update-email')
+        await mailProcessor.sendMail(
+          TemplateNames.confirmUpdateEmail,
+          currentEmail
+        )
+    } catch (e) {
+      console.error('Mail processor error:', e)
+    }
 
     new AcceptedResponse(
       res,
@@ -326,7 +348,7 @@ export class AuthController {
   }
 
   private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
-    const accessToken = user && this.token.signToken(user, false)
+    const accessToken = user && this.token.signToken(user)
 
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -347,7 +369,7 @@ export class AuthController {
     ) {
       token = req.headers.authorization.split(' ')[1]
     } else if (req.cookies?.refreshToken) {
-      token = req.cookies.refreshToken
+      token = req.cookies.accessToken
     }
 
     if (!token)
@@ -356,7 +378,8 @@ export class AuthController {
       )
 
     const decoded: JwtPayload | undefined = (await this.token.verifyToken(
-      token
+      token,
+      configController.jwtAccessSecret
     )) as JwtPayload | undefined
 
     if (!decoded) return next(new AppError('Token غير صالح', 401))
@@ -373,6 +396,8 @@ export class AuthController {
         )
       )
 
+    throwIfPasswordChangedAfterToken(user, decoded.iat)
+
     req.user = user
     next()
   })
@@ -386,13 +411,14 @@ export class AuthController {
     ) {
       token = req.headers.authorization.split(' ')[1]
     } else if (req.cookies?.refreshToken) {
-      token = req.cookies.refreshToken
+      token = req.cookies.accessToken
     }
 
     if (!token) return next()
 
     const decoded: JwtPayload | undefined = (await this.token.verifyToken(
-      token
+      token,
+      configController.jwtAccessSecret
     )) as JwtPayload | undefined
 
     if (!decoded) return next()
@@ -402,6 +428,8 @@ export class AuthController {
     })
 
     if (!user) return next()
+
+    if (isPasswordChangedAfterToken(user, decoded.iat)) return next()
 
     req.user = user
     next()
