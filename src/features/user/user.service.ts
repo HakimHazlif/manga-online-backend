@@ -25,9 +25,7 @@ import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
 export class UserService {
   constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
 
-  async createUser(
-    createUserDto: CreateUserDto & { roleId: string }
-  ): Promise<UserResponseDto> {
+  async checkTakenAccount(createUserDto: CreateUserDto): Promise<void> {
     const existingUser = await this.userRepository.findOne({
       where: [
         { email: createUserDto.email },
@@ -35,7 +33,6 @@ export class UserService {
       ]
     })
 
-    // I was using MySql unique index for this handling, but now the TypeORM only returns table.IDX_444..., even when I tried to use custom index by decoration, so I had to create this check here
     if (existingUser) {
       if (createUserDto.username === existingUser.username) {
         throw new AppError(
@@ -48,7 +45,11 @@ export class UserService {
           400
         )
     }
+  }
 
+  async createUser(
+    createUserDto: CreateUserDto & { roleId: string }
+  ): Promise<UserResponseDto> {
     const created = await this.userRepository.createOne({ data: createUserDto })
     const user = await this.userRepository.findOne({
       where: { id: created.id },
