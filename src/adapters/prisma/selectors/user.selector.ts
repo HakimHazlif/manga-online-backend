@@ -12,6 +12,7 @@ export const userSelector = {
 
 export const safeUserSelector = {
   ...userSelector,
+  id: true,
   providerId: true,
   authProvider: true,
   createdAt: true,
