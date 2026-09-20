@@ -38,6 +38,13 @@ export class AuthService {
     user: UserResponseDto,
     newPassword: string
   ): Promise<UserResponseDto> {
+    if (user.authProvider) {
+      throw new AppError(
+        'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
+        400
+      )
+    }
+
     const hashedPassword = await this.password.hashPassword(newPassword)
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
