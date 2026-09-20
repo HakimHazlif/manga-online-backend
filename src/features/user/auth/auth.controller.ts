@@ -192,18 +192,29 @@ export class AuthController {
     // don't forget to not allow a user has OAuth provider to update password
     const { email } = req.body
 
-    const user = await this.userService.findActiveVerifiedUser([
-      { email },
-      { username: email }
-    ])
+    const sendGenericResponse = () =>
+      new AcceptedResponse(
+        res,
+        { email },
+        'إذا كان هذا البريد الالكتروني مسجلاً لدينا، فسيتم إرسال رابط إعادة تعيين كلمة المرور إليه'
+      ).send()
 
-    if (user.authProvider) {
-      return next(
-        new AppError(
-          'هذا الحساب مرتبط بخدمة تسجيل دخول خارجية ولا يمكن إعادة تعيين كلمة المرور له',
-          400
-        )
-      )
+    let user: UserResponseDto | null = null
+
+    try {
+      // findActiveVerifiedUser throws distinctly for not-found /
+      // inactive / unverified — all of that is caught and treated
+      // identically below, on purpose.
+      user = await this.userService.findActiveVerifiedUser([
+        { email },
+        { username: email }
+      ])
+    } catch {
+      // fall through to the generic response
+    }
+
+    if (!user || user.authProvider) {
+      return sendGenericResponse()
     }
 
     const newToken = await this.token.generatePasswordResetToken()
@@ -221,11 +232,7 @@ export class AuthController {
       console.error('Mail processor error:', e)
     }
 
-    new AcceptedResponse(
-      res,
-      { email: user.email },
-      'تم إرسال token مجددا. رجاء تحقق من بريدك الالكتروني'
-    ).send()
+    return sendGenericResponse()
   })
 
   resetPassword = catchAsync(async (req, res, next) => {
