@@ -8,14 +8,22 @@ import { UpdateEmailDto } from '../dto/update-email.dto'
 import { validateBodyDto } from '../../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from './auth.module'
 import { roleController } from '../../permission/role/role.module'
+import { RateLimiter } from '../../../utils/rateLimiter'
+import { invokeRateLimiter } from '../../../middlewares/protect/invokeRateLimiter.middleware'
 
 const router = express.Router()
 
-router.post('/login', authController.login)
+// Task: apply the rate limit for vital APIs, not only with auth
+const rateLimiter = new RateLimiter()
+const signupLimiter = rateLimiter.rateLimit({ window: 60 * 60, max: 5 })
+const loginLimiter = rateLimiter.rateLimit({ window: 15 * 60, max: 10 })
+
+router.post('/login', invokeRateLimiter(loginLimiter), authController.login)
 router.get('/logout', authController.logout)
 
 router.post(
   '/signup',
+  invokeRateLimiter(signupLimiter),
   validateBodyDto(CreateUserDto),
   roleController.getRoleIdOf('User'),
   authController.singup
