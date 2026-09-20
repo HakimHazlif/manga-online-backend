@@ -11,6 +11,7 @@ import { IBaseRepository } from '../../../core/ports/BaseRepository'
 import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
 import { WhereCondition } from '../../../core/ports/RepositoryOptions'
+import { safeUserSelector } from '../../../adapters/prisma/selectors/user.selector'
 
 export class AuthService {
   constructor(
@@ -24,7 +25,11 @@ export class AuthService {
       passwordResetExpires: Op.greatThan(new Date(Date.now() - 1000))
     }
 
-    const user = await this.userRepository.findOne({ where })
+    const user = await this.userRepository.findOne({
+      where,
+      select: safeUserSelector,
+      relations: { role: true }
+    })
 
     if (!user) return null
 
@@ -73,7 +78,11 @@ export class AuthService {
       // user can input their email or username only in one field input called email by defaul
     ]
 
-    const user = await this.userRepository.findOne({ where })
+    const user = await this.userRepository.findOne({
+      where,
+      select: { ...safeUserSelector, password: true },
+      relations: { role: true }
+    })
 
     if (!user || !user.password) return null
 
@@ -112,13 +121,13 @@ export class AuthService {
 
   async verifyRefreshToken(
     userId: number,
-    refreshToken: string
+    hashedrefreshToken: string
   ): Promise<UserResponseDto> {
     const user = await this.userRepository.findOneBy({ id: userId })
 
     if (!user) throw new AppError('مستخدم غير موجود', 401)
 
-    if (!user.refreshToken || user.refreshToken !== refreshToken)
+    if (!user.refreshToken || user.refreshToken !== hashedrefreshToken)
       throw new AppError('يرجى إعادة تسجيل الدخول مجددا', 403)
 
     return new UserResponseDto(user)
