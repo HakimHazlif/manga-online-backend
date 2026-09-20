@@ -24,7 +24,9 @@ import { FilterParams } from '../../common/filter.params'
 export class UserService {
   constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
 
-  async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
+  async createUser(
+    createUserDto: CreateUserDto & { roleId: string }
+  ): Promise<UserResponseDto> {
     const existingUser = await this.userRepository.findOne({
       where: [
         { email: createUserDto.email },
@@ -46,7 +48,13 @@ export class UserService {
         )
     }
 
-    const user = await this.userRepository.createOne({ data: createUserDto })
+    const created = await this.userRepository.createOne({ data: createUserDto })
+    const user = await this.userRepository.findOne({
+      where: { id: created.id },
+      relations: { role: true }
+    })
+
+    if (!user) throw new AppError('تسجيل حسابك فشل. يرجى المحاولة لاحقا', 400)
 
     return new UserResponseDto(user)
   }
