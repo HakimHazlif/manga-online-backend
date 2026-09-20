@@ -7,13 +7,19 @@ import { UpdateUsernameDto } from '../dto/update-username.dto'
 import { UpdateEmailDto } from '../dto/update-email.dto'
 import { validateBodyDto } from '../../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from './auth.module'
+import { roleController } from '../../permission/role/role.module'
 
 const router = express.Router()
 
 router.post('/login', authController.login)
 router.get('/logout', authController.logout)
 
-router.post('/signup', validateBodyDto(CreateUserDto), authController.singup)
+router.post(
+  '/signup',
+  validateBodyDto(CreateUserDto),
+  roleController.getRoleIdOf('User'),
+  authController.singup
+)
 router.patch(
   '/confirm-signup/:token',
   authController.verifySendedToken,

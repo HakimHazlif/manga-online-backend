@@ -28,4 +28,12 @@ export class RolesController extends BaseController<IRole, RolesService> {
     res.locals.roleId = roleId
     next()
   })
+
+  getRoleIdOf = (roleName: 'Admin' | 'User' | 'Guest') =>
+    catchAsync(async (req, res, next) => {
+      const role: IRole = await this.service.findOneBy({ name: roleName })
+
+      res.locals.roleId = role.id
+      next()
+    })
 }
