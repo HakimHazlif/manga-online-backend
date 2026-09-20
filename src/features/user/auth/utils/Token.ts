@@ -1,33 +1,45 @@
-import jwt, { JwtPayload } from 'jsonwebtoken'
+import jwt, { JwtPayload, SignOptions } from 'jsonwebtoken'
 import crypto from 'crypto'
 import { UserResponseDto } from '../../dto/user-response.dto'
 import { configController } from '../../../../config/instances'
+import type { StringValue } from 'ms'
 
 export class Token {
-  signToken(user: UserResponseDto) {
-    const secret = configController.jwtAccessSecret
-    const expiresIn = configController.jwtAccessExpiration
-    const unit = 'm'
-    const userJWT = { id: user.id, username: user.username, email: user.email }
+  sign(
+    payload: { id: string } | { id: string; username: string; email: string },
+    secretKey: string,
+    options: SignOptions
+  ) {
+    return jwt.sign(payload, secretKey, options)
+  }
 
-    return jwt.sign(userJWT, secret, {
-      expiresIn: `${expiresIn}${unit}`
+  generateAccessToken(user: UserResponseDto) {
+    return this.sign(
+      { id: user.id, username: user.username, email: user.email },
+      configController.jwtAccessSecret,
+      {
+        expiresIn: configController.jwtAccessExpiration * 60
+      }
+    )
+  }
+
+  generateRefreshToken(user: UserResponseDto) {
+    return this.sign({ id: user.id }, configController.jwtRefreshSecret, {
+      expiresIn: configController.jwtRefreshExpiration * 60 * 60 * 24
     })
   }
 
-  signRefreshToken(user: UserResponseDto) {
-    const secret = configController.jwtRefreshSecret
-    const expiresIn = configController.jwtRefreshExpiration
-    const unit = 'd'
-
-    return jwt.sign({ id: user.id }, secret, {
-      expiresIn: `${expiresIn}${unit}`
-    })
+  generateVerificationToken(user: UserResponseDto) {
+    return this.sign(
+      { id: user.id, username: user.username, email: user.email },
+      configController.jwtVerificationSecret,
+      { expiresIn: configController.jwtVerificationExpiration * 60 }
+    )
   }
 
-  verifyToken = async (
+  verify = async (
     token: string,
-    jwtSecret: string = configController.jwtRefreshSecret
+    jwtSecret: string = configController.jwtAccessSecret
   ): Promise<JwtPayload | null> => {
     try {
       return await new Promise((resolve, reject) => {
