@@ -29,6 +29,10 @@ export interface IUser {
 
   refreshToken: string | null
 
+  refreshTokenFamily: string | null
+
+  refreshTokenIssuedAt: Date | null
+
   isVerified: boolean
 
   createdAt: Date
