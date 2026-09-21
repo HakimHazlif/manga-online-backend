@@ -15,6 +15,12 @@ export class UpdateAuthDto {
   refreshToken?: string | null
 
   @IsString()
+  refreshTokenFamily?: string | null
+
+  @IsDateString()
+  refreshTokenIssuedAt?: Date | null
+
+  @IsString()
   verificationToken?: string | null
 
   @Expose()
