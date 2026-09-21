@@ -28,6 +28,7 @@ import {
   throwInactiveUserError,
   throwUnverifiedUserError
 } from '../../../utils/error/errors.helper'
+import { UpdateUserDto } from '../dto/update-user.dto'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
@@ -286,21 +287,26 @@ export class AuthController {
 
   sendUpdateEmailToken = catchAsync(async (req, res, next) => {
     const user = req.user
-    const { email } = req.body
+    const { email: newEmail } = req.body
 
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
-    const existingUser = await this.userService.findPotentialUser({ email })
+    const existingUser = await this.userService.findPotentialUser({
+      email: newEmail
+    })
 
     if (existingUser)
       return next(new AppError('هذا البريد الالكتروني موجود بالفعل', 400))
 
     const userClone = {
       ...user,
-      email
+      pendingEmail: newEmail
     }
 
-    this.sendTokenViaEmail(res, userClone, 'confirm-update-email', user.email)
+    // Rate limit
+    RateLimiter.limitDependOnLastUpdate(user.updatedAt)
+
+    this.sendTokenViaEmail(res, userClone, 'confirm-update-email')
   })
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
@@ -399,7 +405,7 @@ export class AuthController {
     new OkResponse(
       res,
       { email: updatedUser.email },
-      'تم تغيير كلمة المرور بنجاح'
+      'تم تغيير كلمة المرور بنجاح. يرجى تسجيل الدخول مجددا'
     ).send()
   })
 
@@ -411,7 +417,12 @@ export class AuthController {
 
     const updatedUser = await this.authService.updatePassword(user, newPassword)
 
-    await this.startSession(updatedUser, 200, res)
+    // All session are no longer valid. Allow user to login again
+    new OkResponse(
+      res,
+      { email: updatedUser.email },
+      'تم تغيير كلمة المرور بنجاح. يرجى تسجيل الدخول مجددا'
+    ).send()
   })
 
   verifyPassword = catchAsync(async (req, res, next) => {
@@ -420,17 +431,12 @@ export class AuthController {
 
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
-    if (user.authProvider) {
+    if (user.authProvider || !user.password) {
       throw new AppError(
         'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
         400
       )
     }
-
-    if (!user.password)
-      return next(
-        new AppError('جلستك منتهية الصلاحية. رجاء سجل الدخول مرة أخرى', 404)
-      )
 
     const isPasswordCorrect = await this.password.correctPassword(
       currentPassword,
@@ -501,27 +507,38 @@ export class AuthController {
   private sendTokenViaEmail = async (
     res: Response,
     user: IUser,
-    process: 'confirm-signup' | 'confirm-update-email',
-    currentEmail?: string
+    process: 'confirm-signup' | 'confirm-update-email'
   ) => {
     const token = this.token.generateVerificationToken(user)
 
+    const expectedEmail =
+      process === 'confirm-signup' ? user.email : (user?.pendingEmail ?? '')
+
+    const updateUserDto: { update: UpdateUserDto; reset: UpdateUserDto } =
+      process === 'confirm-signup'
+        ? {
+            update: { verificationToken: this.token.tokenHash(token) },
+            reset: { verificationToken: null }
+          }
+        : {
+            update: {
+              pendingEmail: user.pendingEmail,
+              emailChangeToken: this.token.tokenHash(token)
+            },
+            reset: { pendingEmail: null, emailChangeToken: null }
+          }
+
     try {
-      await this.userService.updateUser(user, {
-        verificationToken: this.token.tokenHash(token)
-      })
+      await this.userService.updateUser(user, updateUserDto.reset)
 
       const mailProcessor = new MailProcessor(new UserResponseDto(user), token)
 
       if (process === 'confirm-signup')
         await mailProcessor.sendMail(TemplateNames.confirmSignup)
       else if (process === 'confirm-update-email')
-        await mailProcessor.sendMail(
-          TemplateNames.confirmUpdateEmail,
-          currentEmail
-        )
+        await mailProcessor.sendMail(TemplateNames.confirmUpdateEmail)
     } catch (e) {
-      await this.userService.updateUser(user, { verificationToken: null })
+      await this.userService.updateUser(user, updateUserDto.reset)
 
       throw new AppError(
         'تعذر إرسال البريد الإلكتروني. يرجى المحاولة مرة أخرى لاحقاً.',
@@ -531,7 +548,7 @@ export class AuthController {
 
     new AcceptedResponse(
       res,
-      'إذا كان هذا الحساب موجودًا، فقد تم إرسال بريد إلكتروني للتحقق.'
+      `إذا كان هذا الحساب موجودًا، فقد تم إرسال بريد إلكتروني إلى ${expectedEmail} للتحقق.`
     ).send()
   }
 
