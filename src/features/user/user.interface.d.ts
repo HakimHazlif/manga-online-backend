@@ -37,6 +37,8 @@ export interface IUser {
 
   lastLogin: Date
 
+  verificationToken: string | null
+
   passwordResetToken: string | null
 
   passwordResetExpires: Date | null

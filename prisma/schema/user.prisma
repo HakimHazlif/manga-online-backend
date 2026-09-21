@@ -33,6 +33,8 @@ model User {
 
   lastLogin             DateTime     @default(now()) @map("last_login") @db.Timestamp(0)
 
+  verificationToken    String?       @map("email_verification_token") @db.VarChar(255)
+  
   passwordResetToken    String?      @map("password_reset_token") @db.VarChar(255)
 
   passwordResetExpires  DateTime?    @map("password_reset_expires") @db.Timestamp(0)

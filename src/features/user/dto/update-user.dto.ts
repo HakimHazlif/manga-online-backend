@@ -8,4 +8,5 @@ export class UpdateUserDto implements Partial<IUser> {
   avatar?: string
   theme?: Theme
   notify?: boolean
+  verificationToken?: string | null
 }

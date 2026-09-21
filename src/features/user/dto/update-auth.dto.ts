@@ -14,6 +14,9 @@ export class UpdateAuthDto {
   @IsString()
   refreshToken?: string | null
 
+  @IsString()
+  verificationToken?: string | null
+
   @Expose()
   @IsString()
   passwordResetToken?: string | null
