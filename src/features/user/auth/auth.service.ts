@@ -12,6 +12,11 @@ import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
 import { WhereCondition } from '../../../core/ports/RepositoryOptions'
 import { safeUserSelector } from '../../../adapters/prisma/selectors/user.selector'
+import {
+  buildFailedAttemptUpdate,
+  isLockedOut,
+  lockoutMinutesRemaining
+} from '../../../utils/lockout'
 
 export class AuthService {
   constructor(
@@ -84,11 +89,18 @@ export class AuthService {
       relations: { role: true }
     })
 
-    if (!user || !user.password) return null
+    if (!user || !user.password)
+      throw new AppError('لم يتم العثور على هذا الحساب', 404)
 
-    const prevUpdatedAt = user.updatedAt
+    if (isLockedOut(user)) {
+      const minutes = lockoutMinutesRemaining(user)
 
-    if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
+      throw new AppError(
+        `تم حظر الحساب مؤقتًا. يرجى المحاولة مرة أخرى بعد ${minutes} ${minutes > 10 ? 'دقيقة' : 'دقائق'}.`,
+        429
+      )
+    }
+
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
@@ -97,11 +109,26 @@ export class AuthService {
       user.password
     )
 
-    if (!isPasswordCorrect) return null
+    if (!isPasswordCorrect) {
+      const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
 
+      await this.updateAuth(new UserResponseDto(user), failedAttempt)
+
+      if (failedAttempt.lockedUntil)
+        throw new AppError(
+          'عدد المحاولات الخاطئة كبير جدًا. تم حظر الحساب لمدة 15 دقيقة.',
+          429
+        )
+
+      return null
+    }
+
+    const prevUpdatedAt = user.updatedAt
     return await this.updateAuth(new UserResponseDto(user), {
       updatedAt: prevUpdatedAt, // pervious date
-      lastLogin: new Date(Date.now())
+      lastLogin: new Date(Date.now()),
+      loginAttempts: 0,
+      lockedUntil: null
     })
   }
 

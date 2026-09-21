@@ -189,7 +189,7 @@ export class AuthController {
         )
       )
 
-    await this.createSendToken(user, 200, res)
+    await this.startSession(user, 200, res)
   })
 
   logout = (req: HttpRequest, res: Response) => {
@@ -211,7 +211,7 @@ export class AuthController {
 
     const updatedUser = await this.userService.updateUser(user, { username })
 
-    await this.createSendToken(updatedUser, 200, res)
+    await this.startSession(updatedUser, 200, res)
   })
 
   sendUpdateEmailToken = catchAsync(async (req, res, next) => {
@@ -241,7 +241,7 @@ export class AuthController {
     })
 
     // send cookies and response
-    await this.createSendToken(verifiedUser, 201, res)
+    await this.startSession(verifiedUser, 201, res)
   })
 
   passwordForget = catchAsync(async (req, res, next) => {
@@ -317,7 +317,7 @@ export class AuthController {
 
     const updatedUser = await this.authService.updatePassword(user, newPassword)
 
-    await this.createSendToken(updatedUser, 200, res)
+    await this.startSession(updatedUser, 200, res)
   })
 
   verifyPassword = catchAsync(async (req, res, next) => {
@@ -345,7 +345,7 @@ export class AuthController {
     next()
   })
 
-  protected async createSendToken(
+  protected async startSession(
     user: UserResponseDto,
     codeStatus: number,
     res: Response
@@ -374,6 +374,7 @@ export class AuthController {
       refreshToken: hashedRefreshToken
     })
 
+    // Task: eliminate using this class. That was only for Postman
     new ResponseWithToken(
       res,
       codeStatus,
