@@ -31,7 +31,7 @@ import {
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
-const buildFindOptions = (user: IUser) => ({
+export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
   relations: { role: true }
 })
@@ -140,7 +140,7 @@ export class AuthController {
 
     // update user's acount that email verifaction has succeeded
     await this.authService.updateAuth({
-      ...buildFindOptions(user),
+      ...buildFindUserById(user),
       update: {
         isVerified: true,
         verificationToken: null
@@ -184,24 +184,13 @@ export class AuthController {
     if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
 
     try {
-      await this.authService.updateAuth({
-        ...buildFindOptions(user),
-        update: {
-          refreshToken: null,
-          refreshTokenFamily: null,
-          refreshTokenIssuedAt: null
-        }
-      })
+      await this.authService.clearRefreshTokensFromDB(user.id)
     } catch (error) {
       console.error(error)
       // Don't block logout if DB update fails
     }
 
-    res.cookie('refreshToken', 'loggedout', {
-      expires: new Date(Date.now() + 10 + 1000),
-      maxAge: 0,
-      httpOnly: true
-    })
+    await this.adjournSession(res)
 
     new OkResponse(res, undefined, 'تم تسجيل الخروج بنجاح').send()
   })
@@ -238,11 +227,7 @@ export class AuthController {
     throwUnverifiedUserError(user)
 
     if (!user.refreshToken) {
-      res.cookie('refreshToken', 'loggedout', {
-        expires: new Date(Date.now() + 10 + 1000),
-        maxAge: 0,
-        httpOnly: true
-      })
+      await this.adjournSession(res)
       return next(
         new AppError('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.', 401)
       )
@@ -265,21 +250,9 @@ export class AuthController {
         )
       }
     } catch (error) {
-      await this.authService.updateAuth({
-        where: { id: user.id },
-        relations: { role: true },
-        update: {
-          refreshToken: null,
-          refreshTokenFamily: null,
-          refreshTokenIssuedAt: null
-        }
-      })
+      await this.authService.clearRefreshTokensFromDB(user.id)
 
-      res.cookie('refreshToken', 'loggedout', {
-        expires: new Date(Date.now() + 10 + 1000),
-        maxAge: 0,
-        httpOnly: true
-      })
+      await this.adjournSession(res)
 
       return error instanceof AppError
         ? next(error)
@@ -335,7 +308,7 @@ export class AuthController {
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth({
-      ...buildFindOptions(user),
+      ...buildFindUserById(user),
       update: {
         email: user.email
       }
@@ -369,7 +342,7 @@ export class AuthController {
       await this.token.generatePasswordResetToken()
 
     await this.authService.updateAuth({
-      ...buildFindOptions(user),
+      ...buildFindUserById(user),
       update: {
         passwordResetToken: hashedResetToken,
         passwordResetExpires
@@ -382,7 +355,7 @@ export class AuthController {
       )
     } catch (e) {
       await this.authService.updateAuth({
-        ...buildFindOptions(user),
+        ...buildFindUserById(user),
         update: {
           passwordResetToken: null,
           passwordResetExpires: null
@@ -464,6 +437,19 @@ export class AuthController {
     next()
   })
 
+  protected async adjournSession(res: Response) {
+    res.cookie('accessToken', 'loggedout', {
+      expires: new Date(Date.now() + 10 + 1000),
+      maxAge: 0,
+      httpOnly: true
+    })
+    res.cookie('refreshToken', 'loggedout', {
+      expires: new Date(Date.now() + 10 + 1000),
+      maxAge: 0,
+      httpOnly: true
+    })
+  }
+
   protected async startSession(user: IUser, codeStatus: number, res: Response) {
     const accessToken = this.token.generateAccessToken(user)
     const { token: refreshToken, family } =
@@ -472,7 +458,7 @@ export class AuthController {
     const hashedRefreshToken = this.token.tokenHash(refreshToken)
 
     const updatedUser = await this.authService.updateAuth({
-      ...buildFindOptions(user),
+      ...buildFindUserById(user),
       update: {
         refreshToken: hashedRefreshToken,
         refreshTokenFamily: family,

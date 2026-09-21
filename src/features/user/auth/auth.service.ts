@@ -18,6 +18,7 @@ import {
   isLockedOut,
   lockoutMinutesRemaining
 } from '../../../utils/lockout'
+import { buildFindUserById } from './auth.controller'
 
 export class AuthService {
   constructor(
@@ -121,8 +122,7 @@ export class AuthService {
 
     const prevUpdatedAt = user.updatedAt
     return await this.updateAuth({
-      where: { id: user.id },
-      relations: { role: true },
+      ...buildFindUserById(user),
       update: {
         updatedAt: prevUpdatedAt, // pervious date
         lastLogin: new Date(Date.now()),
@@ -144,6 +144,17 @@ export class AuthService {
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
     return updatedUser
+  }
+
+  async clearRefreshTokensFromDB(userId: string) {
+    await this.updateAuth({
+      where: { id: userId },
+      update: {
+        refreshToken: null,
+        refreshTokenFamily: null,
+        refreshTokenIssuedAt: null
+      }
+    })
   }
 
   async verifyRefreshToken(
