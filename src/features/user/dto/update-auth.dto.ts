@@ -23,6 +23,10 @@ export class UpdateAuthDto {
   @IsString()
   verificationToken?: string | null
 
+  pendingEmail?: string | null
+
+  emailChangeToken?: string | null
+
   @Expose()
   @IsString()
   passwordResetToken?: string | null
