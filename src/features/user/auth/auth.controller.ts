@@ -99,42 +99,72 @@ export class AuthController {
     this.sendTokenViaEmail(res, user, 'confirm-signup')
   })
 
-  verifyToken = catchAsync(async (req, res, next) => {
-    const { token } = req.params
+  verifyToken = (
+    process: 'signup-verification' | 'update-email-verification'
+  ) =>
+    catchAsync(async (req, res, next) => {
+      const { token } = req.params
 
-    if (!token) return next(new AppError('Token غير صالح', 400))
+      if (!token) return next(new AppError('Token غير صالح', 400))
 
-    // verifies token
-    const decoded: string | JwtPayload | null = await this.token.verify(
-      token,
-      String(configController.jwtAccessSecret)
-    )
-
-    // We except JwtPayload rather than string.
-    // If decoded was a string, we definitely assume there is a problem to decode our token
-    if (!decoded || typeof decoded === 'string')
-      return next(new AppError('Token غير صالح', 400))
-
-    // returns user if token is correct
-    const user = await this.userService.findUserById(decoded.id)
-
-    if (user.isVerified)
-      return next(
-        new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
+      // verifies token
+      const decoded: string | JwtPayload | null = await this.token.verify(
+        token,
+        String(configController.jwtAccessSecret)
       )
 
-    if (this.token.tokenHash(token) !== user.verificationToken) {
-      return next(new AppError('الرابط غير صالح أو تم استخدامه مسبقا', 400))
-    }
+      // We except JwtPayload rather than string.
+      // If decoded was a string, we definitely assume there is a problem to decode our token
+      if (!decoded || typeof decoded === 'string')
+        return next(new AppError('Token غير صالح', 400))
 
-    if (decoded.email !== user.email) {
-      return next(new AppError('الرابط غير صالح', 400))
-    }
+      // returns user if token is correct
+      const user = await this.userService.findUserById(decoded.id)
 
-    // if returns null
-    req.user = user
-    next()
-  })
+      if (user.isVerified && process === 'signup-verification')
+        return next(
+          new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
+        )
+
+      if (!user.verificationToken && process === 'signup-verification')
+        return next(
+          new AppError(
+            'لا يتم حاليًا معالجة أي طلبات لتغيير البريد الإلكتروني.',
+            400
+          )
+        )
+
+      if (
+        (!user.pendingEmail || !user.emailChangeToken) &&
+        process === 'update-email-verification'
+      ) {
+        return next(
+          new AppError(
+            'لا يتم حاليًا معالجة أي طلبات لتغيير البريد الإلكتروني.',
+            400
+          )
+        )
+      }
+
+      const tokenDB =
+        process === 'signup-verification'
+          ? user.verificationToken
+          : user.emailChangeToken
+
+      if (this.token.tokenHash(token) !== tokenDB) {
+        return next(new AppError('الرابط غير صالح أو تم استخدامه مسبقا', 400))
+      }
+
+      const expectedEmail =
+        process === 'signup-verification' ? user.email : user.pendingEmail
+      if (decoded.email !== expectedEmail) {
+        return next(new AppError('الرابط غير صالح', 400))
+      }
+
+      // if returns null
+      req.user = user
+      next()
+    })
 
   confirmSignup = catchAsync(async (req, res, next) => {
     const user = req.user
@@ -314,16 +344,28 @@ export class AuthController {
 
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
+    if (!user.pendingEmail) {
+      return next(
+        new AppError(
+          'لا يتم حاليًا معالجة أي طلبات لتغيير البريد الإلكتروني.',
+          400
+        )
+      )
+    }
+
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth({
       ...buildFindUserById(user),
       update: {
-        email: user.email
+        email: user.pendingEmail,
+        pendingEmail: null,
+        emailChangeToken: null,
+        refreshToken: null // invalidate all sessions
       }
     })
 
     // send cookies and response
-    await this.startSession(verifiedUser, 201, res)
+    await this.startSession(verifiedUser, 200, res)
   })
 
   passwordForget = catchAsync(async (req, res, next) => {
