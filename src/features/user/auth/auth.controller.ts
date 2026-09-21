@@ -23,6 +23,11 @@ import {
 } from './utils/password.helper'
 import { RateLimiter } from '../../../utils/rateLimiter'
 import { IUser } from '../user.interface'
+import { safeUserSelector } from '../../../adapters/prisma/selectors/user.selector'
+import {
+  throwInactiveUserError,
+  throwUnverifiedUserError
+} from '../../../utils/error/errors.helper'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
@@ -64,10 +69,9 @@ export class AuthController {
         new AppError('حقل إدخال الاسم أو البريد الالكتروني مطلوب', 400)
       )
 
-    let user = await this.userService.findUser([
-      { email: email },
-      { username: email }
-    ])
+    let user = await this.userService.findUser({
+      where: [{ email: email }, { username: email }]
+    })
 
     if (!user)
       return next(
@@ -93,10 +97,9 @@ export class AuthController {
   resendToken = catchAsync(async (req, res, next) => {
     const { email, newEmail, process } = req.body
 
-    let user = await this.userService.findUser([
-      { email: email },
-      { username: email }
-    ])
+    let user = await this.userService.findUser({
+      where: [{ email: email }, { username: email }]
+    })
 
     if (!user)
       return next(
@@ -137,7 +140,7 @@ export class AuthController {
         new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
       )
 
-    if (this.token.tokenHash(token) !== user.verificationToken) {
+    if (Token.tokenHash(token) !== user.verificationToken) {
       return next(new AppError('الرابط غير صالح أو تم استخدامه مسبقا', 400))
     }
 
@@ -216,6 +219,90 @@ export class AuthController {
     })
 
     new OkResponse(res, undefined, 'تم تسجيل الخروج بنجاح').send()
+  })
+
+  refreshToken = catchAsync(async (req, res, next) => {
+    const refreshToken = req.cookies.refreshToken
+
+    if (!refreshToken)
+      return next(new AppError('لم يتم توفير رمز التحديث.', 401))
+
+    const unverifiedPayload = Token.decode(refreshToken)
+
+    if (!unverifiedPayload) {
+      return next(new AppError('رمز التحديث غير صالح', 401))
+    }
+
+    const userId =
+      typeof unverifiedPayload != 'string' ? unverifiedPayload?.id : null
+    if (!userId) {
+      return next(new AppError('رمز التحديث غير صالح', 401))
+    }
+
+    const user = await this.userService.findUser({
+      where: { id: userId },
+      select: {
+        ...safeUserSelector,
+        refreshToken: true,
+        refreshTokenFamily: true,
+        role: true
+      }
+    })
+
+    throwInactiveUserError(user)
+    throwUnverifiedUserError(user)
+
+    if (!user.refreshToken) {
+      res.cookie('refreshToken', 'loggedout', {
+        expires: new Date(Date.now() + 10 + 1000),
+        maxAge: 0,
+        httpOnly: true
+      })
+      return next(
+        new AppError('انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.', 401)
+      )
+    }
+
+    try {
+      const decoded = this.token.verify(
+        refreshToken,
+        configController.jwtRefreshSecret
+      )
+
+      if (!decoded) {
+        throw new AppError('رمز التحديث غير صالح أو انتهت صلاحيته', 401)
+      }
+
+      if (!Token.compareTokens(refreshToken, user.refreshToken)) {
+        throw new AppError(
+          'عدم توافق رمز التحديث – هجوم إعادة استخدام محتمل',
+          403
+        )
+      }
+    } catch (error) {
+      await this.authService.updateAuth(user, {
+        refreshToken: null,
+        refreshTokenFamily: null,
+        refreshTokenIssuedAt: null
+      })
+
+      res.cookie('refreshToken', 'loggedout', {
+        expires: new Date(Date.now() + 10 + 1000),
+        maxAge: 0,
+        httpOnly: true
+      })
+
+      return error instanceof AppError
+        ? next(error)
+        : next(
+            new AppError(
+              'تم اكتشاف جلسة غير صالحة. يرجى تسجيل الدخول مرة أخرى.',
+              401
+            )
+          )
+    }
+
+    return await this.startSession(user, 200, res)
   })
 
   updateUsername = catchAsync(async (req, res, next) => {
@@ -320,7 +407,7 @@ export class AuthController {
 
     const { password } = req.body
 
-    const hashedToken = this.token.tokenHash(req.params.token)
+    const hashedToken = Token.tokenHash(req.params.token)
 
     const user = await this.authService.findUserByResetToken(hashedToken)
 
@@ -376,7 +463,7 @@ export class AuthController {
     const { token: refreshToken, family } =
       this.token.generateRefreshToken(user)
 
-    const hashedRefreshToken = this.token.tokenHash(refreshToken)
+    const hashedRefreshToken = Token.tokenHash(refreshToken)
 
     const updatedUser = await this.authService.updateAuth(user, {
       refreshToken: hashedRefreshToken,
@@ -419,7 +506,7 @@ export class AuthController {
 
     try {
       await this.userService.updateUser(user, {
-        verificationToken: this.token.tokenHash(token)
+        verificationToken: Token.tokenHash(token)
       })
 
       const mailProcessor = new MailProcessor(new UserResponseDto(user), token)

@@ -21,6 +21,8 @@ const loginLimiter = rateLimiter.rateLimit({ window: 15 * 60, max: 10 })
 router.post('/login', invokeRateLimiter(loginLimiter), authController.login)
 router.get('/logout', authController.logout)
 
+router.get('/refresh', authController.refreshToken)
+
 router.post(
   '/signup',
   invokeRateLimiter(signupLimiter),
