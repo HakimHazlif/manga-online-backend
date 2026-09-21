@@ -81,7 +81,20 @@ export class Token {
     return { resetToken, hashedResetToken, passwordResetExpires }
   }
 
-  tokenHash(token: string): string {
+  static tokenHash(token: string): string {
     return crypto.createHash('sha256').update(token).digest('hex')
+  }
+
+  static compareTokens(rawToken: string, hashedToken: string): boolean {
+    const tokenAfterHash = this.tokenHash(rawToken)
+
+    return crypto.timingSafeEqual(
+      Buffer.from(tokenAfterHash, 'hex'),
+      Buffer.from(hashedToken, 'hex')
+    )
+  }
+
+  static decode(token: string): string | JwtPayload | null {
+    return jwt.decode(token)
   }
 }
