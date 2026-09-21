@@ -104,13 +104,15 @@ export class AuthController {
     if (!token) return next(new AppError('Token غير صالح', 400))
 
     // verifies token
-    const decoded: JwtPayload | null = await this.token.verify(
+    const decoded: string | JwtPayload | null = await this.token.verify(
       token,
       String(configController.jwtAccessSecret)
     )
 
-    if (!decoded) return next(new AppError('انتهت صلاحية الـToken', 400))
-    if (!decoded.exp) return next(new AppError('Token غير صالح', 400))
+    // We except JwtPayload rather than string.
+    // If decoded was a string, we definitely assume there is a problem to decode our token
+    if (!decoded || typeof decoded === 'string')
+      return next(new AppError('Token غير صالح', 400))
 
     // returns user if token is correct
     const user = await this.userService.findUserById(decoded.id)
@@ -416,11 +418,16 @@ export class AuthController {
     let user = req.user
     const { currentPassword } = req.body
 
-    user = user?.id
-      ? await this.userService.findUserById(user.id, { addPassword: true })
-      : undefined
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
-    if (!user || !user.password)
+    if (user.authProvider) {
+      throw new AppError(
+        'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
+        400
+      )
+    }
+
+    if (!user.password)
       return next(
         new AppError('جلستك منتهية الصلاحية. رجاء سجل الدخول مرة أخرى', 404)
       )
@@ -528,19 +535,7 @@ export class AuthController {
     ).send()
   }
 
-  private refreshAccessToken = async (user: IUser, res: Response) => {
-    const accessToken = user && this.token.generateAccessToken(user)
-
-    res.cookie('accessToken', accessToken, {
-      httpOnly: true,
-      secure: configController.nodeEnv === 'production',
-      sameSite: 'strict',
-      maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
-    })
-
-    new OkResponse(res, new UserResponseDto(user)).send()
-  }
-
+  // middleware
   authProtect = catchAsync(async (req, res, next) => {
     const token = req.cookies.accessToken
 
@@ -549,12 +544,15 @@ export class AuthController {
         new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
       )
 
-    const decoded: JwtPayload | undefined = (await this.token.verify(
+    const decoded: string | JwtPayload | null = await this.token.verify(
       token,
       configController.jwtAccessSecret
-    )) as JwtPayload | undefined
+    )
 
-    if (!decoded) return next(new AppError('Token غير صالح', 401))
+    // We except JwtPayload rather than string.
+    // If decoded was a string, we definitely assume there is a problem to decode our token
+    if (!decoded || typeof decoded == 'string')
+      return next(new AppError('Token غير صالح', 401))
 
     const user = await this.userService.findActiveVerifiedUser({
       id: decoded.id
@@ -574,26 +572,18 @@ export class AuthController {
     next()
   })
 
+  // this middleware used to get the client data for comments. if they not registered then the handler consider them as guest.
   getCurrentUser = catchAsync(async (req, res, next) => {
-    let token
-
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith('Bearer')
-    ) {
-      token = req.headers.authorization.split(' ')[1]
-    } else if (req.cookies?.refreshToken) {
-      token = req.cookies.accessToken
-    }
+    const token = req.cookies.accessToken
 
     if (!token) return next()
 
-    const decoded: JwtPayload | undefined = (await this.token.verify(
+    const decoded: string | JwtPayload | null = await this.token.verify(
       token,
       configController.jwtAccessSecret
-    )) as JwtPayload | undefined
+    )
 
-    if (!decoded) return next()
+    if (!decoded || typeof decoded === 'string') return next()
 
     const user = await this.userService.findActiveVerifiedUser({
       id: decoded.id

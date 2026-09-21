@@ -100,15 +100,7 @@ export class UserService {
     return await this.userRepository.findAndCount(query.build())
   }
 
-  async findUserById(
-    id: string,
-    {
-      addPassword = false
-    }: {
-      isSignup?: boolean
-      addPassword?: boolean
-    } = {}
-  ): Promise<IUser> {
+  async findUserById(id: string): Promise<IUser> {
     const user = await this.findUserOrFail({ id })
 
     return user

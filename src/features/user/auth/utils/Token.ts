@@ -49,12 +49,12 @@ export class Token {
   verify = async (
     token: string,
     jwtSecret: string = configController.jwtAccessSecret
-  ): Promise<JwtPayload | null> => {
+  ): Promise<string | JwtPayload | null> => {
     try {
       return await new Promise((resolve, reject) => {
         jwt.verify(token, jwtSecret, (err, decoded) => {
           if (err) return reject(err)
-          resolve(decoded as JwtPayload)
+          resolve(decoded ?? null)
         })
       })
     } catch (err) {
