@@ -193,14 +193,25 @@ export class AuthController {
     await this.startSession(user, 200, res)
   })
 
-  logout = (req: HttpRequest, res: Response) => {
+  logout = catchAsync(async (req, res, next) => {
+    const user = req.user
+
+    if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
+
+    await this.authService.updateAuth(user, {
+      refreshToken: null,
+      refreshTokenFamily: null,
+      refreshTokenIssuedAt: null
+    })
+
     res.cookie('refreshToken', 'loggedout', {
       expires: new Date(Date.now() + 10 + 1000),
+      maxAge: 0,
       httpOnly: true
     })
 
     new OkResponse(res, undefined, 'تم تسجيل الخروج بنجاح').send()
-  }
+  })
 
   updateUsername = catchAsync(async (req, res, next) => {
     const user = req.user
@@ -357,7 +368,16 @@ export class AuthController {
 
   protected async startSession(user: IUser, codeStatus: number, res: Response) {
     const accessToken = this.token.generateAccessToken(user)
-    const refreshToken = this.token.generateRefreshToken(user)
+    const { token: refreshToken, family } =
+      this.token.generateRefreshToken(user)
+
+    const hashedRefreshToken = this.token.tokenHash(refreshToken)
+
+    const updatedUser = await this.authService.updateAuth(user, {
+      refreshToken: hashedRefreshToken,
+      refreshTokenFamily: family,
+      refreshTokenIssuedAt: new Date()
+    })
 
     res.cookie('accessToken', accessToken, {
       httpOnly: true,
@@ -372,12 +392,6 @@ export class AuthController {
       sameSite: 'strict',
       maxAge:
         Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
-    })
-
-    const hashedRefreshToken = this.token.tokenHash(refreshToken)
-
-    const updatedUser = await this.authService.updateAuth(user, {
-      refreshToken: hashedRefreshToken
     })
 
     // Task: eliminate using this class. That was only for Postman
