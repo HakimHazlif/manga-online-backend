@@ -198,11 +198,16 @@ export class AuthController {
 
     if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
 
-    await this.authService.updateAuth(user, {
-      refreshToken: null,
-      refreshTokenFamily: null,
-      refreshTokenIssuedAt: null
-    })
+    try {
+      await this.authService.updateAuth(user, {
+        refreshToken: null,
+        refreshTokenFamily: null,
+        refreshTokenIssuedAt: null
+      })
+    } catch (error) {
+      console.error(error)
+      // Don't block logout if DB update fails
+    }
 
     res.cookie('refreshToken', 'loggedout', {
       expires: new Date(Date.now() + 10 + 1000),
