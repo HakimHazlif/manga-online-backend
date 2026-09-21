@@ -140,7 +140,7 @@ export class AuthController {
         new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
       )
 
-    if (Token.tokenHash(token) !== user.verificationToken) {
+    if (this.token.tokenHash(token) !== user.verificationToken) {
       return next(new AppError('الرابط غير صالح أو تم استخدامه مسبقا', 400))
     }
 
@@ -227,7 +227,7 @@ export class AuthController {
     if (!refreshToken)
       return next(new AppError('لم يتم توفير رمز التحديث.', 401))
 
-    const unverifiedPayload = Token.decode(refreshToken)
+    const unverifiedPayload = this.token.decode(refreshToken)
 
     if (!unverifiedPayload) {
       return next(new AppError('رمز التحديث غير صالح', 401))
@@ -273,7 +273,7 @@ export class AuthController {
         throw new AppError('رمز التحديث غير صالح أو انتهت صلاحيته', 401)
       }
 
-      if (!Token.compareTokens(refreshToken, user.refreshToken)) {
+      if (!this.token.compareTokens(refreshToken, user.refreshToken)) {
         throw new AppError(
           'عدم توافق رمز التحديث – هجوم إعادة استخدام محتمل',
           403
@@ -365,38 +365,37 @@ export class AuthController {
         'إذا كان هذا البريد الالكتروني مسجلاً لدينا، فسيتم إرسال رابط إعادة تعيين كلمة المرور إليه'
       ).send()
 
-    let user: IUser | null = null
-
-    try {
-      // findActiveVerifiedUser throws distinctly for not-found /
-      // inactive / unverified — all of that is caught and treated
-      // identically below, on purpose.
-      user = await this.userService.findActiveVerifiedUser([
-        { email },
-        { username: email }
-      ])
-    } catch {
-      // fall through to the generic response
-    }
+    const user: IUser | null = await this.userService.findActiveVerifiedUser([
+      { email },
+      { username: email }
+    ])
 
     if (!user || user.authProvider) {
       return sendGenericResponse()
     }
 
-    const newToken = await this.token.generatePasswordResetToken()
+    const { hashedResetToken, passwordResetExpires, resetToken } =
+      await this.token.generatePasswordResetToken()
 
     await this.authService.updateAuth(user, {
-      passwordResetToken: newToken.hashedResetToken,
-      passwordResetExpires: newToken.passwordResetExpires
+      passwordResetToken: hashedResetToken,
+      passwordResetExpires
     })
 
     try {
-      await new MailProcessor(
-        new UserResponseDto(user),
-        newToken.resetToken
-      ).sendMail(TemplateNames.passwordReset)
+      await new MailProcessor(new UserResponseDto(user), resetToken).sendMail(
+        TemplateNames.passwordReset
+      )
     } catch (e) {
-      console.error('Mail processor error:', e)
+      await this.authService.updateAuth(user, {
+        passwordResetToken: null,
+        passwordResetExpires: null
+      })
+
+      throw new AppError(
+        'تعذر إرسال البريد الإلكتروني. يرجى المحاولة مرة أخرى لاحقاً.',
+        500
+      )
     }
 
     return sendGenericResponse()
@@ -404,21 +403,31 @@ export class AuthController {
 
   resetPassword = catchAsync(async (req, res, next) => {
     // don't forget to not allow a user has OAuth provider to update password
-
+    const { token } = req.params
     const { password } = req.body
 
-    const hashedToken = Token.tokenHash(req.params.token)
+    if (!token) return next(new AppError('رمز Token غير صالح', 400))
+
+    const hashedToken = this.token.tokenHash(req.params.token)
 
     const user = await this.authService.findUserByResetToken(hashedToken)
 
-    if (!user) return next(new AppError('Token غير صالح أو انتهت صلاحيته', 400))
+    if (!user)
+      return next(new AppError('رمز Token غير صالح أو انتهت صلاحيته', 400))
+
+    if (user.authProvider) {
+      throw new AppError(
+        'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
+        400
+      )
+    }
 
     const updatedUser = await this.authService.updatePassword(user, password)
 
     new OkResponse(
       res,
       { email: updatedUser.email },
-      'تعيين كلمة المرور الجديدة تم بنجاح'
+      'تم تغيير كلمة المرور بنجاح'
     ).send()
   })
 
@@ -463,7 +472,7 @@ export class AuthController {
     const { token: refreshToken, family } =
       this.token.generateRefreshToken(user)
 
-    const hashedRefreshToken = Token.tokenHash(refreshToken)
+    const hashedRefreshToken = this.token.tokenHash(refreshToken)
 
     const updatedUser = await this.authService.updateAuth(user, {
       refreshToken: hashedRefreshToken,
@@ -506,7 +515,7 @@ export class AuthController {
 
     try {
       await this.userService.updateUser(user, {
-        verificationToken: Token.tokenHash(token)
+        verificationToken: this.token.tokenHash(token)
       })
 
       const mailProcessor = new MailProcessor(new UserResponseDto(user), token)
@@ -520,7 +529,11 @@ export class AuthController {
         )
     } catch (e) {
       await this.userService.updateUser(user, { verificationToken: null })
-      console.error('Mail processor error:', e)
+
+      throw new AppError(
+        'تعذر إرسال البريد الإلكتروني. يرجى المحاولة مرة أخرى لاحقاً.',
+        500
+      )
     }
 
     new AcceptedResponse(

@@ -43,13 +43,6 @@ export class AuthService {
   }
 
   async updatePassword(user: IUser, newPassword: string): Promise<IUser> {
-    if (user.authProvider) {
-      throw new AppError(
-        'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
-        400
-      )
-    }
-
     const hashedPassword = await this.password.hashPassword(newPassword)
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
@@ -58,6 +51,7 @@ export class AuthService {
         password: hashedPassword,
         passwordResetToken: null,
         passwordResetExpires: null,
+        refreshToken: null, // Invalidate any active refresh token so all sessions are logged out
         passwordChangedAt: new Date(Date.now() - 1000)
       }
     })
