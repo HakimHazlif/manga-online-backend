@@ -25,6 +25,10 @@ model User {
 
   refreshToken          String?      @map("refresh_token") @db.VarChar(255)
 
+  refreshTokenFamily    String?      @map("refresh_token_family")  @db.VarChar(100)
+
+  refreshTokenIssuedAt  DateTime?    @map("refresh_token_issued_at") @db.Timestamp(0)
+
   isVerified            Boolean      @default(false) @map("is_verified")
 
   createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
