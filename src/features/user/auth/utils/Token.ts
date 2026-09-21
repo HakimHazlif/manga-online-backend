@@ -69,10 +69,7 @@ export class Token {
   }> {
     const resetToken = crypto.randomBytes(32).toString('hex')
 
-    const hashedResetToken = crypto
-      .createHash('sha256')
-      .update(resetToken)
-      .digest('hex')
+    const hashedResetToken = this.tokenHash(resetToken)
 
     const passwordResetExpires = new Date(
       Date.now() + configController.jwtResetPasswordExpiration * 60 * 1000
@@ -81,11 +78,11 @@ export class Token {
     return { resetToken, hashedResetToken, passwordResetExpires }
   }
 
-  static tokenHash(token: string): string {
+  tokenHash(token: string): string {
     return crypto.createHash('sha256').update(token).digest('hex')
   }
 
-  static compareTokens(rawToken: string, hashedToken: string): boolean {
+  compareTokens(rawToken: string, hashedToken: string): boolean {
     const tokenAfterHash = this.tokenHash(rawToken)
 
     return crypto.timingSafeEqual(
@@ -94,7 +91,7 @@ export class Token {
     )
   }
 
-  static decode(token: string): string | JwtPayload | null {
+  decode(token: string): string | JwtPayload | null {
     return jwt.decode(token)
   }
 }
