@@ -13,7 +13,10 @@ import {
 import { IUser } from './user.interface'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
-import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import {
+  SelectConfig,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { FilterParams } from '../../common/filter.params'
 import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
@@ -111,10 +114,14 @@ export class UserService {
     return user
   }
 
-  async findUser(
+  async findUser({
+    where,
+    select
+  }: {
     where: WhereCondition<IUser> | WhereCondition<IUser>[]
-  ): Promise<IUser> {
-    const user = await this.findUserOrFail(where)
+    select?: SelectConfig<IUser>
+  }): Promise<IUser> {
+    const user = await this.findUserOrFail(where, select)
 
     return user
   }
@@ -148,7 +155,7 @@ export class UserService {
     id: string,
     updateUserDto: UpdateUserDto
   ): Promise<IUser> {
-    const user = await this.findUser({ id })
+    const user = await this.findUser({ where: { id } })
 
     return this.updateUser(user, updateUserDto)
   }
@@ -190,12 +197,13 @@ export class UserService {
   }
 
   private async findUserOrFail(
-    where: WhereCondition<IUser> | WhereCondition<IUser>[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[],
+    select: SelectConfig<IUser> = safeUserSelector
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
       where,
-      select: safeUserSelector,
-      relations: { role: true }
+      select,
+      relations: select.role ? { role: true } : {}
     })
 
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
