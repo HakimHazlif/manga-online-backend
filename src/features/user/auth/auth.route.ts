@@ -33,7 +33,7 @@ router.post(
 )
 router.patch(
   '/confirm-signup/:token',
-  authController.verifyToken,
+  authController.verifyToken('signup-verification'),
   authController.confirmSignup
 )
 
@@ -73,7 +73,7 @@ router.patch(
 )
 router.patch(
   '/confirm-update-email/:token',
-  authController.verifyToken,
+  authController.verifyToken('update-email-verification'),
   authController.confirmUpdateEamil
 )
 
