@@ -22,6 +22,7 @@ import {
   throwIfPasswordChangedAfterToken
 } from './utils/password.helper'
 import { RateLimiter } from '../../../utils/rateLimiter'
+import { IUser } from '../user.interface'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
@@ -202,8 +203,10 @@ export class AuthController {
   }
 
   updateUsername = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
     const { username } = req.body
+
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     const existingUser = await this.userService.findPotentialUser({ username })
 
@@ -215,8 +218,10 @@ export class AuthController {
   })
 
   sendUpdateEmailToken = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
     const { email } = req.body
+
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     const existingUser = await this.userService.findPotentialUser({ email })
 
@@ -232,8 +237,10 @@ export class AuthController {
   })
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
     const { email } = res.locals
+
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {
@@ -255,7 +262,7 @@ export class AuthController {
         'إذا كان هذا البريد الالكتروني مسجلاً لدينا، فسيتم إرسال رابط إعادة تعيين كلمة المرور إليه'
       ).send()
 
-    let user: UserResponseDto | null = null
+    let user: IUser | null = null
 
     try {
       // findActiveVerifiedUser throws distinctly for not-found /
@@ -281,9 +288,10 @@ export class AuthController {
     })
 
     try {
-      await new MailProcessor(user, newToken.resetToken).sendMail(
-        TemplateNames.passwordReset
-      )
+      await new MailProcessor(
+        new UserResponseDto(user),
+        newToken.resetToken
+      ).sendMail(TemplateNames.passwordReset)
     } catch (e) {
       console.error('Mail processor error:', e)
     }
@@ -312,8 +320,10 @@ export class AuthController {
   })
 
   updatePassword = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
     const { newPassword } = req.body
+
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     const updatedUser = await this.authService.updatePassword(user, newPassword)
 
@@ -340,16 +350,12 @@ export class AuthController {
     if (!isPasswordCorrect)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
-    user.password = undefined
+    user.password = null
     req.user = user
     next()
   })
 
-  protected async startSession(
-    user: UserResponseDto,
-    codeStatus: number,
-    res: Response
-  ) {
+  protected async startSession(user: IUser, codeStatus: number, res: Response) {
     const accessToken = this.token.generateAccessToken(user)
     const refreshToken = this.token.generateRefreshToken(user)
 
@@ -378,7 +384,7 @@ export class AuthController {
     new ResponseWithToken(
       res,
       codeStatus,
-      updatedUser,
+      new UserResponseDto(updatedUser),
       accessToken,
       refreshToken
     ).send()
@@ -386,7 +392,7 @@ export class AuthController {
 
   private sendTokenViaEmail = async (
     res: Response,
-    user: UserResponseDto,
+    user: IUser,
     process: 'confirm-signup' | 'confirm-update-email',
     currentEmail?: string
   ) => {
@@ -397,7 +403,7 @@ export class AuthController {
         verificationToken: this.token.tokenHash(token)
       })
 
-      const mailProcessor = new MailProcessor(user, token)
+      const mailProcessor = new MailProcessor(new UserResponseDto(user), token)
 
       if (process === 'confirm-signup')
         await mailProcessor.sendMail(TemplateNames.confirmSignup)
@@ -417,7 +423,7 @@ export class AuthController {
     ).send()
   }
 
-  private refreshAccessToken = async (user: UserResponseDto, res: Response) => {
+  private refreshAccessToken = async (user: IUser, res: Response) => {
     const accessToken = user && this.token.generateAccessToken(user)
 
     res.cookie('accessToken', accessToken, {
@@ -427,7 +433,7 @@ export class AuthController {
       maxAge: Number(configController.jwtAccessExpiration) * 60 * 1000
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   }
 
   authProtect = catchAsync(async (req, res, next) => {

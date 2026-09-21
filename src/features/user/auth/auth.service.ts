@@ -1,7 +1,5 @@
-import { UserResponseDto } from '../dto/user-response.dto'
 import { Password } from './utils/Password'
 import AppError from '../../../utils/error/AppError'
-import { CreateUserViaOAuthDto } from '../dto/create-user.dto'
 import { UpdateAuthDto } from '../dto/update-auth.dto'
 import {
   throwUnverifiedUserError,
@@ -24,7 +22,7 @@ export class AuthService {
     private readonly password: Password
   ) {}
 
-  async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
+  async findUserByResetToken(token: string): Promise<IUser | null> {
     const where = {
       passwordResetToken: token,
       passwordResetExpires: Op.greatThan(new Date(Date.now() - 1000))
@@ -41,13 +39,10 @@ export class AuthService {
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
-    return new UserResponseDto(user)
+    return user
   }
 
-  async updatePassword(
-    user: UserResponseDto,
-    newPassword: string
-  ): Promise<UserResponseDto> {
+  async updatePassword(user: IUser, newPassword: string): Promise<IUser> {
     if (user.authProvider) {
       throw new AppError(
         'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
@@ -69,14 +64,14 @@ export class AuthService {
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
   }
 
   async validateLogin(
     // Auth class
     email: string,
     password: string
-  ): Promise<UserResponseDto | null> {
+  ): Promise<IUser | null> {
     const where: WhereCondition<IUser>[] = [
       { email },
       { username: email }
@@ -112,7 +107,7 @@ export class AuthService {
     if (!isPasswordCorrect) {
       const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
 
-      await this.updateAuth(new UserResponseDto(user), failedAttempt)
+      await this.updateAuth(user, failedAttempt)
 
       if (failedAttempt.lockedUntil)
         throw new AppError(
@@ -124,7 +119,7 @@ export class AuthService {
     }
 
     const prevUpdatedAt = user.updatedAt
-    return await this.updateAuth(new UserResponseDto(user), {
+    return await this.updateAuth(user, {
       updatedAt: prevUpdatedAt, // pervious date
       lastLogin: new Date(Date.now()),
       loginAttempts: 0,
@@ -132,10 +127,7 @@ export class AuthService {
     })
   }
 
-  async updateAuth(
-    user: UserResponseDto,
-    updatedAuthDto: UpdateAuthDto
-  ): Promise<UserResponseDto> {
+  async updateAuth(user: IUser, updatedAuthDto: UpdateAuthDto): Promise<IUser> {
     const updatedUser = await this.userRepository.findOneAndUpdate({
       findOptions: { where: { id: user.id }, relations: { role: true } },
       data: updatedAuthDto
@@ -143,13 +135,13 @@ export class AuthService {
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
   }
 
   async verifyRefreshToken(
     userId: number,
     hashedrefreshToken: string
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const user = await this.userRepository.findOne({
       where: { id: userId },
       relations: { role: true }
@@ -160,6 +152,6 @@ export class AuthService {
     if (!user.refreshToken || user.refreshToken !== hashedrefreshToken)
       throw new AppError('يرجى إعادة تسجيل الدخول مجددا', 403)
 
-    return new UserResponseDto(user)
+    return user
   }
 }

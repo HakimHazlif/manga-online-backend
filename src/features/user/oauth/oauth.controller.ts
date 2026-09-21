@@ -1,18 +1,20 @@
 import catchAsync from '../../../utils/catchAsync'
-import { configController } from '../../../config/instances'
 import AppError from '../../../utils/error/AppError'
-import { AuthController } from '../auth/auth.controller'
-import { OkResponse } from '../../../utils/response/OkResponse'
-import { OAuthProviders } from './enums/OAuthProviders.enum'
 import { AuthService } from '../auth/auth.service'
 import { UserService } from '../user.service'
+import { OAuthSecurityService } from './OauthSecurity.service'
+import { OAuthService } from './OAuth.service'
+import { configController } from '../../../config/instances'
+import { AuthController } from '../auth/auth.controller'
+import { OAuthProviders } from './enums/OAuthProviders.enum'
+import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
+import { XOAuthProvider } from './providers/XOAuthProvider'
 import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
 import { Op } from '../../../core/constants/Operators'
-import { OAuthService } from './OAuth.service'
-import { OAuthSecurityService } from './OauthSecurity.service'
-import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
-import { XOAuthProvider } from './providers/XOAuthProvider'
+import { OkResponse } from '../../../utils/response/OkResponse'
+import { IUser } from '../user.interface'
+import { UserResponseDto } from '../dto/user-response.dto'
 
 export class OAuthController extends AuthController {
   constructor(
@@ -34,7 +36,7 @@ export class OAuthController extends AuthController {
     providerId: string
     avatar: string
     authProvider: OAuthProviders
-  }) {
+  }): Promise<IUser> {
     return await this.oAuthService.createUser({
       ...oauthUser,
       isVerified: true
@@ -99,7 +101,7 @@ export class OAuthController extends AuthController {
       })
     }
 
-    this.createSendToken(user, 200, res)
+    this.startSession(user, 200, res)
   })
 
   getXAuthUrl = catchAsync(async (req, res, next) => {
@@ -171,7 +173,7 @@ export class OAuthController extends AuthController {
       })
     }
 
-    this.createSendToken(user, 200, res)
+    this.startSession(user, 200, res)
   })
 
   linkGoogleAccount = catchAsync(async (req, res, next) => {
@@ -198,7 +200,7 @@ export class OAuthController extends AuthController {
       avatar: googleUser.picture
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   linkXAccount = catchAsync(async (req, res, next) => {
@@ -228,7 +230,7 @@ export class OAuthController extends AuthController {
       avatar: xUser.profile_image_url
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   unlinkOAuthAccount = catchAsync(async (req, res, next) => {
@@ -251,6 +253,6 @@ export class OAuthController extends AuthController {
       providerId: undefined
     })
 
-    new OkResponse(res, updatedUser).send()
+    new OkResponse(res, new UserResponseDto(updatedUser)).send()
   })
 }

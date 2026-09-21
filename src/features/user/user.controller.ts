@@ -1,12 +1,10 @@
 import fs from 'fs/promises'
+import path from 'path'
 import { UserService } from './user.service'
 import catchAsync from '../../utils/catchAsync'
-import { FindUserParams } from './dto/find-user.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
-
-import path from 'path'
 import { UserResponseDto } from './dto/user-response.dto'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
@@ -45,7 +43,7 @@ export class UserController {
       isSignup: true // to find unverified-signup user as well
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   deleteUser = catchAsync(async (req, res, next) => {
@@ -75,11 +73,13 @@ export class UserController {
   findOwnAccount = catchAsync(async (req, res, next) => {
     const user = req.user
 
-    new OkResponse(res, user).send()
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
+
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   updateOwnProfile = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user as IUser
     const data = req.body
 
     if (req.file && user.avatar) {
@@ -97,11 +97,13 @@ export class UserController {
 
     const updatedUser = await this.userService.updateUser(user, data)
 
-    new OkResponse(res, updatedUser).send()
+    new OkResponse(res, new UserResponseDto(updatedUser)).send()
   })
 
   deleteOwnAccount = catchAsync(async (req, res, next) => {
-    const user = req.user as UserResponseDto
+    const user = req.user
+
+    if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     await this.userService.deleteUser(user)
 

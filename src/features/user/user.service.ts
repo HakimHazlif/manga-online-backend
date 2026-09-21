@@ -1,6 +1,5 @@
 import 'dotenv/config'
 import { CreateUserDto } from './dto/create-user.dto'
-import { UserResponseDto } from './dto/user-response.dto'
 import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
@@ -49,7 +48,7 @@ export class UserService {
 
   async createUser(
     createUserDto: CreateUserDto & { roleId: string }
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const created = await this.userRepository.createOne({ data: createUserDto })
     const user = await this.userRepository.findOne({
       where: { id: created.id },
@@ -58,7 +57,7 @@ export class UserService {
 
     if (!user) throw new AppError('تسجيل حسابك فشل. يرجى المحاولة لاحقا', 400)
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findAll(
@@ -106,34 +105,34 @@ export class UserService {
       isSignup?: boolean
       addPassword?: boolean
     } = {}
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const user = await this.findUserOrFail({ id })
 
-    return new UserResponseDto(user, addPassword)
+    return user
   }
 
   async findUser(
     where: WhereCondition<IUser> | WhereCondition<IUser>[]
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const user = await this.findUserOrFail(where)
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findActiveVerifiedUser(
     where: WhereCondition<IUser> | WhereCondition<IUser>[]
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const user = await this.findUserOrFail(where)
 
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findPotentialUser(
     where: WhereCondition<IUser> | WhereCondition<IUser>[]
-  ): Promise<UserResponseDto | null> {
+  ): Promise<IUser | null> {
     const user = await this.userRepository.findOne({
       where,
       select: safeUserSelector,
@@ -142,22 +141,19 @@ export class UserService {
 
     if (!user) return null
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findUserAndUpdate(
     id: string,
     updateUserDto: UpdateUserDto
-  ): Promise<UserResponseDto> {
+  ): Promise<IUser> {
     const user = await this.findUser({ id })
 
     return this.updateUser(user, updateUserDto)
   }
 
-  async updateUser(
-    user: UserResponseDto,
-    updateUserDto: UpdateUserDto
-  ): Promise<UserResponseDto> {
+  async updateUser(user: IUser, updateUserDto: UpdateUserDto): Promise<IUser> {
     for (let key in updateUserDto) {
       if (updateUserDto[key as keyof UpdateUserDto] === undefined)
         delete updateUserDto[key as keyof UpdateUserDto]
@@ -173,10 +169,10 @@ export class UserService {
 
     if (!updatedUser) throw new AppError('لم يتم العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
   }
 
-  async deleteUser(user: UserResponseDto): Promise<void> {
+  async deleteUser(user: IUser): Promise<void> {
     const updatedUser = await this.userRepository.findOneAndUpdate({
       findOptions: FindOptionsBuilder.create<IUser>()
         .where({ id: user.id })
