@@ -5,14 +5,16 @@ import { IUser } from '../../user.interface'
 
 export class Token {
   sign(
-    payload: { id: string } | { id: string; username: string; email: string },
+    payload:
+      | { id: string; family: string }
+      | { id: string; username: string; email: string },
     secretKey: string,
     options: SignOptions
-  ) {
+  ): string {
     return jwt.sign(payload, secretKey, options)
   }
 
-  generateAccessToken(user: IUser) {
+  generateAccessToken(user: IUser): string {
     return this.sign(
       { id: user.id, username: user.username, email: user.email },
       configController.jwtAccessSecret,
@@ -22,13 +24,21 @@ export class Token {
     )
   }
 
-  generateRefreshToken(user: IUser) {
-    return this.sign({ id: user.id }, configController.jwtRefreshSecret, {
-      expiresIn: configController.jwtRefreshExpiration * 60 * 60 * 24
-    })
+  generateRefreshToken(user: IUser): { token: string; family: string } {
+    const family = crypto.randomUUID()
+
+    const token = this.sign(
+      { id: user.id, family },
+      configController.jwtRefreshSecret,
+      {
+        expiresIn: configController.jwtRefreshExpiration * 60 * 60 * 24
+      }
+    )
+
+    return { token, family }
   }
 
-  generateVerificationToken(user: IUser) {
+  generateVerificationToken(user: IUser): string {
     return this.sign(
       { id: user.id, username: user.username, email: user.email },
       configController.jwtVerificationSecret,
@@ -71,7 +81,7 @@ export class Token {
     return { resetToken, hashedResetToken, passwordResetExpires }
   }
 
-  tokenHash(token: string) {
+  tokenHash(token: string): string {
     return crypto.createHash('sha256').update(token).digest('hex')
   }
 }
