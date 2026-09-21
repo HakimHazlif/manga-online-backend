@@ -21,6 +21,7 @@ import {
   isPasswordChangedAfterToken,
   throwIfPasswordChangedAfterToken
 } from './utils/password.helper'
+import { RateLimiter } from '../../../utils/rateLimiter'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
@@ -54,6 +55,40 @@ export class AuthController {
     this.sendTokenViaEmail(res, user, 'confirm-signup')
   })
 
+  resendVerification = catchAsync(async (req, res, next) => {
+    const { email } = req.body
+
+    if (!email)
+      return next(
+        new AppError('حقل إدخال الاسم أو البريد الالكتروني مطلوب', 400)
+      )
+
+    let user = await this.userService.findUser([
+      { email: email },
+      { username: email }
+    ])
+
+    if (!user)
+      return next(
+        new AppError(
+          'لم يتم العثور على مستخدم يطابق هذا الاسم أو البريد الالكتروني',
+          404
+        )
+      )
+
+    if (user.isVerified) {
+      return next(
+        new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
+      )
+    }
+
+    RateLimiter.limitDependOnLastUpdate(user.updatedAt)
+
+    // send verified token to email
+    this.sendTokenViaEmail(res, user, 'confirm-signup')
+  })
+
+  // Task: remove this method after ensuring that it is not used
   resendToken = catchAsync(async (req, res, next) => {
     const { email, newEmail, process } = req.body
 
@@ -81,6 +116,9 @@ export class AuthController {
 
   verifySendedToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
+
+    if (!token) return next(new AppError('Token غير صالح', 400))
+
     // verifies token
     const decoded: JwtPayload | null = await this.token.verify(
       token,
@@ -94,7 +132,17 @@ export class AuthController {
     const user = await this.userService.findUserById(decoded.id)
 
     if (user.isVerified)
-      return next(new AppError('المستخدم الحالي مفعَّل مسبقا', 400))
+      return next(
+        new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
+      )
+
+    if (this.token.tokenHash(token) !== user.verificationToken) {
+      return next(new AppError('الرابط غير صالح أو تم استخدامه مسبقا', 400))
+    }
+
+    if (decoded.email !== user.email) {
+      return next(new AppError('الرابط غير صالح', 400))
+    }
 
     // if returns null
     req.user = user
@@ -109,11 +157,13 @@ export class AuthController {
 
     // update user's acount that email verifaction has succeeded
     const verifiedUser = await this.authService.updateAuth(user, {
-      isVerified: true
+      isVerified: true,
+      verificationToken: null
     })
 
-    // send cookies and response
-    await this.createSendToken(verifiedUser, 201, res)
+    new OkResponse(res, {
+      message: 'تم التحقق من البريد الإلكتروني بنجاح. يمكنك الآن تسجيل الدخول.'
+    }).send()
   })
 
   login = catchAsync(async (req, res, next) => {
@@ -336,12 +386,16 @@ export class AuthController {
   private sendTokenViaEmail = async (
     res: Response,
     user: UserResponseDto,
-    process: string,
+    process: 'confirm-signup' | 'confirm-update-email',
     currentEmail?: string
   ) => {
     const token = this.token.generateVerificationToken(user)
 
     try {
+      await this.userService.updateUser(user, {
+        verificationToken: this.token.tokenHash(token)
+      })
+
       const mailProcessor = new MailProcessor(user, token)
 
       if (process === 'confirm-signup')
@@ -352,13 +406,13 @@ export class AuthController {
           currentEmail
         )
     } catch (e) {
+      await this.userService.updateUser(user, { verificationToken: null })
       console.error('Mail processor error:', e)
     }
 
     new AcceptedResponse(
       res,
-      { email: user.email },
-      'تحقق من بريدك الالكتروني لتأكيد حسابك'
+      'إذا كان هذا الحساب موجودًا، فقد تم إرسال بريد إلكتروني للتحقق.'
     ).send()
   }
 

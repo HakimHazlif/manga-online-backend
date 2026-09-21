@@ -114,8 +114,6 @@ export class AuthService {
       data: updatedAuthDto
     })
 
-    console.log('updateUser:', updatedUser)
-
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
     return new UserResponseDto(updatedUser)

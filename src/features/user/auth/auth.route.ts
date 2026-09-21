@@ -34,7 +34,7 @@ router.patch(
   authController.confirmSignup
 )
 
-router.post('/resend-token', authController.resendToken)
+router.post('/resend-verification', authController.resendVerification)
 
 router.post(
   '/password-forget',
