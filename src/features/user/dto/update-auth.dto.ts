@@ -36,4 +36,10 @@ export class UpdateAuthDto {
   @Expose()
   @IsDateString()
   lastLogin?: Date
+
+  @IsDateString()
+  lockedUntil?: Date | null
+
+  @IsNumber()
+  loginAttempts?: number
 }

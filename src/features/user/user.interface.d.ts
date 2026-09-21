@@ -39,6 +39,10 @@ export interface IUser {
 
   verificationToken: string | null
 
+  lockedUntil: Date | null
+
+  loginAttempts: number
+
   passwordResetToken: string | null
 
   passwordResetExpires: Date | null
