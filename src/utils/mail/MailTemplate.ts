@@ -46,11 +46,10 @@ export class ConfirmUpdateEmailTemplate implements MailTemplate {
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
-  public async send(
-    user: UserResponseDto,
-    currentEmail: string
-  ): Promise<void> {
-    this.url = `${this.url}?email=${user.email}&currentEmail=${currentEmail}`
+  public async send(user: UserResponseDto): Promise<void> {
+    this.url = `${this.url}?email=${user.pendingEmail}&currentEmail=${
+      user.email
+    }`
     await this.messageProccesor.send(this.template, this.subject, this.url)
   }
 }
