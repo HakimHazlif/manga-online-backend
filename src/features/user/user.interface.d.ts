@@ -43,6 +43,10 @@ export interface IUser {
 
   verificationToken: string | null
 
+  pendingEmail: string | null
+
+  emailChangeToken: string | null
+
   lockedUntil: Date | null
 
   loginAttempts: number

@@ -9,4 +9,6 @@ export class UpdateUserDto implements Partial<IUser> {
   theme?: Theme
   notify?: boolean
   verificationToken?: string | null
+  pendingEmail?: string | null
+  emailChangeToken?: string | null
 }

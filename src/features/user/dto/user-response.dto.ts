@@ -21,6 +21,7 @@ export class UserResponseDto {
   verificationToken?: string | null
   passwordChangedAt?: Date | null
   password?: string | null
+  pendingEmail?: string | null
 
   constructor(user: IUser, addPassword: boolean = false) {
     this.id = user.id
@@ -41,5 +42,6 @@ export class UserResponseDto {
     this.verificationToken = user.verificationToken
     this.passwordChangedAt = user.passwordChangedAt
     this.password = addPassword ? user.password : undefined
+    this.pendingEmail = user.pendingEmail
   }
 }
