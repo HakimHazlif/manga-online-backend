@@ -34,6 +34,10 @@ model User {
   lastLogin             DateTime     @default(now()) @map("last_login") @db.Timestamp(0)
 
   verificationToken    String?       @map("email_verification_token") @db.VarChar(255)
+
+  lockedUntil           DateTime?    @map("locked_until") @db.Timestamp(0)
+
+  loginAttempts         Int          @default(0)
   
   passwordResetToken    String?      @map("password_reset_token") @db.VarChar(255)
 
