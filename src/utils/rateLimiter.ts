@@ -46,7 +46,7 @@ export class RateLimiter {
     }
   }
 
-  limitDependOnLastUpdate(updatedAt: Date): void {
+  static limitDependOnLastUpdate(updatedAt: Date): void {
     const RESEND_COOLDOWN_MS = 2 * 60 * 1000 // 2 minutes
 
     const timeSinceLastUpdate = Date.now() - new Date(updatedAt).getTime()
