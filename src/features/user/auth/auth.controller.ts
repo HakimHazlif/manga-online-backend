@@ -31,6 +31,11 @@ import {
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
+const buildFindOptions = (user: IUser) => ({
+  where: { id: user.id },
+  relations: { role: true }
+})
+
 export class AuthController {
   constructor(
     protected readonly authService: AuthService,
@@ -49,13 +54,12 @@ export class AuthController {
       createUserDto.password
     )
 
-    createUserDto = {
+    // create new user
+    const user = await this.userService.createUser({
       ...createUserDto,
       password: hashedPassword,
       roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
-    }
-    // create new user
-    const user = await this.userService.createUser(createUserDto)
+    })
 
     // send verified token to email
     this.sendTokenViaEmail(res, user, 'confirm-signup')
@@ -87,38 +91,14 @@ export class AuthController {
       )
     }
 
+    // Prevent a user to send sequent verification. Wait for 2 minutes
     RateLimiter.limitDependOnLastUpdate(user.updatedAt)
 
     // send verified token to email
     this.sendTokenViaEmail(res, user, 'confirm-signup')
   })
 
-  // Task: remove this method after ensuring that it is not used
-  resendToken = catchAsync(async (req, res, next) => {
-    const { email, newEmail, process } = req.body
-
-    let user = await this.userService.findUser({
-      where: [{ email: email }, { username: email }]
-    })
-
-    if (!user)
-      return next(
-        new AppError(
-          'لم يتم العثور على مستخدم يطابق هذا الاسم أو البريد الالكتروني',
-          404
-        )
-      )
-
-    if (newEmail && process === 'confirm-update-email')
-      user = {
-        ...user,
-        email: newEmail
-      }
-
-    this.sendTokenViaEmail(res, user, process)
-  })
-
-  verifySendedToken = catchAsync(async (req, res, next) => {
+  verifyToken = catchAsync(async (req, res, next) => {
     const { token } = req.params
 
     if (!token) return next(new AppError('Token غير صالح', 400))
@@ -150,7 +130,6 @@ export class AuthController {
 
     // if returns null
     req.user = user
-    res.locals.email = decoded.email
     next()
   })
 
@@ -160,9 +139,12 @@ export class AuthController {
     if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
 
     // update user's acount that email verifaction has succeeded
-    const verifiedUser = await this.authService.updateAuth(user, {
-      isVerified: true,
-      verificationToken: null
+    await this.authService.updateAuth({
+      ...buildFindOptions(user),
+      update: {
+        isVerified: true,
+        verificationToken: null
+      }
     })
 
     new OkResponse(res, {
@@ -202,10 +184,13 @@ export class AuthController {
     if (!user) throw new AppError('لم يتم العثور على أي مستخدم', 404)
 
     try {
-      await this.authService.updateAuth(user, {
-        refreshToken: null,
-        refreshTokenFamily: null,
-        refreshTokenIssuedAt: null
+      await this.authService.updateAuth({
+        ...buildFindOptions(user),
+        update: {
+          refreshToken: null,
+          refreshTokenFamily: null,
+          refreshTokenIssuedAt: null
+        }
       })
     } catch (error) {
       console.error(error)
@@ -280,10 +265,14 @@ export class AuthController {
         )
       }
     } catch (error) {
-      await this.authService.updateAuth(user, {
-        refreshToken: null,
-        refreshTokenFamily: null,
-        refreshTokenIssuedAt: null
+      await this.authService.updateAuth({
+        where: { id: user.id },
+        relations: { role: true },
+        update: {
+          refreshToken: null,
+          refreshTokenFamily: null,
+          refreshTokenIssuedAt: null
+        }
       })
 
       res.cookie('refreshToken', 'loggedout', {
@@ -341,13 +330,15 @@ export class AuthController {
 
   confirmUpdateEamil = catchAsync(async (req, res, next) => {
     const user = req.user
-    const { email } = res.locals
 
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
     // update user's acount that email verifaction has succeeded
-    const verifiedUser = await this.authService.updateAuth(user, {
-      email
+    const verifiedUser = await this.authService.updateAuth({
+      ...buildFindOptions(user),
+      update: {
+        email: user.email
+      }
     })
 
     // send cookies and response
@@ -377,9 +368,12 @@ export class AuthController {
     const { hashedResetToken, passwordResetExpires, resetToken } =
       await this.token.generatePasswordResetToken()
 
-    await this.authService.updateAuth(user, {
-      passwordResetToken: hashedResetToken,
-      passwordResetExpires
+    await this.authService.updateAuth({
+      ...buildFindOptions(user),
+      update: {
+        passwordResetToken: hashedResetToken,
+        passwordResetExpires
+      }
     })
 
     try {
@@ -387,9 +381,12 @@ export class AuthController {
         TemplateNames.passwordReset
       )
     } catch (e) {
-      await this.authService.updateAuth(user, {
-        passwordResetToken: null,
-        passwordResetExpires: null
+      await this.authService.updateAuth({
+        ...buildFindOptions(user),
+        update: {
+          passwordResetToken: null,
+          passwordResetExpires: null
+        }
       })
 
       throw new AppError(
@@ -474,10 +471,13 @@ export class AuthController {
 
     const hashedRefreshToken = this.token.tokenHash(refreshToken)
 
-    const updatedUser = await this.authService.updateAuth(user, {
-      refreshToken: hashedRefreshToken,
-      refreshTokenFamily: family,
-      refreshTokenIssuedAt: new Date()
+    const updatedUser = await this.authService.updateAuth({
+      ...buildFindOptions(user),
+      update: {
+        refreshToken: hashedRefreshToken,
+        refreshTokenFamily: family,
+        refreshTokenIssuedAt: new Date()
+      }
     })
 
     res.cookie('accessToken', accessToken, {
@@ -556,16 +556,7 @@ export class AuthController {
   }
 
   authProtect = catchAsync(async (req, res, next) => {
-    let token
-
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith('Bearer')
-    ) {
-      token = req.headers.authorization.split(' ')[1]
-    } else if (req.cookies?.refreshToken) {
-      token = req.cookies.accessToken
-    }
+    const token = req.cookies.accessToken
 
     if (!token)
       return next(

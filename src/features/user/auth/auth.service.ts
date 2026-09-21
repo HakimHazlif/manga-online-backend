@@ -8,7 +8,10 @@ import {
 import { IBaseRepository } from '../../../core/ports/BaseRepository'
 import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
-import { WhereCondition } from '../../../core/ports/RepositoryOptions'
+import {
+  FindOptions,
+  WhereCondition
+} from '../../../core/ports/RepositoryOptions'
 import { safeUserSelector } from '../../../adapters/prisma/selectors/user.selector'
 import {
   buildFailedAttemptUpdate,
@@ -101,7 +104,11 @@ export class AuthService {
     if (!isPasswordCorrect) {
       const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
 
-      await this.updateAuth(user, failedAttempt)
+      await this.updateAuth({
+        where: { id: user.id },
+        relations: { role: true },
+        update: failedAttempt
+      })
 
       if (failedAttempt.lockedUntil)
         throw new AppError(
@@ -113,18 +120,25 @@ export class AuthService {
     }
 
     const prevUpdatedAt = user.updatedAt
-    return await this.updateAuth(user, {
-      updatedAt: prevUpdatedAt, // pervious date
-      lastLogin: new Date(Date.now()),
-      loginAttempts: 0,
-      lockedUntil: null
+    return await this.updateAuth({
+      where: { id: user.id },
+      relations: { role: true },
+      update: {
+        updatedAt: prevUpdatedAt, // pervious date
+        lastLogin: new Date(Date.now()),
+        loginAttempts: 0,
+        lockedUntil: null
+      }
     })
   }
 
-  async updateAuth(user: IUser, updatedAuthDto: UpdateAuthDto): Promise<IUser> {
+  async updateAuth(
+    options: FindOptions<IUser> & { update: UpdateAuthDto }
+  ): Promise<IUser> {
+    const { update, ...findOptions } = options
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: { where: { id: user.id }, relations: { role: true } },
-      data: updatedAuthDto
+      findOptions,
+      data: update
     })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
