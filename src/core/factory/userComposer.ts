@@ -41,7 +41,7 @@ export class UserComposer implements IUserComposer {
     private readonly password: Password,
     private readonly token: Token
   ) {
-    this.userService = new UserService(this.userRepository)
+    this.userService = new UserService(this.userRepository, this.password)
     this.userController = new UserController(this.userService)
 
     this.authService = new AuthService(this.userRepository, this.password)

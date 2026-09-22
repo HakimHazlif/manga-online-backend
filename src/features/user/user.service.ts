@@ -21,12 +21,16 @@ import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { FilterParams } from '../../common/filter.params'
 import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
 import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
+import { Password } from './auth/utils/Password'
 
 // Task: this class should be refactored to meet the security standards.
 // - Use widely select property.
 // - Create a specific method that carefuly exposes sensetive data for limited purposes (sign up, log in, etc)
 export class UserService {
-  constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
+  constructor(
+    protected readonly userRepository: IBaseRepository<IUser>,
+    private readonly password: Password
+  ) {}
 
   async checkTakenAccount(createUserDto: CreateUserDto): Promise<void> {
     const existingUser = await this.userRepository.findOne({
@@ -54,10 +58,14 @@ export class UserService {
   async createUser(
     createUserDto: CreateUserDto & { roleId: string }
   ): Promise<IUser> {
+    const hashedPassword: string = await this.password.hashPassword(
+      createUserDto.password
+    )
+
     let created: IUser
     try {
       created = await this.userRepository.createOne({
-        data: createUserDto
+        data: { ...createUserDto, password: hashedPassword }
       })
     } catch (error) {
       // #9: closes the race the pre-check above can't fully close on

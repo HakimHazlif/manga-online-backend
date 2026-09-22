@@ -46,21 +46,15 @@ export class AuthController {
   ) {}
 
   singup = catchAsync(async (req, res, next) => {
-    let createUserDto: CreateUserDto & { roleId: string } = req.body
+    let createUserDto: CreateUserDto & { roleId: string } = {
+      ...req.body,
+      roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
+    }
 
     await this.userService.checkTakenAccount(createUserDto)
 
-    // hashed password
-    const hashedPassword: string = await this.password.hashPassword(
-      createUserDto.password
-    )
-
     // create new user
-    const user = await this.userService.createUser({
-      ...createUserDto,
-      password: hashedPassword,
-      roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
-    })
+    const user = await this.userService.createUser(createUserDto)
 
     // send verified token to email
     this.sendTokenViaEmail(res, user, 'confirm-signup')
@@ -493,16 +487,16 @@ export class AuthController {
   })
 
   protected async adjournSession(res: Response) {
-    res.cookie('accessToken', 'loggedout', {
-      expires: new Date(Date.now() + 10 + 1000),
+    const expiredCookieOptions = {
+      expires: new Date(Date.now() + 10 * 1000),
+      httpOnly: true,
       maxAge: 0,
-      httpOnly: true
-    })
-    res.cookie('refreshToken', 'loggedout', {
-      expires: new Date(Date.now() + 10 + 1000),
-      maxAge: 0,
-      httpOnly: true
-    })
+      secure: configController.nodeEnv === 'production',
+      sameSite: 'strict' as const
+    }
+
+    res.cookie('accessToken', 'loggedout', expiredCookieOptions)
+    res.cookie('refreshToken', 'loggedout', expiredCookieOptions)
   }
 
   protected async startSession(user: IUser, codeStatus: number, res: Response) {
