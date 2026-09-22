@@ -26,6 +26,8 @@ import {
 import { PrismaAggregateConverter } from './prisma.aggregateConverter'
 import { AggregateOptions } from '../../core/ports/AggregateOptions'
 import { aggregateOperators } from '../../core/aggergates'
+import { Prisma } from '../../../prisma/generated/prisma/client'
+import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
 
 /**
  * PrismaRepositoryAdapter
@@ -221,16 +223,23 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     const args: PrismaCreateArgs = {
       data: options.data
     }
-    return this.delegate.create(args)
+    try {
+      return this.delegate.create(args)
+    } catch (error) {
+      throw this.translatePrismaError(error)
+    }
   }
 
   async createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]> {
     // See assumption 3.
-    const args: PrismaCreateArgs = {
-      data: options.data
+    try {
+      const args: PrismaCreateArgs = {
+        data: options.data
+      }
+      return this.delegate.createManyAndReturn(args)
+    } catch (error) {
+      throw this.translatePrismaError(error)
     }
-
-    return this.delegate.createManyAndReturn(args)
 
     // Fallback for generated clients without `createManyAndReturn`.
     // NOTE: this architecture doesn't support transactions yet, so this
@@ -242,6 +251,17 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     //   created.push(await this.delegate.create({ data: item }))
     // }
     // return created
+  }
+
+  private translatePrismaError(error: unknown): unknown {
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === 'P2002'
+    ) {
+      const fields = (error.meta?.target as string[]) ?? []
+      return new UniqueConstraintViolationError(fields)
+    }
+    return error
   }
 
   /**
