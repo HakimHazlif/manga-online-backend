@@ -20,6 +20,7 @@ import {
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { FilterParams } from '../../common/filter.params'
 import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
+import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
 
 // Task: this class should be refactored to meet the security standards.
 // - Use widely select property.
@@ -32,7 +33,8 @@ export class UserService {
       where: [
         { email: createUserDto.email },
         { username: createUserDto.username }
-      ]
+      ],
+      select: safeUserSelector
     })
 
     if (existingUser) {
@@ -52,7 +54,33 @@ export class UserService {
   async createUser(
     createUserDto: CreateUserDto & { roleId: string }
   ): Promise<IUser> {
-    const created = await this.userRepository.createOne({ data: createUserDto })
+    let created: IUser
+    try {
+      created = await this.userRepository.createOne({
+        data: createUserDto
+      })
+    } catch (error) {
+      // #9: closes the race the pre-check above can't fully close on
+      // its own — if two signups for the same email/username land
+      // concurrently, both can pass the findOne check before either
+      // commits. This catches the DB's actual unique-constraint
+      // violation (translated to an ORM-agnostic error by the adapter)
+      // for that window.
+      if (error instanceof UniqueConstraintViolationError) {
+        if (error.fields.includes('username')) {
+          throw new AppError(
+            'اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر',
+            400
+          )
+        }
+        throw new AppError(
+          'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
+          400
+        )
+      }
+      throw error
+    }
+
     const user = await this.userRepository.findOne({
       where: { id: created.id },
       relations: { role: true }
