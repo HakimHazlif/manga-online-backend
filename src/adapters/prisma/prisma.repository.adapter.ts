@@ -82,10 +82,10 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
     selectors?: PrismaSelectorsMap
   ) {
     this.manager = prismaManager ?? PrismaManager.getInstance()
-    this.selectorConfig = selectors?.get(model)
+    this.selectorConfig = selectors?.get(this.model)
     // console.log('selectorConfig',)
 
-    this.delegate = this.resolveDelegate(this.manager, model)
+    this.delegate = this.resolveDelegate(this.manager, this.model)
   }
 
   protected resolveDelegate(
