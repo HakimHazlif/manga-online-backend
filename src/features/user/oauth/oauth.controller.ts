@@ -187,9 +187,11 @@ export class OAuthController extends AuthController {
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
-      providerId: googleUser.id,
-      authProvider: OAuthProviders.GOOGLE,
-      id: Op.not(userId)
+      where: {
+        providerId: googleUser.id,
+        authProvider: OAuthProviders.GOOGLE,
+        id: Op.not(userId)
+      }
     })
 
     if (existingUser)
@@ -217,9 +219,11 @@ export class OAuthController extends AuthController {
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
-      providerId: xUser.id,
-      authProvider: OAuthProviders.X,
-      id: Op.not(userId)
+      where: {
+        providerId: xUser.id,
+        authProvider: OAuthProviders.X,
+        id: Op.not(userId)
+      }
     })
 
     if (existingUser)

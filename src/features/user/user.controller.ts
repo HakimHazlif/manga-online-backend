@@ -39,9 +39,7 @@ export class UserController {
   findUser = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const user = await this.userService.findUserById(id, {
-      isSignup: true // to find unverified-signup user as well
-    })
+    const user = await this.userService.findUserById(id)
 
     new OkResponse(res, new UserResponseDto(user)).send()
   })
@@ -61,7 +59,7 @@ export class UserController {
   deleteUserCompletely = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const user = await this.userService.findUser({ id })
+    const user = await this.userService.findUser({ where: { id } })
 
     if (!user) return next(new AppError('لم يتم العثور على هذا المستخدم', 404))
 
