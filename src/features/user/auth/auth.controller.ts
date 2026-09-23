@@ -10,7 +10,7 @@ import { UserResponseDto } from '../dto/user-response.dto'
 import { Password } from './utils/Password'
 import { Token } from './utils/Token'
 import { AuthService } from './auth.service'
-import { configController } from '../../../config/instances'
+import { configController, mailQueue } from '../../../config/instances'
 
 import { AcceptedResponse } from '../../../utils/response/AcceptedResponse'
 import { TemplateNames } from '../../../utils/mail/MailTemplate'
@@ -393,24 +393,18 @@ export class AuthController {
       }
     })
 
-    try {
-      await new MailProcessor(new UserResponseDto(user), resetToken).sendMail(
-        TemplateNames.passwordReset
-      )
-    } catch (e) {
-      await this.authService.updateAuth({
-        ...buildFindUserById(user),
-        update: {
-          passwordResetToken: null,
-          passwordResetExpires: null
-        }
-      })
-
-      throw new AppError(
-        'تعذر إرسال البريد الإلكتروني. يرجى المحاولة مرة أخرى لاحقاً.',
-        500
-      )
-    }
+    await mailQueue.add('send-mail', {
+      username: user.username,
+      email: user.email,
+      token: resetToken,
+      template: TemplateNames.passwordReset,
+      userId: user.id,
+      // Same shape the old synchronous catch block used to apply.
+      resetOnFailure: {
+        passwordResetToken: null,
+        passwordResetExpires: null
+      }
+    })
 
     return sendGenericResponse()
   })
@@ -564,23 +558,20 @@ export class AuthController {
             reset: { pendingEmail: null, emailChangeToken: null }
           }
 
-    try {
-      await this.userService.updateUser(user, updateUserDto.reset)
+    await this.userService.updateUser(user, updateUserDto.reset)
 
-      const mailProcessor = new MailProcessor(new UserResponseDto(user), token)
-
-      if (process === 'confirm-signup')
-        await mailProcessor.sendMail(TemplateNames.confirmSignup)
-      else if (process === 'confirm-update-email')
-        await mailProcessor.sendMail(TemplateNames.confirmUpdateEmail)
-    } catch (e) {
-      await this.userService.updateUser(user, updateUserDto.reset)
-
-      throw new AppError(
-        'تعذر إرسال البريد الإلكتروني. يرجى المحاولة مرة أخرى لاحقاً.',
-        500
-      )
-    }
+    await mailQueue.add('send-mail', {
+      username: user.username,
+      email: user.email,
+      pendingEmail: user.pendingEmail,
+      token,
+      template:
+        process === 'confirm-signup'
+          ? TemplateNames.confirmSignup
+          : TemplateNames.confirmUpdateEmail,
+      userId: user.id,
+      resetOnFailure: updateUserDto.reset
+    })
 
     new AcceptedResponse(
       res,
