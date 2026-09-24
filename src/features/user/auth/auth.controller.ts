@@ -10,7 +10,7 @@ import { UserResponseDto } from '../dto/user-response.dto'
 import { Password } from './utils/Password'
 import { Token } from './utils/Token'
 import { AuthService } from './auth.service'
-import { configController, mailQueue } from '../../../config/instances'
+import { configController } from '../../../config/instances'
 
 import { AcceptedResponse } from '../../../utils/response/AcceptedResponse'
 import { TemplateNames } from '../../../utils/mail/MailTemplate'
@@ -29,6 +29,7 @@ import {
   throwUnverifiedUserError
 } from '../../../utils/error/errors.helper'
 import { UpdateUserDto } from '../dto/update-user.dto'
+import { mailQueue } from '../../../queue/mail.queue'
 
 // Task: add default role as a user during regitering, either in auth or Oauth
 
