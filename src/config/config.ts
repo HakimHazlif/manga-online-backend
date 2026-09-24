@@ -39,8 +39,7 @@ export class Config {
   public readonly xSecret: string = process.env.X_CLIENT_SECRET || ''
   public readonly xRedirectUri: string = process.env.X_REDIRECT_URI || ''
 
-  public readonly redisUrl: string =
-    process.env.REDIS_URL || 'redis://localhost:6379'
+  public readonly redisUrl: string = process.env.REDIS_URL || ''
 
   static getInstance(): Config {
     if (!this.instance) {
