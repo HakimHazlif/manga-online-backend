@@ -141,4 +141,4 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 app.use(globalErrorHandler)
 
-export { app, server }
+export { app, server, io }
