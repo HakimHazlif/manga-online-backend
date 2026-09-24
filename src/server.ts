@@ -1,7 +1,9 @@
+import { rejects } from 'assert'
 import { PrismaManager } from './adapters/prisma/prisma.manager'
 import { io, server } from './app'
 import { Config } from './config/config'
 import { RedisManager } from './config/redisManager'
+import { mailWorker } from './queue/mail.worker'
 
 const port = Config.getInstance().port || 3000
 
@@ -33,8 +35,14 @@ async function gracefulShutdown(reason: string): Promise<void> {
 
     // Stop accepting new HTTP connections; resolves once in-flight requests finish and existing connections close.
     await new Promise<void>((resolve, reject) => {
-      httpServer.close(err => (err ? reject(err) : resolve()))
+      httpServer.close((err) => (err ? reject(err) : resolve()))
     })
+
+    // the worker should
+    // stop pulling new jobs and finish whatever it's mid-processing BEFORE
+    // the DB connection it might need (for the rollback-on-failure path)
+    // goes away.
+    await mailWorker.close()
 
     await PrismaManager.getInstance().disconnect()
     await RedisManager.getInstance().close()
@@ -45,9 +53,7 @@ async function gracefulShutdown(reason: string): Promise<void> {
     console.log('Error during graceful shutdown:', error)
     process.exit(1)
   }
-
 }
-
 
 process.on('SIGTERM', () => gracefulShutdown('SIGTERM'))
 process.on('SIGINT', () => gracefulShutdown('SIGINT')) // Ctrl+C in dev
@@ -60,7 +66,7 @@ process.on('uncaughtException', (error) => {
   void gracefulShutdown('uncaughtException')
 })
 
-process.on('unhandledRejection', (reason)=> {
+process.on('unhandledRejection', (reason) => {
   console.log('Unhandled promise rejection:', reason)
   void gracefulShutdown('unhandledRejection')
 })
