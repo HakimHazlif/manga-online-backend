@@ -9,7 +9,7 @@ export type Limiter = {
 }
 
 export class RateLimiter {
-  private readonly store: Map<string, number[]>
+  private readonly store: Map<string, number[]> = new Map()
 
   rateLimit({
     window: windowSec,
