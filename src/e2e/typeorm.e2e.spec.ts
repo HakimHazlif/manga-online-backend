@@ -1,5 +1,5 @@
-import { TypeOrmComposer } from '../adapters/typeorm/typeOrmComposer'
-import { TypeOrmModule } from '../adapters/typeorm/typeOrmModule.class'
+import { TypeOrmComposer } from '../adapters/typeorm/TypeOrmComposer'
+import { TypeOrmModule } from '../adapters/typeorm/TypeOrmModule.class'
 
 describe('TypeORM E2E', () => {
   let ormModule: TypeOrmModule
@@ -214,9 +214,8 @@ describe('TypeORM E2E', () => {
   describe('Filter E2E', () => {
     it('should apply Filter conditions through repository', async () => {
       const { QueriesFilter } = await import('../utils/queriesFilter.class')
-      const { FindOptionsBuilder } = await import(
-        '../core/builders/FindOptionsBuilder'
-      )
+      const { FindOptionsBuilder } =
+        await import('../core/builders/FindOptionsBuilder')
 
       const whereCondition = new QueriesFilter().giveWhere({
         name: '[like]%Manga%'
