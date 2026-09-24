@@ -1,12 +1,13 @@
-import { configController } from './instances'
-import {Redis} from 'ioredis'
+import { Redis } from 'ioredis'
+import { Config } from './config'
 
 export class RedisManager {
   private static instance: RedisManager | undefined
   private readonly connection: Redis
 
   private constructor() {
-    this.connection = new Redis(configController.redisUrl, {
+    const config = Config.getInstance()
+    this.connection = new Redis(config.redisUrl, {
       // Required by BullMQ specifically — it manages its own
       // retry/backoff and expects this disabled on the connection
       // it's given, or its internal retry logic conflicts with ioredis's.
