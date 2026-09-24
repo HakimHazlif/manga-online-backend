@@ -5,7 +5,6 @@ import { MailProcessor } from '../utils/mail/MailProcessor'
 import { RedisManager } from '../config/redisManager'
 import { userRepository } from '../features/user/user.module'
 
-
 /**
  * SEPARATE ENTRY POINT — not imported by app.ts/server.ts.
  *
@@ -17,11 +16,11 @@ import { userRepository } from '../features/user/user.module'
  * full business-logic/validation surface the service layer provides
  * for HTTP requests.
  */
- 
+
 // Constructed once, reused across every job — same singleton pattern
 // PrismaManager already uses elsewhere in this codebase.
 
-const worker = new Worker<MailJobData>(
+export const mailWorker = new Worker<MailJobData>(
   MAIL_QUEUE_NAME,
   async (job: Job<MailJobData>) => {
     const { username, email, pendingEmail, token, template } = job.data
@@ -38,45 +37,5 @@ const worker = new Worker<MailJobData>(
     // rejecting/throttling sends, which just produces MORE retries and
     // failures, working against the point of this setting.
     concurrency: 5
-   }
+  }
 )
-
-
-worker.on('completed', job => {
-    console.log(`Mail job ${job.id} completed (${job.data.template})`)
-})
-
-worker.on('failed', async (job, err) => {
-    if (!job) return
-
-    const maxAttempts = job.opts.attempts ?? 1
-    const isFinalAttempt = job.attemptsMade >= maxAttempts
-
-    console.error(`Mail job ${job.id} failed (attempt ${job.attemptsMade}/${maxAttempts}, ${job.data.template}):`, err)
-
-    // Still has retries queued — do NOT roll back yet, a later attempt
-    // may still succeed.
-    if (!isFinalAttempt) return
-
-    try {
-        await userRepository.update({
-            where: {id: job.data.userId},
-            data: job.data.resetOnFailure
-        })
-        console.log(`Rolled back token for user ${job.data.userId} after permanent mail failure`)
-    } catch (rollbackError) {
-        // Worst case here is identical to the "simple" version's behavior:
-        // the token sits unused until it naturally expires. Not silently
-        // swallowed — logged for investigation, but not re-thrown, since
-        // there's no request left to propagate to.
-        console.error(
-        `Failed to roll back token for user ${job.data.userId}:`,
-        rollbackError
-        )
-    }
-})
-
-process.on('SIGTERM', async () => {
-    await worker.close()
-    process.exit(0)
-})

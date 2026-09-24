@@ -27,7 +27,8 @@ import path from 'path'
 import http from 'http'
 import { Socket, Server } from 'socket.io'
 import rateLimit from 'express-rate-limit'
-import { CommentableTypes } from './features/comment/enums/CommentableTypes'
+import { callFailedEvent } from './queue/failedEvent'
+import { mailWorker } from './queue/mail.worker'
 
 const app = express()
 
@@ -117,6 +118,13 @@ io.on('connection', (socket: Socket) => {
     console.log('User disconnected:', socket.id)
   })
 })
+
+// message queue
+mailWorker.on('completed', (job) => {
+  console.log(`Mail job ${job.id} completed (${job.data.template})`)
+})
+
+mailWorker.on('failed', callFailedEvent)
 
 app.set('io', io)
 
