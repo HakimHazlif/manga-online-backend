@@ -614,6 +614,10 @@ model User {
 
   refreshToken String? @map("refresh_token") @db.VarChar(255)
 
+  refreshTokenFamily String? @map("refresh_token_family") @db.VarChar(100)
+
+  refreshTokenIssuedAt DateTime? @map("refresh_token_issued_at") @db.Timestamp(0)
+
   isVerified Boolean @default(false) @map("is_verified")
 
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
@@ -621,6 +625,15 @@ model User {
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
   lastLogin DateTime @default(now()) @map("last_login") @db.Timestamp(0)
+
+  verificationToken String? @map("email_verification_token") @db.VarChar(255)
+
+  pendingEmail     String?
+  emailChangeToken String? @map("email_change_token") @db.VarChar(255)
+
+  lockedUntil DateTime? @map("locked_until") @db.Timestamp(0)
+
+  loginAttempts Int @default(0)
 
   passwordResetToken String? @map("password_reset_token") @db.VarChar(255)
 

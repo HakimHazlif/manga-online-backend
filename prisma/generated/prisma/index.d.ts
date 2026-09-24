@@ -730,8 +730,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.9.1
-   * Query Engine version: e922089b7d7502aff4249d5da3420f6fa55fc6ad
+   * Prisma Client JS version: 7.10.0
+   * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
    */
   export type PrismaVersion = {
     client: string
@@ -35860,8 +35860,18 @@ export namespace Prisma {
 
   export type AggregateUser = {
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
+  }
+
+  export type UserAvgAggregateOutputType = {
+    loginAttempts: number | null
+  }
+
+  export type UserSumAggregateOutputType = {
+    loginAttempts: number | null
   }
 
   export type UserMinAggregateOutputType = {
@@ -35878,10 +35888,17 @@ export namespace Prisma {
     roleId: string | null
     status: $Enums.UserStatus | null
     refreshToken: string | null
+    refreshTokenFamily: string | null
+    refreshTokenIssuedAt: Date | null
     isVerified: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     lastLogin: Date | null
+    verificationToken: string | null
+    pendingEmail: string | null
+    emailChangeToken: string | null
+    lockedUntil: Date | null
+    loginAttempts: number | null
     passwordResetToken: string | null
     passwordResetExpires: Date | null
     passwordChangedAt: Date | null
@@ -35901,10 +35918,17 @@ export namespace Prisma {
     roleId: string | null
     status: $Enums.UserStatus | null
     refreshToken: string | null
+    refreshTokenFamily: string | null
+    refreshTokenIssuedAt: Date | null
     isVerified: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
     lastLogin: Date | null
+    verificationToken: string | null
+    pendingEmail: string | null
+    emailChangeToken: string | null
+    lockedUntil: Date | null
+    loginAttempts: number | null
     passwordResetToken: string | null
     passwordResetExpires: Date | null
     passwordChangedAt: Date | null
@@ -35924,16 +35948,31 @@ export namespace Prisma {
     roleId: number
     status: number
     refreshToken: number
+    refreshTokenFamily: number
+    refreshTokenIssuedAt: number
     isVerified: number
     createdAt: number
     updatedAt: number
     lastLogin: number
+    verificationToken: number
+    pendingEmail: number
+    emailChangeToken: number
+    lockedUntil: number
+    loginAttempts: number
     passwordResetToken: number
     passwordResetExpires: number
     passwordChangedAt: number
     _all: number
   }
 
+
+  export type UserAvgAggregateInputType = {
+    loginAttempts?: true
+  }
+
+  export type UserSumAggregateInputType = {
+    loginAttempts?: true
+  }
 
   export type UserMinAggregateInputType = {
     id?: true
@@ -35949,10 +35988,17 @@ export namespace Prisma {
     roleId?: true
     status?: true
     refreshToken?: true
+    refreshTokenFamily?: true
+    refreshTokenIssuedAt?: true
     isVerified?: true
     createdAt?: true
     updatedAt?: true
     lastLogin?: true
+    verificationToken?: true
+    pendingEmail?: true
+    emailChangeToken?: true
+    lockedUntil?: true
+    loginAttempts?: true
     passwordResetToken?: true
     passwordResetExpires?: true
     passwordChangedAt?: true
@@ -35972,10 +36018,17 @@ export namespace Prisma {
     roleId?: true
     status?: true
     refreshToken?: true
+    refreshTokenFamily?: true
+    refreshTokenIssuedAt?: true
     isVerified?: true
     createdAt?: true
     updatedAt?: true
     lastLogin?: true
+    verificationToken?: true
+    pendingEmail?: true
+    emailChangeToken?: true
+    lockedUntil?: true
+    loginAttempts?: true
     passwordResetToken?: true
     passwordResetExpires?: true
     passwordChangedAt?: true
@@ -35995,10 +36048,17 @@ export namespace Prisma {
     roleId?: true
     status?: true
     refreshToken?: true
+    refreshTokenFamily?: true
+    refreshTokenIssuedAt?: true
     isVerified?: true
     createdAt?: true
     updatedAt?: true
     lastLogin?: true
+    verificationToken?: true
+    pendingEmail?: true
+    emailChangeToken?: true
+    lockedUntil?: true
+    loginAttempts?: true
     passwordResetToken?: true
     passwordResetExpires?: true
     passwordChangedAt?: true
@@ -36043,6 +36103,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: UserAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UserSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: UserMinAggregateInputType
@@ -36073,6 +36145,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: UserCountAggregateInputType | true
+    _avg?: UserAvgAggregateInputType
+    _sum?: UserSumAggregateInputType
     _min?: UserMinAggregateInputType
     _max?: UserMaxAggregateInputType
   }
@@ -36091,14 +36165,23 @@ export namespace Prisma {
     roleId: string
     status: $Enums.UserStatus
     refreshToken: string | null
+    refreshTokenFamily: string | null
+    refreshTokenIssuedAt: Date | null
     isVerified: boolean
     createdAt: Date
     updatedAt: Date
     lastLogin: Date
+    verificationToken: string | null
+    pendingEmail: string | null
+    emailChangeToken: string | null
+    lockedUntil: Date | null
+    loginAttempts: number
     passwordResetToken: string | null
     passwordResetExpires: Date | null
     passwordChangedAt: Date | null
     _count: UserCountAggregateOutputType | null
+    _avg: UserAvgAggregateOutputType | null
+    _sum: UserSumAggregateOutputType | null
     _min: UserMinAggregateOutputType | null
     _max: UserMaxAggregateOutputType | null
   }
@@ -36131,10 +36214,17 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     refreshToken?: boolean
+    refreshTokenFamily?: boolean
+    refreshTokenIssuedAt?: boolean
     isVerified?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     lastLogin?: boolean
+    verificationToken?: boolean
+    pendingEmail?: boolean
+    emailChangeToken?: boolean
+    lockedUntil?: boolean
+    loginAttempts?: boolean
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
@@ -36170,10 +36260,17 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     refreshToken?: boolean
+    refreshTokenFamily?: boolean
+    refreshTokenIssuedAt?: boolean
     isVerified?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     lastLogin?: boolean
+    verificationToken?: boolean
+    pendingEmail?: boolean
+    emailChangeToken?: boolean
+    lockedUntil?: boolean
+    loginAttempts?: boolean
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
@@ -36194,10 +36291,17 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     refreshToken?: boolean
+    refreshTokenFamily?: boolean
+    refreshTokenIssuedAt?: boolean
     isVerified?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     lastLogin?: boolean
+    verificationToken?: boolean
+    pendingEmail?: boolean
+    emailChangeToken?: boolean
+    lockedUntil?: boolean
+    loginAttempts?: boolean
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
@@ -36218,16 +36322,23 @@ export namespace Prisma {
     roleId?: boolean
     status?: boolean
     refreshToken?: boolean
+    refreshTokenFamily?: boolean
+    refreshTokenIssuedAt?: boolean
     isVerified?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     lastLogin?: boolean
+    verificationToken?: boolean
+    pendingEmail?: boolean
+    emailChangeToken?: boolean
+    lockedUntil?: boolean
+    loginAttempts?: boolean
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "providerId" | "authProvider" | "username" | "email" | "password" | "bio" | "avatar" | "theme" | "notify" | "roleId" | "status" | "refreshToken" | "isVerified" | "createdAt" | "updatedAt" | "lastLogin" | "passwordResetToken" | "passwordResetExpires" | "passwordChangedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "providerId" | "authProvider" | "username" | "email" | "password" | "bio" | "avatar" | "theme" | "notify" | "roleId" | "status" | "refreshToken" | "refreshTokenFamily" | "refreshTokenIssuedAt" | "isVerified" | "createdAt" | "updatedAt" | "lastLogin" | "verificationToken" | "pendingEmail" | "emailChangeToken" | "lockedUntil" | "loginAttempts" | "passwordResetToken" | "passwordResetExpires" | "passwordChangedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     chapters?: boolean | User$chaptersArgs<ExtArgs>
     manga?: boolean | User$mangaArgs<ExtArgs>
@@ -36286,10 +36397,17 @@ export namespace Prisma {
       roleId: string
       status: $Enums.UserStatus
       refreshToken: string | null
+      refreshTokenFamily: string | null
+      refreshTokenIssuedAt: Date | null
       isVerified: boolean
       createdAt: Date
       updatedAt: Date
       lastLogin: Date
+      verificationToken: string | null
+      pendingEmail: string | null
+      emailChangeToken: string | null
+      lockedUntil: Date | null
+      loginAttempts: number
       passwordResetToken: string | null
       passwordResetExpires: Date | null
       passwordChangedAt: Date | null
@@ -36744,10 +36862,17 @@ export namespace Prisma {
     readonly roleId: FieldRef<"User", 'String'>
     readonly status: FieldRef<"User", 'UserStatus'>
     readonly refreshToken: FieldRef<"User", 'String'>
+    readonly refreshTokenFamily: FieldRef<"User", 'String'>
+    readonly refreshTokenIssuedAt: FieldRef<"User", 'DateTime'>
     readonly isVerified: FieldRef<"User", 'Boolean'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
     readonly lastLogin: FieldRef<"User", 'DateTime'>
+    readonly verificationToken: FieldRef<"User", 'String'>
+    readonly pendingEmail: FieldRef<"User", 'String'>
+    readonly emailChangeToken: FieldRef<"User", 'String'>
+    readonly lockedUntil: FieldRef<"User", 'DateTime'>
+    readonly loginAttempts: FieldRef<"User", 'Int'>
     readonly passwordResetToken: FieldRef<"User", 'String'>
     readonly passwordResetExpires: FieldRef<"User", 'DateTime'>
     readonly passwordChangedAt: FieldRef<"User", 'DateTime'>
@@ -37895,10 +38020,17 @@ export namespace Prisma {
     roleId: 'roleId',
     status: 'status',
     refreshToken: 'refreshToken',
+    refreshTokenFamily: 'refreshTokenFamily',
+    refreshTokenIssuedAt: 'refreshTokenIssuedAt',
     isVerified: 'isVerified',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
     lastLogin: 'lastLogin',
+    verificationToken: 'verificationToken',
+    pendingEmail: 'pendingEmail',
+    emailChangeToken: 'emailChangeToken',
+    lockedUntil: 'lockedUntil',
+    loginAttempts: 'loginAttempts',
     passwordResetToken: 'passwordResetToken',
     passwordResetExpires: 'passwordResetExpires',
     passwordChangedAt: 'passwordChangedAt'
@@ -40001,10 +40133,17 @@ export namespace Prisma {
     roleId?: StringFilter<"User"> | string
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     refreshToken?: StringNullableFilter<"User"> | string | null
+    refreshTokenFamily?: StringNullableFilter<"User"> | string | null
+    refreshTokenIssuedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     isVerified?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
+    verificationToken?: StringNullableFilter<"User"> | string | null
+    pendingEmail?: StringNullableFilter<"User"> | string | null
+    emailChangeToken?: StringNullableFilter<"User"> | string | null
+    lockedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    loginAttempts?: IntFilter<"User"> | number
     passwordResetToken?: StringNullableFilter<"User"> | string | null
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     passwordChangedAt?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -40039,10 +40178,17 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    refreshTokenFamily?: SortOrderInput | SortOrder
+    refreshTokenIssuedAt?: SortOrderInput | SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     lastLogin?: SortOrder
+    verificationToken?: SortOrderInput | SortOrder
+    pendingEmail?: SortOrderInput | SortOrder
+    emailChangeToken?: SortOrderInput | SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    loginAttempts?: SortOrder
     passwordResetToken?: SortOrderInput | SortOrder
     passwordResetExpires?: SortOrderInput | SortOrder
     passwordChangedAt?: SortOrderInput | SortOrder
@@ -40080,10 +40226,17 @@ export namespace Prisma {
     roleId?: StringFilter<"User"> | string
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     refreshToken?: StringNullableFilter<"User"> | string | null
+    refreshTokenFamily?: StringNullableFilter<"User"> | string | null
+    refreshTokenIssuedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     isVerified?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
+    verificationToken?: StringNullableFilter<"User"> | string | null
+    pendingEmail?: StringNullableFilter<"User"> | string | null
+    emailChangeToken?: StringNullableFilter<"User"> | string | null
+    lockedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    loginAttempts?: IntFilter<"User"> | number
     passwordResetToken?: StringNullableFilter<"User"> | string | null
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     passwordChangedAt?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -40118,16 +40271,25 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     refreshToken?: SortOrderInput | SortOrder
+    refreshTokenFamily?: SortOrderInput | SortOrder
+    refreshTokenIssuedAt?: SortOrderInput | SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     lastLogin?: SortOrder
+    verificationToken?: SortOrderInput | SortOrder
+    pendingEmail?: SortOrderInput | SortOrder
+    emailChangeToken?: SortOrderInput | SortOrder
+    lockedUntil?: SortOrderInput | SortOrder
+    loginAttempts?: SortOrder
     passwordResetToken?: SortOrderInput | SortOrder
     passwordResetExpires?: SortOrderInput | SortOrder
     passwordChangedAt?: SortOrderInput | SortOrder
     _count?: UserCountOrderByAggregateInput
+    _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
     _min?: UserMinOrderByAggregateInput
+    _sum?: UserSumOrderByAggregateInput
   }
 
   export type UserScalarWhereWithAggregatesInput = {
@@ -40147,10 +40309,17 @@ export namespace Prisma {
     roleId?: StringWithAggregatesFilter<"User"> | string
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
     refreshToken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    refreshTokenFamily?: StringNullableWithAggregatesFilter<"User"> | string | null
+    refreshTokenIssuedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     isVerified?: BoolWithAggregatesFilter<"User"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     lastLogin?: DateTimeWithAggregatesFilter<"User"> | Date | string
+    verificationToken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    pendingEmail?: StringNullableWithAggregatesFilter<"User"> | string | null
+    emailChangeToken?: StringNullableWithAggregatesFilter<"User"> | string | null
+    lockedUntil?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+    loginAttempts?: IntWithAggregatesFilter<"User"> | number
     passwordResetToken?: StringNullableWithAggregatesFilter<"User"> | string | null
     passwordResetExpires?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     passwordChangedAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
@@ -42056,10 +42225,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -42094,10 +42270,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -42130,10 +42313,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42168,10 +42358,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42205,10 +42402,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -42227,10 +42431,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -42250,10 +42461,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -43790,13 +44008,24 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     refreshToken?: SortOrder
+    refreshTokenFamily?: SortOrder
+    refreshTokenIssuedAt?: SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     lastLogin?: SortOrder
+    verificationToken?: SortOrder
+    pendingEmail?: SortOrder
+    emailChangeToken?: SortOrder
+    lockedUntil?: SortOrder
+    loginAttempts?: SortOrder
     passwordResetToken?: SortOrder
     passwordResetExpires?: SortOrder
     passwordChangedAt?: SortOrder
+  }
+
+  export type UserAvgOrderByAggregateInput = {
+    loginAttempts?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
@@ -43813,10 +44042,17 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     refreshToken?: SortOrder
+    refreshTokenFamily?: SortOrder
+    refreshTokenIssuedAt?: SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     lastLogin?: SortOrder
+    verificationToken?: SortOrder
+    pendingEmail?: SortOrder
+    emailChangeToken?: SortOrder
+    lockedUntil?: SortOrder
+    loginAttempts?: SortOrder
     passwordResetToken?: SortOrder
     passwordResetExpires?: SortOrder
     passwordChangedAt?: SortOrder
@@ -43836,13 +44072,24 @@ export namespace Prisma {
     roleId?: SortOrder
     status?: SortOrder
     refreshToken?: SortOrder
+    refreshTokenFamily?: SortOrder
+    refreshTokenIssuedAt?: SortOrder
     isVerified?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     lastLogin?: SortOrder
+    verificationToken?: SortOrder
+    pendingEmail?: SortOrder
+    emailChangeToken?: SortOrder
+    lockedUntil?: SortOrder
+    loginAttempts?: SortOrder
     passwordResetToken?: SortOrder
     passwordResetExpires?: SortOrder
     passwordChangedAt?: SortOrder
+  }
+
+  export type UserSumOrderByAggregateInput = {
+    loginAttempts?: SortOrder
   }
 
   export type EnumOAuthProviderNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -47113,10 +47360,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -47150,10 +47404,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -47299,10 +47560,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -47336,10 +47604,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -47767,10 +48042,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -47804,10 +48086,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -48009,10 +48298,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -48046,10 +48342,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -48307,10 +48610,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -48344,10 +48654,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -48580,10 +48897,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -48617,10 +48941,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -48754,10 +49085,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -48791,10 +49129,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -48873,10 +49218,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -48910,10 +49262,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49088,10 +49447,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -49125,10 +49491,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -49226,10 +49599,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49263,10 +49643,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49417,10 +49804,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -49454,10 +49848,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -49603,10 +50004,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49640,10 +50048,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -49853,10 +50268,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -49890,10 +50312,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -50119,10 +50548,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50156,10 +50592,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50418,10 +50861,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -50455,10 +50905,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -50786,10 +51243,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -50823,10 +51287,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51029,10 +51500,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -51066,10 +51544,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -51148,10 +51633,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51185,10 +51677,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51550,10 +52049,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -51587,10 +52093,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -51782,10 +52295,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -51819,10 +52339,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52009,10 +52536,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52046,10 +52580,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52194,10 +52735,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52231,10 +52779,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52349,10 +52904,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52386,10 +52948,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52468,10 +53037,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52505,10 +53081,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52638,10 +53221,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52675,10 +53265,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52793,10 +53390,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52830,10 +53434,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -52865,10 +53476,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52902,10 +53520,17 @@ export namespace Prisma {
     roleId: string
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -52982,10 +53607,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53019,10 +53651,17 @@ export namespace Prisma {
     roleId?: StringFieldUpdateOperationsInput | string
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -53109,10 +53748,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -53145,10 +53791,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -53227,10 +53880,17 @@ export namespace Prisma {
     roleId?: StringFilter<"User"> | string
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
     refreshToken?: StringNullableFilter<"User"> | string | null
+    refreshTokenFamily?: StringNullableFilter<"User"> | string | null
+    refreshTokenIssuedAt?: DateTimeNullableFilter<"User"> | Date | string | null
     isVerified?: BoolFilter<"User"> | boolean
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     lastLogin?: DateTimeFilter<"User"> | Date | string
+    verificationToken?: StringNullableFilter<"User"> | string | null
+    pendingEmail?: StringNullableFilter<"User"> | string | null
+    emailChangeToken?: StringNullableFilter<"User"> | string | null
+    lockedUntil?: DateTimeNullableFilter<"User"> | Date | string | null
+    loginAttempts?: IntFilter<"User"> | number
     passwordResetToken?: StringNullableFilter<"User"> | string | null
     passwordResetExpires?: DateTimeNullableFilter<"User"> | Date | string | null
     passwordChangedAt?: DateTimeNullableFilter<"User"> | Date | string | null
@@ -55104,10 +55764,17 @@ export namespace Prisma {
     notify?: boolean
     status?: $Enums.UserStatus
     refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
     isVerified?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
     lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
     passwordResetToken?: string | null
     passwordResetExpires?: Date | string | null
     passwordChangedAt?: Date | string | null
@@ -55141,10 +55808,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55177,10 +55851,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -55213,10 +55894,17 @@ export namespace Prisma {
     notify?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
     refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     isVerified?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
     passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
     passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
