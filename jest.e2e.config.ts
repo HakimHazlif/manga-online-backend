@@ -5,5 +5,9 @@ export default {
   testMatch: ['**/*.e2e.spec.ts'],
 
   // ✅ longer timeout for DB operations
-  testTimeout: 30000
+  testTimeout: 30000,
+
+  globalSetup: '<rootDir>/src/e2e/setup/globalSetup.ts',
+
+  setupFiles: ['<rootDir>/src/e2e/setup/loadEnv.ts']
 }
