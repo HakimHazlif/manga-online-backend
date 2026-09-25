@@ -1,0 +1,31 @@
+import { ormModule } from '../../config/ormModule'
+
+/**
+ * Truncates every table in the public schema and restarts identity
+ * sequences — call from a `beforeEach`/`afterEach` in actual test files
+ * for a clean slate against the shared e2e database.
+ *
+ * Table list is discovered at RUNTIME via pg_tables rather than
+ * hardcoded — your actual registry keys (Manga/Chapter/MangaComment/
+ * ChapterCommentImage/etc.) are numerous enough, and evolve often
+ * enough, that a hardcoded list here would likely drift out of sync
+ * almost immediately. This trades a small per-call query for never
+ * needing to remember to update a list by hand.
+ */
+export async function resetDatabase(): Promise<void> {
+  const client = ormModule.getDataSource()
+
+  const tables = await client.$queryRawUnsafe<{ tablename: string }[]>(
+    `SELECT tablename FROM pg_tables WHERE schemaname = 'public'`
+  )
+
+  const tableNames = tables
+    .map((t) => t.tablename)
+    .filter((name) => name !== '_prisma_migrations')
+
+  if (tableNames.length === 0) return
+
+  await client.$executeRawUnsafe(
+    `TRUNCATE TABLE ${tableNames.map((t) => `"${t}"`).join(', ')} RESTART IDENTITY CASCADE;`
+  )
+}
