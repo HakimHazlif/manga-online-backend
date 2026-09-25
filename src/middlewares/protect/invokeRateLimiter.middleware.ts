@@ -4,7 +4,7 @@ import { Limiter } from '../../utils/rateLimiter'
 
 export const invokeRateLimiter = (limiter: Limiter) =>
   catchAsync(async (req, res, next) => {
-    if (process.env.APP_ENV === 'test') return next()
+    if (process.env.NODE_ENV === 'e2e') return next()
 
     const ip: string | undefined = req.ip
     if (!ip)
