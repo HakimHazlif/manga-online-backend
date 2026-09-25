@@ -17,6 +17,24 @@ services:
       timeout: 5s
       retries: 5
 
+  postgres-e2e:
+    image: postgres:16-alpine
+    container_name: manga_online_e2e
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_e2e
+    volumes:
+      - postgres_e2e_data:/var/lib/postgresql/data
+    ports:
+      - '127.0.0.1:5434:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d app_e2e']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   mysql:
     image: mysql:8
     container_name: manga_online_mysql
@@ -50,4 +68,5 @@ networks:
 
 volumes:
   postgres_data:
+  postgres_e2e_data:
   redis_data:
