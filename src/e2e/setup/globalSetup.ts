@@ -1,6 +1,7 @@
 import { execSync } from 'child_process'
 import * as dotenv from 'dotenv'
 import * as path from 'path'
+import { PrismaManager } from '../../adapters/prisma/prisma.manager'
 
 /**
  * Runs ONCE, before any test file, in a process SEPARATE from the ones
@@ -25,4 +26,22 @@ export default async function globalSetup(): Promise<void> {
     env: process.env,
     stdio: 'inherit'
   })
+
+  const client = PrismaManager.getInstance().getClient()
+
+  const baseRoles = [
+    { name: 'ADMIN', slug: 'admin' },
+    { name: 'USER', slug: 'user' },
+    { name: 'GUEST', slug: 'guest' }
+  ]
+
+  for (const role of baseRoles) {
+    await client.role.upsert({
+      where: { name: role.name },
+      update: {},
+      create: role
+    })
+  }
+
+  await PrismaManager.getInstance().disconnect()
 }
