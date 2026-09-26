@@ -9,5 +9,7 @@ export default {
 
   globalSetup: '<rootDir>/src/e2e/setup/globalSetup.ts',
 
-  setupFiles: ['<rootDir>/src/e2e/setup/loadEnv.ts']
+  setupFiles: ['<rootDir>/src/e2e/setup/loadEnv.ts'],
+
+  setupFilesAfterEnv: ['<rootDir>/src/e2e/setup/testLifecycle.ts']
 }
