@@ -12,6 +12,14 @@ import { ormModule } from '../../config/ormModule'
  * almost immediately. This trades a small per-call query for never
  * needing to remember to update a list by hand.
  */
+
+const PRESERVED_TABLES = [
+  'roles',
+  'permissions',
+  'permission_role',
+  '_prisma_migrations'
+]
+
 export async function resetDatabase(): Promise<void> {
   const client = ormModule.getDataSource()
 
@@ -21,7 +29,7 @@ export async function resetDatabase(): Promise<void> {
 
   const tableNames = tables
     .map((t) => t.tablename)
-    .filter((name) => name !== '_prisma_migrations')
+    .filter((name) => !PRESERVED_TABLES.includes(name))
 
   if (tableNames.length === 0) return
 
