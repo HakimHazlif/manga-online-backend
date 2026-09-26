@@ -13,6 +13,18 @@ export class RedisManager {
       // it's given, or its internal retry logic conflicts with ioredis's.
       maxRetriesPerRequest: null
     })
+
+    this.connection.on('error', (err) => {
+      console.error('[RedisManager] connection error:', err.message)
+    })
+
+    this.connection.on('reconnecting', (delay: number) => {
+      console.warn(`[RedisManager] reconnecting in ${delay}ms...`)
+    })
+
+    this.connection.on('connect', () => {
+      console.log('[RedisManager] connected')
+    })
   }
 
   static getInstance(): RedisManager {
