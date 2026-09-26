@@ -11,7 +11,10 @@ import { PrismaManager } from '../../adapters/prisma/prisma.manager'
  * handles that independently, in their process.
  */
 export default async function globalSetup(): Promise<void> {
-  dotenv.config({ path: path.resolve(__dirname, '../../../.env.e2e') })
+  dotenv.config({
+    path: path.resolve(__dirname, '../../../.env.e2e'),
+    override: true
+  })
 
   if (!process.env.DATABASE_URL?.includes('e2e')) {
     // Cheap guardrail against accidentally migrating dev/prod — not
@@ -30,9 +33,9 @@ export default async function globalSetup(): Promise<void> {
   const client = PrismaManager.getInstance().getClient()
 
   const baseRoles = [
-    { name: 'ADMIN', slug: 'admin' },
-    { name: 'USER', slug: 'user' },
-    { name: 'GUEST', slug: 'guest' }
+    { name: 'Admin', slug: 'admin' },
+    { name: 'User', slug: 'user' },
+    { name: 'Guest', slug: 'guest' }
   ]
 
   for (const role of baseRoles) {

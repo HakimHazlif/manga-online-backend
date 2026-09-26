@@ -13,4 +13,7 @@ import * as path from 'path'
  * in different processes, env vars don't cross that boundary. Both need
  * to load .env.e2e independently, doing different jobs.
  */
-dotenv.config({ path: path.resolve(__dirname, '../../../.env.e2e') })
+dotenv.config({
+  path: path.resolve(__dirname, '../../../.env.e2e'),
+  override: true
+})
