@@ -33,6 +33,8 @@ export class RolesController extends BaseController<IRole, RolesService> {
     catchAsync(async (req, res, next) => {
       const role: IRole = await this.service.findOneBy({ name: roleName })
 
+      if (!role) return next(new AppError(`The ${roleName} was not found`, 404))
+
       res.locals.roleId = role.id
       next()
     })
