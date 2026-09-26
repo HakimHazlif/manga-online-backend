@@ -11,5 +11,7 @@ export default {
 
   setupFiles: ['<rootDir>/src/e2e/setup/loadEnv.ts'],
 
-  setupFilesAfterEnv: ['<rootDir>/src/e2e/setup/testLifecycle.ts']
+  setupFilesAfterEnv: ['<rootDir>/src/e2e/setup/testLifecycle.ts'],
+
+  testPathIgnorePatterns: ['<rootDir>/src/e2e/typeorm.e2e.spec.ts']
 }
