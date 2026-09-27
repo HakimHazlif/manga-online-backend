@@ -19,6 +19,12 @@ export function randomUser(): TestUser {
   }
 }
 
+export const validSignupBody = () => ({
+  username: `tester_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+  email: `tester_${Date.now()}_${Math.floor(Math.random() * 10000)}@example.com`,
+  password: 'Password123!'
+})
+
 /** Signs up a fresh user and confirms them via the queued verification token. */
 export async function signupAndVerify(
   user: TestUser = randomUser()
