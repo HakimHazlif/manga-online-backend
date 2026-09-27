@@ -1,6 +1,5 @@
 import { JwtPayload } from 'jsonwebtoken'
 import { Response } from 'express'
-import HttpRequest from '../../../common/interfaces/HttpRequest'
 import AppError from '../../../utils/error/AppError'
 import catchAsync from '../../../utils/catchAsync'
 import 'dotenv/config'
@@ -16,7 +15,6 @@ import { AcceptedResponse } from '../../../utils/response/AcceptedResponse'
 import { TemplateNames } from '../../../utils/mail/MailTemplate'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { ResponseWithToken } from '../../../utils/response/ResponseWithToken'
-import { MailProcessor } from '../../../utils/mail/MailProcessor'
 import {
   isPasswordChangedAfterToken,
   throwIfPasswordChangedAfterToken
@@ -576,6 +574,7 @@ export class AuthController {
 
     new AcceptedResponse(
       res,
+      { email: expectedEmail },
       `إذا كان هذا الحساب موجودًا، فقد تم إرسال بريد إلكتروني إلى ${expectedEmail} للتحقق.`
     ).send()
   }
