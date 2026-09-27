@@ -50,10 +50,30 @@ export class AuthController {
       roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
     }
 
-    await this.userService.checkTakenAccount(createUserDto)
+    console.log('Signup: started', createUserDto)
+
+    const result = await this.userService.checkTakenAccount(createUserDto)
+
+    switch (result) {
+      case 'email':
+        return next(
+          new AppError(
+            'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
+            400
+          )
+        )
+      case 'username':
+        return next(
+          new AppError('اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر', 400)
+        )
+    }
+
+    console.log('Signup: the duplicated account check has been passed')
 
     // create new user
     const user = await this.userService.createUser(createUserDto)
+
+    console.log('Signup: the new account has been created', user)
 
     // send verified token to email
     this.sendTokenViaEmail(res, user, 'confirm-signup')
@@ -557,7 +577,12 @@ export class AuthController {
             reset: { pendingEmail: null, emailChangeToken: null }
           }
 
-    await this.userService.updateUser(user, updateUserDto.reset)
+    const updated = await this.userService.updateUser(
+      user,
+      updateUserDto.update
+    )
+
+    console.log('Verification: the account has been updated', updated)
 
     await mailQueue.add('send-mail', {
       username: user.username,

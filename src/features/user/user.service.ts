@@ -32,7 +32,9 @@ export class UserService {
     private readonly password: Password
   ) {}
 
-  async checkTakenAccount(createUserDto: CreateUserDto): Promise<void> {
+  async checkTakenAccount(
+    createUserDto: CreateUserDto
+  ): Promise<'username' | 'email' | ''> {
     const existingUser = await this.userRepository.findOne({
       where: [
         { email: createUserDto.email },
@@ -41,18 +43,11 @@ export class UserService {
       select: safeUserSelector
     })
 
-    if (existingUser) {
-      if (createUserDto.username === existingUser.username) {
-        throw new AppError(
-          'اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر',
-          400
-        )
-      } else
-        throw new AppError(
-          'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
-          400
-        )
-    }
+    if (!existingUser) return ''
+
+    if (createUserDto.username === existingUser.username) {
+      return 'username'
+    } else return 'email'
   }
 
   async createUser(
@@ -74,6 +69,7 @@ export class UserService {
       // commits. This catches the DB's actual unique-constraint
       // violation (translated to an ORM-agnostic error by the adapter)
       // for that window.
+      console.log('UserService: createUser error:', error)
       if (error instanceof UniqueConstraintViolationError) {
         if (error.fields.includes('username')) {
           throw new AppError(
