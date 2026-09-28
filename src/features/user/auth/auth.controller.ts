@@ -118,13 +118,16 @@ export class AuthController {
     catchAsync(async (req, res, next) => {
       const { token } = req.params
 
+      // console.log('verifyToken: token:', token)
       if (!token) return next(new AppError('Token غير صالح', 400))
 
       // verifies token
       const decoded: string | JwtPayload | null = await this.token.verify(
         token,
-        String(configController.jwtAccessSecret)
+        String(configController.jwtVerificationSecret)
       )
+
+      // console.log('verifyToken: decoded:', decoded)
 
       // We except JwtPayload rather than string.
       // If decoded was a string, we definitely assume there is a problem to decode our token
@@ -132,7 +135,24 @@ export class AuthController {
         return next(new AppError('Token غير صالح', 400))
 
       // returns user if token is correct
-      const user = await this.userService.findUserById(decoded.id)
+      const user = await this.userService.findUser({
+        where: { id: decoded.id },
+        select: {
+          ...safeUserSelector,
+          isVerified: true,
+          verificationToken: true,
+          pendingEmail: true,
+          emailChangeToken: true
+        }
+      })
+
+      // console.log('verifyToken: user is found:', user, {
+      //   process,
+      //   isVerified: user.isVerified,
+      //   verificationToken: user.verificationToken,
+      //   pendingEmail: user.pendingEmail,
+      //   emailChangeToken: user.emailChangeToken
+      // })
 
       if (user.isVerified && process === 'signup-verification')
         return next(
@@ -174,8 +194,10 @@ export class AuthController {
         return next(new AppError('الرابط غير صالح', 400))
       }
 
+      // console.log('verifyToken: All guards and checkes are passed')
       // if returns null
-      req.user = user
+      const { isVerified, verificationToken, pendingEmail, ...safeUser } = user
+      req.user = safeUser as IUser
       next()
     })
 
@@ -559,6 +581,9 @@ export class AuthController {
     process: 'confirm-signup' | 'confirm-update-email'
   ) => {
     const token = this.token.generateVerificationToken(user)
+    const hashedToken = this.token.tokenHash(token)
+
+    // console.log('sendTokenViaEmail:', { token, hashedToken })
 
     const expectedEmail =
       process === 'confirm-signup' ? user.email : (user?.pendingEmail ?? '')
@@ -566,13 +591,13 @@ export class AuthController {
     const updateUserDto: { update: UpdateUserDto; reset: UpdateUserDto } =
       process === 'confirm-signup'
         ? {
-            update: { verificationToken: this.token.tokenHash(token) },
+            update: { verificationToken: hashedToken },
             reset: { verificationToken: null }
           }
         : {
             update: {
               pendingEmail: user.pendingEmail,
-              emailChangeToken: this.token.tokenHash(token)
+              emailChangeToken: hashedToken
             },
             reset: { pendingEmail: null, emailChangeToken: null }
           }
@@ -582,7 +607,7 @@ export class AuthController {
       updateUserDto.update
     )
 
-    // console.log('Verification: the account has been updated', updated)
+    // console.log('sendTokenViaEmail: the account has been updated', updated)
 
     await mailQueue.add('send-mail', {
       username: user.username,
