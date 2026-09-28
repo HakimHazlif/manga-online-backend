@@ -78,3 +78,61 @@ describe('PATCH /update-password', () => {
     expect(res.status).toBe(400)
   })
 })
+
+describe('PATCH /update-username', () => {
+  beforeEach(async () => {
+    await resetDatabase()
+    await clearMailQueue()
+  })
+
+  it('updates the username given the correct current password', async () => {
+    const { user, cookieHeader } = await signupVerifyAndLogin()
+    const newUsername = `renamed_${Date.now()}`
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/update-username`)
+      .set('Cookie', cookieHeader)
+      .send({ username: newUsername, currentPassword: user.password })
+
+    expect(res.status).toBe(200)
+
+    const loginWithNewUsername = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: newUsername, password: user.password })
+    expect(loginWithNewUsername.status).toBe(200)
+  })
+
+  it('rejects a username already taken by another account with 400', async () => {
+    const takenUser = await signupAndVerify()
+    const { user, cookieHeader } = await signupVerifyAndLogin()
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/update-username`)
+      .set('Cookie', cookieHeader)
+      .send({ username: takenUser.username, currentPassword: user.password })
+
+    expect(res.status).toBe(400)
+  })
+
+  it('rejects a wrong current password with 401', async () => {
+    const { cookieHeader } = await signupVerifyAndLogin()
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/update-username`)
+      .set('Cookie', cookieHeader)
+      .send({
+        username: `newname_${Date.now()}`,
+        currentPassword: 'WrongPassword!'
+      })
+
+    expect(res.status).toBe(401)
+  })
+
+  it('rejects the request with no session at all', async () => {
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/update-username`)
+      .send({ username: `newname_${Date.now()}`, currentPassword: 'whatever' })
+
+    expect(res.status).toBe(401)
+  })
+})
