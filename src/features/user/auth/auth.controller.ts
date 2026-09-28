@@ -412,18 +412,19 @@ export class AuthController {
       }
     })
 
-    await mailQueue.add('send-mail', {
-      username: user.username,
-      email: user.email,
-      token: resetToken,
-      template: TemplateNames.passwordReset,
-      userId: user.id,
-      // Same shape the old synchronous catch block used to apply.
-      resetOnFailure: {
-        passwordResetToken: null,
-        passwordResetExpires: null
-      }
-    })
+    if (configController.nodeEnv !== 'e2e')
+      await mailQueue.add('send-mail', {
+        username: user.username,
+        email: user.email,
+        token: resetToken,
+        template: TemplateNames.passwordReset,
+        userId: user.id,
+        // Same shape the old synchronous catch block used to apply.
+        resetOnFailure: {
+          passwordResetToken: null,
+          passwordResetExpires: null
+        }
+      })
 
     return sendGenericResponse()
   })
@@ -584,18 +585,19 @@ export class AuthController {
 
     console.log('Verification: the account has been updated', updated)
 
-    await mailQueue.add('send-mail', {
-      username: user.username,
-      email: user.email,
-      pendingEmail: user.pendingEmail,
-      token,
-      template:
-        process === 'confirm-signup'
-          ? TemplateNames.confirmSignup
-          : TemplateNames.confirmUpdateEmail,
-      userId: user.id,
-      resetOnFailure: updateUserDto.reset
-    })
+    if (configController.nodeEnv !== 'e2e')
+      await mailQueue.add('send-mail', {
+        username: user.username,
+        email: user.email,
+        pendingEmail: user.pendingEmail,
+        token,
+        template:
+          process === 'confirm-signup'
+            ? TemplateNames.confirmSignup
+            : TemplateNames.confirmUpdateEmail,
+        userId: user.id,
+        resetOnFailure: updateUserDto.reset
+      })
 
     new AcceptedResponse(
       res,
