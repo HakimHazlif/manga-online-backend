@@ -62,9 +62,9 @@ import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViola
  *    here for parity; remove if it's genuinely out of contract.
  */
 
-export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
-  implements IBaseRepository<TEntity>
-{
+export class PrismaRepositoryAdapter<
+  TEntity extends LiteralObject
+> implements IBaseRepository<TEntity> {
   protected readonly converter = new PrismaAggregateConverter()
   protected manager: PrismaManager
   protected delegate: PrismaModelDelegate<TEntity>
@@ -224,8 +224,10 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
       data: options.data
     }
     try {
+      console.log('Repository: create data:', args)
       return this.delegate.create(args)
     } catch (error) {
+      console.log('Repository: create Error:', error)
       throw this.translatePrismaError(error)
     }
   }
@@ -238,6 +240,7 @@ export class PrismaRepositoryAdapter<TEntity extends LiteralObject>
       }
       return this.delegate.createManyAndReturn(args)
     } catch (error) {
+      console.log('Repository: createMany Error:', error)
       throw this.translatePrismaError(error)
     }
 
