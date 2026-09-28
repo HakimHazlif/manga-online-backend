@@ -78,7 +78,12 @@ export class AuthService {
 
     const user = await this.userRepository.findOne({
       where,
-      select: { ...safeUserSelector, password: true },
+      select: {
+        ...safeUserSelector,
+        password: true,
+        loginAttempts: true,
+        lockedUntil: true
+      },
       relations: { role: true }
     })
 
@@ -104,18 +109,19 @@ export class AuthService {
 
     if (!isPasswordCorrect) {
       const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
-
       await this.updateAuth({
         where: { id: user.id },
         relations: { role: true },
         update: failedAttempt
       })
 
-      if (failedAttempt.lockedUntil)
+      if (failedAttempt.lockedUntil) {
+        console.log('expected status: 429')
         throw new AppError(
           'عدد المحاولات الخاطئة كبير جدًا. تم حظر الحساب لمدة 15 دقيقة.',
           429
         )
+      }
 
       return null
     }
