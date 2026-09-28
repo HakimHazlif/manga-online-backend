@@ -1,6 +1,6 @@
 import { Queue } from 'bullmq'
-import { IUser } from "../features/user/user.interface"
-import { TemplateNames } from "../utils/mail/MailTemplate"
+import { IUser } from '../features/user/user.interface'
+import { TemplateNames } from '../utils/mail/MailTemplate'
 import { RedisManager } from '../config/redisManager'
 
 export interface MailJobData {
@@ -9,7 +9,7 @@ export interface MailJobData {
   pendingEmail?: string | null
   token: string
   template: TemplateNames
- 
+
   // ADDED for worker-side rollback: the exact same partial update
   // object the controller used to apply synchronously in its catch
   // block (e.g. `{ passwordResetToken: null, passwordResetExpires: null }`
@@ -20,9 +20,8 @@ export interface MailJobData {
   resetOnFailure: Partial<IUser>
 }
 
- 
 export const MAIL_QUEUE_NAME = 'mail'
- 
+
 export const mailQueue = new Queue<MailJobData>(MAIL_QUEUE_NAME, {
   connection: RedisManager.getInstance().getConnection(),
   defaultJobOptions: {

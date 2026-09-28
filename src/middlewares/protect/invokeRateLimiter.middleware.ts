@@ -1,10 +1,11 @@
+import { configController } from '../../config/instances'
 import catchAsync from '../../utils/catchAsync'
 import AppError from '../../utils/error/AppError'
 import { Limiter } from '../../utils/rateLimiter'
 
 export const invokeRateLimiter = (limiter: Limiter) =>
   catchAsync(async (req, res, next) => {
-    if (process.env.NODE_ENV === 'e2e') return next()
+    if (configController.nodeEnv === 'e2e') return next()
 
     const ip: string | undefined = req.ip
     if (!ip)
