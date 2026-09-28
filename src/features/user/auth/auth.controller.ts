@@ -506,12 +506,19 @@ export class AuthController {
   })
 
   verifyPassword = catchAsync(async (req, res, next) => {
-    let user = req.user
+    const user = req.user
     const { currentPassword } = req.body
 
     if (!user) return next(new AppError('لم يتم العثور على المستخدم', 404))
 
-    if (user.authProvider || !user.password) {
+    const userDB = await this.userService.findUser({
+      where: { id: user.id },
+      select: { password: true, authProvider: true }
+    })
+
+    if (!userDB) return next(new AppError('لم يتم العثور على المستخدم', 404))
+
+    if (userDB.authProvider || !userDB.password) {
       throw new AppError(
         'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
         400
@@ -520,12 +527,11 @@ export class AuthController {
 
     const isPasswordCorrect = await this.password.correctPassword(
       currentPassword,
-      user.password
+      userDB.password
     )
     if (!isPasswordCorrect)
       return next(new AppError('كلمة مرورك الحالية خاطئة', 401))
 
-    user.password = null
     req.user = user
     next()
   })
@@ -657,8 +663,8 @@ export class AuthController {
     if (!decoded || typeof decoded == 'string')
       return next(new AppError('Token غير صالح', 401))
 
-    const user = await this.userService.findActiveVerifiedUser({
-      id: decoded.id
+    const user = await this.userService.findUser({
+      where: { id: decoded.id }
     })
 
     if (!user)
@@ -669,6 +675,8 @@ export class AuthController {
         )
       )
 
+    throwInactiveUserError(user)
+    throwUnverifiedUserError(user)
     throwIfPasswordChangedAfterToken(user, decoded.iat)
 
     req.user = user
