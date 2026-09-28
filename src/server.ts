@@ -1,4 +1,3 @@
-import { rejects } from 'assert'
 import { PrismaManager } from './adapters/prisma/prisma.manager'
 import { io, server } from './app'
 import { Config } from './config/config'
