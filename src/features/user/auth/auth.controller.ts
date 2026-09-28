@@ -414,13 +414,20 @@ export class AuthController {
         'إذا كان هذا البريد الالكتروني مسجلاً لدينا، فسيتم إرسال رابط إعادة تعيين كلمة المرور إليه'
       ).send()
 
-    const user: IUser | null = await this.userService.findActiveVerifiedUser([
+    const user: IUser | null = await this.userService.findPotentialUser([
       { email },
       { username: email }
     ])
 
-    if (!user || user.authProvider) {
+    if (!user) {
       return sendGenericResponse()
+    }
+
+    if (user.authProvider) {
+      throw new AppError(
+        'لا يمكن تعيين كلمة مرور لحساب مرتبط بخدمة تسجيل دخول خارجية',
+        400
+      )
     }
 
     const { hashedResetToken, passwordResetExpires, resetToken } =
@@ -451,7 +458,6 @@ export class AuthController {
   })
 
   resetPassword = catchAsync(async (req, res, next) => {
-    // don't forget to not allow a user has OAuth provider to update password
     const { token } = req.params
     const { password } = req.body
 
@@ -470,6 +476,9 @@ export class AuthController {
         400
       )
     }
+
+    throwInactiveUserError(user)
+    throwUnverifiedUserError(user)
 
     const updatedUser = await this.authService.updatePassword(user, password)
 
