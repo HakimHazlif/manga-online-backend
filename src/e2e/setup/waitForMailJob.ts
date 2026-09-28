@@ -9,11 +9,11 @@ export async function waitForMailJob(
 
   while (Date.now() < deadline) {
     const jobs = await mailQueue.getJobs([
-      'completed',
-      'waiting',
-      'active',
-      'delayed',
-      'failed'
+      'completed'
+      // 'waiting',
+      // 'active',
+      // 'delayed',
+      // 'failed'
     ])
 
     const match = jobs.find((job) => predicate(job.data))
