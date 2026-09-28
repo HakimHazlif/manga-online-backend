@@ -179,9 +179,7 @@ export default (
   err.statusCode = err.statusCode || 500
   err.status = err.status || 'error'
 
-  if (configController.nodeEnv === 'development') {
-    sendErrorDev(err, res)
-  } else if (configController.nodeEnv === 'production') {
+  if (configController.nodeEnv === 'production') {
     let error = { ...err }
     error.message = err.message // I have to add this because I send error from userService
 
@@ -232,5 +230,7 @@ export default (
     if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
 
     sendErrorProd(error, res)
+  } else {
+    sendErrorDev(err, res)
   }
 }
