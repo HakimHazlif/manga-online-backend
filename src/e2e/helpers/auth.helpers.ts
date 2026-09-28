@@ -5,6 +5,7 @@ import { waitForMailJob } from '../setup/waitForMailJob'
 export const AUTH_BASE = '/api/v4/auth'
 
 export interface TestUser {
+  id?: string
   username: string
   email: string
   password: string
