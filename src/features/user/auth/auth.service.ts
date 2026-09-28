@@ -40,9 +40,6 @@ export class AuthService {
 
     if (!user) return null
 
-    throwInactiveUserError(user)
-    throwUnverifiedUserError(user)
-
     return user
   }
 
