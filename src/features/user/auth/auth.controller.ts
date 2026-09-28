@@ -50,7 +50,7 @@ export class AuthController {
       roleId: res.locals.roleId // From roleController.getRoleId('User') middleware
     }
 
-    console.log('Signup: started', createUserDto)
+    // console.log('Signup: started', createUserDto)
 
     const result = await this.userService.checkTakenAccount(createUserDto)
 
@@ -68,12 +68,12 @@ export class AuthController {
         )
     }
 
-    console.log('Signup: the duplicated account check has been passed')
+    // console.log('Signup: the duplicated account check has been passed')
 
     // create new user
     const user = await this.userService.createUser(createUserDto)
 
-    console.log('Signup: the new account has been created', user)
+    // console.log('Signup: the new account has been created', user)
 
     // send verified token to email
     this.sendTokenViaEmail(res, user, 'confirm-signup')
@@ -412,19 +412,18 @@ export class AuthController {
       }
     })
 
-    if (configController.nodeEnv !== 'e2e')
-      await mailQueue.add('send-mail', {
-        username: user.username,
-        email: user.email,
-        token: resetToken,
-        template: TemplateNames.passwordReset,
-        userId: user.id,
-        // Same shape the old synchronous catch block used to apply.
-        resetOnFailure: {
-          passwordResetToken: null,
-          passwordResetExpires: null
-        }
-      })
+    await mailQueue.add('send-mail', {
+      username: user.username,
+      email: user.email,
+      token: resetToken,
+      template: TemplateNames.passwordReset,
+      userId: user.id,
+      // Same shape the old synchronous catch block used to apply.
+      resetOnFailure: {
+        passwordResetToken: null,
+        passwordResetExpires: null
+      }
+    })
 
     return sendGenericResponse()
   })
@@ -583,21 +582,20 @@ export class AuthController {
       updateUserDto.update
     )
 
-    console.log('Verification: the account has been updated', updated)
+    // console.log('Verification: the account has been updated', updated)
 
-    if (configController.nodeEnv !== 'e2e')
-      await mailQueue.add('send-mail', {
-        username: user.username,
-        email: user.email,
-        pendingEmail: user.pendingEmail,
-        token,
-        template:
-          process === 'confirm-signup'
-            ? TemplateNames.confirmSignup
-            : TemplateNames.confirmUpdateEmail,
-        userId: user.id,
-        resetOnFailure: updateUserDto.reset
-      })
+    await mailQueue.add('send-mail', {
+      username: user.username,
+      email: user.email,
+      pendingEmail: user.pendingEmail,
+      token,
+      template:
+        process === 'confirm-signup'
+          ? TemplateNames.confirmSignup
+          : TemplateNames.confirmUpdateEmail,
+      userId: user.id,
+      resetOnFailure: updateUserDto.reset
+    })
 
     new AcceptedResponse(
       res,
