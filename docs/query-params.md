@@ -128,13 +128,13 @@ export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
   @Type(() => Date)
-  @IsDate()
+  @IsString()
   createdAt?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
-  @IsDate()
+  @IsString()
   updatedAt?: Date
 }
 ```
