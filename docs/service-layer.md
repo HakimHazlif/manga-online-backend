@@ -4,6 +4,8 @@
 
 The Service Layer is responsible for handling the application's business logic. It acts as an intermediary between the controllers (HTTP layer) and the repositories (data access layer), ensuring that all business rules are enforced before any data persistence operations occur.
 
+Feature services extend `BaseService`, receive an `IBaseRepository` through constructor injection (wired by `composer.createModule`), and use `FindOptionsBuilder` to describe queries.
+
 ## Core Responsibilities
 
 | Responsibility      | Description                                                         |
@@ -164,13 +166,12 @@ The service layer relies on several utility types to standardize operations:
 
 For detailed documentation, see:
 
-- **Filter and Pagination**
-
-- **FindOptionsBuilder: How to Build Find Options**
+- [Query Parameters (filters, pagination, sorting)](./query-params.md)
+- [FindOptionsBuilder: how to build find options](./find-options-builder.md)
 
 ## BaseService Implementation
 
-The `BaseService` abstract class provides a **default implementation** of all service interfaces, reducing boilerplate code when creating new feature services.
+The `BaseService` abstract class provides a **default implementation** of all service interfaces, reducing boilerplate code when creating new feature services. It lives in `src/core/services/base.service.ts`, implements `AllService<TEntity>`, and requires the entity type to extend `LiteralObject`.
 
 ```ts
 export abstract class BaseService<
@@ -259,7 +260,7 @@ export abstract class BaseService<
     // Implementation
   }
 
-  // ============== Protected Helpers ==============
+  // ============== Private Helpers ==============
 
   /**
    * Applies where, relations, and user field selection when joining user tables
@@ -298,6 +299,13 @@ export abstract class BaseService<
 }
 ```
 
+### How the Base Methods Work
+
+- **`findAll`** builds a `FindOptions` with `FindOptionsBuilder`: the filters go through `QueriesFilter().giveWhere(...)`, `sorting` becomes `orderBy`, and `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`). It then calls `repository.findAndCount(...)` and returns `[rows, total]`. See [Query Parameters](./query-params.md).
+- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept optional relation names as trailing parameters (`...joinedTable`). The private helper `refactorWhereOptions` turns the `where` condition and the relation names into a `FindOptions` object.
+- **`createOne`, `createMany`, `update`, `findOneAndUpdate`, `deleteById`, `deleteBy`** are the write and delete operations, delegating to the repository.
+- **`refactorWhereOptions`** (private) maps the relation names to the `relations` option. When a relation is named `user` or `users`, it adds `select: selectedUserProperties` to that relation's configuration, so only non-sensitive user fields are loaded and root fields are untouched (see [User Field Selection](#user-field-selection)).
+
 ### Dependency Injection
 
 ```ts
@@ -309,9 +317,9 @@ constructor(
 
 The `BaseService` receives two dependencies:
 
-- `repository`: The data access layer implementation (following `IBaseRepository`). It's important to be the first dependency.
+- `repository`: The data access layer implementation (following `IBaseRepository`). t's important to be the first dependency. `composer.createModule` injects the repository first, followed by any `injectIntoService` entries.
 
-- `table`: The database table name for building queries
+- `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property.
 
 ## User Field Selection
 
@@ -326,6 +334,8 @@ protected selectedUserProperties = {
   // ❌ password, email, etc. are excluded
 }
 ```
+
+The restriction is applied by the private helper `refactorWhereOptions`: when a requested relation is named `user` or `users`, it sets that relation's `select` to `selectedUserProperties`. Other relations and the root fields are not affected. Because `selectedUserProperties` is `protected`, a feature service can override it to expose different user fields.
 
 ## Creating Feature-Specific Services
 
@@ -349,16 +359,18 @@ export class MangaService extends BaseService<IManga> {
 }
 ```
 
+The repository is the first constructor parameter and is passed to `super` together with the table name. Extra dependencies come after it and are supplied through `injectIntoService` when the module is created (for example `ChapterService` receives `ormModule` as a second parameter; see [How to Add a New Feature](./add-feature.md)).
+
 ### Key Points for Feature Services
 
-| Aspect             | Description                                            |
-| ------------------ | ------------------------------------------------------ |
-| Generic Parameters | Specify entity type and filter params                  |
-| Constructor        | Inject repository and call super()                     |
-| Method Override    | Override base methods when custom logic needed         |
-| Custom Methods     | Add feature-specific business logic                    |
-| FindOptionsBuilder | Use `FindOptionsBuilder` for find options              |
-| User Fields        | Apply `applyUserFieldSelection` when joining user data |
+| Aspect             | Description                                                                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| Generic Parameter  | Only the entity interface, e.g. `BaseService<IManga>`                                                                       |
+| Constructor        | Inject the repository (first parameter) and call `super(repository, 'table')`                                               |
+| Method Override    | Override base methods when custom logic needed                                                                              |
+| Custom Methods     | Add feature-specific business logic                                                                                         |
+| FindOptionsBuilder | Use `FindOptionsBuilder` for find options                                                                                   |
+| User Fields        | `BaseService` limits `user` / `users` joins to `selectedUserProperties`; override it only when a feature needs other fields |
 
 ### Service Layer Best Practices
 
