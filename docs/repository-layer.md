@@ -4,18 +4,23 @@
 
 The repository layer serves as an abstraction between the business logic and the data persistence layer. To decouple our application from any specific ORM, we've created intermediary abstractions that define the contracts for data access operations.
 
+The contracts (ports) live in src/core/ports/, and each supported ORM provides an adapter that implements them (see src/adapters/). Features never instantiate adapters by hand: composer.createModule builds the right repository from the RepoRegistry (see How to Add a New Feature).
+
 ## Core Abstractions
 
 ### Base Repository Interface
 
-This interface defines the standard CRUD operations that any repository implementation must provide:
+`IBaseRepository<TEntity>` is the contract every ORM adapter must implement. Besides CRUD it also covers counting, aggregation and numeric increments. Queries are described with the ORM-agnostic `FindOptions` / `WhereCondition` types (see [FindOptions](./find-options-builder.md)); a method reference follows the code.
 
 ```ts
 import {
   FindOptions,
   FindOptionsBuilder,
   SelectConfig,
-  WhereCondition
+  WhereCondition,
+  CreateOptions,
+  UpdateOptions,
+  FindAndUpdateOptions
 } from './FindOptions'
 
 export type AffectedRowsResult = {
@@ -64,7 +69,7 @@ export interface IBaseRepository<TEntity> {
   ): Promise<AffectedRowsResult | null>
 
   delete(
-    criteria: WhereCondition<TEtity> | WhereCondition<TEtity>[]
+    criteria: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<AffectedRowsResult>
 
   increment(
@@ -77,9 +82,35 @@ export interface IBaseRepository<TEntity> {
 }
 ```
 
+#### Method Reference
+
+| Group  | Method             | Input                                              | Returns                                                                |
+| ------ | ------------------ | -------------------------------------------------- | ---------------------------------------------------------------------- |
+| Read   | `find`             | `FindOptions<T>` (optional)                        | `T[]`                                                                  |
+| Read   | `findAndCount`     | `FindOptions<T>` (optional)                        | `[T[], number]`: the rows and the total count                          |
+| Read   | `findOne`          | `FindOptions<T>`                                   | `T \| null`                                                            |
+| Read   | `findOneBy`        | `WhereCondition<T>` or `WhereCondition<T>[]`       | `T \| null`                                                            |
+| Read   | `findOneById`      | `id` (`string \| number \| symbol`)                | `T \| null`                                                            |
+| Read   | `getCount`         | `FindOptions<T>`                                   | `number`                                                               |
+| Read   | `aggregate`        | `AggregateOptions<T>`, optionally with `groupBy`   | an array of results when `groupBy` is given, a single result otherwise |
+| Create | `create`           | `{ data: Partial<T> }` or `{ data: Partial<T>[] }` | `T` for one record, `T[]` for many                                     |
+| Create | `createOne`        | `{ data: Partial<T> }`                             | `T`                                                                    |
+| Create | `createMany`       | `{ data: Partial<T>[] }`                           | `T[]`                                                                  |
+| Update | `update`           | `UpdateOptions<T>` (`where` + `data`)              | `T \| T[]`                                                             |
+| Update | `findOneAndUpdate` | `FindAndUpdateOptions<T>` (`findOptions` + `data`) | `T \| null`                                                            |
+| Update | `increment`        | `conditions`, `propertyPath`, `value`              | `AffectedRowsResult`                                                   |
+| Delete | `findOneAndDelete` | `WhereCondition<T>`                                | `AffectedRowsResult \| null`                                           |
+| Delete | `delete`           | `WhereCondition<T>` or `WhereCondition<T>[]`       | `AffectedRowsResult`                                                   |
+
+- `AffectedRowsResult` is `{ affected: number }`.
+- `create` is overloaded: a single `data` object returns one entity, an array returns an array. `createOne` and `createMany` are the explicit single/bulk variants.
+- `update` returns `T | T[]`, so callers may need to narrow the result.
+
+<!-- TODO: add the `AggregateOptions` type (and its import) together with the aggregation documentation. -->
+
 ## Creating ORM Adapters
 
-To integrate a specific ORM (like TypeORM), we need to implement these abstractions as adapters.
+Each supported ORM gets an adapter class that implements `IBaseRepository`. The adapters differ mainly in how they identify a model: TypeORM uses an entity class, Prisma uses a model name (string). Feature code is insulated from this difference because repositories are created by the `composer` (see [How to Add a New Feature](./add-feature.md)).
 
 ### Implementing IBaseRepository for TypeORM
 
