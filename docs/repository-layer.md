@@ -4,7 +4,7 @@
 
 The repository layer serves as an abstraction between the business logic and the data persistence layer. To decouple our application from any specific ORM, we've created intermediary abstractions that define the contracts for data access operations.
 
-The contracts (ports) live in src/core/ports/, and each supported ORM provides an adapter that implements them (see src/adapters/). Features never instantiate adapters by hand: composer.createModule builds the right repository from the RepoRegistry (see How to Add a New Feature).
+The contracts (ports) live in `src/core/ports/`, and each supported ORM provides an adapter that implements them (see `src/adapters/`). Features never instantiate adapters by hand: `composer.createModule` builds the right repository from the `RepoRegistry` (see [How to Add a New Feature](./add-feature.md)).
 
 ## Core Abstractions
 
@@ -114,23 +114,25 @@ Each supported ORM gets an adapter class that implements `IBaseRepository`. The 
 
 ### Implementing IBaseRepository for TypeORM
 
+`TypeOrmRepositoryAdapter` receives the entity class (`EntityTarget<TEntity>`) and an optional `TypeOrmDataSourceManager`. When no manager is passed it falls back to the singleton (`TypeOrmDataSourceManager.getInstance()`), then obtains the TypeORM `Repository` of the entity from the data source and delegates every contract method to it.
+
 ```ts
 export class TypeOrmRepositoryAdapter<
-  TEntity extends ObjectLiteral
+  TEntity extends LiteralObject
 > implements IBaseRepository<TEntity> {
   private typeormRepo: Repository<TEntity>
-  private dataSourceManger: TypeOrmDataSourceManager
+  private dataSourceManager: TypeOrmDataSourceManager
 
   constructor(
     protected entity: EntityTarget<TEntity>,
-    dataSourceManger?: TypeOrmDataSourceManager
+    dataSourceManager?: TypeOrmDataSourceManager
   ) {
     // Use provided DataSourceManager or get the singleton instance
-    this.dataSourceManger =
-      dataSourceManger || TypeOrmDataSourceManager.getInstance()
+    this.dataSourceManager =
+      dataSourceManager || TypeOrmDataSourceManager.getInstance()
 
     // Get the TypeORM repository for the entity
-    this.typeormRepo = this.dataSourceManger
+    this.typeormRepo = this.dataSourceManager
       .getDataSource()
       .getRepository(entity)
   }
@@ -140,6 +142,8 @@ export class TypeOrmRepositoryAdapter<
 ```
 
 ### Implementing IBaseRepository for Prisma
+
+`PrismaRepositoryAdapter` is created with the Prisma model name (a string), an optional `PrismaManager` (falls back to the singleton) and an optional map of selectors (`PrismaSelectorsMap`) from which it picks the configuration of its own model (`selectorConfig`). In its constructor it resolves the Prisma model delegate for that model. It also holds a `PrismaAggregateConverter` instance.
 
 ```ts
 export class PrismaRepositoryAdapter<
@@ -157,7 +161,6 @@ export class PrismaRepositoryAdapter<
   ) {
     this.manager = prismaManager ?? PrismaManager.getInstance()
     this.selectorConfig = selectors?.get(this.model)
-    // console.log('selectorConfig',)
 
     this.delegate = this.resolveDelegate(this.manager, this.model)
   }
