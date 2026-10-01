@@ -23,46 +23,57 @@ export type AffectedRowsResult = {
 }
 
 export interface IBaseRepository<TEntity> {
-  find(options?: FindOptions): Promise<TEntity[]>
+  find(options?: FindOptions<TEntity>): Promise<TEntity[]>
 
-  findOne(options: FindOptions): Promise<TEntity | null>
+  findAndCount(options?: FindOptions<TEntity>): Promise<[TEntity[], number]>
 
-  findOneBy(where: WhereCondition | WhereCondition[]): Promise<TEntity | null>
+  findOne(options: FindOptions<TEntity>): Promise<TEntity | null>
+
+  findOneBy(
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
+  ): Promise<TEntity | null>
 
   findOneById(id: string | number | symbol): Promise<TEntity | null>
 
-  // create(entityLike: Partial<TEntity>): Promise<TEntity>
-  // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
+  aggregate<AggregateResult>(
+    options: AggregateOptions<TEntity> & { groupBy: string | string[] }
+  ): Promise<AggregateResult[]>
+  aggregate<AggregateResult>(
+    options: AggregateOptions<TEntity> & { groupBy?: undefined }
+  ): Promise<AggregateResult>
+  aggregate<AggregateResult>(
+    options: AggregateOptions<TEntity>
+  ): Promise<AggregateResult | AggregateResult[]>
 
-  create<E extends Partial<TEntity> | Partial<TEntity>[]>(
-    entityLike: E
-  ): E extends Partial<TEntity>[] ? Promise<TEntity[]> : Promise<TEntity>
+  create(options: { data: Partial<TEntity> }): Promise<TEntity>
+  create(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
+  create(options: CreateOptions<TEntity>): Promise<TEntity[]> | Promise<TEntity>
 
-  createOne(entitylike: Partial<TEntity>): Promise<TEntity>
+  createOne(entitylike: { data: Partial<TEntity> }): Promise<TEntity>
 
-  createMany(entitylike: Partial<TEntity>[]): Promise<TEntity[]>
+  createMany(entitylike: { data: Partial<TEntity>[] }): Promise<TEntity[]>
 
-  update(
-    where: WhereCondition,
-    entityLike: Partial<TEntity>
-  ): Promise<TEntity | TEntity[]>
+  update(options: UpdateOptions<TEntity>): Promise<TEntity | TEntity[]>
 
   findOneAndUpdate(
-    where: WhereCondition,
-    entityLike: Partial<TEntity>
+    options: FindAndUpdateOptions<TEntity>
   ): Promise<TEntity | null>
 
-  findOneAndDelete(where: WhereCondition): Promise<AffectedRowsResult | null>
+  findOneAndDelete(
+    where: WhereCondition<TEntity>
+  ): Promise<AffectedRowsResult | null>
 
   delete(
-    criteria: WhereCondition | WhereCondition[]
+    criteria: WhereCondition<TEtity> | WhereCondition<TEtity>[]
   ): Promise<AffectedRowsResult>
 
   increment(
-    conditions: WhereCondition,
+    conditions: WhereCondition<TEntity>,
     propertyPath: string,
     value: number | string
   ): Promise<AffectedRowsResult>
+
+  getCount(options: FindOptions<TEntity>): Promise<number>
 }
 ```
 
@@ -73,9 +84,9 @@ To integrate a specific ORM (like TypeORM), we need to implement these abstracti
 ### Implementing IBaseRepository for TypeORM
 
 ```ts
-export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity>
-{
+export class TypeOrmRepositoryAdapter<
+  TEntity extends ObjectLiteral
+> implements IBaseRepository<TEntity> {
   private typeormRepo: Repository<TEntity>
   private dataSourceManger: TypeOrmDataSourceManager
 
@@ -91,6 +102,33 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     this.typeormRepo = this.dataSourceManger
       .getDataSource()
       .getRepository(entity)
+  }
+
+  // IBaseRepository implementation
+}
+```
+
+### Implementing IBaseRepository for Prisma
+
+```ts
+export class PrismaRepositoryAdapter<
+  TEntity extends LiteralObject
+> implements IBaseRepository<TEntity> {
+  protected readonly converter = new PrismaAggregateConverter()
+  protected manager: PrismaManager
+  protected delegate: PrismaModelDelegate<TEntity>
+  protected selectorConfig?: ModelSelectorConfig
+
+  constructor(
+    private readonly model: string,
+    prismaManager?: PrismaManager,
+    selectors?: PrismaSelectorsMap
+  ) {
+    this.manager = prismaManager ?? PrismaManager.getInstance()
+    this.selectorConfig = selectors?.get(this.model)
+    // console.log('selectorConfig',)
+
+    this.delegate = this.resolveDelegate(this.manager, this.model)
   }
 
   // IBaseRepository implementation

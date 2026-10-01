@@ -35,8 +35,6 @@ export interface IBaseRepository<TEntity> {
 
   findOneById(id: string | number | symbol): Promise<TEntity | null>
 
-  // create(entityLike: Partial<TEntity>): Promise<TEntity>
-  // create(entityLike: Partial<TEntity>[]): Promise<TEntity>[]
   aggregate<AggregateResult>(
     options: AggregateOptions<TEntity> & { groupBy: string | string[] }
   ): Promise<AggregateResult[]>
