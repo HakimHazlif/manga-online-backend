@@ -10,18 +10,18 @@ export interface IReadService<TEntity> {
     sorting?: SortingParams
   ): Promise<[TEntity[], number]>
 
-  findOneById(id: string, joinedTable?: string): Promise<TEntity>
+  findOneById(id: string, ...joinedTable: string[]): Promise<TEntity>
 
-  findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity>
+  findOneBySlug(slug: string, ...joinedTable: string[]): Promise<TEntity>
 
   findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    joinedTable: string | null
+    ...joinedTable: string[]
   ): Promise<TEntity>
 
   findManyBy(
     where: WhereCondition<TEntity>,
-    joinedTable: string | null
+    ...joinedTable: string[]
   ): Promise<TEntity[]>
 }
 
