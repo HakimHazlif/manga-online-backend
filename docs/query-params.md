@@ -110,19 +110,20 @@ All filter DTOs must extend the base `FindParams` class, which provides common p
 
 ```ts
 export interface BaseFilterParams {
-  id?: number
+  id?: string
   createdAt?: Date
   updatedAt?: Date
-
-  [key: string]: any // Index Signature
 }
 
-export class FindParams implements Partial<BaseFilterParams> {
+export type FilterParams<T> = BaseFilterParams & {
+  [K in keyof T]?: T[K]
+}
+
+export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  id?: number
+  @IsString()
+  id?: string
 
   @Expose()
   @IsOptional()
@@ -225,14 +226,13 @@ router
 ```ts
 export abstract class BaseController<
   TEntity,
-  TService extends AllService<TEntity>,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
+  TService extends AllService<TEntity>
 > {
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
     //  Store the filters in a variable
-    const filters: TFilterParams = res.locals.filterQueries
+    const filters: FilterParams<TEntity> = res.locals.filterQueries
 
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
@@ -260,21 +260,19 @@ export abstract class BaseController<
 
 - Since you're using the validateFilterDto middleware, you can access its results in any request handler through res.locals.filterQueries.
 
-- As we saw, FindParams implements the Partial<BaseFilterParams> interface. Therefore, any DTO that extends FindParams is, as a result, implementing Partial<BaseFilterParams>.
-  This means the generic type TFilterParams of BaseController implicitly accepts any DTO that extends FindParams. Alternatively, you can explicitly use a DTO that extends FindParams in your controller, which in turn extends BaseController.
+- `FilterParams<T>` combines `BaseFilterParams` with the optional properties of `T`. `FindParams` implements `BaseFilterParams`, so DTOs that extend `FindParams` inherit the **id**, **createdAt**, and **updatedAt** filter properties.
 
 ```ts
 export class ChapterController extends BaseController<
   IChapter,
-  ChapterService,
-  FindChapterParams
+  ChapterService
 > {
   constructor(chapterService: ChapterService) {
     super(chapterService)
   }
 
   getMangaChapters = catchAsync(async (req, res, next) => {
-    const filters: FindChapterParams = res.locals.filterQueries
+    const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
@@ -301,10 +299,8 @@ export class ChapterController extends BaseController<
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> implements AllService<TEntity>
-{
+  TEntity extends ObjectLiteral
+> implements AllService<TEntity> {
   protected selectedUserProperties = {
     id: true,
     username: true,
@@ -318,7 +314,7 @@ export abstract class BaseService<
   ) {}
 
   async findAll(
-    filters?: TFilterParams,
+    filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
@@ -340,8 +336,6 @@ export abstract class BaseService<
 ```
 
 **Important Rules:**
-
-- Filters can be received as parameters in any service method.
 
 - Keep in mind that filters are used only for finding a group of rows (find many rows). Therefore, it's wise to use them only in methods that support finding multiple rows.
 
@@ -390,7 +384,7 @@ const filteredObj = queryFilter.giveWhere({
 ```ts
 const queryFilter = new QueriesFilter()
 
-const filteredObj = queryFilter.giveWhere({
+const filteredObj = queryFilter.giveRawWhereClause({
   age: ['[gt]19', '[lt]25'],
   title: '[ne]Node.js',
   id: '[in]19,20,21'
@@ -466,17 +460,13 @@ router.get(
 The middleware stores the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods:
 
 ```ts
-export class MangaController extends BaseController<
-  IManga,
-  MangaService,
-  FindMangaParams
-> {
+export class MangaController extends BaseController<IManga, MangaService> {
   constructor(mangaService: MangaService) {
     super(mangaService)
   }
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: FindMangaParams = res.locals.filterQueries
+    const filters: FilterParams<IManga> = res.locals.filterQueries
 
     // Access pagination and sorting from res.locals
     const pagination: PaginationParams = res.locals.pagination
@@ -508,10 +498,8 @@ The service layer receives the pagination and sorting parameters and applies the
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> implements AllService<TEntity>
-{
+  TEntity extends ObjectLiteral
+> implements AllService<TEntity> {
   protected selectedUserProperties = {
     id: true,
     username: true,
@@ -525,7 +513,7 @@ export abstract class BaseService<
   ) {}
 
   async findAll(
-    filters?: TFilterParams,
+    filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
