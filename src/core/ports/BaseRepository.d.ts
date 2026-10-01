@@ -1,7 +1,3 @@
-import {
-  AggregateResult,
-  LiteralObject
-} from '../../adapters/prisma/prisma.args'
 import { PrismaGenericModel } from '../../adapters/prisma/prisma.models'
 import { AggregateOptions } from './AggregateOptions'
 import {
@@ -13,6 +9,7 @@ import {
   UpdateOptions,
   WhereCondition
 } from './RepositoryOptions'
+import { AggregateResult } from '../ports/args'
 
 export type AffectedRowsResult = {
   affected: number
