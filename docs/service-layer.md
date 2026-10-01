@@ -21,16 +21,13 @@ The service layer is built around three core interfaces, each responsible for a 
 #### 1. Read Service Interface
 
 ```ts
-export interface IReadService<
-  TEntity,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> {
+export interface IReadService<TEntity> {
   /**
    * Retrieves multiple entities with filtering, pagination, and sorting
    * @returns Tuple of [entities array, total count]
    */
   findAll(
-    filters?: TFilterParams,
+    filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]>
@@ -51,7 +48,7 @@ export interface IReadService<
    * Finds a single entity using custom conditions
    */
   findOneBy(
-    where: WhereCondition | WhereCondition[],
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
     joinedTable: string | null
   ): Promise<TEntity>
 
@@ -59,7 +56,7 @@ export interface IReadService<
    * Finds multiple entities using custom conditions
    */
   findManyBy(
-    where: WhereCondition,
+    where: WhereCondition<TEntity>,
     joinedTable: string | null
   ): Promise<TEntity[]>
 }
@@ -100,7 +97,7 @@ export interface IWriteService<TEntity> {
    * Finds an entity by condition and updates it
    */
   findOneAndUpdate(
-    where: WhereCondition,
+    where: WhereCondition<TEntity>,
     updateItemDto: Partial<TEntity>
   ): Promise<TEntity>
 }
@@ -119,7 +116,7 @@ Handles all write-related operations:
 #### Delete Service Interface
 
 ```ts
-export interface IDeleteService {
+export interface IDeleteService<TEntity> {
   /**
    * Deletes an entity by its ID
    */
@@ -128,7 +125,7 @@ export interface IDeleteService {
   /**
    * Deletes entities matching a condition
    */
-  deleteBy(where: WhereCondition): Promise<void>
+  deleteBy(where: WhereCondition<TEntity>): Promise<void>
 }
 ```
 
@@ -146,9 +143,10 @@ For convenience, we combine all three interfaces into a single abstraction:
 
 ```ts
 export interface AllService<TEntity>
-  extends IReadService<TEntity>,
+  extends
+    IReadService<TEntity>,
     IWriteService<TEntity>,
-    IDeleteService {}
+    IDeleteService<TEntity> {}
 ```
 
 This ensures that services implementing `AllService` support full CRUD functionality while maintaining the separation of concerns at the interface level.
@@ -176,10 +174,8 @@ The `BaseService` abstract class provides a **default implementation** of all se
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> implements AllService<TEntity>
-{
+  TEntity extends ObjectLiteral
+> implements AllService<TEntity> {
   /**
    * Default fields to select when joining with user/users tables
    * Prevents exposing sensitive user data (password, email, etc.)
@@ -199,31 +195,34 @@ export abstract class BaseService<
   // ============== Read Operations ==============
 
   async findAll(
-    filters?: TFilterParams,
+    filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
     // Implementation
   }
 
-  async findOneById(id: number, joinedTable?: string): Promise<TEntity> {
+  async findOneById(id: number, ...joinedTable: string[]): Promise<TEntity> {
     // Implementation
   }
 
-  async findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity> {
+  async findOneBySlug(
+    slug: string,
+    ...joinedTable: string[]
+  ): Promise<TEntity> {
     // Implementation
   }
 
   async findOneBy(
-    where: WhereCondition | WhereCondition[],
-    joinedTable: string | null
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
+    ...joinedTable: string[]
   ): Promise<TEntity> {
     // Implementation
   }
 
   async findManyBy(
-    where: WhereCondition,
-    joinedTable: string | null
+    where: WhereCondition<TEntity>,
+    ...joinedTable: string[]
   ): Promise<TEntity[]> {
     // Implementation
   }
@@ -243,8 +242,9 @@ export abstract class BaseService<
   }
 
   async findOneAndUpdate(
-    where: WhereCondition,
-    updateItemDto: Partial<TEntity>
+    where: WhereCondition<TEntity>,
+    updateItemDto: Partial<TEntity>,
+    ...joinedTables: string[]
   ): Promise<TEntity> {
     // Implementation
   }
@@ -255,7 +255,7 @@ export abstract class BaseService<
     // Implementation
   }
 
-  async deleteBy(where: WhereCondition): Promise<void> {
+  async deleteBy(where: WhereCondition<TEntity>): Promise<void> {
     // Implementation
   }
 
@@ -266,9 +266,9 @@ export abstract class BaseService<
    * Prevents over-fetching sensitive user data
    */
   private refactorWhereOptions(
-    where: WhereCondition | WhereCondition[],
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
     joinedTables: string[]
-  ): FindOptions {
+  ): FindOptions<TEntity> {
     const whereOptions = FindOptionsBuilder.create()
       .where(where)
       .relations(
@@ -338,7 +338,7 @@ See: **How to implement a User feature**
 ### Example: Manga Service
 
 ```ts
-export class MangaService extends BaseService<IManga, FindMangaParams> {
+export class MangaService extends BaseService<IManga> {
   constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
     // Inject repository and table name
     super(mangaRepository, 'manga')
