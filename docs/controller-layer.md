@@ -19,6 +19,8 @@
 
 The Controller Layer is responsible for handling HTTP requests and responses. It acts as the entry point to your application, receiving client requests, delegating them to the appropriate service, and sending formatted responses back to the client.
 
+Controllers are created by `composer.createModule`, which injects the feature's service as the first constructor argument (see [How to Add a New Feature](./add-feature.md)). Input validation is performed by route middleware before a handler runs.
+
 ## Core Responsibilities
 
 | Responsibility         | Description                                                                  |
@@ -33,6 +35,18 @@ The Controller Layer is responsible for handling HTTP requests and responses. It
 ## Core Abstraction: BaseController
 
 The `BaseController` abstract class provides a standardized implementation of common CRUD operations, reducing boilerplate code when creating new feature controllers.
+
+| Handler                      | Route (convention)   | Service call                            | Success response                                   |
+| ---------------------------- | -------------------- | --------------------------------------- | -------------------------------------------------- |
+| `findAll`                    | `GET /`              | `findAll(filters, pagination, sorting)` | `OkResponseWithMetadata` (offset, limit, total)    |
+| `findOneById`                | `GET /:id`           | `findOneById(id, ...req.relations)`     | `OkResponse`; 404 `AppError` when nothing is found |
+| `findOneBySlug`              | `GET /slug/:slug`    | `findOneBySlug(slug, ...req.relations)` | `OkResponse`; 404 `AppError` when nothing is found |
+| `create`                     | `POST /`             | `createOne(req.body)`                   | `CreatedResponse`                                  |
+| `update`                     | `PUT` / `PATCH /:id` | `update(id, req.body)`                  | `OkResponse`                                       |
+| `delete`                     | `DELETE /:id`        | `deleteById(id)`                        | `204` without a body                               |
+| `includeRelations(...names)` | middleware           | stores the names in `req.relations`     | calls `next()`                                     |
+
+All handlers are arrow-function properties wrapped in `catchAsync`, so rejected promises reach the global error handler. `BaseController` exposes only a subset of the service API: there is no handler for `createMany`, `findOneBy`, `findManyBy`, `deleteBy` or `findOneAndUpdate`, so add custom handlers when you need them.
 
 ```ts
 export abstract class BaseController<
@@ -105,7 +119,7 @@ export abstract class BaseController<
 
     if (!result)
       return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ ID: ${slug}`, 404)
+        new AppError(`لم يتم العثور على العنصر المرتبط بـ Slug: ${slug}`, 404)
       )
 
     new OkResponse(res, result).send()
@@ -170,16 +184,17 @@ export abstract class BaseController<
 
 ### Generic Parameters Explained
 
-| Parameter       | Description                                      | Example             |
-| --------------- | ------------------------------------------------ | ------------------- |
-| `TEntity`       | The entity type this controller handles          | `IManga` `IChapter` |
-| `TService`      | The service class that implements business logic | `MangaService`      |
-| `TFilterParams` | Filter parameters type for findAll operations    | `FindMangaParams`   |
+| Parameter  | Description                                              | Example              |
+| ---------- | -------------------------------------------------------- | -------------------- |
+| `TEntity`  | The entity type this controller handles                  | `IManga`, `IChapter` |
+| `TService` | The service class (must implement `AllService<TEntity>`) | `MangaService`       |
+
+`BaseController` takes only these two generics. Filter DTOs are not a generic parameter; they are applied on the route with `validateFilterDto`.
 
 ### Response Classes
 
 The controller uses standardized response classes such as `OkResponse`, `OkResponseWithMetadata`, and `CreatedResponse` for consistent API output.
-For detailed documentation, see:- Link**Response Handling**
+For detailed documentation, see **Response Handling** _(link to be added)_.
 
 ### Error Responses
 
@@ -193,7 +208,9 @@ return next(new AppError(`Item with ID: ${id} not found`, 404))
 // }
 ```
 
-For detailed documentation, see: Link**Error Handling**
+When a lookup returns nothing, the base handlers call `next(new AppError(message, 404))`. Exceptions thrown inside handlers are caught by `catchAsync` and forwarded to the global error handler. Note that the messages hard-coded in `findOneById` and `findOneBySlug` are written in Arabic.
+
+For detailed documentation, see **Error Handling** _(link to be added)_.
 
 ### Middleware Integration
 
@@ -204,7 +221,7 @@ For detailed documentation, see: Link**Error Handling**
 router.get(
   '/',
   validateFilterDto(FindMangaParams), // Parses and validates ?filter=[op]value
-  setPaginationAndSorting, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
+  applyPaginationAndSorting, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
   mangaController.findAll
 )
 ```
@@ -241,7 +258,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
 }
 ```
 
-> `service` must be the first dependency.
+> `service` must be the first dependency. Extra dependencies come after it and are supplied through `injectIntoController` of `composer.createModule`.
 
 ### Three Ways to Use BaseController Methods
 
@@ -260,6 +277,8 @@ router.get(
 ```
 
 **Option 2: Override Parent Method**
+
+Defining a property with the same name replaces the inherited handler.
 
 ```ts
 // In your controller class
