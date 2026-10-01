@@ -53,21 +53,21 @@ The API supports ten operators for query filtering. Operators are specified usin
 
 All query parameters (except reserved keywords: `search`, `sortBy`, `sortOrder`, `limit`, `page`) pass through the `validateFilterDto` middleware. This middleware:
 
-1. Validates parameters against the Entity's DTO properties
+1. Validates parameters against the DTO's properties
 
-2. Enforces `class-validator` decorator rules
+2. Enforces the `class-validator` decorator rules; an invalid value (for example an unknown enum value) is rejected with a validation error
 
-3. Automatically excludes invalid parameters
+3. Ignores parameters that are not declared in the DTO (they are dropped, not rejected)
 
-4. Passes validated filters to `res.locals.filterQueries`
+4. Passes the validated filters to `res.locals.filterQueries`
 
 ### Validation Example
 
 Consider this DTO:
 
 ```ts
-import { Expose, Type } from 'class-transformer'
-import { IsEnum, IsNumber, IsOptional, IsString } from 'class-validator'
+import { Expose } from 'class-transformer'
+import { IsEnum, IsOptional, IsString } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 
 export enum BookmarkStatus {
@@ -80,7 +80,7 @@ export enum BookmarkStatus {
 export class FindBookmarkParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsSting()
+  @IsString()
   mangaId?: number | null
 
   @Expose()
@@ -95,12 +95,12 @@ export class FindBookmarkParams extends FindParams {
 }
 ```
 
-**Request URL:** `_/api/v4/bookmarks?name=Atlas&status=complete`
+**Request URL:** `/api/v4/bookmarks?name=Atlas&status=complete`
 
 **Result:**
 
-- `name` parameter is automatically excluded (not in DTO)
-- Validation errors are thrown for status (invalid enum value)
+- `name` is ignored because `FindBookmarkParams` does not declare it
+- `status` fails validation because `complete` is not a `BookmarkStatus` value (the valid value is `completed`), so the request is rejected with a validation error
 
 ### Creating Filter DTOs
 
@@ -111,8 +111,8 @@ All filter DTOs must extend the base `FindParams` class, which provides common p
 ```ts
 export interface BaseFilterParams {
   id?: string
-  createdAt?: Date
-  updatedAt?: Date
+  createdAt?: string
+  updatedAt?: string
 }
 
 export type FilterParams<T> = BaseFilterParams & {
@@ -127,17 +127,17 @@ export class FindParams implements BaseFilterParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Date)
   @IsString()
-  createdAt?: Date
+  createdAt?: string
 
   @Expose()
   @IsOptional()
-  @Type(() => Date)
   @IsString()
-  updatedAt?: Date
+  updatedAt?: string
 }
 ```
+
+`FindParams` gives every filter DTO three inherited filters: `id`, `createdAt` and `updatedAt`. All three are validated as strings: ids are UUIDs, and dates may carry an operator prefix such as `[gt]2024-01-01`. `FilterParams<T>` (used by services and controllers) combines `BaseFilterParams` with the optional properties of the entity `T`.
 
 #### Creating Feature-Specific DTOs
 
@@ -194,29 +194,32 @@ export class FindChapterParams extends FindParams {
 
 #### DTO Creation Guidelines
 
-1. All properties are optional - Use `@IsOptional()` decorator
+1. **All properties are optional**: use the `@IsOptional()` decorator.
 
-2. Expose properties - Always use `@Expose()` for validation inclusion
+2. **Expose properties**: always use `@Expose()` so the property is included in validation.
 
-3. Reserved properties - Do not include `search`, `sortBy`, `sortOrder`, `limit`, `page`
+3. **Reserved names**: do not declare `search`, `sortBy`, `sortOrder`, `limit` or `page`.
 
-4. Number as String - Don NOT use `@IsNumber()` decorator for numeric fields
+4. **Numbers as strings**: do not use `@IsNumber()` for numeric fields; declare them with `@IsString()`, because a value may carry an operator prefix (for example `[gt]2023`).
 
-5. Type conversion - Avoid `@Type(() => number)` as it generates `NaN` for operator-prefixed values
+5. **No type conversion**: avoid `@Type(() => Number)`, as it produces `NaN` for operator-prefixed values.
 
-6. Enum validation - Can use `@IsEnum()`, but note that operator-prefixed values will fail validation
+6. **Enums**: `@IsEnum()` can be used, but operator-prefixed values (for example `[ne]completed`) will fail validation.
 
-7. Use `class-validator` package to set validation for each property that you see they suit your specifications.
+7. Use other `class-validator` decorators where they fit the property's expected format.
 
 ### Using Filters in Business Logic
 
 #### 1. Apply Middleware
 
+Register `validateFilterDto(YourFindParams)` on the list route. `BaseController.findAll` also needs the pagination and sorting middleware (see [Pagination & Sorting](#pagination--sorting)).
+
 ```ts
 router
   .get(
-    '/'
+    '/',
     validateFilterDto(FindChapterParams),
+    applyPaginationAndSorting,
     chapterController.findAll
   )
 ```
@@ -256,11 +259,13 @@ export abstract class BaseController<
 }
 ```
 
-**Impotant Notes:**
+**Important Notes:**
 
 - Since you're using the validateFilterDto middleware, you can access its results in any request handler through res.locals.filterQueries.
 
 - `FilterParams<T>` combines `BaseFilterParams` with the optional properties of `T`. `FindParams` implements `BaseFilterParams`, so DTOs that extend `FindParams` inherit the **id**, **createdAt**, and **updatedAt** filter properties.
+
+A feature controller can add route-specific filters to the validated ones before calling the service. Here the chapters of a given manga are listed:
 
 ```ts
 export class ChapterController extends BaseController<
@@ -299,7 +304,7 @@ export class ChapterController extends BaseController<
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral
+  TEntity extends LiteralObject
 > implements AllService<TEntity> {
   protected selectedUserProperties = {
     id: true,
@@ -310,7 +315,7 @@ export abstract class BaseService<
 
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
-    public table: string
+    public readonly table: string
   ) {}
 
   async findAll(
@@ -318,7 +323,7 @@ export abstract class BaseService<
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
       .orderBy(
         sorting
@@ -339,8 +344,15 @@ export abstract class BaseService<
 
 - Keep in mind that filters are used only for finding a group of rows (find many rows). Therefore, it's wise to use them only in methods that support finding multiple rows.
 
-Here, where the `QueriesFilter` class comes to play the main role. It's responsible to convert the plain object that contians values such as `[ne]value`, `[in]val1,val2`, and `[like]value` into readable object with `WhereCondition` interface, or into a raw SQL clauses.
-In abstraction of this class, it uses `Op`, an another object responisble to return `OperatorValue`s as a prelude to translate it to Specific-ORM operator.
+`BaseService.findAll` turns these inputs into a `FindOptions` object:
+
+1. `QueriesFilter().giveWhere(filters)` converts operator strings such as `[ne]value` into a `WhereCondition`.
+
+2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given).
+
+3. `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`).
+
+4. `repository.findAndCount(query.build())` returns `[rows, total]`.
 
 ##### The `QueriesFilter` Class
 
@@ -379,6 +391,8 @@ const filteredObj = queryFilter.giveWhere({
 // }
 ```
 
+Values are passed through as strings (for example `'19'`), and a field repeated with several operators becomes an array of operator objects; those conditions are combined with `OR` (in `giveRawWhereClause` too, e.g. `(age > ? OR age < ?)`).
+
 ###### Generating Raw SQL
 
 ```ts
@@ -392,10 +406,12 @@ const filteredObj = queryFilter.giveRawWhereClause({
 
 // Result:
 // {
-//   clause: 'age > ? AND age < ? AND title != ? AND id IN (?)',
+//   clause: '(age > ? OR age < ?) AND title != ? AND id IN (?)',
 //   parameters: ['19', '25', 'Node.js', ['19', '20', '21']]
 // }
 ```
+
+`clause` uses positional `?` placeholders and `parameters` lists the values in the same order; an `in` filter produces one placeholder whose parameter is an array.
 
 ## Pagination & Sorting
 
@@ -442,6 +458,15 @@ export class SortingParams {
 }
 ```
 
+| DTO                | Property    | Default       | Rules               |
+| ------------------ | ----------- | ------------- | ------------------- |
+| `PaginationParams` | `limit`     | `20`          | integer, minimum 1  |
+| `PaginationParams` | `offset`    | `0`           | integer, minimum 0  |
+| `SortingParams`    | `sortBy`    | `'createdAt'` | any string          |
+| `SortingParams`    | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'` |
+
+The parsed objects are stored in `res.locals.pagination` and `res.locals.sorting`.
+
 ### Using the `applyPaginationAndSorting` Middleware
 
 Apply the middleware in your routes to automatically parse pagination and sorting parameters from the request query:
@@ -453,6 +478,39 @@ router.get(
   applyPaginationAndSorting,
   mangaController.findAll
 )
+```
+
+The client sends `page` (not `offset`); the middleware converts it into `pagination.offset`. It reads these query parameters and stores the result in `res.locals`:
+
+| Query param | Default     | Result                                                                      |
+| ----------- | ----------- | --------------------------------------------------------------------------- |
+| `page`      | `1`         | converted to `pagination.offset` with `getOffsetByPageParam(page, limit)`   |
+| `limit`     | `20`        | `pagination.limit`                                                          |
+| `sortBy`    | `createdAt` | `sorting.sortBy`                                                            |
+| `sortOrder` | `DESC`      | `sorting.sortOrder` (`ASC` or `DESC`; any other value falls back to `DESC`) |
+
+```ts
+export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
+  const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
+  const limit = !isNaN(Number(req.query?.limit)) ? Number(req.query?.limit) : 20
+  const offset = getOffsetByPageParam(page, limit) ?? 0
+  const pagination: PaginationParams = {
+    offset,
+    limit: req.query.limit ? Number(req.query.limit) : 20
+  }
+  const sorting: SortingParams = {
+    sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
+    sortOrder:
+      req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
+        ? req.query.sortOrder
+        : 'DESC'
+  }
+
+  res.locals.pagination = pagination
+  res.locals.sorting = sorting
+
+  next()
+})
 ```
 
 ### Accessing Pagination and Sorting in Controllers
@@ -492,13 +550,15 @@ export class MangaController extends BaseController<IManga, MangaService> {
 }
 ```
 
+The base `findAll` takes three parameters. The `search` argument in the snippet above is an extra parameter that a feature service can add by overloading `findAll`.
+
 ### Using Pagination and Sorting in Business Logic
 
 The service layer receives the pagination and sorting parameters and applies them to the database query:
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral
+  TEntity extends LiteralObject
 > implements AllService<TEntity> {
   protected selectedUserProperties = {
     id: true,
@@ -509,7 +569,7 @@ export abstract class BaseService<
 
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
-    public table: string
+    public readonly table: string
   ) {}
 
   async findAll(
@@ -517,7 +577,7 @@ export abstract class BaseService<
     pagination?: PaginationParams,
     sorting?: SortingParams
   ): Promise<[TEntity[], number]> {
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
       .orderBy(
         sorting
@@ -536,4 +596,4 @@ export abstract class BaseService<
 
 #### The `FindOptionsBuilder`
 
-The `FindOptionsBuilder` provides a fluent API for constructing database queries. For detailed documentation on its usage and capabilities, see: Link**Using `FindOptionsBuilder`**
+The `FindOptionsBuilder` provides a fluent API for constructing database queries. For detailed documentation on its usage and capabilities, see [Using `FindOptionsBuilder`](./find-options-builder.md#using-findoptionsbuilder).
