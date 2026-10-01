@@ -42,8 +42,9 @@
 ## Core Abstraction of `FindOptions`
 
 ```ts
-import { Primitive, LiteralObject } from './args'
+import { Primitive } from './Primitive'
 import { OperatorValue } from '../constants/OperatorValue.type'
+import { LiteralObject } from './Objectliteral'
 
 export type WhereFieldValue<T> =
   Primitive | OperatorValue | WhereCondition<T> | WhereCondition<T>[]
@@ -131,6 +132,7 @@ For more detailed information about `IBaseRepository`, see: **[Base Repository I
 You have two options for creating `FindOptions`:
 
 - **Plain object**: simple and straightforward for basic queries.
+
 - **`FindOptionsBuilder`**: a fluent API with better readability for complex queries.
 
 ## Using a Plain Object
@@ -144,13 +146,13 @@ You have two options for creating `FindOptions`:
 Fields inside one condition object are combined with `AND`. The explicit `AND` key gives the same result.
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: { title: 'Node.js', type: 'A' }
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
     AND: [{ title: 'Node.js', type: 'A' }]
   }
@@ -162,13 +164,13 @@ const findOptions: FindOptions = {
 An array of conditions (or the explicit `OR` key) combines them with `OR`.
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: [{ id: 1 }, { id: 2 }]
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: { OR: [{ id: 1 }, { id: 2 }] }
 }
 ```
@@ -178,23 +180,17 @@ const findOptions: FindOptions = {
 Combine the `AND` and `OR` keys to nest logic. Each entry inside `AND` / `OR` must be a condition object.
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
-    AND: [
-      { title: "Node.js" },
-      OR: [{type: 'A'}, {type: 'B'} ]
-    ]
+    AND: [{ title: 'Node.js' }, { OR: [{ type: 'A' }, { type: 'B' }] }]
   }
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
-    OR: [
-      {type: 'B'},
-      AND: [{type: 'A'}, { title: "Node.js" } ]
-    ]
+    OR: [{ type: 'B' }, { AND: [{ type: 'A' }, { title: 'Node.js' }] }]
   }
 }
 ```
@@ -381,10 +377,7 @@ Equivalent SQL:
 To use OR, pass an array of conditions:
 
 ```ts
-findOptions.where([
-  title: 'GraphQL',
-  title: 'RESTfull API'
-])
+findOptions.where([{ title: 'GraphQL' }, { title: 'RESTfull API' }])
 ```
 
 Equivalent SQL:
@@ -402,12 +395,9 @@ You can combine logical operators using `AND` and `OR` keys.
 ```ts
 findOptions.where({
   AND: [
-    name: 'Published author!',
-    OR: [
-      title: 'GraphQL',
-      title: 'RESTfull API'
-    ]
-  ],
+    { name: 'Published author!' },
+    { OR: [{ title: 'GraphQL' }, { title: 'RESTfull API' }] }
+  ]
 })
 ```
 
@@ -423,12 +413,9 @@ Equivalent SQL:
 ```ts
 findOptions.where({
   OR: [
-    title: 'RESTfull API'
-    AND: [
-      title: 'GraphQL',
-      name: 'Published author!',
-    ]
-  ],
+    { title: 'RESTfull API' },
+    { AND: [{ title: 'GraphQL' }, { name: 'Published author!' }] }
+  ]
 })
 ```
 
@@ -473,10 +460,7 @@ Equivalent SQL:
 
 ```ts
 findOptions.andWhere({
-  OR: [
-    title: 'RESTfull API'
-    title: 'GraphQL',
-  ],
+  OR: [{ title: 'RESTfull API' }, { title: 'GraphQL' }]
 })
 ```
 
@@ -595,7 +579,7 @@ findOptions.select({
 
 - Use nested objects to control inclusion/exclusion for sub-objects
 
-` Ideal for optimizing queries and avoiding unnecessary data
+- Ideal for optimizing queries and avoiding unnecessary data
 
 ### `andSelect` Method:
 
