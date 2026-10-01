@@ -38,7 +38,7 @@ export interface IReadService<TEntity> {
    * Finds a single entity by its ID
    * @param joinedTable - Optional relations to include (e.g., 'user', 'category')
    */
-  findOneById(id: number, ...joinedTable: string[]): Promise<TEntity>
+  findOneById(id: string, ...joinedTable: string[]): Promise<TEntity>
 
   /**
    * Finds a single entity by its slug (URL-friendly identifier)
@@ -76,7 +76,7 @@ Handles all read-related operations:
 
 - Custom query conditions
 
-#### Write Service Interface
+#### 2. Write Service Interface
 
 ```ts
 export interface IWriteService<TEntity> {
@@ -93,14 +93,15 @@ export interface IWriteService<TEntity> {
   /**
    * Updates an entity by its ID
    */
-  update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity>
+  update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity>
 
   /**
    * Finds an entity by condition and updates it
    */
   findOneAndUpdate(
     where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>
+    updateItemDto: Partial<TEntity>,
+    ...joinedTables: string[]
   ): Promise<TEntity>
 }
 ```
@@ -115,14 +116,14 @@ Handles all write-related operations:
 
 - Find-and-update operations
 
-#### Delete Service Interface
+#### 3. Delete Service Interface
 
 ```ts
 export interface IDeleteService<TEntity> {
   /**
    * Deletes an entity by its ID
    */
-  deleteById(id: number): Promise<void>
+  deleteById(id: string): Promise<void>
 
   /**
    * Deletes entities matching a condition
@@ -157,16 +158,17 @@ This ensures that services implementing `AllService` support full CRUD functiona
 
 The service layer relies on several utility types to standardize operations:
 
-| Type               | Purpose                                          |
-| ------------------ | ------------------------------------------------ |
-| `TFilterParams`    | Defines available filters for findAll operations |
-| `PaginationParams` | Controls page number, page size, and offset      |
-| `SortingParams`    | Defines sorting field and direction              |
-| `WhereCondition`   | Represents custom query conditions               |
+| Type               | Purpose                                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| `FilterParams<T>`  | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields |
+| `PaginationParams` | Controls page number, page size, and offset                                                         |
+| `SortingParams`    | Defines sorting field and direction                                                                 |
+| `WhereCondition`   | Represents custom query conditions                                                                  |
 
 For detailed documentation, see:
 
 - [Query Parameters (filters, pagination, sorting)](./query-params.md)
+
 - [FindOptionsBuilder: how to build find options](./find-options-builder.md)
 
 ## BaseService Implementation
@@ -175,7 +177,7 @@ The `BaseService` abstract class provides a **default implementation** of all se
 
 ```ts
 export abstract class BaseService<
-  TEntity extends ObjectLiteral
+  TEntity extends LiteralObject
 > implements AllService<TEntity> {
   /**
    * Default fields to select when joining with user/users tables
@@ -190,7 +192,7 @@ export abstract class BaseService<
 
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
-    public table: string
+    public readonly table: string
   ) {}
 
   // ============== Read Operations ==============
@@ -203,7 +205,7 @@ export abstract class BaseService<
     // Implementation
   }
 
-  async findOneById(id: number, ...joinedTable: string[]): Promise<TEntity> {
+  async findOneById(id: string, ...joinedTable: string[]): Promise<TEntity> {
     // Implementation
   }
 
@@ -238,7 +240,7 @@ export abstract class BaseService<
     // Implementation
   }
 
-  async update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+  async update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity> {
     // Implementation
   }
 
@@ -252,7 +254,7 @@ export abstract class BaseService<
 
   // ============== Delete Operations ==============
 
-  async deleteById(id: number): Promise<void> {
+  async deleteById(id: string): Promise<void> {
     // Implementation
   }
 
@@ -263,38 +265,31 @@ export abstract class BaseService<
   // ============== Private Helpers ==============
 
   /**
-   * Applies where, relations, and user field selection when joining user tables
-   * Prevents over-fetching sensitive user data
+   * Builds the find options for a where condition and the requested relations.
+   * Relations named `user` or `users` are limited to `selectedUserProperties`
+   * through the relation's own `select`, so root fields are never filtered out.
    */
   private refactorWhereOptions(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
     joinedTables: string[]
   ): FindOptions<TEntity> {
-    const whereOptions = FindOptionsBuilder.create<TEntity>()
+    const userRelations = ['user', 'users']
+
+    const relations = joinedTables.reduce((map, table) => {
+      if (!table) return map
+
+      return {
+        ...map,
+        [table]: userRelations.includes(table)
+          ? { select: this.selectedUserProperties }
+          : true
+      }
+    }, {} as RelationConfig<TEntity>)
+
+    return FindOptionsBuilder.create<TEntity>()
       .where(where)
-      .relations(
-        joinedTables.reduce((map, table) => {
-          if (table)
-            return {
-              ...map,
-              [table]: true
-            }
-
-          return map
-        }, {})
-      )
-
-    if (joinedTables.includes('user')) {
-      whereOptions.select({
-        user: this.selectedUserProperties
-      })
-    } else if (joinedTables.includes('users')) {
-      whereOptions.select({
-        users: this.selectedUserProperties
-      })
-    }
-
-    return whereOptions.build()
+      .relations(relations)
+      .build()
   }
 }
 ```
@@ -302,8 +297,11 @@ export abstract class BaseService<
 ### How the Base Methods Work
 
 - **`findAll`** builds a `FindOptions` with `FindOptionsBuilder`: the filters go through `QueriesFilter().giveWhere(...)`, `sorting` becomes `orderBy`, and `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`). It then calls `repository.findAndCount(...)` and returns `[rows, total]`. See [Query Parameters](./query-params.md).
+
 - **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept optional relation names as trailing parameters (`...joinedTable`). The private helper `refactorWhereOptions` turns the `where` condition and the relation names into a `FindOptions` object.
+
 - **`createOne`, `createMany`, `update`, `findOneAndUpdate`, `deleteById`, `deleteBy`** are the write and delete operations, delegating to the repository.
+
 - **`refactorWhereOptions`** (private) maps the relation names to the `relations` option. When a relation is named `user` or `users`, it adds `select: selectedUserProperties` to that relation's configuration, so only non-sensitive user fields are loaded and root fields are untouched (see [User Field Selection](#user-field-selection)).
 
 ### Dependency Injection
@@ -317,7 +315,7 @@ constructor(
 
 The `BaseService` receives two dependencies:
 
-- `repository`: The data access layer implementation (following `IBaseRepository`). t's important to be the first dependency. `composer.createModule` injects the repository first, followed by any `injectIntoService` entries.
+- `repository`: The data access layer implementation (following `IBaseRepository`). It's important to be the first dependency. `composer.createModule` injects the repository first, followed by any `injectIntoService` entries.
 
 - `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property.
 
