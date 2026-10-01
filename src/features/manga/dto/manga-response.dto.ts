@@ -66,7 +66,7 @@ export class MnagaResponseDto {
   userId: number
 
   @IsString()
-  createAt: Date
+  createdAt: Date
 
   @IsString()
   updatedAt: Date
