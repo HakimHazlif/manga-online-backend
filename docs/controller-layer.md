@@ -37,8 +37,7 @@ The `BaseController` abstract class provides a standardized implementation of co
 ```ts
 export abstract class BaseController<
   TEntity,
-  TService extends AllService<TEntity>,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
+  TService extends AllService<TEntity>
 > {
   constructor(protected readonly service: TService) {}
 
@@ -50,7 +49,7 @@ export abstract class BaseController<
    */
   findAll = catchAsync(async (req, res, next) => {
     // Extract metadata from res.locals (set by middleware)
-    const filters: TFilterParams = res.locals.filterQueries
+    const filters: FilterParams<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams = res.locals.sorting
 
@@ -232,11 +231,7 @@ See: Link**How to implement a User feature**
 **Example: Manga Controller**
 
 ```ts
-export class MangaController extends BaseController<
-  IManga,
-  MangaService,
-  FindMangaParams
-> {
+export class MangaController extends BaseController<IManga, MangaService> {
   constructor(mangaService: MangaService) {
     super(mangaService)
   }
