@@ -37,14 +37,13 @@
 
 ## Overview
 
-To provide a kind of find object that implicitly contains `where`, `select`, `relations`, `orderBy`, `skip`, and `take` clauses, we aim to pass this object as `FindOptions` signature to **ORM-specific modules'** find methods. This abstraction ensures consistency across different database implementations and simplifies query construction.
+`FindOptions<T>` is an ORM-agnostic object that describes a query through the `where`, `select`, `relations`, `orderBy`, `skip` and `take` clauses. Services build it (preferably with `FindOptionsBuilder`) and pass it to the `IBaseRepository` methods; each ORM adapter then translates it into its own query format. This keeps query construction consistent across database implementations.
 
 ## Core Abstraction of `FindOptions`
 
 ```ts
-import { Primitive } from '../../adapters/prisma/prisma.args'
+import { Primitive, LiteralObject } from './args'
 import { OperatorValue } from '../constants/OperatorValue.type'
-import { ObjectLiteral } from './Objectliteral'
 
 export type WhereFieldValue<T> =
   Primitive | OperatorValue | WhereCondition<T> | WhereCondition<T>[]
@@ -109,34 +108,40 @@ export interface FindAndUpdateOptions<T> {
 
 Each interface aims to determine its responsibility and achieve its purpose. Several `IBaseRepository` methods receive `WhereCondition` and `FindOptions`:
 
-| `IBaseRepository` method | interface                                    |
-| ------------------------ | -------------------------------------------- |
-| `find`                   | `FindOptions<T>`                             |
-| `findAndCount`           | `FindOptions<T>`                             |
-| `findOne`                | `FindOptions<T>`                             |
-| `findOneBy`              | `WhereCondition<T>` or `WhereCondition<T>[]` |
-| `update`                 | `UpdateOptions<T>`                           |
-| `findOneAndUpdate`       | `FindAndUpdateOptions<T>`                    |
-| `findOneAndDelete`       | `WhereCondition<T>`                          |
-| `delete`                 | `WhereCondition<T>` or `WhereCondition<T>[]` |
-| `getCount`               | `FindOptions<T>`                             |
-| `increment`              | `WhereCondition<T>`                          |
+| `IBaseRepository` method              | Argument type                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `find`                                | `FindOptions<T>` (optional)                                            |
+| `findAndCount`                        | `FindOptions<T>` (optional)                                            |
+| `findOne`                             | `FindOptions<T>`                                                       |
+| `findOneBy`                           | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
+| `findOneById`                         | the `id` only (no options object)                                      |
+| `getCount`                            | `FindOptions<T>`                                                       |
+| `aggregate`                           | `AggregateOptions<T>` (with an optional `groupBy`)                     |
+| `create` / `createOne` / `createMany` | `CreateOptions<T>`: `{ data: Partial<T> }` or `{ data: Partial<T>[] }` |
+| `update`                              | `UpdateOptions<T>`                                                     |
+| `findOneAndUpdate`                    | `FindAndUpdateOptions<T>`                                              |
+| `findOneAndDelete`                    | `WhereCondition<T>`                                                    |
+| `delete`                              | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
+| `increment`                           | `WhereCondition<T>`, plus `propertyPath` and `value`                   |
 
 For more detailed information about `IBaseRepository`, see: **[Base Repository Interface](./repository-layer.md#base-repository-interface)**
 
 ## Two Approaches
 
-You have two options for creating FindOptions:
+You have two options for creating `FindOptions`:
 
-Using a Plain Object - Simple and straightforward for basic queries
-
-Using `FindOptionsBuilder` - Fluent API with better readability for complex queries
+- **Plain object**: simple and straightforward for basic queries.
+- **`FindOptionsBuilder`**: a fluent API with better readability for complex queries.
 
 ## Using a Plain Object
+
+`FindOptions` is generic (`FindOptions<T>`, where `T` is the entity interface, e.g. `IManga`).
 
 ### `WhereCondition`
 
 **AND Operation**
+
+Fields inside one condition object are combined with `AND`. The explicit `AND` key gives the same result.
 
 ```ts
 const findOptions: FindOptions = {
@@ -154,6 +159,8 @@ const findOptions: FindOptions = {
 
 **OR Operation**
 
+An array of conditions (or the explicit `OR` key) combines them with `OR`.
+
 ```ts
 const findOptions: FindOptions = {
   where: [{ id: 1 }, { id: 2 }]
@@ -167,6 +174,8 @@ const findOptions: FindOptions = {
 ```
 
 **Nested OR with AND**
+
+Combine the `AND` and `OR` keys to nest logic. Each entry inside `AND` / `OR` must be a condition object.
 
 ```ts
 const findOptions: FindOptions = {
@@ -194,6 +203,8 @@ const findOptions: FindOptions = {
 
 **Include Specific Fields**
 
+`true` includes a field; use a nested object to pick the fields of a relation.
+
 ```ts
 const findOptions: FindOptions<T> = {
   select: {
@@ -208,6 +219,8 @@ const findOptions: FindOptions<T> = {
 ```
 
 **Exclude Fields**
+
+`false` excludes a field; every other field is included by default.
 
 ```ts
 const userOptions: FindOptions<T> = {
@@ -231,6 +244,8 @@ const findOptions: FindOptions<T> = {
 ```
 
 **Complex Relations with Configuration**
+
+A relation can take its own `where`, `select`, `relations` and `orderBy`.
 
 ```ts
 const findOptions: FindOptions<T> = {
@@ -288,7 +303,7 @@ const findOptions: FindOptions<T> = {
 ## Using `FindOptionsBuilder`
 
 The best practice is to use `FindOptionsBuilder` in business logic within the service layer for better readability and maintainability.
-You must to add the Entity/Model interface as a generic type, or the class will cosider it as `unknown`
+Pass the entity/model interface as the generic type (for example `FindOptionsBuilder.create<IManga>()`); otherwise the builder treats the entity as `unknown`.
 
 ### Create an Instance
 
@@ -765,7 +780,7 @@ Equivalent SQL:
 ### Complete Example
 
 ```ts
-const options = FindOptionsBuilder.create()
+const options = FindOptionsBuilder.create<IPost>()
   .where({
     AND: [
       { isPublished: true },
