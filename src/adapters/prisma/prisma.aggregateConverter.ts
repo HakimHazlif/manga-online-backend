@@ -3,7 +3,8 @@ import {
   AggregateConfig,
   AggregateOptions
 } from '../../core/ports/AggregateOptions'
-import { AggregateResult, Primitive, PrismaGroupByArgs } from './prisma.args'
+import { AggregateResult, Primitive } from '../../core/ports/args'
+import { PrismaGroupByArgs } from './prisma.args'
 import { PrismaConverter } from './prisma.converter'
 
 type PrismaAggregateArgs = Omit<PrismaGroupByArgs, 'by'> & {

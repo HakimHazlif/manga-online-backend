@@ -13,9 +13,6 @@ import {
 } from '../../core/ports/BaseRepository'
 import { ModelSelectorConfig, PrismaSelectorsMap } from './prisma.selectors'
 import {
-  AggregateResult,
-  LiteralObject,
-  Primitive,
   PrismaCountArgs,
   PrismaCreateArgs,
   PrismaDeleteArgs,
@@ -28,6 +25,7 @@ import { AggregateOptions } from '../../core/ports/AggregateOptions'
 import { aggregateOperators } from '../../core/aggergates'
 import { Prisma } from '../../../prisma/generated/prisma/client'
 import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
+import { AggregateResult, LiteralObject } from '../../core/ports/args'
 
 /**
  * PrismaRepositoryAdapter

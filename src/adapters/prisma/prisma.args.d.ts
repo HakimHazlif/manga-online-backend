@@ -3,29 +3,8 @@ import {
   MangaScalarFieldEnum,
   MangaScalarWhereWithAggregatesInput
 } from '../../../prisma/generated/prisma/internal/prismaNamespace'
-import { SelectConfig } from '../../core/ports/RepositoryOptions'
-
-type Primitive =
-  | string
-  | number
-  | bigint
-  | Date
-  | symbol
-  | null
-  | undefined
-  | boolean
-
-interface LiteralObject {
-  [key: string]:
-    | Primitive
-    | Array<Primitive>
-    | Array<LiteralObject>
-    | LiteralObject
-}
-
-interface OrderConfig {
-  [key: string]: 'asc' | 'desc'
-}
+import { LiteralObject } from '../../core/ports/args'
+import { OrderConfig, SelectConfig } from '../../core/ports/RepositoryOptions'
 
 export interface PrismaFindArgs {
   where?: LiteralObject
@@ -76,8 +55,4 @@ export interface PrismaGroupByArgs {
   _sum?: LiteralObject | true
   _min?: LiteralObject | true
   _max?: LiteralObject | true
-}
-
-export interface AggregateResult {
-  [key: string]: Primitive
 }
