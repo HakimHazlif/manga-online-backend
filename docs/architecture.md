@@ -1,4 +1,4 @@
-# Application infrasctructure:
+# Application Infrastructure
 
 ## Overview
 
@@ -6,7 +6,7 @@ To implement the Dependency Inversion Principle (the fifth SOLID principle), we'
 
 The fundamental goal is to prevent our application from being tightly coupled to a single ORM module. Instead, we've built an infrastructure that makes the backend adaptable to different ORM technologies without compromising the application's core logic.
 
-The project currently provides adapters for **TypeORM** and Prisma, and both can live side by side in the same codebase. Business code depends only on ORM-agnostic contracts (such as `IBaseRepository` and `FindOptions`), and each ORM adapter translates those contracts into ORM-specific calls.
+The project currently provides adapters for **TypeORM** and **Prisma**, and both can live side by side in the same codebase. Business code depends only on ORM-agnostic contracts (such as `IBaseRepository` and `FindOptions`), and each ORM adapter translates those contracts into ORM-specific calls.
 
 ## Design Philosophy
 
@@ -31,6 +31,19 @@ graph TD
     C --> C3[Drizzle]
 ```
 
+Drizzle is shown only to illustrate that any additional ORM can be supported by implementing the same ports.
+
+The pieces fit together as follows:
+
+| Element            | Location                                | Role                                                                                     |
+| ------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| ORM ports          | `src/core/ports/`                       | Contracts the core depends on (`IBaseRepository`, `OrmModule`, `RepoRegistry`)           |
+| ORM adapters       | `src/adapters/<orm>/`                   | Per-ORM implementations such as `TypeOrmRepositoryAdapter` and `PrismaRepositoryAdapter` |
+| `OrmModuleFactory` | `src/core/factory/ormModuleFactory.ts`  | Selects the ORM and returns `{ ormModule, composer }`                                    |
+| `composer`         | exported from `src/config/ormModule.ts` | Builds each feature's repository → service → controller chain (`composer.createModule`)  |
+
+See [How to Add a New Feature](./add-feature.md) for how a feature is wired together.
+
 # Layered Architecture
 
 ## Overview
@@ -48,6 +61,18 @@ graph TD
     E --> |Data access layer| F[ORM]
     F --> G[(Database)]
 ```
+
+Each hop in the lifecycle has one job:
+
+| Layer          | What it does                                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes         | Map endpoints to controller methods and attach middleware in order (authentication, permissions, DTO validation, filter/pagination parsing) |
+| Controllers    | Read the request (params, body, `res.locals`), call the service, and format the response                                                    |
+| Services       | Apply business rules and build the query (`FindOptions`, usually through `FindOptionsBuilder`)                                              |
+| Repositories   | Implement `IBaseRepository` through an ORM adapter                                                                                          |
+| ORM / Database | Execute the query                                                                                                                           |
+
+Input validation is done by route middleware (`validateBodyDto`, `validateFilterDto`) before the controller handler runs.
 
 ## Layer Responsibilities
 
@@ -117,7 +142,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
-    mangaController.creat
+    mangaController.create
   )
 
 // more routes
