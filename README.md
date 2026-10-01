@@ -291,7 +291,7 @@ const AppDataSource = new DataSource({
 ## create the builder instance:
 
 ```ts
-const findOptions = FindOptionsBuilder.create()
+const findOptions = FindOptionsBuilder.create<T>()
 ```
 
 ## Build the FindOptions
@@ -331,7 +331,7 @@ const options = findOptions
 ### Typical Usage Pattern
 
 ```ts
-const options = FindOptionsBuilder.create()
+const options = FindOptionsBuilder.create<T>()
   .where({ isPublished: true })
   .take(20)
   .build()
