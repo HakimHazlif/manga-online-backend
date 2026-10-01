@@ -54,8 +54,9 @@ graph TD
 The repository layer isolates data persistence logic from the rest of the application.
 
 ```ts
-export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity> {
+export class TypeOrmRepositoryAdapter<
+  TEntity extends ObjectLiteral
+> implements IBaseRepository<TEntity> {
   //  implement contract signatures
 }
 ```
@@ -65,7 +66,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
 The service layer contains all business rules and use cases.
 
 ```ts
-export class MangaService extends BaseService<IManga, FindMangaParams> {
+export class MangaService extends BaseService<IManga> {
   constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
     super(mangaRepository, 'manga')
   }
@@ -79,11 +80,7 @@ export class MangaService extends BaseService<IManga, FindMangaParams> {
 The controller layer handles HTTP requests and responses.
 
 ```ts
-export class MangaController extends BaseController<
-  IManga,
-  MangaService,
-  FindMangaParams
-> {
+export class MangaController extends BaseController<IManga, MangaService> {
   constructor(mangaService: MangaService) {
     super(mangaService)
   }
