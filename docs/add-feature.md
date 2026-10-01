@@ -86,7 +86,7 @@ import { IChapter } from './chapter.interface'
 import { BaseService } from '../../core/services/base.service'
 import { OrmModule } from '../../core/ports/OrmModule'
 
-export class ChapterService extends BaseService<IChapter, FindChapterParams> {
+export class ChapterService extends BaseService<IChapter> {
   constructor(
     protected readonly chapterRepository: IBaseRepository<IChapter>,
     private readonly ormModule: OrmModule
@@ -110,8 +110,7 @@ Create a controller file (e.g., `chapter.controller.ts`). Extend `BaseController
 ```ts
 export class ChapterController extends BaseController<
   IChapter,
-  ChapterService,
-  FindChapterParams
+  ChapterService
 > {
   constructor(chapterService: ChapterService) {
     super(chapterService)
