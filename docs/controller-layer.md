@@ -23,14 +23,14 @@ Controllers are created by `composer.createModule`, which injects the feature's 
 
 ## Core Responsibilities
 
-| Responsibility         | Description                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| Request Parsing        | Extracts and validates data from request parameters, body, and query strings |
-| Input Validation       | Ensures incoming data meets basic format requirements                        |
-| Service Delegation     | Calls the appropriate service methods to execute business logic              |
-| Response Formatting    | Structures and sends HTTP responses with proper status codes                 |
-| Error Handling         | Catches exceptions and transforms them into appropriate HTTP error responses |
-| Middleware Integration | Applies pre-processing logic (authentication, validation, etc.)              |
+| Responsibility         | Description                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Request Parsing        | Extracts and validates data from request parameters, body, and query strings                                        |
+| Input Validation       | Handled by route middleware (`validateBodyDto`, `validateFilterDto`, `validRequiredParams`) before the handler runs |
+| Service Delegation     | Calls the appropriate service methods to execute business logic                                                     |
+| Response Formatting    | Structures and sends HTTP responses with proper status codes                                                        |
+| Error Handling         | Catches exceptions and transforms them into appropriate HTTP error responses                                        |
+| Middleware Integration | Applies pre-processing logic (authentication, validation, etc.)                                                     |
 
 ## Core Abstraction: BaseController
 
@@ -96,7 +96,7 @@ export abstract class BaseController<
 
     const relations = req.relations || []
 
-    const result = await this.service.findOneById(Number(id), ...relations)
+    const result = await this.service.findOneById(id, ...relations)
 
     if (!result)
       return next(
@@ -119,7 +119,7 @@ export abstract class BaseController<
 
     if (!result)
       return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ Slug: ${slug}`, 404)
+        new AppError(`لم يتم العثور على العنصر المرتبط بـ slug: ${slug}`, 404)
       )
 
     new OkResponse(res, result).send()
@@ -131,7 +131,7 @@ export abstract class BaseController<
    * Creates a new entity
    * @route POST /api/resource
    */
-  creat = catchAsync(async (req, res, next) => {
+  create = catchAsync(async (req, res, next) => {
     const newItem = req.body
 
     const item = await this.service.createOne(newItem)
@@ -147,7 +147,7 @@ export abstract class BaseController<
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const updatedItem = req.body
-    const item = await this.service.update(Number(id), updatedItem)
+    const item = await this.service.update(id, updatedItem)
 
     new OkResponse(res, item).send()
   })
@@ -161,7 +161,7 @@ export abstract class BaseController<
   delete = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    await this.service.deleteById(Number(id))
+    await this.service.deleteById(id)
 
     res.sendStatus(204)
   })
@@ -216,6 +216,8 @@ For detailed documentation, see **Error Handling** _(link to be added)_.
 
 #### Filter and Pagination Middleware
 
+`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. The pagination middleware parses pagination and sorting and stores them in `res.locals.pagination` and `res.locals.sorting`. `findAll` reads all three.
+
 ```ts
 // In your routes file
 router.get(
@@ -230,6 +232,8 @@ For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
 #### Relation Inclusion Middleware
 
+`includeRelations(...names)` stores the relation names in `req.relations`. `findOneById` and `findOneBySlug` spread them into the service call (`...relations`), which loads them together with the entity.
+
 ```ts
 // Include related entities in the response
 router.get(
@@ -243,7 +247,7 @@ router.get(
 
 Do not use `BaseController` for User-related controllers (`UserController`, `AuthController`, `OAuthController`). User authentication and authorization have unique security requirements that require custom implementations.
 
-See: Link**How to implement a User feature**
+See: **How to implement a User feature** _(link to be added)_.
 
 **Example: Manga Controller**
 
@@ -270,8 +274,8 @@ When defining routes, you have three options for using controller methods:
 // Simplest approach - use the inherited method as-is
 router.get(
   '/',
-  setFilter,
-  setPaginationAndSorting,
+  validateFilterDto(FindMangaParams),
+  applyPaginationAndSorting,
   mangaController.findAll // ← Direct use of parent method
 )
 ```
@@ -288,7 +292,7 @@ export class MangaController extends BaseController<...> {
     // Custom implementation
     console.log('Custom logging for manga findAll')
 
-    // Or completely custom logic
+    // Fully custom logic replaces the inherited handler
     const [results, total] = await this.service.findAllWithCustomLogic()
     new OkResponseWithMetadata(res, results, 0, 10, total).send()
   })
