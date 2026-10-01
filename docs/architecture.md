@@ -6,6 +6,8 @@ To implement the Dependency Inversion Principle (the fifth SOLID principle), we'
 
 The fundamental goal is to prevent our application from being tightly coupled to a single ORM module. Instead, we've built an infrastructure that makes the backend adaptable to different ORM technologies without compromising the application's core logic.
 
+The project currently provides adapters for **TypeORM** and Prisma, and both can live side by side in the same codebase. Business code depends only on ORM-agnostic contracts (such as `IBaseRepository` and `FindOptions`), and each ORM adapter translates those contracts into ORM-specific calls.
+
 ## Design Philosophy
 
 We're not aiming for unnecessary complexity. Our focus is on:
@@ -53,9 +55,11 @@ graph TD
 
 The repository layer isolates data persistence logic from the rest of the application.
 
+It is defined by the `IBaseRepository<TEntity>` contract and implemented once per ORM by an adapter (for example `TypeOrmRepositoryAdapter`). Services depend on the contract, never on a concrete ORM. See [Repository Layer](./repository-layer.md).
+
 ```ts
 export class TypeOrmRepositoryAdapter<
-  TEntity extends ObjectLiteral
+  TEntity extends LiteralObject
 > implements IBaseRepository<TEntity> {
   //  implement contract signatures
 }
@@ -64,6 +68,8 @@ export class TypeOrmRepositoryAdapter<
 ### 2. Service Layer (Business Logic)
 
 The service layer contains all business rules and use cases.
+
+Services extend `BaseService`, which provides default CRUD behavior on top of an `IBaseRepository` and uses `FindOptionsBuilder` to describe queries. The repository is the first constructor argument and the table name is passed to `super`. See [Service Layer](./service-layer.md).
 
 ```ts
 export class MangaService extends BaseService<IManga> {
@@ -79,6 +85,8 @@ export class MangaService extends BaseService<IManga> {
 
 The controller layer handles HTTP requests and responses.
 
+Controllers extend `BaseController`, which provides ready-made handlers (`findAll`, `findOneById`, `findOneBySlug`, `create`, `update`, `delete`) and the `includeRelations` middleware. The service is the first constructor argument. See [Controller Layer](./controller-layer.md).
+
 ```ts
 export class MangaController extends BaseController<IManga, MangaService> {
   constructor(mangaService: MangaService) {
@@ -93,12 +101,18 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
 The route layer maps HTTP endpoints to controller methods.
 
+Routes also declare the middleware chain of each endpoint, in execution order: authentication and permission checks, DTO validation, filter and pagination parsing, and finally the controller handler.
+
 ```ts
 const router = express.Router()
 
 router
   .route('/')
-  .get(setFilter, setPaginationAndSorting, mangaController.findAll)
+  .get(
+    validateFilterDto(FindMangaParams),
+    applyPaginationAndSorting,
+    mangaController.findAll
+  )
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
