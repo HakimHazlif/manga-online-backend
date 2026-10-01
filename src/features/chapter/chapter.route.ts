@@ -30,8 +30,8 @@ router
   )
   .post(
     authController.authProtect,
-    validateBodyDto(CreateChapterDto),
     permissionController.restrictTo('add_chapter'),
+    validateBodyDto(CreateChapterDto),
     chapterController.create
   )
 

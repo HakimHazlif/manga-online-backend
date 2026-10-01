@@ -21,8 +21,8 @@ router
   )
   .post(
     authController.authProtect,
-    validateBodyDto(CreateCategoryDto),
     permissionController.restrictTo('add_category'),
+    validateBodyDto(CreateCategoryDto),
     categoryController.create
   )
 

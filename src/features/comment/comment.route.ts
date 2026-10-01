@@ -80,9 +80,9 @@ export function createCommentRouter(
   router.route('/admin').get(
     // read comments of a manga, chapter, and post by admin
     authController.authProtect,
-    validRequiredParams(),
     permissionController.restrictTo('view_all_comments'),
     restrictToUser,
+    validRequiredParams(),
     applyPaginationAndSorting,
     commentController.getAllCommentsByResource
   )
@@ -108,16 +108,16 @@ export function createCommentRouter(
     .patch(
       // update a comment or reply
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('edit_comment'),
+      validRequiredParams(requiredParams),
       validateBodyDto(UpdateCommentDto),
       commentController.updateOwnComment
     )
     .delete(
       // delete a comment or reply
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('edit_comment'),
+      validRequiredParams(requiredParams),
       commentController.deleteOwnComment
     )
 
@@ -126,8 +126,8 @@ export function createCommentRouter(
     .route('/:commentId/images')
     .post(
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('edit_comment'),
+      validRequiredParams(requiredParams),
       commentController.doesTheCommentExist,
       commentImageUploader.uploadCommentImages,
       commentImageUploader.resizeCommentImages,
@@ -136,8 +136,8 @@ export function createCommentRouter(
     )
     .delete(
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('edit_comment'),
+      validRequiredParams(requiredParams),
       commentController.doesTheCommentExist,
       validateBodyDto(DeleteCommentImagesDto),
       commentController.updateCommentBydeleteImages
@@ -156,9 +156,9 @@ export function createCommentRouter(
     // read replies of a comment or reply
     '/:commentId/replies/admin',
     authController.authProtect,
-    validRequiredParams(requiredParams),
     permissionController.restrictTo('view_all_comments'),
     restrictToUser,
+    validRequiredParams(requiredParams),
     applyPaginationAndSorting,
     commentController.getAllCommentsByResource
   )
@@ -168,25 +168,25 @@ export function createCommentRouter(
     .get(
       // read a comment by admin
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('view_all_comments'),
       restrictToUser,
+      validRequiredParams(requiredParams),
       commentController.getComment
     )
     .patch(
       // update the status of a comment by admin
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('edit_comment'),
       restrictToUser,
+      validRequiredParams(requiredParams),
       commentController.updateCommentStatusByAdmin
     )
     .delete(
       // delete a comment by admin
       authController.authProtect,
-      validRequiredParams(requiredParams),
       permissionController.restrictTo('delete_comment'),
       restrictToUser,
+      validRequiredParams(requiredParams),
       commentController.deleteCommentByAdmin
     )
 
