@@ -42,55 +42,85 @@ To provide a kind of find object that implicitly contains `where`, `select`, `re
 ## Core Abstraction of `FindOptions`
 
 ```ts
+import { Primitive } from '../../adapters/prisma/prisma.args'
+import { OperatorValue } from '../constants/OperatorValue.type'
 import { ObjectLiteral } from './Objectliteral'
 
-export interface WhereCondition {
-  [field: string]: any | WherCondition | WherCondition[]
+export type WhereFieldValue<T> =
+  Primitive | OperatorValue | WhereCondition<T> | WhereCondition<T>[]
+
+export type WhereCondition<T> = {
+  [K in keyof T]?: WhereFieldValue<T[K]> | OperatorValue
+} & {
+  AND?: (OperatorValue | WhereFieldValue<T>)[]
+  OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
 
-export interface SelectConfig {
-  [field: string]: boolean | SelectConfig
+type SelectValue<T> =
+  T extends Record<string, unknown> ? boolean | SelectConfig<T> : boolean
+
+export type SelectConfig<T> = {
+  [K in keyof T]?: SelectValue<T[K]>
 }
 
-export interface RelationConfig {
-  [field: string]:
-    | boolean
-    | {
-        where?: WhereCondition
-        select?: SelectConfig
-        relations?: RelationConfig
-        orderBy?: OrderConfig
-      }
+export type RelationConfig<TEntity> = {
+  [K in keyof TEntity]?: TEntity[K] extends Record<string, unknown>
+    ? | boolean
+      | {
+          where?: WhereCondition<TEntity[K]>
+          select?: SelectConfig<TEntity[K]>
+          relations?: RelationConfig<TEntity[K]>
+          orderBy?: OrderConfig<TEntity[K]>
+        }
+    : boolean
 }
 
-export interface OrderConfig {
-  [field: string]: 'ASC' | 'DESC'
+export type OrderConfig<T> = {
+  [K in keyof T]?: 'ASC' | 'DESC'
 }
 
-export interface FindOptions {
-  where?: WherCondition | WherCondition[]
-  select?: SelectConfig
-  relations?: RelationConfig
-  orderBy?: OrderConfig
+export interface FindOptions<T> {
+  where?: WhereCondition<T> | WhereCondition<T>[]
+  select?: SelectConfig<T>
+  relations?: RelationConfig<T>
+  orderBy?: OrderConfig<T>
   skip?: number
   take?: number
+}
+
+export type CreateOptions<TEntity> =
+  | {
+      data: Partial<TEntity>
+    }
+  | {
+      data: Partial<TEntity>[]
+    }
+
+export interface UpdateOptions<T> {
+  where: WhereCondition<T> | WhereCondition<T>[]
+  data: Partial<T>
+}
+
+export interface FindAndUpdateOptions<T> {
+  findOptions: FindOptions<T>
+  data: Partial<T>
 }
 ```
 
 Each interface aims to determine its responsibility and achieve its purpose. Several `IBaseRepository` methods receive `WhereCondition` and `FindOptions`:
 
-| `IBaseRepository` method | interface                              |
-| ------------------------ | -------------------------------------- |
-| `find`                   | `FindOptions`                          |
-| `findAndCount`           | `FindOptions`                          |
-| `findOne`                | `FindOptions`                          |
-| `findOneBy`              | `WhereCondition` or `WhereCondition[]` |
-| `update`                 | `WhereCondition`                       |
-| `findOneAndUpdate`       | `FindOptions`                          |
-| `findOneAndDelete`       | `WhereCondition`                       |
-| `delete`                 | `WhereCondition` or `WhereCondition[]` |
-| `getCount`               | `FindOptions`                          |
-| `increment`              | `WhereCondition`                       |
+| `IBaseRepository` method | interface                                    |
+| ------------------------ | -------------------------------------------- |
+| `find`                   | `FindOptions<T>`                             |
+| `findAndCount`           | `FindOptions<T>`                             |
+| `findOne`                | `FindOptions<T>`                             |
+| `findOneBy`              | `WhereCondition<T>` or `WhereCondition<T>[]` |
+| `update`                 | `UpdateOptions<T>`                           |
+| `findOneAndUpdate`       | `FindAndUpdateOptions<T>`                    |
+| `findOneAndDelete`       | `WhereCondition<T>`                          |
+| `delete`                 | `WhereCondition<T>` or `WhereCondition<T>[]` |
+| `getCount`               | `FindOptions<T>`                             |
+| `increment`              | `WhereCondition<T>`                          |
 
 For more detailed information about `IBaseRepository`, see: **[Base Repository Interface](./repository-layer.md#base-repository-interface)**
 
@@ -165,7 +195,7 @@ const findOptions: FindOptions = {
 **Include Specific Fields**
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   select: {
     id: true,
     username: true,
@@ -180,7 +210,7 @@ const findOptions: FindOptions = {
 **Exclude Fields**
 
 ```ts
-const userOptions: FindOptions = {
+const userOptions: FindOptions<T> = {
   select: {
     password: false,
     token: false
@@ -193,7 +223,7 @@ const userOptions: FindOptions = {
 **Simple Relations**
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   relations: {
     posts: true
   }
@@ -203,7 +233,7 @@ const findOptions: FindOptions = {
 **Complex Relations with Configuration**
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   relations: {
     posts: {
       select: { id: true, title: true },
@@ -222,7 +252,7 @@ const findOptions: FindOptions = {
 ### `OrderConfig`
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   orderBy: {
     id: 'DESC',
     title: 'ASC'
@@ -233,7 +263,7 @@ const findOptions: FindOptions = {
 ### Pagination
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   skip: 20,
   take: 5
 }
@@ -242,7 +272,7 @@ const findOptions: FindOptions = {
 ### All Properties Combined
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: [{ id: 1 }, { id: 2 }],
   select: {
     id: true,
@@ -258,11 +288,12 @@ const findOptions: FindOptions = {
 ## Using `FindOptionsBuilder`
 
 The best practice is to use `FindOptionsBuilder` in business logic within the service layer for better readability and maintainability.
+You must to add the Entity/Model interface as a generic type, or the class will cosider it as `unknown`
 
 ### Create an Instance
 
 ```ts
-const findBuilder = FindOptionsBuilder.create()
+const findBuilder = FindOptionsBuilder.create<IManga>()
 ```
 
 ### Build the `FindOptions`
@@ -280,7 +311,7 @@ The `build` method returns the final constructed `FindOptions` object.
 **Example**
 
 ```ts
-const options = findOptions
+const options = findBuilder
   .where({ title: 'GraphQL' })
   .addOrderBy('createdAt', 'DESC')
   .take(10)
@@ -302,7 +333,7 @@ const options = findOptions
 **Typical Usage Pattern**
 
 ```ts
-const options = FindOptionsBuilder.create()
+const options = FindOptionsBuilder.create<IPost>()
   .where({ isPublished: true })
   .take(20)
   .build()
