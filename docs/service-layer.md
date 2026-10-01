@@ -36,20 +36,20 @@ export interface IReadService<TEntity> {
    * Finds a single entity by its ID
    * @param joinedTable - Optional relations to include (e.g., 'user', 'category')
    */
-  findOneById(id: number, joinedTable?: string): Promise<TEntity>
+  findOneById(id: number, ...joinedTable: string[]): Promise<TEntity>
 
   /**
    * Finds a single entity by its slug (URL-friendly identifier)
    * @param joinedTable - Optional relations to include
    */
-  findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity>
+  findOneBySlug(slug: string, ...joinedTable: string[]): Promise<TEntity>
 
   /**
    * Finds a single entity using custom conditions
    */
   findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    joinedTable: string | null
+    ...joinedTable: string[]
   ): Promise<TEntity>
 
   /**
@@ -57,7 +57,7 @@ export interface IReadService<TEntity> {
    */
   findManyBy(
     where: WhereCondition<TEntity>,
-    joinedTable: string | null
+    ...joinedTable: string[]
   ): Promise<TEntity[]>
 }
 ```
@@ -269,7 +269,7 @@ export abstract class BaseService<
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
     joinedTables: string[]
   ): FindOptions<TEntity> {
-    const whereOptions = FindOptionsBuilder.create()
+    const whereOptions = FindOptionsBuilder.create<TEntity>()
       .where(where)
       .relations(
         joinedTables.reduce((map, table) => {

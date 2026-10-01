@@ -269,9 +269,6 @@ export class MangaController extends BaseController<...> {
     // Custom implementation
     console.log('Custom logging for manga findAll')
 
-    // Optionally call parent implementation
-    // return super.findAll(req, res, next)
-
     // Or completely custom logic
     const [results, total] = await this.service.findAllWithCustomLogic()
     new OkResponseWithMetadata(res, results, 0, 10, total).send()
