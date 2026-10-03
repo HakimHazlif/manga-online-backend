@@ -11,6 +11,7 @@ import { BaseService } from '../../core/services/base.service'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { FilterParams } from '../../common/filter.params'
 
+// TODO: Don't use the raw sql query, use the repository instead.
 export class AuthorService extends BaseService<IAuthor> {
   constructor(
     protected readonly authorRepository: IBaseRepository<IAuthor>,
