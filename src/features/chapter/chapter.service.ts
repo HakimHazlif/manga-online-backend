@@ -21,7 +21,7 @@ export class ChapterService extends BaseService<IChapter> {
   async findAll(
     filters?: FilterParams<IChapter>,
     pagination?: PaginationParams,
-    sorting?: SortingParams,
+    sorting?: SortingParams<IChapter>,
     search?: string
   ): Promise<[IChapter[], number]> {
     const filterObj = filters || {}

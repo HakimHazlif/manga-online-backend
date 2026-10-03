@@ -21,7 +21,7 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IChapter> = res.locals.sorting
 
     filters.mangaId = res.locals.mangaId
 

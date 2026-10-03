@@ -18,7 +18,7 @@ export class ComictypeService extends BaseService<IComictype> {
   async findComictypeAndManga(
     id: string,
     pagination: PaginationParams,
-    sorting: SortingParams
+    sorting: SortingParams<IComictype>
   ): Promise<[IComictype, number]> {
     const comictype = await this.repository.findOneBy({ id })
 

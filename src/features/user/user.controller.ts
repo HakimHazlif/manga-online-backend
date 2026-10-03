@@ -18,7 +18,7 @@ export class UserController {
     const userId = req.user?.id
     const filters: FilterParams<IUser> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IUser> = res.locals.sorting
 
     const [results, total] = await this.userService.findAll(
       filters,

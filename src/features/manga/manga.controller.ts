@@ -17,7 +17,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
   findAll = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IManga> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IManga> = res.locals.sorting
     const search: string = req.query.search as string
 
     // I may use redis here to cache the data, but I must discuss with owner first

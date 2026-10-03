@@ -7,7 +7,7 @@ export interface IReadService<TEntity> {
   findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
   findOneById(id: string, ...joinedTable: string[]): Promise<TEntity>

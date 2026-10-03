@@ -18,7 +18,7 @@ export class FavoriteController extends UserInteractionController<
 
   findOwnFavorites = catchAsync(async (req, res, next) => {
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IFavorite> = res.locals.sorting
 
     if (!req.user?.id) {
       return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))

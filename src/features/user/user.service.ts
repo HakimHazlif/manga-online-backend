@@ -98,7 +98,7 @@ export class UserService {
   async findAll(
     userFilters?: FilterParams<IUser>,
     pagination?: PaginationParams,
-    sorting?: SortingParams,
+    sorting?: SortingParams<IUser>,
     searcherId?: number
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {

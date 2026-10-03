@@ -21,7 +21,7 @@ export class BookmarkController extends UserInteractionController<
   findOwnBookmarks = catchAsync(async (req, res, next) => {
     const filters: CreateOrUpdateBookmarkDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IBookmark> = res.locals.sorting
 
     if (!req.user?.id) {
       return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))

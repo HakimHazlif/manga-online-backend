@@ -68,7 +68,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
   findOwnRatings = catchAsync(async (req, res, next) => {
     const filters: RatingBodyDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IRating> = res.locals.sorting
 
     if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
