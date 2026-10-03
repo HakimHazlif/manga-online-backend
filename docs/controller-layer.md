@@ -36,15 +36,15 @@ Controllers are created by `composer.createModule`, which injects the feature's 
 
 The `BaseController` abstract class provides a standardized implementation of common CRUD operations, reducing boilerplate code when creating new feature controllers.
 
-| Handler                      | Route (convention)   | Service call                            | Success response                                   |
-| ---------------------------- | -------------------- | --------------------------------------- | -------------------------------------------------- |
-| `findAll`                    | `GET /`              | `findAll(filters, pagination, sorting)` | `OkResponseWithMetadata` (offset, limit, total)    |
-| `findOneById`                | `GET /:id`           | `findOneById(id, ...req.relations)`     | `OkResponse`; 404 `AppError` when nothing is found |
-| `findOneBySlug`              | `GET /slug/:slug`    | `findOneBySlug(slug, ...req.relations)` | `OkResponse`; 404 `AppError` when nothing is found |
-| `create`                     | `POST /`             | `createOne(req.body)`                   | `CreatedResponse`                                  |
-| `update`                     | `PUT` / `PATCH /:id` | `update(id, req.body)`                  | `OkResponse`                                       |
-| `delete`                     | `DELETE /:id`        | `deleteById(id)`                        | `204` without a body                               |
-| `includeRelations(...names)` | middleware           | stores the names in `req.relations`     | calls `next()`                                     |
+| Handler                     | Route (convention)   | Service call                                                   | Success response                                   |
+| --------------------------- | -------------------- | -------------------------------------------------------------- | -------------------------------------------------- |
+| `findAll`                   | `GET /`              | `findAll(filters, pagination, sorting)`                        | `OkResponseWithMetadata` (offset, limit, total)    |
+| `findOneById`               | `GET /:id`           | `findOneById(id, relations)`                                   | `OkResponse`; 404 `AppError` when nothing is found |
+| `findOneBySlug`             | `GET /slug/:slug`    | `findOneBySlug(slug, relations)`                               | `OkResponse`; 404 `AppError` when nothing is found |
+| `create`                    | `POST /`             | `createOne(req.body)`                                          | `CreatedResponse`                                  |
+| `update`                    | `PUT` / `PATCH /:id` | `update(id, req.body)`                                         | `OkResponse`                                       |
+| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                               | `204` without a body                               |
+| `includeRelations(include)` | middleware           | stores the `RelationConfig<TEntity>` in `res.locals.relations` | calls `next()`                                     |
 
 All handlers are arrow-function properties wrapped in `catchAsync`, so rejected promises reach the global error handler. `BaseController` exposes only a subset of the service API: there is no handler for `createMany`, `findOneBy`, `findManyBy`, `deleteBy` or `findOneAndUpdate`, so add custom handlers when you need them.
 
@@ -65,7 +65,7 @@ export abstract class BaseController<
     // Extract metadata from res.locals (set by middleware)
     const filters: FilterParams<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<TEntity> = res.locals.sorting
 
     // TODO: Consider implementing Redis caching here
     // This would require discussion with project owner
@@ -94,9 +94,9 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const relations = req.relations || []
+    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
 
-    const result = await this.service.findOneById(id, ...relations)
+    const result = await this.service.findOneById(id, relations)
 
     if (!result)
       return next(
@@ -113,9 +113,9 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const relations = req.relations || []
+    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
 
-    const result = await this.service.findOneBySlug(slug, ...relations)
+    const result = await this.service.findOneBySlug(slug, relations)
 
     if (!result)
       return next(
@@ -170,12 +170,12 @@ export abstract class BaseController<
 
   /**
    * Middleware to specify which relations should be included in the query
-   * @param relations - Names of relations to include (e.g., 'user', 'category')
-   * @example router.get('/:id', controller.includeRelations('user', 'comments'), controller.findOneById)
+   * @param include - Typed relation configuration (e.g., { user: true, category: true })
+   * @example router.get('/:id', controller.includeRelations({ user: true, comments: true }), controller.findOneById)
    */
-  includeRelations = (...relations: string[]) =>
+  includeRelations = (include: RelationConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
-      req.relations = relations
+      res.locals.relations = include
 
       next()
     })
@@ -216,14 +216,15 @@ For detailed documentation, see **Error Handling** _(link to be added)_.
 
 #### Filter and Pagination Middleware
 
-`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. The pagination middleware parses pagination and sorting and stores them in `res.locals.pagination` and `res.locals.sorting`. `findAll` reads all three.
+`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. `applyPagination()` stores `res.locals.pagination`, and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
 
 ```ts
 // In your routes file
 router.get(
   '/',
   validateFilterDto(FindMangaParams), // Parses and validates ?filter=[op]value
-  applyPaginationAndSorting, // Parses ?page=1&limit=10&sortBy=createdAt&sortOrder=DESC
+  applyPagination(), // Parses ?page=1&limit=10
+  applySortingParams(SortMangaParams), // Parses ?sortBy=createdAt&sortOrder=DESC (sortBy limited to the sort DTO's fields)
   mangaController.findAll
 )
 ```
@@ -232,13 +233,17 @@ For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
 #### Relation Inclusion Middleware
 
-`includeRelations(...names)` stores the relation names in `req.relations`. `findOneById` and `findOneBySlug` spread them into the service call (`...relations`), which loads them together with the entity.
+`includeRelations(include)` stores a typed `RelationConfig<TEntity>` in `res.locals.relations`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
 
 ```ts
 // Include related entities in the response
 router.get(
   '/:id',
-  mangaController.includeRelations('author', 'categories', 'chapters'),
+  mangaController.includeRelations({
+    author: true,
+    categories: true,
+    chapters: true
+  }),
   mangaController.findOneById
 )
 ```
@@ -275,7 +280,8 @@ When defining routes, you have three options for using controller methods:
 router.get(
   '/',
   validateFilterDto(FindMangaParams),
-  applyPaginationAndSorting,
+  applyPagination(),
+  applySortingParams(SortMangaParams),
   mangaController.findAll // ← Direct use of parent method
 )
 ```
