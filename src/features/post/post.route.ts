@@ -25,7 +25,7 @@ router.get(
 router.get(
   '/:id',
   validRequiredParams(),
-  postController.includeRelations('user'),
+  postController.includeRelations({ user: true }),
   postController.findOneById
 )
 router.post(

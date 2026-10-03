@@ -61,7 +61,7 @@ router
   .route('/:id')
   .get(
     validRequiredParams(),
-    chapterController.includeRelations('pages'),
+    chapterController.includeRelations({ pages: true }),
     chapterController.findOneById
   )
   .patch(

@@ -33,7 +33,7 @@ router
 router.get(
   '/:id/manga',
   validRequiredParams(),
-  categoryController.includeRelations('manga'),
+  categoryController.includeRelations({ manga: true }),
   categoryController.findOneById
 )
 

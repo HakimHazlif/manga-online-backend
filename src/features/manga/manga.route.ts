@@ -75,13 +75,13 @@ router.get(
 router.get(
   '/id/:id',
   validRequiredParams(),
-  mangaController.includeRelations('categories', 'status'),
+  mangaController.includeRelations({ categories: true, status: true }),
   mangaController.findOneById
 )
 router.get(
   '/slug/:slug',
   validRequiredParams(requiredParams),
-  mangaController.includeRelations('categories', 'status'),
+  mangaController.includeRelations({ categories: true, status: true }),
   mangaController.findOneBySlug
 )
 router.get(
