@@ -15,8 +15,8 @@ model AuthorManga {
   authorId String          @map("author_id")
   type     AuthorMangaType @default(Author)
 
-  manga  Manga  @relation(fields: [mangaId], references: [id], onDelete: Cascade)
-  author Author @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  manga  Manga  @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_authorManga")
+  author Author @relation(fields: [authorId], references: [id], onDelete: Cascade, map: "fk_authorId_author_authorManga")
 
   @@id([mangaId, authorId, type])
   @@index([type], map: "idx_enum_type")
@@ -54,9 +54,9 @@ model Bookmark {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  manga   Manga?   @relation(fields: [mangaId], references: [id], onDelete: Cascade)
-  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_userId_user_bookmark")
+  manga   Manga?   @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_bookmark")
+  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade, map: "fk_chapterId_chapter_bookmark")
 
   @@unique([userId, mangaId], map: "user_manga_unique")
   @@unique([userId, chapterId], map: "user_chapter_unique")
@@ -87,8 +87,8 @@ model CategoryManga {
   mangaId    String @map("manga_id")
   categoryId String @map("category_id")
 
-  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade)
-  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_categoryManga")
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade, map: "fk_categoryId_category_categoryManga")
 
   @@id([mangaId, categoryId])
   @@unique([mangaId, categoryId], map: "unique_manga_category")
@@ -103,7 +103,7 @@ model ChapterCommentImage {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment ChapterComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment ChapterComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_chapterComment_chapterCommentImange")
 
   @@index([commentId])
   @@map("chapter_comment_image")
@@ -124,11 +124,11 @@ model ChapterComment {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_userId_user_chapterComment")
 
-  reference Chapter? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reference Chapter? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_chapterId_chapter_chapterComment")
 
-  parent  ChapterComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parent  ChapterComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_parentId_chapterComment")
   replies ChapterComment[] @relation("CommentReplies")
 
   reactions ChapterReaction[]
@@ -155,9 +155,9 @@ model Chapter {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_mangaId_manga_chapter")
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_chapter")
 
   pages     Page[]
   bookmarks Bookmark[]
@@ -178,9 +178,9 @@ model ChapterReaction {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_chapterReaction")
 
-  comment ChapterComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  comment ChapterComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_commentId_chapterComment_chapterReaction")
 
   @@unique([userId, commentId], map: "user_chapter_comment_unique")
   @@map("chapter_reaction")
@@ -213,7 +213,7 @@ model Comment {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_comment")
 
   reactions Reaction[]
   images    CommentImage[]
@@ -237,7 +237,7 @@ model CommentImage {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_comment_commentImage")
 
   @@map("comment_images")
 }
@@ -252,11 +252,11 @@ model Favorite {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_userId_user_favorite")
 
-  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: Cascade)
+  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_favorite")
 
-  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  chapter Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade, map: "fk_chapterId_chapter_favorite")
 
   @@map("favorites")
 }
@@ -270,7 +270,7 @@ model MangaCommentImage {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment MangaComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment MangaComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_mangaComment_mangaCommentImage")
 
   @@map("manga_comment_image")
 }
@@ -290,11 +290,11 @@ model MangaComment {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_userId_user_mangaComment")
 
-  reference Manga? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reference Manga? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_mangaId_manga_mangaComment")
 
-  parent  MangaComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parent  MangaComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_parentId_mangaComment")
   replies MangaComment[] @relation("CommentReplies")
 
   reactions MangaReaction[]
@@ -339,9 +339,9 @@ model Manga {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  status Status     @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  type   Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user   User       @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  status Status     @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_statusId_status_manga")
+  type   Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_typeId_comictype_manga")
+  user   User       @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_manga")
 
   chapters  Chapter[]
   bookmarks Bookmark[]
@@ -369,9 +369,9 @@ model MangaReaction {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_mangaReaction")
 
-  comment MangaComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  comment MangaComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_commentId_mangaComment_mangaReaction")
 
   @@unique([userId, commentId], map: "user_manga_comment_unique")
   @@map("manga_reaction")
@@ -440,7 +440,7 @@ model PostCommentImage {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment PostComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment PostComment @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_postComment_postCommentImage")
 
   @@map("post_comment_image")
 }
@@ -460,11 +460,11 @@ model PostComment {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_userId_user_postComment")
 
-  reference Post? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reference Post? @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_postId_post_postComment")
 
-  parent  PostComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parent  PostComment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_parentId_postComment_postComment")
   replies PostComment[] @relation("CommentReplies")
 
   reactions PostReaction[]
@@ -491,9 +491,9 @@ model Post {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_post")
 
-  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  manga Manga? @relation(fields: [mangaId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_mangaId_manga_post")
 
   comments PostComment[]
 
@@ -511,9 +511,9 @@ model PostReaction {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_postReaction")
 
-  comment PostComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  comment PostComment @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_commentId_postComment_postReaction")
 
   @@unique([userId, commentId], map: "user_post_comment_unique")
   @@map("post_reaction")
@@ -533,9 +533,9 @@ model Rating {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_mangaId_manga_rating")
 
-  user User? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User? @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_rating")
 
   @@map("ratings")
 }
@@ -551,9 +551,9 @@ model Reaction {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_reaction")
 
-  comment Comment @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  comment Comment @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_commentId_comment_reaction")
 
   @@unique([userId, commentId], map: "user_comment_unique")
   @@map("reaction")
@@ -657,7 +657,7 @@ model User {
   bookmarks        Bookmark[]
   favorites        Favorite[]
 
-  role Role? @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  role Role? @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
 
   @@map("users")
 }
