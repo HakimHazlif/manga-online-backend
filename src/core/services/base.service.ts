@@ -7,11 +7,16 @@ import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
-import { FindOptions, WhereCondition } from '../ports/RepositoryOptions'
+import {
+  FindOptions,
+  OrderConfig,
+  RelationConfig,
+  WhereCondition
+} from '../ports/RepositoryOptions'
 
-export abstract class BaseService<TEntity extends ObjectLiteral>
-  implements AllService<TEntity>
-{
+export abstract class BaseService<
+  TEntity extends ObjectLiteral
+> implements AllService<TEntity> {
   protected selectedUserProperties = {
     id: true,
     username: true,
@@ -27,17 +32,14 @@ export abstract class BaseService<TEntity extends ObjectLiteral>
   async findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
-    const query = FindOptionsBuilder.create()
+    const orderBy: OrderConfig<TEntity> = {}
+    if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
+
+    const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
-      .orderBy(
-        sorting
-          ? {
-              [sorting.sortBy]: sorting.sortOrder
-            }
-          : {}
-      )
+      .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
 
@@ -169,44 +171,25 @@ export abstract class BaseService<TEntity extends ObjectLiteral>
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
     joinedTables: string[]
   ): FindOptions<TEntity> {
-    // const whereOptions = {
-    //   where,
-    //   relations: joinedTables.length ? joinedTables : []
-    // } as FindOptions
+    const userRelations = ['user', 'users']
 
-    const whereOptions = FindOptionsBuilder.create()
+    const relations = joinedTables.reduce<Record<string, unknown>>(
+      (map, table) => {
+        if (!table) return map
+
+        return {
+          ...map,
+          [table]: userRelations.includes(table)
+            ? { select: this.selectedUserProperties }
+            : true
+        }
+      },
+      {}
+    )
+
+    return FindOptionsBuilder.create<TEntity>()
       .where(where)
-      .relations(
-        joinedTables.reduce((map, table) => {
-          if (table)
-            return {
-              ...map,
-              [table]: true
-            }
-
-          return map
-        }, {})
-      )
-
-    if (joinedTables.includes('user')) {
-      whereOptions.select({
-        user: this.selectedUserProperties
-      })
-
-      // whereOptions.select = {
-      //   ...whereOptions.select,
-      //   user: this.selectedUserProperties
-      // } as SelectConfig
-    } else if (joinedTables.includes('users')) {
-      whereOptions.select({
-        users: this.selectedUserProperties
-      })
-      // whereOptions.select = {
-      //   ...whereOptions.select,
-      //   users: this.selectedUserProperties
-      // } as SelectConfig
-    }
-
-    return whereOptions.build()
+      .relations(relations as RelationConfig<TEntity>)
+      .build()
   }
 }
