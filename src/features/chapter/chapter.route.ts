@@ -8,7 +8,6 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { chapterController } from './chapter.module'
 import { favoriteController } from '../favorite/favorite.module'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -18,6 +17,11 @@ import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 import { chapterCommentController } from '../comment/chapter/chapterComment.module'
 import { chapterReactionController } from '../comment/chapter/chapterReaction.module'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { SortChapterParams } from './dto/sortChapterParams.dto'
 
 const router = express.Router()
 
@@ -25,7 +29,8 @@ router
   .route('/')
   .get(
     validateFilterDto(FindChapterParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(SortChapterParams),
     chapterController.findAll
   )
   .post(
@@ -39,14 +44,16 @@ router.get(
   '/bookmarks',
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortChapterParams),
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortChapterParams),
   favoriteController.findOwnFavorites
 )
 

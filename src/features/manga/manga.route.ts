@@ -10,7 +10,6 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { ratingController } from '../rating/rating.module'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -23,6 +22,11 @@ import { FindRatingParams } from '../rating/dto/find-rating-params.dto'
 import { FindChapterParams } from '../chapter/dto/find-chapter.params'
 import { mangaCommentController } from '../comment/manga/mangaComment.module'
 import { mangaReactionController } from '../comment/manga/mangaReaction.module'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { SortMangaParams } from './dto/sortMangaParams.dto'
 
 const router = express.Router()
 
@@ -32,7 +36,8 @@ router
   .route('/')
   .get(
     validateFilterDto(FindMangaParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(SortMangaParams),
     mangaController.findAll
   )
   .post(
@@ -46,21 +51,24 @@ router.get(
   '/bookmarks',
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortMangaParams),
   bookmarkController.findOwnBookmarks
 )
 router.get(
   '/favorites',
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortMangaParams),
   favoriteController.findOwnFavorites
 )
 router.get(
   '/ratings',
   authController.authProtect,
   validateFilterDto(FindRatingParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortMangaParams),
   ratingController.findOwnRatings
 )
 
@@ -80,7 +88,8 @@ router.get(
   '/slug/:slug/chapters',
   validRequiredParams(requiredParams),
   validateFilterDto(FindChapterParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortMangaParams),
   mangaController.getMangaByItsSlug,
   chapterController.getMangaChapters
 )

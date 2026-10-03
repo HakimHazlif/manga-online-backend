@@ -1,12 +1,17 @@
 import express from 'express'
 import { comictypeController } from './comictype.module'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { SortComictypeParams } from './dtos/sortComictyp.dto'
 
 const router = express.Router()
 
 router.get(
   '/:id',
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(SortComictypeParams),
   comictypeController.findComictypeAndManga
 ) // find all manga that belong to comic type
 

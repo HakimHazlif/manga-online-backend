@@ -2,7 +2,10 @@ import express from 'express'
 import { authorController } from './author.module'
 import { permissionController } from '../permission/permission.module'
 import { CreateAuthorDto } from './dto/create-author.dto'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -15,7 +18,8 @@ router
   .route('/')
   .get(
     validateFilterDto(FindAuthorParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(FindAuthorParams),
     authorController.findAll
   )
   .post(
@@ -38,7 +42,8 @@ router.get(
     { param: 'authorId', isNumric: true },
     { param: 'type', isNumric: true }
   ]),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(FindAuthorParams),
   authorController.findOwnManga
 )
 

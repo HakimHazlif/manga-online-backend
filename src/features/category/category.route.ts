@@ -3,12 +3,15 @@ import { categoryController } from './category.module'
 import { CreateCategoryDto } from './dto/create-category.dto'
 import { permissionController } from '../permission/permission.module'
 import { UpdateCategoryDto } from './dto/update-category.dto'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
 import { FindCategoryParams } from './dto/find-category.params'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 
 const router = express.Router()
 
@@ -16,7 +19,8 @@ router
   .route('/')
   .get(
     validateFilterDto(FindCategoryParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(FindCategoryParams),
     categoryController.findAll
   )
   .post(

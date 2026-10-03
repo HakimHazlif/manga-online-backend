@@ -5,7 +5,6 @@ import { CreateCommentDto, CreateImagesDto } from './dto/create-comment.dto'
 import { UpdateCommentDto } from './dto/update-comment.dto'
 import { DeleteCommentImagesDto } from './dto/delete-comment-images.dto'
 import { restrictToUser } from '../../middlewares/protect/restrictToUser.middleware'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -14,6 +13,11 @@ import { CommentController } from './comment.controller'
 import { ReactionController } from './reaction/reaction.controller'
 import { ReactionModelName, ReactionService } from './reaction/reaction.service'
 import { createReactionRouter } from './reaction/reaction.route'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { SortCommentParams } from './dto/sortComment.dto'
 
 /* 
 chapters/:id/comments (GET - POST)
@@ -61,7 +65,8 @@ export function createCommentRouter(
     .get(
       // read comments of a manga, chapter, and post
       validRequiredParams(),
-      applyPaginationAndSorting,
+      applyPagination,
+      applySortingParams(SortCommentParams),
       authController.getCurrentUser,
       commentController.getUserScopedCommentsByResource
     )
@@ -83,7 +88,8 @@ export function createCommentRouter(
     permissionController.restrictTo('view_all_comments'),
     restrictToUser,
     validRequiredParams(),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(SortCommentParams),
     commentController.getAllCommentsByResource
   )
 
@@ -147,7 +153,8 @@ export function createCommentRouter(
     // read replies of a comment or reply
     '/:commentId/replies',
     validRequiredParams(requiredParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(SortCommentParams),
     authController.getCurrentUser,
     commentController.getUserScopedCommentsByResource
   )
@@ -159,7 +166,8 @@ export function createCommentRouter(
     permissionController.restrictTo('view_all_comments'),
     restrictToUser,
     validRequiredParams(requiredParams),
-    applyPaginationAndSorting,
+    applyPagination,
+    applySortingParams(SortCommentParams),
     commentController.getAllCommentsByResource
   )
 
