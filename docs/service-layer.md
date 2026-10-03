@@ -31,27 +31,30 @@ export interface IReadService<TEntity> {
   findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
   /**
    * Finds a single entity by its ID
-   * @param joinedTable - Optional relations to include (e.g., 'user', 'category')
+   * @param include - Optional relations to load (e.g., `{ user: true, category: true }`)
    */
-  findOneById(id: string, ...joinedTable: string[]): Promise<TEntity>
+  findOneById(id: string, include?: RelationConfig<TEntity>): Promise<TEntity>
 
   /**
    * Finds a single entity by its slug (URL-friendly identifier)
-   * @param joinedTable - Optional relations to include
+   * @param include - Optional relations to load
    */
-  findOneBySlug(slug: string, ...joinedTable: string[]): Promise<TEntity>
+  findOneBySlug(
+    slug: string,
+    include?: RelationConfig<TEntity>
+  ): Promise<TEntity>
 
   /**
    * Finds a single entity using custom conditions
    */
   findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    ...joinedTable: string[]
+    include?: RelationConfig<TEntity>
   ): Promise<TEntity>
 
   /**
@@ -59,7 +62,7 @@ export interface IReadService<TEntity> {
    */
   findManyBy(
     where: WhereCondition<TEntity>,
-    ...joinedTable: string[]
+    include?: RelationConfig<TEntity>
   ): Promise<TEntity[]>
 }
 ```
@@ -72,7 +75,7 @@ Handles all read-related operations:
 
 - Single entity lookup by various identifiers
 
-- Support for eager loading of relations
+- Typed, optional eager loading of relations through the `include` parameter
 
 - Custom query conditions
 
@@ -101,7 +104,7 @@ export interface IWriteService<TEntity> {
   findOneAndUpdate(
     where: WhereCondition<TEntity>,
     updateItemDto: Partial<TEntity>,
-    ...joinedTables: string[]
+    include?: RelationConfig<TEntity>
   ): Promise<TEntity>
 }
 ```
@@ -158,12 +161,13 @@ This ensures that services implementing `AllService` support full CRUD functiona
 
 The service layer relies on several utility types to standardize operations:
 
-| Type               | Purpose                                                                                             |
-| ------------------ | --------------------------------------------------------------------------------------------------- |
-| `FilterParams<T>`  | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields |
-| `PaginationParams` | Controls page number, page size, and offset                                                         |
-| `SortingParams`    | Defines sorting field and direction                                                                 |
-| `WhereCondition`   | Represents custom query conditions                                                                  |
+| Type                | Purpose                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `FilterParams<T>`   | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields                             |
+| `PaginationParams`  | Controls page number, page size, and offset                                                                                     |
+| `SortingParams<T>`  | Sorting field (`sortBy`) and direction (`sortOrder`)                                                                            |
+| `WhereCondition`    | Represents custom query conditions                                                                                              |
+| `RelationConfig<T>` | Typed description of the relations to load (`include`), with optional per-relation `where`, `select`, `relations` and `orderBy` |
 
 For detailed documentation, see:
 
@@ -200,32 +204,35 @@ export abstract class BaseService<
   async findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
     // Implementation
   }
 
-  async findOneById(id: string, ...joinedTable: string[]): Promise<TEntity> {
+  async findOneById(
+    id: string,
+    include: RelationConfig<TEntity> = {}
+  ): Promise<TEntity> {
     // Implementation
   }
 
   async findOneBySlug(
     slug: string,
-    ...joinedTable: string[]
+    include: RelationConfig<TEntity> = {}
   ): Promise<TEntity> {
     // Implementation
   }
 
   async findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    ...joinedTable: string[]
+    include: RelationConfig<TEntity> = {}
   ): Promise<TEntity> {
     // Implementation
   }
 
   async findManyBy(
     where: WhereCondition<TEntity>,
-    ...joinedTable: string[]
+    include: RelationConfig<TEntity> = {}
   ): Promise<TEntity[]> {
     // Implementation
   }
@@ -247,7 +254,7 @@ export abstract class BaseService<
   async findOneAndUpdate(
     where: WhereCondition<TEntity>,
     updateItemDto: Partial<TEntity>,
-    ...joinedTables: string[]
+    include: RelationConfig<TEntity> = {}
   ): Promise<TEntity> {
     // Implementation
   }
@@ -262,33 +269,44 @@ export abstract class BaseService<
     // Implementation
   }
 
+  // ============== Protected Helpers ==============
+
+  /**
+   * Finds one entity or throws a 404 AppError
+   */
+  protected async findOneOrFail(
+    options: FindOptions<TEntity>
+  ): Promise<TEntity> {
+    // Implementation
+  }
+
   // ============== Private Helpers ==============
 
   /**
-   * Builds the find options for a where condition and the requested relations.
-   * Relations named `user` or `users` are limited to `selectedUserProperties`
-   * through the relation's own `select`, so root fields are never filtered out.
+   * Replaces `user: true` / `users: true` with a restricted select
+   * (selectedUserProperties), so sensitive user data is not exposed by default
    */
-  private refactorWhereOptions(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    joinedTables: string[]
-  ): FindOptions<TEntity> {
-    const userRelations = ['user', 'users']
+  private applyUserSelection(
+    include: RelationConfig<TEntity>
+  ): RelationConfig<TEntity> {
+    const relations: Record<string, unknown> = { ...include }
 
-    const relations = joinedTables.reduce((map, table) => {
-      if (!table) return map
-
-      return {
-        ...map,
-        [table]: userRelations.includes(table)
-          ? { select: this.selectedUserProperties }
-          : true
+    for (const key of ['user', 'users']) {
+      if (relations[key] === true) {
+        relations[key] = { select: this.selectedUserProperties }
       }
-    }, {} as RelationConfig<TEntity>)
+    }
 
+    return relations as RelationConfig<TEntity>
+  }
+
+  private refactorFindOptions(
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
+    include: RelationConfig<TEntity>
+  ): FindOptions<TEntity> {
     return FindOptionsBuilder.create<TEntity>()
       .where(where)
-      .relations(relations)
+      .relations(this.applyUserSelection(include))
       .build()
   }
 }
@@ -298,11 +316,24 @@ export abstract class BaseService<
 
 - **`findAll`** builds a `FindOptions` with `FindOptionsBuilder`: the filters go through `QueriesFilter().giveWhere(...)`, `sorting` becomes `orderBy`, and `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`). It then calls `repository.findAndCount(...)` and returns `[rows, total]`. See [Query Parameters](./query-params.md).
 
-- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept optional relation names as trailing parameters (`...joinedTable`). The private helper `refactorWhereOptions` turns the `where` condition and the relation names into a `FindOptions` object.
+- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept an optional `include` (`RelationConfig<TEntity>`, default `{}`) that describes which relations to load. The private helper `refactorFindOptions` combines the `where` condition and `include` into a `FindOptions` object. The single-entity methods go through the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found.
 
 - **`createOne`, `createMany`, `update`, `findOneAndUpdate`, `deleteById`, `deleteBy`** are the write and delete operations, delegating to the repository.
 
-- **`refactorWhereOptions`** (private) maps the relation names to the `relations` option. When a relation is named `user` or `users`, it adds `select: selectedUserProperties` to that relation's configuration, so only non-sensitive user fields are loaded and root fields are untouched (see [User Field Selection](#user-field-selection)).
+- **`refactorFindOptions`** (private) builds the `FindOptions` from the `where` condition and `include`, after `applyUserSelection` has restricted the `user` / `users` relations (see [User Field Selection](#user-field-selection)).
+
+### Loading Relations
+
+The read methods receive the relations to load as a typed `RelationConfig<TEntity>` object instead of relation-name strings, so a misspelled relation fails at compile time:
+
+```ts
+await mangaService.findOneById(id, { categories: true, status: true })
+
+// A relation can carry its own options
+await chapterService.findOneBySlug(slug, {
+  manga: { select: { id: true, title: true } }
+})
+```
 
 ### Dependency Injection
 
@@ -317,7 +348,7 @@ The `BaseService` receives two dependencies:
 
 - `repository`: The data access layer implementation (following `IBaseRepository`). It's important to be the first dependency. `composer.createModule` injects the repository first, followed by any `injectIntoService` entries.
 
-- `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property.
+- `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property and used in the not-found message.
 
 ## User Field Selection
 
@@ -333,7 +364,7 @@ protected selectedUserProperties = {
 }
 ```
 
-The restriction is applied by the private helper `refactorWhereOptions`: when a requested relation is named `user` or `users`, it sets that relation's `select` to `selectedUserProperties`. Other relations and the root fields are not affected. Because `selectedUserProperties` is `protected`, a feature service can override it to expose different user fields.
+Since callers now pass a typed `include` object, the restriction is applied by the private helper `applyUserSelection` (called from `refactorFindOptions`): when `include.user` or `include.users` is `true`, it is replaced with `{ select: selectedUserProperties }`. Without this step `include: { user: true }` would load the whole user, including password and email. An explicit configuration such as `{ user: { select: ... } }` is left untouched, so it is the caller's responsibility; routes are written by developers, not by clients. The relation keys are only known at runtime, so the resulting map is cast back to `RelationConfig<TEntity>`. Because `selectedUserProperties` is `protected`, a feature service can override it to expose different user fields.
 
 ## Creating Feature-Specific Services
 
@@ -361,14 +392,15 @@ The repository is the first constructor parameter and is passed to `super` toget
 
 ### Key Points for Feature Services
 
-| Aspect             | Description                                                                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| Generic Parameter  | Only the entity interface, e.g. `BaseService<IManga>`                                                                       |
-| Constructor        | Inject the repository (first parameter) and call `super(repository, 'table')`                                               |
-| Method Override    | Override base methods when custom logic needed                                                                              |
-| Custom Methods     | Add feature-specific business logic                                                                                         |
-| FindOptionsBuilder | Use `FindOptionsBuilder` for find options                                                                                   |
-| User Fields        | `BaseService` limits `user` / `users` joins to `selectedUserProperties`; override it only when a feature needs other fields |
+| Aspect             | Description                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Generic Parameter  | Only the entity interface, e.g. `BaseService<IManga>`                                                                                              |
+| Constructor        | Inject the repository (first parameter) and call `super(repository, 'table')`                                                                      |
+| Method Override    | Override base methods when custom logic needed                                                                                                     |
+| Custom Methods     | Add feature-specific business logic                                                                                                                |
+| FindOptionsBuilder | Use `FindOptionsBuilder` for find options                                                                                                          |
+| Relations          | Callers pass a typed `include` (`RelationConfig<TEntity>`), not relation-name strings                                                              |
+| User Fields        | `BaseService` replaces `user: true` / `users: true` in `include` with `selectedUserProperties`; override it only when a feature needs other fields |
 
 ### Service Layer Best Practices
 
