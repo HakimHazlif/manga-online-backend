@@ -1,7 +1,7 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { BaseFilterParams, FilterParams } from '../../common/filter.params'
-import { WhereCondition } from './RepositoryOptions'
+import { RelationConfig, WhereCondition } from './RepositoryOptions'
 
 export interface IReadService<TEntity> {
   findAll(
@@ -10,18 +10,21 @@ export interface IReadService<TEntity> {
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
-  findOneById(id: string, ...joinedTable: string[]): Promise<TEntity>
+  findOneById(id: string, include: RelationConfig<TEntity>): Promise<TEntity>
 
-  findOneBySlug(slug: string, ...joinedTable: string[]): Promise<TEntity>
+  findOneBySlug(
+    slug: string,
+    include: RelationConfig<TEntity>
+  ): Promise<TEntity>
 
   findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    ...joinedTable: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity>
 
   findManyBy(
     where: WhereCondition<TEntity>,
-    ...joinedTable: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity[]>
 }
 
@@ -34,7 +37,8 @@ export interface IWriteService<TEntity> {
 
   findOneAndUpdate(
     where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>
+    updateItemDto: Partial<TEntity>,
+    include: RelationConfig<TEntity>
   ): Promise<TEntity>
 }
 

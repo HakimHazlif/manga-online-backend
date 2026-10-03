@@ -46,26 +46,29 @@ export abstract class BaseService<
     return this.repository.findAndCount(query.build())
   }
 
-  async findOneById(id: string, ...joinedTables: string[]): Promise<TEntity> {
-    let options = this.refactorFindOptions({ id }, joinedTables)
+  async findOneById(
+    id: string,
+    include: RelationConfig<TEntity>
+  ): Promise<TEntity> {
+    let options = this.refactorFindOptions({ id }, include)
 
     return await this.findOneOrFail(options)
   }
 
   async findOneBySlug(
     slug: string,
-    ...joinedTables: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity> {
-    let options = this.refactorFindOptions({ slug }, joinedTables)
+    let options = this.refactorFindOptions({ slug }, include)
 
     return await this.findOneOrFail(options)
   }
 
   async findOneBy(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    ...joinedTables: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, joinedTables)
+    const options = this.refactorFindOptions(where, include)
 
     const item = await this.findOneOrFail(options)
 
@@ -74,9 +77,9 @@ export abstract class BaseService<
 
   async findManyBy(
     where: WhereCondition<TEntity>,
-    ...joinedTables: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity[]> {
-    const options = this.refactorFindOptions(where, joinedTables)
+    const options = this.refactorFindOptions(where, include)
 
     const item = await this.repository.find(options)
 
@@ -111,9 +114,9 @@ export abstract class BaseService<
   async findOneAndUpdate(
     where: WhereCondition<TEntity>,
     updateItemDto: Partial<TEntity>,
-    ...joinedTables: string[]
+    include: RelationConfig<TEntity>
   ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, joinedTables)
+    const options = this.refactorFindOptions(where, include)
 
     // clean the updateItemDto of undefineds to protect our data
     for (const key in updateItemDto) {
@@ -169,27 +172,25 @@ export abstract class BaseService<
 
   private refactorFindOptions(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    joinedTables: string[]
+    include: RelationConfig<TEntity>
   ): FindOptions<TEntity> {
-    const userRelations = ['user', 'users']
-
-    const relations = joinedTables.reduce<Record<string, unknown>>(
-      (map, table) => {
-        if (!table) return map
-
-        return {
-          ...map,
-          [table]: userRelations.includes(table)
-            ? { select: this.selectedUserProperties }
-            : true
-        }
-      },
-      {}
-    )
+    const relations = this.applyUserSelection(include)
 
     return FindOptionsBuilder.create<TEntity>()
       .where(where)
-      .relations(relations as RelationConfig<TEntity>)
+      .relations(relations)
       .build()
+  }
+
+  private applyUserSelection(
+    include: RelationConfig<TEntity>
+  ): RelationConfig<TEntity> {
+    const relations: Record<string, unknown> = { ...include }
+    for (const key of ['user', 'users']) {
+      if (relations[key] === true) {
+        relations[key] = { select: this.selectedUserProperties }
+      }
+    }
+    return relations as RelationConfig<TEntity>
   }
 }
