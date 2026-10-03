@@ -23,10 +23,8 @@ export class AuthorService extends BaseService<IAuthor> {
     authorId: string,
     type: string,
     pagination: PaginationParams,
-    sorting: SortingParams
+    sorting: SortingParams<IAuthor>
   ): Promise<[Manga[], number]> {
-    sorting.sortBy = toSnakeCase(sorting.sortBy)
-
     const mangaRow = await this.ormModule.sqlQuery(
       `
         SELECT m.*, t.total
