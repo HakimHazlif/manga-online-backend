@@ -25,7 +25,7 @@
 
 ## Overview
 
-This guide walks you through the steps required to add a new feature to the application. Each feature follows a layered architecture — interface → service → controller → ORM entity — wired together using the `composer` module factory.
+This guide walks you through the steps required to add a new feature to the application. Each feature follows a layered architecture — interface → service → controller → ORM entity — wired together using the `composer` module factory. The ORM-specific part (step 6) currently documents **TypeORM** only.
 
 ## Steps
 
@@ -343,7 +343,7 @@ export { commentService, commentController }
 
 #### Wire the Controller to a Router
 
-Besides `FindChapterParams`, the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()`, and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs both `validateFilterDto` and `applyPaginationAndSorting` because `findAll` reads their results from `res.locals`.
+Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()`, and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto`, `applyPagination()` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`.
 
 ```ts
 import express from 'express'
@@ -357,7 +357,8 @@ router
   .route('/')
   .get(
     validateFilterDto(FindChapterParams),
-    applyPaginationAndSorting,
+    applyPagination(),
+    applySortingParams(SortChapterParams),
     chapterController.findAll
   )
   .post(
@@ -371,7 +372,7 @@ router
   .route('/:id')
   .get(
     validRequiredParams(),
-    chapterController.includeRelations('pages'),
+    chapterController.includeRelations({ pages: true }),
     chapterController.findOneById
   )
   .patch(
