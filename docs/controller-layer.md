@@ -194,7 +194,7 @@ export abstract class BaseController<
 ### Response Classes
 
 The controller uses standardized response classes such as `OkResponse`, `OkResponseWithMetadata`, and `CreatedResponse` for consistent API output.
-For detailed documentation, see **Response Handling** _(link to be added)_.
+For detailed documentation, see [Response Handling](./response-handling.md).
 
 ### Error Responses
 
@@ -210,7 +210,7 @@ return next(new AppError(`Item with ID: ${id} not found`, 404))
 
 When a lookup returns nothing, the base handlers call `next(new AppError(message, 404))`. Exceptions thrown inside handlers are caught by `catchAsync` and forwarded to the global error handler. Note that the messages hard-coded in `findOneById` and `findOneBySlug` are written in Arabic.
 
-For detailed documentation, see **Error Handling** _(link to be added)_.
+For detailed documentation, see [Error Handling](./error-handling.md).
 
 ### Middleware Integration
 
