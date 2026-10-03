@@ -1,9 +1,15 @@
-import { IsEnum, IsIn, IsOptional } from 'class-validator'
+import { IsEnum, IsOptional } from 'class-validator'
+import { BaseFilterParams } from './filter.params'
+
+export class SortByParams implements BaseFilterParams {
+  createdAt?: string
+  updatedAt?: string
+}
 
 // Task: whitelist sortBy values against the entity properties to prevent SQL injection
-export class SortingParams {
+export class SortingParams<T = unknown> {
   @IsOptional()
-  sortBy: string = 'createdAt'
+  sortBy: Extract<keyof T, string> | 'createdAt' = 'createdAt'
 
   @IsOptional()
   @IsEnum(['ASC', 'DESC'])
