@@ -1,5 +1,5 @@
 import { AllService } from '../ports/allService'
-import { BaseFilterParams, FilterParams } from '../../common/filter.params'
+import { FilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
@@ -7,6 +7,7 @@ import catchAsync from '../../utils/catchAsync'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { RelationConfig } from '../ports/RepositoryOptions'
 
 export abstract class BaseController<
   TEntity,
@@ -40,9 +41,9 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const relations = req.relations || []
+    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
 
-    const result = await this.service.findOneById(id, ...relations)
+    const result = await this.service.findOneById(id, relations)
 
     if (!result)
       return next(
@@ -55,9 +56,9 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const relations = req.relations || []
+    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
 
-    const result = await this.service.findOneBySlug(slug, ...relations)
+    const result = await this.service.findOneBySlug(slug, relations)
 
     if (!result)
       return next(
@@ -92,9 +93,9 @@ export abstract class BaseController<
   })
 
   // middleware
-  includeRelations = (...relations: string[]) =>
+  includeRelations = (include: RelationConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
-      req.relations = relations
+      res.locals.relations = include
 
       next()
     })
