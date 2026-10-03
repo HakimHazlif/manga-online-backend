@@ -1,10 +1,10 @@
 import { Expose, Type } from 'class-transformer'
-import { IsDate, IsOptional, IsString } from 'class-validator'
+import { IsOptional, IsString } from 'class-validator'
 
 export interface BaseFilterParams {
   id?: string
-  createdAt?: Date
-  updatedAt?: Date
+  createdAt?: string
+  updatedAt?: string
 }
 
 export type FilterParams<T> = BaseFilterParams & {
@@ -19,13 +19,11 @@ export class FindParams implements BaseFilterParams {
 
   @Expose()
   @IsOptional()
-  @Type(() => Date)
   @IsString()
-  createdAt?: Date
+  createdAt?: string
 
   @Expose()
   @IsOptional()
-  @Type(() => Date)
   @IsString()
-  updatedAt?: Date
+  updatedAt?: string
 }
