@@ -13,22 +13,28 @@ export type WhereCondition<T> = {
 }
 
 type SelectValue<T> =
-  T extends Record<string, unknown> ? boolean | SelectConfig<T> : boolean
+  NonNullable<T> extends Date
+    ? boolean
+    : NonNullable<T> extends object
+      ? boolean | SelectConfig<NonNullable<T>>
+      : boolean
 
 export type SelectConfig<T> = {
   [K in keyof T]?: SelectValue<T[K]>
 }
 
 export type RelationConfig<TEntity> = {
-  [K in keyof TEntity]?: TEntity[K] extends Record<string, unknown>
-    ? | boolean
-      | {
-          where?: WhereCondition<TEntity[K]>
-          select?: SelectConfig<TEntity[K]>
-          relations?: RelationConfig<TEntity[K]>
-          orderBy?: OrderConfig<TEntity[K]>
-        }
-    : boolean
+  [K in keyof TEntity]?: Unwrap<TEntity[K]> extends Date
+    ? boolean
+    : Unwrap<TEntity[K]> extends object
+      ? | boolean
+        | {
+            where?: WhereCondition<Unwrap<TEntity[K]>>
+            select?: SelectConfig<Unwrap<TEntity[K]>>
+            relations?: RelationConfig<Unwrap<TEntity[K]>>
+            orderBy?: OrderConfig<Unwrap<TEntity[K]>>
+          }
+      : boolean
 }
 
 export type OrderConfig<T> = {
