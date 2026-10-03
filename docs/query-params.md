@@ -21,7 +21,7 @@
         - [Generating Raw SQL](#generating-raw-sql)
 - [Pagination & Sorting](#pagination--sorting)
   - [Pagination and Sorting DTOs](#pagination-and-sorting-dtos)
-  - [Using the `applyPaginationAndSorting` Middleware](#using-the-applypaginationandsorting-middleware)
+  - [Using the Pagination and Sorting Middleware](#using-the-pagination-and-sorting-middleware)
   - [Accessing Pagination and Sorting in Controllers](#accessing-pagination-and-sorting-in-controllers)
   - [Using Pagination and Sorting in Business Logic](#using-pagination-and-sorting-in-business-logic)
     - [The `FindOptionsBuilder`](#the-findoptionsbuilder)
@@ -215,13 +215,13 @@ export class FindChapterParams extends FindParams {
 Register `validateFilterDto(YourFindParams)` on the list route. `BaseController.findAll` also needs the pagination and sorting middleware (see [Pagination & Sorting](#pagination--sorting)).
 
 ```ts
-router
-  .get(
-    '/',
-    validateFilterDto(FindChapterParams),
-    applyPaginationAndSorting,
-    chapterController.findAll
-  )
+router.get(
+  '/',
+  validateFilterDto(FindChapterParams),
+  applyPagination(),
+  applySortingParams(SortChapterParams),
+  chapterController.findAll
+)
 ```
 
 #### 2. Access Validated Filters
@@ -238,7 +238,7 @@ export abstract class BaseController<
     const filters: FilterParams<TEntity> = res.locals.filterQueries
 
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<TEntity> = res.locals.sorting
 
     // Pass filters variable into service.findAll
     const [results, total] = await this.service.findAll(
@@ -279,7 +279,7 @@ export class ChapterController extends BaseController<
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IChapter> = res.locals.sorting
 
     filters.mangaId = res.locals.mangaId
 
@@ -321,17 +321,14 @@ export abstract class BaseService<
   async findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
+    const orderBy: OrderConfig<TEntity> = {}
+    if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
+
     const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
-      .orderBy(
-        sorting
-          ? {
-              [sorting.sortBy]: sorting.sortOrder
-            }
-          : {}
-      )
+      .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
 
@@ -348,7 +345,7 @@ export abstract class BaseService<
 
 1. `QueriesFilter().giveWhere(filters)` converts operator strings such as `[ne]value` into a `WhereCondition`.
 
-2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given).
+2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given). The order object is built into a typed `OrderConfig<TEntity>`; `sortBy` was already whitelisted by `applySortingParams`, so the `keyof TEntity` assertion is safe.
 
 3. `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`).
 
@@ -446,11 +443,18 @@ export class PaginationParams {
 ```
 
 ```ts
-import { IsEnum, IsIn, IsOptional } from 'class-validator'
+import { IsEnum, IsOptional } from 'class-validator'
+import { BaseFilterParams } from './filter.params'
 
-export class SortingParams {
+// Base class of every sort DTO: the fields any entity can be sorted by
+export class SortByParams implements BaseFilterParams {
+  createdAt?: string
+  updatedAt?: string
+}
+
+export class SortingParams<T = unknown> {
   @IsOptional()
-  sortBy: string = 'createdAt'
+  sortBy: Extract<keyof T, string> | 'createdAt' = 'createdAt'
 
   @IsOptional()
   @IsEnum(['ASC', 'DESC'])
@@ -458,64 +462,133 @@ export class SortingParams {
 }
 ```
 
-| DTO                | Property    | Default       | Rules               |
-| ------------------ | ----------- | ------------- | ------------------- |
-| `PaginationParams` | `limit`     | `20`          | integer, minimum 1  |
-| `PaginationParams` | `offset`    | `0`           | integer, minimum 0  |
-| `SortingParams`    | `sortBy`    | `'createdAt'` | any string          |
-| `SortingParams`    | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'` |
+`SortingParams<T>` has **no constraint on `T`**, so `SortingParams<TEntity>` compiles in `BaseController` and `BaseService` for any entity type. (A `T extends SortByParams` constraint would reject entities, because entity dates are `Date` while `SortByParams` uses strings.) The default `'createdAt'` stays assignable thanks to the `| 'createdAt'` union, and `Extract<keyof T, string>` keeps `sortBy` a string. The values that are actually allowed at runtime are decided by the sort DTO passed to `applySortingParams` (see below), not by the type parameter.
+
+| DTO                | Property    | Default       | Rules                                      |
+| ------------------ | ----------- | ------------- | ------------------------------------------ |
+| `PaginationParams` | `limit`     | `20`          | integer, minimum 1                         |
+| `PaginationParams` | `offset`    | `0`           | integer, minimum 0                         |
+| `SortingParams<T>` | `sortBy`    | `'createdAt'` | must be a property of the route's sort DTO |
+| `SortingParams<T>` | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'`                        |
 
 The parsed objects are stored in `res.locals.pagination` and `res.locals.sorting`.
 
-### Using the `applyPaginationAndSorting` Middleware
+### Using the Pagination and Sorting Middleware
 
-Apply the middleware in your routes to automatically parse pagination and sorting parameters from the request query:
+Pagination and sorting are handled by two middleware, applied after `validateFilterDto`:
 
 ```ts
 router.get(
   '/',
   validateFilterDto(FindMangaParams),
-  applyPaginationAndSorting,
+  applyPagination(),
+  applySortingParams(SortMangaParams),
   mangaController.findAll
 )
 ```
 
-The client sends `page` (not `offset`); the middleware converts it into `pagination.offset`. It reads these query parameters and stores the result in `res.locals`:
+`applyPagination` is a factory (call it with `()`), while `applySortingParams` receives the sort DTO class of the feature.
+
+#### `applyPagination`
+
+The client sends `page` (not `offset`); the middleware converts it into `pagination.offset`:
+
+| Query param | Default | Result                                                                    |
+| ----------- | ------- | ------------------------------------------------------------------------- |
+| `page`      | `1`     | converted to `pagination.offset` with `getOffsetByPageParam(page, limit)` |
+| `limit`     | `20`    | `pagination.limit`                                                        |
+
+```ts
+export function applyPagination() {
+  return catchAsync(async (req, res, next) => {
+    const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
+    const limit = !isNaN(Number(req.query?.limit))
+      ? Number(req.query?.limit)
+      : 20
+    const offset = getOffsetByPageParam(page, limit) ?? 0
+    const pagination: PaginationParams = {
+      offset,
+      limit: req.query.limit ? Number(req.query.limit) : 20
+    }
+
+    res.locals.pagination = pagination
+    next()
+  })
+}
+```
+
+#### `applySortingParams`: whitelisting `sortBy`
+
+`sortBy` ends up in the database query, so it must never be passed through unchecked. `applySortingParams` accepts only the properties declared in a **sort DTO**; any other value falls back to `createdAt`. This prevents injection through the `sortBy` parameter.
 
 | Query param | Default     | Result                                                                      |
 | ----------- | ----------- | --------------------------------------------------------------------------- |
-| `page`      | `1`         | converted to `pagination.offset` with `getOffsetByPageParam(page, limit)`   |
-| `limit`     | `20`        | `pagination.limit`                                                          |
-| `sortBy`    | `createdAt` | `sorting.sortBy`                                                            |
+| `sortBy`    | `createdAt` | `sorting.sortBy`, only if it is a property of the sort DTO                  |
 | `sortOrder` | `DESC`      | `sorting.sortOrder` (`ASC` or `DESC`; any other value falls back to `DESC`) |
 
 ```ts
-export const applyPaginationAndSorting = catchAsync(async (req, res, next) => {
-  const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
-  const limit = !isNaN(Number(req.query?.limit)) ? Number(req.query?.limit) : 20
-  const offset = getOffsetByPageParam(page, limit) ?? 0
-  const pagination: PaginationParams = {
-    offset,
-    limit: req.query.limit ? Number(req.query.limit) : 20
-  }
-  const sorting: SortingParams = {
-    sortBy: req.query?.sortBy ? String(req.query.sortBy) : 'createdAt',
-    sortOrder:
-      req.query.sortOrder === 'ASC' || req.query.sortOrder === 'DESC'
-        ? req.query.sortOrder
-        : 'DESC'
-  }
+export const applySortingParams = <T extends SortByParams>(
+  DtoClass: new () => T
+) =>
+  catchAsync(async (req, res, next) => {
+    const allowed = Object.keys(new DtoClass()) as Extract<keyof T, string>[]
+    const requested = extractSortBy(req)
 
-  res.locals.pagination = pagination
-  res.locals.sorting = sorting
+    // Only a key declared in the sort DTO is accepted; otherwise default to 'createdAt'
+    const sortBy = allowed.find((key) => key === requested) ?? 'createdAt'
 
-  next()
-})
+    const sortOrder = req.query.sortOrder
+    const sorting: SortingParams<T> = {
+      sortBy,
+      sortOrder:
+        sortOrder === 'ASC' || sortOrder === 'DESC' ? sortOrder : 'DESC'
+    }
+
+    res.locals.sorting = sorting
+    next()
+  })
+
+export const extractSortBy = (req: HttpRequest): string => {
+  const querySortBy = req.query.sortBy
+
+  if (typeof querySortBy === 'string') {
+    return querySortBy
+  } else if (Array.isArray(querySortBy)) {
+    return querySortBy[0]?.toString()
+  } else if (querySortBy && typeof querySortBy === 'object') {
+    const value = querySortBy.sortBy
+    const sort = Array.isArray(value) ? value[0]?.toString() : value?.toString()
+
+    return !sort ? 'createdAt' : sort
+  } else {
+    return 'createdAt'
+  }
+}
 ```
+
+`extractSortBy` normalizes the different shapes Express can produce for `req.query.sortBy` (string, array, nested object) into a single string.
+
+The requested value is matched against the DTO's keys with `find`, so `sortBy` is typed as a valid key (`Extract<keyof T, string> | 'createdAt'`) without casting user input.
+
+#### Creating a sort DTO
+
+Create a class that extends `SortByParams` (which already provides `createdAt` and `updatedAt`) and declare **only** the fields clients may sort by:
+
+```ts
+export class SortChapterParams extends SortByParams {
+  slug?: string
+  name?: string
+  number?: string
+  volume?: string
+  views?: number
+}
+```
+
+The whitelist is built from the keys of `new SortChapterParams()`, so the DTO properties must exist at runtime. This is the case when `useDefineForClassFields` is enabled (the default for an ES2022 or newer target); otherwise give the properties initial values.
 
 ### Accessing Pagination and Sorting in Controllers
 
-The middleware stores the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods:
+The two middleware store the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods:
 
 ```ts
 export class MangaController extends BaseController<IManga, MangaService> {
@@ -528,7 +601,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
     // Access pagination and sorting from res.locals
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<IManga> = res.locals.sorting
 
     // Pass pagination and sorting to business logic
     const [results, total] = await this.service.findAll(
@@ -550,7 +623,16 @@ export class MangaController extends BaseController<IManga, MangaService> {
 }
 ```
 
-The base `findAll` takes three parameters. The `search` argument in the snippet above is an extra parameter that a feature service can add by overloading `findAll`.
+The base `findAll` takes three parameters. The `search` argument in the snippet above is an extra parameter that a feature service can add by overloading `findAll`:
+
+```ts
+async findAll(
+  filters?: FilterParams<IChapter>,
+  pagination?: PaginationParams,
+  sorting?: SortingParams<IChapter>,
+  search?: string
+): Promise<[IChapter[], number]>
+```
 
 ### Using Pagination and Sorting in Business Logic
 
@@ -575,17 +657,14 @@ export abstract class BaseService<
   async findAll(
     filters?: FilterParams<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
+    const orderBy: OrderConfig<TEntity> = {}
+    if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
+
     const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
-      .orderBy(
-        sorting
-          ? {
-              [sorting.sortBy]: sorting.sortOrder
-            }
-          : {}
-      )
+      .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
 
