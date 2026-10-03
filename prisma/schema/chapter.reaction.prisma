@@ -9,9 +9,9 @@ model ChapterReaction {
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user         User         @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction)
+  user         User         @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction, map: "fk_userId_user_chapterReaction")
 
-  comment      ChapterComment      @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  comment      ChapterComment      @relation(fields: [commentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_commentId_chapterComment_chapterReaction")
 
   @@unique([userId, commentId], map: "user_chapter_comment_unique")
 

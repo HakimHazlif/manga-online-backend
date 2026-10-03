@@ -7,7 +7,7 @@ model MangaCommentImage {
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment      MangaComment    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment      MangaComment    @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_mangaComment_mangaCommentImage")
 
   @@map("manga_comment_image")
 }

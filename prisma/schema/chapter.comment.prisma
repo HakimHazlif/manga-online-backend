@@ -8,16 +8,16 @@ model ChapterComment {
   userId           String          @map("user_id")
 
   parentId         String?         @map("parent_id")
-  referenceId      String?       @map("chapter_id")
+  referenceId      String?         @map("chapter_id")
 
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user             User            @relation(fields: [userId],references: [id],onDelete: Cascade, onUpdate: NoAction)
+  user             User            @relation(fields: [userId],references: [id],onDelete: Cascade, onUpdate: NoAction, map: "fk_userId_user_chapterComment")
 
-  reference       Chapter?         @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reference       Chapter?         @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_chapterId_chapter_chapterComment")
 
-  parent           ChapterComment?    @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  parent           ChapterComment?    @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_parentId_chapterComment")
   replies          ChapterComment[]   @relation("CommentReplies")
 
   reactions        ChapterReaction[]

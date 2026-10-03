@@ -7,7 +7,7 @@ model PostCommentImage {
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  comment      PostComment    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  comment      PostComment    @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_postComment_postCommentImage")
 
   @@map("post_comment_image")
 }

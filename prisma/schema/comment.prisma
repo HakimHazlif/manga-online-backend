@@ -13,7 +13,7 @@ model Comment {
   createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user             User            @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction)
+  user             User            @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction, map: "fk_userId_user_comment")
 
   reactions        Reaction[]
   images           CommentImage[]

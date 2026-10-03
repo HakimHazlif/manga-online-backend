@@ -9,9 +9,9 @@ model Reaction {
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  user         User         @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction)
+  user         User         @relation(fields: [userId],references: [id],onDelete: NoAction,onUpdate: NoAction, map: "fk_userId_user_reaction")
 
-  comment      Comment      @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  comment      Comment      @relation(fields: [commentId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_commentId_comment_reaction")
 
   @@unique([userId, commentId], map: "user_comment_unique")
 

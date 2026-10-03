@@ -26,9 +26,9 @@ model Manga {
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  status       Status    @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  type         Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  user         User      @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  status       Status    @relation(fields: [statusId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_statusId_status_manga")
+  type         Comictype? @relation(fields: [typeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_typeId_comictype_manga")
+  user         User      @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_manga")
 
   chapters     Chapter[]
   bookmarks    Bookmark[]

@@ -68,7 +68,7 @@ model User {
   bookmarks             Bookmark[]
   favorites             Favorite[]
 
-  role                  Role?        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  role                  Role?        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
 
   @@map("users")
 }
