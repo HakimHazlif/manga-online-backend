@@ -17,7 +17,7 @@ export abstract class BaseController<
   findAll = catchAsync(async (req, res, next) => {
     const filters: FilterParams<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<TEntity> = res.locals.sorting
 
     // TODO: Consider implementing Redis caching here
     // This would require discussion with project owner
