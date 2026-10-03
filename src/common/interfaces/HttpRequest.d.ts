@@ -2,10 +2,10 @@ import { Request, RequestParamHandler } from 'express'
 import { RequestBody } from '../../types/filter'
 import { UserResponseDto } from '../../features/user/dto/user-response.dto'
 import { IUser } from '../../features/user/user.interface'
+import { LiteralObject } from '../../core/ports/args'
 
 export default interface HttpRequest extends Request {
   user?: IUser
-  relations?: string[]
   ipAddress?: string
   sanitizedBody?: RequestBody
   file?: Express.Multer.File
