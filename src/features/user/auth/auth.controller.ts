@@ -154,17 +154,17 @@ export class AuthController {
       //   emailChangeToken: user.emailChangeToken
       // })
 
-      if (user.isVerified && process === 'signup-verification')
-        return next(
-          new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
-        )
-
       if (!user.verificationToken && process === 'signup-verification')
         return next(
           new AppError(
             'لا يتم حاليًا معالجة أي طلبات لتغيير البريد الإلكتروني.',
             400
           )
+        )
+
+      if (user.isVerified && process === 'signup-verification')
+        return next(
+          new AppError('هذا الحساب موثق بالفعل. يمكنك تسجيل الدخول.', 409)
         )
 
       if (
