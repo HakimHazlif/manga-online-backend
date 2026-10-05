@@ -84,7 +84,10 @@ export default (
   if (error.name === 'JsonWebTokenError') error = handleJWTError()
   if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
 
-  if (configController.nodeEnv === 'production') {
+  if (
+    configController.nodeEnv === 'production' ||
+    configController.nodeEnv === 'e2e'
+  ) {
     sendErrorProd(error, res)
   } else {
     sendErrorDev(err, res)
