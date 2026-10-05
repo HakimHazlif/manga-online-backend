@@ -2,13 +2,13 @@ import request from 'supertest'
 import { app } from '../../app'
 import { resetDatabase } from '../setup/resetDatabase'
 import { clearMailQueue, waitForMailJob } from '../setup/waitForMailJob'
-import { ormModule } from '../../config/ormModule'
 import {
   AUTH_BASE,
   signupAndVerify,
   signupVerifyAndLogin,
   getCookieValue
 } from '../helpers/auth.helpers'
+import { userRepository } from '../../features/user/user.module'
 
 describe('POST /password-forget', () => {
   beforeEach(async () => {
@@ -54,6 +54,65 @@ describe('POST /password-forget', () => {
       .send({ email: unverified.email })
 
     expect(res.status).toBe(202)
+  })
+
+  it('rejects an empty body with 400', async () => {
+    const res = await request(app).post(`${AUTH_BASE}/password-forget`).send({})
+
+    expect(res.status).toBe(400)
+  })
+
+  it('invalidates an earlier reset token when a second forgot-password request is made', async () => {
+    const user = await signupAndVerify()
+
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const firstJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    await clearMailQueue()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const secondJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    expect(secondJob.token).not.toBe(firstJob.token)
+
+    // The FIRST token should no longer work — the DB row now stores
+    // the second request's hash, overwriting the first.
+    const staleAttempt = await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${firstJob.token}`)
+      .send({ password: 'SomeNewPassword123!' })
+
+    expect(staleAttempt.status).toBe(400)
+
+    // The SECOND (current) token should work.
+    const currentAttempt = await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${secondJob.token}`)
+      .send({ password: 'SomeNewPassword123!' })
+
+    expect(currentAttempt.status).toBe(200)
+  })
+
+  it('stores only a HASH of the reset token, never the raw token', async () => {
+    const user = await signupAndVerify()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    const stored = await userRepository.findOne({
+      where: { email: user.email }
+    })
+
+    expect(stored?.passwordResetToken).toBeTruthy()
+    expect(stored?.passwordResetToken).not.toBe(mailJob.token)
   })
 })
 
@@ -114,7 +173,9 @@ describe('PATCH /password-reset/:token', () => {
     await request(app)
       .post(`${AUTH_BASE}/password-forget`)
       .send({ email: user.email })
-    const mailJob = await waitForMailJob((data) => data.email === user.email)
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
 
     await request(app)
       .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
@@ -132,13 +193,14 @@ describe('PATCH /password-reset/:token', () => {
     await request(app)
       .post(`${AUTH_BASE}/password-forget`)
       .send({ email: user.email })
-    const mailJob = await waitForMailJob((data) => data.email === user.email)
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
 
     // Directly manipulate the DB to simulate expiry — this is fixture
     // setup, not something the API under test should be able to do to
     // itself, so bypassing the API for this one write is intentional.
-    const client = ormModule.getDataSource()
-    await client.user.updateMany({
+    await userRepository.update({
       where: { email: user.email },
       data: { passwordResetExpires: new Date(Date.now() - 60 * 60 * 1000) }
     })
@@ -155,12 +217,109 @@ describe('PATCH /password-reset/:token', () => {
     await request(app)
       .post(`${AUTH_BASE}/password-forget`)
       .send({ email: user.email })
-    const mailJob = await waitForMailJob((data) => data.email === user.email)
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
 
     const res = await request(app)
       .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
       .send({ password: '123' })
 
     expect(res.status).toBe(400)
+  })
+
+  it('accepts a password exactly at the minimum length (8 chars)', async () => {
+    const user = await signupAndVerify()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
+      .send({ password: '12345678' })
+
+    expect(res.status).toBe(200)
+  })
+
+  it('rejects an empty request body with 400', async () => {
+    const user = await signupAndVerify()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
+      .send({})
+
+    expect(res.status).toBe(400)
+  })
+
+  it("rejects one user's token used to reset a DIFFERENT user's password", async () => {
+    const userA = await signupAndVerify()
+    const userB = await signupAndVerify()
+
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: userA.email })
+    const mailJobA = await waitForMailJob(
+      (data) => data.email === userA.email && data.template === 'passwordReset'
+    )
+
+    // Attempting the reset is fine in isolation (the token only maps to
+    // userA regardless of who submits it) — this confirms userB's
+    // credentials are genuinely untouched by it.
+    await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${mailJobA.token}`)
+      .send({ password: 'HijackAttempt123!' })
+
+    const userBStillWorks = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: userB.email, password: userB.password })
+
+    expect(userBStillWorks.status).toBe(200)
+  })
+
+  it('does not leak the new password anywhere in the response body', async () => {
+    const user = await signupAndVerify()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+    const newPassword = 'BrandNewPassword456!'
+
+    const res = await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
+      .send({ password: newPassword })
+
+    expect(JSON.stringify(res.body)).not.toContain(newPassword)
+  })
+
+  it('clears passwordResetToken/Expires from the DB after a successful reset', async () => {
+    const user = await signupAndVerify()
+    await request(app)
+      .post(`${AUTH_BASE}/password-forget`)
+      .send({ email: user.email })
+    const mailJob = await waitForMailJob(
+      (data) => data.email === user.email && data.template === 'passwordReset'
+    )
+
+    await request(app)
+      .patch(`${AUTH_BASE}/password-reset/${mailJob.token}`)
+      .send({ password: 'BrandNewPassword456!' })
+
+    const stored = await userRepository.findOne({
+      where: { email: user.email }
+    })
+
+    expect(stored?.passwordResetToken).toBeNull()
+    expect(stored?.passwordResetExpires).toBeNull()
   })
 })
