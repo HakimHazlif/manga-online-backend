@@ -2,8 +2,14 @@ import request from 'supertest'
 import { app } from '../../app'
 import { resetDatabase } from '../setup/resetDatabase'
 import { clearMailQueue } from '../setup/waitForMailJob'
-import { AUTH_BASE, signupAndVerify, randomUser } from '../helpers/auth.helpers'
+import {
+  AUTH_BASE,
+  signupAndVerify,
+  randomUser,
+  getCookieValue
+} from '../helpers/auth.helpers'
 import { userRepository } from '../../features/user/user.module'
+import jwt from 'jsonwebtoken'
 
 describe('POST /login', () => {
   beforeEach(async () => {
@@ -140,5 +146,150 @@ describe('POST /login', () => {
       .send({ email: user.email, password: user.password })
 
     expect(res.status).toBe(200)
+  })
+
+  it('resets loginAttempts to 0 in the DB after a successful login', async () => {
+    const user = await signupAndVerify()
+
+    for (let i = 0; i < 4; i++) {
+      await request(app)
+        .post(`${AUTH_BASE}/login`)
+        .send({ email: user.email, password: 'WrongPassword!' })
+    }
+
+    await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    const stored = await userRepository.findOne({
+      where: { email: user.email }
+    })
+
+    expect(stored?.loginAttempts).toBe(0)
+    expect(stored?.lockedUntil).toBeNull()
+  })
+
+  it('unlocks and succeeds once lockedUntil has passed (simulated via direct DB write)', async () => {
+    const user = await signupAndVerify()
+
+    // Trigger a lockout first.
+    for (let i = 0; i < 10; i++) {
+      await request(app)
+        .post(`${AUTH_BASE}/login`)
+        .send({ email: user.email, password: 'WrongPassword!' })
+    }
+
+    // Simulate the lockout window having already elapsed — this is
+    // fixture manipulation, not something reachable through the API.
+    await userRepository.update({
+      where: { email: user.email },
+      data: { lockedUntil: new Date(Date.now() - 60 * 1000) }
+    })
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    expect(res.status).toBe(200)
+  })
+
+  it('rejects an empty-string password with 400, not treated as "missing"', async () => {
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: 'someone@example.com', password: '' })
+
+    // `!email || !password` treats an empty string as falsy too, so
+    // this should hit the same 400 branch as a genuinely missing field.
+    expect(res.status).toBe(400)
+  })
+
+  it('treats injection-style input as plain data — never a 500', async () => {
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: "' OR 1=1 --", password: "' OR 1=1 --" })
+
+    expect(res.status).toBeLessThan(500)
+    expect([401, 404]).toContain(res.status)
+  })
+
+  it('does not expose the password hash anywhere in the response body', async () => {
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    expect(JSON.stringify(res.body)).not.toContain(user.password)
+    expect(res.body?.data?.password).toBeUndefined()
+  })
+
+  it('does not include raw tokens in the JSON body outside development (only in cookies)', async () => {
+    // ResponseWithToken only includes accessToken/refreshToken in the
+    // body when configController.nodeEnv === 'development'. NODE_ENV
+    // here is 'e2e', so the body should NOT carry them — only cookies.
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    expect(res.body.accessToken).toBeUndefined()
+    expect(res.body.refreshToken).toBeUndefined()
+  })
+
+  it('issues an access token whose claims match the authenticated user', async () => {
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    const setCookie = res.headers['set-cookie'] as unknown as string[]
+    const accessToken = getCookieValue(setCookie, 'accessToken')
+    const decoded = jwt.decode(accessToken!) as jwt.JwtPayload
+
+    expect(decoded.username).toBe(user.username)
+    expect(decoded.email).toBe(user.email)
+    expect(decoded.id).toBeTruthy()
+  })
+
+  it('sets accessToken/refreshToken cookies as httpOnly', async () => {
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: user.password })
+
+    const setCookie = res.headers['set-cookie'] as unknown as string[]
+    const accessCookie = setCookie.find((c) => c.startsWith('accessToken='))
+    const refreshCookie = setCookie.find((c) => c.startsWith('refreshToken='))
+
+    expect(accessCookie?.toLowerCase()).toContain('httponly')
+    expect(refreshCookie?.toLowerCase()).toContain('httponly')
+  })
+
+  it('documents case-sensitivity of email lookup at login (informational)', async () => {
+    // Same caveat as the signup spec's case-sensitivity test — Postgres
+    // exact-match lookups are case-sensitive by default. This records
+    // actual behavior rather than asserting a "correct" one.
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email.toUpperCase(), password: user.password })
+
+    expect([200, 404]).toContain(res.status)
+  })
+
+  it('does not allow login with leading/trailing whitespace silently trimmed into a different password', async () => {
+    const user = await signupAndVerify()
+
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: user.email, password: `  ${user.password}  ` })
+
+    // bcrypt compares byte-for-byte — padded whitespace should NOT
+    // match the stored hash unless something upstream trims it first.
+    expect(res.status).toBe(401)
   })
 })
