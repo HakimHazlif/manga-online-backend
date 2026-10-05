@@ -1,6 +1,8 @@
 import request from 'supertest'
 import { app } from '../../app'
 import { waitForMailJob } from '../setup/waitForMailJob'
+import jwt, { SignOptions } from 'jsonwebtoken'
+import { Config } from '../../config/config'
 
 export const AUTH_BASE = '/api/v4/auth'
 
@@ -66,5 +68,22 @@ export async function signupVerifyAndLogin(
     user: verifiedUser,
     cookieHeader: toCookieHeader(setCookie),
     setCookie
+  }
+}
+
+export function craftToken(
+  payload: Record<string, unknown>,
+  secret: string,
+  expiresIn: SignOptions['expiresIn'] = '1h'
+): string {
+  return jwt.sign(payload, secret, { expiresIn })
+}
+
+export function secrets() {
+  const config = Config.getInstance()
+  return {
+    access: config.jwtAccessSecret,
+    refresh: config.jwtRefreshSecret,
+    verification: config.jwtVerificationSecret
   }
 }
