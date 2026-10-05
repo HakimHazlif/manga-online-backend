@@ -20,19 +20,19 @@
 
 Every error in the application ends up in one place: the **global error handler**. Controllers, services, and middleware never build error responses by themselves; they create an `AppError` (or let an unexpected exception bubble up) and the handler turns it into a consistent JSON response.
 
-| Component            | Responsibility                                                            |
-| -------------------- | ------------------------------------------------------------------------- |
-| `AppError`           | Represents an expected (operational) error with an HTTP status code       |
-| `catchAsync`         | Forwards rejected promises of async handlers to the error handler         |
-| 404 middleware       | Turns an unknown route into an `AppError`                                 |
-| `globalErrorHandler` | Translates errors (including database and JWT errors) into HTTP responses |
+| Component            | Responsibility                                                                |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `AppError`           | Represents an expected (operational) error with an HTTP status code           |
+| `catchAsync`         | Forwards rejected promises of async handlers to the error handler             |
+| 404 middleware       | Turns an unknown route into an `AppError`                                     |
+| `globalErrorHandler` | Translates errors (Prisma database errors and JWT errors) into HTTP responses |
 
 ## Error Flow
 
 ```mermaid
 graph TD
-    A[Controller / Service / Middleware] -->|throw or next&#40;err&#41;| B[catchAsync]
-    B -->|next&#40;err&#41;| C[Global Error Handler]
+    A[Controller / Service / Middleware] -->|throw or next| B[catchAsync]
+    B -->|next| C[Global Error Handler]
     D[Unknown route] -->|AppError 404| C
     C --> E{NODE_ENV}
     E -->|development| F[Full error + stack]
@@ -128,7 +128,11 @@ export { app, server, io }
 
 ## Global Error Handler
 
-The handler lives in `error.controller.ts`. Express recognizes it as an error handler because it takes four parameters.
+The handler lives in `error.controller.ts`. Express recognizes it as an error handler because it takes four parameters. For every error it:
+
+1. copies the error and, depending on its Prisma error `code`, replaces it with a readable `AppError`;
+2. converts JWT errors into 401 `AppError`s;
+3. sends the response, in a format that depends on the environment.
 
 ```ts
 export default (
@@ -139,33 +143,46 @@ export default (
 ) => {
   err.statusCode = err.statusCode || 500
   err.status = err.status || 'error'
+  let error = { ...err }
+  error.message = err.message // I have to add this because I send error from userService
 
-  if (configController.nodeEnv === 'production') {
-    let error = { ...err }
-    error.message = err.message // I have to add this because I send error from userService
+  console.log('ERROR:', error)
 
-    switch (error.code) {
-      case 'ER_DUP_ENTRY':
-        error = handleDuplicateEntryDB(error)
-        break
-      case 'ER_TRUNCATED_WRONG_VALUE_FOR_FIELD':
-        error = handleInvalidValueTypeDB(error)
-        break
-      case 'ER_TRUNCATED_WRONG_VALUE':
-        error = handleTruncatedValueDB(error)
-        break
-      case 'ER_NO_DEFAULT_FOR_FIELD':
-        error = handleRequiredFields(error)
-        break
-      // ... remaining database codes, see the table below
+  switch (error.code) {
+    case 'P2000': {
+      error = handlePrismaLongEntryError(error)
+      break
     }
+    case 'P2001':
+      error = handleWhereConditionNotFoundError(error)
+      break
+    case 'P2002':
+      error = handlePrismaDuplicateError(error)
+      break
+    case 'P2003':
+      error = handleForeignKeyConstraintError(error)
+      break
+    case 'P2005':
+    case 'P2006':
+      error = handleInvalidValueError(error, error.code)
+      break
+    case 'P2007':
+      error = new AppError('خطأ في التحقق من البيانات', 400)
+      break
+    case 'P2004':
+      error = new AppError('حدث خطأ ما. يرجى المحاولة لاحقا', 500)
+  }
 
-    if (error.message === 'jwt expired') {
-      error = new AppError('جلستك انتهت. رجاء سجل دخولك مجددا', 401)
-    }
-    if (error.name === 'JsonWebTokenError') error = handleJWTError()
-    if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
+  if (error.message === 'jwt expired') {
+    error = new AppError('جلستك انتهت. رجاء سجل دخولك مجددا', 401)
+  }
+  if (error.name === 'JsonWebTokenError') error = handleJWTError()
+  if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
 
+  if (
+    configController.nodeEnv === 'production' ||
+    configController.nodeEnv === 'e2e'
+  ) {
     sendErrorProd(error, res)
   } else {
     sendErrorDev(err, res)
@@ -175,50 +192,76 @@ export default (
 
 ### Development vs Production
 
-| Environment   | Behavior                                                                                                              |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `development` | `sendErrorDev`: responds with `status`, `error` (the full error object), `message` and `stack`. Nothing is translated |
-| `production`  | Database and JWT errors are translated into `AppError`s, then `sendErrorProd` responds                                |
+| `NODE_ENV`                  | Behavior                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `production` and `e2e`      | `sendErrorProd`: responds with the translated error                                                     |
+| anything else (development) | `sendErrorDev`: responds with `status`, `error` (the full original error object), `message` and `stack` |
 
-In production `sendErrorProd` distinguishes two kinds of errors:
+The translation step runs in every environment, but the development response is built from the original `err`, so the raw error is what you see while developing.
+
+`sendErrorProd` distinguishes two kinds of errors:
 
 - **Operational errors** (`isOperational === true`): the client receives `status` and the error's own `message`.
 - **Programming or unknown errors**: the error is logged on the server and the client only receives a generic `500` response (`"ثمة خطأ وقع"`). Internal details never leave the server.
 
 ### Database Errors
 
-In production the handler inspects `error.code` (a MySQL error code) and replaces the raw database error with a readable `AppError`. Values such as the column name or the duplicated value are extracted from the MySQL message (`sqlMessage`) with a regular expression and placed in the Arabic message.
+Database errors come from Prisma (`PrismaClientKnownRequestError`) and are identified by their `code`. The translation helpers live in the Prisma adapter, in `src/adapters/prisma/error/`, and each one returns an `AppError` with an Arabic message.
 
-| MySQL code                           | Helper                     | Status | Meaning                                                        |
-| ------------------------------------ | -------------------------- | ------ | -------------------------------------------------------------- |
-| `ER_DUP_ENTRY`                       | `handleDuplicateEntryDB`   | 400    | Duplicate value; has dedicated messages for username and email |
-| `ER_TRUNCATED_WRONG_VALUE_FOR_FIELD` | `handleInvalidValueTypeDB` | 400    | A value of the wrong type for a column                         |
-| `ER_TRUNCATED_WRONG_VALUE`           | `handleTruncatedValueDB`   | 401    | An incorrect value was truncated                               |
-| `ER_NO_DEFAULT_FOR_FIELD`            | `handleRequiredFields`     | 400    | A required field is missing                                    |
-| `ER_BAD_FIELD_ERROR`                 | `handleUnknownColumnDB`    | 401    | Unknown column                                                 |
-| `ER_BAD_NULL_ERROR`                  | `handleNullEntryDB`        | 400    | A column cannot be null                                        |
-| `ER_DATA_TOO_LONG`                   | `handleLongEntryDB`        | 400    | Value longer than the column allows                            |
-| `ER_ROW_IS_REFERENCED_2`             | inline                     | 409    | The row cannot be deleted because another row references it    |
-| `ER_NO_REFERENCED_ROW_2`             | inline                     | 400    | The referenced row does not exist                              |
-| `ER_CHECK_CONSTRAINT_VIOLATED`       | `handleCheckViolatedDB`    | 400    | A `CHECK` constraint failed (e.g. the review rating range)     |
-| `WARN_DATA_TRUNCATED`                | `handleDataTruncatedDB`    | 400    | The value is not a valid value for the column                  |
+| Prisma code      | Helper (file in `adapters/prisma/error/`)                       | Status | Meaning                                               |
+| ---------------- | --------------------------------------------------------------- | ------ | ----------------------------------------------------- |
+| `P2000`          | `handlePrismaLongEntryError` (`handleLongEntry.error.ts`)       | 400    | A value is too long for its column                    |
+| `P2001`          | `handleWhereConditionNotFoundError` (`handleNotFound.error.ts`) | 404    | The record searched for in the `where` does not exist |
+| `P2002`          | `handlePrismaDuplicateError` (`handleDuplicate.error.ts`)       | 400    | A unique constraint failed                            |
+| `P2003`          | `handleForeignKeyConstraintError` (`handleForeignKey.error.ts`) | 409    | A foreign key constraint failed                       |
+| `P2004`          | inline                                                          | 500    | A database constraint failed; generic message         |
+| `P2005`, `P2006` | `handleInvalidValueError` (`handleInvalidValue.error.ts`)       | 400    | A value is not valid for its field                    |
+| `P2007`          | inline                                                          | 400    | Data validation error                                 |
 
-A typical helper looks like this:
+Any other Prisma code is not translated yet: in production it becomes the generic 500 response and is logged. The codes `P2021` to `P2037` will be added later.
+
+Most helpers extract the details they need (a column, a model, a constraint name) from `err.meta` or from the Prisma message with a regular expression (through `matchRexegError`), and fall back to a generic Arabic message when nothing matches.
+
+#### Unique constraints (`P2002`)
+
+`handlePrismaDuplicateError` maps the name of the violated unique constraint to a specific message, for example `users_email_unique` gives the "email already in use" message. Constraints without an entry get the generic "duplicate entry" message.
 
 ```ts
-const handleNullEntryDB = (err: HttpError) => {
-  const regex = /Column '(.+?)' cannot be null/
-  const [_, column] = matchRexegError(
-    regex,
-    err.sqlMessage,
-    'قيمة غير صالحة: لا يمكن أن يكون ثمة حقل فارغ'
-  )
-
-  return new AppError(`قيمة غير صالحة: '${column}' لا يمكن أن يكون فارغا`, 400)
+switch (constraint) {
+  case 'users_email_unique':
+    return new AppError(
+      'البريد الإلكتروني مستعمل بالفعل. يرجى استعمال بريد إلكتروني آخر',
+      400
+    )
+  case 'roles_name_unique':
+    return new AppError('لا يمكن إضافة دور مكرر.', 400)
+  // ... one case per unique constraint
+  default:
+    return new AppError('إدخال مكرر. يرجى استعمال قيمة أخرى', 400)
 }
 ```
 
-### Authentication Errors
+As soon as you add a new unique key, add its own error message here.
+
+#### Foreign keys (`P2003`)
+
+`handleForeignKeyConstraintError` expects every foreign key constraint to be named `fk_column_reference_table`. When the name follows that format, the message names the column and the referencing table; otherwise the generic message is used.
+
+```ts
+// each foreign key constraint must be named in the format: fk_column_reference_table
+const [fk, column, reference] = constraint.split('_')
+
+if (fk === 'fk' && column && reference) {
+  return new AppError(
+    `لا يمكن حذف السجل: ${column} في ${reference} مرجع لسجل آخر`,
+    409
+  )
+}
+```
+
+#### Invalid values (`P2005`, `P2006`)
+
+`handleInvalidValueError(err, code)` reads the offending value and the field name from the Prisma message (`extractInvalidValueError`) and reports them to the client.
 
 | Condition                            | Result                                               |
 | ------------------------------------ | ---------------------------------------------------- |
@@ -258,8 +301,9 @@ Successful responses use `"status": "success"`; see [Response Handling](./respon
 
 ## Known Limitations
 
-- **The database translation is MySQL-specific.** It reads MySQL codes (`ER_*`) and messages, so it only works for TypeORM on MySQL. Prisma reports its own error codes (for example `P2002` for a unique constraint), which are not translated yet. This conflicts with the goal of keeping the application independent of the ORM (see [Architecture](./architecture.md)); the translation should eventually move into the ORM adapters.
-- **Translation only happens in production.** In development, database errors are returned raw.
+- **The database translation is Prisma-specific.** The switch in the global handler matches Prisma codes (`P2xxx`), so errors from the TypeORM adapter are not translated. The helpers live in the Prisma adapter, but the handler in the core still imports them directly. This conflicts with the goal of keeping the application independent of the ORM (see [Architecture](./architecture.md)); the planned direction is for each adapter to provide its own error translator.
+- **Only part of the Prisma codes are handled.** `P2008` to `P2020` and `P2021` to `P2037` are not translated yet.
+- **The development response uses the original error.** The translated error is only sent in production and `e2e`.
 - **Only `AppError` is treated as safe.** Any other error that reaches the handler in production becomes a generic 500, even when it carries its own status code.
 
 ## Summary
@@ -267,5 +311,5 @@ Successful responses use `"status": "success"`; see [Response Handling](./respon
 - Throw `AppError` for expected problems; use 4xx for client mistakes.
 - Wrap async handlers with `catchAsync` so rejections reach the handler.
 - Register the 404 middleware after the routes and the global error handler last.
-- In production only operational errors expose their message; everything else becomes a generic 500.
-- Database error translation currently supports MySQL only.
+- In production and `e2e` only operational errors expose their message; everything else becomes a generic 500.
+- Prisma errors `P2000` to `P2007` are translated by helpers in `adapters/prisma/error/`; add a message for each new unique constraint.

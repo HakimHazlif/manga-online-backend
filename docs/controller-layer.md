@@ -203,7 +203,7 @@ For detailed documentation, see [Response Handling](./response-handling.md).
 return next(new AppError(`Item with ID: ${id} not found`, 404))
 // Output:
 // {
-//   "status": "error",
+//   "status": "fail",
 //   "message": "Item with ID: 123 not found"
 // }
 ```
