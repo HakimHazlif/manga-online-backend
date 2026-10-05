@@ -281,6 +281,15 @@ export class AuthController {
       return next(new AppError('رمز التحديث غير صالح', 401))
     }
 
+    const isExpired =
+      typeof unverifiedPayload != 'string' &&
+      unverifiedPayload.exp !== undefined &&
+      unverifiedPayload.exp <= Math.floor(Date.now() / 1000)
+
+    if (isExpired) {
+      return next(new AppError('انتهت صلاحية رمز التحديث.', 401))
+    }
+
     const user = await this.userService.findUser({
       where: { id: userId },
       select: {
@@ -312,10 +321,7 @@ export class AuthController {
       }
 
       if (!this.token.compareTokens(refreshToken, user.refreshToken)) {
-        throw new AppError(
-          'عدم توافق رمز التحديث – هجوم إعادة استخدام محتمل',
-          403
-        )
+        throw new AppError('عدم توافق رمز التحديث', 403)
       }
     } catch (error) {
       await this.authService.clearRefreshTokensFromDB(user.id)
