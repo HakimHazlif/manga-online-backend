@@ -6,7 +6,7 @@ export class SortByParams implements BaseFilterParams {
   updatedAt?: string
 }
 
-// Task: whitelist sortBy values against the entity properties to prevent SQL injection
+// TODO: whitelist sortBy values against the entity properties to prevent SQL injection
 export class SortingParams<T = unknown> {
   @IsOptional()
   sortBy: Extract<keyof T, string> | 'createdAt' = 'createdAt'

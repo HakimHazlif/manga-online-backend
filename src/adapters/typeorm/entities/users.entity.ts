@@ -94,7 +94,7 @@ export class User implements IUser {
   })
   notify: boolean
 
-  // Task: add a default User role to sign up handler
+  // TODO: add a default User role to sign up handler
   @Column('uuid', {
     name: 'role_id'
   })

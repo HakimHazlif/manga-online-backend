@@ -13,7 +13,7 @@ import { IBookmark } from '../bookmark/bookmark.interface'
 import { IFavorite } from '../favorite/favorite.interface'
 import { FilterParams } from '../../common/filter.params'
 
-// Task: imporve filter of query parameters, pass a callback. use explicity instead of implicity
+// TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
 export class MangaService extends BaseService<IManga> {
   constructor(

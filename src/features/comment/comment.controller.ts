@@ -324,7 +324,7 @@ export class CommentController<
     const parentCommentId =
       parentComment?.parentId || parentComment?.referenceId
 
-    // Task: Update frontend side to recieve this new version of data
+    // TODO: Update frontend side to recieve this new version of data
     const modifiedComment =
       eventName === 'comment_delete'
         ? {

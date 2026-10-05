@@ -641,7 +641,7 @@ model User {
 
   passwordChangedAt DateTime? @map("password_changed_at") @db.Timestamp(0)
 
-  // Task: remove Comment and Reaction models
+  // TODO: remove Comment and Reaction models
   chapters         Chapter[]
   manga            Manga[]
   comments         Comment[]

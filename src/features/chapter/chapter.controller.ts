@@ -9,7 +9,7 @@ import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { FilterParams } from '../../common/filter.params'
 
-// Task: add permission for write chapters. only the allowed ones can add, patch, or delete a chapter
+// TODO: add permission for write chapters. only the allowed ones can add, patch, or delete a chapter
 export class ChapterController extends BaseController<
   IChapter,
   ChapterService

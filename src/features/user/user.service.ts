@@ -23,7 +23,7 @@ import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
 import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
 import { Password } from './auth/utils/Password'
 
-// Task: this class should be refactored to meet the security standards.
+// TODO: this class should be refactored to meet the security standards.
 // - Use widely select property.
 // - Create a specific method that carefuly exposes sensetive data for limited purposes (sign up, log in, etc)
 export class UserService {

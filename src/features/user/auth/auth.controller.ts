@@ -29,7 +29,7 @@ import {
 import { UpdateUserDto } from '../dto/update-user.dto'
 import { mailQueue } from '../../../queue/mail.queue'
 
-// Task: add default role as a user during regitering, either in auth or Oauth
+// TODO: add default role as a user during regitering, either in auth or Oauth
 
 export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
@@ -580,7 +580,7 @@ export class AuthController {
         Number(configController.jwtRefreshExpiration) * 24 * 60 * 60 * 1000
     })
 
-    // Task: eliminate using this class. That was only for Postman
+    // TODO: eliminate using this class. That was only for Postman
     new ResponseWithToken(
       res,
       codeStatus,

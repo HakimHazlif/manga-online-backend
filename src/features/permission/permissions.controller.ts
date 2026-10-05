@@ -38,11 +38,11 @@ export class PermissionController extends BaseController<
       const roleId = req.user.roleId
 
       // admin has all permissions
-      // TASK: add the Role enum
+      // TODO: add the Role enum
       if (roleName === 'ADMIN') return next() // of course he can't create a comment or rely on behalf of someone else
 
       // guest have no permission
-      // Task: GUEST role should be unchangeable like 'ADMIN' and 'USER'
+      // TODO: GUEST role should be unchangeable like 'ADMIN' and 'USER'
       if (roleName === 'GUEST' || permissionNames.length === 0)
         return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 

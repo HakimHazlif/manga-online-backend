@@ -109,7 +109,7 @@ export abstract class BaseService<
     return updatedItem as TEntity
   }
 
-  // Task: for clarity, use one object as an parameter instead of three.
+  // TODO: for clarity, use one object as an parameter instead of three.
   // Apply the same idea across all methods
   async findOneAndUpdate(
     where: WhereCondition<TEntity>,
@@ -155,12 +155,12 @@ export abstract class BaseService<
         404
       )
 
-    // Task: after moving increaseViews method to manga service and chapter service, remove this line
+    // TODO: after moving increaseViews method to manga service and chapter service, remove this line
     this.increaseViews(item.id)
     return item
   }
 
-  // Task: move this method to manga service and chapter service, because not all entities have views property
+  // TODO: move this method to manga service and chapter service, because not all entities have views property
   private async increaseViews(id: number): Promise<void> {
     if (this.table === 'manga' || this.table === 'chapter')
       await this.repository.increment({

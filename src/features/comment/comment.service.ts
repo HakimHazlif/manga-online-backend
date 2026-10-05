@@ -161,7 +161,7 @@ export class CommentService<
     return [enrichedComments, total]
   }
 
-  // Task: remove this method after replaced it
+  // TODO: remove this method after replaced it
   // async findCommentsByEntityId(
   //   id: string,
   //   currentUserId: string | undefined,

@@ -13,7 +13,7 @@ import { invokeRateLimiter } from '../../../middlewares/protect/invokeRateLimite
 
 const router = express.Router()
 
-// Task: apply the rate limit for vital APIs, not only with auth
+// TODO: apply the rate limit for vital APIs, not only with auth
 const rateLimiter = new RateLimiter()
 const signupLimiter = rateLimiter.rateLimit({ window: 60 * 60, max: 5 })
 const loginLimiter = rateLimiter.rateLimit({ window: 15 * 60, max: 10 })
