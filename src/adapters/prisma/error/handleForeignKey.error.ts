@@ -10,7 +10,7 @@ export const handleForeignKeyConstraintError = (err: HttpError) => {
     'مرجع غير صالح: لا يمكن الحذف لأنه مرجع لسجل آخر'
   )
 
-  // each foreign key constraint is named in the format: fk_column_reference_table
+  // each foreign key constraint must be named in the format: fk_column_reference_table
   const [fk, column, reference] = constraint.split('_')
 
   if (fk === 'fk' && column && reference) {

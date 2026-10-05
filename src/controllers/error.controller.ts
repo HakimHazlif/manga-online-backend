@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from 'express'
 import HttpError from '../common/interfaces/HttpError'
 import AppError from '../utils/error/AppError'
-import { matchRexegError } from '../utils/helperFuns'
 import { configController } from '../config/instances'
 import { handlePrismaDuplicateError } from '../adapters/prisma/error/handleDuplicate.error'
 import { handlePrismaLongEntryError } from '../adapters/prisma/error/handleLongEntry.error'
