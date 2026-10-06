@@ -20,7 +20,6 @@ const loginLimiter = rateLimiter.rateLimit({ window: 15 * 60, max: 10 })
 const passwordResetLimiter = rateLimiter.rateLimit({ window: 60 * 60, max: 3 })
 
 router.post('/login', invokeRateLimiter(loginLimiter), authController.login)
-router.get('/logout', authController.logout)
 
 router.get('/refresh', authController.refreshToken)
 
@@ -35,6 +34,11 @@ router.patch(
   '/confirm-signup/:token',
   authController.verifyToken('signup-verification'),
   authController.confirmSignup
+)
+router.patch(
+  '/confirm-update-email/:token',
+  authController.verifyToken('update-email-verification'),
+  authController.confirmUpdateEamil
 )
 
 router.post('/resend-verification', authController.resendVerification)
@@ -53,28 +57,28 @@ router.patch(
 
 router.use(authController.authProtect)
 
+router.get('/logout', authController.logout)
+
 router.patch(
   '/update-password',
   validateBodyDto(UpdatePasswordDto),
+  invokeRateLimiter(passwordResetLimiter),
   authController.verifyPassword,
   authController.updatePassword
 )
 router.patch(
   '/update-username',
   validateBodyDto(UpdateUsernameDto),
+  invokeRateLimiter(passwordResetLimiter),
   authController.verifyPassword,
   authController.updateUsername
 )
 router.patch(
   '/update-email',
   validateBodyDto(UpdateEmailDto),
+  invokeRateLimiter(passwordResetLimiter),
   authController.verifyPassword,
   authController.sendUpdateEmailToken
-)
-router.patch(
-  '/confirm-update-email/:token',
-  authController.verifyToken('update-email-verification'),
-  authController.confirmUpdateEamil
 )
 
 export default router
