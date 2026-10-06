@@ -190,13 +190,27 @@ export class AuthController {
 
       const expectedEmail =
         process === 'signup-verification' ? user.email : user.pendingEmail
+
+      // console.log('verifyToken: expectedEmail:', {
+      //   expectedEmail,
+      //   decoded,
+      //   pendingEmail: user.pendingEmail,
+      //   email: user.email,
+      //   process
+      // })
       if (decoded.email !== expectedEmail) {
         return next(new AppError('الرابط غير صالح', 400))
       }
 
       // console.log('verifyToken: All guards and checkes are passed')
       // if returns null
-      const { isVerified, verificationToken, pendingEmail, ...safeUser } = user
+      const {
+        verificationToken,
+        passwordChangedAt,
+        emailChangeToken,
+        ...safeUser
+      } = user
+
       req.user = safeUser as IUser
       next()
     })
@@ -350,6 +364,8 @@ export class AuthController {
     const existingUser = await this.userService.findPotentialUser({ username })
 
     if (existingUser) return next(new AppError('هذا الاسم موجود بالفعل', 400))
+
+    RateLimiter.limitDependOnLastUpdate(user.updatedAt)
 
     const updatedUser = await this.userService.updateUser(user, { username })
 
@@ -601,13 +617,15 @@ export class AuthController {
     user: IUser,
     process: 'confirm-signup' | 'confirm-update-email'
   ) => {
-    const token = this.token.generateVerificationToken(user)
+    const expectedEmail: string =
+      process === 'confirm-update-email' ? user.pendingEmail! : user.email
+    const token = this.token.generateVerificationToken({
+      ...user,
+      email: expectedEmail
+    })
     const hashedToken = this.token.tokenHash(token)
 
     // console.log('sendTokenViaEmail:', { token, hashedToken })
-
-    const expectedEmail =
-      process === 'confirm-signup' ? user.email : (user?.pendingEmail ?? '')
 
     const updateUserDto: { update: UpdateUserDto; reset: UpdateUserDto } =
       process === 'confirm-signup'
@@ -656,7 +674,7 @@ export class AuthController {
 
     if (!token)
       return next(
-        new AppError('تعذر العثور على المستخدم. يرجى تسجيل الدخول من جديد', 401)
+        new AppError('انتهت جلسة المصادقة. يرجى تسجيل الدخول من جديد', 401)
       )
 
     const decoded: string | JwtPayload | null = await this.token.verify(
@@ -669,8 +687,8 @@ export class AuthController {
     if (!decoded || typeof decoded == 'string')
       return next(new AppError('Token غير صالح', 401))
 
-    const user = await this.userService.findUser({
-      where: { id: decoded.id }
+    const user = await this.userService.findPotentialUser({
+      id: decoded.id
     })
 
     if (!user)
