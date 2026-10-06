@@ -1,4 +1,8 @@
 import { ormModule } from '../../config/ormModule'
+import {
+  assertConnectedToE2eDatabase,
+  assertE2eEnvironment
+} from './assertE2eDatabase'
 
 /**
  * Truncates every table in the public schema and restarts identity
@@ -11,6 +15,11 @@ import { ormModule } from '../../config/ormModule'
  * enough, that a hardcoded list here would likely drift out of sync
  * almost immediately. This trades a small per-call query for never
  * needing to remember to update a list by hand.
+ *
+ * SAFETY: before truncating anything it verifies, through
+ * assertE2eEnvironment() and assertConnectedToE2eDatabase(), that it is
+ * really connected to the e2e database. A wrong .env.e2e must never be
+ * able to empty a development or production database.
  */
 
 const PRESERVED_TABLES = [
@@ -21,7 +30,11 @@ const PRESERVED_TABLES = [
 ]
 
 export async function resetDatabase(): Promise<void> {
+  assertE2eEnvironment()
+
   const client = ormModule.getDataSource()
+
+  await assertConnectedToE2eDatabase(client)
 
   const tables = await client.$queryRawUnsafe<{ tablename: string }[]>(
     `SELECT tablename FROM pg_tables WHERE schemaname = 'public'`
