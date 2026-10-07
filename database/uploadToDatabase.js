@@ -39,113 +39,134 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var fs = require("fs/promises");
 var promise_1 = require("mysql2/promise");
 require("dotenv/config");
-function runSQLFiles() {
+// Run with --clean to drop every table of the database before seeding:
+//   npm run seed:mysql -- --clean
+var CLEAN = process.argv.includes('--clean');
+var filesOrder = [
+    'author.sql',
+    'category.sql',
+    'status.sql',
+    'comictype.sql',
+    'roles.sql',
+    'permissions.sql',
+    'permission_role.sql',
+    'users.sql',
+    'manga.sql',
+    'posts.sql',
+    'author_manga.sql',
+    'category_manga.sql',
+    'chapter.sql',
+    'page.sql',
+    'ratings.sql',
+    'bookmarks.sql',
+    'favorites.sql',
+    'comment.sql',
+    'reaction.sql'
+].map(function (r) { return "database/createsAndInserts/".concat(r); });
+function dropAllTables(connection, database) {
     return __awaiter(this, void 0, void 0, function () {
-        var connection, filesOrder, _i, filesOrder_1, filePath, sql, error_1;
+        var tables, _i, tables_1, name_1;
         return __generator(this, function (_a) {
             switch (_a.label) {
-                case 0: return [4 /*yield*/, (0, promise_1.createConnection)({
-                        host: process.env.MYSQL_HOST,
-                        port: Number(process.env.MYSQL_PORT) || 3306,
-                        user: process.env.MYSQL_USER,
-                        password: process.env.MYSQL_PASSWORD,
-                        database: process.env.NODE_ENV === 'e2e'
-                            ? process.env.TEST_MYSQL_DATABASE
-                            : process.env.MYSQL_DATABASE,
-                        multipleStatements: true
-                    })
-                    // id.sql, job.sql, reminders.sql, activations.sql, ad_placement.sql, failed_jobs.sql, menu_nodes.sql, menus.sql, options.sql, queues.sql
-                    //  bookmarks.sql, comments.sql, bookbase/item_ratings.sql, notif_settings.sql, notifications.sql, page_cms.sql, password_reminders.sql, permission_role.sql, permissions.sql, persistences.sql, placement.sql, posts.sql, role_users.sql.sql, roles.sql, throttle.sql, assigned_roles.sql
-                ];
+                case 0: return [4 /*yield*/, connection.query("SELECT table_name AS name\n     FROM information_schema.tables\n     WHERE table_schema = ? AND table_type = 'BASE TABLE'", [database])];
                 case 1:
-                    connection = _a.sent();
-                    filesOrder = [
-                        'author.sql',
-                        'category.sql',
-                        'status.sql',
-                        'comictype.sql',
-                        'roles.sql',
-                        'permissions.sql',
-                        'permission_role.sql',
-                        'users.sql',
-                        'manga.sql',
-                        'posts.sql',
-                        'author_manga.sql',
-                        'category_manga.sql',
-                        'chapter.sql',
-                        'page.sql',
-                        'ratings.sql',
-                        'bookmarks.sql',
-                        'favorites.sql',
-                        'comment.sql',
-                        'reaction.sql'
-                    ].map(function (r) { return "database/createsAndInserts/".concat(r); });
+                    tables = (_a.sent())[0];
+                    _i = 0, tables_1 = tables;
                     _a.label = 2;
                 case 2:
-                    _a.trys.push([2, 12, 14, 16]);
-                    return [4 /*yield*/, connection.beginTransaction()];
+                    if (!(_i < tables_1.length)) return [3 /*break*/, 5];
+                    name_1 = tables_1[_i].name;
+                    return [4 /*yield*/, connection.query("DROP TABLE IF EXISTS `".concat(name_1, "`"))];
                 case 3:
                     _a.sent();
-                    console.log('🔧 Disabling foreign key checks...');
-                    return [4 /*yield*/, connection.query('SET FOREIGN_KEY_CHECKS = 0')];
+                    _a.label = 4;
                 case 4:
-                    _a.sent();
-                    _i = 0, filesOrder_1 = filesOrder;
-                    _a.label = 5;
-                case 5:
-                    if (!(_i < filesOrder_1.length)) return [3 /*break*/, 9];
-                    filePath = filesOrder_1[_i];
-                    console.log("\uD83D\uDE80 Executing: ".concat(filePath));
-                    return [4 /*yield*/, fs.readFile(filePath, 'utf8')];
-                case 6:
-                    sql = _a.sent();
-                    return [4 /*yield*/, connection.query(sql)];
-                case 7:
-                    _a.sent();
-                    console.log("\u2705 Success: ".concat(filePath));
-                    _a.label = 8;
-                case 8:
                     _i++;
-                    return [3 /*break*/, 5];
-                case 9: 
-                // // تنفيذ ملفات الـ triggers
-                // for (const triggerFile of triggers) {
-                //   console.log(`⚙️ Executing trigger: ${triggerFile}`)
-                //   const sql = await fs.readFile(triggerFile, 'utf8')
-                //   await connection.query(sql)
-                //   console.log(`✅ Trigger created: ${triggerFile}`)
-                // }
-                return [4 /*yield*/, connection.query('SET FOREIGN_KEY_CHECKS = 1')];
-                case 10:
-                    // // تنفيذ ملفات الـ triggers
-                    // for (const triggerFile of triggers) {
-                    //   console.log(`⚙️ Executing trigger: ${triggerFile}`)
-                    //   const sql = await fs.readFile(triggerFile, 'utf8')
-                    //   await connection.query(sql)
-                    //   console.log(`✅ Trigger created: ${triggerFile}`)
-                    // }
-                    _a.sent();
-                    console.log('🔧 Enabling foreign key checks...');
-                    return [4 /*yield*/, connection.commit()];
-                case 11:
-                    _a.sent();
-                    console.log('✅ Transaction committed');
-                    return [3 /*break*/, 16];
-                case 12:
-                    error_1 = _a.sent();
-                    return [4 /*yield*/, connection.rollback()];
-                case 13:
-                    _a.sent();
-                    console.error('❌ Transaction rolled back due to error:', error_1);
-                    return [3 /*break*/, 16];
-                case 14: return [4 /*yield*/, connection.end()];
-                case 15:
-                    _a.sent();
-                    console.log('🛑 MySQL connection closed.');
-                    return [7 /*endfinally*/];
-                case 16: return [2 /*return*/];
+                    return [3 /*break*/, 2];
+                case 5: return [2 /*return*/];
             }
         });
     });
 }
-runSQLFiles().catch(console.error);
+function runSQLFiles() {
+    return __awaiter(this, void 0, void 0, function () {
+        var database, connection, _i, filesOrder_1, filePath, sql, error_1;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    database = process.env.MYSQL_DATABASE;
+                    if (!database)
+                        throw new Error('MYSQL_DATABASE is not set');
+                    return [4 /*yield*/, (0, promise_1.createConnection)({
+                            host: process.env.MYSQL_HOST,
+                            port: Number(process.env.MYSQL_PORT) || 3306,
+                            user: process.env.MYSQL_USER,
+                            password: process.env.MYSQL_PASSWORD,
+                            database: database,
+                            multipleStatements: true
+                        })
+                        // NOTE: no transaction on purpose. The SQL files contain DDL statements
+                        // (CREATE TABLE, ...), which MySQL commits implicitly, so a transaction
+                        // could not undo them anyway. If a run fails, use --clean to start over.
+                    ];
+                case 1:
+                    connection = _a.sent();
+                    _a.label = 2;
+                case 2:
+                    _a.trys.push([2, 11, 12, 15]);
+                    console.log('🔧 Disabling foreign key checks...');
+                    return [4 /*yield*/, connection.query('SET FOREIGN_KEY_CHECKS = 0')];
+                case 3:
+                    _a.sent();
+                    if (!CLEAN) return [3 /*break*/, 5];
+                    console.log("\uD83E\uDDF9 Dropping every table in \"".concat(database, "\"..."));
+                    return [4 /*yield*/, dropAllTables(connection, database)];
+                case 4:
+                    _a.sent();
+                    _a.label = 5;
+                case 5:
+                    _i = 0, filesOrder_1 = filesOrder;
+                    _a.label = 6;
+                case 6:
+                    if (!(_i < filesOrder_1.length)) return [3 /*break*/, 10];
+                    filePath = filesOrder_1[_i];
+                    console.log("\uD83D\uDE80 Executing: ".concat(filePath));
+                    return [4 /*yield*/, fs.readFile(filePath, 'utf8')];
+                case 7:
+                    sql = _a.sent();
+                    return [4 /*yield*/, connection.query(sql)];
+                case 8:
+                    _a.sent();
+                    console.log("\u2705 Success: ".concat(filePath));
+                    _a.label = 9;
+                case 9:
+                    _i++;
+                    return [3 /*break*/, 6];
+                case 10:
+                    console.log('✅ All files executed');
+                    return [3 /*break*/, 15];
+                case 11:
+                    error_1 = _a.sent();
+                    console.error("\u274C Seeding failed. \"".concat(database, "\" may be partially populated: run again with --clean to start from an empty database."));
+                    console.error(error_1);
+                    process.exitCode = 1;
+                    return [3 /*break*/, 15];
+                case 12:
+                    console.log('🔧 Enabling foreign key checks...');
+                    return [4 /*yield*/, connection.query('SET FOREIGN_KEY_CHECKS = 1').catch(function () { return undefined; })];
+                case 13:
+                    _a.sent();
+                    return [4 /*yield*/, connection.end()];
+                case 14:
+                    _a.sent();
+                    console.log('🛑 MySQL connection closed.');
+                    return [7 /*endfinally*/];
+                case 15: return [2 /*return*/];
+            }
+        });
+    });
+}
+runSQLFiles().catch(function (error) {
+    console.error(error);
+    process.exitCode = 1;
+});
