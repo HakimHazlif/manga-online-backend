@@ -4,7 +4,7 @@ import { BaseFilterParams, FilterParams } from '../../common/filter.params'
 import {
   FindOneOptions,
   FindOptions,
-  RelationConfig,
+  IncludeConfig,
   WhereCondition
 } from './RepositoryOptions'
 
