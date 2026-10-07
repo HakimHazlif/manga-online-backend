@@ -12,7 +12,6 @@ import {
   TestUser
 } from '../helpers/auth.helpers'
 import { userRepository } from '../../features/user/user.module'
-import { IUser } from '../../features/user/user.interface'
 
 async function elapceCooldown(user: TestUser) {
   await userRepository.update({
