@@ -10,30 +10,34 @@ describe('GET /logout', () => {
     await clearMailQueue()
   })
 
-  /**
-   * ⚠️ FLAGGED LIKELY BUG, not silently worked around: `/logout` is
-   * registered in auth.route.ts BEFORE `router.use(authController.authProtect)`,
-   * so no middleware ever populates `req.user` for this route — logged
-   * in or not. `AuthController.logout`'s own `if (!user) throw new AppError(...)`
-   * therefore fires unconditionally. This test asserts the CURRENT
-   * actual behavior (documenting it), not the behavior a "logout"
-   * endpoint should presumably have. If this gets fixed (moving the
-   * route after authProtect, or applying it directly to this route),
-   * this test will need updating to expect 200 instead.
-   */
-  it('currently returns 404 even with a valid session, due to route ordering', async () => {
+  it('returns 200 with a valid session', async () => {
     const { cookieHeader } = await signupVerifyAndLogin()
 
     const res = await request(app)
       .get(`${AUTH_BASE}/logout`)
       .set('Cookie', cookieHeader)
 
-    expect(res.status).toBe(404)
+    expect(res.status).toBe(200)
   })
 
   it('returns 404 with no session at all', async () => {
     const res = await request(app).get(`${AUTH_BASE}/logout`)
 
-    expect(res.status).toBe(404)
+    expect(res.status).toBe(401)
+  })
+
+  it('does not 500 given a garbage/malformed cookie header', async () => {
+    const res = await request(app)
+      .get(`${AUTH_BASE}/logout`)
+      .set('Cookie', 'accessToken=not-even-a-jwt; refreshToken=also-garbage')
+
+    expect(res.status).toBeLessThan(500)
+  })
+
+  it('does not crash when called twice in a row', async () => {
+    await request(app).get(`${AUTH_BASE}/logout`)
+    const res = await request(app).get(`${AUTH_BASE}/logout`)
+
+    expect(res.status).toBeLessThan(500)
   })
 })

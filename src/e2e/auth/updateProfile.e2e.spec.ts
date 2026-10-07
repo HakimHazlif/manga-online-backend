@@ -6,7 +6,6 @@ import {
   AUTH_BASE,
   signupAndVerify,
   signupVerifyAndLogin,
-  randomUser,
   getCookieValue,
   craftToken,
   secrets,
