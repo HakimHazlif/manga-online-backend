@@ -35,7 +35,7 @@ Navigate to `src/features/` and create a new folder named after your feature (e.
 
 ### 2. Create an Entity Interface
 
-Inside your feature folder, create an interface file (e.g., `chapter.interface.ts`). This interface defines the shape of your entity, including its own fields and any relations to other entities.
+Inside your feature folder, create an interface file (e.g., `chapter.interface.d.ts`). This interface defines the shape of your entity, including its own fields and any relations to other entities.
 
 ```ts
 export interface IChapter {
