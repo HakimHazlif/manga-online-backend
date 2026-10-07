@@ -24,7 +24,7 @@ export class UserController {
       filters,
       pagination,
       sorting,
-      Number(userId)
+      userId
     )
 
     new OkResponseWithMetadata(
