@@ -154,7 +154,7 @@ Two guards protect against pointing the tests at the wrong database: the name of
 
 ### Redis and the Mail Queue
 
-Features that send mail (sign-up confirmation, password reset) add a job to the **mail queue**, which lives in Redis and is processed by a worker inside the application process. Tests read the queue to obtain the verification and reset tokens that a real user would receive by e-mail.
+Features that send mail (sign-up confirmation, password reset) add a job to the **mail queue**, which lives in Redis and is processed by the mail worker (see [Mail System](./mail.md)). Tests read the queue to obtain the verification and reset tokens that a real user would receive by e-mail. The worker starts when `app.ts` imports `mail.worker.ts`, exactly as in the real application, so it runs inside the test process; `testLifecycle.ts` closes it after each test file. In e2e mode the mail transport is nodemailer's `jsonTransport`, which accepts the message and resolves without any network call, so `.env.e2e` needs no SMTP settings and mail jobs complete quickly.
 
 The tests must use their **own Redis**, never the development one, because `clearMailQueue()` removes every job (`obliterate({ force: true })`) before each test. The e2e Redis is the `redis-e2e` service:
 
@@ -205,7 +205,7 @@ src/e2e/
 
 ### `globalSetup.ts`
 
-Runs once, before any test file. It loads `.env.e2e`, runs the safety guards (`assertE2eEnvironment()`, then `assertConnectedToE2eDatabase(client)`) **before** touching the schema, applies the migrations with `npx prisma migrate deploy`, then seeds the reference data with `upsert`, so running it repeatedly is safe: the base roles (`Admin`, `User`, `Guest`), the permissions (for example `add_manga`, `edit_chapter`) and the links between them (`permission_role`). Seeding here is what allows `resetDatabase` to keep these tables untouched, and what lets routes protected with `restrictTo('...')` work in tests.
+Runs once, before any test file. It loads `.env.e2e`, runs the safety guards (`assertE2eEnvironment()`, then `assertConnectedToE2eDatabase(client)`) **before** touching the schema, applies the migrations with `npx prisma migrate deploy`, then seeds the reference data with `upsert`, so running it repeatedly is safe: the base roles (`Admin`, `User`, `Guest`), the permissions (for example `add_manga`, `edit_chapter`) and the links between them (`permission_role`). Seeding here is what allows `resetDatabase` to keep these tables untouched, and what lets routes protected with `restrictTo('...')` work in tests. The migration command runs with the environment already loaded from `.env.e2e`: `prisma.config.ts` imports `dotenv/config`, which never overrides a variable that is already set, so Prisma uses the e2e `DATABASE_URL` and not the one from `.env`.
 
 ### `assertE2eDatabase.ts`
 
@@ -268,6 +268,8 @@ const mailJob = await waitForMailJob(
   (data) => data.email === user.email && data.template === 'passwordReset'
 )
 ```
+
+The `template` value is one of `passwordReset`, `confirmSignup` and `confirmUpdateEmail` (the `TemplateNames` enum; see [Mail System](./mail.md#templates)).
 
 ### `reporter.ts`
 
