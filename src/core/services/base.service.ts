@@ -174,22 +174,6 @@ export abstract class BaseService<
       })
   }
 
-  // TODO: delete this method from docs as well
-  private refactorFindOptions(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    select?: SelectConfig<TEntity>,
-    include?: IncludeConfig<TEntity>
-  ): FindOptions<TEntity> {
-    const query = FindOptionsBuilder.create<TEntity>().where(where)
-
-    if (include) {
-      query.include(this.applyUserSelection(include))
-    }
-    if (select) query.select(select)
-
-    return query.build()
-  }
-
   private applyUserSelection(
     include: IncludeConfig<TEntity>
   ): IncludeConfig<TEntity> {
