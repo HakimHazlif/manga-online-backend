@@ -43,7 +43,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...userSelector,
         ...common
       },
-      relations: {
+      include: {
         role: { select: roleSelector },
         permissions: {
           select: {
@@ -85,7 +85,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...mangaSelector,
         ...common
       },
-      relations: {
+      include: {
         categories: {
           select: { category: { select: categorySelector } },
           refine: (data: IManga) => ({
@@ -116,7 +116,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...comictypeSelector,
         ...common
       },
-      relations: {
+      include: {
         manga: { select: mangaSelector }
       }
     }
@@ -128,7 +128,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...statusSelector,
         ...common
       },
-      relations: {
+      include: {
         manga: { select: mangaSelector }
       }
     }
@@ -140,7 +140,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...categorySelector,
         ...common
       },
-      relations: {
+      include: {
         manga: {
           select: { manga: { select: mangaSelector } },
           refine: (data: ICategory) => ({
@@ -158,7 +158,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...chapterSelector,
         ...common
       },
-      relations: {
+      include: {
         manga: { select: mangaSelector },
         user: { select: userSelector },
         pages: { select: pageSelector },
@@ -171,14 +171,14 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
     'page',
     {
       select: { ...pageSelector, ...common },
-      relations: { chapter: { select: chapterSelector } }
+      include: { chapter: { select: chapterSelector } }
     }
   ],
   [
     'author',
     {
       select: { ...authorSelector, ...common },
-      relations: {
+      include: {
         manga: {
           select: { manga: { select: mangaSelector } },
           refine: (data: IAuthor) => ({
@@ -196,7 +196,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...bookmarkSelector,
         ...common
       },
-      relations: {
+      include: {
         user: { select: userSelector },
         manga: { select: mangaSelector },
         chapter: { select: chapterSelector }
@@ -210,7 +210,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...favoriteSelector,
         ...common
       },
-      relations: {
+      include: {
         user: { select: userSelector },
         manga: { select: mangaSelector },
         chapter: { select: chapterSelector }
@@ -224,7 +224,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...ratingSelector,
         ...common
       },
-      relations: {
+      include: {
         user: { select: userSelector },
         manga: { select: mangaSelector }
       }
@@ -234,7 +234,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
     'post',
     {
       select: { ...postSelector, ...common },
-      relations: {
+      include: {
         user: { select: userSelector },
         manga: { select: mangaSelector }
       }
@@ -244,7 +244,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
     'comment',
     {
       select: { ...commentSelector, ...common },
-      relations: {
+      include: {
         user: { select: userSelector },
         reactions: { select: { ...reactionSelector, ...common } }
       }
@@ -257,7 +257,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
         ...reactionSelector,
         ...common
       },
-      relations: {
+      include: {
         user: { select: userSelector },
         comment: { select: commentSelector }
       }
@@ -267,7 +267,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
     'permission',
     {
       select: { ...permissionSelector, ...common },
-      relations: {
+      include: {
         permissionRoles: {
           select: {
             role: { select: roleSelector }
@@ -284,7 +284,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
     'role',
     {
       select: { ...roleSelector, ...common },
-      relations: {
+      include: {
         permissionRoles: {
           select: { permission: { select: roleSelector } },
           refine: (data: IRole) => ({
