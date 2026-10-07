@@ -8,9 +8,11 @@ import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
 import {
+  FindOneOptions,
   FindOptions,
   OrderConfig,
-  RelationConfig,
+  IncludeConfig,
+  SelectConfig,
   WhereCondition
 } from '../ports/RepositoryOptions'
 
@@ -47,43 +49,31 @@ export abstract class BaseService<
   }
 
   async findOneById(
-    id: string,
-    include: RelationConfig<TEntity>
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
   ): Promise<TEntity> {
-    let options = this.refactorFindOptions({ id }, include)
+    if (find.include) find.include = this.applyUserSelection(find.include)
 
-    return await this.findOneOrFail(options)
+    return await this.findOneOrFail(find)
   }
 
   async findOneBySlug(
-    slug: string,
-    include: RelationConfig<TEntity>
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
   ): Promise<TEntity> {
-    let options = this.refactorFindOptions({ slug }, include)
+    if (find.include) find.include = this.applyUserSelection(find.include)
 
-    return await this.findOneOrFail(options)
+    return await this.findOneOrFail(find)
   }
 
-  async findOneBy(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, include)
+  async findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
 
-    const item = await this.findOneOrFail(options)
-
-    return item
+    return await this.findOneOrFail(find)
   }
 
-  async findManyBy(
-    where: WhereCondition<TEntity>,
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity[]> {
-    const options = this.refactorFindOptions(where, include)
+  async findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
 
-    const item = await this.repository.find(options)
-
-    return item
+    return await this.repository.find(find)
   }
 
   async createOne(createItemDto: Partial<TEntity>): Promise<TEntity> {
@@ -94,40 +84,54 @@ export abstract class BaseService<
     return await this.repository.createMany({ data: createItemsDto })
   }
 
-  async update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+  async update({
+    where,
+    update
+  }: {
+    where: WhereCondition<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
     // clean the updateItemDto from undefineds to protect our data
-    for (const key in updateItemDto) {
-      if (updateItemDto[key] === undefined) {
-        delete updateItemDto[key]
+    for (const key in update) {
+      if (update[key] === undefined) {
+        delete update[key]
       }
     }
 
     const updatedItem = await this.repository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create<TEntity>().where({ id }).build(),
-      data: updateItemDto
-    }) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
-    return updatedItem as TEntity
+      find: { where },
+      update
+    })
+
+    if (!updatedItem)
+      throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
+
+    return updatedItem
   }
 
   // TODO: for clarity, use one object as an parameter instead of three.
   // Apply the same idea across all methods
-  async findOneAndUpdate(
-    where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>,
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, include)
+  async findOneAndUpdate({
+    find,
+    update
+  }: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
+    if (find.include) {
+      find.include = this.applyUserSelection(find.include)
+    }
 
     // clean the updateItemDto of undefineds to protect our data
-    for (const key in updateItemDto) {
-      if (updateItemDto[key] === undefined) {
-        delete updateItemDto[key]
+    for (const key in update) {
+      if (update[key] === undefined) {
+        delete update[key]
       }
     }
 
     const updatedItem = await this.repository.findOneAndUpdate({
-      findOptions: options,
-      data: updateItemDto
+      find,
+      update
     }) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
     return updatedItem as TEntity
   }
@@ -161,7 +165,7 @@ export abstract class BaseService<
   }
 
   // TODO: move this method to manga service and chapter service, because not all entities have views property
-  private async increaseViews(id: number): Promise<void> {
+  private async increaseViews(id: string): Promise<void> {
     if (this.table === 'manga' || this.table === 'chapter')
       await this.repository.increment({
         where: { id },
@@ -170,27 +174,31 @@ export abstract class BaseService<
       })
   }
 
+  // TODO: delete this method from docs as well
   private refactorFindOptions(
     where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include: RelationConfig<TEntity>
+    select?: SelectConfig<TEntity>,
+    include?: IncludeConfig<TEntity>
   ): FindOptions<TEntity> {
-    const relations = this.applyUserSelection(include)
+    const query = FindOptionsBuilder.create<TEntity>().where(where)
 
-    return FindOptionsBuilder.create<TEntity>()
-      .where(where)
-      .relations(relations)
-      .build()
+    if (include) {
+      query.include(this.applyUserSelection(include))
+    }
+    if (select) query.select(select)
+
+    return query.build()
   }
 
   private applyUserSelection(
-    include: RelationConfig<TEntity>
-  ): RelationConfig<TEntity> {
+    include: IncludeConfig<TEntity>
+  ): IncludeConfig<TEntity> {
     const relations: Record<string, unknown> = { ...include }
     for (const key of ['user', 'users']) {
       if (relations[key] === true) {
         relations[key] = { select: this.selectedUserProperties }
       }
     }
-    return relations as RelationConfig<TEntity>
+    return relations as IncludeConfig<TEntity>
   }
 }

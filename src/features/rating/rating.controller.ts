@@ -44,23 +44,23 @@ export class RatingController extends BaseController<IRating, RatingService> {
   findOwnRating = catchAsync(async (req, res, next) => {
     if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
-    const ratingWhere = {
+    const where = {
       userId: req.user.id,
       mangaId: req.params.id
     }
 
-    const bookmark = await this.service.findOneBy(ratingWhere)
+    const bookmark = await this.service.findOneBy({ where })
 
     new OkResponse(res, bookmark).send()
   })
 
   findGuestRating = catchAsync(async (req, res, next) => {
-    const ratingWhere = {
+    const where = {
       ipAddress: req.ipAddress,
       mangaId: req.params.id
     }
 
-    const bookmark = await this.service.findOneBy(ratingWhere)
+    const bookmark = await this.service.findOneBy({ where })
 
     new OkResponse(res, bookmark).send()
   })
@@ -97,30 +97,36 @@ export class RatingController extends BaseController<IRating, RatingService> {
   updateOwnRating = catchAsync(async (req, res, next) => {
     if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
-    const ratingWhere = {
+    const where = {
       userId: req.user.id,
       mangaId: req.params.id
     }
 
-    const rating = await this.service.findOneBy(ratingWhere)
+    const rating = await this.service.findOneBy({ where })
 
-    const updatedBookmark = await this.service.update(rating.id, {
-      score: req.body.score
+    const updatedBookmark = await this.service.update({
+      where: { id: rating.id },
+      update: {
+        score: req.body.score
+      }
     })
 
     new OkResponse(res, updatedBookmark).send()
   })
 
   updateGuestRating = catchAsync(async (req, res, next) => {
-    const ratingWhere = {
+    const where = {
       ipAddress: req.ipAddress,
       mangaId: req.params.id
     }
 
-    const rating = await this.service.findOneBy(ratingWhere)
+    const rating = await this.service.findOneBy({ where })
 
-    const updatedBookmark = await this.service.update(rating.id, {
-      score: req.body.score
+    const updatedBookmark = await this.service.update({
+      where: { id: rating.id },
+      update: {
+        score: req.body.score
+      }
     })
 
     new OkResponse(res, updatedBookmark).send()

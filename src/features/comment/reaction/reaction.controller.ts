@@ -4,7 +4,7 @@ import AppError from '../../../utils/error/AppError'
 import { CreatedResponse } from '../../../utils/response/CreateResponse'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import {
-  ReactionConfig,
+  ReactionModel,
   ReactionModelName,
   ReactionService
 } from './reaction.service'
@@ -12,7 +12,7 @@ import {
 export class ReactionController<
   TModel extends ReactionModelName,
   TService extends ReactionService<TModel>
-> extends BaseController<ReactionConfig[TModel], TService> {
+> extends BaseController<ReactionModel<TModel>, TService> {
   constructor(reactionService: TService) {
     super(reactionService)
   }
@@ -39,8 +39,11 @@ export class ReactionController<
       commentId: req.params.commentId
     }
 
-    const reaction = await this.service.findOneAndUpdate(where, {
-      reactionType: req.body.reactionType
+    const reaction = await this.service.findOneAndUpdate({
+      find: { where },
+      update: {
+        reactionType: req.body.reactionType
+      }
     })
 
     new OkResponse(res, reaction).send()

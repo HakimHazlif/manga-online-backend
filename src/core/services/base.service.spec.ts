@@ -53,11 +53,11 @@ describe('BaseService', () => {
 
   describe('findOneById', () => {
     it('should return entity when found', async () => {
-      const entity = { id: 1, title: 'One Piece' }
+      const entity = { id: '1', title: 'One Piece' }
       repository.findOne.mockResolvedValue(entity)
       repository.increment.mockResolvedValue(undefined)
 
-      const result = await service.findOneById(1)
+      const result = await service.findOneById({ id: '1' })
 
       expect(result).toEqual(entity)
       expect(repository.findOne).toHaveBeenCalledWith(

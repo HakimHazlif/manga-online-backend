@@ -1,7 +1,12 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import { BaseFilterParams, FilterParams } from '../../common/filter.params'
-import { RelationConfig, WhereCondition } from './RepositoryOptions'
+import {
+  FindOneOptions,
+  FindOptions,
+  RelationConfig,
+  WhereCondition
+} from './RepositoryOptions'
 
 export interface IReadService<TEntity> {
   findAll(
@@ -10,22 +15,17 @@ export interface IReadService<TEntity> {
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
-  findOneById(id: string, include: RelationConfig<TEntity>): Promise<TEntity>
+  findOneById(
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+  ): Promise<TEntity>
 
   findOneBySlug(
-    slug: string,
-    include: RelationConfig<TEntity>
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
   ): Promise<TEntity>
 
-  findOneBy(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity>
+  findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
 
-  findManyBy(
-    where: WhereCondition<TEntity>,
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity[]>
+  findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
 }
 
 export interface IWriteService<TEntity> {
@@ -33,13 +33,15 @@ export interface IWriteService<TEntity> {
 
   createMany(createItemDto: Partial<TEntity>[]): Promise<TEntity[]>
 
-  update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity>
+  update(updateOptions: {
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 
-  findOneAndUpdate(
-    where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>,
-    include: RelationConfig<TEntity>
-  ): Promise<TEntity>
+  findOneAndUpdate(updateOptions: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 }
 
 export interface IDeleteService<TEntity> {

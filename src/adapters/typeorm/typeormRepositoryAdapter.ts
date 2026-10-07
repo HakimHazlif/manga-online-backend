@@ -18,12 +18,12 @@ import {
 } from '../../core/ports/RepositoryOptions'
 import { FindOptionsTranslator } from './findOptionsTranslator'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
-import { AggregateResult } from '../prisma/prisma.args'
 import { AggregateOptions } from '../../core/ports/AggregateOptions'
+import { AggregateResult } from '../../core/ports/args'
 
-export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity>
-{
+export class TypeOrmRepositoryAdapter<
+  TEntity extends ObjectLiteral
+> implements IBaseRepository<TEntity> {
   readonly REPOSITORY_ID: symbol
   private typeormRepo: Repository<TEntity>
   private dataSourceManger: TypeOrmDataSourceManager
@@ -154,16 +154,16 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async findOneAndUpdate({
-    findOptions,
-    data
+    find,
+    update
   }: FindAndUpdateOptions<TEntity>): Promise<TEntity | null> {
-    const one = await this.findOne(findOptions)
+    const one = await this.findOne(find)
 
     if (!one) return null
 
     const translatedData: DeepPartial<TEntity> =
       FindOptionsTranslator.translateForDeepPartial(
-        data
+        update
       ) as DeepPartial<TEntity>
 
     Object.assign(one, translatedData)

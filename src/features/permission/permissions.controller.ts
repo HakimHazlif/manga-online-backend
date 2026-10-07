@@ -18,7 +18,7 @@ export class PermissionController extends BaseController<
     const { role } = req.params
 
     const permissions = await this.service.findManyBy({
-      permissionRoles: { roleId }
+      where: { permissionRoles: { roleId } }
     })
 
     if (

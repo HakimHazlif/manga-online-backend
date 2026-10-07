@@ -58,16 +58,19 @@ export class BookmarkController extends UserInteractionController<
   updateBookmarkStatus = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')[3]
 
-    const bookmarkProps = {
+    const where = {
       userId: req.user?.id,
       mangaId: currentPath === 'manga' ? req.params.id : null,
       chapterId: currentPath === 'chapters' ? req.params.id : null
     }
 
-    const bookmark = await this.service.findOneBy(bookmarkProps)
+    const bookmark = await this.service.findOneBy({ where })
 
-    const updatedBookmark = await this.service.update(bookmark.id, {
-      status: req.body.status
+    const updatedBookmark = await this.service.update({
+      where: { id: bookmark.id },
+      update: {
+        status: req.body.status
+      }
     })
 
     new OkResponse(res, updatedBookmark).send()

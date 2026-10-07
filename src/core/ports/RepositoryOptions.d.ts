@@ -8,6 +8,7 @@ export type WhereFieldValue<T> =
 export type WhereCondition<T> = {
   [K in keyof T]?: WhereFieldValue<T[K]> | OperatorValue
 } & {
+  id?: WhereFieldValue<T>
   AND?: (OperatorValue | WhereFieldValue<T>)[]
   OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
@@ -23,7 +24,7 @@ export type SelectConfig<T> = {
   [K in keyof T]?: SelectValue<T[K]>
 }
 
-export type RelationConfig<TEntity> = {
+export type IncludeConfig<TEntity> = {
   [K in keyof TEntity]?: Unwrap<TEntity[K]> extends Date
     ? boolean
     : Unwrap<TEntity[K]> extends object
@@ -31,7 +32,7 @@ export type RelationConfig<TEntity> = {
         | {
             where?: WhereCondition<Unwrap<TEntity[K]>>
             select?: SelectConfig<Unwrap<TEntity[K]>>
-            relations?: RelationConfig<Unwrap<TEntity[K]>>
+            include?: IncludeConfig<Unwrap<TEntity[K]>>
             orderBy?: OrderConfig<Unwrap<TEntity[K]>>
           }
       : boolean
@@ -44,11 +45,16 @@ export type OrderConfig<T> = {
 export interface FindOptions<T> {
   where?: WhereCondition<T> | WhereCondition<T>[]
   select?: SelectConfig<T>
-  relations?: RelationConfig<T>
+  include?: IncludeConfig<T>
   orderBy?: OrderConfig<T>
   skip?: number
   take?: number
 }
+
+export type FindOneOptions<T> = Omit<
+  FindOptions<T>,
+  'skip' | 'take' | 'orderBy'
+>
 
 export type CreateOptions<TEntity> =
   | {
@@ -64,6 +70,6 @@ export interface UpdateOptions<T> {
 }
 
 export interface FindAndUpdateOptions<T> {
-  findOptions: FindOptions<T>
-  data: Partial<T>
+  find: FindOptions<T>
+  update: Partial<T>
 }

@@ -47,13 +47,13 @@ export abstract class UserInteractionController<
       return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
     }
 
-    const whereItem = {
+    const where = {
       userId: req.user?.id,
       mangaId: currentPath === 'manga' ? req.params.id : null,
       chapterId: currentPath === 'chapters' ? req.params.id : null
     }
 
-    const item = await this.service.findOneBy(whereItem)
+    const item = await this.service.findOneBy({ where })
 
     new OkResponse(res, item).send()
   })
