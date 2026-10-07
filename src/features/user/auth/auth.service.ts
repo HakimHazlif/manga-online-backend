@@ -35,7 +35,7 @@ export class AuthService {
     const user = await this.userRepository.findOne({
       where,
       select: safeUserSelector,
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user) return null
@@ -47,8 +47,8 @@ export class AuthService {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: { where: { id: user.id }, relations: { role: true } },
-      data: {
+      find: { where: { id: user.id }, include: { role: true } },
+      update: {
         password: hashedPassword,
         passwordResetToken: null,
         passwordResetExpires: null,
@@ -81,7 +81,7 @@ export class AuthService {
         loginAttempts: true,
         lockedUntil: true
       },
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user || !user.password)
@@ -108,7 +108,7 @@ export class AuthService {
       const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
       await this.updateAuth({
         where: { id: user.id },
-        relations: { role: true },
+        include: { role: true },
         update: failedAttempt
       })
 
@@ -138,10 +138,10 @@ export class AuthService {
   async updateAuth(
     options: FindOptions<IUser> & { update: UpdateAuthDto }
   ): Promise<IUser> {
-    const { update, ...findOptions } = options
+    const { update, ...find } = options
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions,
-      data: update
+      find,
+      update
     })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
@@ -161,12 +161,12 @@ export class AuthService {
   }
 
   async verifyRefreshToken(
-    userId: number,
+    userId: string,
     hashedrefreshToken: string
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
       where: { id: userId },
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user) throw new AppError('مستخدم غير موجود', 401)

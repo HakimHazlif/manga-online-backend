@@ -299,7 +299,7 @@ describe('POST /signup', () => {
 
     const stored = await userRepository.findOne({
       where: { email: body.email },
-      relations: { role: true }
+      include: { role: true }
     })
 
     expect(stored?.isVerified).toBe(false)

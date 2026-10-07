@@ -63,7 +63,7 @@ describe('BaseController', () => {
       mockService.findOneById.mockResolvedValue({ id: 1 })
       const req = mockRequest({
         params: { id: '1' },
-        relations: ['author', 'category']
+        include: ['author', 'category']
       })
       const res = mockResponse()
       const next = mockNext()

@@ -112,7 +112,7 @@ export class PrismaRepositoryAdapter<
     const args = this.converter.convert(options, this.selectorConfig)
     const results = await this.delegate.findMany(args)
     const transforms = this.converter.resolveTransforms(
-      options.relations,
+      options.include,
       this.selectorConfig
     )
     return this.converter.applyTransforms(results, transforms) as TEntity[]
@@ -133,7 +133,7 @@ export class PrismaRepositoryAdapter<
       this.delegate.count({ where: args.where || undefined })
     ])
     const transforms = this.converter.resolveTransforms(
-      options.relations,
+      options.include,
       this.selectorConfig
     )
     return [this.converter.applyTransforms(results, transforms), total]
@@ -144,7 +144,7 @@ export class PrismaRepositoryAdapter<
     const result = await this.delegate.findFirst(args)
 
     const transforms = this.converter.resolveTransforms(
-      options.relations,
+      options.include,
       this.selectorConfig
     )
     return this.converter.applyTransforms(result, transforms) as TEntity | null
@@ -289,7 +289,7 @@ export class PrismaRepositoryAdapter<
   async findOneAndUpdate(
     options: FindAndUpdateOptions<TEntity>
   ): Promise<TEntity | null> {
-    const { where } = options.findOptions
+    const { where } = options.find
 
     const whereClause = where ? this.converter.convertWhere(where) : undefined
     const existing = await this.delegate.findFirst({ where: whereClause })
@@ -297,7 +297,7 @@ export class PrismaRepositoryAdapter<
 
     return this.delegate.update({
       where: { id: existing.id },
-      data: options.data
+      data: options.update
     })
   }
 

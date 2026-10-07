@@ -3,12 +3,13 @@ import {
   FindOptions,
   WhereCondition,
   SelectConfig,
-  RelationConfig,
+  IncludeConfig,
   OrderConfig,
   CreateOptions
 } from '../../core/ports/RepositoryOptions'
 import { ModelSelectorConfig } from './prisma.selectors'
-import { LiteralObject, Primitive, PrismaFindArgs } from './prisma.args'
+import { PrismaFindArgs } from './prisma.args'
+import { LiteralObject } from '../../core/ports/args'
 
 /**
  * PrismaConverter
@@ -24,14 +25,14 @@ import { LiteralObject, Primitive, PrismaFindArgs } from './prisma.args'
  * AND/OR nesting, select vs include, and orderBy/pagination shape.
  */
 
-export interface RelationTransform {
+export interface IncludeTransform {
   refine: (data: any) => any
 }
 
-type RelationEntryConfig<T> = {
+type IncludeEntryConfig<T> = {
   where?: WhereCondition<T>
   select?: SelectConfig<T>
-  relations?: RelationConfig<T>
+  include?: IncludeConfig<T>
   orderBy?: OrderConfig<T>
 }
 
@@ -51,16 +52,16 @@ export class PrismaConverter {
     // Prisma cannot mix `select` and `include` at the same query level.
     // If both select and relations are provided, relations are folded
     // INTO select (as Prisma requires for relation fields under select).
-    if (options.select && options.relations) {
+    if (options.select && options.include) {
       args.select = {
         ...this.convertSelect(options.select),
-        ...this.convertRelations(options.relations, 'select', selectorConfig)
+        ...this.convertInclude(options.include, 'select', selectorConfig)
       }
     } else if (options.select) {
       args.select = this.convertSelect(options.select)
-    } else if (options.relations) {
-      args.include = this.convertRelations(
-        options.relations,
+    } else if (options.include) {
+      args.include = this.convertInclude(
+        options.include,
         'include',
         selectorConfig
       )
@@ -172,25 +173,25 @@ export class PrismaConverter {
   // ---------------- RELATIONS ----------------
 
   /**
-   * Converts RelationConfig into either Prisma's `include` or `select`
+   * Converts IncludeConfig into either Prisma's `include` or `select`
    * shape, depending on the mode the caller is operating in (Prisma
    * disallows mixing the two at the same query level — see `convert()`).
    */
-  convertRelations<T>(
-    relations: RelationConfig<T>,
+  convertInclude<T>(
+    include: IncludeConfig<T>,
     mode: 'select' | 'include',
     selectorConfig?: ModelSelectorConfig
   ): Record<string, any> {
     const result: Record<string, any> = {}
 
-    for (const key of Object.keys(relations) as Array<keyof T>) {
-      const value = relations[key]
+    for (const key of Object.keys(include) as Array<keyof T>) {
+      const value = include[key]
 
       if (value === undefined || value === false) {
         continue
       }
 
-      const predefined = selectorConfig?.relations[key as string]
+      const predefined = selectorConfig?.include[key as string]
 
       if (predefined) {
         result[key as string] = {
@@ -204,8 +205,8 @@ export class PrismaConverter {
         continue
       }
 
-      result[key as string] = this.convertRelationConfigEntry(
-        value as RelationEntryConfig<T>,
+      result[key as string] = this.convertIncludeConfigEntry(
+        value as IncludeEntryConfig<T>,
         mode
       )
     }
@@ -213,23 +214,23 @@ export class PrismaConverter {
     return result
   }
 
-  private convertRelationConfigEntry<T>(
-    value: RelationEntryConfig<T>,
+  private convertIncludeConfigEntry<T>(
+    value: IncludeEntryConfig<T>,
     mode: 'select' | 'include'
   ): Record<string, any> {
     const entry: Record<string, any> = {}
 
     if (value.where) entry.where = this.convertWhere(value.where)
     if (value.select) entry.select = this.convertSelect(value.select)
-    if (value.relations) {
-      // Once inside a relation's `select`, further nested relations must
+    if (value.include) {
+      // Once inside a relation's `select`, further nested include must
       // also live under that relation's own `select` (same Prisma rule
       // applied recursively).
       const nestedMode = value.select ? 'select' : mode
       console.log('nested mode', nestedMode)
       entry[nestedMode === 'select' ? 'select' : 'include'] = {
         ...entry[nestedMode === 'select' ? 'select' : 'include'],
-        ...this.convertRelations(value.relations, nestedMode)
+        ...this.convertInclude(value.include, nestedMode)
       }
     }
     if (value.orderBy) entry.orderBy = this.convertOrderBy(value.orderBy)
@@ -289,17 +290,17 @@ export class PrismaConverter {
    * never executes queries or sees result rows itself).
    */
   resolveTransforms<T>(
-    relations: RelationConfig<T> | undefined,
+    include: IncludeConfig<T> | undefined,
     selectorConfig?: ModelSelectorConfig
-  ): RelationTransform[] {
-    if (!relations || !selectorConfig) return []
+  ): IncludeTransform[] {
+    if (!include || !selectorConfig) return []
 
-    const transforms: RelationTransform[] = []
+    const transforms: IncludeTransform[] = []
 
-    for (const [key, value] of Object.entries(relations)) {
+    for (const [key, value] of Object.entries(include)) {
       if (value === false) continue
 
-      const predefined = selectorConfig.relations[key]
+      const predefined = selectorConfig.include[key]
       if (predefined?.refine) {
         transforms.push({ refine: predefined.refine })
       }
@@ -312,12 +313,12 @@ export class PrismaConverter {
    * Applies collected `refine` transforms, in order, to one row or an
    * array of rows.
    */
-  applyTransforms<T>(data: T, transforms: RelationTransform[]): T
-  applyTransforms<T>(data: T[], transforms: RelationTransform[]): T[]
-  applyTransforms<T>(data: null, transforms: RelationTransform[]): null
+  applyTransforms<T>(data: T, transforms: IncludeTransform[]): T
+  applyTransforms<T>(data: T[], transforms: IncludeTransform[]): T[]
+  applyTransforms<T>(data: null, transforms: IncludeTransform[]): null
   applyTransforms<T>(
     data: T | T[] | null,
-    transforms: RelationTransform[]
+    transforms: IncludeTransform[]
   ): T | T[] | null {
     if (!data || transforms.length === 0) return data
 

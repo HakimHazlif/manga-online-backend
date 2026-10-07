@@ -1,9 +1,9 @@
 import {
   FindOptions,
   OrderConfig,
-  RelationConfig,
   SelectConfig,
-  WhereCondition
+  WhereCondition,
+  IncludeConfig
 } from '../ports/RepositoryOptions'
 
 export class FindOptionsBuilder<T> {
@@ -65,20 +65,20 @@ export class FindOptionsBuilder<T> {
     return this
   }
 
-  relations(relations: RelationConfig<T>): this {
-    this.options.relations = relations
+  include(include: IncludeConfig<T>): this {
+    this.options.include = include
     return this
   }
 
-  addRelation<K extends keyof RelationConfig<T>>(
-    relationName: K,
-    config?: RelationConfig<T>[K]
+  addRelation<K extends keyof IncludeConfig<T>>(
+    include: K,
+    config?: IncludeConfig<T>[K]
   ): this {
-    if (!this.options.relations) {
-      this.options.relations = {}
+    if (!this.options.include) {
+      this.options.include = {}
     }
 
-    this.options.relations[relationName] = config ?? true
+    this.options.include[include] = config ?? true
     return this
   }
 

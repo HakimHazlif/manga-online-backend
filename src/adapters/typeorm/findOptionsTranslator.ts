@@ -6,7 +6,7 @@ import {
 } from 'typeorm'
 import {
   FindOptions,
-  RelationConfig,
+  IncludeConfig,
   SelectConfig,
   WhereCondition
 } from '../../core/ports/RepositoryOptions'
@@ -15,7 +15,7 @@ import { OperatorConverter } from './OperatorConverter'
 type RelationEntry = {
   where?: unknown
   select?: unknown
-  relations?: unknown
+  include?: unknown
   orderBy?: unknown
 }
 
@@ -27,44 +27,44 @@ export class FindOptionsTranslator {
   private static operatorConverter = new OperatorConverter()
 
   static translateToFindMany<T>(options: FindOptions<T>): FindManyOptions<T> {
-    const typeormOptions: FindManyOptions<T> = {}
+    const findOptions: FindManyOptions<T> = {}
 
     if (options.where !== undefined) {
-      typeormOptions.where = this.translateWhere(options.where) as any
+      findOptions.where = this.translateWhere(options.where) as any
     }
 
     if (options.select) {
-      typeormOptions.select = this.translateSelect(options.select) as any
+      findOptions.select = this.translateSelect(options.select) as any
     }
 
-    if (options.relations) {
-      const { relations, relationSelects } = this.translateRelations(
-        options.relations
+    if (options.include) {
+      const { include, includeSelects } = this.translateRelations(
+        options.include
       )
 
-      typeormOptions.relations = relations as any
+      findOptions.relations = include as any
 
-      if (relationSelects && Object.keys(relationSelects).length > 0) {
-        typeormOptions.select = {
-          ...(typeormOptions.select as any),
-          ...relationSelects
+      if (includeSelects && Object.keys(includeSelects).length > 0) {
+        findOptions.select = {
+          ...(findOptions.select as any),
+          ...includeSelects
         } as any
       }
     }
 
     if (options.orderBy) {
-      typeormOptions.order = options.orderBy as any
+      findOptions.order = options.orderBy as any
     }
 
     if (options.skip !== undefined) {
-      typeormOptions.skip = options.skip
+      findOptions.skip = options.skip
     }
 
     if (options.take !== undefined) {
-      typeormOptions.take = options.take
+      findOptions.take = options.take
     }
 
-    return typeormOptions
+    return findOptions
   }
 
   static translateToFindOne<T>(options: FindOptions<T>): FindOneOptions<T> {
@@ -208,7 +208,7 @@ export class FindOptionsTranslator {
         id: true,
         title: true
       },
-      relations: {
+      include: {
         comments: {
           where: { approved: true }
         }
@@ -219,7 +219,7 @@ export class FindOptionsTranslator {
 
   output:
   {
-    relations: ['posts', 'posts.comments', 'followers']
+    include: ['posts', 'posts.comments', 'followers']
     select: {
       posts: {
         id: true,
@@ -230,29 +230,29 @@ export class FindOptionsTranslator {
 
   */
 
-  private static translateRelations<T>(relations: RelationConfig<T>): {
-    relations: string[] | Record<string, any>
-    relationSelects?: any
+  private static translateRelations<T>(include: IncludeConfig<T>): {
+    include: string[] | Record<string, any>
+    includeSelects?: any
   } {
-    const relationPaths: string[] = []
-    const relationSelects: any = {}
+    const includePaths: string[] = []
+    const includeSelects: any = {}
 
-    this.extactRelationPaths(relations, relationPaths, relationSelects, '')
+    this.extactRelationPaths(include, includePaths, includeSelects, '')
 
     return {
-      relations: relationPaths,
-      relationSelects:
-        Object.keys(relationSelects).length > 0 ? relationSelects : undefined
+      include: includePaths,
+      includeSelects:
+        Object.keys(includeSelects).length > 0 ? includeSelects : undefined
     }
   }
 
   private static extactRelationPaths<T>(
-    relations: RelationConfig<T>,
+    include: IncludeConfig<T>,
     paths: string[],
     selects: any,
     prefix: string
   ): void {
-    for (const [key, value] of Object.entries(relations)) {
+    for (const [key, value] of Object.entries(include)) {
       const currentPath = prefix ? `${prefix}.${key}` : key
 
       if (value === true) {
@@ -264,9 +264,9 @@ export class FindOptionsTranslator {
           selects[key] = this.translateSelect<T>(value.select)
         }
 
-        if (value.relations) {
+        if (value.include) {
           this.extactRelationPaths<T>(
-            value.relations,
+            value.include,
             paths,
             selects,
             currentPath

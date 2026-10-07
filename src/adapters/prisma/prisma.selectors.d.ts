@@ -32,7 +32,7 @@ export interface ModelSelectorConfig {
   select: PrismaSelectShape
 
   /** Keyed by the relation name as it appears in the generic `RelationConfig` the service layer passes (e.g. `'categories'`). */
-  relations: Record<string, RelationSelectorConfig>
+  include: Record<string, RelationSelectorConfig>
 }
 
 export type PrismaSelectorsMap = Map<string, ModelSelectorConfig>

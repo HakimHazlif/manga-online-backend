@@ -59,7 +59,10 @@ export class CommentController<
   doesTheCommentExist = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    const comment = await this.service.findOneById(commentId, 'images')
+    const comment = await this.service.findOneById({
+      id: commentId,
+      include: { images: true }
+    })
 
     if (!comment) return next(new AppError('التعليق غير موجود', 404))
 
@@ -94,12 +97,10 @@ export class CommentController<
         }
       ]
 
-    const comment = await this.service.findOneBy(
+    const comment = await this.service.findOneBy({
       where,
-      'user',
-      'images',
-      'reactions'
-    )
+      include: { user: true, images: true, reactions: true }
+    })
 
     new OkResponse(res, comment).send()
   })
@@ -111,12 +112,10 @@ export class CommentController<
       id: commentId
     }
 
-    const comment = await this.service.findOneBy(
+    const comment = await this.service.findOneBy({
       where,
-      'user',
-      'images',
-      'reactions'
-    )
+      include: { user: true, images: true, reactions: true }
+    })
 
     new OkResponse(res, comment).send()
   })
@@ -177,16 +176,17 @@ export class CommentController<
     const commentId = req.params.commentId
     const userId = req.user?.id
 
-    const updatedComment = await this.service.findOneAndUpdate(
-      {
-        id: commentId,
-        userId,
-        status: Op.not(CommentStatus.deleted)
+    const updatedComment = await this.service.findOneAndUpdate({
+      find: {
+        where: {
+          id: commentId,
+          userId,
+          status: Op.not(CommentStatus.deleted)
+        },
+        include: { images: true, reactions: true }
       },
-      req.body,
-      'images',
-      'reactions'
-    )
+      update: req.body
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
@@ -248,7 +248,10 @@ export class CommentController<
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    const item = await this.service.findOneBy({ id: commentId }, 'images')
+    const item = await this.service.findOneBy({
+      where: { id: commentId },
+      include: { images: true }
+    })
 
     await this.service.deleteById(commentId)
 
@@ -287,12 +290,10 @@ export class CommentController<
       }))
     )
 
-    const updatedComment = await this.service.findOneById(
-      commentId,
-      'user',
-      'images',
-      'reactions'
-    )
+    const updatedComment = await this.service.findOneById({
+      id: commentId,
+      include: { user: true, images: true, reactions: true }
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
@@ -303,12 +304,10 @@ export class CommentController<
 
     if (images) await this.commentImageService.deleteImages(images)
 
-    const updatedComment = await this.service.findOneById(
-      commentId,
-      'user',
-      'images',
-      'reactions'
-    )
+    const updatedComment = await this.service.findOneById({
+      id: commentId,
+      include: { user: true, images: true, reactions: true }
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })

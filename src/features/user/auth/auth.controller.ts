@@ -33,7 +33,7 @@ import { mailQueue } from '../../../queue/mail.queue'
 
 export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
-  relations: { role: true }
+  include: { role: true }
 })
 
 export class AuthController {

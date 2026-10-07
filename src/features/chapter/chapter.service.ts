@@ -74,7 +74,7 @@ export class ChapterService extends BaseService<IChapter> {
   async findChapterBySlug(slug: string, mangaId: string) {
     const options = FindOptionsBuilder.create<IChapter>()
       .where({ slug, mangaId })
-      .relations({ pages: true })
+      .include({ pages: true })
       .build()
 
     const item = await this.findOneOrFail(options)

@@ -122,7 +122,7 @@ export class CommentService<
   ): Promise<[CommentModel<TModelName>[], number]> {
     const [comments, total] = await this.repository.findAndCount(
       queryBuilder
-        .relations({
+        .include({
           user: true,
           images: true,
           reactions: true
@@ -181,7 +181,7 @@ export class CommentService<
   //     CommentModel<TModelName>
   //   >()
   //     .where(where)
-  //     .relations({
+  //     .include({
   //       user: true,
   //       images: true,
   //       reactions: true
@@ -383,8 +383,8 @@ export class CommentService<
 
     // The database trigger takes the responsibility to cascaded update for parentage status
     const updatedComment = await this.repository.findOneAndUpdate({
-      findOptions: { where: { id: commentId, userId } },
-      data: { status: CommentStatus.deleted }
+      find: { where: { id: commentId, userId } },
+      update: { status: CommentStatus.deleted }
     })
 
     if (!updatedComment || updatedComment.status !== CommentStatus.deleted)
@@ -398,8 +398,8 @@ export class CommentService<
     newStatus: CommentStatus
   ): Promise<CommentModel<TModelName>> {
     const comment = await this.repository.findOneAndUpdate({
-      findOptions: { where: { id: commentId } },
-      data: { status: newStatus }
+      find: { where: { id: commentId } },
+      update: { status: newStatus }
     })
     if (!comment) throw new AppError('حدث خطأ في تحويل حالة التعليق!', 404)
 

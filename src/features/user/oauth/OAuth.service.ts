@@ -10,7 +10,7 @@ export class OAuthService {
     const created = await this.userRepository.createOne({ data: createUserDto })
     const user = await this.userRepository.findOne({
       where: { id: created.id },
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user) throw new AppError('فشل إنشاء حساب. يرجى المحاولة لاحقا', 400)

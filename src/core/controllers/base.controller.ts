@@ -7,7 +7,7 @@ import catchAsync from '../../utils/catchAsync'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { RelationConfig } from '../ports/RepositoryOptions'
+import { IncludeConfig } from '../ports/RepositoryOptions'
 
 export abstract class BaseController<
   TEntity,
@@ -41,9 +41,9 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById(id, relations)
+    const result = await this.service.findOneById({ id, include })
 
     if (!result)
       return next(
@@ -56,9 +56,9 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug(slug, relations)
+    const result = await this.service.findOneBySlug({ slug, include })
 
     if (!result)
       return next(
@@ -78,8 +78,8 @@ export abstract class BaseController<
 
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const updatedItem = req.body
-    const item = await this.service.update(id, updatedItem)
+    const update = req.body
+    const item = await this.service.update({ where: { id }, update })
 
     new OkResponse(res, item).send()
   })
@@ -93,9 +93,9 @@ export abstract class BaseController<
   })
 
   // middleware
-  includeRelations = (include: RelationConfig<TEntity>) =>
+  includeRelations = (include: IncludeConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
-      res.locals.relations = include
+      res.locals.include = include
 
       next()
     })

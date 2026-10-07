@@ -130,7 +130,7 @@ export class MangaService extends BaseService<IManga> {
     sorting?: SortingParams<IManga>,
     search?: string
   ): Promise<IManga[]> {
-    const query = FindOptionsBuilder.create<IManga>().relations({
+    const query = FindOptionsBuilder.create<IManga>().include({
       categories: true
     })
 

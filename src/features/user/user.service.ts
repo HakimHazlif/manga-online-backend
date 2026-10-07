@@ -87,7 +87,7 @@ export class UserService {
 
     const user = await this.userRepository.findOne({
       where: { id: created.id },
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user) throw new AppError('تسجيل حسابك فشل. يرجى المحاولة لاحقا', 400)
@@ -99,7 +99,7 @@ export class UserService {
     userFilters?: FilterParams<IUser>,
     pagination?: PaginationParams,
     sorting?: SortingParams<IUser>,
-    searcherId?: number
+    searcherId?: string
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {
     const query = FindOptionsBuilder.create<IUser>()
@@ -167,7 +167,7 @@ export class UserService {
     const user = await this.userRepository.findOne({
       where,
       select: safeUserSelector,
-      relations: { role: true }
+      include: { role: true }
     })
 
     if (!user) return null
@@ -191,11 +191,11 @@ export class UserService {
     }
 
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create<IUser>()
+      find: FindOptionsBuilder.create<IUser>()
         .where({ id: user.id })
-        .relations({ role: true })
+        .include({ role: true })
         .build(),
-      data: updateUserDto
+      update: updateUserDto
     })
 
     if (!updatedUser) throw new AppError('لم يتم العثور على المستخدم', 404)
@@ -205,10 +205,8 @@ export class UserService {
 
   async deleteUser(user: IUser): Promise<void> {
     const updatedUser = await this.userRepository.findOneAndUpdate({
-      findOptions: FindOptionsBuilder.create<IUser>()
-        .where({ id: user.id })
-        .build(),
-      data: { status: UserStatus.inactive }
+      find: FindOptionsBuilder.create<IUser>().where({ id: user.id }).build(),
+      update: { status: UserStatus.inactive }
     })
 
     if (!updatedUser) throw new AppError('فشل حذف المستخدم', 404)
@@ -227,7 +225,7 @@ export class UserService {
     const user = await this.userRepository.findOne({
       where,
       select,
-      relations: select.role ? { role: true } : {}
+      include: select.role ? { role: true } : {}
     })
 
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
