@@ -1,11 +1,11 @@
 import { PrismaClient } from '../../../prisma/generated/prisma/client'
+import { LiteralObject } from '../../core/ports/args'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import {
   TransactionContext,
   TransactionManager,
   TransactionRunOptions
 } from '../../core/ports/transaction'
-import { LiteralObject } from './prisma.args'
 import { PrismaManager } from './prisma.manager'
 import { PrismaRepositoryAdapter } from './prisma.repository.adapter'
 import { PrismaSelectorsMap } from './prisma.selectors'

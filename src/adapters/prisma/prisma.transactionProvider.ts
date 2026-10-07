@@ -1,4 +1,4 @@
-import { LiteralObject } from './prisma.args'
+import { LiteralObject } from '../../core/ports/args'
 import { PrismaManager } from './prisma.manager'
 import { PrismaRepositoryAdapter } from './prisma.repository.adapter'
 import { PrismaSelectorsMap } from './prisma.selectors'
