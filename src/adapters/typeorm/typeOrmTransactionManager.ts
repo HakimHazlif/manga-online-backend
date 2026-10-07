@@ -1,9 +1,9 @@
+import { LiteralObject } from '../../core/ports/args'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import {
   TransactionContext,
   TransactionManager
 } from '../../core/ports/transaction'
-import { LiteralObject } from '../prisma/prisma.args'
 import { TypeOrmRepositoryAdapter } from './typeormRepositoryAdapter'
 
 export class PrismaTransactionManager implements TransactionManager {
