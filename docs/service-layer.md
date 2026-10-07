@@ -38,32 +38,27 @@ export interface IReadService<TEntity> {
    * Finds a single entity by its ID
    * @param include - Optional relations to load (e.g., `{ user: true, category: true }`)
    */
-  findOneById(id: string, include?: RelationConfig<TEntity>): Promise<TEntity>
+  findOneById(
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+  ): Promise<TEntity>
 
   /**
    * Finds a single entity by its slug (URL-friendly identifier)
    * @param include - Optional relations to load
    */
   findOneBySlug(
-    slug: string,
-    include?: RelationConfig<TEntity>
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
   ): Promise<TEntity>
 
   /**
    * Finds a single entity using custom conditions
    */
-  findOneBy(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include?: RelationConfig<TEntity>
-  ): Promise<TEntity>
+  findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
 
   /**
    * Finds multiple entities using custom conditions
    */
-  findManyBy(
-    where: WhereCondition<TEntity>,
-    include?: RelationConfig<TEntity>
-  ): Promise<TEntity[]>
+  findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
 }
 ```
 
@@ -96,16 +91,18 @@ export interface IWriteService<TEntity> {
   /**
    * Updates an entity by its ID
    */
-  update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity>
+  update(updateOptions: {
+    where: WhereCondition<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 
   /**
    * Finds an entity by condition and updates it
    */
-  findOneAndUpdate(
-    where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>,
-    include?: RelationConfig<TEntity>
-  ): Promise<TEntity>
+  findOneAndUpdate(findOptions: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 }
 ```
 
@@ -161,13 +158,13 @@ This ensures that services implementing `AllService` support full CRUD functiona
 
 The service layer relies on several utility types to standardize operations:
 
-| Type                | Purpose                                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `FilterParams<T>`   | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields                             |
-| `PaginationParams`  | Controls page number, page size, and offset                                                                                     |
-| `SortingParams<T>`  | Sorting field (`sortBy`) and direction (`sortOrder`)                                                                            |
-| `WhereCondition`    | Represents custom query conditions                                                                                              |
-| `RelationConfig<T>` | Typed description of the relations to load (`include`), with optional per-relation `where`, `select`, `relations` and `orderBy` |
+| Type               | Purpose                                                                                                                       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `FilterParams<T>`  | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields                           |
+| `PaginationParams` | Controls page number, page size, and offset                                                                                   |
+| `SortingParams<T>` | Sorting field (`sortBy`) and direction (`sortOrder`)                                                                          |
+| `WhereCondition`   | Represents custom query conditions                                                                                            |
+| `IncludeConfig<T>` | Typed description of the relations to load (`include`), with optional per-relation `where`, `select`, `include` and `orderBy` |
 
 For detailed documentation, see:
 
@@ -210,30 +207,22 @@ export abstract class BaseService<
   }
 
   async findOneById(
-    id: string,
-    include: RelationConfig<TEntity> = {}
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
   ): Promise<TEntity> {
     // Implementation
   }
 
   async findOneBySlug(
-    slug: string,
-    include: RelationConfig<TEntity> = {}
+    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
   ): Promise<TEntity> {
     // Implementation
   }
 
-  async findOneBy(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include: RelationConfig<TEntity> = {}
-  ): Promise<TEntity> {
+  async findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
     // Implementation
   }
 
-  async findManyBy(
-    where: WhereCondition<TEntity>,
-    include: RelationConfig<TEntity> = {}
-  ): Promise<TEntity[]> {
+  async findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
     // Implementation
   }
 
@@ -247,15 +236,23 @@ export abstract class BaseService<
     // Implementation
   }
 
-  async update(id: string, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+  async update({
+    where,
+    update
+  }: {
+    where: WhereCondition<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
     // Implementation
   }
 
-  async findOneAndUpdate(
-    where: WhereCondition<TEntity>,
-    updateItemDto: Partial<TEntity>,
-    include: RelationConfig<TEntity> = {}
-  ): Promise<TEntity> {
+  async findOneAndUpdate({
+    find,
+    update
+  }: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
     // Implementation
   }
 
@@ -287,8 +284,8 @@ export abstract class BaseService<
    * (selectedUserProperties), so sensitive user data is not exposed by default
    */
   private applyUserSelection(
-    include: RelationConfig<TEntity>
-  ): RelationConfig<TEntity> {
+    include: IncludeConfig<TEntity>
+  ): IncludeConfig<TEntity> {
     const relations: Record<string, unknown> = { ...include }
 
     for (const key of ['user', 'users']) {
@@ -297,17 +294,7 @@ export abstract class BaseService<
       }
     }
 
-    return relations as RelationConfig<TEntity>
-  }
-
-  private refactorFindOptions(
-    where: WhereCondition<TEntity> | WhereCondition<TEntity>[],
-    include: RelationConfig<TEntity>
-  ): FindOptions<TEntity> {
-    return FindOptionsBuilder.create<TEntity>()
-      .where(where)
-      .relations(this.applyUserSelection(include))
-      .build()
+    return include as IncludeConfig<TEntity>
   }
 }
 ```
@@ -316,15 +303,15 @@ export abstract class BaseService<
 
 - **`findAll`** builds a `FindOptions` with `FindOptionsBuilder`: the filters go through `QueriesFilter().giveWhere(...)`, `sorting` becomes `orderBy`, and `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`). It then calls `repository.findAndCount(...)` and returns `[rows, total]`. See [Query Parameters](./query-params.md).
 
-- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept an optional `include` (`RelationConfig<TEntity>`, default `{}`) that describes which relations to load. The private helper `refactorFindOptions` combines the `where` condition and `include` into a `FindOptions` object. The single-entity methods go through the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found.
+- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** accept an optional `include` (`IncludeConfig<TEntity>`, default `{}`) that describes which relations to load. The private helper `applyUserSelection` generate `include` object. The single-entity methods go through the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found.
 
 - **`createOne`, `createMany`, `update`, `findOneAndUpdate`, `deleteById`, `deleteBy`** are the write and delete operations, delegating to the repository.
 
-- **`refactorFindOptions`** (private) builds the `FindOptions` from the `where` condition and `include`, after `applyUserSelection` has restricted the `user` / `users` relations (see [User Field Selection](#user-field-selection)).
+- **`applyUserSelection`** (private) builds the `include` object, after `applyUserSelection` has restricted the `user` / `users` relations (see [User Field Selection](#user-field-selection)).
 
 ### Loading Relations
 
-The read methods receive the relations to load as a typed `RelationConfig<TEntity>` object instead of relation-name strings, so a misspelled relation fails at compile time:
+The read methods receive the relations to load as a typed `IncludeConfig<TEntity>` object instead of relation-name strings, so a misspelled relation fails at compile time:
 
 ```ts
 await mangaService.findOneById(id, { categories: true, status: true })
@@ -364,7 +351,7 @@ protected selectedUserProperties = {
 }
 ```
 
-Since callers now pass a typed `include` object, the restriction is applied by the private helper `applyUserSelection` (called from `refactorFindOptions`): when `include.user` or `include.users` is `true`, it is replaced with `{ select: selectedUserProperties }`. Without this step `include: { user: true }` would load the whole user, including password and email. An explicit configuration such as `{ user: { select: ... } }` is left untouched, so it is the caller's responsibility; routes are written by developers, not by clients. The relation keys are only known at runtime, so the resulting map is cast back to `RelationConfig<TEntity>`. Because `selectedUserProperties` is `protected`, a feature service can override it to expose different user fields.
+Since callers now pass a typed `include` object, the restriction is applied by the private helper `applyUserSelecti`: when `include.user` or `include.users` is `true`, it is replaced with `{ select: selectedUserProperties }`. Without this step `include: { user: true }` would load the whole user, including password and email. An explicit configuration such as `{ user: { select: ... } }` is left untouched, so it is the caller's responsibility; routes are written by developers, not by clients. The relation keys are only known at runtime, so the resulting map is cast back to `IncludeConfig<TEntity>`. Because `selectedUserProperties` is `protected`, a feature service can override it to expose different user fields.
 
 ## Creating Feature-Specific Services
 
@@ -399,7 +386,7 @@ The repository is the first constructor parameter and is passed to `super` toget
 | Method Override    | Override base methods when custom logic needed                                                                                                     |
 | Custom Methods     | Add feature-specific business logic                                                                                                                |
 | FindOptionsBuilder | Use `FindOptionsBuilder` for find options                                                                                                          |
-| Relations          | Callers pass a typed `include` (`RelationConfig<TEntity>`), not relation-name strings                                                              |
+| Relations          | Callers pass a typed `include` (`IncludeConfig<TEntity>`), not relation-name strings                                                               |
 | User Fields        | `BaseService` replaces `user: true` / `users: true` in `include` with `selectedUserProperties`; override it only when a feature needs other fields |
 
 ### Service Layer Best Practices

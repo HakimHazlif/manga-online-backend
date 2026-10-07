@@ -8,7 +8,7 @@
 - [Using a Plain Object](#using-a-plain-object)
   - [`WhereCondition`](#wherecondition)
   - [`SelectConfig`](#selectconfig)
-  - [`RelationConfig`](#relationconfig)
+  - [`IncludeConfig`](#includeconfig)
   - [`OrderConfig`](#orderconfig)
   - [Pagination](#pagination)
   - [All Properties Combined](#all-properties-combined)
@@ -22,8 +22,8 @@
   - [Select Methods](#select-method)
     - [Basic SELECT](#select-method)
     - [AND SELECT](#andselect-method)
-  - [Relations Methods](#relations-method)
-    - [Basic Relations](#relations-method)
+  - [Include Methods](#include-method)
+    - [Basic Include](#include-method)
     - [Add Relation](#addrelation-method)
   - [Order Methods](#orderby-method)
     - [Basic ORDER BY](#orderby-method)
@@ -37,7 +37,7 @@
 
 ## Overview
 
-`FindOptions<T>` is an ORM-agnostic object that describes a query through the `where`, `select`, `relations`, `orderBy`, `skip` and `take` clauses. Services build it (preferably with `FindOptionsBuilder`) and pass it to the `IBaseRepository` methods; each ORM adapter then translates it into its own query format. This keeps query construction consistent across database implementations.
+`FindOptions<T>` is an ORM-agnostic object that describes a query through the `where`, `select`, `include`, `orderBy`, `skip` and `take` clauses. Services build it (preferably with `FindOptionsBuilder`) and pass it to the `IBaseRepository` methods; each ORM adapter then translates it into its own query format. This keeps query construction consistent across database implementations.
 
 ## Core Abstraction of `FindOptions`
 
@@ -69,7 +69,7 @@ export type SelectConfig<T> = {
   [K in keyof T]?: SelectValue<T[K]>
 }
 
-export type RelationConfig<TEntity> = {
+export type IncludeConfig<TEntity> = {
   [K in keyof TEntity]?: Unwrap<TEntity[K]> extends Date
     ? boolean
     : Unwrap<TEntity[K]> extends object
@@ -77,7 +77,7 @@ export type RelationConfig<TEntity> = {
         | {
             where?: WhereCondition<Unwrap<TEntity[K]>>
             select?: SelectConfig<Unwrap<TEntity[K]>>
-            relations?: RelationConfig<Unwrap<TEntity[K]>>
+            include?: IncludeConfig<Unwrap<TEntity[K]>>
             orderBy?: OrderConfig<Unwrap<TEntity[K]>>
           }
       : boolean
@@ -90,7 +90,7 @@ export type OrderConfig<T> = {
 export interface FindOptions<T> {
   where?: WhereCondition<T> | WhereCondition<T>[]
   select?: SelectConfig<T>
-  relations?: RelationConfig<T>
+  include?: IncludeConfig<T>
   orderBy?: OrderConfig<T>
   skip?: number
   take?: number
@@ -115,7 +115,7 @@ export interface FindAndUpdateOptions<T> {
 }
 ```
 
-`RelationConfig<T>` unwraps array and nullable relations (`ICategory[]`, `IStatus | null`), so interface-based entities accept per-relation options such as `where` or `select`; `Date` fields are never treated as relations. The service layer also uses it as the `include` parameter of its read methods (see [Service Layer](./service-layer.md#loading-relations)).
+`IncludeConfig<T>` unwraps array and nullable relations (`ICategory[]`, `IStatus | null`), so interface-based entities accept per-relation options such as `where` or `select`; `Date` fields are never treated as relations. The service layer also uses it as the `include` parameter of its read methods (see [Service Layer](./service-layer.md#loading-relations)).
 
 Each interface aims to determine its responsibility and achieve its purpose. Several `IBaseRepository` methods receive `WhereCondition` and `FindOptions`:
 
@@ -237,13 +237,13 @@ const userOptions: FindOptions<T> = {
 }
 ```
 
-### `RelationConfig`
+### `IncludeConfig`
 
 **Simple Relations**
 
 ```ts
 const findOptions: FindOptions<T> = {
-  relations: {
+  include: {
     posts: true
   }
 }
@@ -251,15 +251,15 @@ const findOptions: FindOptions<T> = {
 
 **Complex Relations with Configuration**
 
-A relation can take its own `where`, `select`, `relations` and `orderBy`.
+A relation can take its own `where`, `select`, `include` and `orderBy`.
 
 ```ts
 const findOptions: FindOptions<T> = {
-  relations: {
+  include: {
     posts: {
       select: { id: true, title: true },
       where: { title: 'Node.js' },
-      relations: {
+      include: {
         user: { select: { password: false } }
       },
       orderBy: {
@@ -300,7 +300,7 @@ const findOptions: FindOptions<T> = {
     username: true,
     user: { password: false }
   },
-  relations: { user: true },
+  include: { user: true },
   skip: 20,
   take: 5
 }
@@ -624,14 +624,14 @@ findOptions
   })
 ```
 
-### `relations` Method:
+### `include` Method:
 
-The `relations` method defines all relations to be loaded in the query.
+The `include` method defines all relations to be loaded in the query.
 
 #### Basic Example
 
 ```ts
-findOptions.relations({
+findOptions.include({
   user: true,
   comments: true
 })
@@ -642,7 +642,7 @@ This loads the `user` and `comments` relations.
 #### Example with Configuration
 
 ```ts
-findOptions.relations({
+findOptions.include({
   comments: {
     where: { isPublished: true },
     select: { id: true, content: true }
@@ -655,9 +655,9 @@ This loads comments with filtering and field selection.
 #### Nested Relations Example
 
 ```ts
-findOptions.relations({
+findOptions.include({
   comments: {
-    relations: {
+    include: {
       author: true
     }
   }
@@ -679,7 +679,7 @@ findOptions.addRelation('user')
 Equivalent to:
 
 ```ts
-relations({
+include({
   user: true
 })
 ```
@@ -697,7 +697,7 @@ findOptions.addRelation('comments', {
 
 ```ts
 findOptions.addRelation('user').addRelation('comments', {
-  relations: {
+  include: {
     author: true
   }
 })
@@ -791,7 +791,7 @@ const options = FindOptionsBuilder.create<IPost>()
       email: true
     }
   })
-  .relations({
+  .include({
     comments: {
       where: { isApproved: true },
       select: { content: true }

@@ -36,15 +36,15 @@ Controllers are created by `composer.createModule`, which injects the feature's 
 
 The `BaseController` abstract class provides a standardized implementation of common CRUD operations, reducing boilerplate code when creating new feature controllers.
 
-| Handler                     | Route (convention)   | Service call                                                   | Success response                                   |
-| --------------------------- | -------------------- | -------------------------------------------------------------- | -------------------------------------------------- |
-| `findAll`                   | `GET /`              | `findAll(filters, pagination, sorting)`                        | `OkResponseWithMetadata` (offset, limit, total)    |
-| `findOneById`               | `GET /:id`           | `findOneById(id, relations)`                                   | `OkResponse`; 404 `AppError` when nothing is found |
-| `findOneBySlug`             | `GET /slug/:slug`    | `findOneBySlug(slug, relations)`                               | `OkResponse`; 404 `AppError` when nothing is found |
-| `create`                    | `POST /`             | `createOne(req.body)`                                          | `CreatedResponse`                                  |
-| `update`                    | `PUT` / `PATCH /:id` | `update(id, req.body)`                                         | `OkResponse`                                       |
-| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                               | `204` without a body                               |
-| `includeRelations(include)` | middleware           | stores the `RelationConfig<TEntity>` in `res.locals.relations` | calls `next()`                                     |
+| Handler                     | Route (convention)   | Service call                                                | Success response                                   |
+| --------------------------- | -------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
+| `findAll`                   | `GET /`              | `findAll(filters, pagination, sorting)`                     | `OkResponseWithMetadata` (offset, limit, total)    |
+| `findOneById`               | `GET /:id`           | `findOneById({id, ...findOptions})`                         | `OkResponse`; 404 `AppError` when nothing is found |
+| `findOneBySlug`             | `GET /slug/:slug`    | `findOneBySlug({slug, ...findOptions})`                     | `OkResponse`; 404 `AppError` when nothing is found |
+| `create`                    | `POST /`             | `createOne(req.body)`                                       | `CreatedResponse`                                  |
+| `update`                    | `PUT` / `PATCH /:id` | `update({find, update: req.body})`                          | `OkResponse`                                       |
+| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                            | `204` without a body                               |
+| `includeRelations(include)` | middleware           | stores the `IncludeConfig<TEntity>` in `res.locals.include` | calls `next()`                                     |
 
 All handlers are arrow-function properties wrapped in `catchAsync`, so rejected promises reach the global error handler. `BaseController` exposes only a subset of the service API: there is no handler for `createMany`, `findOneBy`, `findManyBy`, `deleteBy` or `findOneAndUpdate`, so add custom handlers when you need them.
 
@@ -94,9 +94,9 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById(id, relations)
+    const result = await this.service.findOneById(id, include)
 
     if (!result)
       return next(
@@ -113,9 +113,9 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const relations: RelationConfig<TEntity> = res.locals.relations ?? {}
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug(slug, relations)
+    const result = await this.service.findOneBySlug(slug, include)
 
     if (!result)
       return next(
@@ -173,9 +173,9 @@ export abstract class BaseController<
    * @param include - Typed relation configuration (e.g., { user: true, category: true })
    * @example router.get('/:id', controller.includeRelations({ user: true, comments: true }), controller.findOneById)
    */
-  includeRelations = (include: RelationConfig<TEntity>) =>
+  includeRelations = (include: IncludeConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
-      res.locals.relations = include
+      res.locals.include = include
 
       next()
     })
@@ -233,7 +233,7 @@ For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
 #### Relation Inclusion Middleware
 
-`includeRelations(include)` stores a typed `RelationConfig<TEntity>` in `res.locals.relations`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
+`includeRelations(include)` stores a typed `IncludeConfig<TEntity>` in `res.locals.include`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
 
 ```ts
 // Include related entities in the response
@@ -332,7 +332,7 @@ The Controller Layer provides:
 
 - Error handling via catchAsync wrapper and AppError
 
-- Middleware integration for filters, pagination, and relations
+- Middleware integration for filters, pagination, and include
 
 - Flexibility to override, extend, or use parent methods directly
 
