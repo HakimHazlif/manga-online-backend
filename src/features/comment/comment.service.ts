@@ -7,7 +7,10 @@ import { BaseService } from '../../core/services/base.service'
 import { CommentableTypes } from './enums/CommentableTypes'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
-import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import {
+  SelectConfig,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { IManga } from '../manga/manga.interface'
 import { IMangaReaction } from './manga/mangaReaction.interface'
 import { IMangaCommentImage } from './manga/mangaCommentImage.interface'
@@ -17,6 +20,16 @@ import { IChapterCommentImage } from './chapter/chapterCommentImage.interface'
 import { IPost } from '../post/post.interface'
 import { IPostCommentImage } from './post/postCommentImage.interface'
 import { IPostReaction } from './post/postReaction.interface'
+import {
+  commentImageSelector,
+  commentSelector
+} from '../../adapters/prisma/selectors/comment.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import {
+  joinedUserSelector,
+  userSelector
+} from '../../adapters/prisma/selectors/user.selector'
+import { reactionSelector } from '../../adapters/prisma/selectors/reaction.selector'
 
 export type CommentModelName = 'mangaComment' | 'chapterComment' | 'postComment'
 
@@ -49,13 +62,31 @@ export type CommentModel<T extends CommentModelName> = IComment<
 export class CommentService<
   TModelName extends CommentModelName
 > extends BaseService<CommentModel<TModelName>> {
+  selectComment: SelectConfig<CommentModel<TModelName>>
   constructor(
     protected readonly commentRepository: IBaseRepository<
       CommentModel<TModelName>
     >,
     table: TModelName
   ) {
-    super(commentRepository, table)
+    const selectComment: SelectConfig<CommentModel<TModelName>> = {
+      content: true,
+      parentId: true,
+      referenceId: true,
+      status: true,
+      userId: true,
+      ...commonSelector,
+      images: commentImageSelector,
+      user: joinedUserSelector,
+      reactions: {
+        ...reactionSelector,
+        ...commonSelector,
+        user: joinedUserSelector
+      }
+    } as unknown as SelectConfig<CommentModel<TModelName>>
+
+    super(commentRepository, selectComment, table)
+    this.selectComment = selectComment
   }
 
   async findCommentById(
@@ -122,19 +153,7 @@ export class CommentService<
   ): Promise<[CommentModel<TModelName>[], number]> {
     const [comments, total] = await this.repository.findAndCount(
       queryBuilder
-        .include({
-          user: true,
-          images: true,
-          reactions: true
-        })
-        .select({
-          user: {
-            id: true,
-            username: true,
-            avatar: true,
-            providerId: true
-          }
-        })
+        .select(this.selectComment)
         .orderBy({ createdAt: 'DESC' })
         .skip(pagination.offset)
         .take(pagination.limit)
