@@ -1,5 +1,7 @@
 # Service Layer (Business Logic)
 
+// TODO: add aggregation and transaction secotions
+
 ## Overview
 
 The Service Layer is responsible for handling the application's business logic. It acts as an intermediary between the controllers (HTTP layer) and the repositories (data access layer), ensuring that all business rules are enforced before any data persistence operations occur.
