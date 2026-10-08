@@ -33,6 +33,24 @@ describe('POST /signup', () => {
     expect(mailJob.username).toBe(body.username)
   })
 
+  it('the default role of a new user is User', async () => {
+    const body = validSignupBody()
+
+    const res = await request(app).post(`${AUTH_BASE}/signup`).send(body)
+
+    expect(res.status).toBe(202)
+
+    const user = await userRepository.findOne({
+      where: { username: body.username },
+      select: { role: { name: true } }
+    })
+
+    expect(user).not.toBeFalsy()
+    expect(user).toHaveProperty('role')
+    expect(user?.role).toHaveProperty('name')
+    expect(user?.role.name).toBe('User')
+  })
+
   it('rejects a duplicate email with 400', async () => {
     const body = validSignupBody()
     await request(app).post(`${AUTH_BASE}/signup`).send(body)
