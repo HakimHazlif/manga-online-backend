@@ -12,8 +12,10 @@ import { FilterParams } from '../../common/filter.params'
 import { SelectConfig } from '../../core/ports/RepositoryOptions'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { chapterSelector } from '../../adapters/prisma/selectors/chapter.selector'
+import { pageSelector } from '../../adapters/prisma/selectors/page.selector'
 
 export class ChapterService extends BaseService<IChapter> {
+  selectChapter: SelectConfig<IChapter>
   constructor(
     protected readonly chapterRepository: IBaseRepository<IChapter>,
     private readonly ormModule: OrmModule
@@ -23,6 +25,7 @@ export class ChapterService extends BaseService<IChapter> {
       ...chapterSelector
     }
     super(chapterRepository, selectChapter, 'chapter')
+    this.selectChapter = selectChapter
   }
 
   async findAll(
@@ -79,9 +82,14 @@ export class ChapterService extends BaseService<IChapter> {
   }
 
   async findChapterBySlug(slug: string, mangaId: string) {
+    const selectChapterWithPages: SelectConfig<IChapter> = {
+      ...this.selectChapter,
+      pages: pageSelector
+    }
+
     const options = FindOptionsBuilder.create<IChapter>()
       .where({ slug, mangaId })
-      .include({ pages: true })
+      .select(selectChapterWithPages)
       .build()
 
     const item = await this.findOneOrFail(options)
