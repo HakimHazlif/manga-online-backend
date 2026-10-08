@@ -52,6 +52,7 @@ export type WhereFieldValue<T> =
 export type WhereCondition<T> = {
   [K in keyof T]?: WhereFieldValue<T[K]> | OperatorValue
 } & {
+  id?: WhereFieldValue<T>
   AND?: (OperatorValue | WhereFieldValue<T>)[]
   OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
@@ -96,6 +97,11 @@ export interface FindOptions<T> {
   take?: number
 }
 
+export type FindOneOptions<T> = Omit<
+  FindOptions<T>,
+  'skip' | 'take' | 'orderBy'
+>
+
 export type CreateOptions<TEntity> =
   | {
       data: Partial<TEntity>
@@ -110,12 +116,12 @@ export interface UpdateOptions<T> {
 }
 
 export interface FindAndUpdateOptions<T> {
-  findOptions: FindOptions<T>
-  data: Partial<T>
+  find: FindOptions<T>
+  update: Partial<T>
 }
 ```
 
-`IncludeConfig<T>` unwraps array and nullable relations (`ICategory[]`, `IStatus | null`), so interface-based entities accept per-relation options such as `where` or `select`; `Date` fields are never treated as relations. The service layer also uses it as the `include` parameter of its read methods (see [Service Layer](./service-layer.md#loading-relations)).
+`IncludeConfig<T>` unwraps array and nullable relations (`ICategory[]`, `IStatus | null`), so interface-based entities accept per-relation options such as `where` or `select`; `Date` fields are never treated as relations. `FindOneOptions<T>` is `FindOptions<T>` without `skip`, `take` and `orderBy`: the options of a single-entity read. `WhereCondition<T>` always accepts an `id`, even when `T` does not declare one, so `{ id }` works in generic code such as `BaseService`. The service layer uses `IncludeConfig` as the `include` option of its read methods (see [Service Layer](./service-layer.md#loading-relations)).
 
 Each interface aims to determine its responsibility and achieve its purpose. Several `IBaseRepository` methods receive `WhereCondition` and `FindOptions`:
 
@@ -668,7 +674,7 @@ This loads `comments` and `comments.author`
 
 ### `addRelation` Method
 
-The addRelation method adds a single relation to the existing relations configuration.
+The `addRelation` method adds a single relation to the existing `include` configuration.
 
 #### Example: Simple Relation
 
