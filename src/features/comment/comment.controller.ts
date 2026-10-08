@@ -59,8 +59,7 @@ export class CommentController<
   doesTheCommentExist = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    const comment = await this.service.findOneById({
-      id: commentId,
+    const comment = await this.service.findOneById(commentId, {
       include: { images: true }
     })
 
@@ -290,8 +289,7 @@ export class CommentController<
       }))
     )
 
-    const updatedComment = await this.service.findOneById({
-      id: commentId,
+    const updatedComment = await this.service.findOneById(commentId, {
       include: { user: true, images: true, reactions: true }
     })
 
@@ -304,8 +302,7 @@ export class CommentController<
 
     if (images) await this.commentImageService.deleteImages(images)
 
-    const updatedComment = await this.service.findOneById({
-      id: commentId,
+    const updatedComment = await this.service.findOneById(commentId, {
       include: { user: true, images: true, reactions: true }
     })
 

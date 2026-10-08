@@ -16,11 +16,13 @@ export interface IReadService<TEntity> {
   ): Promise<[TEntity[], number]>
 
   findOneById(
-    findOptions: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+    id: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
   findOneBySlug(
-    findOptions: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
+    slug: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
   findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>

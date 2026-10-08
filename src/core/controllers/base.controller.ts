@@ -43,7 +43,7 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById({ id, include })
+    const result = await this.service.findOneById(id, { include })
 
     if (!result)
       return next(
@@ -58,7 +58,7 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug({ slug, include })
+    const result = await this.service.findOneBySlug(slug, { include })
 
     if (!result)
       return next(

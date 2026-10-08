@@ -52,19 +52,23 @@ export abstract class BaseService<
   }
 
   async findOneById(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
     if (find.include) find.include = this.applyUserSelection(find.include)
+    const findOptions: FindOneOptions<TEntity> = { where: { id }, ...find }
 
-    return await this.findOneOrFail(find)
+    return await this.findOneOrFail(findOptions)
   }
 
   async findOneBySlug(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
+    slug: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
     if (find.include) find.include = this.applyUserSelection(find.include)
+    const findOptions: FindOneOptions<TEntity> = { where: { slug }, ...find }
 
-    return await this.findOneOrFail(find)
+    return await this.findOneOrFail(findOptions)
   }
 
   async findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
