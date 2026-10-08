@@ -1,3 +1,5 @@
+import { bookmarkSelector } from '../../adapters/prisma/selectors/bookmark.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { UserInteractionService } from '../../core/services/userInteraction.service'
@@ -8,7 +10,11 @@ export class BookmarkService extends UserInteractionService<IBookmark> {
     protected readonly bookmarkRepository: IBaseRepository<IBookmark>,
     protected readonly ormModule: OrmModule
   ) {
-    super(bookmarkRepository, 'bookmarks', ormModule)
+    const selectBookmark = {
+      ...bookmarkSelector,
+      ...commonSelector
+    }
+    super(bookmarkRepository, selectBookmark, 'bookmarks', ormModule)
   }
 
   async getBookmarkedMangaCount(id: string): Promise<number> {

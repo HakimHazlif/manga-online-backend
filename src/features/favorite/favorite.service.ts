@@ -1,3 +1,5 @@
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { favoriteSelector } from '../../adapters/prisma/selectors/favorite.selector'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { UserInteractionService } from '../../core/services/userInteraction.service'
@@ -8,7 +10,11 @@ export class FavoriteService extends UserInteractionService<IFavorite> {
     protected readonly favoriteRepository: IBaseRepository<IFavorite>,
     protected readonly ormModule: OrmModule
   ) {
-    super(favoriteRepository, 'favorites', ormModule)
+    const selectFavorite = {
+      ...favoriteSelector,
+      ...commonSelector
+    }
+    super(favoriteRepository, selectFavorite, 'favorites', ormModule)
   }
 
   async getFavoriteMangaCount(id: string): Promise<number> {
