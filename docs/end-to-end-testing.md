@@ -148,6 +148,8 @@ The e2e variables live in `.env.e2e` at the project root. The most important one
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5434/app_e2e
 ```
 
+`.env.e2e` also needs `CLIENT_URL` (the mail templates build the links of their e-mails with it, even though nothing is sent), the Redis URL and the throwaway JWT secrets and expirations. Start from `.env.e2e.example`.
+
 Two guards protect against pointing the tests at the wrong database: the name of the database in `DATABASE_URL` must contain `e2e`, and the database the client is really connected to must contain `e2e` as well. See [`assertE2eDatabase.ts`](#asserte2edatabasets). They are the last line of defense, so still double-check `.env.e2e`.
 
 `NODE_ENV=e2e` is set by the npm script. In this mode the global error handler behaves like production: errors that were not created with `AppError` become a generic 500 and no stack trace is sent. See [Error Handling](./error-handling.md#development-vs-production).

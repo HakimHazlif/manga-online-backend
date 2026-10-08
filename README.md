@@ -199,6 +199,7 @@ Notes:
 | ---------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NODE_ENV`                                                                   | Yes              | Environment mode: `development`, `production` or `e2e`                                              | `start:prod` sets `production` and the e2e scripts set `e2e`. In production (and `e2e`) the error handler hides unexpected errors behind a generic message |
 | `PORT`                                                                       | Yes              | The port the server listens on                                                                      | Any free port locally; the port your server or proxy expects in production                                                                                 |
+| `CLIENT_URL`                                                                 | Yes              | The address of the front end; used to build the links in e-mails (confirmation, password reset)     | `http://localhost:3000` locally; the public front-end address in production                                                                                |
 | `DOCKER_IP`                                                                  | Docker           | The address the PostgreSQL and MySQL ports are bound to                                             | Keep `127.0.0.1`; never expose the databases publicly                                                                                                      |
 | `REDIS_PASSWORD`                                                             | Docker           | Password of the Redis container                                                                     | Use a strong, different password in production                                                                                                             |
 | `REDIS_URL`                                                                  | Yes              | Redis connection URL (cache and mail queue)                                                         | Local: host port `6380`. Production: the URL of the production Redis                                                                                       |
@@ -232,6 +233,9 @@ NODE_ENV=e2e
 DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5434/app_e2e"
 REDIS_URL="redis://:redis_e2e@127.0.0.1:6381"
 
+# Front-end address used to build the links in e-mails (nothing is sent in e2e mode)
+CLIENT_URL=http://localhost:3000
+
 # Throwaway secrets: never reuse real dev or prod secrets here.
 JWT_ACCESS_SECRET=e2e-access-secret
 JWT_ACCESS_EXPIRATION=1
@@ -247,6 +251,7 @@ JWT_RESET_PASSWORD_EXPIRATION=1
 | `NODE_ENV`         | `e2e`                                                     | Enables the e2e mode (the npm scripts set it as well)                                                          |
 | `DATABASE_URL`     | `postgres-e2e` container, port `5434`, database `app_e2e` | The tests **truncate tables**. The database name must contain `e2e`: the safety guards refuse to run otherwise |
 | `REDIS_URL`        | `redis-e2e` container, port `6381`, password `redis_e2e`  | The tests empty the mail queue before every test, so they must never share the development Redis (port `6380`) |
+| `CLIENT_URL`       | `http://localhost:3000`                                   | The mail templates build their links with it, even though nothing is sent                                      |
 | `JWT_*_SECRET`     | made-up values                                            | Test-only secrets                                                                                              |
 | `JWT_*_EXPIRATION` | `1`                                                       | Short lifetimes: 1 minute for the access token, 1 day for the refresh token (see the units above)              |
 
