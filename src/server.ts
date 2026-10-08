@@ -4,15 +4,20 @@ import { Config } from './config/config'
 import { RedisManager } from './config/redisManager'
 import { mailWorker } from './queue/mail.worker'
 
-const port = Config.getInstance().port || 3000
+const config = Config.getInstance()
+const port = config.port || 3000
+const clientUrl = config.clientUrl || `http://localhost:${port}`
 
 const httpServer = server.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`)
+  console.log(`Server is running on ${clientUrl}`)
 })
 
 let shuttingDown = false
 
-async function gracefulShutdown(reason: string): Promise<void> {
+async function gracefulShutdown(
+  reason: string,
+  exitCode: number = 0
+): Promise<void> {
   // Guards against a second signal (or an error firing during shutdown itself) re-entering this and racing against the first attempt.
   if (shuttingDown) return
   shuttingDown = true
@@ -47,7 +52,7 @@ async function gracefulShutdown(reason: string): Promise<void> {
     await RedisManager.getInstance().close()
 
     console.log('Cleanup complete. Exiting')
-    process.exit(0)
+    process.exit(exitCode)
   } catch (error) {
     console.log('Error during graceful shutdown:', error)
     process.exit(1)
@@ -62,10 +67,10 @@ process.on('SIGINT', () => gracefulShutdown('SIGINT')) // Ctrl+C in dev
 // rather than crashing without releasing DB/Redis connections.
 process.on('uncaughtException', (error) => {
   console.log('Uncaught exception:', error)
-  void gracefulShutdown('uncaughtException')
+  void gracefulShutdown('uncaughtException', 1)
 })
 
 process.on('unhandledRejection', (reason) => {
   console.log('Unhandled promise rejection:', reason)
-  void gracefulShutdown('unhandledRejection')
+  void gracefulShutdown('unhandledRejection', 1)
 })
