@@ -3,13 +3,24 @@ import { IRating } from './rating.interface'
 import { BaseService } from '../../core/services/base.service'
 import { RatingsAvg } from './types/RatingAvg'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { ratingSelector } from '../../adapters/prisma/selectors/rating.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { joinedUserSelector } from '../../adapters/prisma/selectors/user.selector'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
+// TODO: remove unused ormModule parameter of constructor function
 export class RatingService extends BaseService<IRating> {
   constructor(
     protected readonly ratingRepository: IBaseRepository<IRating>,
     private readonly ormModule: OrmModule
   ) {
-    super(ratingRepository, 'ratings')
+    // TODO: ensure that user select does not throw an error when it is undefined
+    const selectRating: SelectConfig<IRating> = {
+      ...ratingSelector,
+      ...commonSelector,
+      user: joinedUserSelector
+    }
+    super(ratingRepository, selectRating, 'ratings')
   }
 
   async getMangaRatingAvrage(mangaId: string): Promise<RatingsAvg> {

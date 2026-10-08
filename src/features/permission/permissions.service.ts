@@ -1,5 +1,8 @@
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { permissionSelector } from '../../adapters/prisma/selectors/permission.selector'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
 import { BaseService } from '../../core/services/base.service'
 import { camelizeSqlResult } from '../../utils/helperFuns'
 import { IPermission } from './permission.interface'
@@ -9,7 +12,11 @@ export class PermissionsService extends BaseService<IPermission> {
     protected readonly permissionRepository: IBaseRepository<IPermission>,
     private readonly ormModule: OrmModule
   ) {
-    super(permissionRepository, 'permissions')
+    const selectPermission: SelectConfig<IPermission> = {
+      ...permissionSelector,
+      ...commonSelector
+    }
+    super(permissionRepository, selectPermission, 'permissions')
   }
 
   async findPermissionByRoleId(

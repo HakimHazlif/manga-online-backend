@@ -2,6 +2,7 @@ import { BaseFilterParams } from '../../common/filter.params'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
 import { OrmModule } from '../ports/OrmModule'
+import { SelectConfig } from '../ports/RepositoryOptions'
 import { BaseService } from './base.service'
 
 export abstract class UserInteractionService<
@@ -9,10 +10,11 @@ export abstract class UserInteractionService<
 > extends BaseService<TEntity> {
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
+    protected readonly defaultModelSelection: SelectConfig<TEntity>,
     public table: string,
     protected ormModule: OrmModule
   ) {
-    super(repository, table)
+    super(repository, defaultModelSelection, table)
   }
 
   async getInteractionCount(

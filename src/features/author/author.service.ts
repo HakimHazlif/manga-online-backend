@@ -6,10 +6,11 @@ import { FindAuthorParams } from './dto/find-author.params'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
-// import ormModule from '../../config/ormModule'
 import { BaseService } from '../../core/services/base.service'
 import { OrmModule } from '../../core/ports/OrmModule'
-import { FilterParams } from '../../common/filter.params'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { authorSelector } from '../../adapters/prisma/selectors/author.selector'
 
 // TODO: Don't use the raw sql query, use the repository instead.
 export class AuthorService extends BaseService<IAuthor> {
@@ -17,7 +18,11 @@ export class AuthorService extends BaseService<IAuthor> {
     protected readonly authorRepository: IBaseRepository<IAuthor>,
     private readonly ormModule: OrmModule
   ) {
-    super(authorRepository, 'author')
+    const selectAuthor: SelectConfig<IAuthor> = {
+      ...commonSelector,
+      ...authorSelector
+    }
+    super(authorRepository, selectAuthor, 'author')
   }
 
   async findMangaByAuthorAndType(

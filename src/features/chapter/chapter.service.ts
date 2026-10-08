@@ -9,13 +9,20 @@ import { BaseService } from '../../core/services/base.service'
 import { camelizeSqlResult, toSnakeCase } from '../../utils/helperFuns'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { FilterParams } from '../../common/filter.params'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { chapterSelector } from '../../adapters/prisma/selectors/chapter.selector'
 
 export class ChapterService extends BaseService<IChapter> {
   constructor(
     protected readonly chapterRepository: IBaseRepository<IChapter>,
     private readonly ormModule: OrmModule
   ) {
-    super(chapterRepository, 'chapter')
+    const selectChapter: SelectConfig<IChapter> = {
+      ...commonSelector,
+      ...chapterSelector
+    }
+    super(chapterRepository, selectChapter, 'chapter')
   }
 
   async findAll(

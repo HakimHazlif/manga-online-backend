@@ -12,6 +12,9 @@ import { IRating } from '../rating/rating.interface'
 import { IBookmark } from '../bookmark/bookmark.interface'
 import { IFavorite } from '../favorite/favorite.interface'
 import { FilterParams } from '../../common/filter.params'
+import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -23,7 +26,11 @@ export class MangaService extends BaseService<IManga> {
     private readonly bookmarkRepository: IBaseRepository<IBookmark>,
     private readonly favoriteRepository: IBaseRepository<IFavorite>
   ) {
-    super(mangaRepository, 'manga')
+    const selectManga: SelectConfig<IManga> = {
+      ...mangaSelector,
+      ...commonSelector
+    }
+    super(mangaRepository, selectManga, 'manga')
   }
 
   private async getTotalCount(

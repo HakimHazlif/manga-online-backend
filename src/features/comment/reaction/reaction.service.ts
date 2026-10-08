@@ -1,4 +1,7 @@
+import { reactionSelector } from '../../../adapters/prisma/selectors/reaction.selector'
+import { joinedUserSelector } from '../../../adapters/prisma/selectors/user.selector'
 import { IBaseRepository } from '../../../core/ports/BaseRepository'
+import { SelectConfig } from '../../../core/ports/RepositoryOptions'
 import { BaseService } from '../../../core/services/base.service'
 import { IChapterComment } from '../chapter/chapterComment.inteface'
 import { IMangaComment } from '../manga/mangaComment.inteface'
@@ -6,9 +9,7 @@ import { IPostComment } from '../post/postComment.inteface'
 import { IReaction } from './reaction.interface'
 
 export type ReactionModelName =
-  | 'mangaReaction'
-  | 'chapterReaction'
-  | 'postReaction'
+  'mangaReaction' | 'chapterReaction' | 'postReaction'
 
 export type ReactionConfig = {
   mangaReaction: { comment: IMangaComment }
@@ -29,6 +30,10 @@ export class ReactionService<
     >,
     modelName: ReactionModelName
   ) {
-    super(reactionRepository, modelName)
+    const selectReaction: SelectConfig<ReactionModel<TModel>> = {
+      ...reactionSelector,
+      user: joinedUserSelector
+    }
+    super(reactionRepository, selectReaction, modelName)
   }
 }

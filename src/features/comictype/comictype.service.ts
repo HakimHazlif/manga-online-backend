@@ -6,13 +6,19 @@ import { IComictype } from './comictype.interface'
 import { IManga } from '../manga/manga.interface'
 import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { comictypeSelector } from '../../adapters/prisma/selectors/comictype.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 
 export class ComictypeService extends BaseService<IComictype> {
   constructor(
     protected readonly comictypeRepository: IBaseRepository<IComictype>,
     private readonly mangaRepository: IBaseRepository<IManga>
   ) {
-    super(comictypeRepository, 'comictype')
+    const selectComictype = {
+      ...commonSelector,
+      ...comictypeSelector
+    }
+    super(comictypeRepository, selectComictype, 'comictype')
   }
 
   async findComictypeAndManga(
