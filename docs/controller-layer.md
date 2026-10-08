@@ -96,7 +96,7 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById(id, include)
+    const result = await this.service.findOneById({ id, include })
 
     if (!result)
       return next(
@@ -115,7 +115,7 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug(slug, include)
+    const result = await this.service.findOneBySlug({ slug, include })
 
     if (!result)
       return next(
@@ -147,7 +147,10 @@ export abstract class BaseController<
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const updatedItem = req.body
-    const item = await this.service.update(id, updatedItem)
+    const item = await this.service.update({
+      where: { id },
+      update: updatedItem
+    })
 
     new OkResponse(res, item).send()
   })

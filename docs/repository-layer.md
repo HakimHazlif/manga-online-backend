@@ -97,7 +97,7 @@ export interface IBaseRepository<TEntity> {
 | Create | `createOne`        | `{ data: Partial<T> }`                             | `T`                                                                    |
 | Create | `createMany`       | `{ data: Partial<T>[] }`                           | `T[]`                                                                  |
 | Update | `update`           | `UpdateOptions<T>` (`where` + `data`)              | `T \| T[]`                                                             |
-| Update | `findOneAndUpdate` | `FindAndUpdateOptions<T>` (`findOptions` + `data`) | `T \| null`                                                            |
+| Update | `findOneAndUpdate` | `FindAndUpdateOptions<T>` (`find` + `update`)      | `T \| null`                                                            |
 | Update | `increment`        | `conditions`, `propertyPath`, `value`              | `AffectedRowsResult`                                                   |
 | Delete | `findOneAndDelete` | `WhereCondition<T>`                                | `AffectedRowsResult \| null`                                           |
 | Delete | `delete`           | `WhereCondition<T>` or `WhereCondition<T>[]`       | `AffectedRowsResult`                                                   |
