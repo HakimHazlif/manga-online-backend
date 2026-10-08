@@ -1,3 +1,5 @@
+import { IUser } from '../../user/user.interface'
+
 export interface IReaction<FComment> {
   id: string
 
