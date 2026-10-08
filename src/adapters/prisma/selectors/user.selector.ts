@@ -10,6 +10,12 @@ export const userSelector = {
   isVerified: true
 }
 
+export const joinedUserSelector = {
+  username: true,
+  email: true,
+  avatar: true
+}
+
 export const safeUserSelector = {
   ...userSelector,
   id: true,
