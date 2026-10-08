@@ -4,8 +4,9 @@ export class Config {
   private static instance: Config
 
   public readonly nodeEnv: string = process.env.NODE_ENV || 'production'
-  public readonly port: string = process.env.PORT || ''
-
+  public readonly clientUrl: string =
+    process.env.CLIENT_URL || 'http://localhost:3000'
+  public readonly port: string = process.env.PORT || '3000'
   public readonly jwtAccessSecret: string = process.env.JWT_ACCESS_SECRET || ''
   public readonly jwtAccessExpiration: number = parseInt(
     process.env.JWT_ACCESS_EXPIRATION || '15',
