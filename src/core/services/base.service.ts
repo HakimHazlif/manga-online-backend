@@ -15,11 +15,12 @@ import {
   SelectConfig,
   WhereCondition
 } from '../ports/RepositoryOptions'
+import { IUser } from '../../features/user/user.interface'
 
 export abstract class BaseService<
   TEntity extends ObjectLiteral
 > implements AllService<TEntity> {
-  protected selectedUserProperties = {
+  protected selectedUserProperties: SelectConfig<IUser> = {
     id: true,
     username: true,
     avatar: true,
@@ -28,6 +29,7 @@ export abstract class BaseService<
 
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
+    protected readonly defaultModelSelection: SelectConfig<TEntity>,
     public table: string
   ) {}
 
@@ -41,6 +43,7 @@ export abstract class BaseService<
 
     const query = FindOptionsBuilder.create<TEntity>()
       .where(new QueriesFilter().giveWhere(filters || {}))
+      .select(this.defaultModelSelection)
       .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
@@ -72,6 +75,7 @@ export abstract class BaseService<
 
   async findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
     if (find.include) find.include = this.applyUserSelection(find.include)
+    if (!find.select) find.select = this.defaultModelSelection
 
     return await this.repository.find(find)
   }
@@ -99,7 +103,7 @@ export abstract class BaseService<
     }
 
     const updatedItem = await this.repository.findOneAndUpdate({
-      find: { where },
+      find: { where, select: this.defaultModelSelection },
       update
     })
 
@@ -121,6 +125,7 @@ export abstract class BaseService<
     if (find.include) {
       find.include = this.applyUserSelection(find.include)
     }
+    if (!find.select) find.select = this.defaultModelSelection
 
     // clean the updateItemDto of undefineds to protect our data
     for (const key in update) {
@@ -137,21 +142,23 @@ export abstract class BaseService<
   }
 
   async deleteById(id: string): Promise<void> {
-    // await this.findOneOrFail({
-    //   where: {id}
-    // })
+    await this.findOneOrFail({
+      where: { id }
+    })
 
     await this.repository.delete({ id })
   }
 
-  async deleteBy(where: WhereCondition<TEntity>) {
+  async deleteBy(where: WhereCondition<TEntity>): Promise<void> {
     await this.findOneOrFail({ where })
 
     await this.repository.delete(where)
   }
 
-  protected async findOneOrFail(where: FindOptions<TEntity>): Promise<TEntity> {
-    const item = await this.repository.findOne(where)
+  protected async findOneOrFail(find: FindOptions<TEntity>): Promise<TEntity> {
+    if (!find.select) find.select = this.defaultModelSelection
+
+    const item = await this.repository.findOne(find)
 
     if (!item)
       throw new AppError(
