@@ -13,11 +13,14 @@ export type WhereCondition<T> = {
   OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
 
-type SelectValue<T> =
+type Unwrap<T> =
+  NonNullable<T> extends (infer U)[] ? NonNullable<U> : NonNullable<T>
+
+export type SelectValue<T> =
   NonNullable<T> extends Date
     ? boolean
-    : NonNullable<T> extends object
-      ? boolean | SelectConfig<NonNullable<T>>
+    : Unwrap<T> extends object
+      ? boolean | SelectConfig<Unwrap<T>>
       : boolean
 
 export type SelectConfig<T> = {
