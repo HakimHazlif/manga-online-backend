@@ -17,6 +17,7 @@ export abstract class UserInteractionService<
     super(repository, defaultModelSelection, table)
   }
 
+  // TODO: remove this unused method after
   async getInteractionCount(
     id: number,
     type: 'bookmarks' | 'favorites' | 'ratings',
@@ -57,3 +58,8 @@ export abstract class UserInteractionService<
     return result?.count || 0
   }
 }
+
+/*
+SELECT COUNT(intration.id) count FROM bookmarks intration
+WHERE intration.manga_id = ?
+*/
