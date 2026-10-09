@@ -20,10 +20,8 @@ export abstract class BaseController<
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
-    // TODO: Consider implementing Redis caching here
-    // This would require discussion with project owner
-
-    const [results, total] = await this.service.findAll(
+    const call = req.cache ? 'readAll' : 'findAll'
+    const [results, total] = await this.service[call](
       filters,
       pagination,
       sorting
@@ -43,7 +41,8 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById(id, { include })
+    const call = req.cache ? 'readOneById' : 'findOneById'
+    const result = await this.service[call](id, { include })
 
     if (!result)
       return next(
@@ -58,7 +57,8 @@ export abstract class BaseController<
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug(slug, { include })
+    const call = req.cache ? 'readOneBySlug' : 'findOneBySlug'
+    const result = await this.service[call](slug, { include })
 
     if (!result)
       return next(
@@ -99,4 +99,9 @@ export abstract class BaseController<
 
       next()
     })
+
+  applyCache = catchAsync(async (req, res, next) => {
+    req.cache = true
+    next()
+  })
 }
