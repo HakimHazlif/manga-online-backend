@@ -8,28 +8,26 @@ import { SelectConfig } from '../../core/ports/RepositoryOptions'
 import { IMangaComment } from './manga/mangaComment.inteface'
 import { IChapterComment } from './chapter/chapterComment.inteface'
 import { IPostComment } from './post/postComment.inteface'
-
-export type CommentImangeModelName =
-  'mangaCommentImage' | 'chapterCommentImage' | 'postCommentImage'
+import { CommentModelName } from './comment.service'
 
 export type CommentImageConfig = {
-  mangaCommentImage: { comment: IMangaComment }
-  chapterCommentImage: { comment: IChapterComment }
-  postCommentImage: { comment: IPostComment }
+  mangaComment: { comment: IMangaComment }
+  chapterComment: { comment: IChapterComment }
+  postComment: { comment: IPostComment }
 }
 
-export type CommentImageModel<T extends CommentImangeModelName> = ICommentImage<
+export type CommentImageModel<T extends CommentModelName> = ICommentImage<
   CommentImageConfig[T]['comment']
 >
 
 export class CommentImageService<
-  TModel extends CommentImangeModelName
+  TModel extends CommentModelName
 > extends BaseService<CommentImageModel<TModel>> {
   constructor(
     protected readonly commentImageRepository: IBaseRepository<
       CommentImageModel<TModel>
     >,
-    table: 'mangaCommentImage' | 'chapterCommentImage' | 'postCommentImage'
+    table: 'mangaComment' | 'chapterComment' | 'postComment'
   ) {
     const selectCommentImage: SelectConfig<CommentImageModel<TModel>> = {
       ...commentImageSelector

@@ -7,7 +7,7 @@ import {
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
-import { CommentImageService } from './commentImage.service'
+import { CommentImageModel, CommentImageService } from './commentImage.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
 import { CommentStatus } from './enums/CommentStatus'
@@ -24,9 +24,7 @@ export class CommentController<
 > extends BaseController<CommentModel<TModelName>, TService> {
   constructor(
     commentService: TService,
-    private readonly commentImageService: CommentImageService<
-      CommentModel<TModelName>
-    >
+    private readonly commentImageService: CommentImageService<TModelName>
   ) {
     super(commentService)
   }

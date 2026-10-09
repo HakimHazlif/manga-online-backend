@@ -1,13 +1,11 @@
 import { IBaseRepository } from '../../../core/ports/BaseRepository'
-import { IPost } from '../../post/post.interface'
 import { CommentImageService } from '../commentImage.service'
-import { IPostComment } from './postComment.inteface'
 import { IPostCommentImage } from './postCommentImage.interface'
 
-export class PostCommentImageService extends CommentImageService<'postCommentImage'> {
+export class PostCommentImageService extends CommentImageService<'postComment'> {
   constructor(
     protected readonly commentImageRepository: IBaseRepository<IPostCommentImage>
   ) {
-    super(commentImageRepository, 'chapterCommentImage')
+    super(commentImageRepository, 'chapterComment')
   }
 }
