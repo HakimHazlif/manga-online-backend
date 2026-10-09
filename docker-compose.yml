@@ -62,6 +62,20 @@ services:
       timeout: 5s
       retries: 5
 
+  # Redis dedicated to the cache. Separate from `redis` (the mail queue), because a queue needs "noeviction" while a cache needs "allkeys-lru" with a memory limit.
+  redis-cache:
+    image: redis:7-alpine
+    container_name: manga_online_redis_cache
+    restart: unless-stopped
+    command: redis-server --requirepass ${CACHE_REDIS_PASSWORD} --maxmemory 128mb --maxmemory-policy allkeys-lru --save "" --appendonly no
+    ports:
+      - '127.0.0.1:6382:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', '${CACHE_REDIS_PASSWORD}', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   redis-e2e:
     image: redis:7-alpine
     container_name: manga_online_redis_e2e
