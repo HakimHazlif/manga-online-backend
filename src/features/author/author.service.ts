@@ -8,15 +8,27 @@ import { IAuthor } from './author.interface'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { BaseService } from '../../core/services/base.service'
 import { OrmModule } from '../../core/ports/OrmModule'
-import { SelectConfig } from '../../core/ports/RepositoryOptions'
+import {
+  SelectConfig,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { authorSelector } from '../../adapters/prisma/selectors/author.selector'
+import { IManga } from '../manga/manga.interface'
+import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
+import { IAuthorManaga } from '../category/authorManga.interface'
+import { Op } from '../../core/constants/Operators'
+import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 
 // TODO: Don't use the raw sql query, use the repository instead.
 export class AuthorService extends BaseService<IAuthor> {
+  private selectManga: SelectConfig<IManga> = {
+    ...mangaSelector,
+    ...commonSelector
+  }
   constructor(
     protected readonly authorRepository: IBaseRepository<IAuthor>,
-    private readonly ormModule: OrmModule
+    private readonly authorMangaRepository: IBaseRepository<IAuthorManaga>
   ) {
     const selectAuthor: SelectConfig<IAuthor> = {
       ...commonSelector,
@@ -30,29 +42,53 @@ export class AuthorService extends BaseService<IAuthor> {
     type: string,
     pagination: PaginationParams,
     sorting: SortingParams<IAuthor>
-  ): Promise<[Manga[], number]> {
-    const mangaRow = await this.ormModule.sqlQuery(
-      `
-        SELECT m.*, t.total
-        FROM author_manga am
-        JOIN manga m ON m.id = am.manga_id
-        JOIN (
-            SELECT COUNT(*) as total
-            FROM author_manga am2
-            JOIN manga m2 ON m2.id = am2.manga_id
-            WHERE am2.author_id = ? AND am2.type = ?
-        ) t ON 1=1
-        WHERE am.author_id = ? AND am.type = ?
-        ORDER BY m.created_at DESC
-        LIMIT ? OFFSET ?
-      `,
-      [authorId, type, authorId, type, pagination.limit, pagination.offset]
-    )
-    const total = Number(mangaRow[0].total)
-    const manga = mangaRow.map((m: ObjectLiteral) => {
-      const { total, ...rest } = m
-      return convertKeysToCamelCase(rest)
-    })
+  ): Promise<[IManga[], number]> {
+    const where: WhereCondition<IAuthorManaga> = {
+      authorId,
+      type,
+      mangaId: Op.isNotNull
+    }
+
+    const [rows, total] = await Promise.all([
+      this.authorMangaRepository.find({
+        where,
+        include: {
+          manga: {
+            select: this.selectManga,
+            orderBy: { createdAt: 'DESC' }
+          }
+        },
+        skip: pagination.offset,
+        take: pagination.limit
+      }),
+      this.authorMangaRepository.getCount({
+        where
+      })
+    ])
+
+    // const mangaRow = await this.ormModule.sqlQuery(
+    //   `
+    //     SELECT m.*, t.total
+    //     FROM author_manga am
+    //     JOIN manga m ON m.id = am.manga_id
+    //     JOIN (
+    //         SELECT COUNT(*) as total
+    //         FROM author_manga am2
+    //         JOIN manga m2 ON m2.id = am2.manga_id
+    //         WHERE am2.author_id = ? AND am2.type = ?
+    //     ) t ON 1=1
+    //     WHERE am.author_id = ? AND am.type = ?
+    //     ORDER BY m.created_at DESC
+    //     LIMIT ? OFFSET ?
+    //   `,
+    //   [authorId, type, authorId, type, pagination.limit, pagination.offset]
+    // )
+    // const manga = mangaRow.map((m: ObjectLiteral) => {
+    //   const { total, ...rest } = m
+    //   return convertKeysToCamelCase(rest)
+    // })
+
+    const manga: IManga[] = rows.map((row) => row.manga)
 
     return [manga, total]
   }
@@ -60,14 +96,12 @@ export class AuthorService extends BaseService<IAuthor> {
   async sepecifyAuthorOfManga(
     authorId: string,
     mangaId: string,
-    type: string
-  ): Promise<void> {
-    const result = await this.ormModule.sqlQuery(
-      `
-      INSERT INTO author_manga (manga_id, author_id, type)
-      VALUES (?, ?, ?)
-      `,
-      [mangaId, authorId, type]
-    )
+    type: AuthorMangaType
+  ): Promise<IAuthorManaga> {
+    const tied = await this.authorMangaRepository.createOne({
+      data: { mangaId, authorId, type }
+    })
+
+    return tied
   }
 }
