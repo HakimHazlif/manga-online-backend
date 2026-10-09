@@ -11,6 +11,7 @@ import { validRequiredParams } from '../../middlewares/requests/validateRequestP
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
 import { FindAuthorParams } from './dto/find-author.params'
+import { LinkAuthorMangaDto } from './dto/link-author-manga.dto'
 
 const router = express.Router()
 
@@ -34,6 +35,7 @@ router.post(
   authController.authProtect,
   permissionController.restrictTo('edit_author'),
   validRequiredParams(),
+  validateBodyDto(LinkAuthorMangaDto),
   authorController.specifyAuthorOfManga
 )
 router.get(
