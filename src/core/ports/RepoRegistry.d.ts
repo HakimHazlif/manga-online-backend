@@ -25,10 +25,12 @@ import { IPostCommentImage } from '../../features/comment/post/postCommentImage.
 import { IMangaReaction } from '../../features/comment/manga/mangaReaction.interface'
 import { IChapterReaction } from '../../features/comment/chapter/chapterReaction.interface'
 import { IPostReaction } from '../../features/comment/post/postReaction.interface'
+import { IAuthorManaga } from '../../features/category/authorManga.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>
   Manga: IBaseRepository<IManga>
+  AuthorManga: IBaseRepository<IAuthorManaga>
   Chapter: IBaseRepository<IChapter>
   Page: IBaseRepository<IPage>
   Category: IBaseRepository<ICategory>
