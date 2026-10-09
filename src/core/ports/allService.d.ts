@@ -15,7 +15,18 @@ export interface IReadService<TEntity> {
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
+  readAll(
+    filters?: FilterParams<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]>
+
   findOneById(
+    id: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  readOneById(
     id: string,
     findOptions: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
@@ -25,9 +36,18 @@ export interface IReadService<TEntity> {
     findOptions: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
+  readOneBySlug(
+    slug: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
   findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
 
+  readOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
+
   findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
+
+  readManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
 }
 
 export interface IWriteService<TEntity> {
