@@ -1,3 +1,4 @@
+import { cacheService } from '../../config/cache'
 import { ormModule } from '../../config/ormModule'
 import {
   assertConnectedToE2eDatabase,
@@ -35,6 +36,8 @@ export async function resetDatabase(): Promise<void> {
   const client = ormModule.getDataSource()
 
   await assertConnectedToE2eDatabase(client)
+
+  await cacheService.flush()
 
   const tables = await client.$queryRawUnsafe<{ tablename: string }[]>(
     `SELECT tablename FROM pg_tables WHERE schemaname = 'public'`
