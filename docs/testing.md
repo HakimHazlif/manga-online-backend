@@ -159,6 +159,8 @@ describe('MangaService', () => {
 })
 ```
 
+For a class that talks to a store, the `CacheService` spec shows another pattern: an in-memory fake that implements the port (`CacheStore`), which can also be made to fail on demand (see [Caching](./cache.md#testing)).
+
 ### Unit Test Conventions
 
 - **Name tests as sentences:** `it('should throw error for unsupported ORM name', ...)`.
