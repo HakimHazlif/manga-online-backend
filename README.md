@@ -8,7 +8,7 @@ A REST API for a manga reading website: manga, chapters and pages, authors and c
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Runtime         | Node.js 24, TypeScript 5.9, Express 5                                                                                         |
 | Database access | Prisma 7 with the `@prisma/adapter-pg` driver adapter (PostgreSQL); a TypeORM 0.3 adapter; `mysql2` for the legacy MySQL data |
-| Cache and queue | Redis, and BullMQ for the mail queue                                                                                          |
+| Cache and queue | Redis (a dedicated instance for the cache), and BullMQ for the mail queue                                                     |
 | Real time       | Socket.IO                                                                                                                     |
 | Authentication  | JWT (`jsonwebtoken`), `bcrypt`, OAuth (Google and X)                                                                          |
 | Validation      | `class-validator`, `class-transformer`, `reflect-metadata`                                                                    |
@@ -41,21 +41,22 @@ A REST API for a manga reading website: manga, chapters and pages, authors and c
 
 All documents are in the [`docs/`](./docs) directory.
 
-| Document                                                             | What it covers                                              |
-| -------------------------------------------------------------------- | ----------------------------------------------------------- |
-| [Architecture](./docs/architecture.md)                               | ORM ports and adapters, the layered request lifecycle       |
-| [Repository Layer](./docs/repository-layer.md)                       | The `IBaseRepository` contract and the ORM adapters         |
-| [Service Layer](./docs/service-layer.md)                             | `BaseService`, business logic, loading relations            |
-| [Controller Layer](./docs/controller-layer.md)                       | `BaseController`, handlers and middleware                   |
-| [FindOptions and FindOptionsBuilder](./docs/find-options-builder.md) | The ORM-agnostic query objects                              |
-| [Query Parameters](./docs/query-params.md)                           | Filters, pagination and sorting                             |
-| [How to Add a New Feature](./docs/add-feature.md)                    | Step-by-step guide for a new feature                        |
-| [Error Handling](./docs/error-handling.md)                           | `AppError`, `catchAsync` and the global error handler       |
-| [Response Handling](./docs/response-handling.md)                     | The response classes and the response format                |
-| [Mail System](./docs/mail.md)                                        | The mail queue, worker, templates and how to add a new mail |
-| [Testing Guide](./docs/testing.md)                                   | Unit tests, Jest configuration and the test scripts         |
-| [End-to-End Testing](./docs/e2e-testing.md)                          | The e2e test flow and lifecycle                             |
-| [Data Migration](./docs/data-migration.md)                           | Migrating the legacy MySQL data to PostgreSQL with UUIDs    |
+| Document                                                             | What it covers                                                                     |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Architecture](./docs/architecture.md)                               | ORM ports and adapters, the layered request lifecycle                              |
+| [Repository Layer](./docs/repository-layer.md)                       | The `IBaseRepository` contract and the ORM adapters                                |
+| [Service Layer](./docs/service-layer.md)                             | `BaseService`, business logic, loading relations                                   |
+| [Controller Layer](./docs/controller-layer.md)                       | `BaseController`, handlers and middleware                                          |
+| [FindOptions and FindOptionsBuilder](./docs/find-options-builder.md) | The ORM-agnostic query objects                                                     |
+| [Query Parameters](./docs/query-params.md)                           | Filters, pagination and sorting                                                    |
+| [How to Add a New Feature](./docs/add-feature.md)                    | Step-by-step guide for a new feature                                               |
+| [Error Handling](./docs/error-handling.md)                           | `AppError`, `catchAsync` and the global error handler                              |
+| [Response Handling](./docs/response-handling.md)                     | The response classes and the response format                                       |
+| [Mail System](./docs/mail.md)                                        | The mail queue, worker, templates and how to add a new mail                        |
+| [Caching](./docs/cache.md)                                           | The Redis cache: policies, versioned keys, invalidation, configuration and testing |
+| [Testing Guide](./docs/testing.md)                                   | Unit tests, Jest configuration and the test scripts                                |
+| [End-to-End Testing](./docs/e2e-testing.md)                          | The e2e test flow and lifecycle                                                    |
+| [Data Migration](./docs/data-migration.md)                           | Migrating the legacy MySQL data to PostgreSQL with UUIDs                           |
 
 Planned documents: the user feature (authentication and OAuth), the comment feature, image uploaders, aggregation and transactions.
 
@@ -111,12 +112,14 @@ Optional steps:
 └── src/
     ├── adapters/
     │   ├── prisma/           # Prisma repository adapter, PrismaManager, error handlers, data migration
+    │   ├── redis/            # Redis cache store
     │   └── typeorm/          # TypeORM repository adapter and entities
     ├── common/               # shared base classes: filter.params.ts, pagination.params.ts, sorting.params.ts
     │   └── interfaces/       # HttpError.d.ts, HttpRequest.d.ts
     ├── config/               # configuration and instances (ormModule, ...)
     ├── core/
     │   ├── builders/         # FindOptionsBuilder
+    │   ├── cache/            # CacheService, cache policies and key hashing
     │   ├── constants/
     │   ├── factory/          # OrmModuleFactory
     │   ├── ports/            # ORM contracts: IBaseRepository, OrmModule, RepoRegistry
@@ -195,28 +198,31 @@ Notes:
 - The ports in `DATABASE_URL` (`5433`) and `REDIS_URL` (`6380`) are the **host** ports published by Docker (see [Docker Setup](#docker-setup)), not the default `5432` and `6379`.
 - Set `JWT_ACCESS_EXPIRATION` and `JWT_REFRESH_EXPIRATION` as **numbers**, because they are parsed with `parseInt` and the unit is appended by the application: minutes for the access token and days for the refresh token. For example, **15** becomes `15m` and `15d`.
 
-| Variable                                                                     | Required         | Description                                                                                         | Development vs production                                                                                                                                  |
-| ---------------------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                                                                   | Yes              | Environment mode: `development`, `production` or `e2e`                                              | `start:prod` sets `production` and the e2e scripts set `e2e`. In production (and `e2e`) the error handler hides unexpected errors behind a generic message |
-| `PORT`                                                                       | Yes              | The port the server listens on                                                                      | Any free port locally; the port your server or proxy expects in production                                                                                 |
-| `CLIENT_URL`                                                                 | Yes              | The address of the front end; used to build the links in e-mails (confirmation, password reset)     | `http://localhost:3000` locally; the public front-end address in production                                                                                |
-| `DOCKER_IP`                                                                  | Docker           | The address the PostgreSQL and MySQL ports are bound to                                             | Keep `127.0.0.1`; never expose the databases publicly                                                                                                      |
-| `REDIS_PASSWORD`                                                             | Docker           | Password of the Redis container                                                                     | Use a strong, different password in production                                                                                                             |
-| `REDIS_URL`                                                                  | Yes              | Redis connection URL (cache and mail queue)                                                         | Local: host port `6380`. Production: the URL of the production Redis                                                                                       |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`                          | Docker           | Credentials and name of the PostgreSQL container                                                    | Strong credentials in production                                                                                                                           |
-| `DATABASE_URL`                                                               | Yes              | PostgreSQL connection URL used by Prisma (`connection_limit` and `pool_timeout` tune the pool)      | Local: host port `5433`. Production: the production database URL                                                                                           |
-| `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | Legacy data only | The MySQL container and the connection used by the seed and migration scripts                       | Local only; MySQL is not used in production                                                                                                                |
-| `MYSQL_DATABASE_URL`                                                         | Legacy data only | MySQL connection URL                                                                                | Local only                                                                                                                                                 |
-| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_VERIFICATION_SECRET`         | Yes              | Secrets that sign the access, refresh and e-mail verification tokens                                | Use long random values, **different** for every environment                                                                                                |
-| `JWT_ACCESS_EXPIRATION`                                                      | Yes              | Access token lifetime, a number of **minutes**                                                      | Short in production                                                                                                                                        |
-| `JWT_REFRESH_EXPIRATION`                                                     | Yes              | Refresh token lifetime, a number of **days**                                                        |                                                                                                                                                            |
-| `JWT_VERIFICATION_EXPIRATION`, `JWT_RESET_PASSWORD_EXPIRATION`               | Yes              | Lifetime of the tokens sent in the verification and password-reset e-mails (the template uses `20`) |                                                                                                                                                            |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`            | OAuth only       | Google OAuth credentials and callback URL                                                           | The redirect URI must match the one registered with the provider: `localhost` locally, your domain in production                                           |
-| `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REDIRECT_URI`                           | OAuth only       | X OAuth credentials and callback URL                                                                | Same as Google                                                                                                                                             |
-| `X_API_KEY`, `X_KEY_SECRET`, `X_BEARER_TOKEN`, `X_ACCESS_TOKEN_SECRET`       | X API only       | Credentials of the X API                                                                            |                                                                                                                                                            |
-| `EMAIL_FROM`                                                                 | Yes              | The sender address of the application's e-mails                                                     |                                                                                                                                                            |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USERNAME`, `EMAIL_PASSWORD`               | Development      | SMTP provider used in development mode                                                              | Not used in production or in the e2e tests                                                                                                                 |
-| `BREVO_HOST`, `BREVO_PORT`, `BREVO_USERNAME`, `BREVO_PASSWORD`               | Production       | Brevo SMTP provider used in production mode                                                         | Not used in development or in the e2e tests                                                                                                                |
+| Variable                                                                     | Required             | Description                                                                                         | Development vs production                                                                                                                                  |
+| ---------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                                                   | Yes                  | Environment mode: `development`, `production` or `e2e`                                              | `start:prod` sets `production` and the e2e scripts set `e2e`. In production (and `e2e`) the error handler hides unexpected errors behind a generic message |
+| `PORT`                                                                       | Yes                  | The port the server listens on                                                                      | Any free port locally; the port your server or proxy expects in production                                                                                 |
+| `CLIENT_URL`                                                                 | Yes                  | The address of the front end; used to build the links in e-mails (confirmation, password reset)     | `http://localhost:3000` locally; the public front-end address in production                                                                                |
+| `DOCKER_IP`                                                                  | Docker               | The address the PostgreSQL and MySQL ports are bound to                                             | Keep `127.0.0.1`; never expose the databases publicly                                                                                                      |
+| `REDIS_PASSWORD`                                                             | Docker               | Password of the Redis container                                                                     | Use a strong, different password in production                                                                                                             |
+| `REDIS_URL`                                                                  | Yes                  | Redis connection URL (the mail queue)                                                               | Local: host port `6380`. Production: the URL of the production Redis                                                                                       |
+| `CACHE_ENABLED`                                                              | No                   | `true` turns the cache on; anything else (or unset) leaves it off                                   | `true` in development and production; `false` in the e2e tests by default                                                                                  |
+| `CACHE_REDIS_URL`                                                            | When the cache is on | URL of the Redis dedicated to the cache (see [Caching](./docs/cache.md))                            | Local: host port `6382`. Production: a separate Redis with `allkeys-lru`                                                                                   |
+| `CACHE_REDIS_PASSWORD`                                                       | Docker               | Password of the `redis-cache` container                                                             | Use a strong password in production                                                                                                                        |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`                          | Docker               | Credentials and name of the PostgreSQL container                                                    | Strong credentials in production                                                                                                                           |
+| `DATABASE_URL`                                                               | Yes                  | PostgreSQL connection URL used by Prisma (`connection_limit` and `pool_timeout` tune the pool)      | Local: host port `5433`. Production: the production database URL                                                                                           |
+| `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | Legacy data only     | The MySQL container and the connection used by the seed and migration scripts                       | Local only; MySQL is not used in production                                                                                                                |
+| `MYSQL_DATABASE_URL`                                                         | Legacy data only     | MySQL connection URL                                                                                | Local only                                                                                                                                                 |
+| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_VERIFICATION_SECRET`         | Yes                  | Secrets that sign the access, refresh and e-mail verification tokens                                | Use long random values, **different** for every environment                                                                                                |
+| `JWT_ACCESS_EXPIRATION`                                                      | Yes                  | Access token lifetime, a number of **minutes**                                                      | Short in production                                                                                                                                        |
+| `JWT_REFRESH_EXPIRATION`                                                     | Yes                  | Refresh token lifetime, a number of **days**                                                        |                                                                                                                                                            |
+| `JWT_VERIFICATION_EXPIRATION`, `JWT_RESET_PASSWORD_EXPIRATION`               | Yes                  | Lifetime of the tokens sent in the verification and password-reset e-mails (the template uses `20`) |                                                                                                                                                            |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`            | OAuth only           | Google OAuth credentials and callback URL                                                           | The redirect URI must match the one registered with the provider: `localhost` locally, your domain in production                                           |
+| `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REDIRECT_URI`                           | OAuth only           | X OAuth credentials and callback URL                                                                | Same as Google                                                                                                                                             |
+| `X_API_KEY`, `X_KEY_SECRET`, `X_BEARER_TOKEN`, `X_ACCESS_TOKEN_SECRET`       | X API only           | Credentials of the X API                                                                            |                                                                                                                                                            |
+| `EMAIL_FROM`                                                                 | Yes                  | The sender address of the application's e-mails                                                     |                                                                                                                                                            |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USERNAME`, `EMAIL_PASSWORD`               | Development          | SMTP provider used in development mode                                                              | Not used in production or in the e2e tests                                                                                                                 |
+| `BREVO_HOST`, `BREVO_PORT`, `BREVO_USERNAME`, `BREVO_PASSWORD`               | Production           | Brevo SMTP provider used in production mode                                                         | Not used in development or in the e2e tests                                                                                                                |
 
 ### `.env.e2e`
 
@@ -236,6 +242,11 @@ REDIS_URL="redis://:redis_e2e@127.0.0.1:6381"
 # Front-end address used to build the links in e-mails (nothing is sent in e2e mode)
 CLIENT_URL=http://localhost:3000
 
+# Cache: off by default in the e2e tests (the cache tests turn it on).
+# It uses database 1 of the e2e Redis, away from the mail queue (database 0).
+CACHE_ENABLED=false
+CACHE_REDIS_URL="redis://:redis_e2e@127.0.0.1:6381/1"
+
 # Throwaway secrets: never reuse real dev or prod secrets here.
 JWT_ACCESS_SECRET=e2e-access-secret
 JWT_ACCESS_EXPIRATION=1
@@ -246,14 +257,15 @@ JWT_VERIFICATION_EXPIRATION=1
 JWT_RESET_PASSWORD_EXPIRATION=1
 ```
 
-| Variable           | Value in the template                                     | Why                                                                                                            |
-| ------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`         | `e2e`                                                     | Enables the e2e mode (the npm scripts set it as well)                                                          |
-| `DATABASE_URL`     | `postgres-e2e` container, port `5434`, database `app_e2e` | The tests **truncate tables**. The database name must contain `e2e`: the safety guards refuse to run otherwise |
-| `REDIS_URL`        | `redis-e2e` container, port `6381`, password `redis_e2e`  | The tests empty the mail queue before every test, so they must never share the development Redis (port `6380`) |
-| `CLIENT_URL`       | `http://localhost:3000`                                   | The mail templates build their links with it, even though nothing is sent                                      |
-| `JWT_*_SECRET`     | made-up values                                            | Test-only secrets                                                                                              |
-| `JWT_*_EXPIRATION` | `1`                                                       | Short lifetimes: 1 minute for the access token, 1 day for the refresh token (see the units above)              |
+| Variable                           | Value in the template                                     | Why                                                                                                            |
+| ---------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                         | `e2e`                                                     | Enables the e2e mode (the npm scripts set it as well)                                                          |
+| `DATABASE_URL`                     | `postgres-e2e` container, port `5434`, database `app_e2e` | The tests **truncate tables**. The database name must contain `e2e`: the safety guards refuse to run otherwise |
+| `REDIS_URL`                        | `redis-e2e` container, port `6381`, password `redis_e2e`  | The tests empty the mail queue before every test, so they must never share the development Redis (port `6380`) |
+| `CLIENT_URL`                       | `http://localhost:3000`                                   | The mail templates build their links with it, even though nothing is sent                                      |
+| `CACHE_ENABLED`, `CACHE_REDIS_URL` | `false`, database 1 of `redis-e2e`                        | The cache is off unless a test turns it on; it never shares a database with the mail queue                     |
+| `JWT_*_SECRET`                     | made-up values                                            | Test-only secrets                                                                                              |
+| `JWT_*_EXPIRATION`                 | `1`                                                       | Short lifetimes: 1 minute for the access token, 1 day for the refresh token (see the units above)              |
 
 No SMTP settings are needed: e-mails are not sent in e2e mode, and the tests read the tokens from the mail queue.
 
@@ -270,13 +282,14 @@ The backing services (databases and Redis) run in Docker containers defined in `
 
 ### Services
 
-| Service        | Container                | Host address        | Purpose                                        | Data volume                                       |
-| -------------- | ------------------------ | ------------------- | ---------------------------------------------- | ------------------------------------------------- |
-| `postgres`     | `manga_online`           | `${DOCKER_IP}:5433` | Main PostgreSQL database (used through Prisma) | `postgres_data`                                   |
-| `mysql`        | `manga_online_mysql`     | `${DOCKER_IP}:3306` | MySQL database                                 | none (data is lost when the container is removed) |
-| `redis`        | `manga_online_redis`     | `127.0.0.1:6380`    | Redis: cache and mail queue                    | `redis_data`                                      |
-| `postgres-e2e` | `manga_online_e2e`       | `127.0.0.1:5434`    | Isolated PostgreSQL database for e2e tests     | `postgres_e2e_data`                               |
-| `redis-e2e`    | `manga_online_redis_e2e` | `127.0.0.1:6381`    | Isolated Redis for e2e tests                   | none (persistence is disabled)                    |
+| Service        | Container                  | Host address        | Purpose                                                              | Data volume                                       |
+| -------------- | -------------------------- | ------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| `postgres`     | `manga_online`             | `${DOCKER_IP}:5433` | Main PostgreSQL database (used through Prisma)                       | `postgres_data`                                   |
+| `mysql`        | `manga_online_mysql`       | `${DOCKER_IP}:3306` | MySQL database                                                       | none (data is lost when the container is removed) |
+| `redis`        | `manga_online_redis`       | `127.0.0.1:6380`    | Redis: cache and mail queue                                          | `redis_data`                                      |
+| `redis-cache`  | `manga_online_redis_cache` | `127.0.0.1:6382`    | Redis dedicated to the cache (`allkeys-lru`, 128 MB, no persistence) | none                                              |
+| `postgres-e2e` | `manga_online_e2e`         | `127.0.0.1:5434`    | Isolated PostgreSQL database for e2e tests                           | `postgres_e2e_data`                               |
+| `redis-e2e`    | `manga_online_redis_e2e`   | `127.0.0.1:6381`    | Isolated Redis for e2e tests                                         | none (persistence is disabled)                    |
 
 > **Host ports and container ports.** Inside their containers PostgreSQL and Redis listen on their default ports (`5432`, `6379`). On your machine they are published on `5433` and `6380`, so they do not clash with a PostgreSQL or Redis already installed locally. Always use the **host** ports in connection URLs.
 
