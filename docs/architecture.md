@@ -35,12 +35,13 @@ Drizzle is shown only to illustrate that any additional ORM can be supported by 
 
 The pieces fit together as follows:
 
-| Element            | Location                                | Role                                                                                     |
-| ------------------ | --------------------------------------- | ---------------------------------------------------------------------------------------- |
-| ORM ports          | `src/core/ports/`                       | Contracts the core depends on (`IBaseRepository`, `OrmModule`, `RepoRegistry`)           |
-| ORM adapters       | `src/adapters/<orm>/`                   | Per-ORM implementations such as `TypeOrmRepositoryAdapter` and `PrismaRepositoryAdapter` |
-| `OrmModuleFactory` | `src/core/factory/ormModuleFactory.ts`  | Selects the ORM and returns `{ ormModule, composer }`                                    |
-| `composer`         | exported from `src/config/ormModule.ts` | Builds each feature's repository → service → controller chain (`composer.createModule`)  |
+| Element            | Location                                 | Role                                                                                                 |
+| ------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ORM ports          | `src/core/ports/`                        | Contracts the core depends on (`IBaseRepository`, `OrmModule`, `RepoRegistry`)                       |
+| ORM adapters       | `src/adapters/<orm>/`                    | Per-ORM implementations such as `TypeOrmRepositoryAdapter` and `PrismaRepositoryAdapter`             |
+| `OrmModuleFactory` | `src/core/factory/ormModuleFactory.ts`   | Selects the ORM and returns `{ ormModule, composer }`                                                |
+| `composer`         | exported from `src/config/ormModule.ts`  | Builds each feature's repository → service → controller chain (`composer.createModule`)              |
+| Cache              | `src/core/cache/`, `src/adapters/redis/` | A `CacheStore` port with a Redis adapter; `BaseService` caches its reads (see [Caching](./cache.md)) |
 
 See [How to Add a New Feature](./add-feature.md) for how a feature is wired together.
 
@@ -94,12 +95,12 @@ export class TypeOrmRepositoryAdapter<
 
 The service layer contains all business rules and use cases.
 
-Services extend `BaseService`, which provides default CRUD behavior on top of an `IBaseRepository` and uses `FindOptionsBuilder` to describe queries. The repository is the first constructor argument and the table name is passed to `super`. See [Service Layer](./service-layer.md).
+Services extend `BaseService`, which provides default CRUD behavior on top of an `IBaseRepository` and uses `FindOptionsBuilder` to describe queries. The repository is the first constructor argument; `super` receives the repository, the default model selection and the table name. See [Service Layer](./service-layer.md).
 
 ```ts
 export class MangaService extends BaseService<IManga> {
   constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
-    super(mangaRepository, 'manga')
+    super(mangaRepository, { ...commonSelector, ...mangaSelector }, 'manga')
   }
 
   // Apply polymorphism by overriding parent methods or adding class-specific methods.
@@ -110,7 +111,7 @@ export class MangaService extends BaseService<IManga> {
 
 The controller layer handles HTTP requests and responses.
 
-Controllers extend `BaseController`, which provides ready-made handlers (`findAll`, `findOneById`, `findOneBySlug`, `create`, `update`, `delete`) and the `includeRelations` middleware. The service is the first constructor argument. See [Controller Layer](./controller-layer.md).
+Controllers extend `BaseController`, which provides ready-made handlers (`findAll`, `findOneById`, `findOneBySlug`, `create`, `update`, `delete`) and the `includeRelations` and `applyCache` middleware. The service is the first constructor argument. See [Controller Layer](./controller-layer.md).
 
 ```ts
 export class MangaController extends BaseController<IManga, MangaService> {
