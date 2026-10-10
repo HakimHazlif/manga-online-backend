@@ -1,7 +1,5 @@
 # Service Layer (Business Logic)
 
-// TODO: add aggregation and transaction secotions
-
 ## Overview
 
 The Service Layer is responsible for handling the application's business logic. It acts as an intermediary between the controllers (HTTP layer) and the repositories (data access layer), ensuring that all business rules are enforced before any data persistence operations occur.
@@ -27,7 +25,8 @@ The service layer is built around three core interfaces, each responsible for a 
 ```ts
 export interface IReadService<TEntity> {
   /**
-   * Retrieves multiple entities with filtering, pagination, and sorting
+   * Retrieves multiple entities with filtering, pagination, and sorting,
+   * always from the database
    * @returns Tuple of [entities array, total count]
    */
   findAll(
@@ -36,20 +35,41 @@ export interface IReadService<TEntity> {
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
+  /** Same as `findAll`, served from the cache when the service opted in */
+  readAll(
+    filters?: FilterParams<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]>
+
   /**
-   * Finds a single entity by its ID
-   * @param find - the `id`, plus the optional `include` (relations to load) and `select`
+   * Finds a single entity by its ID, always from the database
+   * @param find - optional `include` (relations to load) and `select`
    */
   findOneById(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  /** Same as `findOneById`, served from the cache when the service opted in */
+  readOneById(
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
   /**
    * Finds a single entity by its slug (URL-friendly identifier)
-   * @param find - the `slug`, plus the optional `include` and `select`
+   * @param find - optional `include` and `select`
    */
   findOneBySlug(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
+    slug: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  /** Same as `findOneBySlug`, served from the cache when the service opted in */
+  readOneBySlug(
+    slug: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
   /**
@@ -57,10 +77,16 @@ export interface IReadService<TEntity> {
    */
   findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
 
+  /** Same as `findOneBy`, served from the cache when the service opted in */
+  readOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
+
   /**
    * Finds multiple entities using custom conditions
    */
   findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
+
+  /** Same as `findManyBy`, served from the cache when the service opted in */
+  readManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
 }
 ```
 
@@ -187,19 +213,29 @@ export abstract class BaseService<
    * Default fields to select when including the user/users relation
    * Prevents exposing sensitive user data (password, email, etc.)
    */
-  protected selectedUserProperties = {
+  protected selectedUserProperties: SelectConfig<IUser> = {
     id: true,
     username: true,
     avatar: true,
     providerId: true
   }
 
+  /**
+   * Caching rules of this service. OFF by default: a feature service opts in
+   * (see cachePolicy), and only for public, read-heavy data.
+   */
+  protected readonly cachePolicy: CachePolicy = CACHE_DISABLED
+
+  /** A field, so a unit test can replace it. */
+  protected readonly cache: CacheService = cacheService
+
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
+    protected readonly defaultModelSelection: SelectConfig<TEntity>,
     public readonly table: string
   ) {}
 
-  // ============== Read Operations ==============
+  // ============== Read Operations: find* (database) and read* (cached) ==============
 
   async findAll(
     filters?: FilterParams<TEntity>,
@@ -209,27 +245,32 @@ export abstract class BaseService<
     // Implementation
   }
 
+  async readAll(
+    filters?: FilterParams<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]> {
+    // Implementation
+  }
+
   async findOneById(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { id: string }
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
     // Implementation
   }
 
-  async findOneBySlug(
-    find: Omit<FindOneOptions<TEntity>, 'where'> & { slug: string }
+  async readOneById(
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
     // Implementation
   }
 
-  async findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
-    // Implementation
-  }
+  // findOneBySlug / readOneBySlug, findOneBy / readOneBy and
+  // findManyBy / readManyBy follow the same pattern
 
-  async findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
-    // Implementation
-  }
-
-  // ============== Write Operations ==============
+  // ============== Write Operations (each one bumps the cache version of the table) ==============
 
   async createOne(createItemDto: Partial<TEntity>): Promise<TEntity> {
     // Implementation
@@ -274,9 +315,26 @@ export abstract class BaseService<
   /**
    * Finds one entity or throws a 404 AppError
    */
-  protected async findOneOrFail(
-    options: FindOptions<TEntity>
-  ): Promise<TEntity> {
+  protected async findOneOrFail(find: FindOptions<TEntity>): Promise<TEntity> {
+    // Implementation
+  }
+
+  /**
+   * Runs a read through the cache when this service opted in, otherwise directly
+   */
+  protected cached<T>(
+    kind: 'one' | 'list',
+    params: unknown,
+    loader: () => Promise<T>
+  ): Promise<T> {
+    // Implementation
+  }
+
+  /**
+   * Marks the cached reads of this table as stale. Call it from any
+   * feature-specific method that writes to the repository directly.
+   */
+  protected async invalidateCache(): Promise<void> {
     // Implementation
   }
 
@@ -304,33 +362,81 @@ export abstract class BaseService<
 
 ### How the Base Methods Work
 
-- **`findAll`** builds a `FindOptions` with `FindOptionsBuilder`: the filters go through `QueriesFilter().giveWhere(...)`, `sorting` becomes `orderBy`, and `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`). It then calls `repository.findAndCount(...)` and returns `[rows, total]`. See [Query Parameters](./query-params.md).
+- **Two families of read methods.** The `find*` methods (`findAll`, `findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`) **always read the database**: use them when the latest data is needed. Their `read*` twins (`readAll`, `readOneById`, `readOneBySlug`, `readOneBy`, `readManyBy`) build the same query but run it through the cache when the service opted in (see [Caching](#caching)); without a `cachePolicy` they behave like `find*`. The controller chooses between them (see [Controller Layer](./controller-layer.md)).
 
-- **`findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`** take **one options object**: `{ id, ...}` or `{ slug, ...}` (a `FindOneOptions` without `where`), a `FindOneOptions<TEntity>` (`where`, `select`, `include`), or a `FindOptions<TEntity>` (which also allows `orderBy`, `skip` and `take`). When `include` is given, it first goes through `applyUserSelection`. The single-entity methods then call the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found (and, for the `manga` and `chapter` tables, increments `views`; this is temporary and will move to the manga and chapter services).
+- **`findAll` / `readAll`** build a `FindOptions` with the private `buildFindAllOptions` (filters through `QueriesFilter`, the default selection as `select`, `orderBy`, `skip`, `take`).
 
-- **`update({ where, update })`** removes the properties of `update` that are `undefined` (so they cannot overwrite data), calls `repository.findOneAndUpdate({ find: { where }, update })`, and throws a 404 `AppError` when no entity matches.
+- **`findOneById`, `findOneBySlug`** take the `id` or `slug` and an options object (`{ include?, select? }`; pass `{}` when there is none); the method builds the `where`. **`findOneBy`** takes a `FindOneOptions<TEntity>` (`where`, `select`, `include`) and **`findManyBy`** a `FindOptions<TEntity>` (which also allows `orderBy`, `skip` and `take`). When `include` is given it goes through `applyUserSelection`, and when no `select` is given the default model selection is used (see [Default Model Selection](#default-model-selection)). The single-entity reads call the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found and, for the `manga` and `chapter` tables, increments `views` (temporary: it will move to the manga and chapter services).
 
-- **`findOneAndUpdate({ find, update })`** does the same cleaning, applies `applyUserSelection` to `find.include`, and returns the updated entity.
+- **`update({ where, update })`** removes the properties of `update` that are `undefined` (so they cannot overwrite data), calls `repository.findOneAndUpdate({ find: { where, select }, update })`, and throws a 404 `AppError` when no entity matches.
+
+- **`findOneAndUpdate({ find, update })`** does the same cleaning, applies `applyUserSelection` and the default selection to `find`, throws a 404 `AppError` when nothing matches, and returns the updated entity.
 
 - **`createOne`, `createMany`** delegate to the repository (`createOne({ data })`, `createMany({ data })`).
 
-- **`deleteById(id)`** deletes by id; **`deleteBy(where)`** first checks with `findOneOrFail` that something matches, then deletes.
+- **`deleteById(id)`** and **`deleteBy(where)`** first check with `findOneOrFail` that something matches, then delete.
+
+- **Every write** (`create*`, `update`, `findOneAndUpdate`, `delete*`) bumps the cache version of the table with `invalidateCache()`.
+
+- **`cached(kind, params, loader)`** and **`invalidateCache()`** (protected) are the cache helpers; feature services can use them in their own methods.
 
 - **`applyUserSelection`** (private) restricts the `user` / `users` relations of an `include` object (see [User Field Selection](#user-field-selection)).
+
+### Default Model Selection
+
+Every model has a **default selection**: the fields that are returned when the caller gives no `select`. It is the second constructor parameter of `BaseService` (a `SelectConfig<TEntity>`), and it is used as the `select` of `findAll` / `readAll`, `findManyBy` / `readManyBy`, `findOneOrFail`, `update` and `findOneAndUpdate` whenever the options have none.
+
+Define it as two small objects: the fields every model has, and the fields of the feature:
+
+```ts
+export const commonSelector = {
+  id: true,
+  createdAt: true,
+  updatedAt: true
+}
+
+export const chapterSelector = {
+  slug: true,
+  name: true,
+  number: true,
+  volume: true,
+  views: true,
+  mangaId: true,
+  userId: true
+}
+```
+
+The feature service merges them and passes the result to `super`:
+
+```ts
+export class ChapterService extends BaseService<IChapter> {
+  constructor(
+    protected readonly chapterRepository: IBaseRepository<IChapter>,
+    private readonly ormModule: OrmModule
+  ) {
+    const selectChapter: SelectConfig<IChapter> = {
+      ...commonSelector,
+      ...chapterSelector
+    }
+
+    super(chapterRepository, selectChapter, 'chapter')
+  }
+}
+```
+
+> Keep the selection in a property (`protected selectChapter: SelectConfig<IChapter>`, assigned after `super`) only when an override or an extra method of the service needs it.
 
 ### Loading Relations
 
 The read methods receive the relations to load as a typed `include` object (`IncludeConfig<TEntity>`) inside their options object, so a misspelled relation fails at compile time:
 
 ```ts
-await mangaService.findOneById({
-  id,
+await mangaService.findOneById(id, {
   include: { categories: true, status: true }
 })
 
 // A relation can carry its own options
-await chapterService.findOneBySlug({
-  slug,
+await chapterService.findOneBySlug(slug, {
   include: { manga: { select: { id: true, title: true } } }
 })
 
@@ -341,27 +447,53 @@ await mangaService.findManyBy({
 })
 ```
 
+### Caching
+
+Reads can be served from Redis. Caching needs **two opt-ins**:
+
+1. the **service** declares a `cachePolicy` (without one, every `read*` method reads the repository), and
+2. the **route** adds the `applyCache` middleware, which makes the controller call the `read*` methods instead of the `find*` ones (see [Controller Layer](./controller-layer.md)).
+
+Every write bumps the cache version of the table, whether or not the writing service caches its own reads.
+
+```ts
+export class MangaService extends BaseService<IManga> {
+  protected readonly cachePolicy = cachePolicy({
+    dependsOn: ['author', 'category', 'status', 'comictype']
+  })
+
+  constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
+    super(mangaRepository, { ...commonSelector, ...mangaSelector }, 'manga')
+  }
+}
+```
+
+Only cache public, read-heavy data, never data that depends on the user. The details (keys, versions, `dependsOn`, configuration, testing) are in [Caching](./cache.md).
+
 ### Dependency Injection
 
 ```ts
 constructor(
   protected readonly repository: IBaseRepository<TEntity>,
+  protected readonly defaultModelSelection: SelectConfig<TEntity>,
   public readonly table: string
 ) {}
 ```
 
-The `BaseService` receives two dependencies:
+The `BaseService` receives three dependencies:
 
 - `repository`: The data access layer implementation (following `IBaseRepository`). It's important to be the first dependency. `composer.createModule` injects the repository first, followed by any `injectIntoService` entries.
 
-- `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property and used in the not-found message.
+- `defaultModelSelection`: the fields returned when a caller gives no `select` (see [Default Model Selection](#default-model-selection)). The feature service builds it and passes it to `super`; it is not injected.
+
+- `table`: the feature's table/entity name (for example `'manga'`), exposed as the public read-only `table` property, used in the not-found message and as the base of the cache keys.
 
 ## User Field Selection
 
 The `selectedUserProperties` field ensures that when joining with `user` or `users` tables, only **non-sensitive fields** are returned:
 
 ```ts
-protected selectedUserProperties = {
+protected selectedUserProperties: SelectConfig<IUser> = {
   id: true,
   username: true,
   avatar: true,
@@ -385,8 +517,8 @@ See: **How to implement a User feature**
 ```ts
 export class MangaService extends BaseService<IManga> {
   constructor(protected readonly mangaRepository: IBaseRepository<IManga>) {
-    // Inject repository and table name
-    super(mangaRepository, 'manga')
+    // Inject repository, default selection and table name
+    super(mangaRepository, { ...commonSelector, ...mangaSelector }, 'manga')
   }
 
   // override Parent Methods
@@ -394,20 +526,23 @@ export class MangaService extends BaseService<IManga> {
 }
 ```
 
-The repository is the first constructor parameter and is passed to `super` together with the table name. Extra dependencies come after it and are supplied through `injectIntoService` when the module is created (for example `ChapterService` receives `ormModule` as a second parameter; see [How to Add a New Feature](./add-feature.md)).
+The repository is the first constructor parameter and is passed to `super` together with the default model selection and the table name. Extra dependencies come after the repository and are supplied through `injectIntoService` when the module is created (for example `ChapterService` receives `ormModule` as a second parameter; see [How to Add a New Feature](./add-feature.md)).
 
 ### Key Points for Feature Services
 
-| Aspect             | Description                                                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Generic Parameter  | Only the entity interface, e.g. `BaseService<IManga>`                                                                                              |
-| Constructor        | Inject the repository (first parameter) and call `super(repository, 'table')`                                                                      |
-| Method Override    | Override base methods when custom logic needed                                                                                                     |
-| Custom Methods     | Add feature-specific business logic                                                                                                                |
-| FindOptionsBuilder | Use `FindOptionsBuilder` for find options                                                                                                          |
-| Relations          | Callers pass a typed `include` (`IncludeConfig<TEntity>`) inside the options object, not relation-name strings                                     |
-| Method arguments   | Read and update methods take one options object (`{ id, include }`, `{ where, update }`, ...)                                                      |
-| User Fields        | `BaseService` replaces `user: true` / `users: true` in `include` with `selectedUserProperties`; override it only when a feature needs other fields |
+| Aspect              | Description                                                                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Generic Parameter   | Only the entity interface, e.g. `BaseService<IManga>`                                                                                              |
+| Constructor         | Inject the repository (first parameter), build the default selection and call `super(repository, selection, 'table')`                              |
+| Method Override     | Override base methods when custom logic needed                                                                                                     |
+| Custom Methods      | Add feature-specific business logic                                                                                                                |
+| FindOptionsBuilder  | Use `FindOptionsBuilder` for find options                                                                                                          |
+| Relations           | Callers pass a typed `include` (`IncludeConfig<TEntity>`) inside the options object, not relation-name strings                                     |
+| Method arguments    | `findOneById(id, { include })`, `findOneBySlug(slug, { include })`, `findOneBy(find)`, `findManyBy(find)`, `update({ where, update })`, ...        |
+| Default selection   | Merge `commonSelector` with a feature selector (for example `chapterSelector`) and pass it to `super`                                              |
+| `find*` and `read*` | `find*` always reads the database; `read*` reads through the cache when the service opted in                                                       |
+| Cache               | Opt in with a `cachePolicy` for public, read-heavy data; custom writes must call `invalidateCache()` (see [Caching](./cache.md))                   |
+| User Fields         | `BaseService` replaces `user: true` / `users: true` in `include` with `selectedUserProperties`; override it only when a feature needs other fields |
 
 ### Service Layer Best Practices
 

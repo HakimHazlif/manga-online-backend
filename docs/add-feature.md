@@ -91,14 +91,21 @@ export class ChapterService extends BaseService<IChapter> {
     protected readonly chapterRepository: IBaseRepository<IChapter>,
     private readonly ormModule: OrmModule
   ) {
-    super(chapterRepository, 'chapter')
+    // the fields returned by default: the common ones plus the feature's own
+    const selectChapter: SelectConfig<IChapter> = {
+      ...commonSelector,
+      ...chapterSelector
+    }
+
+    super(chapterRepository, selectChapter, 'chapter')
   }
 }
 ```
 
 #### Key points:
 
-- `BaseService` requires a repository instance (always the first constructor parameter) and an entity alias string (e.g., `'chapter'`).
+- `BaseService` requires a repository instance (always the first constructor parameter), the **default model selection** (the fields returned when a caller gives no `select`) and an entity alias string (e.g., `'chapter'`).
+- The default selection is a `SelectConfig` built from `commonSelector` (`id`, `createdAt`, `updatedAt`) and a feature selector such as `chapterSelector` (`slug`, `name`, `number`, `volume`, `views`, `mangaId`, `userId`). See [Default Model Selection](./service-layer.md#default-model-selection).
 - `BaseService` takes a single generic type, the entity interface. The filter DTO (e.g., `FindChapterParams`) is not a generic parameter; it is applied on the route with `validateFilterDto`. See [Creating Filter DTOs](./query-params.md#creating-filter-dtos) for details.
 - You can override built-in BaseService methods (e.g., `findAll`) or add custom methods as needed.
 - Additional dependencies (e.g., `ormModule`) are injected after the repository and used throughout your service logic; they are supplied through `injectIntoService` in step 7.
@@ -343,7 +350,7 @@ export { commentService, commentController }
 
 #### Wire the Controller to a Router
 
-Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()`, and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto`, `applyPagination()` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`.
+Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()`, and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto`, `applyPagination()` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`. Add `applyCache` to a public GET route to read through the cache (see [Caching](./cache.md)).
 
 ```ts
 import express from 'express'
@@ -359,6 +366,7 @@ router
     validateFilterDto(FindChapterParams),
     applyPagination(),
     applySortingParams(SortChapterParams),
+    chapterController.applyCache, // optional: read through the cache
     chapterController.findAll
   )
   .post(
@@ -373,6 +381,7 @@ router
   .get(
     validRequiredParams(),
     chapterController.includeRelations({ pages: true }),
+    chapterController.applyCache, // optional: read through the cache
     chapterController.findOneById
   )
   .patch(

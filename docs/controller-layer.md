@@ -36,15 +36,16 @@ Controllers are created by `composer.createModule`, which injects the feature's 
 
 The `BaseController` abstract class provides a standardized implementation of common CRUD operations, reducing boilerplate code when creating new feature controllers.
 
-| Handler                     | Route (convention)   | Service call                                                | Success response                                   |
-| --------------------------- | -------------------- | ----------------------------------------------------------- | -------------------------------------------------- |
-| `findAll`                   | `GET /`              | `findAll(filters, pagination, sorting)`                     | `OkResponseWithMetadata` (offset, limit, total)    |
-| `findOneById`               | `GET /:id`           | `findOneById({id, ...findOptions})`                         | `OkResponse`; 404 `AppError` when nothing is found |
-| `findOneBySlug`             | `GET /slug/:slug`    | `findOneBySlug({slug, ...findOptions})`                     | `OkResponse`; 404 `AppError` when nothing is found |
-| `create`                    | `POST /`             | `createOne(req.body)`                                       | `CreatedResponse`                                  |
-| `update`                    | `PUT` / `PATCH /:id` | `update({find, update: req.body})`                          | `OkResponse`                                       |
-| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                            | `204` without a body                               |
-| `includeRelations(include)` | middleware           | stores the `IncludeConfig<TEntity>` in `res.locals.include` | calls `next()`                                     |
+| Handler                     | Route (convention)   | Service call                                                                                             | Success response                                                 |
+| --------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `findAll`                   | `GET /`              | `readAll(...)` when `req.cache` is set (`applyCache`), otherwise `findAll(filters, pagination, sorting)` | `OkResponseWithMetadata` (offset, limit, total)                  |
+| `findOneById`               | `GET /:id`           | `readOneById(id, { include })` with `applyCache`, otherwise `findOneById(id, { include })`               | `OkResponse`; 404 `AppError` when nothing is found               |
+| `findOneBySlug`             | `GET /slug/:slug`    | `readOneBySlug(slug, { include })` with `applyCache`, otherwise `findOneBySlug(slug, { include })`       | `OkResponse`; 404 `AppError` when nothing is found               |
+| `create`                    | `POST /`             | `createOne(req.body)`                                                                                    | `CreatedResponse`                                                |
+| `update`                    | `PUT` / `PATCH /:id` | `update({ where: { id }, update: req.body })`                                                            | `OkResponse`                                                     |
+| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                                                                         | `204` without a body                                             |
+| `includeRelations(include)` | middleware           | stores the `IncludeConfig<TEntity>` in `res.locals.include`                                              | calls `next()`                                                   |
+| `applyCache`                | middleware           | sets `req.cache = true`                                                                                  | calls `next()`; the handlers then use the cached `read*` methods |
 
 All handlers are arrow-function properties wrapped in `catchAsync`, so rejected promises reach the global error handler. `BaseController` exposes only a subset of the service API: there is no handler for `createMany`, `findOneBy`, `findManyBy`, `deleteBy` or `findOneAndUpdate`, so add custom handlers when you need them.
 
@@ -55,29 +56,18 @@ export abstract class BaseController<
 > {
   constructor(protected readonly service: TService) {}
 
-  // ============== Read Operations ==============
-
-  /**
-   * Retrieves all entities with filtering, pagination, and sorting
-   * @route GET /api/resource
-   */
   findAll = catchAsync(async (req, res, next) => {
-    // Extract metadata from res.locals (set by middleware)
     const filters: FilterParams<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
-    // TODO: Consider implementing Redis caching here
-    // This would require discussion with project owner
-
-    // Delegate to service
-    const [results, total] = await this.service.findAll(
+    const call = req.cache ? 'readAll' : 'findAll'
+    const [results, total] = await this.service[call](
       filters,
       pagination,
       sorting
     )
 
-    // Send formatted response with metadata
     new OkResponseWithMetadata(
       res,
       results,
@@ -87,16 +77,13 @@ export abstract class BaseController<
     ).send()
   })
 
-  /**
-   * Retrieves a single entity by its ID
-   * @route GET /api/resource/:id
-   */
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById({ id, include })
+    const call = req.cache ? 'readOneById' : 'findOneById'
+    const result = await this.service[call](id, { include })
 
     if (!result)
       return next(
@@ -106,16 +93,13 @@ export abstract class BaseController<
     new OkResponse(res, result).send()
   })
 
-  /**
-   * Retrieves a single entity by its slug
-   * @route GET /api/resource/slug/:slug
-   */
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
     const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug({ slug, include })
+    const call = req.cache ? 'readOneBySlug' : 'findOneBySlug'
+    const result = await this.service[call](slug, { include })
 
     if (!result)
       return next(
@@ -125,12 +109,6 @@ export abstract class BaseController<
     new OkResponse(res, result).send()
   })
 
-  // ============== Write Operations ==============
-
-  /**
-   * Creates a new entity
-   * @route POST /api/resource
-   */
   create = catchAsync(async (req, res, next) => {
     const newItem = req.body
 
@@ -139,28 +117,14 @@ export abstract class BaseController<
     new CreatedResponse(res, item).send()
   })
 
-  /**
-   * Updates an existing entity
-   * @route PUT /api/resource/:id
-   * @route PATCH /api/resource/:id
-   */
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const updatedItem = req.body
-    const item = await this.service.update({
-      where: { id },
-      update: updatedItem
-    })
+    const update = req.body
+    const item = await this.service.update({ where: { id }, update })
 
     new OkResponse(res, item).send()
   })
 
-  // ============== Delete Operations ==============
-
-  /**
-   * Deletes an entity
-   * @route DELETE /api/resource/:id
-   */
   delete = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
@@ -174,7 +138,6 @@ export abstract class BaseController<
   /**
    * Middleware to specify which relations should be included in the query
    * @param include - Typed relation configuration (e.g., { user: true, category: true })
-   * @example router.get('/:id', controller.includeRelations({ user: true, comments: true }), controller.findOneById)
    */
   includeRelations = (include: IncludeConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
@@ -182,6 +145,15 @@ export abstract class BaseController<
 
       next()
     })
+
+  /**
+   * Middleware that makes the handlers read through the cache
+   * (the cached read* methods). Use it only on public GET routes.
+   */
+  applyCache = catchAsync(async (req, res, next) => {
+    req.cache = true
+    next()
+  })
 }
 ```
 
@@ -236,7 +208,7 @@ For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
 #### Relation Inclusion Middleware
 
-`includeRelations(include)` stores a typed `IncludeConfig<TEntity>` in `res.locals.include`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
+`includeRelations(include)` stores a typed `IncludeConfig<TEntity>` in `res.locals.include`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service as `{ include }`, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
 
 ```ts
 // Include related entities in the response
@@ -250,6 +222,22 @@ router.get(
   mangaController.findOneById
 )
 ```
+
+#### Cache Middleware
+
+`applyCache` sets `req.cache = true`. When the flag is set, `findAll`, `findOneById` and `findOneBySlug` call the cached `readAll`, `readOneById` and `readOneBySlug` methods of the service; otherwise they call the plain `find*` methods that always read the database. A route therefore opts in to caching explicitly, and the service must opt in too (see [Caching](./cache.md)):
+
+```ts
+router.get(
+  '/:id',
+  validRequiredParams(),
+  mangaController.includeRelations({ categories: true, status: true }),
+  mangaController.applyCache,
+  mangaController.findOneById
+)
+```
+
+Add `applyCache` only to **public** GET routes. A response that depends on the user must never be cached.
 
 ## Creating Feature-Specific Controllers
 
@@ -335,7 +323,7 @@ The Controller Layer provides:
 
 - Error handling via catchAsync wrapper and AppError
 
-- Middleware integration for filters, pagination, and include
+- Middleware integration for filters, pagination, and relations
 
 - Flexibility to override, extend, or use parent methods directly
 
