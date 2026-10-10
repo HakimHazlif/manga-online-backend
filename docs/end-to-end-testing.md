@@ -92,7 +92,7 @@ sequenceDiagram
 | 3   | Environment per file | `setup/loadEnv.ts` (`setupFiles`)               | once per test file            | Loads `.env.e2e` **before** the test file imports anything, so the application connects to the e2e database                                                                                                                                                 |
 | 4   | Lifecycle per file   | `setup/testLifecycle.ts` (`setupFilesAfterEnv`) | once per test file            | Registers a global `afterAll` that closes the mail worker, Redis and Prisma                                                                                                                                                                                 |
 | 5   | Imports              | the test file                                   | once per test file            | `import { app } from '../../app'` pulls in `config/ormModule.ts`, which creates the `PrismaManager` as a side effect                                                                                                                                        |
-| 6   | Reset                | the test file's `beforeEach`                    | before every test             | `resetDatabase()` empties the tables and `clearMailQueue()` empties the queue                                                                                                                                                                               |
+| 6   | Reset                | the test file's `beforeEach`                    | before every test             | `resetDatabase()` empties the tables (and flushes the cache) and `clearMailQueue()` empties the queue                                                                                                                                                       |
 | 7   | Test                 | the test file                                   | every test                    | Helpers prepare state, supertest calls the app, `expect` checks the response and the database                                                                                                                                                               |
 | 8   | Teardown per file    | `testLifecycle.ts` `afterAll`                   | after the last test of a file | Closes the worker, Redis and Prisma so Jest can exit                                                                                                                                                                                                        |
 | 9   | Reporting            | `setup/reporter.ts`                             | after each test case          | Prints one coloured line per test: `✓` passed, `x` failed, `○` skipped, with the duration                                                                                                                                                                   |
@@ -148,7 +148,7 @@ The e2e variables live in `.env.e2e` at the project root. The most important one
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5434/app_e2e
 ```
 
-`.env.e2e` also needs `CLIENT_URL` (the mail templates build the links of their e-mails with it, even though nothing is sent), the Redis URL and the throwaway JWT secrets and expirations. Start from `.env.e2e.example`.
+`.env.e2e` also needs `CLIENT_URL` (the mail templates build the links of their e-mails with it, even though nothing is sent), the Redis URL and the throwaway JWT secrets and expirations. Start from `.env.e2e.example`. The cache is off by default (`CACHE_ENABLED=false`) and `CACHE_REDIS_URL` points to database 1 of the e2e Redis; see [Caching](./cache.md#testing).
 
 Two guards protect against pointing the tests at the wrong database: the name of the database in `DATABASE_URL` must contain `e2e`, and the database the client is really connected to must contain `e2e` as well. See [`assertE2eDatabase.ts`](#asserte2edatabasets). They are the last line of defense, so still double-check `.env.e2e`.
 
@@ -235,8 +235,9 @@ Listed in `setupFiles`, so it runs inside every test file's environment before t
 Listed in `setupFilesAfterEnv`, so it is applied to every test file automatically; test files never import it. It registers one global `afterAll` that closes the resources the application opened on import:
 
 1. `mailWorker.close()`
-2. `RedisManager.getInstance().close()`
-3. `PrismaManager.getInstance().disconnect()`
+2. `cacheService.close()`
+3. `RedisManager.getInstance().close()`
+4. `PrismaManager.getInstance().disconnect()`
 
 Without it Jest would not exit, because the open connections keep the process alive. If you add a new long-lived resource to the application (another queue, a cache client, a socket), close it here as well.
 
@@ -245,6 +246,7 @@ Without it Jest would not exit, because the open connections keep the process al
 `resetDatabase()` gives a test a clean database. Call it from `beforeEach`.
 
 - It first runs the guards (`assertE2eEnvironment()` and `assertConnectedToE2eDatabase(client)`), so it can never truncate a database that is not an e2e database.
+- It flushes the application cache (`cacheService.flush()`), so entries cached by an earlier test cannot describe rows that no longer exist (a no-op when the cache is not configured).
 - It reads the table names from `pg_tables` **at runtime**, so new tables are covered without editing a list.
 - It truncates every table in the `public` schema **except** the preserved ones, and runs `TRUNCATE ... RESTART IDENTITY CASCADE`.
 - The preserved tables are `roles`, `permissions`, `permission_role` and `_prisma_migrations`: reference data that the application needs and that migrations create.
@@ -353,6 +355,8 @@ describe('POST /password-forget', () => {
 | Boundary values                      | A password of exactly 8 characters is accepted, 3 characters is rejected                                   | Pins the validation rules                                                                                                       |
 | Nothing sensitive in the response    | `JSON.stringify(res.body)` must not contain the new password                                               | Guards against leaks                                                                                                            |
 | One test, one user                   | Each test creates its own user with `randomUser()`                                                         | Tests stay independent                                                                                                          |
+
+Tests that cover caching turn the cache on for themselves (`cacheService.setEnabled(true)`); see [Caching](./cache.md#testing).
 
 Use repositories and services only to **prepare** a situation or to **inspect** the result. The behavior under test itself must always go through HTTP.
 
