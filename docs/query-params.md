@@ -240,8 +240,10 @@ export abstract class BaseController<
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
-    // Pass filters variable into service.findAll
-    const [results, total] = await this.service.findAll(
+    // Pass the variables into the service: readAll (cached) when the
+    // applyCache middleware ran, otherwise findAll
+    const call = req.cache ? 'readAll' : 'findAll'
+    const [results, total] = await this.service[call](
       filters,
       pagination,
       sorting
