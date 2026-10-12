@@ -8,12 +8,8 @@ import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { joinedUserSelector } from '../../adapters/prisma/selectors/user.selector'
 import { SelectConfig } from '../../core/ports/RepositoryOptions'
 
-// TODO: remove unused ormModule parameter of constructor function
 export class RatingService extends BaseService<IRating> {
-  constructor(
-    protected readonly ratingRepository: IBaseRepository<IRating>,
-    private readonly ormModule: OrmModule
-  ) {
+  constructor(protected readonly ratingRepository: IBaseRepository<IRating>) {
     // TODO: ensure that user select does not throw an error when it is undefined
     const selectRating: SelectConfig<IRating> = {
       ...ratingSelector,

@@ -6,8 +6,6 @@ const {
   service: ratingService,
   controller: ratingController,
   repository: ratingRepository
-} = composer.createModule('Rating', RatingService, RatingController, {
-  injectIntoService: [ormModule]
-})
+} = composer.createModule('Rating', RatingService, RatingController)
 
 export { ratingService, ratingController, ratingRepository }
