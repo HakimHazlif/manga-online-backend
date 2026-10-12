@@ -21,10 +21,7 @@ import { Op } from '../../core/constants/Operators'
 
 export class ChapterService extends BaseService<IChapter> {
   selectChapter: SelectConfig<IChapter>
-  constructor(
-    protected readonly chapterRepository: IBaseRepository<IChapter>,
-    private readonly ormModule: OrmModule
-  ) {
+  constructor(protected readonly chapterRepository: IBaseRepository<IChapter>) {
     const selectChapter: SelectConfig<IChapter> = {
       ...commonSelector,
       ...chapterSelector
