@@ -15,8 +15,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
     super(ratingService)
   }
 
-  addRatingByUser = catchAsync(async (req, res, next) => {
-    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+  add = catchAsync(async (req, res, next) => {
+    if (!req.user)
+      return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
     const newRating = {
       userId: req.user.id,
@@ -29,7 +30,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new CreatedResponse(res, item).send()
   })
 
-  addRatingByGuest = catchAsync(async (req, res, next) => {
+  addByGuest = catchAsync(async (req, res, next) => {
     const newRating = {
       ipAddress: req.ipAddress,
       mangaId: req.params.id,
@@ -41,8 +42,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new CreatedResponse(res, item).send()
   })
 
-  findOwnRating = catchAsync(async (req, res, next) => {
-    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+  findOneOwn = catchAsync(async (req, res, next) => {
+    if (!req.user)
+      return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
     const where = {
       userId: req.user.id,
@@ -54,7 +56,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new OkResponse(res, bookmark).send()
   })
 
-  findGuestRating = catchAsync(async (req, res, next) => {
+  findOneByGuest = catchAsync(async (req, res, next) => {
     const where = {
       ipAddress: req.ipAddress,
       mangaId: req.params.id
@@ -65,12 +67,13 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new OkResponse(res, bookmark).send()
   })
 
-  findOwnRatings = catchAsync(async (req, res, next) => {
+  findAllOwn = catchAsync(async (req, res, next) => {
     const filters: RatingBodyDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IRating> = res.locals.sorting
 
-    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+    if (!req.user)
+      return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
     let bookmarkWere: {
       userId: string
@@ -94,8 +97,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
     ).send()
   })
 
-  updateOwnRating = catchAsync(async (req, res, next) => {
-    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+  updateOwn = catchAsync(async (req, res, next) => {
+    if (!req.user)
+      return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
     const where = {
       userId: req.user.id,
@@ -114,7 +118,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new OkResponse(res, updatedBookmark).send()
   })
 
-  updateGuestRating = catchAsync(async (req, res, next) => {
+  updateByGuest = catchAsync(async (req, res, next) => {
     const where = {
       ipAddress: req.ipAddress,
       mangaId: req.params.id
@@ -132,8 +136,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
     new OkResponse(res, updatedBookmark).send()
   })
 
-  removeOwnRating = catchAsync(async (req, res, next) => {
-    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+  removeOwn = catchAsync(async (req, res, next) => {
+    if (!req.user)
+      return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
     const rating = {
       userId: req.user.id,
@@ -145,14 +150,14 @@ export class RatingController extends BaseController<IRating, RatingService> {
     res.sendStatus(204)
   })
 
-  findMangaRatingAvrage = catchAsync(async (req, res, next) => {
-    const ratingAvrage = await this.service.getMangaRatingAvrage(req.params.id)
+  findAverage = catchAsync(async (req, res, next) => {
+    const ratingAvrage = await this.service.getAverage(req.params.id)
 
     new OkResponse(res, ratingAvrage).send()
   })
 
   // GET /api/v1/manga/[id]/rating/count
-  getBookmarkedCount = catchAsync(async (req, res, next) => {
+  findCount = catchAsync(async (req, res, next) => {
     const currentPath = req.baseUrl.split('/')
     const currentCategory = currentPath[3]
     const correctCategories = ['manga']
@@ -160,7 +165,7 @@ export class RatingController extends BaseController<IRating, RatingService> {
     if (!correctCategories.includes(currentCategory))
       return next(new AppError('لا يمكن إيجاد طلبك سوي للمانجا', 400))
 
-    const count = await this.service.getRatedMangaCount(req.params.id)
+    const count = await this.service.getCount(req.params.id)
 
     new OkResponse(res, { count }).send()
   })
