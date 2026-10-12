@@ -7,34 +7,17 @@ import catchAsync from '../../utils/catchAsync'
 import { IBookmark } from './bookmark.interface'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
-import { BaseController } from '../../core/controllers/base.controller'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { MangaBookmarkService } from './manga/mangaBookmark.service'
-import { MangaBookmarkController } from './manga/mangaBookmark.controller'
-import { ChapterBookmarkController } from './chapter/chapterBookmark.controller'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { IMangaBookmark } from './manga/mangaBookmark.interface'
 import { ChapterBookmarkService } from './chapter/chapterBookmark.service'
 import { IChapterBookmark } from './chapter/chapterBookmark.interface'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { NextFunction, Response } from 'express'
-
-export type RequestHandler = (
-  req: HttpRequest,
-  res: Response,
-  next: NextFunction
-) => Promise<void>
-
-export interface UserInteractionController {
-  findOneOwn: RequestHandler
-  findAllOwn: RequestHandler
-  getCount: RequestHandler
-  addToList: RequestHandler
-  removeFromList: RequestHandler
-}
+import { IUserInteraction } from '../../common/interfaces/IUserInteraction'
 
 // Instead of creating separate route files for manga bookmark and chapter bookmark, we use this class to combine the same calculations getting help from helper methods such as specifyService, addCorrectReferenceId, and extractRightRoute
-export class BookmarkController implements UserInteractionController {
+export class BookmarkController implements IUserInteraction {
   constructor(
     private readonly mangaBookmarkService: MangaBookmarkService,
     private readonly chapterBookmarkService: ChapterBookmarkService
