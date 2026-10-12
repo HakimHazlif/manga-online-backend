@@ -17,7 +17,7 @@ export class ChapterFavoriteService extends BaseService<IChapterFavorite> {
     super(favoriteRepository, selectFavorite, 'chapterFavorite')
   }
 
-  async getItemCount(id: string): Promise<number> {
+  async findCount(id: string): Promise<number> {
     const result = await this.repository.aggregate<{
       chapterId: string
       count_id: number

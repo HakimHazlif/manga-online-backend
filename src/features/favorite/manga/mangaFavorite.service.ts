@@ -14,7 +14,7 @@ export class MangaFavoriteService extends BaseService<IMangaFavorite> {
     super(favoriteRepository, selectFavorite, 'mangaFavorite')
   }
 
-  async getItemCount(id: string): Promise<number> {
+  async findCount(id: string): Promise<number> {
     const result = await this.repository.aggregate<{
       mangaId: string
       count_id: number
