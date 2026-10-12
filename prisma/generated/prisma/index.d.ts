@@ -24,11 +24,6 @@ export type Author = $Result.DefaultSelection<Prisma.$AuthorPayload>
  */
 export type AuthorManga = $Result.DefaultSelection<Prisma.$AuthorMangaPayload>
 /**
- * Model Bookmark
- * 
- */
-export type Bookmark = $Result.DefaultSelection<Prisma.$BookmarkPayload>
-/**
  * Model Category
  * 
  */
@@ -39,6 +34,11 @@ export type Category = $Result.DefaultSelection<Prisma.$CategoryPayload>
  */
 export type CategoryManga = $Result.DefaultSelection<Prisma.$CategoryMangaPayload>
 /**
+ * Model ChapterBookmark
+ * 
+ */
+export type ChapterBookmark = $Result.DefaultSelection<Prisma.$ChapterBookmarkPayload>
+/**
  * Model ChapterCommentImage
  * 
  */
@@ -48,6 +48,11 @@ export type ChapterCommentImage = $Result.DefaultSelection<Prisma.$ChapterCommen
  * 
  */
 export type ChapterComment = $Result.DefaultSelection<Prisma.$ChapterCommentPayload>
+/**
+ * Model ChapterFavorite
+ * 
+ */
+export type ChapterFavorite = $Result.DefaultSelection<Prisma.$ChapterFavoritePayload>
 /**
  * Model Chapter
  * 
@@ -74,10 +79,10 @@ export type Comment = $Result.DefaultSelection<Prisma.$CommentPayload>
  */
 export type CommentImage = $Result.DefaultSelection<Prisma.$CommentImagePayload>
 /**
- * Model Favorite
+ * Model MangaBookmark
  * 
  */
-export type Favorite = $Result.DefaultSelection<Prisma.$FavoritePayload>
+export type MangaBookmark = $Result.DefaultSelection<Prisma.$MangaBookmarkPayload>
 /**
  * Model MangaCommentImage
  * 
@@ -88,6 +93,11 @@ export type MangaCommentImage = $Result.DefaultSelection<Prisma.$MangaCommentIma
  * 
  */
 export type MangaComment = $Result.DefaultSelection<Prisma.$MangaCommentPayload>
+/**
+ * Model MangaFavorite
+ * 
+ */
+export type MangaFavorite = $Result.DefaultSelection<Prisma.$MangaFavoritePayload>
 /**
  * Model Manga
  * 
@@ -412,16 +422,6 @@ export class PrismaClient<
   get authorManga(): Prisma.AuthorMangaDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.bookmark`: Exposes CRUD operations for the **Bookmark** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Bookmarks
-    * const bookmarks = await prisma.bookmark.findMany()
-    * ```
-    */
-  get bookmark(): Prisma.BookmarkDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.category`: Exposes CRUD operations for the **Category** model.
     * Example usage:
     * ```ts
@@ -442,6 +442,16 @@ export class PrismaClient<
   get categoryManga(): Prisma.CategoryMangaDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.chapterBookmark`: Exposes CRUD operations for the **ChapterBookmark** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChapterBookmarks
+    * const chapterBookmarks = await prisma.chapterBookmark.findMany()
+    * ```
+    */
+  get chapterBookmark(): Prisma.ChapterBookmarkDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.chapterCommentImage`: Exposes CRUD operations for the **ChapterCommentImage** model.
     * Example usage:
     * ```ts
@@ -460,6 +470,16 @@ export class PrismaClient<
     * ```
     */
   get chapterComment(): Prisma.ChapterCommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.chapterFavorite`: Exposes CRUD operations for the **ChapterFavorite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ChapterFavorites
+    * const chapterFavorites = await prisma.chapterFavorite.findMany()
+    * ```
+    */
+  get chapterFavorite(): Prisma.ChapterFavoriteDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.chapter`: Exposes CRUD operations for the **Chapter** model.
@@ -512,14 +532,14 @@ export class PrismaClient<
   get commentImage(): Prisma.CommentImageDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.favorite`: Exposes CRUD operations for the **Favorite** model.
+   * `prisma.mangaBookmark`: Exposes CRUD operations for the **MangaBookmark** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Favorites
-    * const favorites = await prisma.favorite.findMany()
+    * // Fetch zero or more MangaBookmarks
+    * const mangaBookmarks = await prisma.mangaBookmark.findMany()
     * ```
     */
-  get favorite(): Prisma.FavoriteDelegate<ExtArgs, ClientOptions>;
+  get mangaBookmark(): Prisma.MangaBookmarkDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mangaCommentImage`: Exposes CRUD operations for the **MangaCommentImage** model.
@@ -540,6 +560,16 @@ export class PrismaClient<
     * ```
     */
   get mangaComment(): Prisma.MangaCommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.mangaFavorite`: Exposes CRUD operations for the **MangaFavorite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MangaFavorites
+    * const mangaFavorites = await prisma.mangaFavorite.findMany()
+    * ```
+    */
+  get mangaFavorite(): Prisma.MangaFavoriteDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.manga`: Exposes CRUD operations for the **Manga** model.
@@ -1129,19 +1159,21 @@ export namespace Prisma {
   export const ModelName: {
     Author: 'Author',
     AuthorManga: 'AuthorManga',
-    Bookmark: 'Bookmark',
     Category: 'Category',
     CategoryManga: 'CategoryManga',
+    ChapterBookmark: 'ChapterBookmark',
     ChapterCommentImage: 'ChapterCommentImage',
     ChapterComment: 'ChapterComment',
+    ChapterFavorite: 'ChapterFavorite',
     Chapter: 'Chapter',
     ChapterReaction: 'ChapterReaction',
     Comictype: 'Comictype',
     Comment: 'Comment',
     CommentImage: 'CommentImage',
-    Favorite: 'Favorite',
+    MangaBookmark: 'MangaBookmark',
     MangaCommentImage: 'MangaCommentImage',
     MangaComment: 'MangaComment',
+    MangaFavorite: 'MangaFavorite',
     Manga: 'Manga',
     MangaReaction: 'MangaReaction',
     Page: 'Page',
@@ -1171,7 +1203,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "author" | "authorManga" | "bookmark" | "category" | "categoryManga" | "chapterCommentImage" | "chapterComment" | "chapter" | "chapterReaction" | "comictype" | "comment" | "commentImage" | "favorite" | "mangaCommentImage" | "mangaComment" | "manga" | "mangaReaction" | "page" | "permission" | "permissionRole" | "postCommentImage" | "postComment" | "post" | "postReaction" | "rating" | "reaction" | "role" | "status" | "user"
+      modelProps: "author" | "authorManga" | "category" | "categoryManga" | "chapterBookmark" | "chapterCommentImage" | "chapterComment" | "chapterFavorite" | "chapter" | "chapterReaction" | "comictype" | "comment" | "commentImage" | "mangaBookmark" | "mangaCommentImage" | "mangaComment" | "mangaFavorite" | "manga" | "mangaReaction" | "page" | "permission" | "permissionRole" | "postCommentImage" | "postComment" | "post" | "postReaction" | "rating" | "reaction" | "role" | "status" | "user"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1323,80 +1355,6 @@ export namespace Prisma {
           }
         }
       }
-      Bookmark: {
-        payload: Prisma.$BookmarkPayload<ExtArgs>
-        fields: Prisma.BookmarkFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.BookmarkFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.BookmarkFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          findFirst: {
-            args: Prisma.BookmarkFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.BookmarkFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          findMany: {
-            args: Prisma.BookmarkFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>[]
-          }
-          create: {
-            args: Prisma.BookmarkCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          createMany: {
-            args: Prisma.BookmarkCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.BookmarkCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>[]
-          }
-          delete: {
-            args: Prisma.BookmarkDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          update: {
-            args: Prisma.BookmarkUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          deleteMany: {
-            args: Prisma.BookmarkDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.BookmarkUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.BookmarkUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>[]
-          }
-          upsert: {
-            args: Prisma.BookmarkUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$BookmarkPayload>
-          }
-          aggregate: {
-            args: Prisma.BookmarkAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateBookmark>
-          }
-          groupBy: {
-            args: Prisma.BookmarkGroupByArgs<ExtArgs>
-            result: $Utils.Optional<BookmarkGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.BookmarkCountArgs<ExtArgs>
-            result: $Utils.Optional<BookmarkCountAggregateOutputType> | number
-          }
-        }
-      }
       Category: {
         payload: Prisma.$CategoryPayload<ExtArgs>
         fields: Prisma.CategoryFieldRefs
@@ -1545,6 +1503,80 @@ export namespace Prisma {
           }
         }
       }
+      ChapterBookmark: {
+        payload: Prisma.$ChapterBookmarkPayload<ExtArgs>
+        fields: Prisma.ChapterBookmarkFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChapterBookmarkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChapterBookmarkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          findFirst: {
+            args: Prisma.ChapterBookmarkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChapterBookmarkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          findMany: {
+            args: Prisma.ChapterBookmarkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>[]
+          }
+          create: {
+            args: Prisma.ChapterBookmarkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          createMany: {
+            args: Prisma.ChapterBookmarkCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChapterBookmarkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>[]
+          }
+          delete: {
+            args: Prisma.ChapterBookmarkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          update: {
+            args: Prisma.ChapterBookmarkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          deleteMany: {
+            args: Prisma.ChapterBookmarkDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChapterBookmarkUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChapterBookmarkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>[]
+          }
+          upsert: {
+            args: Prisma.ChapterBookmarkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterBookmarkPayload>
+          }
+          aggregate: {
+            args: Prisma.ChapterBookmarkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChapterBookmark>
+          }
+          groupBy: {
+            args: Prisma.ChapterBookmarkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChapterBookmarkGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChapterBookmarkCountArgs<ExtArgs>
+            result: $Utils.Optional<ChapterBookmarkCountAggregateOutputType> | number
+          }
+        }
+      }
       ChapterCommentImage: {
         payload: Prisma.$ChapterCommentImagePayload<ExtArgs>
         fields: Prisma.ChapterCommentImageFieldRefs
@@ -1690,6 +1722,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ChapterCommentCountArgs<ExtArgs>
             result: $Utils.Optional<ChapterCommentCountAggregateOutputType> | number
+          }
+        }
+      }
+      ChapterFavorite: {
+        payload: Prisma.$ChapterFavoritePayload<ExtArgs>
+        fields: Prisma.ChapterFavoriteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ChapterFavoriteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ChapterFavoriteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          findFirst: {
+            args: Prisma.ChapterFavoriteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ChapterFavoriteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          findMany: {
+            args: Prisma.ChapterFavoriteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>[]
+          }
+          create: {
+            args: Prisma.ChapterFavoriteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          createMany: {
+            args: Prisma.ChapterFavoriteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ChapterFavoriteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>[]
+          }
+          delete: {
+            args: Prisma.ChapterFavoriteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          update: {
+            args: Prisma.ChapterFavoriteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          deleteMany: {
+            args: Prisma.ChapterFavoriteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ChapterFavoriteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ChapterFavoriteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>[]
+          }
+          upsert: {
+            args: Prisma.ChapterFavoriteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ChapterFavoritePayload>
+          }
+          aggregate: {
+            args: Prisma.ChapterFavoriteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateChapterFavorite>
+          }
+          groupBy: {
+            args: Prisma.ChapterFavoriteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ChapterFavoriteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ChapterFavoriteCountArgs<ExtArgs>
+            result: $Utils.Optional<ChapterFavoriteCountAggregateOutputType> | number
           }
         }
       }
@@ -2063,77 +2169,77 @@ export namespace Prisma {
           }
         }
       }
-      Favorite: {
-        payload: Prisma.$FavoritePayload<ExtArgs>
-        fields: Prisma.FavoriteFieldRefs
+      MangaBookmark: {
+        payload: Prisma.$MangaBookmarkPayload<ExtArgs>
+        fields: Prisma.MangaBookmarkFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.FavoriteFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload> | null
+            args: Prisma.MangaBookmarkFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.FavoriteFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           findFirst: {
-            args: Prisma.FavoriteFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload> | null
+            args: Prisma.MangaBookmarkFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.FavoriteFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           findMany: {
-            args: Prisma.FavoriteFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>[]
+            args: Prisma.MangaBookmarkFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>[]
           }
           create: {
-            args: Prisma.FavoriteCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           createMany: {
-            args: Prisma.FavoriteCreateManyArgs<ExtArgs>
+            args: Prisma.MangaBookmarkCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.FavoriteCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>[]
+            args: Prisma.MangaBookmarkCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>[]
           }
           delete: {
-            args: Prisma.FavoriteDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           update: {
-            args: Prisma.FavoriteUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           deleteMany: {
-            args: Prisma.FavoriteDeleteManyArgs<ExtArgs>
+            args: Prisma.MangaBookmarkDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.FavoriteUpdateManyArgs<ExtArgs>
+            args: Prisma.MangaBookmarkUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.FavoriteUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>[]
+            args: Prisma.MangaBookmarkUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>[]
           }
           upsert: {
-            args: Prisma.FavoriteUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$FavoritePayload>
+            args: Prisma.MangaBookmarkUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaBookmarkPayload>
           }
           aggregate: {
-            args: Prisma.FavoriteAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateFavorite>
+            args: Prisma.MangaBookmarkAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMangaBookmark>
           }
           groupBy: {
-            args: Prisma.FavoriteGroupByArgs<ExtArgs>
-            result: $Utils.Optional<FavoriteGroupByOutputType>[]
+            args: Prisma.MangaBookmarkGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MangaBookmarkGroupByOutputType>[]
           }
           count: {
-            args: Prisma.FavoriteCountArgs<ExtArgs>
-            result: $Utils.Optional<FavoriteCountAggregateOutputType> | number
+            args: Prisma.MangaBookmarkCountArgs<ExtArgs>
+            result: $Utils.Optional<MangaBookmarkCountAggregateOutputType> | number
           }
         }
       }
@@ -2282,6 +2388,80 @@ export namespace Prisma {
           count: {
             args: Prisma.MangaCommentCountArgs<ExtArgs>
             result: $Utils.Optional<MangaCommentCountAggregateOutputType> | number
+          }
+        }
+      }
+      MangaFavorite: {
+        payload: Prisma.$MangaFavoritePayload<ExtArgs>
+        fields: Prisma.MangaFavoriteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MangaFavoriteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MangaFavoriteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          findFirst: {
+            args: Prisma.MangaFavoriteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MangaFavoriteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          findMany: {
+            args: Prisma.MangaFavoriteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>[]
+          }
+          create: {
+            args: Prisma.MangaFavoriteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          createMany: {
+            args: Prisma.MangaFavoriteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MangaFavoriteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>[]
+          }
+          delete: {
+            args: Prisma.MangaFavoriteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          update: {
+            args: Prisma.MangaFavoriteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          deleteMany: {
+            args: Prisma.MangaFavoriteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MangaFavoriteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MangaFavoriteUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>[]
+          }
+          upsert: {
+            args: Prisma.MangaFavoriteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MangaFavoritePayload>
+          }
+          aggregate: {
+            args: Prisma.MangaFavoriteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMangaFavorite>
+          }
+          groupBy: {
+            args: Prisma.MangaFavoriteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MangaFavoriteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MangaFavoriteCountArgs<ExtArgs>
+            result: $Utils.Optional<MangaFavoriteCountAggregateOutputType> | number
           }
         }
       }
@@ -3446,19 +3626,21 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     author?: AuthorOmit
     authorManga?: AuthorMangaOmit
-    bookmark?: BookmarkOmit
     category?: CategoryOmit
     categoryManga?: CategoryMangaOmit
+    chapterBookmark?: ChapterBookmarkOmit
     chapterCommentImage?: ChapterCommentImageOmit
     chapterComment?: ChapterCommentOmit
+    chapterFavorite?: ChapterFavoriteOmit
     chapter?: ChapterOmit
     chapterReaction?: ChapterReactionOmit
     comictype?: ComictypeOmit
     comment?: CommentOmit
     commentImage?: CommentImageOmit
-    favorite?: FavoriteOmit
+    mangaBookmark?: MangaBookmarkOmit
     mangaCommentImage?: MangaCommentImageOmit
     mangaComment?: MangaCommentOmit
+    mangaFavorite?: MangaFavoriteOmit
     manga?: MangaOmit
     mangaReaction?: MangaReactionOmit
     page?: PageOmit
@@ -3699,14 +3881,14 @@ export namespace Prisma {
    * ChapterCountOutputType without action
    */
   export type ChapterCountOutputTypeCountBookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BookmarkWhereInput
+    where?: ChapterBookmarkWhereInput
   }
 
   /**
    * ChapterCountOutputType without action
    */
   export type ChapterCountOutputTypeCountFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: FavoriteWhereInput
+    where?: ChapterFavoriteWhereInput
   }
 
   /**
@@ -3885,14 +4067,14 @@ export namespace Prisma {
    * MangaCountOutputType without action
    */
   export type MangaCountOutputTypeCountBookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BookmarkWhereInput
+    where?: MangaBookmarkWhereInput
   }
 
   /**
    * MangaCountOutputType without action
    */
   export type MangaCountOutputTypeCountFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: FavoriteWhereInput
+    where?: MangaFavoriteWhereInput
   }
 
   /**
@@ -4130,8 +4312,10 @@ export namespace Prisma {
     postReactions: number
     ratings: number
     posts: number
-    bookmarks: number
-    favorites: number
+    mangabookmarks: number
+    chapterbookmarks: number
+    mangaFavorites: number
+    chapterFavorites: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4147,8 +4331,10 @@ export namespace Prisma {
     postReactions?: boolean | UserCountOutputTypeCountPostReactionsArgs
     ratings?: boolean | UserCountOutputTypeCountRatingsArgs
     posts?: boolean | UserCountOutputTypeCountPostsArgs
-    bookmarks?: boolean | UserCountOutputTypeCountBookmarksArgs
-    favorites?: boolean | UserCountOutputTypeCountFavoritesArgs
+    mangabookmarks?: boolean | UserCountOutputTypeCountMangabookmarksArgs
+    chapterbookmarks?: boolean | UserCountOutputTypeCountChapterbookmarksArgs
+    mangaFavorites?: boolean | UserCountOutputTypeCountMangaFavoritesArgs
+    chapterFavorites?: boolean | UserCountOutputTypeCountChapterFavoritesArgs
   }
 
   // Custom InputTypes
@@ -4249,15 +4435,29 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountBookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BookmarkWhereInput
+  export type UserCountOutputTypeCountMangabookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaBookmarkWhereInput
   }
 
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: FavoriteWhereInput
+  export type UserCountOutputTypeCountChapterbookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterBookmarkWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMangaFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaFavoriteWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountChapterFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterFavoriteWhereInput
   }
 
 
@@ -6373,1149 +6573,6 @@ export namespace Prisma {
 
 
   /**
-   * Model Bookmark
-   */
-
-  export type AggregateBookmark = {
-    _count: BookmarkCountAggregateOutputType | null
-    _min: BookmarkMinAggregateOutputType | null
-    _max: BookmarkMaxAggregateOutputType | null
-  }
-
-  export type BookmarkMinAggregateOutputType = {
-    id: string | null
-    userId: string | null
-    mangaId: string | null
-    chapterId: string | null
-    status: $Enums.BookmarkStatus | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type BookmarkMaxAggregateOutputType = {
-    id: string | null
-    userId: string | null
-    mangaId: string | null
-    chapterId: string | null
-    status: $Enums.BookmarkStatus | null
-    createdAt: Date | null
-    updatedAt: Date | null
-  }
-
-  export type BookmarkCountAggregateOutputType = {
-    id: number
-    userId: number
-    mangaId: number
-    chapterId: number
-    status: number
-    createdAt: number
-    updatedAt: number
-    _all: number
-  }
-
-
-  export type BookmarkMinAggregateInputType = {
-    id?: true
-    userId?: true
-    mangaId?: true
-    chapterId?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type BookmarkMaxAggregateInputType = {
-    id?: true
-    userId?: true
-    mangaId?: true
-    chapterId?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-  }
-
-  export type BookmarkCountAggregateInputType = {
-    id?: true
-    userId?: true
-    mangaId?: true
-    chapterId?: true
-    status?: true
-    createdAt?: true
-    updatedAt?: true
-    _all?: true
-  }
-
-  export type BookmarkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Bookmark to aggregate.
-     */
-    where?: BookmarkWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Bookmarks to fetch.
-     */
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: BookmarkWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Bookmarks from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Bookmarks.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Bookmarks
-    **/
-    _count?: true | BookmarkCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: BookmarkMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: BookmarkMaxAggregateInputType
-  }
-
-  export type GetBookmarkAggregateType<T extends BookmarkAggregateArgs> = {
-        [P in keyof T & keyof AggregateBookmark]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateBookmark[P]>
-      : GetScalarType<T[P], AggregateBookmark[P]>
-  }
-
-
-
-
-  export type BookmarkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BookmarkWhereInput
-    orderBy?: BookmarkOrderByWithAggregationInput | BookmarkOrderByWithAggregationInput[]
-    by: BookmarkScalarFieldEnum[] | BookmarkScalarFieldEnum
-    having?: BookmarkScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: BookmarkCountAggregateInputType | true
-    _min?: BookmarkMinAggregateInputType
-    _max?: BookmarkMaxAggregateInputType
-  }
-
-  export type BookmarkGroupByOutputType = {
-    id: string
-    userId: string
-    mangaId: string | null
-    chapterId: string | null
-    status: $Enums.BookmarkStatus
-    createdAt: Date
-    updatedAt: Date
-    _count: BookmarkCountAggregateOutputType | null
-    _min: BookmarkMinAggregateOutputType | null
-    _max: BookmarkMaxAggregateOutputType | null
-  }
-
-  type GetBookmarkGroupByPayload<T extends BookmarkGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<BookmarkGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof BookmarkGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], BookmarkGroupByOutputType[P]>
-            : GetScalarType<T[P], BookmarkGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type BookmarkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    mangaId?: boolean
-    chapterId?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["bookmark"]>
-
-  export type BookmarkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    mangaId?: boolean
-    chapterId?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["bookmark"]>
-
-  export type BookmarkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    userId?: boolean
-    mangaId?: boolean
-    chapterId?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["bookmark"]>
-
-  export type BookmarkSelectScalar = {
-    id?: boolean
-    userId?: boolean
-    mangaId?: boolean
-    chapterId?: boolean
-    status?: boolean
-    createdAt?: boolean
-    updatedAt?: boolean
-  }
-
-  export type BookmarkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "mangaId" | "chapterId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["bookmark"]>
-  export type BookmarkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }
-  export type BookmarkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }
-  export type BookmarkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Bookmark$mangaArgs<ExtArgs>
-    chapter?: boolean | Bookmark$chapterArgs<ExtArgs>
-  }
-
-  export type $BookmarkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Bookmark"
-    objects: {
-      user: Prisma.$UserPayload<ExtArgs>
-      manga: Prisma.$MangaPayload<ExtArgs> | null
-      chapter: Prisma.$ChapterPayload<ExtArgs> | null
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: string
-      userId: string
-      mangaId: string | null
-      chapterId: string | null
-      status: $Enums.BookmarkStatus
-      createdAt: Date
-      updatedAt: Date
-    }, ExtArgs["result"]["bookmark"]>
-    composites: {}
-  }
-
-  type BookmarkGetPayload<S extends boolean | null | undefined | BookmarkDefaultArgs> = $Result.GetResult<Prisma.$BookmarkPayload, S>
-
-  type BookmarkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<BookmarkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: BookmarkCountAggregateInputType | true
-    }
-
-  export interface BookmarkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Bookmark'], meta: { name: 'Bookmark' } }
-    /**
-     * Find zero or one Bookmark that matches the filter.
-     * @param {BookmarkFindUniqueArgs} args - Arguments to find a Bookmark
-     * @example
-     * // Get one Bookmark
-     * const bookmark = await prisma.bookmark.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends BookmarkFindUniqueArgs>(args: SelectSubset<T, BookmarkFindUniqueArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Bookmark that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {BookmarkFindUniqueOrThrowArgs} args - Arguments to find a Bookmark
-     * @example
-     * // Get one Bookmark
-     * const bookmark = await prisma.bookmark.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends BookmarkFindUniqueOrThrowArgs>(args: SelectSubset<T, BookmarkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Bookmark that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkFindFirstArgs} args - Arguments to find a Bookmark
-     * @example
-     * // Get one Bookmark
-     * const bookmark = await prisma.bookmark.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends BookmarkFindFirstArgs>(args?: SelectSubset<T, BookmarkFindFirstArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Bookmark that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkFindFirstOrThrowArgs} args - Arguments to find a Bookmark
-     * @example
-     * // Get one Bookmark
-     * const bookmark = await prisma.bookmark.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends BookmarkFindFirstOrThrowArgs>(args?: SelectSubset<T, BookmarkFindFirstOrThrowArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Bookmarks that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Bookmarks
-     * const bookmarks = await prisma.bookmark.findMany()
-     * 
-     * // Get first 10 Bookmarks
-     * const bookmarks = await prisma.bookmark.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const bookmarkWithIdOnly = await prisma.bookmark.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends BookmarkFindManyArgs>(args?: SelectSubset<T, BookmarkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Bookmark.
-     * @param {BookmarkCreateArgs} args - Arguments to create a Bookmark.
-     * @example
-     * // Create one Bookmark
-     * const Bookmark = await prisma.bookmark.create({
-     *   data: {
-     *     // ... data to create a Bookmark
-     *   }
-     * })
-     * 
-     */
-    create<T extends BookmarkCreateArgs>(args: SelectSubset<T, BookmarkCreateArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Bookmarks.
-     * @param {BookmarkCreateManyArgs} args - Arguments to create many Bookmarks.
-     * @example
-     * // Create many Bookmarks
-     * const bookmark = await prisma.bookmark.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends BookmarkCreateManyArgs>(args?: SelectSubset<T, BookmarkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Bookmarks and returns the data saved in the database.
-     * @param {BookmarkCreateManyAndReturnArgs} args - Arguments to create many Bookmarks.
-     * @example
-     * // Create many Bookmarks
-     * const bookmark = await prisma.bookmark.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Bookmarks and only return the `id`
-     * const bookmarkWithIdOnly = await prisma.bookmark.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends BookmarkCreateManyAndReturnArgs>(args?: SelectSubset<T, BookmarkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Bookmark.
-     * @param {BookmarkDeleteArgs} args - Arguments to delete one Bookmark.
-     * @example
-     * // Delete one Bookmark
-     * const Bookmark = await prisma.bookmark.delete({
-     *   where: {
-     *     // ... filter to delete one Bookmark
-     *   }
-     * })
-     * 
-     */
-    delete<T extends BookmarkDeleteArgs>(args: SelectSubset<T, BookmarkDeleteArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Bookmark.
-     * @param {BookmarkUpdateArgs} args - Arguments to update one Bookmark.
-     * @example
-     * // Update one Bookmark
-     * const bookmark = await prisma.bookmark.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends BookmarkUpdateArgs>(args: SelectSubset<T, BookmarkUpdateArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Bookmarks.
-     * @param {BookmarkDeleteManyArgs} args - Arguments to filter Bookmarks to delete.
-     * @example
-     * // Delete a few Bookmarks
-     * const { count } = await prisma.bookmark.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends BookmarkDeleteManyArgs>(args?: SelectSubset<T, BookmarkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Bookmarks.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Bookmarks
-     * const bookmark = await prisma.bookmark.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends BookmarkUpdateManyArgs>(args: SelectSubset<T, BookmarkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Bookmarks and returns the data updated in the database.
-     * @param {BookmarkUpdateManyAndReturnArgs} args - Arguments to update many Bookmarks.
-     * @example
-     * // Update many Bookmarks
-     * const bookmark = await prisma.bookmark.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Bookmarks and only return the `id`
-     * const bookmarkWithIdOnly = await prisma.bookmark.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends BookmarkUpdateManyAndReturnArgs>(args: SelectSubset<T, BookmarkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Bookmark.
-     * @param {BookmarkUpsertArgs} args - Arguments to update or create a Bookmark.
-     * @example
-     * // Update or create a Bookmark
-     * const bookmark = await prisma.bookmark.upsert({
-     *   create: {
-     *     // ... data to create a Bookmark
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Bookmark we want to update
-     *   }
-     * })
-     */
-    upsert<T extends BookmarkUpsertArgs>(args: SelectSubset<T, BookmarkUpsertArgs<ExtArgs>>): Prisma__BookmarkClient<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Bookmarks.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkCountArgs} args - Arguments to filter Bookmarks to count.
-     * @example
-     * // Count the number of Bookmarks
-     * const count = await prisma.bookmark.count({
-     *   where: {
-     *     // ... the filter for the Bookmarks we want to count
-     *   }
-     * })
-    **/
-    count<T extends BookmarkCountArgs>(
-      args?: Subset<T, BookmarkCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], BookmarkCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Bookmark.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends BookmarkAggregateArgs>(args: Subset<T, BookmarkAggregateArgs>): Prisma.PrismaPromise<GetBookmarkAggregateType<T>>
-
-    /**
-     * Group by Bookmark.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {BookmarkGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends BookmarkGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: BookmarkGroupByArgs['orderBy'] }
-        : { orderBy?: BookmarkGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, BookmarkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBookmarkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Bookmark model
-   */
-  readonly fields: BookmarkFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Bookmark.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__BookmarkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    manga<T extends Bookmark$mangaArgs<ExtArgs> = {}>(args?: Subset<T, Bookmark$mangaArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    chapter<T extends Bookmark$chapterArgs<ExtArgs> = {}>(args?: Subset<T, Bookmark$chapterArgs<ExtArgs>>): Prisma__ChapterClient<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Bookmark model
-   */
-  interface BookmarkFieldRefs {
-    readonly id: FieldRef<"Bookmark", 'String'>
-    readonly userId: FieldRef<"Bookmark", 'String'>
-    readonly mangaId: FieldRef<"Bookmark", 'String'>
-    readonly chapterId: FieldRef<"Bookmark", 'String'>
-    readonly status: FieldRef<"Bookmark", 'BookmarkStatus'>
-    readonly createdAt: FieldRef<"Bookmark", 'DateTime'>
-    readonly updatedAt: FieldRef<"Bookmark", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Bookmark findUnique
-   */
-  export type BookmarkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter, which Bookmark to fetch.
-     */
-    where: BookmarkWhereUniqueInput
-  }
-
-  /**
-   * Bookmark findUniqueOrThrow
-   */
-  export type BookmarkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter, which Bookmark to fetch.
-     */
-    where: BookmarkWhereUniqueInput
-  }
-
-  /**
-   * Bookmark findFirst
-   */
-  export type BookmarkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter, which Bookmark to fetch.
-     */
-    where?: BookmarkWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Bookmarks to fetch.
-     */
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Bookmarks.
-     */
-    cursor?: BookmarkWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Bookmarks from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Bookmarks.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Bookmarks.
-     */
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
-  }
-
-  /**
-   * Bookmark findFirstOrThrow
-   */
-  export type BookmarkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter, which Bookmark to fetch.
-     */
-    where?: BookmarkWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Bookmarks to fetch.
-     */
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Bookmarks.
-     */
-    cursor?: BookmarkWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Bookmarks from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Bookmarks.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Bookmarks.
-     */
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
-  }
-
-  /**
-   * Bookmark findMany
-   */
-  export type BookmarkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter, which Bookmarks to fetch.
-     */
-    where?: BookmarkWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Bookmarks to fetch.
-     */
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Bookmarks.
-     */
-    cursor?: BookmarkWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Bookmarks from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Bookmarks.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Bookmarks.
-     */
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
-  }
-
-  /**
-   * Bookmark create
-   */
-  export type BookmarkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Bookmark.
-     */
-    data: XOR<BookmarkCreateInput, BookmarkUncheckedCreateInput>
-  }
-
-  /**
-   * Bookmark createMany
-   */
-  export type BookmarkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Bookmarks.
-     */
-    data: BookmarkCreateManyInput | BookmarkCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Bookmark createManyAndReturn
-   */
-  export type BookmarkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * The data used to create many Bookmarks.
-     */
-    data: BookmarkCreateManyInput | BookmarkCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Bookmark update
-   */
-  export type BookmarkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Bookmark.
-     */
-    data: XOR<BookmarkUpdateInput, BookmarkUncheckedUpdateInput>
-    /**
-     * Choose, which Bookmark to update.
-     */
-    where: BookmarkWhereUniqueInput
-  }
-
-  /**
-   * Bookmark updateMany
-   */
-  export type BookmarkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Bookmarks.
-     */
-    data: XOR<BookmarkUpdateManyMutationInput, BookmarkUncheckedUpdateManyInput>
-    /**
-     * Filter which Bookmarks to update
-     */
-    where?: BookmarkWhereInput
-    /**
-     * Limit how many Bookmarks to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Bookmark updateManyAndReturn
-   */
-  export type BookmarkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * The data used to update Bookmarks.
-     */
-    data: XOR<BookmarkUpdateManyMutationInput, BookmarkUncheckedUpdateManyInput>
-    /**
-     * Filter which Bookmarks to update
-     */
-    where?: BookmarkWhereInput
-    /**
-     * Limit how many Bookmarks to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Bookmark upsert
-   */
-  export type BookmarkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Bookmark to update in case it exists.
-     */
-    where: BookmarkWhereUniqueInput
-    /**
-     * In case the Bookmark found by the `where` argument doesn't exist, create a new Bookmark with this data.
-     */
-    create: XOR<BookmarkCreateInput, BookmarkUncheckedCreateInput>
-    /**
-     * In case the Bookmark was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<BookmarkUpdateInput, BookmarkUncheckedUpdateInput>
-  }
-
-  /**
-   * Bookmark delete
-   */
-  export type BookmarkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-    /**
-     * Filter which Bookmark to delete.
-     */
-    where: BookmarkWhereUniqueInput
-  }
-
-  /**
-   * Bookmark deleteMany
-   */
-  export type BookmarkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Bookmarks to delete
-     */
-    where?: BookmarkWhereInput
-    /**
-     * Limit how many Bookmarks to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Bookmark.manga
-   */
-  export type Bookmark$mangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Manga
-     */
-    select?: MangaSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Manga
-     */
-    omit?: MangaOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: MangaInclude<ExtArgs> | null
-    where?: MangaWhereInput
-  }
-
-  /**
-   * Bookmark.chapter
-   */
-  export type Bookmark$chapterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Chapter
-     */
-    select?: ChapterSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Chapter
-     */
-    omit?: ChapterOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ChapterInclude<ExtArgs> | null
-    where?: ChapterWhereInput
-  }
-
-  /**
-   * Bookmark without action
-   */
-  export type BookmarkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Bookmark
-     */
-    select?: BookmarkSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Bookmark
-     */
-    omit?: BookmarkOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BookmarkInclude<ExtArgs> | null
-  }
-
-
-  /**
    * Model Category
    */
 
@@ -9619,6 +8676,1090 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CategoryMangaInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ChapterBookmark
+   */
+
+  export type AggregateChapterBookmark = {
+    _count: ChapterBookmarkCountAggregateOutputType | null
+    _min: ChapterBookmarkMinAggregateOutputType | null
+    _max: ChapterBookmarkMaxAggregateOutputType | null
+  }
+
+  export type ChapterBookmarkMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    chapterId: string | null
+    status: $Enums.BookmarkStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterBookmarkMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    chapterId: string | null
+    status: $Enums.BookmarkStatus | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterBookmarkCountAggregateOutputType = {
+    id: number
+    userId: number
+    chapterId: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChapterBookmarkMinAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterBookmarkMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterBookmarkCountAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChapterBookmarkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterBookmark to aggregate.
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterBookmarks to fetch.
+     */
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChapterBookmarkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterBookmarks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterBookmarks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChapterBookmarks
+    **/
+    _count?: true | ChapterBookmarkCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChapterBookmarkMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChapterBookmarkMaxAggregateInputType
+  }
+
+  export type GetChapterBookmarkAggregateType<T extends ChapterBookmarkAggregateArgs> = {
+        [P in keyof T & keyof AggregateChapterBookmark]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChapterBookmark[P]>
+      : GetScalarType<T[P], AggregateChapterBookmark[P]>
+  }
+
+
+
+
+  export type ChapterBookmarkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterBookmarkWhereInput
+    orderBy?: ChapterBookmarkOrderByWithAggregationInput | ChapterBookmarkOrderByWithAggregationInput[]
+    by: ChapterBookmarkScalarFieldEnum[] | ChapterBookmarkScalarFieldEnum
+    having?: ChapterBookmarkScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChapterBookmarkCountAggregateInputType | true
+    _min?: ChapterBookmarkMinAggregateInputType
+    _max?: ChapterBookmarkMaxAggregateInputType
+  }
+
+  export type ChapterBookmarkGroupByOutputType = {
+    id: string
+    userId: string
+    chapterId: string
+    status: $Enums.BookmarkStatus
+    createdAt: Date
+    updatedAt: Date
+    _count: ChapterBookmarkCountAggregateOutputType | null
+    _min: ChapterBookmarkMinAggregateOutputType | null
+    _max: ChapterBookmarkMaxAggregateOutputType | null
+  }
+
+  type GetChapterBookmarkGroupByPayload<T extends ChapterBookmarkGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChapterBookmarkGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChapterBookmarkGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChapterBookmarkGroupByOutputType[P]>
+            : GetScalarType<T[P], ChapterBookmarkGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChapterBookmarkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterBookmark"]>
+
+  export type ChapterBookmarkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterBookmark"]>
+
+  export type ChapterBookmarkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterBookmark"]>
+
+  export type ChapterBookmarkSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChapterBookmarkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "chapterId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["chapterBookmark"]>
+  export type ChapterBookmarkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+  export type ChapterBookmarkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+  export type ChapterBookmarkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+
+  export type $ChapterBookmarkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChapterBookmark"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      chapter: Prisma.$ChapterPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      chapterId: string
+      status: $Enums.BookmarkStatus
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chapterBookmark"]>
+    composites: {}
+  }
+
+  type ChapterBookmarkGetPayload<S extends boolean | null | undefined | ChapterBookmarkDefaultArgs> = $Result.GetResult<Prisma.$ChapterBookmarkPayload, S>
+
+  type ChapterBookmarkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChapterBookmarkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChapterBookmarkCountAggregateInputType | true
+    }
+
+  export interface ChapterBookmarkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChapterBookmark'], meta: { name: 'ChapterBookmark' } }
+    /**
+     * Find zero or one ChapterBookmark that matches the filter.
+     * @param {ChapterBookmarkFindUniqueArgs} args - Arguments to find a ChapterBookmark
+     * @example
+     * // Get one ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChapterBookmarkFindUniqueArgs>(args: SelectSubset<T, ChapterBookmarkFindUniqueArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChapterBookmark that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChapterBookmarkFindUniqueOrThrowArgs} args - Arguments to find a ChapterBookmark
+     * @example
+     * // Get one ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChapterBookmarkFindUniqueOrThrowArgs>(args: SelectSubset<T, ChapterBookmarkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterBookmark that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkFindFirstArgs} args - Arguments to find a ChapterBookmark
+     * @example
+     * // Get one ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChapterBookmarkFindFirstArgs>(args?: SelectSubset<T, ChapterBookmarkFindFirstArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterBookmark that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkFindFirstOrThrowArgs} args - Arguments to find a ChapterBookmark
+     * @example
+     * // Get one ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChapterBookmarkFindFirstOrThrowArgs>(args?: SelectSubset<T, ChapterBookmarkFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChapterBookmarks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChapterBookmarks
+     * const chapterBookmarks = await prisma.chapterBookmark.findMany()
+     * 
+     * // Get first 10 ChapterBookmarks
+     * const chapterBookmarks = await prisma.chapterBookmark.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chapterBookmarkWithIdOnly = await prisma.chapterBookmark.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChapterBookmarkFindManyArgs>(args?: SelectSubset<T, ChapterBookmarkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChapterBookmark.
+     * @param {ChapterBookmarkCreateArgs} args - Arguments to create a ChapterBookmark.
+     * @example
+     * // Create one ChapterBookmark
+     * const ChapterBookmark = await prisma.chapterBookmark.create({
+     *   data: {
+     *     // ... data to create a ChapterBookmark
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChapterBookmarkCreateArgs>(args: SelectSubset<T, ChapterBookmarkCreateArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChapterBookmarks.
+     * @param {ChapterBookmarkCreateManyArgs} args - Arguments to create many ChapterBookmarks.
+     * @example
+     * // Create many ChapterBookmarks
+     * const chapterBookmark = await prisma.chapterBookmark.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChapterBookmarkCreateManyArgs>(args?: SelectSubset<T, ChapterBookmarkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChapterBookmarks and returns the data saved in the database.
+     * @param {ChapterBookmarkCreateManyAndReturnArgs} args - Arguments to create many ChapterBookmarks.
+     * @example
+     * // Create many ChapterBookmarks
+     * const chapterBookmark = await prisma.chapterBookmark.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChapterBookmarks and only return the `id`
+     * const chapterBookmarkWithIdOnly = await prisma.chapterBookmark.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChapterBookmarkCreateManyAndReturnArgs>(args?: SelectSubset<T, ChapterBookmarkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChapterBookmark.
+     * @param {ChapterBookmarkDeleteArgs} args - Arguments to delete one ChapterBookmark.
+     * @example
+     * // Delete one ChapterBookmark
+     * const ChapterBookmark = await prisma.chapterBookmark.delete({
+     *   where: {
+     *     // ... filter to delete one ChapterBookmark
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChapterBookmarkDeleteArgs>(args: SelectSubset<T, ChapterBookmarkDeleteArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChapterBookmark.
+     * @param {ChapterBookmarkUpdateArgs} args - Arguments to update one ChapterBookmark.
+     * @example
+     * // Update one ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChapterBookmarkUpdateArgs>(args: SelectSubset<T, ChapterBookmarkUpdateArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChapterBookmarks.
+     * @param {ChapterBookmarkDeleteManyArgs} args - Arguments to filter ChapterBookmarks to delete.
+     * @example
+     * // Delete a few ChapterBookmarks
+     * const { count } = await prisma.chapterBookmark.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChapterBookmarkDeleteManyArgs>(args?: SelectSubset<T, ChapterBookmarkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterBookmarks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChapterBookmarks
+     * const chapterBookmark = await prisma.chapterBookmark.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChapterBookmarkUpdateManyArgs>(args: SelectSubset<T, ChapterBookmarkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterBookmarks and returns the data updated in the database.
+     * @param {ChapterBookmarkUpdateManyAndReturnArgs} args - Arguments to update many ChapterBookmarks.
+     * @example
+     * // Update many ChapterBookmarks
+     * const chapterBookmark = await prisma.chapterBookmark.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChapterBookmarks and only return the `id`
+     * const chapterBookmarkWithIdOnly = await prisma.chapterBookmark.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChapterBookmarkUpdateManyAndReturnArgs>(args: SelectSubset<T, ChapterBookmarkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChapterBookmark.
+     * @param {ChapterBookmarkUpsertArgs} args - Arguments to update or create a ChapterBookmark.
+     * @example
+     * // Update or create a ChapterBookmark
+     * const chapterBookmark = await prisma.chapterBookmark.upsert({
+     *   create: {
+     *     // ... data to create a ChapterBookmark
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChapterBookmark we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChapterBookmarkUpsertArgs>(args: SelectSubset<T, ChapterBookmarkUpsertArgs<ExtArgs>>): Prisma__ChapterBookmarkClient<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChapterBookmarks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkCountArgs} args - Arguments to filter ChapterBookmarks to count.
+     * @example
+     * // Count the number of ChapterBookmarks
+     * const count = await prisma.chapterBookmark.count({
+     *   where: {
+     *     // ... the filter for the ChapterBookmarks we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChapterBookmarkCountArgs>(
+      args?: Subset<T, ChapterBookmarkCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChapterBookmarkCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChapterBookmark.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChapterBookmarkAggregateArgs>(args: Subset<T, ChapterBookmarkAggregateArgs>): Prisma.PrismaPromise<GetChapterBookmarkAggregateType<T>>
+
+    /**
+     * Group by ChapterBookmark.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterBookmarkGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChapterBookmarkGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChapterBookmarkGroupByArgs['orderBy'] }
+        : { orderBy?: ChapterBookmarkGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChapterBookmarkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChapterBookmarkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChapterBookmark model
+   */
+  readonly fields: ChapterBookmarkFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChapterBookmark.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChapterBookmarkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    chapter<T extends ChapterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChapterDefaultArgs<ExtArgs>>): Prisma__ChapterClient<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChapterBookmark model
+   */
+  interface ChapterBookmarkFieldRefs {
+    readonly id: FieldRef<"ChapterBookmark", 'String'>
+    readonly userId: FieldRef<"ChapterBookmark", 'String'>
+    readonly chapterId: FieldRef<"ChapterBookmark", 'String'>
+    readonly status: FieldRef<"ChapterBookmark", 'BookmarkStatus'>
+    readonly createdAt: FieldRef<"ChapterBookmark", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChapterBookmark", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChapterBookmark findUnique
+   */
+  export type ChapterBookmarkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterBookmark to fetch.
+     */
+    where: ChapterBookmarkWhereUniqueInput
+  }
+
+  /**
+   * ChapterBookmark findUniqueOrThrow
+   */
+  export type ChapterBookmarkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterBookmark to fetch.
+     */
+    where: ChapterBookmarkWhereUniqueInput
+  }
+
+  /**
+   * ChapterBookmark findFirst
+   */
+  export type ChapterBookmarkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterBookmark to fetch.
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterBookmarks to fetch.
+     */
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterBookmarks.
+     */
+    cursor?: ChapterBookmarkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterBookmarks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterBookmarks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterBookmarks.
+     */
+    distinct?: ChapterBookmarkScalarFieldEnum | ChapterBookmarkScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterBookmark findFirstOrThrow
+   */
+  export type ChapterBookmarkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterBookmark to fetch.
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterBookmarks to fetch.
+     */
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterBookmarks.
+     */
+    cursor?: ChapterBookmarkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterBookmarks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterBookmarks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterBookmarks.
+     */
+    distinct?: ChapterBookmarkScalarFieldEnum | ChapterBookmarkScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterBookmark findMany
+   */
+  export type ChapterBookmarkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterBookmarks to fetch.
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterBookmarks to fetch.
+     */
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChapterBookmarks.
+     */
+    cursor?: ChapterBookmarkWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterBookmarks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterBookmarks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterBookmarks.
+     */
+    distinct?: ChapterBookmarkScalarFieldEnum | ChapterBookmarkScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterBookmark create
+   */
+  export type ChapterBookmarkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChapterBookmark.
+     */
+    data: XOR<ChapterBookmarkCreateInput, ChapterBookmarkUncheckedCreateInput>
+  }
+
+  /**
+   * ChapterBookmark createMany
+   */
+  export type ChapterBookmarkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChapterBookmarks.
+     */
+    data: ChapterBookmarkCreateManyInput | ChapterBookmarkCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChapterBookmark createManyAndReturn
+   */
+  export type ChapterBookmarkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChapterBookmarks.
+     */
+    data: ChapterBookmarkCreateManyInput | ChapterBookmarkCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterBookmark update
+   */
+  export type ChapterBookmarkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChapterBookmark.
+     */
+    data: XOR<ChapterBookmarkUpdateInput, ChapterBookmarkUncheckedUpdateInput>
+    /**
+     * Choose, which ChapterBookmark to update.
+     */
+    where: ChapterBookmarkWhereUniqueInput
+  }
+
+  /**
+   * ChapterBookmark updateMany
+   */
+  export type ChapterBookmarkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChapterBookmarks.
+     */
+    data: XOR<ChapterBookmarkUpdateManyMutationInput, ChapterBookmarkUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterBookmarks to update
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * Limit how many ChapterBookmarks to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterBookmark updateManyAndReturn
+   */
+  export type ChapterBookmarkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * The data used to update ChapterBookmarks.
+     */
+    data: XOR<ChapterBookmarkUpdateManyMutationInput, ChapterBookmarkUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterBookmarks to update
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * Limit how many ChapterBookmarks to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterBookmark upsert
+   */
+  export type ChapterBookmarkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChapterBookmark to update in case it exists.
+     */
+    where: ChapterBookmarkWhereUniqueInput
+    /**
+     * In case the ChapterBookmark found by the `where` argument doesn't exist, create a new ChapterBookmark with this data.
+     */
+    create: XOR<ChapterBookmarkCreateInput, ChapterBookmarkUncheckedCreateInput>
+    /**
+     * In case the ChapterBookmark was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChapterBookmarkUpdateInput, ChapterBookmarkUncheckedUpdateInput>
+  }
+
+  /**
+   * ChapterBookmark delete
+   */
+  export type ChapterBookmarkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    /**
+     * Filter which ChapterBookmark to delete.
+     */
+    where: ChapterBookmarkWhereUniqueInput
+  }
+
+  /**
+   * ChapterBookmark deleteMany
+   */
+  export type ChapterBookmarkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterBookmarks to delete
+     */
+    where?: ChapterBookmarkWhereInput
+    /**
+     * Limit how many ChapterBookmarks to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterBookmark without action
+   */
+  export type ChapterBookmarkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterBookmark
+     */
+    select?: ChapterBookmarkSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterBookmark
+     */
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterBookmarkInclude<ExtArgs> | null
   }
 
 
@@ -11928,6 +12069,1077 @@ export namespace Prisma {
 
 
   /**
+   * Model ChapterFavorite
+   */
+
+  export type AggregateChapterFavorite = {
+    _count: ChapterFavoriteCountAggregateOutputType | null
+    _min: ChapterFavoriteMinAggregateOutputType | null
+    _max: ChapterFavoriteMaxAggregateOutputType | null
+  }
+
+  export type ChapterFavoriteMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    chapterId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterFavoriteMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    chapterId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ChapterFavoriteCountAggregateOutputType = {
+    id: number
+    userId: number
+    chapterId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ChapterFavoriteMinAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterFavoriteMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ChapterFavoriteCountAggregateInputType = {
+    id?: true
+    userId?: true
+    chapterId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ChapterFavoriteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterFavorite to aggregate.
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterFavorites to fetch.
+     */
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ChapterFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ChapterFavorites
+    **/
+    _count?: true | ChapterFavoriteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ChapterFavoriteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ChapterFavoriteMaxAggregateInputType
+  }
+
+  export type GetChapterFavoriteAggregateType<T extends ChapterFavoriteAggregateArgs> = {
+        [P in keyof T & keyof AggregateChapterFavorite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateChapterFavorite[P]>
+      : GetScalarType<T[P], AggregateChapterFavorite[P]>
+  }
+
+
+
+
+  export type ChapterFavoriteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ChapterFavoriteWhereInput
+    orderBy?: ChapterFavoriteOrderByWithAggregationInput | ChapterFavoriteOrderByWithAggregationInput[]
+    by: ChapterFavoriteScalarFieldEnum[] | ChapterFavoriteScalarFieldEnum
+    having?: ChapterFavoriteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ChapterFavoriteCountAggregateInputType | true
+    _min?: ChapterFavoriteMinAggregateInputType
+    _max?: ChapterFavoriteMaxAggregateInputType
+  }
+
+  export type ChapterFavoriteGroupByOutputType = {
+    id: string
+    userId: string
+    chapterId: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ChapterFavoriteCountAggregateOutputType | null
+    _min: ChapterFavoriteMinAggregateOutputType | null
+    _max: ChapterFavoriteMaxAggregateOutputType | null
+  }
+
+  type GetChapterFavoriteGroupByPayload<T extends ChapterFavoriteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ChapterFavoriteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ChapterFavoriteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ChapterFavoriteGroupByOutputType[P]>
+            : GetScalarType<T[P], ChapterFavoriteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ChapterFavoriteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterFavorite"]>
+
+  export type ChapterFavoriteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterFavorite"]>
+
+  export type ChapterFavoriteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["chapterFavorite"]>
+
+  export type ChapterFavoriteSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    chapterId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ChapterFavoriteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "chapterId" | "createdAt" | "updatedAt", ExtArgs["result"]["chapterFavorite"]>
+  export type ChapterFavoriteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+  export type ChapterFavoriteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+  export type ChapterFavoriteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    chapter?: boolean | ChapterDefaultArgs<ExtArgs>
+  }
+
+  export type $ChapterFavoritePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ChapterFavorite"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      chapter: Prisma.$ChapterPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      chapterId: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["chapterFavorite"]>
+    composites: {}
+  }
+
+  type ChapterFavoriteGetPayload<S extends boolean | null | undefined | ChapterFavoriteDefaultArgs> = $Result.GetResult<Prisma.$ChapterFavoritePayload, S>
+
+  type ChapterFavoriteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ChapterFavoriteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ChapterFavoriteCountAggregateInputType | true
+    }
+
+  export interface ChapterFavoriteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ChapterFavorite'], meta: { name: 'ChapterFavorite' } }
+    /**
+     * Find zero or one ChapterFavorite that matches the filter.
+     * @param {ChapterFavoriteFindUniqueArgs} args - Arguments to find a ChapterFavorite
+     * @example
+     * // Get one ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ChapterFavoriteFindUniqueArgs>(args: SelectSubset<T, ChapterFavoriteFindUniqueArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ChapterFavorite that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ChapterFavoriteFindUniqueOrThrowArgs} args - Arguments to find a ChapterFavorite
+     * @example
+     * // Get one ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ChapterFavoriteFindUniqueOrThrowArgs>(args: SelectSubset<T, ChapterFavoriteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterFavorite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteFindFirstArgs} args - Arguments to find a ChapterFavorite
+     * @example
+     * // Get one ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ChapterFavoriteFindFirstArgs>(args?: SelectSubset<T, ChapterFavoriteFindFirstArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ChapterFavorite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteFindFirstOrThrowArgs} args - Arguments to find a ChapterFavorite
+     * @example
+     * // Get one ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ChapterFavoriteFindFirstOrThrowArgs>(args?: SelectSubset<T, ChapterFavoriteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ChapterFavorites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ChapterFavorites
+     * const chapterFavorites = await prisma.chapterFavorite.findMany()
+     * 
+     * // Get first 10 ChapterFavorites
+     * const chapterFavorites = await prisma.chapterFavorite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const chapterFavoriteWithIdOnly = await prisma.chapterFavorite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ChapterFavoriteFindManyArgs>(args?: SelectSubset<T, ChapterFavoriteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ChapterFavorite.
+     * @param {ChapterFavoriteCreateArgs} args - Arguments to create a ChapterFavorite.
+     * @example
+     * // Create one ChapterFavorite
+     * const ChapterFavorite = await prisma.chapterFavorite.create({
+     *   data: {
+     *     // ... data to create a ChapterFavorite
+     *   }
+     * })
+     * 
+     */
+    create<T extends ChapterFavoriteCreateArgs>(args: SelectSubset<T, ChapterFavoriteCreateArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ChapterFavorites.
+     * @param {ChapterFavoriteCreateManyArgs} args - Arguments to create many ChapterFavorites.
+     * @example
+     * // Create many ChapterFavorites
+     * const chapterFavorite = await prisma.chapterFavorite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ChapterFavoriteCreateManyArgs>(args?: SelectSubset<T, ChapterFavoriteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ChapterFavorites and returns the data saved in the database.
+     * @param {ChapterFavoriteCreateManyAndReturnArgs} args - Arguments to create many ChapterFavorites.
+     * @example
+     * // Create many ChapterFavorites
+     * const chapterFavorite = await prisma.chapterFavorite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ChapterFavorites and only return the `id`
+     * const chapterFavoriteWithIdOnly = await prisma.chapterFavorite.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ChapterFavoriteCreateManyAndReturnArgs>(args?: SelectSubset<T, ChapterFavoriteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ChapterFavorite.
+     * @param {ChapterFavoriteDeleteArgs} args - Arguments to delete one ChapterFavorite.
+     * @example
+     * // Delete one ChapterFavorite
+     * const ChapterFavorite = await prisma.chapterFavorite.delete({
+     *   where: {
+     *     // ... filter to delete one ChapterFavorite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ChapterFavoriteDeleteArgs>(args: SelectSubset<T, ChapterFavoriteDeleteArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ChapterFavorite.
+     * @param {ChapterFavoriteUpdateArgs} args - Arguments to update one ChapterFavorite.
+     * @example
+     * // Update one ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ChapterFavoriteUpdateArgs>(args: SelectSubset<T, ChapterFavoriteUpdateArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ChapterFavorites.
+     * @param {ChapterFavoriteDeleteManyArgs} args - Arguments to filter ChapterFavorites to delete.
+     * @example
+     * // Delete a few ChapterFavorites
+     * const { count } = await prisma.chapterFavorite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ChapterFavoriteDeleteManyArgs>(args?: SelectSubset<T, ChapterFavoriteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ChapterFavorites
+     * const chapterFavorite = await prisma.chapterFavorite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ChapterFavoriteUpdateManyArgs>(args: SelectSubset<T, ChapterFavoriteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ChapterFavorites and returns the data updated in the database.
+     * @param {ChapterFavoriteUpdateManyAndReturnArgs} args - Arguments to update many ChapterFavorites.
+     * @example
+     * // Update many ChapterFavorites
+     * const chapterFavorite = await prisma.chapterFavorite.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ChapterFavorites and only return the `id`
+     * const chapterFavoriteWithIdOnly = await prisma.chapterFavorite.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ChapterFavoriteUpdateManyAndReturnArgs>(args: SelectSubset<T, ChapterFavoriteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ChapterFavorite.
+     * @param {ChapterFavoriteUpsertArgs} args - Arguments to update or create a ChapterFavorite.
+     * @example
+     * // Update or create a ChapterFavorite
+     * const chapterFavorite = await prisma.chapterFavorite.upsert({
+     *   create: {
+     *     // ... data to create a ChapterFavorite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ChapterFavorite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ChapterFavoriteUpsertArgs>(args: SelectSubset<T, ChapterFavoriteUpsertArgs<ExtArgs>>): Prisma__ChapterFavoriteClient<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ChapterFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteCountArgs} args - Arguments to filter ChapterFavorites to count.
+     * @example
+     * // Count the number of ChapterFavorites
+     * const count = await prisma.chapterFavorite.count({
+     *   where: {
+     *     // ... the filter for the ChapterFavorites we want to count
+     *   }
+     * })
+    **/
+    count<T extends ChapterFavoriteCountArgs>(
+      args?: Subset<T, ChapterFavoriteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ChapterFavoriteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ChapterFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ChapterFavoriteAggregateArgs>(args: Subset<T, ChapterFavoriteAggregateArgs>): Prisma.PrismaPromise<GetChapterFavoriteAggregateType<T>>
+
+    /**
+     * Group by ChapterFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ChapterFavoriteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ChapterFavoriteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ChapterFavoriteGroupByArgs['orderBy'] }
+        : { orderBy?: ChapterFavoriteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ChapterFavoriteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetChapterFavoriteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ChapterFavorite model
+   */
+  readonly fields: ChapterFavoriteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ChapterFavorite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ChapterFavoriteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    chapter<T extends ChapterDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ChapterDefaultArgs<ExtArgs>>): Prisma__ChapterClient<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ChapterFavorite model
+   */
+  interface ChapterFavoriteFieldRefs {
+    readonly id: FieldRef<"ChapterFavorite", 'String'>
+    readonly userId: FieldRef<"ChapterFavorite", 'String'>
+    readonly chapterId: FieldRef<"ChapterFavorite", 'String'>
+    readonly createdAt: FieldRef<"ChapterFavorite", 'DateTime'>
+    readonly updatedAt: FieldRef<"ChapterFavorite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ChapterFavorite findUnique
+   */
+  export type ChapterFavoriteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterFavorite to fetch.
+     */
+    where: ChapterFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ChapterFavorite findUniqueOrThrow
+   */
+  export type ChapterFavoriteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterFavorite to fetch.
+     */
+    where: ChapterFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ChapterFavorite findFirst
+   */
+  export type ChapterFavoriteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterFavorite to fetch.
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterFavorites to fetch.
+     */
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterFavorites.
+     */
+    cursor?: ChapterFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterFavorites.
+     */
+    distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterFavorite findFirstOrThrow
+   */
+  export type ChapterFavoriteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterFavorite to fetch.
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterFavorites to fetch.
+     */
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ChapterFavorites.
+     */
+    cursor?: ChapterFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterFavorites.
+     */
+    distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterFavorite findMany
+   */
+  export type ChapterFavoriteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which ChapterFavorites to fetch.
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ChapterFavorites to fetch.
+     */
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ChapterFavorites.
+     */
+    cursor?: ChapterFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ChapterFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ChapterFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ChapterFavorites.
+     */
+    distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ChapterFavorite create
+   */
+  export type ChapterFavoriteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ChapterFavorite.
+     */
+    data: XOR<ChapterFavoriteCreateInput, ChapterFavoriteUncheckedCreateInput>
+  }
+
+  /**
+   * ChapterFavorite createMany
+   */
+  export type ChapterFavoriteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ChapterFavorites.
+     */
+    data: ChapterFavoriteCreateManyInput | ChapterFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ChapterFavorite createManyAndReturn
+   */
+  export type ChapterFavoriteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * The data used to create many ChapterFavorites.
+     */
+    data: ChapterFavoriteCreateManyInput | ChapterFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterFavorite update
+   */
+  export type ChapterFavoriteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ChapterFavorite.
+     */
+    data: XOR<ChapterFavoriteUpdateInput, ChapterFavoriteUncheckedUpdateInput>
+    /**
+     * Choose, which ChapterFavorite to update.
+     */
+    where: ChapterFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ChapterFavorite updateMany
+   */
+  export type ChapterFavoriteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ChapterFavorites.
+     */
+    data: XOR<ChapterFavoriteUpdateManyMutationInput, ChapterFavoriteUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterFavorites to update
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * Limit how many ChapterFavorites to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterFavorite updateManyAndReturn
+   */
+  export type ChapterFavoriteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * The data used to update ChapterFavorites.
+     */
+    data: XOR<ChapterFavoriteUpdateManyMutationInput, ChapterFavoriteUncheckedUpdateManyInput>
+    /**
+     * Filter which ChapterFavorites to update
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * Limit how many ChapterFavorites to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ChapterFavorite upsert
+   */
+  export type ChapterFavoriteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ChapterFavorite to update in case it exists.
+     */
+    where: ChapterFavoriteWhereUniqueInput
+    /**
+     * In case the ChapterFavorite found by the `where` argument doesn't exist, create a new ChapterFavorite with this data.
+     */
+    create: XOR<ChapterFavoriteCreateInput, ChapterFavoriteUncheckedCreateInput>
+    /**
+     * In case the ChapterFavorite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ChapterFavoriteUpdateInput, ChapterFavoriteUncheckedUpdateInput>
+  }
+
+  /**
+   * ChapterFavorite delete
+   */
+  export type ChapterFavoriteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter which ChapterFavorite to delete.
+     */
+    where: ChapterFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ChapterFavorite deleteMany
+   */
+  export type ChapterFavoriteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ChapterFavorites to delete
+     */
+    where?: ChapterFavoriteWhereInput
+    /**
+     * Limit how many ChapterFavorites to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ChapterFavorite without action
+   */
+  export type ChapterFavoriteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Chapter
    */
 
@@ -12246,8 +13458,8 @@ export namespace Prisma {
       manga: Prisma.$MangaPayload<ExtArgs>
       user: Prisma.$UserPayload<ExtArgs>
       pages: Prisma.$PagePayload<ExtArgs>[]
-      bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
-      favorites: Prisma.$FavoritePayload<ExtArgs>[]
+      bookmarks: Prisma.$ChapterBookmarkPayload<ExtArgs>[]
+      favorites: Prisma.$ChapterFavoritePayload<ExtArgs>[]
       comments: Prisma.$ChapterCommentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -12658,8 +13870,8 @@ export namespace Prisma {
     manga<T extends MangaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MangaDefaultArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     pages<T extends Chapter$pagesArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$pagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    bookmarks<T extends Chapter$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    favorites<T extends Chapter$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bookmarks<T extends Chapter$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    favorites<T extends Chapter$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends Chapter$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Chapter$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -13129,23 +14341,23 @@ export namespace Prisma {
    */
   export type Chapter$bookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Bookmark
+     * Select specific fields to fetch from the ChapterBookmark
      */
-    select?: BookmarkSelect<ExtArgs> | null
+    select?: ChapterBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Bookmark
+     * Omit specific fields from the ChapterBookmark
      */
-    omit?: BookmarkOmit<ExtArgs> | null
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: BookmarkInclude<ExtArgs> | null
-    where?: BookmarkWhereInput
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    cursor?: BookmarkWhereUniqueInput
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    where?: ChapterBookmarkWhereInput
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    cursor?: ChapterBookmarkWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
+    distinct?: ChapterBookmarkScalarFieldEnum | ChapterBookmarkScalarFieldEnum[]
   }
 
   /**
@@ -13153,23 +14365,23 @@ export namespace Prisma {
    */
   export type Chapter$favoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the ChapterFavorite
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: ChapterFavoriteSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the ChapterFavorite
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
-    where?: FavoriteWhereInput
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
-    cursor?: FavoriteWhereUniqueInput
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    where?: ChapterFavoriteWhereInput
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    cursor?: ChapterFavoriteWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
   }
 
   /**
@@ -17585,376 +18797,369 @@ export namespace Prisma {
 
 
   /**
-   * Model Favorite
+   * Model MangaBookmark
    */
 
-  export type AggregateFavorite = {
-    _count: FavoriteCountAggregateOutputType | null
-    _min: FavoriteMinAggregateOutputType | null
-    _max: FavoriteMaxAggregateOutputType | null
+  export type AggregateMangaBookmark = {
+    _count: MangaBookmarkCountAggregateOutputType | null
+    _min: MangaBookmarkMinAggregateOutputType | null
+    _max: MangaBookmarkMaxAggregateOutputType | null
   }
 
-  export type FavoriteMinAggregateOutputType = {
+  export type MangaBookmarkMinAggregateOutputType = {
     id: string | null
     userId: string | null
     mangaId: string | null
-    chapterId: string | null
+    status: $Enums.BookmarkStatus | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type FavoriteMaxAggregateOutputType = {
+  export type MangaBookmarkMaxAggregateOutputType = {
     id: string | null
     userId: string | null
     mangaId: string | null
-    chapterId: string | null
+    status: $Enums.BookmarkStatus | null
     createdAt: Date | null
     updatedAt: Date | null
   }
 
-  export type FavoriteCountAggregateOutputType = {
+  export type MangaBookmarkCountAggregateOutputType = {
     id: number
     userId: number
     mangaId: number
-    chapterId: number
+    status: number
     createdAt: number
     updatedAt: number
     _all: number
   }
 
 
-  export type FavoriteMinAggregateInputType = {
+  export type MangaBookmarkMinAggregateInputType = {
     id?: true
     userId?: true
     mangaId?: true
-    chapterId?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type FavoriteMaxAggregateInputType = {
+  export type MangaBookmarkMaxAggregateInputType = {
     id?: true
     userId?: true
     mangaId?: true
-    chapterId?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
   }
 
-  export type FavoriteCountAggregateInputType = {
+  export type MangaBookmarkCountAggregateInputType = {
     id?: true
     userId?: true
     mangaId?: true
-    chapterId?: true
+    status?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
   }
 
-  export type FavoriteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Favorite to aggregate.
+     * Filter which MangaBookmark to aggregate.
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Favorites to fetch.
+     * Determine the order of MangaBookmarks to fetch.
      */
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: FavoriteWhereUniqueInput
+    cursor?: MangaBookmarkWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Favorites from the position of the cursor.
+     * Take `±n` MangaBookmarks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Favorites.
+     * Skip the first `n` MangaBookmarks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Favorites
+     * Count returned MangaBookmarks
     **/
-    _count?: true | FavoriteCountAggregateInputType
+    _count?: true | MangaBookmarkCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: FavoriteMinAggregateInputType
+    _min?: MangaBookmarkMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: FavoriteMaxAggregateInputType
+    _max?: MangaBookmarkMaxAggregateInputType
   }
 
-  export type GetFavoriteAggregateType<T extends FavoriteAggregateArgs> = {
-        [P in keyof T & keyof AggregateFavorite]: P extends '_count' | 'count'
+  export type GetMangaBookmarkAggregateType<T extends MangaBookmarkAggregateArgs> = {
+        [P in keyof T & keyof AggregateMangaBookmark]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregateFavorite[P]>
-      : GetScalarType<T[P], AggregateFavorite[P]>
+        : GetScalarType<T[P], AggregateMangaBookmark[P]>
+      : GetScalarType<T[P], AggregateMangaBookmark[P]>
   }
 
 
 
 
-  export type FavoriteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: FavoriteWhereInput
-    orderBy?: FavoriteOrderByWithAggregationInput | FavoriteOrderByWithAggregationInput[]
-    by: FavoriteScalarFieldEnum[] | FavoriteScalarFieldEnum
-    having?: FavoriteScalarWhereWithAggregatesInput
+  export type MangaBookmarkGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaBookmarkWhereInput
+    orderBy?: MangaBookmarkOrderByWithAggregationInput | MangaBookmarkOrderByWithAggregationInput[]
+    by: MangaBookmarkScalarFieldEnum[] | MangaBookmarkScalarFieldEnum
+    having?: MangaBookmarkScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: FavoriteCountAggregateInputType | true
-    _min?: FavoriteMinAggregateInputType
-    _max?: FavoriteMaxAggregateInputType
+    _count?: MangaBookmarkCountAggregateInputType | true
+    _min?: MangaBookmarkMinAggregateInputType
+    _max?: MangaBookmarkMaxAggregateInputType
   }
 
-  export type FavoriteGroupByOutputType = {
+  export type MangaBookmarkGroupByOutputType = {
     id: string
     userId: string
-    mangaId: string | null
-    chapterId: string | null
+    mangaId: string
+    status: $Enums.BookmarkStatus
     createdAt: Date
     updatedAt: Date
-    _count: FavoriteCountAggregateOutputType | null
-    _min: FavoriteMinAggregateOutputType | null
-    _max: FavoriteMaxAggregateOutputType | null
+    _count: MangaBookmarkCountAggregateOutputType | null
+    _min: MangaBookmarkMinAggregateOutputType | null
+    _max: MangaBookmarkMaxAggregateOutputType | null
   }
 
-  type GetFavoriteGroupByPayload<T extends FavoriteGroupByArgs> = Prisma.PrismaPromise<
+  type GetMangaBookmarkGroupByPayload<T extends MangaBookmarkGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<FavoriteGroupByOutputType, T['by']> &
+      PickEnumerable<MangaBookmarkGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof FavoriteGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof MangaBookmarkGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], FavoriteGroupByOutputType[P]>
-            : GetScalarType<T[P], FavoriteGroupByOutputType[P]>
+              : GetScalarType<T[P], MangaBookmarkGroupByOutputType[P]>
+            : GetScalarType<T[P], MangaBookmarkGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type FavoriteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type MangaBookmarkSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
     mangaId?: boolean
-    chapterId?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["favorite"]>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaBookmark"]>
 
-  export type FavoriteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type MangaBookmarkSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
     mangaId?: boolean
-    chapterId?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["favorite"]>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaBookmark"]>
 
-  export type FavoriteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type MangaBookmarkSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     userId?: boolean
     mangaId?: boolean
-    chapterId?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
-  }, ExtArgs["result"]["favorite"]>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaBookmark"]>
 
-  export type FavoriteSelectScalar = {
+  export type MangaBookmarkSelectScalar = {
     id?: boolean
     userId?: boolean
     mangaId?: boolean
-    chapterId?: boolean
+    status?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type FavoriteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "mangaId" | "chapterId" | "createdAt" | "updatedAt", ExtArgs["result"]["favorite"]>
-  export type FavoriteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "mangaId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["mangaBookmark"]>
+  export type MangaBookmarkInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
   }
-  export type FavoriteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
   }
-  export type FavoriteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
-    manga?: boolean | Favorite$mangaArgs<ExtArgs>
-    chapter?: boolean | Favorite$chapterArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
   }
 
-  export type $FavoritePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Favorite"
+  export type $MangaBookmarkPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MangaBookmark"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
-      manga: Prisma.$MangaPayload<ExtArgs> | null
-      chapter: Prisma.$ChapterPayload<ExtArgs> | null
+      manga: Prisma.$MangaPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       userId: string
-      mangaId: string | null
-      chapterId: string | null
+      mangaId: string
+      status: $Enums.BookmarkStatus
       createdAt: Date
       updatedAt: Date
-    }, ExtArgs["result"]["favorite"]>
+    }, ExtArgs["result"]["mangaBookmark"]>
     composites: {}
   }
 
-  type FavoriteGetPayload<S extends boolean | null | undefined | FavoriteDefaultArgs> = $Result.GetResult<Prisma.$FavoritePayload, S>
+  type MangaBookmarkGetPayload<S extends boolean | null | undefined | MangaBookmarkDefaultArgs> = $Result.GetResult<Prisma.$MangaBookmarkPayload, S>
 
-  type FavoriteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<FavoriteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: FavoriteCountAggregateInputType | true
+  type MangaBookmarkCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MangaBookmarkFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MangaBookmarkCountAggregateInputType | true
     }
 
-  export interface FavoriteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Favorite'], meta: { name: 'Favorite' } }
+  export interface MangaBookmarkDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MangaBookmark'], meta: { name: 'MangaBookmark' } }
     /**
-     * Find zero or one Favorite that matches the filter.
-     * @param {FavoriteFindUniqueArgs} args - Arguments to find a Favorite
+     * Find zero or one MangaBookmark that matches the filter.
+     * @param {MangaBookmarkFindUniqueArgs} args - Arguments to find a MangaBookmark
      * @example
-     * // Get one Favorite
-     * const favorite = await prisma.favorite.findUnique({
+     * // Get one MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends FavoriteFindUniqueArgs>(args: SelectSubset<T, FavoriteFindUniqueArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends MangaBookmarkFindUniqueArgs>(args: SelectSubset<T, MangaBookmarkFindUniqueArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Favorite that matches the filter or throw an error with `error.code='P2025'`
+     * Find one MangaBookmark that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {FavoriteFindUniqueOrThrowArgs} args - Arguments to find a Favorite
+     * @param {MangaBookmarkFindUniqueOrThrowArgs} args - Arguments to find a MangaBookmark
      * @example
-     * // Get one Favorite
-     * const favorite = await prisma.favorite.findUniqueOrThrow({
+     * // Get one MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends FavoriteFindUniqueOrThrowArgs>(args: SelectSubset<T, FavoriteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends MangaBookmarkFindUniqueOrThrowArgs>(args: SelectSubset<T, MangaBookmarkFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Favorite that matches the filter.
+     * Find the first MangaBookmark that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteFindFirstArgs} args - Arguments to find a Favorite
+     * @param {MangaBookmarkFindFirstArgs} args - Arguments to find a MangaBookmark
      * @example
-     * // Get one Favorite
-     * const favorite = await prisma.favorite.findFirst({
+     * // Get one MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends FavoriteFindFirstArgs>(args?: SelectSubset<T, FavoriteFindFirstArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends MangaBookmarkFindFirstArgs>(args?: SelectSubset<T, MangaBookmarkFindFirstArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Favorite that matches the filter or
+     * Find the first MangaBookmark that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteFindFirstOrThrowArgs} args - Arguments to find a Favorite
+     * @param {MangaBookmarkFindFirstOrThrowArgs} args - Arguments to find a MangaBookmark
      * @example
-     * // Get one Favorite
-     * const favorite = await prisma.favorite.findFirstOrThrow({
+     * // Get one MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends FavoriteFindFirstOrThrowArgs>(args?: SelectSubset<T, FavoriteFindFirstOrThrowArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends MangaBookmarkFindFirstOrThrowArgs>(args?: SelectSubset<T, MangaBookmarkFindFirstOrThrowArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Favorites that matches the filter.
+     * Find zero or more MangaBookmarks that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {MangaBookmarkFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Favorites
-     * const favorites = await prisma.favorite.findMany()
+     * // Get all MangaBookmarks
+     * const mangaBookmarks = await prisma.mangaBookmark.findMany()
      * 
-     * // Get first 10 Favorites
-     * const favorites = await prisma.favorite.findMany({ take: 10 })
+     * // Get first 10 MangaBookmarks
+     * const mangaBookmarks = await prisma.mangaBookmark.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const favoriteWithIdOnly = await prisma.favorite.findMany({ select: { id: true } })
+     * const mangaBookmarkWithIdOnly = await prisma.mangaBookmark.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends FavoriteFindManyArgs>(args?: SelectSubset<T, FavoriteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends MangaBookmarkFindManyArgs>(args?: SelectSubset<T, MangaBookmarkFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Favorite.
-     * @param {FavoriteCreateArgs} args - Arguments to create a Favorite.
+     * Create a MangaBookmark.
+     * @param {MangaBookmarkCreateArgs} args - Arguments to create a MangaBookmark.
      * @example
-     * // Create one Favorite
-     * const Favorite = await prisma.favorite.create({
+     * // Create one MangaBookmark
+     * const MangaBookmark = await prisma.mangaBookmark.create({
      *   data: {
-     *     // ... data to create a Favorite
+     *     // ... data to create a MangaBookmark
      *   }
      * })
      * 
      */
-    create<T extends FavoriteCreateArgs>(args: SelectSubset<T, FavoriteCreateArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends MangaBookmarkCreateArgs>(args: SelectSubset<T, MangaBookmarkCreateArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Favorites.
-     * @param {FavoriteCreateManyArgs} args - Arguments to create many Favorites.
+     * Create many MangaBookmarks.
+     * @param {MangaBookmarkCreateManyArgs} args - Arguments to create many MangaBookmarks.
      * @example
-     * // Create many Favorites
-     * const favorite = await prisma.favorite.createMany({
+     * // Create many MangaBookmarks
+     * const mangaBookmark = await prisma.mangaBookmark.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends FavoriteCreateManyArgs>(args?: SelectSubset<T, FavoriteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends MangaBookmarkCreateManyArgs>(args?: SelectSubset<T, MangaBookmarkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Favorites and returns the data saved in the database.
-     * @param {FavoriteCreateManyAndReturnArgs} args - Arguments to create many Favorites.
+     * Create many MangaBookmarks and returns the data saved in the database.
+     * @param {MangaBookmarkCreateManyAndReturnArgs} args - Arguments to create many MangaBookmarks.
      * @example
-     * // Create many Favorites
-     * const favorite = await prisma.favorite.createManyAndReturn({
+     * // Create many MangaBookmarks
+     * const mangaBookmark = await prisma.mangaBookmark.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Favorites and only return the `id`
-     * const favoriteWithIdOnly = await prisma.favorite.createManyAndReturn({
+     * // Create many MangaBookmarks and only return the `id`
+     * const mangaBookmarkWithIdOnly = await prisma.mangaBookmark.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -17964,28 +19169,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends FavoriteCreateManyAndReturnArgs>(args?: SelectSubset<T, FavoriteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends MangaBookmarkCreateManyAndReturnArgs>(args?: SelectSubset<T, MangaBookmarkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Favorite.
-     * @param {FavoriteDeleteArgs} args - Arguments to delete one Favorite.
+     * Delete a MangaBookmark.
+     * @param {MangaBookmarkDeleteArgs} args - Arguments to delete one MangaBookmark.
      * @example
-     * // Delete one Favorite
-     * const Favorite = await prisma.favorite.delete({
+     * // Delete one MangaBookmark
+     * const MangaBookmark = await prisma.mangaBookmark.delete({
      *   where: {
-     *     // ... filter to delete one Favorite
+     *     // ... filter to delete one MangaBookmark
      *   }
      * })
      * 
      */
-    delete<T extends FavoriteDeleteArgs>(args: SelectSubset<T, FavoriteDeleteArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends MangaBookmarkDeleteArgs>(args: SelectSubset<T, MangaBookmarkDeleteArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Favorite.
-     * @param {FavoriteUpdateArgs} args - Arguments to update one Favorite.
+     * Update one MangaBookmark.
+     * @param {MangaBookmarkUpdateArgs} args - Arguments to update one MangaBookmark.
      * @example
-     * // Update one Favorite
-     * const favorite = await prisma.favorite.update({
+     * // Update one MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -17995,30 +19200,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends FavoriteUpdateArgs>(args: SelectSubset<T, FavoriteUpdateArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends MangaBookmarkUpdateArgs>(args: SelectSubset<T, MangaBookmarkUpdateArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Favorites.
-     * @param {FavoriteDeleteManyArgs} args - Arguments to filter Favorites to delete.
+     * Delete zero or more MangaBookmarks.
+     * @param {MangaBookmarkDeleteManyArgs} args - Arguments to filter MangaBookmarks to delete.
      * @example
-     * // Delete a few Favorites
-     * const { count } = await prisma.favorite.deleteMany({
+     * // Delete a few MangaBookmarks
+     * const { count } = await prisma.mangaBookmark.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends FavoriteDeleteManyArgs>(args?: SelectSubset<T, FavoriteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends MangaBookmarkDeleteManyArgs>(args?: SelectSubset<T, MangaBookmarkDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Favorites.
+     * Update zero or more MangaBookmarks.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {MangaBookmarkUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Favorites
-     * const favorite = await prisma.favorite.updateMany({
+     * // Update many MangaBookmarks
+     * const mangaBookmark = await prisma.mangaBookmark.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -18028,14 +19233,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends FavoriteUpdateManyArgs>(args: SelectSubset<T, FavoriteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends MangaBookmarkUpdateManyArgs>(args: SelectSubset<T, MangaBookmarkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Favorites and returns the data updated in the database.
-     * @param {FavoriteUpdateManyAndReturnArgs} args - Arguments to update many Favorites.
+     * Update zero or more MangaBookmarks and returns the data updated in the database.
+     * @param {MangaBookmarkUpdateManyAndReturnArgs} args - Arguments to update many MangaBookmarks.
      * @example
-     * // Update many Favorites
-     * const favorite = await prisma.favorite.updateManyAndReturn({
+     * // Update many MangaBookmarks
+     * const mangaBookmark = await prisma.mangaBookmark.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -18044,8 +19249,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Favorites and only return the `id`
-     * const favoriteWithIdOnly = await prisma.favorite.updateManyAndReturn({
+     * // Update zero or more MangaBookmarks and only return the `id`
+     * const mangaBookmarkWithIdOnly = await prisma.mangaBookmark.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -18058,56 +19263,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends FavoriteUpdateManyAndReturnArgs>(args: SelectSubset<T, FavoriteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends MangaBookmarkUpdateManyAndReturnArgs>(args: SelectSubset<T, MangaBookmarkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Favorite.
-     * @param {FavoriteUpsertArgs} args - Arguments to update or create a Favorite.
+     * Create or update one MangaBookmark.
+     * @param {MangaBookmarkUpsertArgs} args - Arguments to update or create a MangaBookmark.
      * @example
-     * // Update or create a Favorite
-     * const favorite = await prisma.favorite.upsert({
+     * // Update or create a MangaBookmark
+     * const mangaBookmark = await prisma.mangaBookmark.upsert({
      *   create: {
-     *     // ... data to create a Favorite
+     *     // ... data to create a MangaBookmark
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Favorite we want to update
+     *     // ... the filter for the MangaBookmark we want to update
      *   }
      * })
      */
-    upsert<T extends FavoriteUpsertArgs>(args: SelectSubset<T, FavoriteUpsertArgs<ExtArgs>>): Prisma__FavoriteClient<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends MangaBookmarkUpsertArgs>(args: SelectSubset<T, MangaBookmarkUpsertArgs<ExtArgs>>): Prisma__MangaBookmarkClient<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Favorites.
+     * Count the number of MangaBookmarks.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteCountArgs} args - Arguments to filter Favorites to count.
+     * @param {MangaBookmarkCountArgs} args - Arguments to filter MangaBookmarks to count.
      * @example
-     * // Count the number of Favorites
-     * const count = await prisma.favorite.count({
+     * // Count the number of MangaBookmarks
+     * const count = await prisma.mangaBookmark.count({
      *   where: {
-     *     // ... the filter for the Favorites we want to count
+     *     // ... the filter for the MangaBookmarks we want to count
      *   }
      * })
     **/
-    count<T extends FavoriteCountArgs>(
-      args?: Subset<T, FavoriteCountArgs>,
+    count<T extends MangaBookmarkCountArgs>(
+      args?: Subset<T, MangaBookmarkCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], FavoriteCountAggregateOutputType>
+          : GetScalarType<T['select'], MangaBookmarkCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Favorite.
+     * Allows you to perform aggregations operations on a MangaBookmark.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {MangaBookmarkAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -18127,13 +19332,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends FavoriteAggregateArgs>(args: Subset<T, FavoriteAggregateArgs>): Prisma.PrismaPromise<GetFavoriteAggregateType<T>>
+    aggregate<T extends MangaBookmarkAggregateArgs>(args: Subset<T, MangaBookmarkAggregateArgs>): Prisma.PrismaPromise<GetMangaBookmarkAggregateType<T>>
 
     /**
-     * Group by Favorite.
+     * Group by MangaBookmark.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {FavoriteGroupByArgs} args - Group by arguments.
+     * @param {MangaBookmarkGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -18148,14 +19353,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends FavoriteGroupByArgs,
+      T extends MangaBookmarkGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: FavoriteGroupByArgs['orderBy'] }
-        : { orderBy?: FavoriteGroupByArgs['orderBy'] },
+        ? { orderBy: MangaBookmarkGroupByArgs['orderBy'] }
+        : { orderBy?: MangaBookmarkGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -18204,24 +19409,23 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, FavoriteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetFavoriteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, MangaBookmarkGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMangaBookmarkGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Favorite model
+   * Fields of the MangaBookmark model
    */
-  readonly fields: FavoriteFieldRefs;
+  readonly fields: MangaBookmarkFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Favorite.
+   * The delegate class that acts as a "Promise-like" for MangaBookmark.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__FavoriteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__MangaBookmarkClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    manga<T extends Favorite$mangaArgs<ExtArgs> = {}>(args?: Subset<T, Favorite$mangaArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    chapter<T extends Favorite$chapterArgs<ExtArgs> = {}>(args?: Subset<T, Favorite$chapterArgs<ExtArgs>>): Prisma__ChapterClient<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    manga<T extends MangaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MangaDefaultArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18248,469 +19452,431 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Favorite model
+   * Fields of the MangaBookmark model
    */
-  interface FavoriteFieldRefs {
-    readonly id: FieldRef<"Favorite", 'String'>
-    readonly userId: FieldRef<"Favorite", 'String'>
-    readonly mangaId: FieldRef<"Favorite", 'String'>
-    readonly chapterId: FieldRef<"Favorite", 'String'>
-    readonly createdAt: FieldRef<"Favorite", 'DateTime'>
-    readonly updatedAt: FieldRef<"Favorite", 'DateTime'>
+  interface MangaBookmarkFieldRefs {
+    readonly id: FieldRef<"MangaBookmark", 'String'>
+    readonly userId: FieldRef<"MangaBookmark", 'String'>
+    readonly mangaId: FieldRef<"MangaBookmark", 'String'>
+    readonly status: FieldRef<"MangaBookmark", 'BookmarkStatus'>
+    readonly createdAt: FieldRef<"MangaBookmark", 'DateTime'>
+    readonly updatedAt: FieldRef<"MangaBookmark", 'DateTime'>
   }
     
 
   // Custom InputTypes
   /**
-   * Favorite findUnique
+   * MangaBookmark findUnique
    */
-  export type FavoriteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter, which Favorite to fetch.
+     * Filter, which MangaBookmark to fetch.
      */
-    where: FavoriteWhereUniqueInput
+    where: MangaBookmarkWhereUniqueInput
   }
 
   /**
-   * Favorite findUniqueOrThrow
+   * MangaBookmark findUniqueOrThrow
    */
-  export type FavoriteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter, which Favorite to fetch.
+     * Filter, which MangaBookmark to fetch.
      */
-    where: FavoriteWhereUniqueInput
+    where: MangaBookmarkWhereUniqueInput
   }
 
   /**
-   * Favorite findFirst
+   * MangaBookmark findFirst
    */
-  export type FavoriteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter, which Favorite to fetch.
+     * Filter, which MangaBookmark to fetch.
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Favorites to fetch.
+     * Determine the order of MangaBookmarks to fetch.
      */
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Favorites.
+     * Sets the position for searching for MangaBookmarks.
      */
-    cursor?: FavoriteWhereUniqueInput
+    cursor?: MangaBookmarkWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Favorites from the position of the cursor.
+     * Take `±n` MangaBookmarks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Favorites.
+     * Skip the first `n` MangaBookmarks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Favorites.
+     * Filter by unique combinations of MangaBookmarks.
      */
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: MangaBookmarkScalarFieldEnum | MangaBookmarkScalarFieldEnum[]
   }
 
   /**
-   * Favorite findFirstOrThrow
+   * MangaBookmark findFirstOrThrow
    */
-  export type FavoriteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter, which Favorite to fetch.
+     * Filter, which MangaBookmark to fetch.
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Favorites to fetch.
+     * Determine the order of MangaBookmarks to fetch.
      */
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Favorites.
+     * Sets the position for searching for MangaBookmarks.
      */
-    cursor?: FavoriteWhereUniqueInput
+    cursor?: MangaBookmarkWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Favorites from the position of the cursor.
+     * Take `±n` MangaBookmarks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Favorites.
+     * Skip the first `n` MangaBookmarks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Favorites.
+     * Filter by unique combinations of MangaBookmarks.
      */
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: MangaBookmarkScalarFieldEnum | MangaBookmarkScalarFieldEnum[]
   }
 
   /**
-   * Favorite findMany
+   * MangaBookmark findMany
    */
-  export type FavoriteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter, which Favorites to fetch.
+     * Filter, which MangaBookmarks to fetch.
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Favorites to fetch.
+     * Determine the order of MangaBookmarks to fetch.
      */
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Favorites.
+     * Sets the position for listing MangaBookmarks.
      */
-    cursor?: FavoriteWhereUniqueInput
+    cursor?: MangaBookmarkWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Favorites from the position of the cursor.
+     * Take `±n` MangaBookmarks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Favorites.
+     * Skip the first `n` MangaBookmarks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Favorites.
+     * Filter by unique combinations of MangaBookmarks.
      */
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: MangaBookmarkScalarFieldEnum | MangaBookmarkScalarFieldEnum[]
   }
 
   /**
-   * Favorite create
+   * MangaBookmark create
    */
-  export type FavoriteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * The data needed to create a Favorite.
+     * The data needed to create a MangaBookmark.
      */
-    data: XOR<FavoriteCreateInput, FavoriteUncheckedCreateInput>
+    data: XOR<MangaBookmarkCreateInput, MangaBookmarkUncheckedCreateInput>
   }
 
   /**
-   * Favorite createMany
+   * MangaBookmark createMany
    */
-  export type FavoriteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Favorites.
+     * The data used to create many MangaBookmarks.
      */
-    data: FavoriteCreateManyInput | FavoriteCreateManyInput[]
+    data: MangaBookmarkCreateManyInput | MangaBookmarkCreateManyInput[]
     skipDuplicates?: boolean
   }
 
   /**
-   * Favorite createManyAndReturn
+   * MangaBookmark createManyAndReturn
    */
-  export type FavoriteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelectCreateManyAndReturn<ExtArgs> | null
+    select?: MangaBookmarkSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
-     * The data used to create many Favorites.
+     * The data used to create many MangaBookmarks.
      */
-    data: FavoriteCreateManyInput | FavoriteCreateManyInput[]
+    data: MangaBookmarkCreateManyInput | MangaBookmarkCreateManyInput[]
     skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: MangaBookmarkIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Favorite update
+   * MangaBookmark update
    */
-  export type FavoriteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * The data needed to update a Favorite.
+     * The data needed to update a MangaBookmark.
      */
-    data: XOR<FavoriteUpdateInput, FavoriteUncheckedUpdateInput>
+    data: XOR<MangaBookmarkUpdateInput, MangaBookmarkUncheckedUpdateInput>
     /**
-     * Choose, which Favorite to update.
+     * Choose, which MangaBookmark to update.
      */
-    where: FavoriteWhereUniqueInput
+    where: MangaBookmarkWhereUniqueInput
   }
 
   /**
-   * Favorite updateMany
+   * MangaBookmark updateMany
    */
-  export type FavoriteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Favorites.
+     * The data used to update MangaBookmarks.
      */
-    data: XOR<FavoriteUpdateManyMutationInput, FavoriteUncheckedUpdateManyInput>
+    data: XOR<MangaBookmarkUpdateManyMutationInput, MangaBookmarkUncheckedUpdateManyInput>
     /**
-     * Filter which Favorites to update
+     * Filter which MangaBookmarks to update
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
-     * Limit how many Favorites to update.
+     * Limit how many MangaBookmarks to update.
      */
     limit?: number
   }
 
   /**
-   * Favorite updateManyAndReturn
+   * MangaBookmark updateManyAndReturn
    */
-  export type FavoriteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: MangaBookmarkSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
-     * The data used to update Favorites.
+     * The data used to update MangaBookmarks.
      */
-    data: XOR<FavoriteUpdateManyMutationInput, FavoriteUncheckedUpdateManyInput>
+    data: XOR<MangaBookmarkUpdateManyMutationInput, MangaBookmarkUncheckedUpdateManyInput>
     /**
-     * Filter which Favorites to update
+     * Filter which MangaBookmarks to update
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
-     * Limit how many Favorites to update.
+     * Limit how many MangaBookmarks to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: MangaBookmarkIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Favorite upsert
+   * MangaBookmark upsert
    */
-  export type FavoriteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * The filter to search for the Favorite to update in case it exists.
+     * The filter to search for the MangaBookmark to update in case it exists.
      */
-    where: FavoriteWhereUniqueInput
+    where: MangaBookmarkWhereUniqueInput
     /**
-     * In case the Favorite found by the `where` argument doesn't exist, create a new Favorite with this data.
+     * In case the MangaBookmark found by the `where` argument doesn't exist, create a new MangaBookmark with this data.
      */
-    create: XOR<FavoriteCreateInput, FavoriteUncheckedCreateInput>
+    create: XOR<MangaBookmarkCreateInput, MangaBookmarkUncheckedCreateInput>
     /**
-     * In case the Favorite was found with the provided `where` argument, update it with this data.
+     * In case the MangaBookmark was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<FavoriteUpdateInput, FavoriteUncheckedUpdateInput>
+    update: XOR<MangaBookmarkUpdateInput, MangaBookmarkUncheckedUpdateInput>
   }
 
   /**
-   * Favorite delete
+   * MangaBookmark delete
    */
-  export type FavoriteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
     /**
-     * Filter which Favorite to delete.
+     * Filter which MangaBookmark to delete.
      */
-    where: FavoriteWhereUniqueInput
+    where: MangaBookmarkWhereUniqueInput
   }
 
   /**
-   * Favorite deleteMany
+   * MangaBookmark deleteMany
    */
-  export type FavoriteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Favorites to delete
+     * Filter which MangaBookmarks to delete
      */
-    where?: FavoriteWhereInput
+    where?: MangaBookmarkWhereInput
     /**
-     * Limit how many Favorites to delete.
+     * Limit how many MangaBookmarks to delete.
      */
     limit?: number
   }
 
   /**
-   * Favorite.manga
+   * MangaBookmark without action
    */
-  export type Favorite$mangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaBookmarkDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Manga
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: MangaSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Manga
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: MangaOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: MangaInclude<ExtArgs> | null
-    where?: MangaWhereInput
-  }
-
-  /**
-   * Favorite.chapter
-   */
-  export type Favorite$chapterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Chapter
-     */
-    select?: ChapterSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Chapter
-     */
-    omit?: ChapterOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: ChapterInclude<ExtArgs> | null
-    where?: ChapterWhereInput
-  }
-
-  /**
-   * Favorite without action
-   */
-  export type FavoriteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Favorite
-     */
-    select?: FavoriteSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Favorite
-     */
-    omit?: FavoriteOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: FavoriteInclude<ExtArgs> | null
+    include?: MangaBookmarkInclude<ExtArgs> | null
   }
 
 
@@ -21020,6 +22186,1077 @@ export namespace Prisma {
 
 
   /**
+   * Model MangaFavorite
+   */
+
+  export type AggregateMangaFavorite = {
+    _count: MangaFavoriteCountAggregateOutputType | null
+    _min: MangaFavoriteMinAggregateOutputType | null
+    _max: MangaFavoriteMaxAggregateOutputType | null
+  }
+
+  export type MangaFavoriteMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    mangaId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaFavoriteMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    mangaId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type MangaFavoriteCountAggregateOutputType = {
+    id: number
+    userId: number
+    mangaId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type MangaFavoriteMinAggregateInputType = {
+    id?: true
+    userId?: true
+    mangaId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaFavoriteMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    mangaId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type MangaFavoriteCountAggregateInputType = {
+    id?: true
+    userId?: true
+    mangaId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type MangaFavoriteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaFavorite to aggregate.
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaFavorites to fetch.
+     */
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MangaFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MangaFavorites
+    **/
+    _count?: true | MangaFavoriteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MangaFavoriteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MangaFavoriteMaxAggregateInputType
+  }
+
+  export type GetMangaFavoriteAggregateType<T extends MangaFavoriteAggregateArgs> = {
+        [P in keyof T & keyof AggregateMangaFavorite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMangaFavorite[P]>
+      : GetScalarType<T[P], AggregateMangaFavorite[P]>
+  }
+
+
+
+
+  export type MangaFavoriteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MangaFavoriteWhereInput
+    orderBy?: MangaFavoriteOrderByWithAggregationInput | MangaFavoriteOrderByWithAggregationInput[]
+    by: MangaFavoriteScalarFieldEnum[] | MangaFavoriteScalarFieldEnum
+    having?: MangaFavoriteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MangaFavoriteCountAggregateInputType | true
+    _min?: MangaFavoriteMinAggregateInputType
+    _max?: MangaFavoriteMaxAggregateInputType
+  }
+
+  export type MangaFavoriteGroupByOutputType = {
+    id: string
+    userId: string
+    mangaId: string
+    createdAt: Date
+    updatedAt: Date
+    _count: MangaFavoriteCountAggregateOutputType | null
+    _min: MangaFavoriteMinAggregateOutputType | null
+    _max: MangaFavoriteMaxAggregateOutputType | null
+  }
+
+  type GetMangaFavoriteGroupByPayload<T extends MangaFavoriteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MangaFavoriteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MangaFavoriteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MangaFavoriteGroupByOutputType[P]>
+            : GetScalarType<T[P], MangaFavoriteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MangaFavoriteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    mangaId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaFavorite"]>
+
+  export type MangaFavoriteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    mangaId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaFavorite"]>
+
+  export type MangaFavoriteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    mangaId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mangaFavorite"]>
+
+  export type MangaFavoriteSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    mangaId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type MangaFavoriteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "mangaId" | "createdAt" | "updatedAt", ExtArgs["result"]["mangaFavorite"]>
+  export type MangaFavoriteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }
+  export type MangaFavoriteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }
+  export type MangaFavoriteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    manga?: boolean | MangaDefaultArgs<ExtArgs>
+  }
+
+  export type $MangaFavoritePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MangaFavorite"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      manga: Prisma.$MangaPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      mangaId: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["mangaFavorite"]>
+    composites: {}
+  }
+
+  type MangaFavoriteGetPayload<S extends boolean | null | undefined | MangaFavoriteDefaultArgs> = $Result.GetResult<Prisma.$MangaFavoritePayload, S>
+
+  type MangaFavoriteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MangaFavoriteFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MangaFavoriteCountAggregateInputType | true
+    }
+
+  export interface MangaFavoriteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MangaFavorite'], meta: { name: 'MangaFavorite' } }
+    /**
+     * Find zero or one MangaFavorite that matches the filter.
+     * @param {MangaFavoriteFindUniqueArgs} args - Arguments to find a MangaFavorite
+     * @example
+     * // Get one MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MangaFavoriteFindUniqueArgs>(args: SelectSubset<T, MangaFavoriteFindUniqueArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MangaFavorite that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MangaFavoriteFindUniqueOrThrowArgs} args - Arguments to find a MangaFavorite
+     * @example
+     * // Get one MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MangaFavoriteFindUniqueOrThrowArgs>(args: SelectSubset<T, MangaFavoriteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaFavorite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteFindFirstArgs} args - Arguments to find a MangaFavorite
+     * @example
+     * // Get one MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MangaFavoriteFindFirstArgs>(args?: SelectSubset<T, MangaFavoriteFindFirstArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MangaFavorite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteFindFirstOrThrowArgs} args - Arguments to find a MangaFavorite
+     * @example
+     * // Get one MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MangaFavoriteFindFirstOrThrowArgs>(args?: SelectSubset<T, MangaFavoriteFindFirstOrThrowArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MangaFavorites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MangaFavorites
+     * const mangaFavorites = await prisma.mangaFavorite.findMany()
+     * 
+     * // Get first 10 MangaFavorites
+     * const mangaFavorites = await prisma.mangaFavorite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mangaFavoriteWithIdOnly = await prisma.mangaFavorite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MangaFavoriteFindManyArgs>(args?: SelectSubset<T, MangaFavoriteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MangaFavorite.
+     * @param {MangaFavoriteCreateArgs} args - Arguments to create a MangaFavorite.
+     * @example
+     * // Create one MangaFavorite
+     * const MangaFavorite = await prisma.mangaFavorite.create({
+     *   data: {
+     *     // ... data to create a MangaFavorite
+     *   }
+     * })
+     * 
+     */
+    create<T extends MangaFavoriteCreateArgs>(args: SelectSubset<T, MangaFavoriteCreateArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MangaFavorites.
+     * @param {MangaFavoriteCreateManyArgs} args - Arguments to create many MangaFavorites.
+     * @example
+     * // Create many MangaFavorites
+     * const mangaFavorite = await prisma.mangaFavorite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MangaFavoriteCreateManyArgs>(args?: SelectSubset<T, MangaFavoriteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MangaFavorites and returns the data saved in the database.
+     * @param {MangaFavoriteCreateManyAndReturnArgs} args - Arguments to create many MangaFavorites.
+     * @example
+     * // Create many MangaFavorites
+     * const mangaFavorite = await prisma.mangaFavorite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MangaFavorites and only return the `id`
+     * const mangaFavoriteWithIdOnly = await prisma.mangaFavorite.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MangaFavoriteCreateManyAndReturnArgs>(args?: SelectSubset<T, MangaFavoriteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MangaFavorite.
+     * @param {MangaFavoriteDeleteArgs} args - Arguments to delete one MangaFavorite.
+     * @example
+     * // Delete one MangaFavorite
+     * const MangaFavorite = await prisma.mangaFavorite.delete({
+     *   where: {
+     *     // ... filter to delete one MangaFavorite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MangaFavoriteDeleteArgs>(args: SelectSubset<T, MangaFavoriteDeleteArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MangaFavorite.
+     * @param {MangaFavoriteUpdateArgs} args - Arguments to update one MangaFavorite.
+     * @example
+     * // Update one MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MangaFavoriteUpdateArgs>(args: SelectSubset<T, MangaFavoriteUpdateArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MangaFavorites.
+     * @param {MangaFavoriteDeleteManyArgs} args - Arguments to filter MangaFavorites to delete.
+     * @example
+     * // Delete a few MangaFavorites
+     * const { count } = await prisma.mangaFavorite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MangaFavoriteDeleteManyArgs>(args?: SelectSubset<T, MangaFavoriteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MangaFavorites
+     * const mangaFavorite = await prisma.mangaFavorite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MangaFavoriteUpdateManyArgs>(args: SelectSubset<T, MangaFavoriteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MangaFavorites and returns the data updated in the database.
+     * @param {MangaFavoriteUpdateManyAndReturnArgs} args - Arguments to update many MangaFavorites.
+     * @example
+     * // Update many MangaFavorites
+     * const mangaFavorite = await prisma.mangaFavorite.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MangaFavorites and only return the `id`
+     * const mangaFavoriteWithIdOnly = await prisma.mangaFavorite.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MangaFavoriteUpdateManyAndReturnArgs>(args: SelectSubset<T, MangaFavoriteUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MangaFavorite.
+     * @param {MangaFavoriteUpsertArgs} args - Arguments to update or create a MangaFavorite.
+     * @example
+     * // Update or create a MangaFavorite
+     * const mangaFavorite = await prisma.mangaFavorite.upsert({
+     *   create: {
+     *     // ... data to create a MangaFavorite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MangaFavorite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MangaFavoriteUpsertArgs>(args: SelectSubset<T, MangaFavoriteUpsertArgs<ExtArgs>>): Prisma__MangaFavoriteClient<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MangaFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteCountArgs} args - Arguments to filter MangaFavorites to count.
+     * @example
+     * // Count the number of MangaFavorites
+     * const count = await prisma.mangaFavorite.count({
+     *   where: {
+     *     // ... the filter for the MangaFavorites we want to count
+     *   }
+     * })
+    **/
+    count<T extends MangaFavoriteCountArgs>(
+      args?: Subset<T, MangaFavoriteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MangaFavoriteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MangaFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MangaFavoriteAggregateArgs>(args: Subset<T, MangaFavoriteAggregateArgs>): Prisma.PrismaPromise<GetMangaFavoriteAggregateType<T>>
+
+    /**
+     * Group by MangaFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MangaFavoriteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MangaFavoriteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MangaFavoriteGroupByArgs['orderBy'] }
+        : { orderBy?: MangaFavoriteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MangaFavoriteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMangaFavoriteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MangaFavorite model
+   */
+  readonly fields: MangaFavoriteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MangaFavorite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MangaFavoriteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    manga<T extends MangaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, MangaDefaultArgs<ExtArgs>>): Prisma__MangaClient<$Result.GetResult<Prisma.$MangaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MangaFavorite model
+   */
+  interface MangaFavoriteFieldRefs {
+    readonly id: FieldRef<"MangaFavorite", 'String'>
+    readonly userId: FieldRef<"MangaFavorite", 'String'>
+    readonly mangaId: FieldRef<"MangaFavorite", 'String'>
+    readonly createdAt: FieldRef<"MangaFavorite", 'DateTime'>
+    readonly updatedAt: FieldRef<"MangaFavorite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MangaFavorite findUnique
+   */
+  export type MangaFavoriteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaFavorite to fetch.
+     */
+    where: MangaFavoriteWhereUniqueInput
+  }
+
+  /**
+   * MangaFavorite findUniqueOrThrow
+   */
+  export type MangaFavoriteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaFavorite to fetch.
+     */
+    where: MangaFavoriteWhereUniqueInput
+  }
+
+  /**
+   * MangaFavorite findFirst
+   */
+  export type MangaFavoriteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaFavorite to fetch.
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaFavorites to fetch.
+     */
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaFavorites.
+     */
+    cursor?: MangaFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaFavorites.
+     */
+    distinct?: MangaFavoriteScalarFieldEnum | MangaFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * MangaFavorite findFirstOrThrow
+   */
+  export type MangaFavoriteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaFavorite to fetch.
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaFavorites to fetch.
+     */
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MangaFavorites.
+     */
+    cursor?: MangaFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaFavorites.
+     */
+    distinct?: MangaFavoriteScalarFieldEnum | MangaFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * MangaFavorite findMany
+   */
+  export type MangaFavoriteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter, which MangaFavorites to fetch.
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MangaFavorites to fetch.
+     */
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MangaFavorites.
+     */
+    cursor?: MangaFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MangaFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MangaFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MangaFavorites.
+     */
+    distinct?: MangaFavoriteScalarFieldEnum | MangaFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * MangaFavorite create
+   */
+  export type MangaFavoriteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MangaFavorite.
+     */
+    data: XOR<MangaFavoriteCreateInput, MangaFavoriteUncheckedCreateInput>
+  }
+
+  /**
+   * MangaFavorite createMany
+   */
+  export type MangaFavoriteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MangaFavorites.
+     */
+    data: MangaFavoriteCreateManyInput | MangaFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MangaFavorite createManyAndReturn
+   */
+  export type MangaFavoriteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * The data used to create many MangaFavorites.
+     */
+    data: MangaFavoriteCreateManyInput | MangaFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaFavorite update
+   */
+  export type MangaFavoriteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MangaFavorite.
+     */
+    data: XOR<MangaFavoriteUpdateInput, MangaFavoriteUncheckedUpdateInput>
+    /**
+     * Choose, which MangaFavorite to update.
+     */
+    where: MangaFavoriteWhereUniqueInput
+  }
+
+  /**
+   * MangaFavorite updateMany
+   */
+  export type MangaFavoriteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MangaFavorites.
+     */
+    data: XOR<MangaFavoriteUpdateManyMutationInput, MangaFavoriteUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaFavorites to update
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * Limit how many MangaFavorites to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaFavorite updateManyAndReturn
+   */
+  export type MangaFavoriteUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * The data used to update MangaFavorites.
+     */
+    data: XOR<MangaFavoriteUpdateManyMutationInput, MangaFavoriteUncheckedUpdateManyInput>
+    /**
+     * Filter which MangaFavorites to update
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * Limit how many MangaFavorites to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MangaFavorite upsert
+   */
+  export type MangaFavoriteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MangaFavorite to update in case it exists.
+     */
+    where: MangaFavoriteWhereUniqueInput
+    /**
+     * In case the MangaFavorite found by the `where` argument doesn't exist, create a new MangaFavorite with this data.
+     */
+    create: XOR<MangaFavoriteCreateInput, MangaFavoriteUncheckedCreateInput>
+    /**
+     * In case the MangaFavorite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MangaFavoriteUpdateInput, MangaFavoriteUncheckedUpdateInput>
+  }
+
+  /**
+   * MangaFavorite delete
+   */
+  export type MangaFavoriteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    /**
+     * Filter which MangaFavorite to delete.
+     */
+    where: MangaFavoriteWhereUniqueInput
+  }
+
+  /**
+   * MangaFavorite deleteMany
+   */
+  export type MangaFavoriteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MangaFavorites to delete
+     */
+    where?: MangaFavoriteWhereInput
+    /**
+     * Limit how many MangaFavorites to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MangaFavorite without action
+   */
+  export type MangaFavoriteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model Manga
    */
 
@@ -21437,8 +23674,8 @@ export namespace Prisma {
       type: Prisma.$ComictypePayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs>
       chapters: Prisma.$ChapterPayload<ExtArgs>[]
-      bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
-      favorites: Prisma.$FavoritePayload<ExtArgs>[]
+      bookmarks: Prisma.$MangaBookmarkPayload<ExtArgs>[]
+      favorites: Prisma.$MangaFavoritePayload<ExtArgs>[]
       ratings: Prisma.$RatingPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
       comments: Prisma.$MangaCommentPayload<ExtArgs>[]
@@ -21862,8 +24099,8 @@ export namespace Prisma {
     type<T extends Manga$typeArgs<ExtArgs> = {}>(args?: Subset<T, Manga$typeArgs<ExtArgs>>): Prisma__ComictypeClient<$Result.GetResult<Prisma.$ComictypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     chapters<T extends Manga$chaptersArgs<ExtArgs> = {}>(args?: Subset<T, Manga$chaptersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    bookmarks<T extends Manga$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, Manga$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    favorites<T extends Manga$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Manga$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bookmarks<T extends Manga$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, Manga$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    favorites<T extends Manga$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, Manga$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ratings<T extends Manga$ratingsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends Manga$postsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends Manga$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -22364,23 +24601,23 @@ export namespace Prisma {
    */
   export type Manga$bookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Bookmark
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: BookmarkSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Bookmark
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: BookmarkOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: BookmarkInclude<ExtArgs> | null
-    where?: BookmarkWhereInput
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    cursor?: BookmarkWhereUniqueInput
+    include?: MangaBookmarkInclude<ExtArgs> | null
+    where?: MangaBookmarkWhereInput
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
+    cursor?: MangaBookmarkWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
+    distinct?: MangaBookmarkScalarFieldEnum | MangaBookmarkScalarFieldEnum[]
   }
 
   /**
@@ -22388,23 +24625,23 @@ export namespace Prisma {
    */
   export type Manga$favoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the MangaFavorite
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: MangaFavoriteSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the MangaFavorite
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: MangaFavoriteOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
-    where?: FavoriteWhereInput
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
-    cursor?: FavoriteWhereUniqueInput
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    where?: MangaFavoriteWhereInput
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    cursor?: MangaFavoriteWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: MangaFavoriteScalarFieldEnum | MangaFavoriteScalarFieldEnum[]
   }
 
   /**
@@ -36240,8 +38477,10 @@ export namespace Prisma {
     postReactions?: boolean | User$postReactionsArgs<ExtArgs>
     ratings?: boolean | User$ratingsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
-    bookmarks?: boolean | User$bookmarksArgs<ExtArgs>
-    favorites?: boolean | User$favoritesArgs<ExtArgs>
+    mangabookmarks?: boolean | User$mangabookmarksArgs<ExtArgs>
+    chapterbookmarks?: boolean | User$chapterbookmarksArgs<ExtArgs>
+    mangaFavorites?: boolean | User$mangaFavoritesArgs<ExtArgs>
+    chapterFavorites?: boolean | User$chapterFavoritesArgs<ExtArgs>
     role?: boolean | User$roleArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
@@ -36352,8 +38591,10 @@ export namespace Prisma {
     postReactions?: boolean | User$postReactionsArgs<ExtArgs>
     ratings?: boolean | User$ratingsArgs<ExtArgs>
     posts?: boolean | User$postsArgs<ExtArgs>
-    bookmarks?: boolean | User$bookmarksArgs<ExtArgs>
-    favorites?: boolean | User$favoritesArgs<ExtArgs>
+    mangabookmarks?: boolean | User$mangabookmarksArgs<ExtArgs>
+    chapterbookmarks?: boolean | User$chapterbookmarksArgs<ExtArgs>
+    mangaFavorites?: boolean | User$mangaFavoritesArgs<ExtArgs>
+    chapterFavorites?: boolean | User$chapterFavoritesArgs<ExtArgs>
     role?: boolean | User$roleArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -36379,8 +38620,10 @@ export namespace Prisma {
       postReactions: Prisma.$PostReactionPayload<ExtArgs>[]
       ratings: Prisma.$RatingPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
-      bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
-      favorites: Prisma.$FavoritePayload<ExtArgs>[]
+      mangabookmarks: Prisma.$MangaBookmarkPayload<ExtArgs>[]
+      chapterbookmarks: Prisma.$ChapterBookmarkPayload<ExtArgs>[]
+      mangaFavorites: Prisma.$MangaFavoritePayload<ExtArgs>[]
+      chapterFavorites: Prisma.$ChapterFavoritePayload<ExtArgs>[]
       role: Prisma.$RolePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -36817,8 +39060,10 @@ export namespace Prisma {
     postReactions<T extends User$postReactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$postReactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostReactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ratings<T extends User$ratingsArgs<ExtArgs> = {}>(args?: Subset<T, User$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    bookmarks<T extends User$bookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    favorites<T extends User$favoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mangabookmarks<T extends User$mangabookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$mangabookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chapterbookmarks<T extends User$chapterbookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterbookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mangaFavorites<T extends User$mangaFavoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$mangaFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    chapterFavorites<T extends User$chapterFavoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     role<T extends User$roleArgs<ExtArgs> = {}>(args?: Subset<T, User$roleArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -37565,51 +39810,99 @@ export namespace Prisma {
   }
 
   /**
-   * User.bookmarks
+   * User.mangabookmarks
    */
-  export type User$bookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$mangabookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Bookmark
+     * Select specific fields to fetch from the MangaBookmark
      */
-    select?: BookmarkSelect<ExtArgs> | null
+    select?: MangaBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Bookmark
+     * Omit specific fields from the MangaBookmark
      */
-    omit?: BookmarkOmit<ExtArgs> | null
+    omit?: MangaBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: BookmarkInclude<ExtArgs> | null
-    where?: BookmarkWhereInput
-    orderBy?: BookmarkOrderByWithRelationInput | BookmarkOrderByWithRelationInput[]
-    cursor?: BookmarkWhereUniqueInput
+    include?: MangaBookmarkInclude<ExtArgs> | null
+    where?: MangaBookmarkWhereInput
+    orderBy?: MangaBookmarkOrderByWithRelationInput | MangaBookmarkOrderByWithRelationInput[]
+    cursor?: MangaBookmarkWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: BookmarkScalarFieldEnum | BookmarkScalarFieldEnum[]
+    distinct?: MangaBookmarkScalarFieldEnum | MangaBookmarkScalarFieldEnum[]
   }
 
   /**
-   * User.favorites
+   * User.chapterbookmarks
    */
-  export type User$favoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$chapterbookmarksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Favorite
+     * Select specific fields to fetch from the ChapterBookmark
      */
-    select?: FavoriteSelect<ExtArgs> | null
+    select?: ChapterBookmarkSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Favorite
+     * Omit specific fields from the ChapterBookmark
      */
-    omit?: FavoriteOmit<ExtArgs> | null
+    omit?: ChapterBookmarkOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: FavoriteInclude<ExtArgs> | null
-    where?: FavoriteWhereInput
-    orderBy?: FavoriteOrderByWithRelationInput | FavoriteOrderByWithRelationInput[]
-    cursor?: FavoriteWhereUniqueInput
+    include?: ChapterBookmarkInclude<ExtArgs> | null
+    where?: ChapterBookmarkWhereInput
+    orderBy?: ChapterBookmarkOrderByWithRelationInput | ChapterBookmarkOrderByWithRelationInput[]
+    cursor?: ChapterBookmarkWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: FavoriteScalarFieldEnum | FavoriteScalarFieldEnum[]
+    distinct?: ChapterBookmarkScalarFieldEnum | ChapterBookmarkScalarFieldEnum[]
+  }
+
+  /**
+   * User.mangaFavorites
+   */
+  export type User$mangaFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MangaFavorite
+     */
+    select?: MangaFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MangaFavorite
+     */
+    omit?: MangaFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MangaFavoriteInclude<ExtArgs> | null
+    where?: MangaFavoriteWhereInput
+    orderBy?: MangaFavoriteOrderByWithRelationInput | MangaFavoriteOrderByWithRelationInput[]
+    cursor?: MangaFavoriteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MangaFavoriteScalarFieldEnum | MangaFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * User.chapterFavorites
+   */
+  export type User$chapterFavoritesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ChapterFavorite
+     */
+    select?: ChapterFavoriteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ChapterFavorite
+     */
+    omit?: ChapterFavoriteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ChapterFavoriteInclude<ExtArgs> | null
+    where?: ChapterFavoriteWhereInput
+    orderBy?: ChapterFavoriteOrderByWithRelationInput | ChapterFavoriteOrderByWithRelationInput[]
+    cursor?: ChapterFavoriteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
   }
 
   /**
@@ -37683,19 +39976,6 @@ export namespace Prisma {
   export type AuthorMangaScalarFieldEnum = (typeof AuthorMangaScalarFieldEnum)[keyof typeof AuthorMangaScalarFieldEnum]
 
 
-  export const BookmarkScalarFieldEnum: {
-    id: 'id',
-    userId: 'userId',
-    mangaId: 'mangaId',
-    chapterId: 'chapterId',
-    status: 'status',
-    createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
-  };
-
-  export type BookmarkScalarFieldEnum = (typeof BookmarkScalarFieldEnum)[keyof typeof BookmarkScalarFieldEnum]
-
-
   export const CategoryScalarFieldEnum: {
     id: 'id',
     name: 'name',
@@ -37713,6 +39993,18 @@ export namespace Prisma {
   };
 
   export type CategoryMangaScalarFieldEnum = (typeof CategoryMangaScalarFieldEnum)[keyof typeof CategoryMangaScalarFieldEnum]
+
+
+  export const ChapterBookmarkScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    chapterId: 'chapterId',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChapterBookmarkScalarFieldEnum = (typeof ChapterBookmarkScalarFieldEnum)[keyof typeof ChapterBookmarkScalarFieldEnum]
 
 
   export const ChapterCommentImageScalarFieldEnum: {
@@ -37738,6 +40030,17 @@ export namespace Prisma {
   };
 
   export type ChapterCommentScalarFieldEnum = (typeof ChapterCommentScalarFieldEnum)[keyof typeof ChapterCommentScalarFieldEnum]
+
+
+  export const ChapterFavoriteScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    chapterId: 'chapterId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ChapterFavoriteScalarFieldEnum = (typeof ChapterFavoriteScalarFieldEnum)[keyof typeof ChapterFavoriteScalarFieldEnum]
 
 
   export const ChapterScalarFieldEnum: {
@@ -37803,16 +40106,16 @@ export namespace Prisma {
   export type CommentImageScalarFieldEnum = (typeof CommentImageScalarFieldEnum)[keyof typeof CommentImageScalarFieldEnum]
 
 
-  export const FavoriteScalarFieldEnum: {
+  export const MangaBookmarkScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
     mangaId: 'mangaId',
-    chapterId: 'chapterId',
+    status: 'status',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
-  export type FavoriteScalarFieldEnum = (typeof FavoriteScalarFieldEnum)[keyof typeof FavoriteScalarFieldEnum]
+  export type MangaBookmarkScalarFieldEnum = (typeof MangaBookmarkScalarFieldEnum)[keyof typeof MangaBookmarkScalarFieldEnum]
 
 
   export const MangaCommentImageScalarFieldEnum: {
@@ -37838,6 +40141,17 @@ export namespace Prisma {
   };
 
   export type MangaCommentScalarFieldEnum = (typeof MangaCommentScalarFieldEnum)[keyof typeof MangaCommentScalarFieldEnum]
+
+
+  export const MangaFavoriteScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    mangaId: 'mangaId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type MangaFavoriteScalarFieldEnum = (typeof MangaFavoriteScalarFieldEnum)[keyof typeof MangaFavoriteScalarFieldEnum]
 
 
   export const MangaScalarFieldEnum: {
@@ -38345,79 +40659,6 @@ export namespace Prisma {
     type?: EnumAuthorMangaTypeWithAggregatesFilter<"AuthorManga"> | $Enums.AuthorMangaType
   }
 
-  export type BookmarkWhereInput = {
-    AND?: BookmarkWhereInput | BookmarkWhereInput[]
-    OR?: BookmarkWhereInput[]
-    NOT?: BookmarkWhereInput | BookmarkWhereInput[]
-    id?: StringFilter<"Bookmark"> | string
-    userId?: StringFilter<"Bookmark"> | string
-    mangaId?: StringNullableFilter<"Bookmark"> | string | null
-    chapterId?: StringNullableFilter<"Bookmark"> | string | null
-    status?: EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
-    createdAt?: DateTimeFilter<"Bookmark"> | Date | string
-    updatedAt?: DateTimeFilter<"Bookmark"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
-    chapter?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
-  }
-
-  export type BookmarkOrderByWithRelationInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    mangaId?: SortOrderInput | SortOrder
-    chapterId?: SortOrderInput | SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    user?: UserOrderByWithRelationInput
-    manga?: MangaOrderByWithRelationInput
-    chapter?: ChapterOrderByWithRelationInput
-  }
-
-  export type BookmarkWhereUniqueInput = Prisma.AtLeast<{
-    id?: string
-    userId_mangaId?: BookmarkUserIdMangaIdCompoundUniqueInput
-    userId_chapterId?: BookmarkUserIdChapterIdCompoundUniqueInput
-    AND?: BookmarkWhereInput | BookmarkWhereInput[]
-    OR?: BookmarkWhereInput[]
-    NOT?: BookmarkWhereInput | BookmarkWhereInput[]
-    userId?: StringFilter<"Bookmark"> | string
-    mangaId?: StringNullableFilter<"Bookmark"> | string | null
-    chapterId?: StringNullableFilter<"Bookmark"> | string | null
-    status?: EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
-    createdAt?: DateTimeFilter<"Bookmark"> | Date | string
-    updatedAt?: DateTimeFilter<"Bookmark"> | Date | string
-    user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
-    chapter?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
-  }, "id" | "userId_mangaId" | "userId_chapterId">
-
-  export type BookmarkOrderByWithAggregationInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    mangaId?: SortOrderInput | SortOrder
-    chapterId?: SortOrderInput | SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-    _count?: BookmarkCountOrderByAggregateInput
-    _max?: BookmarkMaxOrderByAggregateInput
-    _min?: BookmarkMinOrderByAggregateInput
-  }
-
-  export type BookmarkScalarWhereWithAggregatesInput = {
-    AND?: BookmarkScalarWhereWithAggregatesInput | BookmarkScalarWhereWithAggregatesInput[]
-    OR?: BookmarkScalarWhereWithAggregatesInput[]
-    NOT?: BookmarkScalarWhereWithAggregatesInput | BookmarkScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Bookmark"> | string
-    userId?: StringWithAggregatesFilter<"Bookmark"> | string
-    mangaId?: StringNullableWithAggregatesFilter<"Bookmark"> | string | null
-    chapterId?: StringNullableWithAggregatesFilter<"Bookmark"> | string | null
-    status?: EnumBookmarkStatusWithAggregatesFilter<"Bookmark"> | $Enums.BookmarkStatus
-    createdAt?: DateTimeWithAggregatesFilter<"Bookmark"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Bookmark"> | Date | string
-  }
-
   export type CategoryWhereInput = {
     AND?: CategoryWhereInput | CategoryWhereInput[]
     OR?: CategoryWhereInput[]
@@ -38515,6 +40756,70 @@ export namespace Prisma {
     NOT?: CategoryMangaScalarWhereWithAggregatesInput | CategoryMangaScalarWhereWithAggregatesInput[]
     mangaId?: StringWithAggregatesFilter<"CategoryManga"> | string
     categoryId?: StringWithAggregatesFilter<"CategoryManga"> | string
+  }
+
+  export type ChapterBookmarkWhereInput = {
+    AND?: ChapterBookmarkWhereInput | ChapterBookmarkWhereInput[]
+    OR?: ChapterBookmarkWhereInput[]
+    NOT?: ChapterBookmarkWhereInput | ChapterBookmarkWhereInput[]
+    id?: StringFilter<"ChapterBookmark"> | string
+    userId?: StringFilter<"ChapterBookmark"> | string
+    chapterId?: StringFilter<"ChapterBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"ChapterBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
+  }
+
+  export type ChapterBookmarkOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    chapter?: ChapterOrderByWithRelationInput
+  }
+
+  export type ChapterBookmarkWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    userId_chapterId?: ChapterBookmarkUserIdChapterIdCompoundUniqueInput
+    AND?: ChapterBookmarkWhereInput | ChapterBookmarkWhereInput[]
+    OR?: ChapterBookmarkWhereInput[]
+    NOT?: ChapterBookmarkWhereInput | ChapterBookmarkWhereInput[]
+    userId?: StringFilter<"ChapterBookmark"> | string
+    chapterId?: StringFilter<"ChapterBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"ChapterBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
+  }, "id" | "userId_chapterId">
+
+  export type ChapterBookmarkOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChapterBookmarkCountOrderByAggregateInput
+    _max?: ChapterBookmarkMaxOrderByAggregateInput
+    _min?: ChapterBookmarkMinOrderByAggregateInput
+  }
+
+  export type ChapterBookmarkScalarWhereWithAggregatesInput = {
+    AND?: ChapterBookmarkScalarWhereWithAggregatesInput | ChapterBookmarkScalarWhereWithAggregatesInput[]
+    OR?: ChapterBookmarkScalarWhereWithAggregatesInput[]
+    NOT?: ChapterBookmarkScalarWhereWithAggregatesInput | ChapterBookmarkScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChapterBookmark"> | string
+    userId?: StringWithAggregatesFilter<"ChapterBookmark"> | string
+    chapterId?: StringWithAggregatesFilter<"ChapterBookmark"> | string
+    status?: EnumBookmarkStatusWithAggregatesFilter<"ChapterBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeWithAggregatesFilter<"ChapterBookmark"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChapterBookmark"> | Date | string
   }
 
   export type ChapterCommentImageWhereInput = {
@@ -38657,6 +40962,64 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"ChapterComment"> | Date | string
   }
 
+  export type ChapterFavoriteWhereInput = {
+    AND?: ChapterFavoriteWhereInput | ChapterFavoriteWhereInput[]
+    OR?: ChapterFavoriteWhereInput[]
+    NOT?: ChapterFavoriteWhereInput | ChapterFavoriteWhereInput[]
+    id?: StringFilter<"ChapterFavorite"> | string
+    userId?: StringFilter<"ChapterFavorite"> | string
+    chapterId?: StringFilter<"ChapterFavorite"> | string
+    createdAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
+  }
+
+  export type ChapterFavoriteOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    chapter?: ChapterOrderByWithRelationInput
+  }
+
+  export type ChapterFavoriteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ChapterFavoriteWhereInput | ChapterFavoriteWhereInput[]
+    OR?: ChapterFavoriteWhereInput[]
+    NOT?: ChapterFavoriteWhereInput | ChapterFavoriteWhereInput[]
+    userId?: StringFilter<"ChapterFavorite"> | string
+    chapterId?: StringFilter<"ChapterFavorite"> | string
+    createdAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
+  }, "id">
+
+  export type ChapterFavoriteOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ChapterFavoriteCountOrderByAggregateInput
+    _max?: ChapterFavoriteMaxOrderByAggregateInput
+    _min?: ChapterFavoriteMinOrderByAggregateInput
+  }
+
+  export type ChapterFavoriteScalarWhereWithAggregatesInput = {
+    AND?: ChapterFavoriteScalarWhereWithAggregatesInput | ChapterFavoriteScalarWhereWithAggregatesInput[]
+    OR?: ChapterFavoriteScalarWhereWithAggregatesInput[]
+    NOT?: ChapterFavoriteScalarWhereWithAggregatesInput | ChapterFavoriteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ChapterFavorite"> | string
+    userId?: StringWithAggregatesFilter<"ChapterFavorite"> | string
+    chapterId?: StringWithAggregatesFilter<"ChapterFavorite"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ChapterFavorite"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ChapterFavorite"> | Date | string
+  }
+
   export type ChapterWhereInput = {
     AND?: ChapterWhereInput | ChapterWhereInput[]
     OR?: ChapterWhereInput[]
@@ -38674,8 +41037,8 @@ export namespace Prisma {
     manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     pages?: PageListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    bookmarks?: ChapterBookmarkListRelationFilter
+    favorites?: ChapterFavoriteListRelationFilter
     comments?: ChapterCommentListRelationFilter
   }
 
@@ -38693,8 +41056,8 @@ export namespace Prisma {
     manga?: MangaOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
     pages?: PageOrderByRelationAggregateInput
-    bookmarks?: BookmarkOrderByRelationAggregateInput
-    favorites?: FavoriteOrderByRelationAggregateInput
+    bookmarks?: ChapterBookmarkOrderByRelationAggregateInput
+    favorites?: ChapterFavoriteOrderByRelationAggregateInput
     comments?: ChapterCommentOrderByRelationAggregateInput
   }
 
@@ -38715,8 +41078,8 @@ export namespace Prisma {
     manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     pages?: PageListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    bookmarks?: ChapterBookmarkListRelationFilter
+    favorites?: ChapterFavoriteListRelationFilter
     comments?: ChapterCommentListRelationFilter
   }, "id">
 
@@ -38999,70 +41362,68 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"CommentImage"> | Date | string
   }
 
-  export type FavoriteWhereInput = {
-    AND?: FavoriteWhereInput | FavoriteWhereInput[]
-    OR?: FavoriteWhereInput[]
-    NOT?: FavoriteWhereInput | FavoriteWhereInput[]
-    id?: StringFilter<"Favorite"> | string
-    userId?: StringFilter<"Favorite"> | string
-    mangaId?: StringNullableFilter<"Favorite"> | string | null
-    chapterId?: StringNullableFilter<"Favorite"> | string | null
-    createdAt?: DateTimeFilter<"Favorite"> | Date | string
-    updatedAt?: DateTimeFilter<"Favorite"> | Date | string
+  export type MangaBookmarkWhereInput = {
+    AND?: MangaBookmarkWhereInput | MangaBookmarkWhereInput[]
+    OR?: MangaBookmarkWhereInput[]
+    NOT?: MangaBookmarkWhereInput | MangaBookmarkWhereInput[]
+    id?: StringFilter<"MangaBookmark"> | string
+    userId?: StringFilter<"MangaBookmark"> | string
+    mangaId?: StringFilter<"MangaBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"MangaBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"MangaBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaBookmark"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
-    chapter?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
+    manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
   }
 
-  export type FavoriteOrderByWithRelationInput = {
+  export type MangaBookmarkOrderByWithRelationInput = {
     id?: SortOrder
     userId?: SortOrder
-    mangaId?: SortOrderInput | SortOrder
-    chapterId?: SortOrderInput | SortOrder
+    mangaId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     manga?: MangaOrderByWithRelationInput
-    chapter?: ChapterOrderByWithRelationInput
   }
 
-  export type FavoriteWhereUniqueInput = Prisma.AtLeast<{
+  export type MangaBookmarkWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    AND?: FavoriteWhereInput | FavoriteWhereInput[]
-    OR?: FavoriteWhereInput[]
-    NOT?: FavoriteWhereInput | FavoriteWhereInput[]
-    userId?: StringFilter<"Favorite"> | string
-    mangaId?: StringNullableFilter<"Favorite"> | string | null
-    chapterId?: StringNullableFilter<"Favorite"> | string | null
-    createdAt?: DateTimeFilter<"Favorite"> | Date | string
-    updatedAt?: DateTimeFilter<"Favorite"> | Date | string
+    userId_mangaId?: MangaBookmarkUserIdMangaIdCompoundUniqueInput
+    AND?: MangaBookmarkWhereInput | MangaBookmarkWhereInput[]
+    OR?: MangaBookmarkWhereInput[]
+    NOT?: MangaBookmarkWhereInput | MangaBookmarkWhereInput[]
+    userId?: StringFilter<"MangaBookmark"> | string
+    mangaId?: StringFilter<"MangaBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"MangaBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"MangaBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaBookmark"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
-    manga?: XOR<MangaNullableScalarRelationFilter, MangaWhereInput> | null
-    chapter?: XOR<ChapterNullableScalarRelationFilter, ChapterWhereInput> | null
-  }, "id">
+    manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
+  }, "id" | "userId_mangaId">
 
-  export type FavoriteOrderByWithAggregationInput = {
+  export type MangaBookmarkOrderByWithAggregationInput = {
     id?: SortOrder
     userId?: SortOrder
-    mangaId?: SortOrderInput | SortOrder
-    chapterId?: SortOrderInput | SortOrder
+    mangaId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    _count?: FavoriteCountOrderByAggregateInput
-    _max?: FavoriteMaxOrderByAggregateInput
-    _min?: FavoriteMinOrderByAggregateInput
+    _count?: MangaBookmarkCountOrderByAggregateInput
+    _max?: MangaBookmarkMaxOrderByAggregateInput
+    _min?: MangaBookmarkMinOrderByAggregateInput
   }
 
-  export type FavoriteScalarWhereWithAggregatesInput = {
-    AND?: FavoriteScalarWhereWithAggregatesInput | FavoriteScalarWhereWithAggregatesInput[]
-    OR?: FavoriteScalarWhereWithAggregatesInput[]
-    NOT?: FavoriteScalarWhereWithAggregatesInput | FavoriteScalarWhereWithAggregatesInput[]
-    id?: StringWithAggregatesFilter<"Favorite"> | string
-    userId?: StringWithAggregatesFilter<"Favorite"> | string
-    mangaId?: StringNullableWithAggregatesFilter<"Favorite"> | string | null
-    chapterId?: StringNullableWithAggregatesFilter<"Favorite"> | string | null
-    createdAt?: DateTimeWithAggregatesFilter<"Favorite"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Favorite"> | Date | string
+  export type MangaBookmarkScalarWhereWithAggregatesInput = {
+    AND?: MangaBookmarkScalarWhereWithAggregatesInput | MangaBookmarkScalarWhereWithAggregatesInput[]
+    OR?: MangaBookmarkScalarWhereWithAggregatesInput[]
+    NOT?: MangaBookmarkScalarWhereWithAggregatesInput | MangaBookmarkScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MangaBookmark"> | string
+    userId?: StringWithAggregatesFilter<"MangaBookmark"> | string
+    mangaId?: StringWithAggregatesFilter<"MangaBookmark"> | string
+    status?: EnumBookmarkStatusWithAggregatesFilter<"MangaBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeWithAggregatesFilter<"MangaBookmark"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MangaBookmark"> | Date | string
   }
 
   export type MangaCommentImageWhereInput = {
@@ -39205,6 +41566,64 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"MangaComment"> | Date | string
   }
 
+  export type MangaFavoriteWhereInput = {
+    AND?: MangaFavoriteWhereInput | MangaFavoriteWhereInput[]
+    OR?: MangaFavoriteWhereInput[]
+    NOT?: MangaFavoriteWhereInput | MangaFavoriteWhereInput[]
+    id?: StringFilter<"MangaFavorite"> | string
+    userId?: StringFilter<"MangaFavorite"> | string
+    mangaId?: StringFilter<"MangaFavorite"> | string
+    createdAt?: DateTimeFilter<"MangaFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaFavorite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
+  }
+
+  export type MangaFavoriteOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    mangaId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    manga?: MangaOrderByWithRelationInput
+  }
+
+  export type MangaFavoriteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: MangaFavoriteWhereInput | MangaFavoriteWhereInput[]
+    OR?: MangaFavoriteWhereInput[]
+    NOT?: MangaFavoriteWhereInput | MangaFavoriteWhereInput[]
+    userId?: StringFilter<"MangaFavorite"> | string
+    mangaId?: StringFilter<"MangaFavorite"> | string
+    createdAt?: DateTimeFilter<"MangaFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaFavorite"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    manga?: XOR<MangaScalarRelationFilter, MangaWhereInput>
+  }, "id">
+
+  export type MangaFavoriteOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    mangaId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: MangaFavoriteCountOrderByAggregateInput
+    _max?: MangaFavoriteMaxOrderByAggregateInput
+    _min?: MangaFavoriteMinOrderByAggregateInput
+  }
+
+  export type MangaFavoriteScalarWhereWithAggregatesInput = {
+    AND?: MangaFavoriteScalarWhereWithAggregatesInput | MangaFavoriteScalarWhereWithAggregatesInput[]
+    OR?: MangaFavoriteScalarWhereWithAggregatesInput[]
+    NOT?: MangaFavoriteScalarWhereWithAggregatesInput | MangaFavoriteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MangaFavorite"> | string
+    userId?: StringWithAggregatesFilter<"MangaFavorite"> | string
+    mangaId?: StringWithAggregatesFilter<"MangaFavorite"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MangaFavorite"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"MangaFavorite"> | Date | string
+  }
+
   export type MangaWhereInput = {
     AND?: MangaWhereInput | MangaWhereInput[]
     OR?: MangaWhereInput[]
@@ -39231,8 +41650,8 @@ export namespace Prisma {
     type?: XOR<ComictypeNullableScalarRelationFilter, ComictypeWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     chapters?: ChapterListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    bookmarks?: MangaBookmarkListRelationFilter
+    favorites?: MangaFavoriteListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     comments?: MangaCommentListRelationFilter
@@ -39263,8 +41682,8 @@ export namespace Prisma {
     type?: ComictypeOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
     chapters?: ChapterOrderByRelationAggregateInput
-    bookmarks?: BookmarkOrderByRelationAggregateInput
-    favorites?: FavoriteOrderByRelationAggregateInput
+    bookmarks?: MangaBookmarkOrderByRelationAggregateInput
+    favorites?: MangaFavoriteOrderByRelationAggregateInput
     ratings?: RatingOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
     comments?: MangaCommentOrderByRelationAggregateInput
@@ -39298,8 +41717,8 @@ export namespace Prisma {
     type?: XOR<ComictypeNullableScalarRelationFilter, ComictypeWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     chapters?: ChapterListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    bookmarks?: MangaBookmarkListRelationFilter
+    favorites?: MangaFavoriteListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     comments?: MangaCommentListRelationFilter
@@ -40159,8 +42578,10 @@ export namespace Prisma {
     postReactions?: PostReactionListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    mangabookmarks?: MangaBookmarkListRelationFilter
+    chapterbookmarks?: ChapterBookmarkListRelationFilter
+    mangaFavorites?: MangaFavoriteListRelationFilter
+    chapterFavorites?: ChapterFavoriteListRelationFilter
     role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
   }
 
@@ -40204,8 +42625,10 @@ export namespace Prisma {
     postReactions?: PostReactionOrderByRelationAggregateInput
     ratings?: RatingOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
-    bookmarks?: BookmarkOrderByRelationAggregateInput
-    favorites?: FavoriteOrderByRelationAggregateInput
+    mangabookmarks?: MangaBookmarkOrderByRelationAggregateInput
+    chapterbookmarks?: ChapterBookmarkOrderByRelationAggregateInput
+    mangaFavorites?: MangaFavoriteOrderByRelationAggregateInput
+    chapterFavorites?: ChapterFavoriteOrderByRelationAggregateInput
     role?: RoleOrderByWithRelationInput
   }
 
@@ -40252,8 +42675,10 @@ export namespace Prisma {
     postReactions?: PostReactionListRelationFilter
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
-    bookmarks?: BookmarkListRelationFilter
-    favorites?: FavoriteListRelationFilter
+    mangabookmarks?: MangaBookmarkListRelationFilter
+    chapterbookmarks?: ChapterBookmarkListRelationFilter
+    mangaFavorites?: MangaFavoriteListRelationFilter
+    chapterFavorites?: ChapterFavoriteListRelationFilter
     role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
   }, "id" | "username" | "email">
 
@@ -40418,73 +42843,6 @@ export namespace Prisma {
     type?: EnumAuthorMangaTypeFieldUpdateOperationsInput | $Enums.AuthorMangaType
   }
 
-  export type BookmarkCreateInput = {
-    id?: string
-    status?: $Enums.BookmarkStatus
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutBookmarksInput
-    manga?: MangaCreateNestedOneWithoutBookmarksInput
-    chapter?: ChapterCreateNestedOneWithoutBookmarksInput
-  }
-
-  export type BookmarkUncheckedCreateInput = {
-    id?: string
-    userId: string
-    mangaId?: string | null
-    chapterId?: string | null
-    status?: $Enums.BookmarkStatus
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type BookmarkUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutBookmarksNestedInput
-    manga?: MangaUpdateOneWithoutBookmarksNestedInput
-    chapter?: ChapterUpdateOneWithoutBookmarksNestedInput
-  }
-
-  export type BookmarkUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BookmarkCreateManyInput = {
-    id?: string
-    userId: string
-    mangaId?: string | null
-    chapterId?: string | null
-    status?: $Enums.BookmarkStatus
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type BookmarkUpdateManyMutationInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BookmarkUncheckedUpdateManyInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
   export type CategoryCreateInput = {
     id?: string
     name: string
@@ -40577,6 +42935,67 @@ export namespace Prisma {
   export type CategoryMangaUncheckedUpdateManyInput = {
     mangaId?: StringFieldUpdateOperationsInput | string
     categoryId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ChapterBookmarkCreateInput = {
+    id?: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterbookmarksInput
+    chapter: ChapterCreateNestedOneWithoutBookmarksInput
+  }
+
+  export type ChapterBookmarkUncheckedCreateInput = {
+    id?: string
+    userId: string
+    chapterId: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterBookmarkUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterbookmarksNestedInput
+    chapter?: ChapterUpdateOneRequiredWithoutBookmarksNestedInput
+  }
+
+  export type ChapterBookmarkUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterBookmarkCreateManyInput = {
+    id?: string
+    userId: string
+    chapterId: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterBookmarkUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterBookmarkUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ChapterCommentImageCreateInput = {
@@ -40720,6 +43139,60 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ChapterFavoriteCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutChapterFavoritesInput
+    chapter: ChapterCreateNestedOneWithoutFavoritesInput
+  }
+
+  export type ChapterFavoriteUncheckedCreateInput = {
+    id?: string
+    userId: string
+    chapterId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterFavoriteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterFavoritesNestedInput
+    chapter?: ChapterUpdateOneRequiredWithoutFavoritesNestedInput
+  }
+
+  export type ChapterFavoriteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterFavoriteCreateManyInput = {
+    id?: string
+    userId: string
+    chapterId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterFavoriteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterFavoriteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type ChapterCreateInput = {
     id?: string
     slug?: string | null
@@ -40732,8 +43205,8 @@ export namespace Prisma {
     manga: MangaCreateNestedOneWithoutChaptersInput
     user: UserCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
@@ -40749,8 +43222,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
@@ -40766,8 +43239,8 @@ export namespace Prisma {
     manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
@@ -40783,8 +43256,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
@@ -41078,62 +43551,63 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteCreateInput = {
+  export type MangaBookmarkCreateInput = {
     id?: string
+    status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutFavoritesInput
-    manga?: MangaCreateNestedOneWithoutFavoritesInput
-    chapter?: ChapterCreateNestedOneWithoutFavoritesInput
+    user: UserCreateNestedOneWithoutMangabookmarksInput
+    manga: MangaCreateNestedOneWithoutBookmarksInput
   }
 
-  export type FavoriteUncheckedCreateInput = {
-    id?: string
-    userId: string
-    mangaId?: string | null
-    chapterId?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-  }
-
-  export type FavoriteUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutFavoritesNestedInput
-    manga?: MangaUpdateOneWithoutFavoritesNestedInput
-    chapter?: ChapterUpdateOneWithoutFavoritesNestedInput
-  }
-
-  export type FavoriteUncheckedUpdateInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type FavoriteCreateManyInput = {
+  export type MangaBookmarkUncheckedCreateInput = {
     id?: string
     userId: string
-    mangaId?: string | null
-    chapterId?: string | null
+    mangaId: string
+    status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteUpdateManyMutationInput = {
+  export type MangaBookmarkUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangabookmarksNestedInput
+    manga?: MangaUpdateOneRequiredWithoutBookmarksNestedInput
+  }
+
+  export type MangaBookmarkUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    mangaId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUncheckedUpdateManyInput = {
+  export type MangaBookmarkCreateManyInput = {
+    id?: string
+    userId: string
+    mangaId: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaBookmarkUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaBookmarkUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    mangaId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -41279,6 +43753,60 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type MangaFavoriteCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutMangaFavoritesInput
+    manga: MangaCreateNestedOneWithoutFavoritesInput
+  }
+
+  export type MangaFavoriteUncheckedCreateInput = {
+    id?: string
+    userId: string
+    mangaId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaFavoriteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaFavoritesNestedInput
+    manga?: MangaUpdateOneRequiredWithoutFavoritesNestedInput
+  }
+
+  export type MangaFavoriteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    mangaId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaFavoriteCreateManyInput = {
+    id?: string
+    userId: string
+    mangaId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaFavoriteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaFavoriteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    mangaId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type MangaCreateInput = {
     id?: string
     name: string
@@ -41299,8 +43827,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -41328,8 +43856,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -41357,8 +43885,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -41386,8 +43914,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -42251,8 +44779,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -42296,8 +44826,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -42339,8 +44871,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -42384,8 +44918,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -42617,116 +45153,6 @@ export namespace Prisma {
     _max?: NestedEnumAuthorMangaTypeFilter<$PrismaModel>
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type EnumBookmarkStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumBookmarkStatusFilter<$PrismaModel> | $Enums.BookmarkStatus
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
-  }
-
-  export type MangaNullableScalarRelationFilter = {
-    is?: MangaWhereInput | null
-    isNot?: MangaWhereInput | null
-  }
-
-  export type ChapterNullableScalarRelationFilter = {
-    is?: ChapterWhereInput | null
-    isNot?: ChapterWhereInput | null
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
-  }
-
-  export type BookmarkUserIdMangaIdCompoundUniqueInput = {
-    userId: string
-    mangaId: string
-  }
-
-  export type BookmarkUserIdChapterIdCompoundUniqueInput = {
-    userId: string
-    chapterId: string
-  }
-
-  export type BookmarkCountOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    mangaId?: SortOrder
-    chapterId?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type BookmarkMaxOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    mangaId?: SortOrder
-    chapterId?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type BookmarkMinOrderByAggregateInput = {
-    id?: SortOrder
-    userId?: SortOrder
-    mangaId?: SortOrder
-    chapterId?: SortOrder
-    status?: SortOrder
-    createdAt?: SortOrder
-    updatedAt?: SortOrder
-  }
-
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type EnumBookmarkStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookmarkStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumBookmarkStatusFilter<$PrismaModel>
-    _max?: NestedEnumBookmarkStatusFilter<$PrismaModel>
-  }
-
   export type CategoryMangaListRelationFilter = {
     every?: CategoryMangaWhereInput
     some?: CategoryMangaWhereInput
@@ -42786,6 +45212,65 @@ export namespace Prisma {
     categoryId?: SortOrder
   }
 
+  export type EnumBookmarkStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBookmarkStatusFilter<$PrismaModel> | $Enums.BookmarkStatus
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type ChapterScalarRelationFilter = {
+    is?: ChapterWhereInput
+    isNot?: ChapterWhereInput
+  }
+
+  export type ChapterBookmarkUserIdChapterIdCompoundUniqueInput = {
+    userId: string
+    chapterId: string
+  }
+
+  export type ChapterBookmarkCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterBookmarkMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterBookmarkMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumBookmarkStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookmarkStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBookmarkStatusFilter<$PrismaModel>
+    _max?: NestedEnumBookmarkStatusFilter<$PrismaModel>
+  }
+
   export type ChapterCommentScalarRelationFilter = {
     is?: ChapterCommentWhereInput
     isNot?: ChapterCommentWhereInput
@@ -42822,6 +45307,26 @@ export namespace Prisma {
     not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
   }
 
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type ChapterNullableScalarRelationFilter = {
+    is?: ChapterWhereInput | null
+    isNot?: ChapterWhereInput | null
+  }
+
   export type ChapterCommentNullableScalarRelationFilter = {
     is?: ChapterCommentWhereInput | null
     isNot?: ChapterCommentWhereInput | null
@@ -42843,6 +45348,11 @@ export namespace Prisma {
     every?: ChapterCommentImageWhereInput
     some?: ChapterCommentImageWhereInput
     none?: ChapterCommentImageWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
   }
 
   export type ChapterCommentOrderByRelationAggregateInput = {
@@ -42900,6 +45410,48 @@ export namespace Prisma {
     _max?: NestedEnumCommentStatusFilter<$PrismaModel>
   }
 
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type ChapterFavoriteCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterFavoriteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ChapterFavoriteMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    chapterId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -42917,27 +45469,27 @@ export namespace Prisma {
     none?: PageWhereInput
   }
 
-  export type BookmarkListRelationFilter = {
-    every?: BookmarkWhereInput
-    some?: BookmarkWhereInput
-    none?: BookmarkWhereInput
+  export type ChapterBookmarkListRelationFilter = {
+    every?: ChapterBookmarkWhereInput
+    some?: ChapterBookmarkWhereInput
+    none?: ChapterBookmarkWhereInput
   }
 
-  export type FavoriteListRelationFilter = {
-    every?: FavoriteWhereInput
-    some?: FavoriteWhereInput
-    none?: FavoriteWhereInput
+  export type ChapterFavoriteListRelationFilter = {
+    every?: ChapterFavoriteWhereInput
+    some?: ChapterFavoriteWhereInput
+    none?: ChapterFavoriteWhereInput
   }
 
   export type PageOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type BookmarkOrderByRelationAggregateInput = {
+  export type ChapterBookmarkOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
-  export type FavoriteOrderByRelationAggregateInput = {
+  export type ChapterFavoriteOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43185,29 +45737,34 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type FavoriteCountOrderByAggregateInput = {
+  export type MangaBookmarkUserIdMangaIdCompoundUniqueInput = {
+    userId: string
+    mangaId: string
+  }
+
+  export type MangaBookmarkCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     mangaId?: SortOrder
-    chapterId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type FavoriteMaxOrderByAggregateInput = {
+  export type MangaBookmarkMaxOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     mangaId?: SortOrder
-    chapterId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
-  export type FavoriteMinOrderByAggregateInput = {
+  export type MangaBookmarkMinOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
     mangaId?: SortOrder
-    chapterId?: SortOrder
+    status?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -43239,6 +45796,11 @@ export namespace Prisma {
     imageUrl?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type MangaNullableScalarRelationFilter = {
+    is?: MangaWhereInput | null
+    isNot?: MangaWhereInput | null
   }
 
   export type MangaCommentNullableScalarRelationFilter = {
@@ -43309,6 +45871,30 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type MangaFavoriteCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    mangaId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaFavoriteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    mangaId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type MangaFavoriteMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    mangaId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type BoolNullableFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
     not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
@@ -43335,6 +45921,18 @@ export namespace Prisma {
     none?: ChapterWhereInput
   }
 
+  export type MangaBookmarkListRelationFilter = {
+    every?: MangaBookmarkWhereInput
+    some?: MangaBookmarkWhereInput
+    none?: MangaBookmarkWhereInput
+  }
+
+  export type MangaFavoriteListRelationFilter = {
+    every?: MangaFavoriteWhereInput
+    some?: MangaFavoriteWhereInput
+    none?: MangaFavoriteWhereInput
+  }
+
   export type RatingListRelationFilter = {
     every?: RatingWhereInput
     some?: RatingWhereInput
@@ -43348,6 +45946,14 @@ export namespace Prisma {
   }
 
   export type ChapterOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MangaBookmarkOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type MangaFavoriteOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -43487,11 +46093,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntFilter<$PrismaModel> | number
-  }
-
-  export type ChapterScalarRelationFilter = {
-    is?: ChapterWhereInput
-    isNot?: ChapterWhereInput
   }
 
   export type PageCountOrderByAggregateInput = {
@@ -44218,60 +46819,6 @@ export namespace Prisma {
     update?: XOR<XOR<AuthorUpdateToOneWithWhereWithoutMangaInput, AuthorUpdateWithoutMangaInput>, AuthorUncheckedUpdateWithoutMangaInput>
   }
 
-  export type UserCreateNestedOneWithoutBookmarksInput = {
-    create?: XOR<UserCreateWithoutBookmarksInput, UserUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: UserCreateOrConnectWithoutBookmarksInput
-    connect?: UserWhereUniqueInput
-  }
-
-  export type MangaCreateNestedOneWithoutBookmarksInput = {
-    create?: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutBookmarksInput
-    connect?: MangaWhereUniqueInput
-  }
-
-  export type ChapterCreateNestedOneWithoutBookmarksInput = {
-    create?: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: ChapterCreateOrConnectWithoutBookmarksInput
-    connect?: ChapterWhereUniqueInput
-  }
-
-  export type EnumBookmarkStatusFieldUpdateOperationsInput = {
-    set?: $Enums.BookmarkStatus
-  }
-
-  export type UserUpdateOneRequiredWithoutBookmarksNestedInput = {
-    create?: XOR<UserCreateWithoutBookmarksInput, UserUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: UserCreateOrConnectWithoutBookmarksInput
-    upsert?: UserUpsertWithoutBookmarksInput
-    connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutBookmarksInput, UserUpdateWithoutBookmarksInput>, UserUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type MangaUpdateOneWithoutBookmarksNestedInput = {
-    create?: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutBookmarksInput
-    upsert?: MangaUpsertWithoutBookmarksInput
-    disconnect?: MangaWhereInput | boolean
-    delete?: MangaWhereInput | boolean
-    connect?: MangaWhereUniqueInput
-    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutBookmarksInput, MangaUpdateWithoutBookmarksInput>, MangaUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type ChapterUpdateOneWithoutBookmarksNestedInput = {
-    create?: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
-    connectOrCreate?: ChapterCreateOrConnectWithoutBookmarksInput
-    upsert?: ChapterUpsertWithoutBookmarksInput
-    disconnect?: ChapterWhereInput | boolean
-    delete?: ChapterWhereInput | boolean
-    connect?: ChapterWhereUniqueInput
-    update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutBookmarksInput, ChapterUpdateWithoutBookmarksInput>, ChapterUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
-  }
-
   export type CategoryMangaCreateNestedManyWithoutCategoryInput = {
     create?: XOR<CategoryMangaCreateWithoutCategoryInput, CategoryMangaUncheckedCreateWithoutCategoryInput> | CategoryMangaCreateWithoutCategoryInput[] | CategoryMangaUncheckedCreateWithoutCategoryInput[]
     connectOrCreate?: CategoryMangaCreateOrConnectWithoutCategoryInput | CategoryMangaCreateOrConnectWithoutCategoryInput[]
@@ -44340,6 +46887,38 @@ export namespace Prisma {
     upsert?: CategoryUpsertWithoutMangaInput
     connect?: CategoryWhereUniqueInput
     update?: XOR<XOR<CategoryUpdateToOneWithWhereWithoutMangaInput, CategoryUpdateWithoutMangaInput>, CategoryUncheckedUpdateWithoutMangaInput>
+  }
+
+  export type UserCreateNestedOneWithoutChapterbookmarksInput = {
+    create?: XOR<UserCreateWithoutChapterbookmarksInput, UserUncheckedCreateWithoutChapterbookmarksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterbookmarksInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChapterCreateNestedOneWithoutBookmarksInput = {
+    create?: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutBookmarksInput
+    connect?: ChapterWhereUniqueInput
+  }
+
+  export type EnumBookmarkStatusFieldUpdateOperationsInput = {
+    set?: $Enums.BookmarkStatus
+  }
+
+  export type UserUpdateOneRequiredWithoutChapterbookmarksNestedInput = {
+    create?: XOR<UserCreateWithoutChapterbookmarksInput, UserUncheckedCreateWithoutChapterbookmarksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterbookmarksInput
+    upsert?: UserUpsertWithoutChapterbookmarksInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChapterbookmarksInput, UserUpdateWithoutChapterbookmarksInput>, UserUncheckedUpdateWithoutChapterbookmarksInput>
+  }
+
+  export type ChapterUpdateOneRequiredWithoutBookmarksNestedInput = {
+    create?: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutBookmarksInput
+    upsert?: ChapterUpsertWithoutBookmarksInput
+    connect?: ChapterWhereUniqueInput
+    update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutBookmarksInput, ChapterUpdateWithoutBookmarksInput>, ChapterUncheckedUpdateWithoutBookmarksInput>
   }
 
   export type ChapterCommentCreateNestedOneWithoutImagesInput = {
@@ -44490,6 +47069,10 @@ export namespace Prisma {
     deleteMany?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
   }
 
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
   export type ChapterCommentUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<ChapterCommentCreateWithoutParentInput, ChapterCommentUncheckedCreateWithoutParentInput> | ChapterCommentCreateWithoutParentInput[] | ChapterCommentUncheckedCreateWithoutParentInput[]
     connectOrCreate?: ChapterCommentCreateOrConnectWithoutParentInput | ChapterCommentCreateOrConnectWithoutParentInput[]
@@ -44532,6 +47115,34 @@ export namespace Prisma {
     deleteMany?: ChapterCommentImageScalarWhereInput | ChapterCommentImageScalarWhereInput[]
   }
 
+  export type UserCreateNestedOneWithoutChapterFavoritesInput = {
+    create?: XOR<UserCreateWithoutChapterFavoritesInput, UserUncheckedCreateWithoutChapterFavoritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterFavoritesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ChapterCreateNestedOneWithoutFavoritesInput = {
+    create?: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutFavoritesInput
+    connect?: ChapterWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutChapterFavoritesNestedInput = {
+    create?: XOR<UserCreateWithoutChapterFavoritesInput, UserUncheckedCreateWithoutChapterFavoritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutChapterFavoritesInput
+    upsert?: UserUpsertWithoutChapterFavoritesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutChapterFavoritesInput, UserUpdateWithoutChapterFavoritesInput>, UserUncheckedUpdateWithoutChapterFavoritesInput>
+  }
+
+  export type ChapterUpdateOneRequiredWithoutFavoritesNestedInput = {
+    create?: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
+    connectOrCreate?: ChapterCreateOrConnectWithoutFavoritesInput
+    upsert?: ChapterUpsertWithoutFavoritesInput
+    connect?: ChapterWhereUniqueInput
+    update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutFavoritesInput, ChapterUpdateWithoutFavoritesInput>, ChapterUncheckedUpdateWithoutFavoritesInput>
+  }
+
   export type MangaCreateNestedOneWithoutChaptersInput = {
     create?: XOR<MangaCreateWithoutChaptersInput, MangaUncheckedCreateWithoutChaptersInput>
     connectOrCreate?: MangaCreateOrConnectWithoutChaptersInput
@@ -44551,18 +47162,18 @@ export namespace Prisma {
     connect?: PageWhereUniqueInput | PageWhereUniqueInput[]
   }
 
-  export type BookmarkCreateNestedManyWithoutChapterInput = {
-    create?: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput> | BookmarkCreateWithoutChapterInput[] | BookmarkUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutChapterInput | BookmarkCreateOrConnectWithoutChapterInput[]
-    createMany?: BookmarkCreateManyChapterInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type ChapterBookmarkCreateNestedManyWithoutChapterInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput> | ChapterBookmarkCreateWithoutChapterInput[] | ChapterBookmarkUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutChapterInput | ChapterBookmarkCreateOrConnectWithoutChapterInput[]
+    createMany?: ChapterBookmarkCreateManyChapterInputEnvelope
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteCreateNestedManyWithoutChapterInput = {
-    create?: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput> | FavoriteCreateWithoutChapterInput[] | FavoriteUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutChapterInput | FavoriteCreateOrConnectWithoutChapterInput[]
-    createMany?: FavoriteCreateManyChapterInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type ChapterFavoriteCreateNestedManyWithoutChapterInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput> | ChapterFavoriteCreateWithoutChapterInput[] | ChapterFavoriteUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutChapterInput | ChapterFavoriteCreateOrConnectWithoutChapterInput[]
+    createMany?: ChapterFavoriteCreateManyChapterInputEnvelope
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
   }
 
   export type ChapterCommentCreateNestedManyWithoutReferenceInput = {
@@ -44579,18 +47190,18 @@ export namespace Prisma {
     connect?: PageWhereUniqueInput | PageWhereUniqueInput[]
   }
 
-  export type BookmarkUncheckedCreateNestedManyWithoutChapterInput = {
-    create?: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput> | BookmarkCreateWithoutChapterInput[] | BookmarkUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutChapterInput | BookmarkCreateOrConnectWithoutChapterInput[]
-    createMany?: BookmarkCreateManyChapterInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput> | ChapterBookmarkCreateWithoutChapterInput[] | ChapterBookmarkUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutChapterInput | ChapterBookmarkCreateOrConnectWithoutChapterInput[]
+    createMany?: ChapterBookmarkCreateManyChapterInputEnvelope
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteUncheckedCreateNestedManyWithoutChapterInput = {
-    create?: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput> | FavoriteCreateWithoutChapterInput[] | FavoriteUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutChapterInput | FavoriteCreateOrConnectWithoutChapterInput[]
-    createMany?: FavoriteCreateManyChapterInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput> | ChapterFavoriteCreateWithoutChapterInput[] | ChapterFavoriteUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutChapterInput | ChapterFavoriteCreateOrConnectWithoutChapterInput[]
+    createMany?: ChapterFavoriteCreateManyChapterInputEnvelope
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
   }
 
   export type ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput = {
@@ -44638,32 +47249,32 @@ export namespace Prisma {
     deleteMany?: PageScalarWhereInput | PageScalarWhereInput[]
   }
 
-  export type BookmarkUpdateManyWithoutChapterNestedInput = {
-    create?: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput> | BookmarkCreateWithoutChapterInput[] | BookmarkUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutChapterInput | BookmarkCreateOrConnectWithoutChapterInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutChapterInput | BookmarkUpsertWithWhereUniqueWithoutChapterInput[]
-    createMany?: BookmarkCreateManyChapterInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutChapterInput | BookmarkUpdateWithWhereUniqueWithoutChapterInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutChapterInput | BookmarkUpdateManyWithWhereWithoutChapterInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type ChapterBookmarkUpdateManyWithoutChapterNestedInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput> | ChapterBookmarkCreateWithoutChapterInput[] | ChapterBookmarkUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutChapterInput | ChapterBookmarkCreateOrConnectWithoutChapterInput[]
+    upsert?: ChapterBookmarkUpsertWithWhereUniqueWithoutChapterInput | ChapterBookmarkUpsertWithWhereUniqueWithoutChapterInput[]
+    createMany?: ChapterBookmarkCreateManyChapterInputEnvelope
+    set?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    disconnect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    delete?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    update?: ChapterBookmarkUpdateWithWhereUniqueWithoutChapterInput | ChapterBookmarkUpdateWithWhereUniqueWithoutChapterInput[]
+    updateMany?: ChapterBookmarkUpdateManyWithWhereWithoutChapterInput | ChapterBookmarkUpdateManyWithWhereWithoutChapterInput[]
+    deleteMany?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUpdateManyWithoutChapterNestedInput = {
-    create?: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput> | FavoriteCreateWithoutChapterInput[] | FavoriteUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutChapterInput | FavoriteCreateOrConnectWithoutChapterInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutChapterInput | FavoriteUpsertWithWhereUniqueWithoutChapterInput[]
-    createMany?: FavoriteCreateManyChapterInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutChapterInput | FavoriteUpdateWithWhereUniqueWithoutChapterInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutChapterInput | FavoriteUpdateManyWithWhereWithoutChapterInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type ChapterFavoriteUpdateManyWithoutChapterNestedInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput> | ChapterFavoriteCreateWithoutChapterInput[] | ChapterFavoriteUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutChapterInput | ChapterFavoriteCreateOrConnectWithoutChapterInput[]
+    upsert?: ChapterFavoriteUpsertWithWhereUniqueWithoutChapterInput | ChapterFavoriteUpsertWithWhereUniqueWithoutChapterInput[]
+    createMany?: ChapterFavoriteCreateManyChapterInputEnvelope
+    set?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    disconnect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    delete?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    update?: ChapterFavoriteUpdateWithWhereUniqueWithoutChapterInput | ChapterFavoriteUpdateWithWhereUniqueWithoutChapterInput[]
+    updateMany?: ChapterFavoriteUpdateManyWithWhereWithoutChapterInput | ChapterFavoriteUpdateManyWithWhereWithoutChapterInput[]
+    deleteMany?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
   }
 
   export type ChapterCommentUpdateManyWithoutReferenceNestedInput = {
@@ -44694,32 +47305,32 @@ export namespace Prisma {
     deleteMany?: PageScalarWhereInput | PageScalarWhereInput[]
   }
 
-  export type BookmarkUncheckedUpdateManyWithoutChapterNestedInput = {
-    create?: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput> | BookmarkCreateWithoutChapterInput[] | BookmarkUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutChapterInput | BookmarkCreateOrConnectWithoutChapterInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutChapterInput | BookmarkUpsertWithWhereUniqueWithoutChapterInput[]
-    createMany?: BookmarkCreateManyChapterInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutChapterInput | BookmarkUpdateWithWhereUniqueWithoutChapterInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutChapterInput | BookmarkUpdateManyWithWhereWithoutChapterInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput> | ChapterBookmarkCreateWithoutChapterInput[] | ChapterBookmarkUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutChapterInput | ChapterBookmarkCreateOrConnectWithoutChapterInput[]
+    upsert?: ChapterBookmarkUpsertWithWhereUniqueWithoutChapterInput | ChapterBookmarkUpsertWithWhereUniqueWithoutChapterInput[]
+    createMany?: ChapterBookmarkCreateManyChapterInputEnvelope
+    set?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    disconnect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    delete?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    update?: ChapterBookmarkUpdateWithWhereUniqueWithoutChapterInput | ChapterBookmarkUpdateWithWhereUniqueWithoutChapterInput[]
+    updateMany?: ChapterBookmarkUpdateManyWithWhereWithoutChapterInput | ChapterBookmarkUpdateManyWithWhereWithoutChapterInput[]
+    deleteMany?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutChapterNestedInput = {
-    create?: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput> | FavoriteCreateWithoutChapterInput[] | FavoriteUncheckedCreateWithoutChapterInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutChapterInput | FavoriteCreateOrConnectWithoutChapterInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutChapterInput | FavoriteUpsertWithWhereUniqueWithoutChapterInput[]
-    createMany?: FavoriteCreateManyChapterInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutChapterInput | FavoriteUpdateWithWhereUniqueWithoutChapterInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutChapterInput | FavoriteUpdateManyWithWhereWithoutChapterInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput> | ChapterFavoriteCreateWithoutChapterInput[] | ChapterFavoriteUncheckedCreateWithoutChapterInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutChapterInput | ChapterFavoriteCreateOrConnectWithoutChapterInput[]
+    upsert?: ChapterFavoriteUpsertWithWhereUniqueWithoutChapterInput | ChapterFavoriteUpsertWithWhereUniqueWithoutChapterInput[]
+    createMany?: ChapterFavoriteCreateManyChapterInputEnvelope
+    set?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    disconnect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    delete?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    update?: ChapterFavoriteUpdateWithWhereUniqueWithoutChapterInput | ChapterFavoriteUpdateWithWhereUniqueWithoutChapterInput[]
+    updateMany?: ChapterFavoriteUpdateManyWithWhereWithoutChapterInput | ChapterFavoriteUpdateManyWithWhereWithoutChapterInput[]
+    deleteMany?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
   }
 
   export type ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput = {
@@ -44926,50 +47537,32 @@ export namespace Prisma {
     update?: XOR<XOR<CommentUpdateToOneWithWhereWithoutImagesInput, CommentUpdateWithoutImagesInput>, CommentUncheckedUpdateWithoutImagesInput>
   }
 
-  export type UserCreateNestedOneWithoutFavoritesInput = {
-    create?: XOR<UserCreateWithoutFavoritesInput, UserUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutFavoritesInput
+  export type UserCreateNestedOneWithoutMangabookmarksInput = {
+    create?: XOR<UserCreateWithoutMangabookmarksInput, UserUncheckedCreateWithoutMangabookmarksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangabookmarksInput
     connect?: UserWhereUniqueInput
   }
 
-  export type MangaCreateNestedOneWithoutFavoritesInput = {
-    create?: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutFavoritesInput
+  export type MangaCreateNestedOneWithoutBookmarksInput = {
+    create?: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutBookmarksInput
     connect?: MangaWhereUniqueInput
   }
 
-  export type ChapterCreateNestedOneWithoutFavoritesInput = {
-    create?: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: ChapterCreateOrConnectWithoutFavoritesInput
-    connect?: ChapterWhereUniqueInput
-  }
-
-  export type UserUpdateOneRequiredWithoutFavoritesNestedInput = {
-    create?: XOR<UserCreateWithoutFavoritesInput, UserUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: UserCreateOrConnectWithoutFavoritesInput
-    upsert?: UserUpsertWithoutFavoritesInput
+  export type UserUpdateOneRequiredWithoutMangabookmarksNestedInput = {
+    create?: XOR<UserCreateWithoutMangabookmarksInput, UserUncheckedCreateWithoutMangabookmarksInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangabookmarksInput
+    upsert?: UserUpsertWithoutMangabookmarksInput
     connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFavoritesInput, UserUpdateWithoutFavoritesInput>, UserUncheckedUpdateWithoutFavoritesInput>
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMangabookmarksInput, UserUpdateWithoutMangabookmarksInput>, UserUncheckedUpdateWithoutMangabookmarksInput>
   }
 
-  export type MangaUpdateOneWithoutFavoritesNestedInput = {
-    create?: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutFavoritesInput
-    upsert?: MangaUpsertWithoutFavoritesInput
-    disconnect?: MangaWhereInput | boolean
-    delete?: MangaWhereInput | boolean
+  export type MangaUpdateOneRequiredWithoutBookmarksNestedInput = {
+    create?: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutBookmarksInput
+    upsert?: MangaUpsertWithoutBookmarksInput
     connect?: MangaWhereUniqueInput
-    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutFavoritesInput, MangaUpdateWithoutFavoritesInput>, MangaUncheckedUpdateWithoutFavoritesInput>
-  }
-
-  export type ChapterUpdateOneWithoutFavoritesNestedInput = {
-    create?: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
-    connectOrCreate?: ChapterCreateOrConnectWithoutFavoritesInput
-    upsert?: ChapterUpsertWithoutFavoritesInput
-    disconnect?: ChapterWhereInput | boolean
-    delete?: ChapterWhereInput | boolean
-    connect?: ChapterWhereUniqueInput
-    update?: XOR<XOR<ChapterUpdateToOneWithWhereWithoutFavoritesInput, ChapterUpdateWithoutFavoritesInput>, ChapterUncheckedUpdateWithoutFavoritesInput>
+    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutBookmarksInput, MangaUpdateWithoutBookmarksInput>, MangaUncheckedUpdateWithoutBookmarksInput>
   }
 
   export type MangaCommentCreateNestedOneWithoutImagesInput = {
@@ -45158,6 +47751,34 @@ export namespace Prisma {
     deleteMany?: MangaCommentImageScalarWhereInput | MangaCommentImageScalarWhereInput[]
   }
 
+  export type UserCreateNestedOneWithoutMangaFavoritesInput = {
+    create?: XOR<UserCreateWithoutMangaFavoritesInput, UserUncheckedCreateWithoutMangaFavoritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaFavoritesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type MangaCreateNestedOneWithoutFavoritesInput = {
+    create?: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutFavoritesInput
+    connect?: MangaWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutMangaFavoritesNestedInput = {
+    create?: XOR<UserCreateWithoutMangaFavoritesInput, UserUncheckedCreateWithoutMangaFavoritesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMangaFavoritesInput
+    upsert?: UserUpsertWithoutMangaFavoritesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMangaFavoritesInput, UserUpdateWithoutMangaFavoritesInput>, UserUncheckedUpdateWithoutMangaFavoritesInput>
+  }
+
+  export type MangaUpdateOneRequiredWithoutFavoritesNestedInput = {
+    create?: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutFavoritesInput
+    upsert?: MangaUpsertWithoutFavoritesInput
+    connect?: MangaWhereUniqueInput
+    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutFavoritesInput, MangaUpdateWithoutFavoritesInput>, MangaUncheckedUpdateWithoutFavoritesInput>
+  }
+
   export type StatusCreateNestedOneWithoutMangaInput = {
     create?: XOR<StatusCreateWithoutMangaInput, StatusUncheckedCreateWithoutMangaInput>
     connectOrCreate?: StatusCreateOrConnectWithoutMangaInput
@@ -45183,18 +47804,18 @@ export namespace Prisma {
     connect?: ChapterWhereUniqueInput | ChapterWhereUniqueInput[]
   }
 
-  export type BookmarkCreateNestedManyWithoutMangaInput = {
-    create?: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput> | BookmarkCreateWithoutMangaInput[] | BookmarkUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutMangaInput | BookmarkCreateOrConnectWithoutMangaInput[]
-    createMany?: BookmarkCreateManyMangaInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type MangaBookmarkCreateNestedManyWithoutMangaInput = {
+    create?: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput> | MangaBookmarkCreateWithoutMangaInput[] | MangaBookmarkUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutMangaInput | MangaBookmarkCreateOrConnectWithoutMangaInput[]
+    createMany?: MangaBookmarkCreateManyMangaInputEnvelope
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteCreateNestedManyWithoutMangaInput = {
-    create?: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput> | FavoriteCreateWithoutMangaInput[] | FavoriteUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutMangaInput | FavoriteCreateOrConnectWithoutMangaInput[]
-    createMany?: FavoriteCreateManyMangaInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type MangaFavoriteCreateNestedManyWithoutMangaInput = {
+    create?: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput> | MangaFavoriteCreateWithoutMangaInput[] | MangaFavoriteUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutMangaInput | MangaFavoriteCreateOrConnectWithoutMangaInput[]
+    createMany?: MangaFavoriteCreateManyMangaInputEnvelope
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
   }
 
   export type RatingCreateNestedManyWithoutMangaInput = {
@@ -45239,18 +47860,18 @@ export namespace Prisma {
     connect?: ChapterWhereUniqueInput | ChapterWhereUniqueInput[]
   }
 
-  export type BookmarkUncheckedCreateNestedManyWithoutMangaInput = {
-    create?: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput> | BookmarkCreateWithoutMangaInput[] | BookmarkUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutMangaInput | BookmarkCreateOrConnectWithoutMangaInput[]
-    createMany?: BookmarkCreateManyMangaInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput = {
+    create?: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput> | MangaBookmarkCreateWithoutMangaInput[] | MangaBookmarkUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutMangaInput | MangaBookmarkCreateOrConnectWithoutMangaInput[]
+    createMany?: MangaBookmarkCreateManyMangaInputEnvelope
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteUncheckedCreateNestedManyWithoutMangaInput = {
-    create?: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput> | FavoriteCreateWithoutMangaInput[] | FavoriteUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutMangaInput | FavoriteCreateOrConnectWithoutMangaInput[]
-    createMany?: FavoriteCreateManyMangaInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput = {
+    create?: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput> | MangaFavoriteCreateWithoutMangaInput[] | MangaFavoriteUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutMangaInput | MangaFavoriteCreateOrConnectWithoutMangaInput[]
+    createMany?: MangaFavoriteCreateManyMangaInputEnvelope
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
   }
 
   export type RatingUncheckedCreateNestedManyWithoutMangaInput = {
@@ -45336,32 +47957,32 @@ export namespace Prisma {
     deleteMany?: ChapterScalarWhereInput | ChapterScalarWhereInput[]
   }
 
-  export type BookmarkUpdateManyWithoutMangaNestedInput = {
-    create?: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput> | BookmarkCreateWithoutMangaInput[] | BookmarkUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutMangaInput | BookmarkCreateOrConnectWithoutMangaInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutMangaInput | BookmarkUpsertWithWhereUniqueWithoutMangaInput[]
-    createMany?: BookmarkCreateManyMangaInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutMangaInput | BookmarkUpdateWithWhereUniqueWithoutMangaInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutMangaInput | BookmarkUpdateManyWithWhereWithoutMangaInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type MangaBookmarkUpdateManyWithoutMangaNestedInput = {
+    create?: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput> | MangaBookmarkCreateWithoutMangaInput[] | MangaBookmarkUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutMangaInput | MangaBookmarkCreateOrConnectWithoutMangaInput[]
+    upsert?: MangaBookmarkUpsertWithWhereUniqueWithoutMangaInput | MangaBookmarkUpsertWithWhereUniqueWithoutMangaInput[]
+    createMany?: MangaBookmarkCreateManyMangaInputEnvelope
+    set?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    disconnect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    delete?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    update?: MangaBookmarkUpdateWithWhereUniqueWithoutMangaInput | MangaBookmarkUpdateWithWhereUniqueWithoutMangaInput[]
+    updateMany?: MangaBookmarkUpdateManyWithWhereWithoutMangaInput | MangaBookmarkUpdateManyWithWhereWithoutMangaInput[]
+    deleteMany?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUpdateManyWithoutMangaNestedInput = {
-    create?: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput> | FavoriteCreateWithoutMangaInput[] | FavoriteUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutMangaInput | FavoriteCreateOrConnectWithoutMangaInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutMangaInput | FavoriteUpsertWithWhereUniqueWithoutMangaInput[]
-    createMany?: FavoriteCreateManyMangaInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutMangaInput | FavoriteUpdateWithWhereUniqueWithoutMangaInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutMangaInput | FavoriteUpdateManyWithWhereWithoutMangaInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type MangaFavoriteUpdateManyWithoutMangaNestedInput = {
+    create?: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput> | MangaFavoriteCreateWithoutMangaInput[] | MangaFavoriteUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutMangaInput | MangaFavoriteCreateOrConnectWithoutMangaInput[]
+    upsert?: MangaFavoriteUpsertWithWhereUniqueWithoutMangaInput | MangaFavoriteUpsertWithWhereUniqueWithoutMangaInput[]
+    createMany?: MangaFavoriteCreateManyMangaInputEnvelope
+    set?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    disconnect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    delete?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    update?: MangaFavoriteUpdateWithWhereUniqueWithoutMangaInput | MangaFavoriteUpdateWithWhereUniqueWithoutMangaInput[]
+    updateMany?: MangaFavoriteUpdateManyWithWhereWithoutMangaInput | MangaFavoriteUpdateManyWithWhereWithoutMangaInput[]
+    deleteMany?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
   }
 
   export type RatingUpdateManyWithoutMangaNestedInput = {
@@ -45448,32 +48069,32 @@ export namespace Prisma {
     deleteMany?: ChapterScalarWhereInput | ChapterScalarWhereInput[]
   }
 
-  export type BookmarkUncheckedUpdateManyWithoutMangaNestedInput = {
-    create?: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput> | BookmarkCreateWithoutMangaInput[] | BookmarkUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutMangaInput | BookmarkCreateOrConnectWithoutMangaInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutMangaInput | BookmarkUpsertWithWhereUniqueWithoutMangaInput[]
-    createMany?: BookmarkCreateManyMangaInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutMangaInput | BookmarkUpdateWithWhereUniqueWithoutMangaInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutMangaInput | BookmarkUpdateManyWithWhereWithoutMangaInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput = {
+    create?: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput> | MangaBookmarkCreateWithoutMangaInput[] | MangaBookmarkUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutMangaInput | MangaBookmarkCreateOrConnectWithoutMangaInput[]
+    upsert?: MangaBookmarkUpsertWithWhereUniqueWithoutMangaInput | MangaBookmarkUpsertWithWhereUniqueWithoutMangaInput[]
+    createMany?: MangaBookmarkCreateManyMangaInputEnvelope
+    set?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    disconnect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    delete?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    update?: MangaBookmarkUpdateWithWhereUniqueWithoutMangaInput | MangaBookmarkUpdateWithWhereUniqueWithoutMangaInput[]
+    updateMany?: MangaBookmarkUpdateManyWithWhereWithoutMangaInput | MangaBookmarkUpdateManyWithWhereWithoutMangaInput[]
+    deleteMany?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutMangaNestedInput = {
-    create?: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput> | FavoriteCreateWithoutMangaInput[] | FavoriteUncheckedCreateWithoutMangaInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutMangaInput | FavoriteCreateOrConnectWithoutMangaInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutMangaInput | FavoriteUpsertWithWhereUniqueWithoutMangaInput[]
-    createMany?: FavoriteCreateManyMangaInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutMangaInput | FavoriteUpdateWithWhereUniqueWithoutMangaInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutMangaInput | FavoriteUpdateManyWithWhereWithoutMangaInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput = {
+    create?: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput> | MangaFavoriteCreateWithoutMangaInput[] | MangaFavoriteUncheckedCreateWithoutMangaInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutMangaInput | MangaFavoriteCreateOrConnectWithoutMangaInput[]
+    upsert?: MangaFavoriteUpsertWithWhereUniqueWithoutMangaInput | MangaFavoriteUpsertWithWhereUniqueWithoutMangaInput[]
+    createMany?: MangaFavoriteCreateManyMangaInputEnvelope
+    set?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    disconnect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    delete?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    update?: MangaFavoriteUpdateWithWhereUniqueWithoutMangaInput | MangaFavoriteUpdateWithWhereUniqueWithoutMangaInput[]
+    updateMany?: MangaFavoriteUpdateManyWithWhereWithoutMangaInput | MangaFavoriteUpdateManyWithWhereWithoutMangaInput[]
+    deleteMany?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
   }
 
   export type RatingUncheckedUpdateManyWithoutMangaNestedInput = {
@@ -46228,18 +48849,32 @@ export namespace Prisma {
     connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
   }
 
-  export type BookmarkCreateNestedManyWithoutUserInput = {
-    create?: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput> | BookmarkCreateWithoutUserInput[] | BookmarkUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutUserInput | BookmarkCreateOrConnectWithoutUserInput[]
-    createMany?: BookmarkCreateManyUserInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type MangaBookmarkCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput> | MangaBookmarkCreateWithoutUserInput[] | MangaBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutUserInput | MangaBookmarkCreateOrConnectWithoutUserInput[]
+    createMany?: MangaBookmarkCreateManyUserInputEnvelope
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteCreateNestedManyWithoutUserInput = {
-    create?: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput> | FavoriteCreateWithoutUserInput[] | FavoriteUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutUserInput | FavoriteCreateOrConnectWithoutUserInput[]
-    createMany?: FavoriteCreateManyUserInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type ChapterBookmarkCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput> | ChapterBookmarkCreateWithoutUserInput[] | ChapterBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutUserInput | ChapterBookmarkCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterBookmarkCreateManyUserInputEnvelope
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+  }
+
+  export type MangaFavoriteCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput> | MangaFavoriteCreateWithoutUserInput[] | MangaFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutUserInput | MangaFavoriteCreateOrConnectWithoutUserInput[]
+    createMany?: MangaFavoriteCreateManyUserInputEnvelope
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+  }
+
+  export type ChapterFavoriteCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput> | ChapterFavoriteCreateWithoutUserInput[] | ChapterFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutUserInput | ChapterFavoriteCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterFavoriteCreateManyUserInputEnvelope
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
   }
 
   export type RoleCreateNestedOneWithoutUsersInput = {
@@ -46332,18 +48967,32 @@ export namespace Prisma {
     connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
   }
 
-  export type BookmarkUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput> | BookmarkCreateWithoutUserInput[] | BookmarkUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutUserInput | BookmarkCreateOrConnectWithoutUserInput[]
-    createMany?: BookmarkCreateManyUserInputEnvelope
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
+  export type MangaBookmarkUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput> | MangaBookmarkCreateWithoutUserInput[] | MangaBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutUserInput | MangaBookmarkCreateOrConnectWithoutUserInput[]
+    createMany?: MangaBookmarkCreateManyUserInputEnvelope
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
   }
 
-  export type FavoriteUncheckedCreateNestedManyWithoutUserInput = {
-    create?: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput> | FavoriteCreateWithoutUserInput[] | FavoriteUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutUserInput | FavoriteCreateOrConnectWithoutUserInput[]
-    createMany?: FavoriteCreateManyUserInputEnvelope
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
+  export type ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput> | ChapterBookmarkCreateWithoutUserInput[] | ChapterBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutUserInput | ChapterBookmarkCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterBookmarkCreateManyUserInputEnvelope
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+  }
+
+  export type MangaFavoriteUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput> | MangaFavoriteCreateWithoutUserInput[] | MangaFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutUserInput | MangaFavoriteCreateOrConnectWithoutUserInput[]
+    createMany?: MangaFavoriteCreateManyUserInputEnvelope
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+  }
+
+  export type ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput> | ChapterFavoriteCreateWithoutUserInput[] | ChapterFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutUserInput | ChapterFavoriteCreateOrConnectWithoutUserInput[]
+    createMany?: ChapterFavoriteCreateManyUserInputEnvelope
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
   }
 
   export type NullableEnumOAuthProviderFieldUpdateOperationsInput = {
@@ -46530,32 +49179,60 @@ export namespace Prisma {
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
   }
 
-  export type BookmarkUpdateManyWithoutUserNestedInput = {
-    create?: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput> | BookmarkCreateWithoutUserInput[] | BookmarkUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutUserInput | BookmarkCreateOrConnectWithoutUserInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutUserInput | BookmarkUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: BookmarkCreateManyUserInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutUserInput | BookmarkUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutUserInput | BookmarkUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type MangaBookmarkUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput> | MangaBookmarkCreateWithoutUserInput[] | MangaBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutUserInput | MangaBookmarkCreateOrConnectWithoutUserInput[]
+    upsert?: MangaBookmarkUpsertWithWhereUniqueWithoutUserInput | MangaBookmarkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaBookmarkCreateManyUserInputEnvelope
+    set?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    disconnect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    delete?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    update?: MangaBookmarkUpdateWithWhereUniqueWithoutUserInput | MangaBookmarkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaBookmarkUpdateManyWithWhereWithoutUserInput | MangaBookmarkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUpdateManyWithoutUserNestedInput = {
-    create?: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput> | FavoriteCreateWithoutUserInput[] | FavoriteUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutUserInput | FavoriteCreateOrConnectWithoutUserInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutUserInput | FavoriteUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: FavoriteCreateManyUserInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutUserInput | FavoriteUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutUserInput | FavoriteUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type ChapterBookmarkUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput> | ChapterBookmarkCreateWithoutUserInput[] | ChapterBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutUserInput | ChapterBookmarkCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterBookmarkUpsertWithWhereUniqueWithoutUserInput | ChapterBookmarkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterBookmarkCreateManyUserInputEnvelope
+    set?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    disconnect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    delete?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    update?: ChapterBookmarkUpdateWithWhereUniqueWithoutUserInput | ChapterBookmarkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterBookmarkUpdateManyWithWhereWithoutUserInput | ChapterBookmarkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
+  }
+
+  export type MangaFavoriteUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput> | MangaFavoriteCreateWithoutUserInput[] | MangaFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutUserInput | MangaFavoriteCreateOrConnectWithoutUserInput[]
+    upsert?: MangaFavoriteUpsertWithWhereUniqueWithoutUserInput | MangaFavoriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaFavoriteCreateManyUserInputEnvelope
+    set?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    disconnect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    delete?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    update?: MangaFavoriteUpdateWithWhereUniqueWithoutUserInput | MangaFavoriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaFavoriteUpdateManyWithWhereWithoutUserInput | MangaFavoriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
+  }
+
+  export type ChapterFavoriteUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput> | ChapterFavoriteCreateWithoutUserInput[] | ChapterFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutUserInput | ChapterFavoriteCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterFavoriteUpsertWithWhereUniqueWithoutUserInput | ChapterFavoriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterFavoriteCreateManyUserInputEnvelope
+    set?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    disconnect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    delete?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    update?: ChapterFavoriteUpdateWithWhereUniqueWithoutUserInput | ChapterFavoriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterFavoriteUpdateManyWithWhereWithoutUserInput | ChapterFavoriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
   }
 
   export type RoleUpdateOneWithoutUsersNestedInput = {
@@ -46736,32 +49413,60 @@ export namespace Prisma {
     deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
   }
 
-  export type BookmarkUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput> | BookmarkCreateWithoutUserInput[] | BookmarkUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: BookmarkCreateOrConnectWithoutUserInput | BookmarkCreateOrConnectWithoutUserInput[]
-    upsert?: BookmarkUpsertWithWhereUniqueWithoutUserInput | BookmarkUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: BookmarkCreateManyUserInputEnvelope
-    set?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    disconnect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    delete?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    connect?: BookmarkWhereUniqueInput | BookmarkWhereUniqueInput[]
-    update?: BookmarkUpdateWithWhereUniqueWithoutUserInput | BookmarkUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: BookmarkUpdateManyWithWhereWithoutUserInput | BookmarkUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
+  export type MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput> | MangaBookmarkCreateWithoutUserInput[] | MangaBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaBookmarkCreateOrConnectWithoutUserInput | MangaBookmarkCreateOrConnectWithoutUserInput[]
+    upsert?: MangaBookmarkUpsertWithWhereUniqueWithoutUserInput | MangaBookmarkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaBookmarkCreateManyUserInputEnvelope
+    set?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    disconnect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    delete?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    connect?: MangaBookmarkWhereUniqueInput | MangaBookmarkWhereUniqueInput[]
+    update?: MangaBookmarkUpdateWithWhereUniqueWithoutUserInput | MangaBookmarkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaBookmarkUpdateManyWithWhereWithoutUserInput | MangaBookmarkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutUserNestedInput = {
-    create?: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput> | FavoriteCreateWithoutUserInput[] | FavoriteUncheckedCreateWithoutUserInput[]
-    connectOrCreate?: FavoriteCreateOrConnectWithoutUserInput | FavoriteCreateOrConnectWithoutUserInput[]
-    upsert?: FavoriteUpsertWithWhereUniqueWithoutUserInput | FavoriteUpsertWithWhereUniqueWithoutUserInput[]
-    createMany?: FavoriteCreateManyUserInputEnvelope
-    set?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    disconnect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    delete?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    connect?: FavoriteWhereUniqueInput | FavoriteWhereUniqueInput[]
-    update?: FavoriteUpdateWithWhereUniqueWithoutUserInput | FavoriteUpdateWithWhereUniqueWithoutUserInput[]
-    updateMany?: FavoriteUpdateManyWithWhereWithoutUserInput | FavoriteUpdateManyWithWhereWithoutUserInput[]
-    deleteMany?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
+  export type ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput> | ChapterBookmarkCreateWithoutUserInput[] | ChapterBookmarkUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterBookmarkCreateOrConnectWithoutUserInput | ChapterBookmarkCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterBookmarkUpsertWithWhereUniqueWithoutUserInput | ChapterBookmarkUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterBookmarkCreateManyUserInputEnvelope
+    set?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    disconnect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    delete?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    connect?: ChapterBookmarkWhereUniqueInput | ChapterBookmarkWhereUniqueInput[]
+    update?: ChapterBookmarkUpdateWithWhereUniqueWithoutUserInput | ChapterBookmarkUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterBookmarkUpdateManyWithWhereWithoutUserInput | ChapterBookmarkUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
+  }
+
+  export type MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput> | MangaFavoriteCreateWithoutUserInput[] | MangaFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MangaFavoriteCreateOrConnectWithoutUserInput | MangaFavoriteCreateOrConnectWithoutUserInput[]
+    upsert?: MangaFavoriteUpsertWithWhereUniqueWithoutUserInput | MangaFavoriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MangaFavoriteCreateManyUserInputEnvelope
+    set?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    disconnect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    delete?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    connect?: MangaFavoriteWhereUniqueInput | MangaFavoriteWhereUniqueInput[]
+    update?: MangaFavoriteUpdateWithWhereUniqueWithoutUserInput | MangaFavoriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MangaFavoriteUpdateManyWithWhereWithoutUserInput | MangaFavoriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
+  }
+
+  export type ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput> | ChapterFavoriteCreateWithoutUserInput[] | ChapterFavoriteUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ChapterFavoriteCreateOrConnectWithoutUserInput | ChapterFavoriteCreateOrConnectWithoutUserInput[]
+    upsert?: ChapterFavoriteUpsertWithWhereUniqueWithoutUserInput | ChapterFavoriteUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ChapterFavoriteCreateManyUserInputEnvelope
+    set?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    disconnect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    delete?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    connect?: ChapterFavoriteWhereUniqueInput | ChapterFavoriteWhereUniqueInput[]
+    update?: ChapterFavoriteUpdateWithWhereUniqueWithoutUserInput | ChapterFavoriteUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ChapterFavoriteUpdateManyWithWhereWithoutUserInput | ChapterFavoriteUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -46848,6 +49553,30 @@ export namespace Prisma {
     _max?: NestedEnumAuthorMangaTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumBookmarkStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBookmarkStatusFilter<$PrismaModel> | $Enums.BookmarkStatus
+  }
+
+  export type NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookmarkStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBookmarkStatusFilter<$PrismaModel>
+    _max?: NestedEnumBookmarkStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCommentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
+  }
+
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -46862,11 +49591,14 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type NestedEnumBookmarkStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumBookmarkStatusFilter<$PrismaModel> | $Enums.BookmarkStatus
+  export type NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
+    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -46895,33 +49627,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.BookmarkStatus | EnumBookmarkStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.BookmarkStatus[] | ListEnumBookmarkStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumBookmarkStatusWithAggregatesFilter<$PrismaModel> | $Enums.BookmarkStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumBookmarkStatusFilter<$PrismaModel>
-    _max?: NestedEnumBookmarkStatusFilter<$PrismaModel>
-  }
-
-  export type NestedEnumCommentStatusFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusFilter<$PrismaModel> | $Enums.CommentStatus
-  }
-
-  export type NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.CommentStatus | EnumCommentStatusFieldRefInput<$PrismaModel>
-    in?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    notIn?: $Enums.CommentStatus[] | ListEnumCommentStatusFieldRefInput<$PrismaModel>
-    not?: NestedEnumCommentStatusWithAggregatesFilter<$PrismaModel> | $Enums.CommentStatus
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumCommentStatusFilter<$PrismaModel>
-    _max?: NestedEnumCommentStatusFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -47195,8 +49900,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -47223,8 +49928,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -47286,8 +49991,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -47314,8 +50019,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -47345,402 +50050,6 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UserCreateWithoutBookmarksInput = {
-    id?: string
-    providerId?: string | null
-    authProvider?: $Enums.OAuthProvider | null
-    username: string
-    email?: string | null
-    password?: string | null
-    bio?: string | null
-    avatar?: string | null
-    theme?: $Enums.Theme
-    notify?: boolean
-    status?: $Enums.UserStatus
-    refreshToken?: string | null
-    refreshTokenFamily?: string | null
-    refreshTokenIssuedAt?: Date | string | null
-    isVerified?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastLogin?: Date | string
-    verificationToken?: string | null
-    pendingEmail?: string | null
-    emailChangeToken?: string | null
-    lockedUntil?: Date | string | null
-    loginAttempts?: number
-    passwordResetToken?: string | null
-    passwordResetExpires?: Date | string | null
-    passwordChangedAt?: Date | string | null
-    chapters?: ChapterCreateNestedManyWithoutUserInput
-    manga?: MangaCreateNestedManyWithoutUserInput
-    comments?: CommentCreateNestedManyWithoutUserInput
-    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
-    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
-    postComments?: PostCommentCreateNestedManyWithoutUserInput
-    reactions?: ReactionCreateNestedManyWithoutUserInput
-    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
-    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
-    postReactions?: PostReactionCreateNestedManyWithoutUserInput
-    ratings?: RatingCreateNestedManyWithoutUserInput
-    posts?: PostCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
-  }
-
-  export type UserUncheckedCreateWithoutBookmarksInput = {
-    id?: string
-    providerId?: string | null
-    authProvider?: $Enums.OAuthProvider | null
-    username: string
-    email?: string | null
-    password?: string | null
-    bio?: string | null
-    avatar?: string | null
-    theme?: $Enums.Theme
-    notify?: boolean
-    roleId: string
-    status?: $Enums.UserStatus
-    refreshToken?: string | null
-    refreshTokenFamily?: string | null
-    refreshTokenIssuedAt?: Date | string | null
-    isVerified?: boolean
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    lastLogin?: Date | string
-    verificationToken?: string | null
-    pendingEmail?: string | null
-    emailChangeToken?: string | null
-    lockedUntil?: Date | string | null
-    loginAttempts?: number
-    passwordResetToken?: string | null
-    passwordResetExpires?: Date | string | null
-    passwordChangedAt?: Date | string | null
-    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
-    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
-    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
-    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
-    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
-    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
-    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
-    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
-    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
-    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
-    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
-    posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
-  }
-
-  export type UserCreateOrConnectWithoutBookmarksInput = {
-    where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutBookmarksInput, UserUncheckedCreateWithoutBookmarksInput>
-  }
-
-  export type MangaCreateWithoutBookmarksInput = {
-    id?: string
-    name: string
-    slug: string
-    author?: string | null
-    otherNames?: string | null
-    releaseDate?: string | null
-    summary?: string | null
-    cover?: boolean | null
-    hot?: boolean | null
-    caution?: boolean
-    views?: number | null
-    bulkStatus?: string | null
-    artist?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    status: StatusCreateNestedOneWithoutMangaInput
-    type?: ComictypeCreateNestedOneWithoutMangaInput
-    user: UserCreateNestedOneWithoutMangaInput
-    chapters?: ChapterCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
-    ratings?: RatingCreateNestedManyWithoutMangaInput
-    posts?: PostCreateNestedManyWithoutMangaInput
-    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
-    authors?: AuthorMangaCreateNestedManyWithoutMangaInput
-  }
-
-  export type MangaUncheckedCreateWithoutBookmarksInput = {
-    id?: string
-    name: string
-    slug: string
-    statusId: string
-    typeId?: string | null
-    userId: string
-    author?: string | null
-    otherNames?: string | null
-    releaseDate?: string | null
-    summary?: string | null
-    cover?: boolean | null
-    hot?: boolean | null
-    caution?: boolean
-    views?: number | null
-    bulkStatus?: string | null
-    artist?: string | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
-    ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
-    posts?: PostUncheckedCreateNestedManyWithoutMangaInput
-    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
-    authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
-  }
-
-  export type MangaCreateOrConnectWithoutBookmarksInput = {
-    where: MangaWhereUniqueInput
-    create: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
-  }
-
-  export type ChapterCreateWithoutBookmarksInput = {
-    id?: string
-    slug?: string | null
-    name?: string | null
-    number: string
-    volume?: number | null
-    views?: number | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    manga: MangaCreateNestedOneWithoutChaptersInput
-    user: UserCreateNestedOneWithoutChaptersInput
-    pages?: PageCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
-    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
-  }
-
-  export type ChapterUncheckedCreateWithoutBookmarksInput = {
-    id?: string
-    slug?: string | null
-    name?: string | null
-    number: string
-    volume?: number | null
-    views?: number | null
-    mangaId: string
-    userId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
-    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
-  }
-
-  export type ChapterCreateOrConnectWithoutBookmarksInput = {
-    where: ChapterWhereUniqueInput
-    create: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
-  }
-
-  export type UserUpsertWithoutBookmarksInput = {
-    update: XOR<UserUpdateWithoutBookmarksInput, UserUncheckedUpdateWithoutBookmarksInput>
-    create: XOR<UserCreateWithoutBookmarksInput, UserUncheckedCreateWithoutBookmarksInput>
-    where?: UserWhereInput
-  }
-
-  export type UserUpdateToOneWithWhereWithoutBookmarksInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutBookmarksInput, UserUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type UserUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
-    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
-    username?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    bio?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-    notify?: BoolFieldUpdateOperationsInput | boolean
-    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
-    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
-    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
-    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
-    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    loginAttempts?: IntFieldUpdateOperationsInput | number
-    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
-    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    chapters?: ChapterUpdateManyWithoutUserNestedInput
-    manga?: MangaUpdateManyWithoutUserNestedInput
-    comments?: CommentUpdateManyWithoutUserNestedInput
-    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
-    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
-    postComments?: PostCommentUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUpdateManyWithoutUserNestedInput
-    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
-    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
-    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
-    ratings?: RatingUpdateManyWithoutUserNestedInput
-    posts?: PostUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
-  }
-
-  export type UserUncheckedUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    providerId?: NullableStringFieldUpdateOperationsInput | string | null
-    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
-    username?: StringFieldUpdateOperationsInput | string
-    email?: NullableStringFieldUpdateOperationsInput | string | null
-    password?: NullableStringFieldUpdateOperationsInput | string | null
-    bio?: NullableStringFieldUpdateOperationsInput | string | null
-    avatar?: NullableStringFieldUpdateOperationsInput | string | null
-    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
-    notify?: BoolFieldUpdateOperationsInput | boolean
-    roleId?: StringFieldUpdateOperationsInput | string
-    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
-    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
-    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    isVerified?: BoolFieldUpdateOperationsInput | boolean
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
-    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
-    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
-    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    loginAttempts?: IntFieldUpdateOperationsInput | number
-    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
-    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
-    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
-    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
-    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
-    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
-    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
-    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
-    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
-    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
-    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
-    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
-    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
-  }
-
-  export type MangaUpsertWithoutBookmarksInput = {
-    update: XOR<MangaUpdateWithoutBookmarksInput, MangaUncheckedUpdateWithoutBookmarksInput>
-    create: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
-    where?: MangaWhereInput
-  }
-
-  export type MangaUpdateToOneWithWhereWithoutBookmarksInput = {
-    where?: MangaWhereInput
-    data: XOR<MangaUpdateWithoutBookmarksInput, MangaUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type MangaUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    author?: NullableStringFieldUpdateOperationsInput | string | null
-    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
-    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
-    summary?: NullableStringFieldUpdateOperationsInput | string | null
-    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    caution?: BoolFieldUpdateOperationsInput | boolean
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    artist?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    status?: StatusUpdateOneRequiredWithoutMangaNestedInput
-    type?: ComictypeUpdateOneWithoutMangaNestedInput
-    user?: UserUpdateOneRequiredWithoutMangaNestedInput
-    chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
-    ratings?: RatingUpdateManyWithoutMangaNestedInput
-    posts?: PostUpdateManyWithoutMangaNestedInput
-    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
-    authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
-  }
-
-  export type MangaUncheckedUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    statusId?: StringFieldUpdateOperationsInput | string
-    typeId?: NullableStringFieldUpdateOperationsInput | string | null
-    userId?: StringFieldUpdateOperationsInput | string
-    author?: NullableStringFieldUpdateOperationsInput | string | null
-    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
-    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
-    summary?: NullableStringFieldUpdateOperationsInput | string | null
-    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
-    caution?: BoolFieldUpdateOperationsInput | boolean
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
-    artist?: NullableStringFieldUpdateOperationsInput | string | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
-    ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
-    posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
-    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
-    authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
-  }
-
-  export type ChapterUpsertWithoutBookmarksInput = {
-    update: XOR<ChapterUpdateWithoutBookmarksInput, ChapterUncheckedUpdateWithoutBookmarksInput>
-    create: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
-    where?: ChapterWhereInput
-  }
-
-  export type ChapterUpdateToOneWithWhereWithoutBookmarksInput = {
-    where?: ChapterWhereInput
-    data: XOR<ChapterUpdateWithoutBookmarksInput, ChapterUncheckedUpdateWithoutBookmarksInput>
-  }
-
-  export type ChapterUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
-    volume?: NullableIntFieldUpdateOperationsInput | number | null
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
-    user?: UserUpdateOneRequiredWithoutChaptersNestedInput
-    pages?: PageUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
-    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
-  }
-
-  export type ChapterUncheckedUpdateWithoutBookmarksInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
-    volume?: NullableIntFieldUpdateOperationsInput | number | null
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    mangaId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
-    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type CategoryMangaCreateWithoutCategoryInput = {
@@ -47805,8 +50114,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -47833,8 +50142,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -47898,8 +50207,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -47926,8 +50235,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -47959,6 +50268,282 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutChapterbookmarksInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutChapterbookmarksInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChapterbookmarksInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChapterbookmarksInput, UserUncheckedCreateWithoutChapterbookmarksInput>
+  }
+
+  export type ChapterCreateWithoutBookmarksInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    manga: MangaCreateNestedOneWithoutChaptersInput
+    user: UserCreateNestedOneWithoutChaptersInput
+    pages?: PageCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
+  }
+
+  export type ChapterUncheckedCreateWithoutBookmarksInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    mangaId: string
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
+  }
+
+  export type ChapterCreateOrConnectWithoutBookmarksInput = {
+    where: ChapterWhereUniqueInput
+    create: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
+  }
+
+  export type UserUpsertWithoutChapterbookmarksInput = {
+    update: XOR<UserUpdateWithoutChapterbookmarksInput, UserUncheckedUpdateWithoutChapterbookmarksInput>
+    create: XOR<UserCreateWithoutChapterbookmarksInput, UserUncheckedCreateWithoutChapterbookmarksInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChapterbookmarksInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChapterbookmarksInput, UserUncheckedUpdateWithoutChapterbookmarksInput>
+  }
+
+  export type UserUpdateWithoutChapterbookmarksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChapterbookmarksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChapterUpsertWithoutBookmarksInput = {
+    update: XOR<ChapterUpdateWithoutBookmarksInput, ChapterUncheckedUpdateWithoutBookmarksInput>
+    create: XOR<ChapterCreateWithoutBookmarksInput, ChapterUncheckedCreateWithoutBookmarksInput>
+    where?: ChapterWhereInput
+  }
+
+  export type ChapterUpdateToOneWithWhereWithoutBookmarksInput = {
+    where?: ChapterWhereInput
+    data: XOR<ChapterUpdateWithoutBookmarksInput, ChapterUncheckedUpdateWithoutBookmarksInput>
+  }
+
+  export type ChapterUpdateWithoutBookmarksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
+    user?: UserUpdateOneRequiredWithoutChaptersNestedInput
+    pages?: PageUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
+  }
+
+  export type ChapterUncheckedUpdateWithoutBookmarksInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    mangaId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type ChapterCommentCreateWithoutImagesInput = {
@@ -48067,8 +50652,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -48111,8 +50698,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChapterCommentsInput = {
@@ -48132,8 +50721,8 @@ export namespace Prisma {
     manga: MangaCreateNestedOneWithoutChaptersInput
     user: UserCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
   }
 
   export type ChapterUncheckedCreateWithoutCommentsInput = {
@@ -48148,8 +50737,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
   }
 
   export type ChapterCreateOrConnectWithoutCommentsInput = {
@@ -48323,8 +50912,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -48367,8 +50958,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ChapterUpsertWithoutCommentsInput = {
@@ -48394,8 +50987,8 @@ export namespace Prisma {
     manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
   }
 
   export type ChapterUncheckedUpdateWithoutCommentsInput = {
@@ -48410,8 +51003,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
   }
 
   export type ChapterCommentUpsertWithoutRepliesInput = {
@@ -48536,6 +51129,282 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"ChapterCommentImage"> | Date | string
   }
 
+  export type UserCreateWithoutChapterFavoritesInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutChapterFavoritesInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutChapterFavoritesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutChapterFavoritesInput, UserUncheckedCreateWithoutChapterFavoritesInput>
+  }
+
+  export type ChapterCreateWithoutFavoritesInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    manga: MangaCreateNestedOneWithoutChaptersInput
+    user: UserCreateNestedOneWithoutChaptersInput
+    pages?: PageCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
+  }
+
+  export type ChapterUncheckedCreateWithoutFavoritesInput = {
+    id?: string
+    slug?: string | null
+    name?: string | null
+    number: string
+    volume?: number | null
+    views?: number | null
+    mangaId: string
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
+  }
+
+  export type ChapterCreateOrConnectWithoutFavoritesInput = {
+    where: ChapterWhereUniqueInput
+    create: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
+  }
+
+  export type UserUpsertWithoutChapterFavoritesInput = {
+    update: XOR<UserUpdateWithoutChapterFavoritesInput, UserUncheckedUpdateWithoutChapterFavoritesInput>
+    create: XOR<UserCreateWithoutChapterFavoritesInput, UserUncheckedCreateWithoutChapterFavoritesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutChapterFavoritesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutChapterFavoritesInput, UserUncheckedUpdateWithoutChapterFavoritesInput>
+  }
+
+  export type UserUpdateWithoutChapterFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutChapterFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type ChapterUpsertWithoutFavoritesInput = {
+    update: XOR<ChapterUpdateWithoutFavoritesInput, ChapterUncheckedUpdateWithoutFavoritesInput>
+    create: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
+    where?: ChapterWhereInput
+  }
+
+  export type ChapterUpdateToOneWithWhereWithoutFavoritesInput = {
+    where?: ChapterWhereInput
+    data: XOR<ChapterUpdateWithoutFavoritesInput, ChapterUncheckedUpdateWithoutFavoritesInput>
+  }
+
+  export type ChapterUpdateWithoutFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
+    user?: UserUpdateOneRequiredWithoutChaptersNestedInput
+    pages?: PageUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
+  }
+
+  export type ChapterUncheckedUpdateWithoutFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    number?: StringFieldUpdateOperationsInput | string
+    volume?: NullableIntFieldUpdateOperationsInput | number | null
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    mangaId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
+  }
+
   export type MangaCreateWithoutChaptersInput = {
     id?: string
     name: string
@@ -48555,8 +51424,8 @@ export namespace Prisma {
     status: StatusCreateNestedOneWithoutMangaInput
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -48583,8 +51452,8 @@ export namespace Prisma {
     artist?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -48635,8 +51504,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -48679,8 +51550,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChaptersInput = {
@@ -48716,57 +51589,53 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type BookmarkCreateWithoutChapterInput = {
+  export type ChapterBookmarkCreateWithoutChapterInput = {
     id?: string
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutBookmarksInput
-    manga?: MangaCreateNestedOneWithoutBookmarksInput
+    user: UserCreateNestedOneWithoutChapterbookmarksInput
   }
 
-  export type BookmarkUncheckedCreateWithoutChapterInput = {
+  export type ChapterBookmarkUncheckedCreateWithoutChapterInput = {
     id?: string
     userId: string
-    mangaId?: string | null
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateOrConnectWithoutChapterInput = {
-    where: BookmarkWhereUniqueInput
-    create: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput>
+  export type ChapterBookmarkCreateOrConnectWithoutChapterInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    create: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput>
   }
 
-  export type BookmarkCreateManyChapterInputEnvelope = {
-    data: BookmarkCreateManyChapterInput | BookmarkCreateManyChapterInput[]
+  export type ChapterBookmarkCreateManyChapterInputEnvelope = {
+    data: ChapterBookmarkCreateManyChapterInput | ChapterBookmarkCreateManyChapterInput[]
     skipDuplicates?: boolean
   }
 
-  export type FavoriteCreateWithoutChapterInput = {
+  export type ChapterFavoriteCreateWithoutChapterInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutFavoritesInput
-    manga?: MangaCreateNestedOneWithoutFavoritesInput
+    user: UserCreateNestedOneWithoutChapterFavoritesInput
   }
 
-  export type FavoriteUncheckedCreateWithoutChapterInput = {
+  export type ChapterFavoriteUncheckedCreateWithoutChapterInput = {
     id?: string
     userId: string
-    mangaId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateOrConnectWithoutChapterInput = {
-    where: FavoriteWhereUniqueInput
-    create: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput>
+  export type ChapterFavoriteCreateOrConnectWithoutChapterInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    create: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput>
   }
 
-  export type FavoriteCreateManyChapterInputEnvelope = {
-    data: FavoriteCreateManyChapterInput | FavoriteCreateManyChapterInput[]
+  export type ChapterFavoriteCreateManyChapterInputEnvelope = {
+    data: ChapterFavoriteCreateManyChapterInput | ChapterFavoriteCreateManyChapterInput[]
     skipDuplicates?: boolean
   }
 
@@ -48836,8 +51705,8 @@ export namespace Prisma {
     status?: StatusUpdateOneRequiredWithoutMangaNestedInput
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -48864,8 +51733,8 @@ export namespace Prisma {
     artist?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -48922,8 +51791,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -48966,8 +51837,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PageUpsertWithWhereUniqueWithoutChapterInput = {
@@ -48999,61 +51872,59 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Page"> | Date | string
   }
 
-  export type BookmarkUpsertWithWhereUniqueWithoutChapterInput = {
-    where: BookmarkWhereUniqueInput
-    update: XOR<BookmarkUpdateWithoutChapterInput, BookmarkUncheckedUpdateWithoutChapterInput>
-    create: XOR<BookmarkCreateWithoutChapterInput, BookmarkUncheckedCreateWithoutChapterInput>
+  export type ChapterBookmarkUpsertWithWhereUniqueWithoutChapterInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    update: XOR<ChapterBookmarkUpdateWithoutChapterInput, ChapterBookmarkUncheckedUpdateWithoutChapterInput>
+    create: XOR<ChapterBookmarkCreateWithoutChapterInput, ChapterBookmarkUncheckedCreateWithoutChapterInput>
   }
 
-  export type BookmarkUpdateWithWhereUniqueWithoutChapterInput = {
-    where: BookmarkWhereUniqueInput
-    data: XOR<BookmarkUpdateWithoutChapterInput, BookmarkUncheckedUpdateWithoutChapterInput>
+  export type ChapterBookmarkUpdateWithWhereUniqueWithoutChapterInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    data: XOR<ChapterBookmarkUpdateWithoutChapterInput, ChapterBookmarkUncheckedUpdateWithoutChapterInput>
   }
 
-  export type BookmarkUpdateManyWithWhereWithoutChapterInput = {
-    where: BookmarkScalarWhereInput
-    data: XOR<BookmarkUpdateManyMutationInput, BookmarkUncheckedUpdateManyWithoutChapterInput>
+  export type ChapterBookmarkUpdateManyWithWhereWithoutChapterInput = {
+    where: ChapterBookmarkScalarWhereInput
+    data: XOR<ChapterBookmarkUpdateManyMutationInput, ChapterBookmarkUncheckedUpdateManyWithoutChapterInput>
   }
 
-  export type BookmarkScalarWhereInput = {
-    AND?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
-    OR?: BookmarkScalarWhereInput[]
-    NOT?: BookmarkScalarWhereInput | BookmarkScalarWhereInput[]
-    id?: StringFilter<"Bookmark"> | string
-    userId?: StringFilter<"Bookmark"> | string
-    mangaId?: StringNullableFilter<"Bookmark"> | string | null
-    chapterId?: StringNullableFilter<"Bookmark"> | string | null
-    status?: EnumBookmarkStatusFilter<"Bookmark"> | $Enums.BookmarkStatus
-    createdAt?: DateTimeFilter<"Bookmark"> | Date | string
-    updatedAt?: DateTimeFilter<"Bookmark"> | Date | string
+  export type ChapterBookmarkScalarWhereInput = {
+    AND?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
+    OR?: ChapterBookmarkScalarWhereInput[]
+    NOT?: ChapterBookmarkScalarWhereInput | ChapterBookmarkScalarWhereInput[]
+    id?: StringFilter<"ChapterBookmark"> | string
+    userId?: StringFilter<"ChapterBookmark"> | string
+    chapterId?: StringFilter<"ChapterBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"ChapterBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterBookmark"> | Date | string
   }
 
-  export type FavoriteUpsertWithWhereUniqueWithoutChapterInput = {
-    where: FavoriteWhereUniqueInput
-    update: XOR<FavoriteUpdateWithoutChapterInput, FavoriteUncheckedUpdateWithoutChapterInput>
-    create: XOR<FavoriteCreateWithoutChapterInput, FavoriteUncheckedCreateWithoutChapterInput>
+  export type ChapterFavoriteUpsertWithWhereUniqueWithoutChapterInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    update: XOR<ChapterFavoriteUpdateWithoutChapterInput, ChapterFavoriteUncheckedUpdateWithoutChapterInput>
+    create: XOR<ChapterFavoriteCreateWithoutChapterInput, ChapterFavoriteUncheckedCreateWithoutChapterInput>
   }
 
-  export type FavoriteUpdateWithWhereUniqueWithoutChapterInput = {
-    where: FavoriteWhereUniqueInput
-    data: XOR<FavoriteUpdateWithoutChapterInput, FavoriteUncheckedUpdateWithoutChapterInput>
+  export type ChapterFavoriteUpdateWithWhereUniqueWithoutChapterInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    data: XOR<ChapterFavoriteUpdateWithoutChapterInput, ChapterFavoriteUncheckedUpdateWithoutChapterInput>
   }
 
-  export type FavoriteUpdateManyWithWhereWithoutChapterInput = {
-    where: FavoriteScalarWhereInput
-    data: XOR<FavoriteUpdateManyMutationInput, FavoriteUncheckedUpdateManyWithoutChapterInput>
+  export type ChapterFavoriteUpdateManyWithWhereWithoutChapterInput = {
+    where: ChapterFavoriteScalarWhereInput
+    data: XOR<ChapterFavoriteUpdateManyMutationInput, ChapterFavoriteUncheckedUpdateManyWithoutChapterInput>
   }
 
-  export type FavoriteScalarWhereInput = {
-    AND?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
-    OR?: FavoriteScalarWhereInput[]
-    NOT?: FavoriteScalarWhereInput | FavoriteScalarWhereInput[]
-    id?: StringFilter<"Favorite"> | string
-    userId?: StringFilter<"Favorite"> | string
-    mangaId?: StringNullableFilter<"Favorite"> | string | null
-    chapterId?: StringNullableFilter<"Favorite"> | string | null
-    createdAt?: DateTimeFilter<"Favorite"> | Date | string
-    updatedAt?: DateTimeFilter<"Favorite"> | Date | string
+  export type ChapterFavoriteScalarWhereInput = {
+    AND?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
+    OR?: ChapterFavoriteScalarWhereInput[]
+    NOT?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
+    id?: StringFilter<"ChapterFavorite"> | string
+    userId?: StringFilter<"ChapterFavorite"> | string
+    chapterId?: StringFilter<"ChapterFavorite"> | string
+    createdAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"ChapterFavorite"> | Date | string
   }
 
   export type ChapterCommentUpsertWithWhereUniqueWithoutReferenceInput = {
@@ -49110,8 +51981,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -49154,8 +52027,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutChapterReactionsInput = {
@@ -49243,8 +52118,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -49287,8 +52164,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ChapterCommentUpsertWithoutReactionsInput = {
@@ -49347,8 +52226,8 @@ export namespace Prisma {
     status: StatusCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -49375,8 +52254,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -49472,8 +52351,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -49516,8 +52397,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutCommentsInput = {
@@ -49624,8 +52507,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -49668,8 +52553,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ReactionUpsertWithWhereUniqueWithoutCommentInput = {
@@ -49791,7 +52678,7 @@ export namespace Prisma {
     reactions?: ReactionUncheckedUpdateManyWithoutCommentNestedInput
   }
 
-  export type UserCreateWithoutFavoritesInput = {
+  export type UserCreateWithoutMangabookmarksInput = {
     id?: string
     providerId?: string | null
     authProvider?: $Enums.OAuthProvider | null
@@ -49830,11 +52717,13 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
-  export type UserUncheckedCreateWithoutFavoritesInput = {
+  export type UserUncheckedCreateWithoutMangabookmarksInput = {
     id?: string
     providerId?: string | null
     authProvider?: $Enums.OAuthProvider | null
@@ -49874,15 +52763,17 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UserCreateOrConnectWithoutFavoritesInput = {
+  export type UserCreateOrConnectWithoutMangabookmarksInput = {
     where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutFavoritesInput, UserUncheckedCreateWithoutFavoritesInput>
+    create: XOR<UserCreateWithoutMangabookmarksInput, UserUncheckedCreateWithoutMangabookmarksInput>
   }
 
-  export type MangaCreateWithoutFavoritesInput = {
+  export type MangaCreateWithoutBookmarksInput = {
     id?: string
     name: string
     slug: string
@@ -49902,7 +52793,7 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -49910,7 +52801,7 @@ export namespace Prisma {
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
-  export type MangaUncheckedCreateWithoutFavoritesInput = {
+  export type MangaUncheckedCreateWithoutBookmarksInput = {
     id?: string
     name: string
     slug: string
@@ -49930,7 +52821,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -49938,60 +52829,23 @@ export namespace Prisma {
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
-  export type MangaCreateOrConnectWithoutFavoritesInput = {
+  export type MangaCreateOrConnectWithoutBookmarksInput = {
     where: MangaWhereUniqueInput
-    create: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+    create: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
   }
 
-  export type ChapterCreateWithoutFavoritesInput = {
-    id?: string
-    slug?: string | null
-    name?: string | null
-    number: string
-    volume?: number | null
-    views?: number | null
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    manga: MangaCreateNestedOneWithoutChaptersInput
-    user: UserCreateNestedOneWithoutChaptersInput
-    pages?: PageCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
-  }
-
-  export type ChapterUncheckedCreateWithoutFavoritesInput = {
-    id?: string
-    slug?: string | null
-    name?: string | null
-    number: string
-    volume?: number | null
-    views?: number | null
-    mangaId: string
-    userId: string
-    createdAt?: Date | string
-    updatedAt?: Date | string
-    pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
-  }
-
-  export type ChapterCreateOrConnectWithoutFavoritesInput = {
-    where: ChapterWhereUniqueInput
-    create: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
-  }
-
-  export type UserUpsertWithoutFavoritesInput = {
-    update: XOR<UserUpdateWithoutFavoritesInput, UserUncheckedUpdateWithoutFavoritesInput>
-    create: XOR<UserCreateWithoutFavoritesInput, UserUncheckedCreateWithoutFavoritesInput>
+  export type UserUpsertWithoutMangabookmarksInput = {
+    update: XOR<UserUpdateWithoutMangabookmarksInput, UserUncheckedUpdateWithoutMangabookmarksInput>
+    create: XOR<UserCreateWithoutMangabookmarksInput, UserUncheckedCreateWithoutMangabookmarksInput>
     where?: UserWhereInput
   }
 
-  export type UserUpdateToOneWithWhereWithoutFavoritesInput = {
+  export type UserUpdateToOneWithWhereWithoutMangabookmarksInput = {
     where?: UserWhereInput
-    data: XOR<UserUpdateWithoutFavoritesInput, UserUncheckedUpdateWithoutFavoritesInput>
+    data: XOR<UserUpdateWithoutMangabookmarksInput, UserUncheckedUpdateWithoutMangabookmarksInput>
   }
 
-  export type UserUpdateWithoutFavoritesInput = {
+  export type UserUpdateWithoutMangabookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
@@ -50030,11 +52884,13 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
-  export type UserUncheckedUpdateWithoutFavoritesInput = {
+  export type UserUncheckedUpdateWithoutMangabookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
     providerId?: NullableStringFieldUpdateOperationsInput | string | null
     authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
@@ -50074,21 +52930,23 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type MangaUpsertWithoutFavoritesInput = {
-    update: XOR<MangaUpdateWithoutFavoritesInput, MangaUncheckedUpdateWithoutFavoritesInput>
-    create: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+  export type MangaUpsertWithoutBookmarksInput = {
+    update: XOR<MangaUpdateWithoutBookmarksInput, MangaUncheckedUpdateWithoutBookmarksInput>
+    create: XOR<MangaCreateWithoutBookmarksInput, MangaUncheckedCreateWithoutBookmarksInput>
     where?: MangaWhereInput
   }
 
-  export type MangaUpdateToOneWithWhereWithoutFavoritesInput = {
+  export type MangaUpdateToOneWithWhereWithoutBookmarksInput = {
     where?: MangaWhereInput
-    data: XOR<MangaUpdateWithoutFavoritesInput, MangaUncheckedUpdateWithoutFavoritesInput>
+    data: XOR<MangaUpdateWithoutBookmarksInput, MangaUncheckedUpdateWithoutBookmarksInput>
   }
 
-  export type MangaUpdateWithoutFavoritesInput = {
+  export type MangaUpdateWithoutBookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -50108,7 +52966,7 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -50116,7 +52974,7 @@ export namespace Prisma {
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
-  export type MangaUncheckedUpdateWithoutFavoritesInput = {
+  export type MangaUncheckedUpdateWithoutBookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -50136,55 +52994,12 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
-  }
-
-  export type ChapterUpsertWithoutFavoritesInput = {
-    update: XOR<ChapterUpdateWithoutFavoritesInput, ChapterUncheckedUpdateWithoutFavoritesInput>
-    create: XOR<ChapterCreateWithoutFavoritesInput, ChapterUncheckedCreateWithoutFavoritesInput>
-    where?: ChapterWhereInput
-  }
-
-  export type ChapterUpdateToOneWithWhereWithoutFavoritesInput = {
-    where?: ChapterWhereInput
-    data: XOR<ChapterUpdateWithoutFavoritesInput, ChapterUncheckedUpdateWithoutFavoritesInput>
-  }
-
-  export type ChapterUpdateWithoutFavoritesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
-    volume?: NullableIntFieldUpdateOperationsInput | number | null
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
-    user?: UserUpdateOneRequiredWithoutChaptersNestedInput
-    pages?: PageUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
-  }
-
-  export type ChapterUncheckedUpdateWithoutFavoritesInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
-    name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
-    volume?: NullableIntFieldUpdateOperationsInput | number | null
-    views?: NullableIntFieldUpdateOperationsInput | number | null
-    mangaId?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
   export type MangaCommentCreateWithoutImagesInput = {
@@ -50293,8 +53108,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -50337,8 +53154,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMangaCommentsInput = {
@@ -50366,8 +53185,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
@@ -50394,8 +53213,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
@@ -50573,8 +53392,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -50617,8 +53438,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MangaUpsertWithoutCommentsInput = {
@@ -50652,8 +53475,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
@@ -50680,8 +53503,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
@@ -50810,6 +53633,330 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"MangaCommentImage"> | Date | string
   }
 
+  export type UserCreateWithoutMangaFavoritesInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterCreateNestedManyWithoutUserInput
+    manga?: MangaCreateNestedManyWithoutUserInput
+    comments?: CommentCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentCreateNestedManyWithoutUserInput
+    postComments?: PostCommentCreateNestedManyWithoutUserInput
+    reactions?: ReactionCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionCreateNestedManyWithoutUserInput
+    ratings?: RatingCreateNestedManyWithoutUserInput
+    posts?: PostCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
+    role?: RoleCreateNestedOneWithoutUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutMangaFavoritesInput = {
+    id?: string
+    providerId?: string | null
+    authProvider?: $Enums.OAuthProvider | null
+    username: string
+    email?: string | null
+    password?: string | null
+    bio?: string | null
+    avatar?: string | null
+    theme?: $Enums.Theme
+    notify?: boolean
+    roleId: string
+    status?: $Enums.UserStatus
+    refreshToken?: string | null
+    refreshTokenFamily?: string | null
+    refreshTokenIssuedAt?: Date | string | null
+    isVerified?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lastLogin?: Date | string
+    verificationToken?: string | null
+    pendingEmail?: string | null
+    emailChangeToken?: string | null
+    lockedUntil?: Date | string | null
+    loginAttempts?: number
+    passwordResetToken?: string | null
+    passwordResetExpires?: Date | string | null
+    passwordChangedAt?: Date | string | null
+    chapters?: ChapterUncheckedCreateNestedManyWithoutUserInput
+    manga?: MangaUncheckedCreateNestedManyWithoutUserInput
+    comments?: CommentUncheckedCreateNestedManyWithoutUserInput
+    mangaComments?: MangaCommentUncheckedCreateNestedManyWithoutUserInput
+    chapterComments?: ChapterCommentUncheckedCreateNestedManyWithoutUserInput
+    postComments?: PostCommentUncheckedCreateNestedManyWithoutUserInput
+    reactions?: ReactionUncheckedCreateNestedManyWithoutUserInput
+    mangaReactions?: MangaReactionUncheckedCreateNestedManyWithoutUserInput
+    chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
+    postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
+    posts?: PostUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutMangaFavoritesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMangaFavoritesInput, UserUncheckedCreateWithoutMangaFavoritesInput>
+  }
+
+  export type MangaCreateWithoutFavoritesInput = {
+    id?: string
+    name: string
+    slug: string
+    author?: string | null
+    otherNames?: string | null
+    releaseDate?: string | null
+    summary?: string | null
+    cover?: boolean | null
+    hot?: boolean | null
+    caution?: boolean
+    views?: number | null
+    bulkStatus?: string | null
+    artist?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status: StatusCreateNestedOneWithoutMangaInput
+    type?: ComictypeCreateNestedOneWithoutMangaInput
+    user: UserCreateNestedOneWithoutMangaInput
+    chapters?: ChapterCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    ratings?: RatingCreateNestedManyWithoutMangaInput
+    posts?: PostCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentCreateNestedManyWithoutReferenceInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
+    authors?: AuthorMangaCreateNestedManyWithoutMangaInput
+  }
+
+  export type MangaUncheckedCreateWithoutFavoritesInput = {
+    id?: string
+    name: string
+    slug: string
+    statusId: string
+    typeId?: string | null
+    userId: string
+    author?: string | null
+    otherNames?: string | null
+    releaseDate?: string | null
+    summary?: string | null
+    cover?: boolean | null
+    hot?: boolean | null
+    caution?: boolean
+    views?: number | null
+    bulkStatus?: string | null
+    artist?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
+    posts?: PostUncheckedCreateNestedManyWithoutMangaInput
+    comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
+  }
+
+  export type MangaCreateOrConnectWithoutFavoritesInput = {
+    where: MangaWhereUniqueInput
+    create: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+  }
+
+  export type UserUpsertWithoutMangaFavoritesInput = {
+    update: XOR<UserUpdateWithoutMangaFavoritesInput, UserUncheckedUpdateWithoutMangaFavoritesInput>
+    create: XOR<UserCreateWithoutMangaFavoritesInput, UserUncheckedCreateWithoutMangaFavoritesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMangaFavoritesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMangaFavoritesInput, UserUncheckedUpdateWithoutMangaFavoritesInput>
+  }
+
+  export type UserUpdateWithoutMangaFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUpdateManyWithoutUserNestedInput
+    manga?: MangaUpdateManyWithoutUserNestedInput
+    comments?: CommentUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUpdateManyWithoutUserNestedInput
+    ratings?: RatingUpdateManyWithoutUserNestedInput
+    posts?: PostUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
+    role?: RoleUpdateOneWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMangaFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    authProvider?: NullableEnumOAuthProviderFieldUpdateOperationsInput | $Enums.OAuthProvider | null
+    username?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatar?: NullableStringFieldUpdateOperationsInput | string | null
+    theme?: EnumThemeFieldUpdateOperationsInput | $Enums.Theme
+    notify?: BoolFieldUpdateOperationsInput | boolean
+    roleId?: StringFieldUpdateOperationsInput | string
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    refreshToken?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenFamily?: NullableStringFieldUpdateOperationsInput | string | null
+    refreshTokenIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isVerified?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    verificationToken?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    emailChangeToken?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    loginAttempts?: IntFieldUpdateOperationsInput | number
+    passwordResetToken?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordResetExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    passwordChangedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    chapters?: ChapterUncheckedUpdateManyWithoutUserNestedInput
+    manga?: MangaUncheckedUpdateManyWithoutUserNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutUserNestedInput
+    mangaComments?: MangaCommentUncheckedUpdateManyWithoutUserNestedInput
+    chapterComments?: ChapterCommentUncheckedUpdateManyWithoutUserNestedInput
+    postComments?: PostCommentUncheckedUpdateManyWithoutUserNestedInput
+    reactions?: ReactionUncheckedUpdateManyWithoutUserNestedInput
+    mangaReactions?: MangaReactionUncheckedUpdateManyWithoutUserNestedInput
+    chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
+    postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
+    posts?: PostUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type MangaUpsertWithoutFavoritesInput = {
+    update: XOR<MangaUpdateWithoutFavoritesInput, MangaUncheckedUpdateWithoutFavoritesInput>
+    create: XOR<MangaCreateWithoutFavoritesInput, MangaUncheckedCreateWithoutFavoritesInput>
+    where?: MangaWhereInput
+  }
+
+  export type MangaUpdateToOneWithWhereWithoutFavoritesInput = {
+    where?: MangaWhereInput
+    data: XOR<MangaUpdateWithoutFavoritesInput, MangaUncheckedUpdateWithoutFavoritesInput>
+  }
+
+  export type MangaUpdateWithoutFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    author?: NullableStringFieldUpdateOperationsInput | string | null
+    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
+    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    caution?: BoolFieldUpdateOperationsInput | boolean
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    artist?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: StatusUpdateOneRequiredWithoutMangaNestedInput
+    type?: ComictypeUpdateOneWithoutMangaNestedInput
+    user?: UserUpdateOneRequiredWithoutMangaNestedInput
+    chapters?: ChapterUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    ratings?: RatingUpdateManyWithoutMangaNestedInput
+    posts?: PostUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
+  }
+
+  export type MangaUncheckedUpdateWithoutFavoritesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    statusId?: StringFieldUpdateOperationsInput | string
+    typeId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    author?: NullableStringFieldUpdateOperationsInput | string | null
+    otherNames?: NullableStringFieldUpdateOperationsInput | string | null
+    releaseDate?: NullableStringFieldUpdateOperationsInput | string | null
+    summary?: NullableStringFieldUpdateOperationsInput | string | null
+    cover?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    hot?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    caution?: BoolFieldUpdateOperationsInput | boolean
+    views?: NullableIntFieldUpdateOperationsInput | number | null
+    bulkStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    artist?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
+    posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
+    comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
+  }
+
   export type StatusCreateWithoutMangaInput = {
     id?: string
     label: string
@@ -50886,8 +54033,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -50930,8 +54079,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMangaInput = {
@@ -50950,8 +54101,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
@@ -50966,8 +54117,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
@@ -50981,57 +54132,53 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type BookmarkCreateWithoutMangaInput = {
+  export type MangaBookmarkCreateWithoutMangaInput = {
     id?: string
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutBookmarksInput
-    chapter?: ChapterCreateNestedOneWithoutBookmarksInput
+    user: UserCreateNestedOneWithoutMangabookmarksInput
   }
 
-  export type BookmarkUncheckedCreateWithoutMangaInput = {
+  export type MangaBookmarkUncheckedCreateWithoutMangaInput = {
     id?: string
     userId: string
-    chapterId?: string | null
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateOrConnectWithoutMangaInput = {
-    where: BookmarkWhereUniqueInput
-    create: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput>
+  export type MangaBookmarkCreateOrConnectWithoutMangaInput = {
+    where: MangaBookmarkWhereUniqueInput
+    create: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput>
   }
 
-  export type BookmarkCreateManyMangaInputEnvelope = {
-    data: BookmarkCreateManyMangaInput | BookmarkCreateManyMangaInput[]
+  export type MangaBookmarkCreateManyMangaInputEnvelope = {
+    data: MangaBookmarkCreateManyMangaInput | MangaBookmarkCreateManyMangaInput[]
     skipDuplicates?: boolean
   }
 
-  export type FavoriteCreateWithoutMangaInput = {
+  export type MangaFavoriteCreateWithoutMangaInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    user: UserCreateNestedOneWithoutFavoritesInput
-    chapter?: ChapterCreateNestedOneWithoutFavoritesInput
+    user: UserCreateNestedOneWithoutMangaFavoritesInput
   }
 
-  export type FavoriteUncheckedCreateWithoutMangaInput = {
+  export type MangaFavoriteUncheckedCreateWithoutMangaInput = {
     id?: string
     userId: string
-    chapterId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateOrConnectWithoutMangaInput = {
-    where: FavoriteWhereUniqueInput
-    create: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput>
+  export type MangaFavoriteCreateOrConnectWithoutMangaInput = {
+    where: MangaFavoriteWhereUniqueInput
+    create: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput>
   }
 
-  export type FavoriteCreateManyMangaInputEnvelope = {
-    data: FavoriteCreateManyMangaInput | FavoriteCreateManyMangaInput[]
+  export type MangaFavoriteCreateManyMangaInputEnvelope = {
+    data: MangaFavoriteCreateManyMangaInput | MangaFavoriteCreateManyMangaInput[]
     skipDuplicates?: boolean
   }
 
@@ -51268,8 +54415,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -51312,8 +54461,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ChapterUpsertWithWhereUniqueWithoutMangaInput = {
@@ -51348,36 +54499,59 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Chapter"> | Date | string
   }
 
-  export type BookmarkUpsertWithWhereUniqueWithoutMangaInput = {
-    where: BookmarkWhereUniqueInput
-    update: XOR<BookmarkUpdateWithoutMangaInput, BookmarkUncheckedUpdateWithoutMangaInput>
-    create: XOR<BookmarkCreateWithoutMangaInput, BookmarkUncheckedCreateWithoutMangaInput>
+  export type MangaBookmarkUpsertWithWhereUniqueWithoutMangaInput = {
+    where: MangaBookmarkWhereUniqueInput
+    update: XOR<MangaBookmarkUpdateWithoutMangaInput, MangaBookmarkUncheckedUpdateWithoutMangaInput>
+    create: XOR<MangaBookmarkCreateWithoutMangaInput, MangaBookmarkUncheckedCreateWithoutMangaInput>
   }
 
-  export type BookmarkUpdateWithWhereUniqueWithoutMangaInput = {
-    where: BookmarkWhereUniqueInput
-    data: XOR<BookmarkUpdateWithoutMangaInput, BookmarkUncheckedUpdateWithoutMangaInput>
+  export type MangaBookmarkUpdateWithWhereUniqueWithoutMangaInput = {
+    where: MangaBookmarkWhereUniqueInput
+    data: XOR<MangaBookmarkUpdateWithoutMangaInput, MangaBookmarkUncheckedUpdateWithoutMangaInput>
   }
 
-  export type BookmarkUpdateManyWithWhereWithoutMangaInput = {
-    where: BookmarkScalarWhereInput
-    data: XOR<BookmarkUpdateManyMutationInput, BookmarkUncheckedUpdateManyWithoutMangaInput>
+  export type MangaBookmarkUpdateManyWithWhereWithoutMangaInput = {
+    where: MangaBookmarkScalarWhereInput
+    data: XOR<MangaBookmarkUpdateManyMutationInput, MangaBookmarkUncheckedUpdateManyWithoutMangaInput>
   }
 
-  export type FavoriteUpsertWithWhereUniqueWithoutMangaInput = {
-    where: FavoriteWhereUniqueInput
-    update: XOR<FavoriteUpdateWithoutMangaInput, FavoriteUncheckedUpdateWithoutMangaInput>
-    create: XOR<FavoriteCreateWithoutMangaInput, FavoriteUncheckedCreateWithoutMangaInput>
+  export type MangaBookmarkScalarWhereInput = {
+    AND?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
+    OR?: MangaBookmarkScalarWhereInput[]
+    NOT?: MangaBookmarkScalarWhereInput | MangaBookmarkScalarWhereInput[]
+    id?: StringFilter<"MangaBookmark"> | string
+    userId?: StringFilter<"MangaBookmark"> | string
+    mangaId?: StringFilter<"MangaBookmark"> | string
+    status?: EnumBookmarkStatusFilter<"MangaBookmark"> | $Enums.BookmarkStatus
+    createdAt?: DateTimeFilter<"MangaBookmark"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaBookmark"> | Date | string
   }
 
-  export type FavoriteUpdateWithWhereUniqueWithoutMangaInput = {
-    where: FavoriteWhereUniqueInput
-    data: XOR<FavoriteUpdateWithoutMangaInput, FavoriteUncheckedUpdateWithoutMangaInput>
+  export type MangaFavoriteUpsertWithWhereUniqueWithoutMangaInput = {
+    where: MangaFavoriteWhereUniqueInput
+    update: XOR<MangaFavoriteUpdateWithoutMangaInput, MangaFavoriteUncheckedUpdateWithoutMangaInput>
+    create: XOR<MangaFavoriteCreateWithoutMangaInput, MangaFavoriteUncheckedCreateWithoutMangaInput>
   }
 
-  export type FavoriteUpdateManyWithWhereWithoutMangaInput = {
-    where: FavoriteScalarWhereInput
-    data: XOR<FavoriteUpdateManyMutationInput, FavoriteUncheckedUpdateManyWithoutMangaInput>
+  export type MangaFavoriteUpdateWithWhereUniqueWithoutMangaInput = {
+    where: MangaFavoriteWhereUniqueInput
+    data: XOR<MangaFavoriteUpdateWithoutMangaInput, MangaFavoriteUncheckedUpdateWithoutMangaInput>
+  }
+
+  export type MangaFavoriteUpdateManyWithWhereWithoutMangaInput = {
+    where: MangaFavoriteScalarWhereInput
+    data: XOR<MangaFavoriteUpdateManyMutationInput, MangaFavoriteUncheckedUpdateManyWithoutMangaInput>
+  }
+
+  export type MangaFavoriteScalarWhereInput = {
+    AND?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
+    OR?: MangaFavoriteScalarWhereInput[]
+    NOT?: MangaFavoriteScalarWhereInput | MangaFavoriteScalarWhereInput[]
+    id?: StringFilter<"MangaFavorite"> | string
+    userId?: StringFilter<"MangaFavorite"> | string
+    mangaId?: StringFilter<"MangaFavorite"> | string
+    createdAt?: DateTimeFilter<"MangaFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"MangaFavorite"> | Date | string
   }
 
   export type RatingUpsertWithWhereUniqueWithoutMangaInput = {
@@ -51525,8 +54699,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -51569,8 +54745,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutMangaReactionsInput = {
@@ -51658,8 +54836,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -51702,8 +54882,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MangaCommentUpsertWithoutReactionsInput = {
@@ -51754,8 +54936,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     manga: MangaCreateNestedOneWithoutChaptersInput
     user: UserCreateNestedOneWithoutChaptersInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
@@ -51770,8 +54952,8 @@ export namespace Prisma {
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
@@ -51802,8 +54984,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
@@ -51818,8 +55000,8 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
@@ -52074,8 +55256,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -52118,8 +55302,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPostCommentsInput = {
@@ -52320,8 +55506,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -52364,8 +55552,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PostUpsertWithoutCommentsInput = {
@@ -52561,8 +55751,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -52605,8 +55797,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPostsInput = {
@@ -52634,8 +55828,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
@@ -52662,8 +55856,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
@@ -52760,8 +55954,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -52804,8 +56000,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type MangaUpsertWithoutPostsInput = {
@@ -52839,8 +56037,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
@@ -52867,8 +56065,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
@@ -52929,8 +56127,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -52973,8 +56173,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutPostReactionsInput = {
@@ -53062,8 +56264,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -53106,8 +56310,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type PostCommentUpsertWithoutReactionsInput = {
@@ -53167,8 +56373,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaCreateNestedManyWithoutMangaInput
@@ -53195,8 +56401,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
     categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
@@ -53246,8 +56452,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionCreateNestedManyWithoutUserInput
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -53290,8 +56498,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedCreateNestedManyWithoutUserInput
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRatingsInput = {
@@ -53330,8 +56540,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
@@ -53358,8 +56568,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
     categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
@@ -53415,8 +56625,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUpdateManyWithoutUserNestedInput
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -53459,8 +56671,10 @@ export namespace Prisma {
     chapterReactions?: ChapterReactionUncheckedUpdateManyWithoutUserNestedInput
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateWithoutReactionsInput = {
@@ -53501,8 +56715,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
     role?: RoleCreateNestedOneWithoutUsersInput
   }
 
@@ -53545,8 +56761,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutReactionsInput = {
@@ -53632,8 +56850,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
     role?: RoleUpdateOneWithoutUsersNestedInput
   }
 
@@ -53676,8 +56896,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type CommentUpsertWithoutReactionsInput = {
@@ -53774,8 +56996,10 @@ export namespace Prisma {
     postReactions?: PostReactionCreateNestedManyWithoutUserInput
     ratings?: RatingCreateNestedManyWithoutUserInput
     posts?: PostCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkCreateNestedManyWithoutUserInput
-    favorites?: FavoriteCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateWithoutRoleInput = {
@@ -53817,8 +57041,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedCreateNestedManyWithoutUserInput
     ratings?: RatingUncheckedCreateNestedManyWithoutUserInput
     posts?: PostUncheckedCreateNestedManyWithoutUserInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutUserInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutUserInput
+    mangabookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutUserInput
+    chapterbookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutUserInput
+    mangaFavorites?: MangaFavoriteUncheckedCreateNestedManyWithoutUserInput
+    chapterFavorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserCreateOrConnectWithoutRoleInput = {
@@ -53915,8 +57141,8 @@ export namespace Prisma {
     type?: ComictypeCreateNestedOneWithoutMangaInput
     user: UserCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -53943,8 +57169,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -53989,8 +57215,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     manga: MangaCreateNestedOneWithoutChaptersInput
     pages?: PageCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentCreateNestedManyWithoutReferenceInput
   }
 
@@ -54005,8 +57231,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutChapterInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutChapterInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutChapterInput
+    bookmarks?: ChapterBookmarkUncheckedCreateNestedManyWithoutChapterInput
+    favorites?: ChapterFavoriteUncheckedCreateNestedManyWithoutChapterInput
     comments?: ChapterCommentUncheckedCreateNestedManyWithoutReferenceInput
   }
 
@@ -54039,8 +57265,8 @@ export namespace Prisma {
     status: StatusCreateNestedOneWithoutMangaInput
     type?: ComictypeCreateNestedOneWithoutMangaInput
     chapters?: ChapterCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
@@ -54067,8 +57293,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     chapters?: ChapterUncheckedCreateNestedManyWithoutMangaInput
-    bookmarks?: BookmarkUncheckedCreateNestedManyWithoutMangaInput
-    favorites?: FavoriteUncheckedCreateNestedManyWithoutMangaInput
+    bookmarks?: MangaBookmarkUncheckedCreateNestedManyWithoutMangaInput
+    favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
@@ -54392,57 +57618,103 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type BookmarkCreateWithoutUserInput = {
+  export type MangaBookmarkCreateWithoutUserInput = {
     id?: string
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
-    manga?: MangaCreateNestedOneWithoutBookmarksInput
-    chapter?: ChapterCreateNestedOneWithoutBookmarksInput
+    manga: MangaCreateNestedOneWithoutBookmarksInput
   }
 
-  export type BookmarkUncheckedCreateWithoutUserInput = {
+  export type MangaBookmarkUncheckedCreateWithoutUserInput = {
     id?: string
-    mangaId?: string | null
-    chapterId?: string | null
+    mangaId: string
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateOrConnectWithoutUserInput = {
-    where: BookmarkWhereUniqueInput
-    create: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput>
+  export type MangaBookmarkCreateOrConnectWithoutUserInput = {
+    where: MangaBookmarkWhereUniqueInput
+    create: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput>
   }
 
-  export type BookmarkCreateManyUserInputEnvelope = {
-    data: BookmarkCreateManyUserInput | BookmarkCreateManyUserInput[]
+  export type MangaBookmarkCreateManyUserInputEnvelope = {
+    data: MangaBookmarkCreateManyUserInput | MangaBookmarkCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type FavoriteCreateWithoutUserInput = {
+  export type ChapterBookmarkCreateWithoutUserInput = {
+    id?: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chapter: ChapterCreateNestedOneWithoutBookmarksInput
+  }
+
+  export type ChapterBookmarkUncheckedCreateWithoutUserInput = {
+    id?: string
+    chapterId: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterBookmarkCreateOrConnectWithoutUserInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    create: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterBookmarkCreateManyUserInputEnvelope = {
+    data: ChapterBookmarkCreateManyUserInput | ChapterBookmarkCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MangaFavoriteCreateWithoutUserInput = {
     id?: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    manga?: MangaCreateNestedOneWithoutFavoritesInput
-    chapter?: ChapterCreateNestedOneWithoutFavoritesInput
+    manga: MangaCreateNestedOneWithoutFavoritesInput
   }
 
-  export type FavoriteUncheckedCreateWithoutUserInput = {
+  export type MangaFavoriteUncheckedCreateWithoutUserInput = {
     id?: string
-    mangaId?: string | null
-    chapterId?: string | null
+    mangaId: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateOrConnectWithoutUserInput = {
-    where: FavoriteWhereUniqueInput
-    create: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput>
+  export type MangaFavoriteCreateOrConnectWithoutUserInput = {
+    where: MangaFavoriteWhereUniqueInput
+    create: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput>
   }
 
-  export type FavoriteCreateManyUserInputEnvelope = {
-    data: FavoriteCreateManyUserInput | FavoriteCreateManyUserInput[]
+  export type MangaFavoriteCreateManyUserInputEnvelope = {
+    data: MangaFavoriteCreateManyUserInput | MangaFavoriteCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ChapterFavoriteCreateWithoutUserInput = {
+    id?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    chapter: ChapterCreateNestedOneWithoutFavoritesInput
+  }
+
+  export type ChapterFavoriteUncheckedCreateWithoutUserInput = {
+    id?: string
+    chapterId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterFavoriteCreateOrConnectWithoutUserInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    create: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterFavoriteCreateManyUserInputEnvelope = {
+    data: ChapterFavoriteCreateManyUserInput | ChapterFavoriteCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -54675,36 +57947,68 @@ export namespace Prisma {
     data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type BookmarkUpsertWithWhereUniqueWithoutUserInput = {
-    where: BookmarkWhereUniqueInput
-    update: XOR<BookmarkUpdateWithoutUserInput, BookmarkUncheckedUpdateWithoutUserInput>
-    create: XOR<BookmarkCreateWithoutUserInput, BookmarkUncheckedCreateWithoutUserInput>
+  export type MangaBookmarkUpsertWithWhereUniqueWithoutUserInput = {
+    where: MangaBookmarkWhereUniqueInput
+    update: XOR<MangaBookmarkUpdateWithoutUserInput, MangaBookmarkUncheckedUpdateWithoutUserInput>
+    create: XOR<MangaBookmarkCreateWithoutUserInput, MangaBookmarkUncheckedCreateWithoutUserInput>
   }
 
-  export type BookmarkUpdateWithWhereUniqueWithoutUserInput = {
-    where: BookmarkWhereUniqueInput
-    data: XOR<BookmarkUpdateWithoutUserInput, BookmarkUncheckedUpdateWithoutUserInput>
+  export type MangaBookmarkUpdateWithWhereUniqueWithoutUserInput = {
+    where: MangaBookmarkWhereUniqueInput
+    data: XOR<MangaBookmarkUpdateWithoutUserInput, MangaBookmarkUncheckedUpdateWithoutUserInput>
   }
 
-  export type BookmarkUpdateManyWithWhereWithoutUserInput = {
-    where: BookmarkScalarWhereInput
-    data: XOR<BookmarkUpdateManyMutationInput, BookmarkUncheckedUpdateManyWithoutUserInput>
+  export type MangaBookmarkUpdateManyWithWhereWithoutUserInput = {
+    where: MangaBookmarkScalarWhereInput
+    data: XOR<MangaBookmarkUpdateManyMutationInput, MangaBookmarkUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type FavoriteUpsertWithWhereUniqueWithoutUserInput = {
-    where: FavoriteWhereUniqueInput
-    update: XOR<FavoriteUpdateWithoutUserInput, FavoriteUncheckedUpdateWithoutUserInput>
-    create: XOR<FavoriteCreateWithoutUserInput, FavoriteUncheckedCreateWithoutUserInput>
+  export type ChapterBookmarkUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    update: XOR<ChapterBookmarkUpdateWithoutUserInput, ChapterBookmarkUncheckedUpdateWithoutUserInput>
+    create: XOR<ChapterBookmarkCreateWithoutUserInput, ChapterBookmarkUncheckedCreateWithoutUserInput>
   }
 
-  export type FavoriteUpdateWithWhereUniqueWithoutUserInput = {
-    where: FavoriteWhereUniqueInput
-    data: XOR<FavoriteUpdateWithoutUserInput, FavoriteUncheckedUpdateWithoutUserInput>
+  export type ChapterBookmarkUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChapterBookmarkWhereUniqueInput
+    data: XOR<ChapterBookmarkUpdateWithoutUserInput, ChapterBookmarkUncheckedUpdateWithoutUserInput>
   }
 
-  export type FavoriteUpdateManyWithWhereWithoutUserInput = {
-    where: FavoriteScalarWhereInput
-    data: XOR<FavoriteUpdateManyMutationInput, FavoriteUncheckedUpdateManyWithoutUserInput>
+  export type ChapterBookmarkUpdateManyWithWhereWithoutUserInput = {
+    where: ChapterBookmarkScalarWhereInput
+    data: XOR<ChapterBookmarkUpdateManyMutationInput, ChapterBookmarkUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type MangaFavoriteUpsertWithWhereUniqueWithoutUserInput = {
+    where: MangaFavoriteWhereUniqueInput
+    update: XOR<MangaFavoriteUpdateWithoutUserInput, MangaFavoriteUncheckedUpdateWithoutUserInput>
+    create: XOR<MangaFavoriteCreateWithoutUserInput, MangaFavoriteUncheckedCreateWithoutUserInput>
+  }
+
+  export type MangaFavoriteUpdateWithWhereUniqueWithoutUserInput = {
+    where: MangaFavoriteWhereUniqueInput
+    data: XOR<MangaFavoriteUpdateWithoutUserInput, MangaFavoriteUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MangaFavoriteUpdateManyWithWhereWithoutUserInput = {
+    where: MangaFavoriteScalarWhereInput
+    data: XOR<MangaFavoriteUpdateManyMutationInput, MangaFavoriteUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ChapterFavoriteUpsertWithWhereUniqueWithoutUserInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    update: XOR<ChapterFavoriteUpdateWithoutUserInput, ChapterFavoriteUncheckedUpdateWithoutUserInput>
+    create: XOR<ChapterFavoriteCreateWithoutUserInput, ChapterFavoriteUncheckedCreateWithoutUserInput>
+  }
+
+  export type ChapterFavoriteUpdateWithWhereUniqueWithoutUserInput = {
+    where: ChapterFavoriteWhereUniqueInput
+    data: XOR<ChapterFavoriteUpdateWithoutUserInput, ChapterFavoriteUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ChapterFavoriteUpdateManyWithWhereWithoutUserInput = {
+    where: ChapterFavoriteScalarWhereInput
+    data: XOR<ChapterFavoriteUpdateManyMutationInput, ChapterFavoriteUncheckedUpdateManyWithoutUserInput>
   }
 
   export type RoleUpsertWithoutUsersInput = {
@@ -54887,19 +58191,17 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateManyChapterInput = {
+  export type ChapterBookmarkCreateManyChapterInput = {
     id?: string
     userId: string
-    mangaId?: string | null
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateManyChapterInput = {
+  export type ChapterFavoriteCreateManyChapterInput = {
     id?: string
     userId: string
-    mangaId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -54941,53 +58243,47 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BookmarkUpdateWithoutChapterInput = {
+  export type ChapterBookmarkUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutBookmarksNestedInput
-    manga?: MangaUpdateOneWithoutBookmarksNestedInput
+    user?: UserUpdateOneRequiredWithoutChapterbookmarksNestedInput
   }
 
-  export type BookmarkUncheckedUpdateWithoutChapterInput = {
+  export type ChapterBookmarkUncheckedUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BookmarkUncheckedUpdateManyWithoutChapterInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUpdateWithoutChapterInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutFavoritesNestedInput
-    manga?: MangaUpdateOneWithoutFavoritesNestedInput
-  }
-
-  export type FavoriteUncheckedUpdateWithoutChapterInput = {
+  export type ChapterBookmarkUncheckedUpdateManyWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutChapterInput = {
+  export type ChapterFavoriteUpdateWithoutChapterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutChapterFavoritesNestedInput
+  }
+
+  export type ChapterFavoriteUncheckedUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterFavoriteUncheckedUpdateManyWithoutChapterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55067,8 +58363,8 @@ export namespace Prisma {
     status?: StatusUpdateOneRequiredWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -55095,8 +58391,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -55302,19 +58598,17 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateManyMangaInput = {
+  export type MangaBookmarkCreateManyMangaInput = {
     id?: string
     userId: string
-    chapterId?: string | null
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateManyMangaInput = {
+  export type MangaFavoriteCreateManyMangaInput = {
     id?: string
     userId: string
-    chapterId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -55368,8 +58662,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
@@ -55384,8 +58678,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
@@ -55401,53 +58695,47 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BookmarkUpdateWithoutMangaInput = {
+  export type MangaBookmarkUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutBookmarksNestedInput
-    chapter?: ChapterUpdateOneWithoutBookmarksNestedInput
+    user?: UserUpdateOneRequiredWithoutMangabookmarksNestedInput
   }
 
-  export type BookmarkUncheckedUpdateWithoutMangaInput = {
+  export type MangaBookmarkUncheckedUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BookmarkUncheckedUpdateManyWithoutMangaInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    userId?: StringFieldUpdateOperationsInput | string
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUpdateWithoutMangaInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    user?: UserUpdateOneRequiredWithoutFavoritesNestedInput
-    chapter?: ChapterUpdateOneWithoutFavoritesNestedInput
-  }
-
-  export type FavoriteUncheckedUpdateWithoutMangaInput = {
+  export type MangaBookmarkUncheckedUpdateManyWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutMangaInput = {
+  export type MangaFavoriteUpdateWithoutMangaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutMangaFavoritesNestedInput
+  }
+
+  export type MangaFavoriteUncheckedUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaFavoriteUncheckedUpdateManyWithoutMangaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -55834,8 +59122,10 @@ export namespace Prisma {
     postReactions?: PostReactionUpdateManyWithoutUserNestedInput
     ratings?: RatingUpdateManyWithoutUserNestedInput
     posts?: PostUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoleInput = {
@@ -55877,8 +59167,10 @@ export namespace Prisma {
     postReactions?: PostReactionUncheckedUpdateManyWithoutUserNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutUserNestedInput
     posts?: PostUncheckedUpdateManyWithoutUserNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutUserNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutUserNestedInput
+    mangabookmarks?: MangaBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    chapterbookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutUserNestedInput
+    mangaFavorites?: MangaFavoriteUncheckedUpdateManyWithoutUserNestedInput
+    chapterFavorites?: ChapterFavoriteUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -55949,8 +59241,8 @@ export namespace Prisma {
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     user?: UserUpdateOneRequiredWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -55977,8 +59269,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -56129,19 +59421,32 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type BookmarkCreateManyUserInput = {
+  export type MangaBookmarkCreateManyUserInput = {
     id?: string
-    mangaId?: string | null
-    chapterId?: string | null
+    mangaId: string
     status?: $Enums.BookmarkStatus
     createdAt?: Date | string
     updatedAt?: Date | string
   }
 
-  export type FavoriteCreateManyUserInput = {
+  export type ChapterBookmarkCreateManyUserInput = {
     id?: string
-    mangaId?: string | null
-    chapterId?: string | null
+    chapterId: string
+    status?: $Enums.BookmarkStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type MangaFavoriteCreateManyUserInput = {
+    id?: string
+    mangaId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ChapterFavoriteCreateManyUserInput = {
+    id?: string
+    chapterId: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56157,8 +59462,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     manga?: MangaUpdateOneRequiredWithoutChaptersNestedInput
     pages?: PageUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUpdateManyWithoutReferenceNestedInput
   }
 
@@ -56173,8 +59478,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutChapterNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutChapterNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutChapterNestedInput
+    bookmarks?: ChapterBookmarkUncheckedUpdateManyWithoutChapterNestedInput
+    favorites?: ChapterFavoriteUncheckedUpdateManyWithoutChapterNestedInput
     comments?: ChapterCommentUncheckedUpdateManyWithoutReferenceNestedInput
   }
 
@@ -56209,8 +59514,8 @@ export namespace Prisma {
     status?: StatusUpdateOneRequiredWithoutMangaNestedInput
     type?: ComictypeUpdateOneWithoutMangaNestedInput
     chapters?: ChapterUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
@@ -56237,8 +59542,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     chapters?: ChapterUncheckedUpdateManyWithoutMangaNestedInput
-    bookmarks?: BookmarkUncheckedUpdateManyWithoutMangaNestedInput
-    favorites?: FavoriteUncheckedUpdateManyWithoutMangaNestedInput
+    bookmarks?: MangaBookmarkUncheckedUpdateManyWithoutMangaNestedInput
+    favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
@@ -56563,53 +59868,92 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type BookmarkUpdateWithoutUserInput = {
+  export type MangaBookmarkUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    manga?: MangaUpdateOneWithoutBookmarksNestedInput
-    chapter?: ChapterUpdateOneWithoutBookmarksNestedInput
+    manga?: MangaUpdateOneRequiredWithoutBookmarksNestedInput
   }
 
-  export type BookmarkUncheckedUpdateWithoutUserInput = {
+  export type MangaBookmarkUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
-    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BookmarkUncheckedUpdateManyWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    mangaId?: StringFieldUpdateOperationsInput | string
     status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUpdateWithoutUserInput = {
+  export type MangaBookmarkUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    manga?: MangaUpdateOneWithoutFavoritesNestedInput
-    chapter?: ChapterUpdateOneWithoutFavoritesNestedInput
-  }
-
-  export type FavoriteUncheckedUpdateWithoutUserInput = {
-    id?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    mangaId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type FavoriteUncheckedUpdateManyWithoutUserInput = {
+  export type ChapterBookmarkUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    mangaId?: NullableStringFieldUpdateOperationsInput | string | null
-    chapterId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chapter?: ChapterUpdateOneRequiredWithoutBookmarksNestedInput
+  }
+
+  export type ChapterBookmarkUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterBookmarkUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    status?: EnumBookmarkStatusFieldUpdateOperationsInput | $Enums.BookmarkStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaFavoriteUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    manga?: MangaUpdateOneRequiredWithoutFavoritesNestedInput
+  }
+
+  export type MangaFavoriteUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mangaId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MangaFavoriteUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    mangaId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterFavoriteUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    chapter?: ChapterUpdateOneRequiredWithoutFavoritesNestedInput
+  }
+
+  export type ChapterFavoriteUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ChapterFavoriteUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    chapterId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

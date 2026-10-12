@@ -133,16 +133,6 @@ exports.Prisma.AuthorMangaScalarFieldEnum = {
   type: 'type'
 };
 
-exports.Prisma.BookmarkScalarFieldEnum = {
-  id: 'id',
-  userId: 'userId',
-  mangaId: 'mangaId',
-  chapterId: 'chapterId',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-};
-
 exports.Prisma.CategoryScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -154,6 +144,15 @@ exports.Prisma.CategoryScalarFieldEnum = {
 exports.Prisma.CategoryMangaScalarFieldEnum = {
   mangaId: 'mangaId',
   categoryId: 'categoryId'
+};
+
+exports.Prisma.ChapterBookmarkScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  chapterId: 'chapterId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.ChapterCommentImageScalarFieldEnum = {
@@ -171,6 +170,14 @@ exports.Prisma.ChapterCommentScalarFieldEnum = {
   userId: 'userId',
   parentId: 'parentId',
   referenceId: 'referenceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ChapterFavoriteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  chapterId: 'chapterId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -223,11 +230,11 @@ exports.Prisma.CommentImageScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
-exports.Prisma.FavoriteScalarFieldEnum = {
+exports.Prisma.MangaBookmarkScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   mangaId: 'mangaId',
-  chapterId: 'chapterId',
+  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -247,6 +254,14 @@ exports.Prisma.MangaCommentScalarFieldEnum = {
   userId: 'userId',
   parentId: 'parentId',
   referenceId: 'referenceId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MangaFavoriteScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  mangaId: 'mangaId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -475,19 +490,21 @@ exports.UserStatus = exports.$Enums.UserStatus = {
 exports.Prisma.ModelName = {
   Author: 'Author',
   AuthorManga: 'AuthorManga',
-  Bookmark: 'Bookmark',
   Category: 'Category',
   CategoryManga: 'CategoryManga',
+  ChapterBookmark: 'ChapterBookmark',
   ChapterCommentImage: 'ChapterCommentImage',
   ChapterComment: 'ChapterComment',
+  ChapterFavorite: 'ChapterFavorite',
   Chapter: 'Chapter',
   ChapterReaction: 'ChapterReaction',
   Comictype: 'Comictype',
   Comment: 'Comment',
   CommentImage: 'CommentImage',
-  Favorite: 'Favorite',
+  MangaBookmark: 'MangaBookmark',
   MangaCommentImage: 'MangaCommentImage',
   MangaComment: 'MangaComment',
+  MangaFavorite: 'MangaFavorite',
   Manga: 'Manga',
   MangaReaction: 'MangaReaction',
   Page: 'Page',
