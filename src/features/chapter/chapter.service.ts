@@ -7,7 +7,6 @@ import { IChapter } from './chapter.interface'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
 import { camelizeSqlResult, toSnakeCase } from '../../utils/helperFuns'
-import { OrmModule } from '../../core/ports/OrmModule'
 import { FilterParams } from '../../common/filter.params'
 import {
   OrderConfig,
@@ -39,7 +38,7 @@ export class ChapterService extends BaseService<IChapter> {
   ): Promise<[IChapter[], number]> {
     const where: WhereCondition<IChapter> = filters || {}
     if (search?.trim()) {
-      where.name = Op.ilike(search)
+      where.name = Op.ilike(`%${search}%`)
     }
 
     return await this.chapterRepository.findAndCount({
