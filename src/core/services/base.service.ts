@@ -185,8 +185,6 @@ export abstract class BaseService<
     return updatedItem
   }
 
-  // TODO: for clarity, use one object as an parameter instead of three.
-  // Apply the same idea across all methods
   async findOneAndUpdate({
     find,
     update

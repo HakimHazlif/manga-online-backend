@@ -29,8 +29,6 @@ import {
 import { UpdateUserDto } from '../dto/update-user.dto'
 import { mailQueue } from '../../../queue/mail.queue'
 
-// TODO: add default role as a user during regitering, either in auth or Oauth
-
 export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
   include: { role: true }
