@@ -1,50 +1,57 @@
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { FavoriteService } from './favorite.service'
 import { IFavorite } from './favorite.interface'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
-import { UserInteractionController } from '../../core/controllers/userIntraction.controller'
 import AppError from '../../utils/error/AppError'
+import { MangaFavoriteService } from './manga/mangaFavorite.service'
+import { ChapterFavoriteService } from './chapter/chapterFavorite.service'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import { IMangaFavorite } from './manga/mangaFavorite.interface'
+import { IChapterFavorite } from './chapter/chapterFavorite.interface'
+import HttpRequest from '../../common/interfaces/HttpRequest'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { IUserInteraction } from '../../common/interfaces/IUserInteraction'
 
-export class FavoriteController extends UserInteractionController<
-  IFavorite,
-  FavoriteService
-> {
-  constructor(favoriteService: FavoriteService) {
-    super(favoriteService)
-  }
+export class FavoriteController implements IUserInteraction {
+  constructor(
+    private readonly mangaFavoriteService: MangaFavoriteService,
+    private readonly chapterFavoriteService: ChapterFavoriteService
+  ) {}
 
-  findOwnFavorites = catchAsync(async (req, res, next) => {
+  findOneOwn = catchAsync(async (req, res, next) => {
+    const userId: string | undefined = req.user?.id
+
+    if (!userId) {
+      return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
+    }
+
+    const where = this.addCorrectReferenceId({ userId }, req)
+
+    const item = await this.specifyService(req).findOneBy({ where })
+
+    new OkResponse(res, item).send()
+  })
+
+  findAllOwn = catchAsync(async (req, res, next) => {
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IFavorite> = res.locals.sorting
+    const userId: string | undefined = req.user?.id
 
-    if (!req.user?.id) {
-      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    if (!userId) {
+      return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
     }
 
-    const currentPath = req.baseUrl.split('/')[3]
-    let bookmarkWere: {
-      userId: string
-      chapterId?: string | null
-      mangaId?: string | null
-    } = {
-      userId: req.user.id
-    }
-
-    if (currentPath === 'manga') bookmarkWere.chapterId = null
-    else bookmarkWere.mangaId = null
-
-    const [favorites, total] = await this.service.findAll(
-      bookmarkWere,
+    const [bookmarks, total] = await this.specifyService(req).findAll(
+      { userId },
       pagination,
       sorting
     )
 
     new OkResponseWithMetadata(
       res,
-      favorites,
+      bookmarks,
       pagination.offset,
       pagination.limit,
       total
@@ -53,21 +60,78 @@ export class FavoriteController extends UserInteractionController<
 
   // GET /api/v1/manga/[id]/favorites/count
   // GET /api/v1/chapters/[id]/favorites/count
-  getFavoritesCount = catchAsync(async (req, res, next) => {
-    const currentPath = req.baseUrl.split('/')
-    const currentCategory = currentPath[3]
-    const correctCategories = ['manga', 'chapters']
-
-    if (!correctCategories.includes(currentCategory))
-      return next(new AppError('لا يمكن إيجاد طلبك سوى للفصول أو المانجا', 400))
-
-    let count
-    if (currentCategory === 'manga') {
-      count = await this.service.getFavoriteMangaCount(req.params.id)
-    } else {
-      count = await this.service.getFavoriteChaptersCount(req.params.id)
-    }
+  getCount = catchAsync(async (req, res, next) => {
+    let count = await this.specifyService(req).getItemCount(req.params.id)
 
     new OkResponse(res, { count }).send()
   })
+
+  addToList = catchAsync(async (req, res, next) => {
+    const userId: string | undefined = req.user?.id
+
+    if (!userId) {
+      return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
+    }
+
+    const newCollection = this.addCorrectReferenceId({ userId }, req)
+
+    const item = await this.specifyService(req).createOne(newCollection)
+
+    new CreatedResponse(res, item).send()
+  })
+
+  removeFromList = catchAsync(async (req, res, next) => {
+    const userId: string | undefined = req.user?.id
+
+    if (!userId) {
+      return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
+    }
+
+    const item = this.addCorrectReferenceId({ userId }, req)
+
+    await this.specifyService(req).deleteBy(item)
+
+    res.sendStatus(204)
+  })
+
+  // API: /api/v1/manga/ => ['', 'api', 'v1', 'manga']
+  // API: /api/v1/chapters/ => ['', 'api', 'v1', 'chapters']
+  private specifyService(
+    req: HttpRequest
+  ): MangaFavoriteService | ChapterFavoriteService {
+    const reference = this.extractRightRoute(req)
+
+    return reference === 'manga'
+      ? this.mangaFavoriteService
+      : this.chapterFavoriteService
+  }
+
+  private addCorrectReferenceId(
+    where: WhereCondition<IMangaFavorite>,
+    req: HttpRequest
+  ): WhereCondition<IMangaFavorite>
+  private addCorrectReferenceId(
+    where: WhereCondition<IChapterFavorite>,
+    req: HttpRequest
+  ): WhereCondition<IChapterFavorite>
+  private addCorrectReferenceId(
+    where: WhereCondition<IMangaFavorite> | WhereCondition<IChapterFavorite>,
+    req: HttpRequest
+  ): WhereCondition<IMangaFavorite> | WhereCondition<IChapterFavorite> {
+    const reference = this.extractRightRoute(req)
+
+    return reference === 'manga'
+      ? { ...where, mangaId: req.params.id }
+      : { ...where, chapterId: req.params.id }
+  }
+
+  private extractRightRoute(req: HttpRequest): 'manga' | 'chapters' {
+    const currentPath = req.baseUrl.split('/')
+    const reference = currentPath[3]
+
+    if (reference !== 'manga' && reference !== 'chapters')
+      throw new AppError('لا يمكن إيجاد طلبك سوى للفصول أو المانجا', 400)
+
+    return reference
+  }
 }
