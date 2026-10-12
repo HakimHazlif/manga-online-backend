@@ -23,7 +23,7 @@ export class BookmarkController implements IUserInteraction {
     private readonly chapterBookmarkService: ChapterBookmarkService
   ) {}
 
-  findOneOwn = catchAsync(async (req, res, next) => {
+  getOneOwn = catchAsync(async (req, res, next) => {
     const userId: string | undefined = req.user?.id
 
     if (!userId) {
@@ -37,7 +37,7 @@ export class BookmarkController implements IUserInteraction {
     new OkResponse(res, item).send()
   })
 
-  findAllOwn = catchAsync(async (req, res, next) => {
+  getAllOwn = catchAsync(async (req, res, next) => {
     const filters: CreateOrUpdateBookmarkDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IBookmark> = res.locals.sorting

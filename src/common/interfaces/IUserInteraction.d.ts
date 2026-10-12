@@ -8,8 +8,8 @@ export type RequestHandler = (
 ) => Promise<void>
 
 export interface IUserInteraction {
-  findOneOwn: RequestHandler
-  findAllOwn: RequestHandler
+  getOneOwn: RequestHandler
+  getAllOwn: RequestHandler
   getCount: RequestHandler
   addToList: RequestHandler
   removeFromList: RequestHandler
