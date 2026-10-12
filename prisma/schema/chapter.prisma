@@ -23,5 +23,6 @@ model Chapter {
   favorites  ChapterFavorite[]
   comments   ChapterComment[]
 
-  @@map("chapter")
+  @@index([number], map: "indx_chapter_number")
+  @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")  @@map("chapter")
 }

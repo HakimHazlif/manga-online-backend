@@ -12,5 +12,6 @@ model Page {
 
   chapter   Chapter  @relation( fields: [chapterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
+  @@index([slug], map: "indx_page_slug")
   @@map("page")
 }
