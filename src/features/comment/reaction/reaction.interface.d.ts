@@ -1,6 +1,6 @@
 import { IUser } from '../../user/user.interface'
 
-export interface IReaction<FComment> {
+export interface IReaction<C> {
   id: string
 
   userId: string
@@ -15,5 +15,5 @@ export interface IReaction<FComment> {
 
   user: IUser
 
-  comment: FComment
+  comment: C
 }

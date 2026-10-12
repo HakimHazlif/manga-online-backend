@@ -1,4 +1,4 @@
-export interface IComment<FEntity, FReaction, FImage> {
+export interface IComment<M, R, I> {
   id: string
 
   content: string
@@ -17,13 +17,13 @@ export interface IComment<FEntity, FReaction, FImage> {
 
   user: IUser
 
-  reference: IEntity
+  reference: M
 
-  parent?: IComment<FEntity, FReaction, FImage>
+  parent?: IComment<M, R, I>
 
-  replies: IComment<FEntity, FReaction, FImage>[]
+  replies: IComment<M, R, I>[]
 
-  reactions: FReaction[]
+  reactions: R[]
 
-  images: FImage[]
+  images: I[]
 }
