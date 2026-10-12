@@ -20,7 +20,7 @@ export class FavoriteController implements IUserInteraction {
     private readonly chapterFavoriteService: ChapterFavoriteService
   ) {}
 
-  findOneOwn = catchAsync(async (req, res, next) => {
+  getOneOwn = catchAsync(async (req, res, next) => {
     const userId: string | undefined = req.user?.id
 
     if (!userId) {
@@ -34,7 +34,7 @@ export class FavoriteController implements IUserInteraction {
     new OkResponse(res, item).send()
   })
 
-  findAllOwn = catchAsync(async (req, res, next) => {
+  getAllOwn = catchAsync(async (req, res, next) => {
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IFavorite> = res.locals.sorting
     const userId: string | undefined = req.user?.id
@@ -61,7 +61,7 @@ export class FavoriteController implements IUserInteraction {
   // GET /api/v1/manga/[id]/favorites/count
   // GET /api/v1/chapters/[id]/favorites/count
   getCount = catchAsync(async (req, res, next) => {
-    let count = await this.specifyService(req).getItemCount(req.params.id)
+    let count = await this.specifyService(req).findCount(req.params.id)
 
     new OkResponse(res, { count }).send()
   })
