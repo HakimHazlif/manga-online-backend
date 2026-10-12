@@ -3,13 +3,6 @@ import { PermissionController } from './permissions.controller'
 import { PermissionsService } from './permissions.service'
 
 const { service: permissionService, controller: permissionController } =
-  composer.createModule(
-    'Permission',
-    PermissionsService,
-    PermissionController,
-    {
-      injectIntoService: [ormModule]
-    }
-  )
+  composer.createModule('Permission', PermissionsService, PermissionController)
 
 export { permissionService, permissionController }
