@@ -65,8 +65,10 @@ model User {
   postReactions         PostReaction[]
   ratings               Rating[]
   posts                 Post[]
-  bookmarks             Bookmark[]
-  favorites             Favorite[]
+  mangabookmarks        MangaBookmark[]
+  chapterbookmarks      ChapterBookmark[]
+  mangaFavorites        MangaFavorite[]
+  chapterFavorites      ChapterFavorite[]
 
   role                  Role?        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
 

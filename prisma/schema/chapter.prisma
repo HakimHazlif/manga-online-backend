@@ -19,8 +19,8 @@ model Chapter {
   user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_chapter")
 
   pages      Page[]
-  bookmarks  Bookmark[]
-  favorites  Favorite[]
+  bookmarks  ChapterBookmark[]
+  favorites  ChapterFavorite[]
   comments   ChapterComment[]
 
   @@map("chapter")

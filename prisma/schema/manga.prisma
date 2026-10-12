@@ -31,8 +31,8 @@ model Manga {
   user         User      @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_manga")
 
   chapters     Chapter[]
-  bookmarks    Bookmark[]
-  favorites    Favorite[]
+  bookmarks    MangaBookmark[]
+  favorites    MangaFavorite[]
   ratings      Rating[]
   posts        Post[]
   comments     MangaComment[]

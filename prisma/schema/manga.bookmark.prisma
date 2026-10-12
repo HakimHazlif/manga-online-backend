@@ -1,8 +1,8 @@
-model Bookmark {
+model MangaBookmark {
   id             String         @id @default(uuid())
 
   userId         String         @map("user_id")
-  referenceId    String         @map("manga_id")
+  mangaId        String         @map("manga_id")
 
   status         BookmarkStatus @default(OnHold)
 
@@ -10,8 +10,8 @@ model Bookmark {
   updatedAt      DateTime       @updatedAt @map("updated_at") @db.Timestamp(0)
 
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_userId_user_bookmark")
-  reference      Manga         @relation(fields: [referencdId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_bookmark")
+  manga          Manga         @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_bookmark")
 
-  @@unique([userId, referencdId], map: "user_manga_unique")
+  @@unique([userId, mangaId], map: "user_manga_unique")
   @@map("manga_bookmarks")
 }
