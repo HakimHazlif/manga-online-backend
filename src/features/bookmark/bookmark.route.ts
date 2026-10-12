@@ -13,7 +13,7 @@ router.use(authController.authProtect, validRequiredParams())
 
 router
   .route('/')
-  .get(bookmarkController.findOneOwn)
+  .get(bookmarkController.getOneOwn)
   .post(
     validateBodyDto(CreateOrUpdateBookmarkDto),
     bookmarkController.addToList
