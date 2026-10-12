@@ -79,7 +79,7 @@ export class BookmarkController implements IUserInteraction {
   // GET /api/v1/manga/[id]/bookmarks/count
   // GET /api/v1/chapters/[id]/bookmarks/count
   getCount = catchAsync(async (req, res, next) => {
-    let count = await this.specifyService(req).getItemCount(req.params.id)
+    let count = await this.specifyService(req).findCount(req.params.id)
 
     new OkResponse(res, { count }).send()
   })

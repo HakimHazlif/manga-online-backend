@@ -14,7 +14,7 @@ export class ChapterBookmarkService extends BaseService<IChapterBookmark> {
     super(bookmarkRepository, selectBookmark, 'chapterBookmark')
   }
 
-  async getItemCount(id: string): Promise<number> {
+  async findCount(id: string): Promise<number> {
     const result = await this.repository.aggregate<{
       chapterId: string
       count_id: number
