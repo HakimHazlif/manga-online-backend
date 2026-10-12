@@ -15,6 +15,8 @@ import { FilterParams } from '../../common/filter.params'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { SelectConfig } from '../../core/ports/RepositoryOptions'
+import { IMangaBookmark } from '../bookmark/manga/mangaBookmark.interface'
+import { IMangaFavorite } from '../favorite/manga/mangaFavorite.interface'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -23,8 +25,8 @@ export class MangaService extends BaseService<IManga> {
     protected readonly mangaRepository: IBaseRepository<IManga>,
     private readonly ormModule: OrmModule,
     private readonly ratingRepository: IBaseRepository<IRating>,
-    private readonly bookmarkRepository: IBaseRepository<IBookmark>,
-    private readonly favoriteRepository: IBaseRepository<IFavorite>
+    private readonly bookmarkRepository: IBaseRepository<IMangaBookmark>,
+    private readonly favoriteRepository: IBaseRepository<IMangaFavorite>
   ) {
     const selectManga: SelectConfig<IManga> = {
       ...mangaSelector,
@@ -84,6 +86,7 @@ export class MangaService extends BaseService<IManga> {
     const where = { mangaId: Op.in(mangaIds) }
     const groupBy = ['mangaId']
 
+    // TODO: use the same retrieve for chapters (Only bookmark and favorite)
     const [ratingsArr, bookmarksArr, favoritesArr] = (await Promise.all([
       this.ratingRepository.aggregate({
         groupBy,
