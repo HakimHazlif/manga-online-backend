@@ -1,4 +1,4 @@
-import { composer, ormModule } from '../../config/ormModule'
+import { composer } from '../../config/ormModule'
 import { AuthorController } from './author.controller'
 import { AuthorService } from './author.service'
 

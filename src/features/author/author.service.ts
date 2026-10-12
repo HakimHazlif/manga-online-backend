@@ -1,13 +1,8 @@
-import { Manga } from '../../adapters/typeorm/entities/manga.entity'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { convertKeysToCamelCase, toSnakeCase } from '../../utils/helperFuns'
-import { FindAuthorParams } from './dto/find-author.params'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IAuthor } from './author.interface'
-import { ObjectLiteral } from '../../core/ports/Objectliteral'
 import { BaseService } from '../../core/services/base.service'
-import { OrmModule } from '../../core/ports/OrmModule'
 import {
   SelectConfig,
   WhereCondition
