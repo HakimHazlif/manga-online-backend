@@ -28,6 +28,8 @@ import { IPostReaction } from '../../features/comment/post/postReaction.interfac
 import { IAuthorManaga } from '../../features/category/authorManga.interface'
 import { IMangaBookmark } from '../../features/bookmark/manga/mangaBookmark.interface'
 import { IChapterBookmark } from '../../features/bookmark/chapter/chapterBookmark.interface'
+import { IMangaFavorite } from '../../features/favorite/manga/mangaFavorite.interface'
+import { IChapterFavorite } from '../../features/favorite/chapter/chapterFavorite.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>
@@ -44,10 +46,11 @@ export interface RepoRegistry {
   Reaction: IBaseRepository<IReaction>
   CommentImage: IBaseRepository<ICommentImage>
   Post: IBaseRepository<IPost>
-  Bookmark: IBaseRepository<IBookmark>
   MangaBookmark: IBaseRepository<IMangaBookmark>
   ChapterBookmark: IBaseRepository<IChapterBookmark>
   Favorite: IBaseRepository<IFavorite>
+  MangaFavorite: IBaseRepository<IMangaFavorite>
+  ChapterFavorite: IBaseRepository<IChapterFavorite>
   Rating: IBaseRepository<IRating>
   User: IBaseRepository<IUser>
   MangaComment: IBaseRepository<IMangaComment>
