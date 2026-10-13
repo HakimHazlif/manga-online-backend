@@ -8,7 +8,6 @@ export const validateBodyDto = (dtoClass: any) =>
       return next(
         new AppError('طلب سيء: طلبك فارغ. رجاء قدم الحقول المطلوبة', 400)
       )
-    req.body = trimStrings(req.body)
     req.body = await validateDto(dtoClass, req.body)
 
     next()

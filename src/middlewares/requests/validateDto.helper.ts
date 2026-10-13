@@ -2,12 +2,13 @@ import { validate } from 'class-validator'
 import AppError from '../../utils/error/AppError'
 import { getAllConstraints } from '../../utils/helperFuns'
 import { ClassConstructor, plainToInstance } from 'class-transformer'
+import { trimStrings } from './validateBodyDto.middleware'
 
 export async function validateDto<T extends Record<string, any>>(
   dtoClass: ClassConstructor<T>,
   reqObj: any
 ): Promise<T> {
-  const dtoObj = plainToInstance(dtoClass, reqObj, {
+  const dtoObj = plainToInstance(dtoClass, trimStrings(reqObj), {
     excludeExtraneousValues: true
   })
 
