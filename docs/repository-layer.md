@@ -14,20 +14,21 @@ The contracts (ports) live in `src/core/ports/`, and each supported ORM provides
 
 ```ts
 import {
-  FindOptions,
-  FindOptionsBuilder,
-  SelectConfig,
-  WhereCondition,
   CreateOptions,
+  FindAndUpdateOptions,
+  FindOptions,
   UpdateOptions,
-  FindAndUpdateOptions
-} from './FindOptions'
+  WhereCondition
+} from './RepositoryOptions'
+import { AggregateOptions } from './AggregateOptions'
 
 export type AffectedRowsResult = {
   affected: number
 }
 
 export interface IBaseRepository<TEntity> {
+  REPOSITORY_ID?: symbol
+
   find(options?: FindOptions<TEntity>): Promise<TEntity[]>
 
   findAndCount(options?: FindOptions<TEntity>): Promise<[TEntity[], number]>
@@ -54,9 +55,9 @@ export interface IBaseRepository<TEntity> {
   create(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
   create(options: CreateOptions<TEntity>): Promise<TEntity[]> | Promise<TEntity>
 
-  createOne(entitylike: { data: Partial<TEntity> }): Promise<TEntity>
+  createOne(options: { data: Partial<TEntity> }): Promise<TEntity>
 
-  createMany(entitylike: { data: Partial<TEntity>[] }): Promise<TEntity[]>
+  createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
 
   update(options: UpdateOptions<TEntity>): Promise<TEntity | TEntity[]>
 
@@ -72,11 +73,11 @@ export interface IBaseRepository<TEntity> {
     criteria: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<AffectedRowsResult>
 
-  increment(
-    conditions: WhereCondition<TEntity>,
-    propertyPath: string,
+  increment(options: {
+    where: WhereCondition<TEntity>
+    propertyPath: string
     value: number | string
-  ): Promise<AffectedRowsResult>
+  }): Promise<AffectedRowsResult>
 
   getCount(options: FindOptions<TEntity>): Promise<number>
 }
@@ -98,7 +99,7 @@ export interface IBaseRepository<TEntity> {
 | Create | `createMany`       | `{ data: Partial<T>[] }`                           | `T[]`                                                                  |
 | Update | `update`           | `UpdateOptions<T>` (`where` + `data`)              | `T \| T[]`                                                             |
 | Update | `findOneAndUpdate` | `FindAndUpdateOptions<T>` (`find` + `update`)      | `T \| null`                                                            |
-| Update | `increment`        | `conditions`, `propertyPath`, `value`              | `AffectedRowsResult`                                                   |
+| Update | `increment`        | `{ where, propertyPath, value }`                   | `AffectedRowsResult`                                                   |
 | Delete | `findOneAndDelete` | `WhereCondition<T>`                                | `AffectedRowsResult \| null`                                           |
 | Delete | `delete`           | `WhereCondition<T>` or `WhereCondition<T>[]`       | `AffectedRowsResult`                                                   |
 
@@ -106,7 +107,7 @@ export interface IBaseRepository<TEntity> {
 - `create` is overloaded: a single `data` object returns one entity, an array returns an array. `createOne` and `createMany` are the explicit single/bulk variants.
 - `update` returns `T | T[]`, so callers may need to narrow the result.
 
-<!-- TODO: add the `AggregateOptions` type (and its import) together with the aggregation documentation. -->
+`aggregate` is described in [Aggregation](./aggregation.md). To run several operations atomically, see [Transactions](./transactions.md): `OrmModule.getTransactionManager()` gives repositories bound to a transaction, with the same `IBaseRepository` methods.
 
 ## Creating ORM Adapters
 
@@ -168,3 +169,34 @@ export class PrismaRepositoryAdapter<
   // IBaseRepository implementation
 }
 ```
+
+## Example: Behavior of the Prisma Adapter
+
+The Prisma adapter is only one implementation of `IBaseRepository`; this is how it maps the contract, so you know what to expect from an adapter and what another ORM has to reproduce.
+
+| Method                     | How the Prisma adapter does it                                                                                       |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `find`, `findOne`          | `findMany` / `findFirst` with the converted options (`PrismaConverter`), then the configured result transforms       |
+| `findAndCount`             | `findMany` and `count` with the same `where`, in parallel                                                            |
+| `findOneBy`, `findOneById` | `findFirst` with the converted `where` (`{ id }` for `findOneById`); `select` and `include` are not applied          |
+| `getCount`                 | `count` with the converted `where`. **Without a `where` it returns `0`**                                             |
+| `aggregate`                | `groupBy` or `aggregate`, reshaped into flat rows (see [Aggregation](./aggregation.md))                              |
+| `create`, `createOne`      | `create` (`create` dispatches to `createOne` or `createMany` by the type of `data`)                                  |
+| `createMany`               | `createManyAndReturn`, so the created rows are returned                                                              |
+| `update`                   | `updateMany`, then `findMany` with the same `where`; returns one entity when exactly one matched, an array otherwise |
+| `findOneAndUpdate`         | `findFirst` to resolve the row, then `update` by `id`; `null` when nothing matched. Only `find.where` is used        |
+| `findOneAndDelete`         | `findFirst`, then `delete` by `id`; `null` when nothing matched                                                      |
+| `delete`                   | `deleteMany`; returns the number of deleted rows                                                                     |
+| `increment`                | `updateMany` with `{ [propertyPath]: { increment: value } }`                                                         |
+
+Behavior shared by the methods:
+
+- **Unique violations.** `createOne` and `createMany` translate a Prisma unique-constraint error (`P2002`) into the core's `UniqueConstraintViolationError`, carrying the violated fields.
+- **Primary key.** Every model is expected to have an `id` primary key: `findOneById`, `findOneAndUpdate` and `findOneAndDelete` rely on it.
+- **Flat increments.** `propertyPath` is a top-level scalar field (`'views'`); paths into JSON fields are not supported.
+- **PostgreSQL.** `createMany` uses `createManyAndReturn`, which is available for PostgreSQL.
+- **Model name.** The adapter is created with the camelCase Prisma model name (`'chapter'`, `'manga'`), the same string a service passes as its `table`.
+
+### Transaction Repositories
+
+Inside a transaction the same adapter is used with a client bound to the transaction (`PrismaTransactionProvider`): it has every method above, on the transaction's connection. See [Transactions](./transactions.md).
