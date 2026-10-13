@@ -350,7 +350,7 @@ export { commentService, commentController }
 
 #### Wire the Controller to a Router
 
-Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()`, and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto`, `applyPagination()` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`. Add `applyCache` to a public GET route to read through the cache (see [Caching](./cache.md)).
+Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()` (or `validRequiredParams(SomeParamsDto)` when the route has several params), and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto`, `applyPagination` (used as is, not called) and `applySortingParams(...)` because `findAll` reads their results from `res.locals`. `applyPagination` rejects a `page` below 1 and a `limit` outside 1 to 100 with a `400`. Add `applyCache` to a public GET route to read through the cache (see [Caching](./cache.md)).
 
 ```ts
 import express from 'express'
@@ -364,7 +364,7 @@ router
   .route('/')
   .get(
     validateFilterDto(FindChapterParams),
-    applyPagination(),
+    applyPagination,
     applySortingParams(SortChapterParams),
     chapterController.applyCache, // optional: read through the cache
     chapterController.findAll
@@ -398,6 +398,32 @@ router
     chapterController.delete
   )
 ```
+
+**Validating ids.** A body or route-param DTO validates every id with `@IsUUID()`, so a malformed id is answered with a `400` instead of reaching the database. `validRequiredParams()` without arguments validates a single `:id` param; pass a DTO class when a route has several params:
+
+```ts
+export class RequiredAuthorManga {
+  @Expose()
+  @IsUUID()
+  @IsNotEmpty()
+  authorId: string
+
+  @Expose()
+  @IsEnum(AuthorMangaType)
+  type: string
+}
+
+router.get(
+  '/:authorId/type/:type/manga',
+  validRequiredParams(RequiredAuthorManga),
+  applyPagination,
+  applySortingParams(SortAuthorParams),
+  applyCache,
+  authorController.findAuthorManga
+)
+```
+
+The same applies to ids in a request body (for example `mangaId` in `LinkAuthorMangaDto`). Filter DTOs are the exception: their ids stay `@IsString()` so an operator prefix is accepted (see [Query Parameters](./query-params.md#dto-creation-guidelines)).
 
 ## Summary
 
