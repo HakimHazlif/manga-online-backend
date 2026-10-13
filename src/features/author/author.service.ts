@@ -17,7 +17,10 @@ import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 import { cachePolicy } from '../../core/cache/cachePolicy'
 
 export class AuthorService extends BaseService<IAuthor> {
-  protected readonly cachePolicy = cachePolicy({ listTtl: 60 })
+  protected readonly cachePolicy = cachePolicy({
+    listTtl: 60,
+    dependsOn: ['manga']
+  })
   private selectManga: SelectConfig<IManga> = {
     ...mangaSelector,
     ...commonSelector
@@ -104,6 +107,7 @@ export class AuthorService extends BaseService<IAuthor> {
       data: { mangaId, authorId, type }
     })
 
+    await this.invalidateCache()
     return tied
   }
 }
