@@ -1,7 +1,7 @@
 model AuthorManga {
   mangaId  String              @map("manga_id")
   authorId String              @map("author_id")
-  type     AuthorMangaType  @default(Author)
+  type     AuthorMangaType     @default(Author)
 
   manga  Manga  @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_authorManga")
   author Author @relation(fields: [authorId], references: [id], onDelete: Cascade, map: "fk_authorId_author_authorManga")
