@@ -208,6 +208,8 @@ export class FindChapterParams extends FindParams {
 
 7. Use other `class-validator` decorators where they fit the property's expected format.
 
+8. **Ids**: in a **filter** DTO an id is declared with `@IsString()`, because it may carry an operator prefix (`[in]id1,id2`, `[ne]id`), which `@IsUUID()` would reject. In a **body or route-param** DTO a single id must be validated with `@IsUUID()` (see [How to Add a New Feature](./add-feature.md#wire-the-controller-to-a-router)).
+
 ### Using Filters in Business Logic
 
 #### 1. Apply Middleware
@@ -218,7 +220,7 @@ Register `validateFilterDto(YourFindParams)` on the list route. `BaseController.
 router.get(
   '/',
   validateFilterDto(FindChapterParams),
-  applyPagination(),
+  applyPagination,
   applySortingParams(SortChapterParams),
   chapterController.findAll
 )
@@ -423,24 +425,34 @@ Pagination and sorting are essential features for any API that returns collectio
 
 ### Pagination and Sorting DTOs
 
-Two Data Transfer Objects (DTOs) define the structure for pagination and sorting parameters:
+Three classes define the structure for pagination and sorting parameters: `ClientPaginationParams` validates what the client sends, `PaginationParams` is the plain object the rest of the application uses, and `SortingParams` describes the sorting:
 
 ```ts
-import { IsInt, IsOptional, Min } from 'class-validator'
-import { Type } from 'class-transformer'
+import { Expose, Type } from 'class-transformer'
+import { IsInt, IsOptional, Max, Min } from 'class-validator'
 
+// Internal shape, stored in res.locals.pagination and used by services
 export class PaginationParams {
+  limit: number = 20
+  offset: number = 0
+}
+
+// What the client may send in the query string (?page=2&limit=10)
+export class ClientPaginationParams {
+  @Expose()
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(100)
   limit: number = 20
 
+  @Expose()
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  @Min(0)
-  offset: number = 0
+  @Min(1)
+  page: number = 1
 }
 ```
 
@@ -466,12 +478,16 @@ export class SortingParams<T = unknown> {
 
 `SortingParams<T>` has **no constraint on `T`**, so `SortingParams<TEntity>` compiles in `BaseController` and `BaseService` for any entity type. (A `T extends SortByParams` constraint would reject entities, because entity dates are `Date` while `SortByParams` uses strings.) The default `'createdAt'` stays assignable thanks to the `| 'createdAt'` union, and `Extract<keyof T, string>` keeps `sortBy` a string. The values that are actually allowed at runtime are decided by the sort DTO passed to `applySortingParams` (see below), not by the type parameter.
 
-| DTO                | Property    | Default       | Rules                                      |
-| ------------------ | ----------- | ------------- | ------------------------------------------ |
-| `PaginationParams` | `limit`     | `20`          | integer, minimum 1                         |
-| `PaginationParams` | `offset`    | `0`           | integer, minimum 0                         |
-| `SortingParams<T>` | `sortBy`    | `'createdAt'` | must be a property of the route's sort DTO |
-| `SortingParams<T>` | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'`                        |
+| Class                    | Property    | Default       | Rules                                       |
+| ------------------------ | ----------- | ------------- | ------------------------------------------- |
+| `ClientPaginationParams` | `limit`     | `20`          | integer, from 1 to 100                      |
+| `ClientPaginationParams` | `page`      | `1`           | integer, minimum 1                          |
+| `PaginationParams`       | `limit`     | `20`          | the validated `limit` (internal)            |
+| `PaginationParams`       | `offset`    | `0`           | computed from `page` and `limit` (internal) |
+| `SortingParams<T>`       | `sortBy`    | `'createdAt'` | must be a property of the route's sort DTO  |
+| `SortingParams<T>`       | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'`                         |
+
+The client never sends `offset`: it sends `page`, and the middleware computes the offset.
 
 The parsed objects are stored in `res.locals.pagination` and `res.locals.sorting`.
 
@@ -483,41 +499,44 @@ Pagination and sorting are handled by two middleware, applied after `validateFil
 router.get(
   '/',
   validateFilterDto(FindMangaParams),
-  applyPagination(),
+  applyPagination,
   applySortingParams(SortMangaParams),
   mangaController.findAll
 )
 ```
 
-`applyPagination` is a factory (call it with `()`), while `applySortingParams` receives the sort DTO class of the feature.
+`applyPagination` is a ready-made middleware (use it **without** calling it), while `applySortingParams` is a factory that receives the sort DTO class of the feature.
 
 #### `applyPagination`
 
-The client sends `page` (not `offset`); the middleware converts it into `pagination.offset`:
+The client sends `page` (not `offset`). The middleware validates `page` and `limit` with `ClientPaginationParams` (through `validateDto`) and converts `page` into `pagination.offset`:
 
-| Query param | Default | Result                                                                    |
-| ----------- | ------- | ------------------------------------------------------------------------- |
-| `page`      | `1`     | converted to `pagination.offset` with `getOffsetByPageParam(page, limit)` |
-| `limit`     | `20`    | `pagination.limit`                                                        |
+| Query param | Default | Rules                  | Result                                                                    |
+| ----------- | ------- | ---------------------- | ------------------------------------------------------------------------- |
+| `page`      | `1`     | integer, minimum 1     | converted to `pagination.offset` with `getOffsetByPageParam(page, limit)` |
+| `limit`     | `20`    | integer, from 1 to 100 | `pagination.limit`                                                        |
+
+A value outside these rules is **rejected, not corrected**: the request fails with a `400` `AppError` whose message joins the violated constraints. For example `?limit=101`, `?limit=0`, `?limit=1.5`, `?page=0` and `?page=-1` all return `400`. A missing parameter simply gets its default.
 
 ```ts
-export function applyPagination() {
-  return catchAsync(async (req, res, next) => {
-    const page = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
-    const limit = !isNaN(Number(req.query?.limit))
-      ? Number(req.query?.limit)
-      : 20
-    const offset = getOffsetByPageParam(page, limit) ?? 0
-    const pagination: PaginationParams = {
-      offset,
-      limit: req.query.limit ? Number(req.query.limit) : 20
-    }
+export const applyPagination = catchAsync(async (req, res, next) => {
+  const { page, limit } = await validateDto<{
+    page?: number
+    limit?: number
+  }>(ClientPaginationParams, { page: req.query.page, limit: req.query?.limit })
 
-    res.locals.pagination = pagination
-    next()
-  })
-}
+  const offset = getOffsetByPageParam(page ?? 1, limit ?? 20)
+  const pagination: PaginationParams = {
+    offset,
+    limit: limit ?? 20
+  }
+
+  res.locals.pagination = pagination
+  next()
+})
 ```
+
+`validateDto` builds the DTO with `plainToInstance(..., { excludeExtraneousValues: true })`, so every property of `ClientPaginationParams` needs `@Expose()`; a property without it is ignored and silently falls back to its default. Pagination is therefore validated by the same helper as the other DTOs (see [Error Handling](./error-handling.md) for how the `400` is produced).
 
 #### `applySortingParams`: whitelisting `sortBy`
 
