@@ -15,7 +15,6 @@ import { IAuthorManaga } from '../category/authorManga.interface'
 import { Op } from '../../core/constants/Operators'
 import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 
-// TODO: Don't use the raw sql query, use the repository instead.
 export class AuthorService extends BaseService<IAuthor> {
   private selectManga: SelectConfig<IManga> = {
     ...mangaSelector,
@@ -88,7 +87,7 @@ export class AuthorService extends BaseService<IAuthor> {
     return [manga, total]
   }
 
-  async sepecifyAuthorOfManga(
+  async bindAuthorToManga(
     authorId: string,
     mangaId: string,
     type: AuthorMangaType

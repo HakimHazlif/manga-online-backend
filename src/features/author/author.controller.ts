@@ -14,7 +14,7 @@ export class AuthorController extends BaseController<IAuthor, AuthorService> {
     super(authorService)
   }
 
-  findOwnManga = catchAsync(async (req, res, next) => {
+  findAuthorManga = catchAsync(async (req, res, next) => {
     const { authorId, type } = req.params
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IAuthor> = res.locals.sorting
@@ -35,11 +35,11 @@ export class AuthorController extends BaseController<IAuthor, AuthorService> {
     ).send()
   })
 
-  specifyAuthorOfManga = catchAsync(async (req, res, next) => {
+  bindAuthorToManga = catchAsync(async (req, res, next) => {
     const authorId = req.params.id
     const { mangaId, type } = req.body
 
-    await this.service.sepecifyAuthorOfManga(authorId, mangaId, type)
+    await this.service.bindAuthorToManga(authorId, mangaId, type)
 
     new OkResponse(res, undefined, 'تم ربط المؤلف مع المانجا').send()
   })
