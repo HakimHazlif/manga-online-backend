@@ -14,11 +14,6 @@ export type FilterParams<T> = BaseFilterParams & {
 export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
-  @IsUUID()
-  id?: string
-
-  @Expose()
-  @IsOptional()
   @Type(() => Date)
   createdAt?: Date
 
