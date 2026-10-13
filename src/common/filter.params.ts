@@ -1,5 +1,5 @@
 import { Expose, Type } from 'class-transformer'
-import { IsOptional, IsString } from 'class-validator'
+import { IsOptional, IsUUID } from 'class-validator'
 
 export interface BaseFilterParams {
   id?: string
@@ -14,7 +14,7 @@ export type FilterParams<T> = BaseFilterParams & {
 export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   id?: string
 
   @Expose()
