@@ -133,7 +133,7 @@ Each interface aims to determine its responsibility and achieve its purpose. Sev
 | `findOneBy`                           | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
 | `findOneById`                         | the `id` only (no options object)                                      |
 | `getCount`                            | `FindOptions<T>`                                                       |
-| `aggregate`                           | `AggregateOptions<T>` (with an optional `groupBy`)                     |
+| `aggregate`                           | `AggregateOptions<T>` (see [Aggregation](./aggregation.md))            |
 | `create` / `createOne` / `createMany` | `CreateOptions<T>`: `{ data: Partial<T> }` or `{ data: Partial<T>[] }` |
 | `update`                              | `UpdateOptions<T>`                                                     |
 | `findOneAndUpdate`                    | `FindAndUpdateOptions<T>`                                              |
