@@ -10,7 +10,7 @@ export const applyPagination = catchAsync(async (req, res, next) => {
   const offset = getOffsetByPageParam(page, limit) ?? 0
   const pagination: PaginationParams = {
     offset,
-    limit: req.query.limit ? Number(req.query.limit) : 20
+    limit: limit > 100 ? 100 : limit <= 0 ? 20 : limit
   }
 
   res.locals.pagination = pagination
