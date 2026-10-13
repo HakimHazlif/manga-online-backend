@@ -1,7 +1,12 @@
 import { IsInt, IsOptional, Max, Min } from 'class-validator'
-import { Type } from 'class-transformer'
+import { Type, ClassConstructor } from 'class-transformer'
 
 export class PaginationParams {
+  limit: number = 20
+  offset: number = 0
+}
+
+export class ClientPaginationParams {
   @IsOptional()
   @Type(() => Number)
   @IsInt()
@@ -13,5 +18,5 @@ export class PaginationParams {
   @Type(() => Number)
   @IsInt()
   @Min(0)
-  offset: number = 0
+  page: number = 0
 }
