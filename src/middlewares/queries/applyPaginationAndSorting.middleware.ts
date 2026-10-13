@@ -9,20 +9,15 @@ import { getOffsetByPageParam } from '../../utils/helperFuns'
 import { validateDto } from '../requests/validateDto.helper'
 
 export const applyPagination = catchAsync(async (req, res, next) => {
-  let pageParam = !isNaN(Number(req.query.page)) ? Number(req.query.page) : 1
-  let limitParam = !isNaN(Number(req.query?.limit))
-    ? Number(req.query?.limit)
-    : 20
-
   const { page, limit } = await validateDto<{
-    page: number
-    limit: number
-  }>(ClientPaginationParams, { page: pageParam, limit: limitParam })
+    page?: number
+    limit?: number
+  }>(ClientPaginationParams, { page: req.query.page, limit: req.query?.limit })
 
-  const offset = getOffsetByPageParam(page, limit) ?? 0
+  const offset = getOffsetByPageParam(page ?? 1, limit ?? 20)
   const pagination: PaginationParams = {
     offset,
-    limit
+    limit: limit ?? 20
   }
 
   res.locals.pagination = pagination
