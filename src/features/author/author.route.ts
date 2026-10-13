@@ -14,6 +14,7 @@ import { FindAuthorParams } from './dto/find-author.params'
 import { LinkAuthorMangaDto } from './dto/link-author-manga.dto'
 import { applyCache } from '../../middlewares/applyCache'
 import { SortAuthorParams } from './dto/sort-author-params.dto'
+import { RequiredAuthorManga } from './dto/requiredAuthor.params'
 
 const router = express.Router()
 
@@ -43,13 +44,9 @@ router.post(
 )
 router.get(
   '/:authorId/type/:type/manga',
-  validRequiredParams([
-    { param: 'authorId', isNumric: false },
-    { param: 'type', isNumric: true }
-  ]),
+  validRequiredParams(RequiredAuthorManga),
   applyPagination,
   applySortingParams(FindAuthorParams),
-  applyCache,
   authorController.findAuthorManga
 )
 
