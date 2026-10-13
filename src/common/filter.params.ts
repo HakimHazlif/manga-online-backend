@@ -3,8 +3,8 @@ import { IsOptional, IsString } from 'class-validator'
 
 export interface BaseFilterParams {
   id?: string
-  createdAt?: string
-  updatedAt?: string
+  createdAt?: Date
+  updatedAt?: Date
 }
 
 export type FilterParams<T> = BaseFilterParams & {
@@ -19,11 +19,11 @@ export class FindParams implements BaseFilterParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
-  createdAt?: string
+  @Type(() => Date)
+  createdAt?: Date
 
   @Expose()
   @IsOptional()
-  @IsString()
-  updatedAt?: string
+  @Type(() => Date)
+  updatedAt?: Date
 }

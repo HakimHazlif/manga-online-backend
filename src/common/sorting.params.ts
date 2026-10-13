@@ -2,8 +2,8 @@ import { IsEnum, IsOptional } from 'class-validator'
 import { BaseFilterParams } from './filter.params'
 
 export class SortByParams implements BaseFilterParams {
-  createdAt?: string
-  updatedAt?: string
+  createdAt?: Date
+  updatedAt?: Date
 }
 
 // TODO: whitelist sortBy values against the entity properties to prevent SQL injection
