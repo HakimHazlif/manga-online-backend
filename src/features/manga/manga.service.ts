@@ -14,13 +14,18 @@ import { IFavorite } from '../favorite/favorite.interface'
 import { FilterParams } from '../../common/filter.params'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
-import { SelectConfig } from '../../core/ports/RepositoryOptions'
+import {
+  FindOptions,
+  OrderConfig,
+  SelectConfig
+} from '../../core/ports/RepositoryOptions'
 import { IMangaBookmark } from '../bookmark/manga/mangaBookmark.interface'
 import { IMangaFavorite } from '../favorite/manga/mangaFavorite.interface'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
 export class MangaService extends BaseService<IManga> {
+  selectManga: SelectConfig<IManga>
   constructor(
     protected readonly mangaRepository: IBaseRepository<IManga>,
     private readonly ormModule: OrmModule,
@@ -33,6 +38,7 @@ export class MangaService extends BaseService<IManga> {
       ...commonSelector
     }
     super(mangaRepository, selectManga, 'manga')
+    this.selectManga = selectManga
   }
 
   private async getTotalCount(
@@ -240,5 +246,32 @@ export class MangaService extends BaseService<IManga> {
     }
 
     return await this.mergeMangaStats(mangas)
+  }
+
+  async findMangaByCategoryId(
+    { categoryId }: { categoryId: string },
+    pagination: PaginationParams,
+    orderBy: OrderConfig<IManga>
+  ): Promise<[IManga[], number]> {
+    const options: FindOptions<IManga> = {
+      where: {
+        categories: {
+          categoryId
+        }
+      },
+      select: {
+        ...this.selectManga,
+        categories: {
+          category: true
+        }
+      },
+      skip: pagination.offset,
+      take: pagination.limit,
+      orderBy
+    }
+
+    return await this.cached('list', options, () =>
+      this.repository.findAndCount(options)
+    )
   }
 }

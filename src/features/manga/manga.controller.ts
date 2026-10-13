@@ -14,6 +14,26 @@ export class MangaController extends BaseController<IManga, MangaService> {
     super(mangaService)
   }
 
+  getByCategoryId = catchAsync(async (req, res, next) => {
+    const categoryId = req.params.id
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IManga> = res.locals.sorting
+
+    const [results, total] = await this.service.findMangaByCategoryId(
+      { categoryId },
+      pagination,
+      { [sorting.sortBy]: sorting.sortOrder }
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
   findAll = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IManga> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
@@ -41,8 +61,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
   getSimilarManga = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.service.findOneBySlug({
-      slug,
+    const manga = await this.service.findOneBySlug(slug, {
       include: { categories: true }
     })
 
@@ -60,7 +79,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
   getMangaByItsSlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.service.findOneBySlug({ slug })
+    const manga = await this.service.findOneBySlug(slug, {})
 
     res.locals.mangaId = manga.id
     next()
