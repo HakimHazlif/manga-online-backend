@@ -1,7 +1,10 @@
+import { FindParams } from '../../common/filter.params'
 import catchAsync from '../../utils/catchAsync'
 import { validateDto } from '../requests/validateDto.helper'
 
-export const validateFilterDto = (dtoClass: any) =>
+export const validateFilterDto = <T extends FindParams>(
+  dtoClass: new () => T
+) =>
   catchAsync(async (req, res, next) => {
     const filters = req.query
 
