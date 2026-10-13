@@ -1,6 +1,6 @@
 import { composer, ormModule } from '../../config/ormModule'
-import { bookmarkRepository } from '../bookmark/bookmark.module'
-import { favoriteRepository } from '../favorite/favorite.module'
+import { mangaBookmarkRepository } from '../bookmark/manga/mangaBookmark.module'
+import { mangaFavoriteRepository } from '../favorite/manga/mangaFavorite.module'
 import { ratingRepository } from '../rating/rating.module'
 import { MangaController } from './manga.controller'
 import { MangaService } from './manga.service'
@@ -13,8 +13,8 @@ const {
   injectIntoService: [
     ormModule,
     ratingRepository,
-    bookmarkRepository,
-    favoriteRepository
+    mangaBookmarkRepository,
+    mangaFavoriteRepository
   ]
 })
 
