@@ -191,14 +191,14 @@ For detailed documentation, see [Error Handling](./error-handling.md).
 
 #### Filter and Pagination Middleware
 
-`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. `applyPagination()` stores `res.locals.pagination`, and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
+`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. `applyPagination` stores `res.locals.pagination` (it validates `page` and `limit`, and answers `400` when they are out of range; see [Query Parameters](./query-params.md#applypagination)), and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
 
 ```ts
 // In your routes file
 router.get(
   '/',
   validateFilterDto(FindMangaParams), // Parses and validates ?filter=[op]value
-  applyPagination(), // Parses ?page=1&limit=10
+  applyPagination, // Parses ?page=1&limit=10
   applySortingParams(SortMangaParams), // Parses ?sortBy=createdAt&sortOrder=DESC (sortBy limited to the sort DTO's fields)
   mangaController.findAll
 )
@@ -271,7 +271,7 @@ When defining routes, you have three options for using controller methods:
 router.get(
   '/',
   validateFilterDto(FindMangaParams),
-  applyPagination(),
+  applyPagination,
   applySortingParams(SortMangaParams),
   mangaController.findAll // ← Direct use of parent method
 )
