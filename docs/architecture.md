@@ -37,7 +37,7 @@ The pieces fit together as follows:
 
 | Element            | Location                                 | Role                                                                                                 |
 | ------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| ORM ports          | `src/core/ports/`                        | Contracts the core depends on (`IBaseRepository`, `OrmModule`, `RepoRegistry`)                       |
+| ORM ports          | `src/core/ports/`                        | Contracts the core depends on (`IBaseRepository`, `OrmModule`, `TransactionManager`, `RepoRegistry`) |
 | ORM adapters       | `src/adapters/<orm>/`                    | Per-ORM implementations such as `TypeOrmRepositoryAdapter` and `PrismaRepositoryAdapter`             |
 | `OrmModuleFactory` | `src/core/factory/ormModuleFactory.ts`   | Selects the ORM and returns `{ ormModule, composer }`                                                |
 | `composer`         | exported from `src/config/ormModule.ts`  | Builds each feature's repository → service → controller chain (`composer.createModule`)              |

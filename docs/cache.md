@@ -224,6 +224,7 @@ The default model selection is part of the options, so it is part of the key.
   ```
 
 - **A custom write** that talks to the repository directly must call `await this.invalidateCache()` afterwards. Writes that go through `BaseService` do it already.
+- **A transaction** writes through transaction repositories, which bypass the service: call `await this.invalidateCache()` **after the transaction commits**, never before (see [Transactions](./transactions.md)).
 - **Writes outside the services** (a repository used directly, SQL, `npm run migrate:uuid`, a manual change in the database) do **not** invalidate anything. Flush the cache afterwards (see [Operations](#operations)).
 
 ## The Views Counter

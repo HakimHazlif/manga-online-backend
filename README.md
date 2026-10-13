@@ -54,11 +54,13 @@ All documents are in the [`docs/`](./docs) directory.
 | [Response Handling](./docs/response-handling.md)                     | The response classes and the response format                                       |
 | [Mail System](./docs/mail.md)                                        | The mail queue, worker, templates and how to add a new mail                        |
 | [Caching](./docs/cache.md)                                           | The Redis cache: policies, versioned keys, invalidation, configuration and testing |
+| [Aggregation](./docs/aggregation.md)                                 | Counts, sums, averages, minimums and maximums with `IBaseRepository.aggregate`     |
+| [Transactions](./docs/transactions.md)                               | Running several writes atomically with `OrmModule.getTransactionManager()`         |
 | [Testing Guide](./docs/testing.md)                                   | Unit tests, Jest configuration and the test scripts                                |
 | [End-to-End Testing](./docs/e2e-testing.md)                          | The e2e test flow and lifecycle                                                    |
 | [Data Migration](./docs/data-migration.md)                           | Migrating the legacy MySQL data to PostgreSQL with UUIDs                           |
 
-Planned documents: the user feature (authentication and OAuth), the comment feature, image uploaders, aggregation and transactions.
+Planned documents: the user feature (authentication and OAuth), the comment feature and the image uploaders.
 
 ## Prerequisites
 

@@ -550,7 +550,7 @@ The repository is the first constructor parameter and is passed to `super` toget
 
 - Keep business logic only in services, never in controllers
 
-- Use transactions for operations affecting multiple entities
+- Use transactions for operations affecting multiple entities (see [Transactions](./transactions.md))
 
 - Validate input before passing to repositories
 
