@@ -99,9 +99,4 @@ export abstract class BaseController<
 
       next()
     })
-
-  applyCache = catchAsync(async (req, res, next) => {
-    req.cache = true
-    next()
-  })
 }
