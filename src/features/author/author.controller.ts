@@ -7,7 +7,6 @@ import { IAuthor } from './author.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
-import { FilterParams } from '../../common/filter.params'
 
 export class AuthorController extends BaseController<IAuthor, AuthorService> {
   constructor(authorService: AuthorService) {

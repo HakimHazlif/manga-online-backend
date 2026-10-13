@@ -12,6 +12,8 @@ import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.midd
 import { authController } from '../user/auth/auth.module'
 import { FindAuthorParams } from './dto/find-author.params'
 import { LinkAuthorMangaDto } from './dto/link-author-manga.dto'
+import { applyCache } from '../../middlewares/applyCache'
+import { SortAuthorParams } from './dto/sort-author-params.dto'
 
 const router = express.Router()
 
@@ -20,7 +22,8 @@ router
   .get(
     validateFilterDto(FindAuthorParams),
     applyPagination,
-    applySortingParams(FindAuthorParams),
+    applySortingParams(SortAuthorParams),
+    applyCache,
     authorController.findAll
   )
   .post(
@@ -36,17 +39,18 @@ router.post(
   permissionController.restrictTo('edit_author'),
   validRequiredParams(),
   validateBodyDto(LinkAuthorMangaDto),
-  authorController.specifyAuthorOfManga
+  authorController.bindAuthorToManga
 )
 router.get(
   '/:authorId/type/:type/manga',
   validRequiredParams([
-    { param: 'authorId', isNumric: true },
+    { param: 'authorId', isNumric: false },
     { param: 'type', isNumric: true }
   ]),
   applyPagination,
   applySortingParams(FindAuthorParams),
-  authorController.findOwnManga
+  applyCache,
+  authorController.findAuthorManga
 )
 
 export default router
