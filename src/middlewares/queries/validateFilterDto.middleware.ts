@@ -1,9 +1,10 @@
+import { ClassConstructor } from 'class-transformer'
 import { FindParams } from '../../common/filter.params'
 import catchAsync from '../../utils/catchAsync'
 import { validateDto } from '../requests/validateDto.helper'
 
 export const validateFilterDto = <T extends FindParams>(
-  dtoClass: new () => T
+  dtoClass: ClassConstructor<T>
 ) =>
   catchAsync(async (req, res, next) => {
     const filters = req.query
@@ -11,7 +12,7 @@ export const validateFilterDto = <T extends FindParams>(
     const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
     excludedFields.forEach((field) => delete filters[field])
 
-    res.locals.filterQueries = await validateDto(dtoClass, filters)
+    res.locals.filterQueries = await validateDto<T>(dtoClass, filters)
 
     next()
   })

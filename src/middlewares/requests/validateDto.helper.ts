@@ -1,12 +1,12 @@
 import { validate } from 'class-validator'
 import AppError from '../../utils/error/AppError'
 import { getAllConstraints } from '../../utils/helperFuns'
-import { plainToInstance } from 'class-transformer'
+import { ClassConstructor, plainToInstance } from 'class-transformer'
 
-export async function validateDto(
-  dtoClass: any,
+export async function validateDto<T extends Record<string, any>>(
+  dtoClass: ClassConstructor<T>,
   reqObj: any
-): Promise<Record<string, any>> {
+): Promise<T> {
   const dtoObj = plainToInstance(dtoClass, reqObj, {
     excludeExtraneousValues: true
   })
@@ -15,6 +15,7 @@ export async function validateDto(
 
   // TODO: don't return strings, return plain object instead. allow client to read them as unordered list.
   // You must to change the AppError's first argument to accept plain object as well
+  // If so, you must modify all middlewares that use this function to recieve array or string
   if (errors.length > 0) {
     const formatted = errors.map((err) => {
       const constraints = getAllConstraints(err)
@@ -27,14 +28,12 @@ export async function validateDto(
   return cleanObjFromUndefined(dtoObj)
 }
 
-export function cleanObjFromUndefined(
-  obj: Record<string, any>
-): Record<string, any> {
-  const newObj = { ...obj }
-
+export function cleanObjFromUndefined<T extends Record<string, any>>(
+  obj: T
+): T {
   Object.entries(obj).map(([key, value]) => {
-    if (value === undefined) delete newObj[key]
+    if (value === undefined) delete obj[key]
   })
 
-  return newObj
+  return obj
 }
