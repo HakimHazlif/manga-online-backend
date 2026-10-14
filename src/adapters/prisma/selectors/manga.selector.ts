@@ -4,7 +4,7 @@ export const mangaSelector = {
   statusId: true,
   typeId: true,
   otherNames: true,
-  releaseData: true,
+  releaseDate: true,
   summary: true,
   cover: true,
   hot: true,
