@@ -1,6 +1,5 @@
 import request from 'supertest'
 import { app } from '../../app'
-import { resetDatabase } from '../setup/resetDatabase'
 import { clearMailQueue, waitForMailJob } from '../setup/waitForMailJob'
 import {
   AUTH_BASE,

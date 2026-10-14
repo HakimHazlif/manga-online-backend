@@ -1,6 +1,5 @@
 import request from 'supertest'
 import { app } from '../../app'
-import { resetDatabase } from '../setup/resetDatabase'
 import { clearMailQueue } from '../setup/waitForMailJob'
 import { AUTH_BASE, signupVerifyAndLogin } from '../helpers/auth.helpers'
 
@@ -19,7 +18,7 @@ describe('GET /logout', () => {
     expect(res.status).toBe(200)
   })
 
-  it('returns 404 with no session at all', async () => {
+  it('returns 401 with no session at all', async () => {
     const res = await request(app).get(`${AUTH_BASE}/logout`)
 
     expect(res.status).toBe(401)
