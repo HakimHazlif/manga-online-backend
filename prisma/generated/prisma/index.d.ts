@@ -38481,7 +38481,7 @@ export namespace Prisma {
     chapterbookmarks?: boolean | User$chapterbookmarksArgs<ExtArgs>
     mangaFavorites?: boolean | User$mangaFavoritesArgs<ExtArgs>
     chapterFavorites?: boolean | User$chapterFavoritesArgs<ExtArgs>
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -38513,7 +38513,7 @@ export namespace Prisma {
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -38544,7 +38544,7 @@ export namespace Prisma {
     passwordResetToken?: boolean
     passwordResetExpires?: boolean
     passwordChangedAt?: boolean
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
@@ -38595,14 +38595,14 @@ export namespace Prisma {
     chapterbookmarks?: boolean | User$chapterbookmarksArgs<ExtArgs>
     mangaFavorites?: boolean | User$mangaFavoritesArgs<ExtArgs>
     chapterFavorites?: boolean | User$chapterFavoritesArgs<ExtArgs>
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }
   export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    role?: boolean | User$roleArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -38624,7 +38624,7 @@ export namespace Prisma {
       chapterbookmarks: Prisma.$ChapterBookmarkPayload<ExtArgs>[]
       mangaFavorites: Prisma.$MangaFavoritePayload<ExtArgs>[]
       chapterFavorites: Prisma.$ChapterFavoritePayload<ExtArgs>[]
-      role: Prisma.$RolePayload<ExtArgs> | null
+      role: Prisma.$RolePayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -39064,7 +39064,7 @@ export namespace Prisma {
     chapterbookmarks<T extends User$chapterbookmarksArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterbookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     mangaFavorites<T extends User$mangaFavoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$mangaFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     chapterFavorites<T extends User$chapterFavoritesArgs<ExtArgs> = {}>(args?: Subset<T, User$chapterFavoritesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ChapterFavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    role<T extends User$roleArgs<ExtArgs> = {}>(args?: Subset<T, User$roleArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -39903,25 +39903,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ChapterFavoriteScalarFieldEnum | ChapterFavoriteScalarFieldEnum[]
-  }
-
-  /**
-   * User.role
-   */
-  export type User$roleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Role
-     */
-    select?: RoleSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Role
-     */
-    omit?: RoleOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: RoleInclude<ExtArgs> | null
-    where?: RoleWhereInput
   }
 
   /**
@@ -42582,7 +42563,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkListRelationFilter
     mangaFavorites?: MangaFavoriteListRelationFilter
     chapterFavorites?: ChapterFavoriteListRelationFilter
-    role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }
 
   export type UserOrderByWithRelationInput = {
@@ -42679,7 +42660,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkListRelationFilter
     mangaFavorites?: MangaFavoriteListRelationFilter
     chapterFavorites?: ChapterFavoriteListRelationFilter
-    role?: XOR<RoleNullableScalarRelationFilter, RoleWhereInput> | null
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
   }, "id" | "username" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -44783,7 +44764,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -44875,7 +44856,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -46584,11 +46565,6 @@ export namespace Prisma {
     every?: CommentWhereInput
     some?: CommentWhereInput
     none?: CommentWhereInput
-  }
-
-  export type RoleNullableScalarRelationFilter = {
-    is?: RoleWhereInput | null
-    isNot?: RoleWhereInput | null
   }
 
   export type CommentOrderByRelationAggregateInput = {
@@ -49235,12 +49211,10 @@ export namespace Prisma {
     deleteMany?: ChapterFavoriteScalarWhereInput | ChapterFavoriteScalarWhereInput[]
   }
 
-  export type RoleUpdateOneWithoutUsersNestedInput = {
+  export type RoleUpdateOneRequiredWithoutUsersNestedInput = {
     create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
     connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
     upsert?: RoleUpsertWithoutUsersInput
-    disconnect?: RoleWhereInput | boolean
-    delete?: RoleWhereInput | boolean
     connect?: RoleWhereUniqueInput
     update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutUsersInput, RoleUpdateWithoutUsersInput>, RoleUncheckedUpdateWithoutUsersInput>
   }
@@ -50312,7 +50286,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChapterbookmarksInput = {
@@ -50455,7 +50429,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChapterbookmarksInput = {
@@ -50656,7 +50630,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChapterCommentsInput = {
@@ -50916,7 +50890,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChapterCommentsInput = {
@@ -51171,7 +51145,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChapterFavoritesInput = {
@@ -51314,7 +51288,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChapterFavoritesInput = {
@@ -51508,7 +51482,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChaptersInput = {
@@ -51795,7 +51769,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChaptersInput = {
@@ -51985,7 +51959,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutChapterReactionsInput = {
@@ -52122,7 +52096,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutChapterReactionsInput = {
@@ -52355,7 +52329,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutCommentsInput = {
@@ -52511,7 +52485,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -52720,7 +52694,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMangabookmarksInput = {
@@ -52887,7 +52861,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMangabookmarksInput = {
@@ -53112,7 +53086,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMangaCommentsInput = {
@@ -53396,7 +53370,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMangaCommentsInput = {
@@ -53675,7 +53649,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkCreateNestedManyWithoutUserInput
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMangaFavoritesInput = {
@@ -53842,7 +53816,7 @@ export namespace Prisma {
     mangabookmarks?: MangaBookmarkUpdateManyWithoutUserNestedInput
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMangaFavoritesInput = {
@@ -54037,7 +54011,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMangaInput = {
@@ -54419,7 +54393,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMangaInput = {
@@ -54703,7 +54677,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutMangaReactionsInput = {
@@ -54840,7 +54814,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutMangaReactionsInput = {
@@ -55260,7 +55234,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPostCommentsInput = {
@@ -55510,7 +55484,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostCommentsInput = {
@@ -55755,7 +55729,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPostsInput = {
@@ -55958,7 +55932,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostsInput = {
@@ -56131,7 +56105,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutPostReactionsInput = {
@@ -56268,7 +56242,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostReactionsInput = {
@@ -56456,7 +56430,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutRatingsInput = {
@@ -56629,7 +56603,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRatingsInput = {
@@ -56719,7 +56693,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkCreateNestedManyWithoutUserInput
     mangaFavorites?: MangaFavoriteCreateNestedManyWithoutUserInput
     chapterFavorites?: ChapterFavoriteCreateNestedManyWithoutUserInput
-    role?: RoleCreateNestedOneWithoutUsersInput
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
   export type UserUncheckedCreateWithoutReactionsInput = {
@@ -56854,7 +56828,7 @@ export namespace Prisma {
     chapterbookmarks?: ChapterBookmarkUpdateManyWithoutUserNestedInput
     mangaFavorites?: MangaFavoriteUpdateManyWithoutUserNestedInput
     chapterFavorites?: ChapterFavoriteUpdateManyWithoutUserNestedInput
-    role?: RoleUpdateOneWithoutUsersNestedInput
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReactionsInput = {
