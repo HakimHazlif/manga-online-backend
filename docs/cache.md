@@ -273,34 +273,38 @@ docker compose up -d redis-cache
 
 ## Operations
 
-| Task                                  | How                                                                                                                                                       |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Turn the cache off                    | `CACHE_ENABLED=false` and restart the application                                                                                                         |
-| See the hit rate                      | `cacheService.stats()` returns `{ hits, misses, errors }` for the process                                                                                 |
-| Flush everything                      | `await cacheService.flush()` (deletes only keys that start with `cache:`) or `docker compose exec redis-cache redis-cli -a $CACHE_REDIS_PASSWORD FLUSHDB` |
-| After a data migration                | Flush the cache: the migration writes through Prisma and bypasses the services                                                                            |
-| After a manual change in the database | Flush the cache, or wait for the TTL                                                                                                                      |
+| Task                                         | How                                                                                                                                                       |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Turn the cache off                           | `CACHE_ENABLED=false` and restart the application                                                                                                         |
+| See the hit rate                             | `cacheService.stats()` returns `{ hits, misses, errors }` for the process                                                                                 |
+| Flush everything                             | `await cacheService.flush()` (deletes only keys that start with `cache:`) or `docker compose exec redis-cache redis-cli -a $CACHE_REDIS_PASSWORD FLUSHDB` |
+| After a data migration or `npm run e2e:seed` | Flush the cache: both write through Prisma and bypass the services                                                                                        |
+| After a manual change in the database        | Flush the cache, or wait for the TTL                                                                                                                      |
 
 ## Testing
 
 **Unit tests.** `cache.service.spec.ts` tests the `CacheService` with an in-memory `CacheStore`, so it needs no Redis. It covers hits and misses, invalidation, `dependsOn`, single-flight, failing stores (fail-open), date revival, `null` results, entry size, TTL jitter, evicted version keys, a disabled cache and `flush`. To test a service, pass it a `cache` built on the same fake store, or leave the policy off.
 
-**E2E tests.** The cache is off by default, so existing tests are not affected. `resetDatabase()` also flushes the cache, and `testLifecycle.ts` closes its connection. A test that covers caching turns it on for itself (and the route under test must have `applyCache`):
+**E2E tests.** The cache is off by default, so existing tests are not affected. The e2e database is seeded once and never reset between tests, and the seed (like any write outside the services) does not touch the cache, so a test that covers caching **flushes the cache itself**. `testLifecycle.ts` closes its connection. A test that covers caching turns it on for itself (and the route under test must have `applyCache`):
 
 ```ts
 import { cacheService } from '../../config/cache'
 
 describe('GET /manga/:id with the cache on', () => {
   beforeAll(() => cacheService.setEnabled(true))
-  afterAll(() => cacheService.setEnabled(false))
+  afterAll(async () => {
+    await cacheService.flush() // leave no entries for the next test file
+    cacheService.setEnabled(false)
+  })
 
   beforeEach(async () => {
-    await resetDatabase() // empties the tables and flushes the cache
+    await cacheService.flush() // entries of an earlier test must not hide a change
   })
 
   it('shows the new name after an update', async () => {
-    // create a manga, GET it twice (the second read is a hit),
-    // PATCH its name, then GET it again and expect the new name
+    // create a manga (do not change a seeded one), GET it twice (the second
+    // read is a hit), PATCH its name, GET it again and expect the new name,
+    // and delete the manga in afterEach (the seed must stay as it was)
   })
 })
 ```
@@ -323,7 +327,7 @@ describe('GET /manga/:id with the cache on', () => {
 | `[cache] read failed, falling back to the database` | Redis is down, the password or URL is wrong, or a command took longer than 250 ms                                                          |
 | Hit rate is low                                     | The TTL is very short, the keys are too specific (many different filters), or `maxmemory` is too small and entries are evicted             |
 | Memory keeps growing                                | The `redis-cache` instance has no `maxmemory` / `allkeys-lru`                                                                              |
-| E2E test sees data from an earlier test             | The test writes through a repository and the cache is on: call `resetDatabase()` or `cacheService.flush()`                                 |
+| E2E test sees data from an earlier test or run      | The cache is on and holds entries written before a change made outside the services (a repository, the seed): call `cacheService.flush()`  |
 
 ## Summary
 

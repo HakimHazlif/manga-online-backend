@@ -204,10 +204,12 @@ The TypeORM adapter has no transaction manager yet; it would use the data source
 
 **Unit tests.** A service that uses a transaction can be tested with a fake manager whose `run` simply calls `work` with a fake context, and the test asserts on the fake repositories.
 
-**E2E tests.** The rollback is the behavior worth proving: make the second write fail and check that the first one left nothing behind.
+**E2E tests.** The rollback is the behavior worth proving: make the second write fail and check that the first one left nothing behind. The e2e database is seeded (it already holds mangas), so compare the count **before and after** instead of expecting `0`.
 
 ```ts
 it('saves nothing when the second write fails', async () => {
+  const [, before] = await mangaRepository.findAndCount({})
+
   const res = await request(app)
     .post('/api/v4/manga')
     .set('Cookie', cookieHeader)
@@ -215,8 +217,8 @@ it('saves nothing when the second write fails', async () => {
 
   expect(res.status).toBeGreaterThanOrEqual(400)
 
-  const count = await mangaRepository.getCount({})
-  expect(count).toBe(0)
+  const [, after] = await mangaRepository.findAndCount({})
+  expect(after).toBe(before)
 })
 ```
 

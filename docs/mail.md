@@ -297,9 +297,9 @@ block content
 - Tests read the jobs with `waitForMailJob(predicate)`. Only **completed** jobs are inspected, and the job data contains the raw `token`, which the test then uses (for example in `PATCH /confirm-signup/:token`).
 - A user can have several jobs (a verification mail, then a reset mail), so a predicate must check the `template` as well as the `email`.
 - `CLIENT_URL` must be set in `.env.e2e`: the template classes build their links with it even though nothing is sent.
-- `clearMailQueue()` empties the queue before every test.
+- `clearMailQueue()` empties the queue; call it in the `beforeEach` of every test that reads mail jobs. The database is not reset between tests (it is seeded once), so such a test also uses `randomUser()` and never relies on an empty `users` table.
 
-See [End-to-End Testing](./e2e-testing.md).
+See [End-to-End Testing](./end-to-end-testing.md).
 
 ## Troubleshooting
 
@@ -310,7 +310,7 @@ See [End-to-End Testing](./e2e-testing.md).
 | The user keeps a reset token after the mail failed | The failure handler did not run or `resetOnFailure` was not set by the handler that queued the job                                                   |
 | The link in the mail opens the wrong site          | `CLIENT_URL` points to the wrong address                                                                                                             |
 | The job fails with `CLIENT_URL is not set`         | Add `CLIENT_URL` to `.env` (and to `.env.e2e` for the tests)                                                                                         |
-| An e2e test times out in `waitForMailJob`          | The predicate matches another template or e-mail, or the worker did not start (see [End-to-End Testing](./e2e-testing.md#troubleshooting))           |
+| An e2e test times out in `waitForMailJob`          | The predicate matches another template or e-mail, or the worker did not start (see [End-to-End Testing](./end-to-end-testing.md#troubleshooting))    |
 | `Cannot find <name>.pug`                           | The Pug file name does not match the `template` property of the class                                                                                |
 
 ## Summary
