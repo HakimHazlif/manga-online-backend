@@ -86,14 +86,13 @@ export class OrmModuleFactory {
         // and need adding for this to type-check.
         prismaComposer.initializeRepoRegistry([
           'Author',
-          'Bookmark',
           'Category',
           'Chapter',
           'Comictype',
           'Comment',
           'CommentImage',
-          'Favorite',
           'Manga',
+          'AuthorManga',
           'Page',
           'Permission',
           'PermissionRole',
@@ -110,7 +109,11 @@ export class OrmModuleFactory {
           'PostCommentImage',
           'MangaReaction',
           'ChapterReaction',
-          'PostReaction'
+          'PostReaction',
+          'MangaBookmark',
+          'ChapterBookmark',
+          'MangaFavorite',
+          'ChapterFavorite'
         ])
 
         return {
