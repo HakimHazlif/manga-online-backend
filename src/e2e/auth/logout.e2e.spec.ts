@@ -6,7 +6,6 @@ import { AUTH_BASE, signupVerifyAndLogin } from '../helpers/auth.helpers'
 
 describe('GET /logout', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

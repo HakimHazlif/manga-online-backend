@@ -23,7 +23,6 @@ const authorMangaRepository = () =>
 
 describe('Author endpoints', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

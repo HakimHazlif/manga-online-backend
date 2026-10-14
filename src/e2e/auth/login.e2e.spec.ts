@@ -13,7 +13,6 @@ import jwt from 'jsonwebtoken'
 
 describe('POST /login', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

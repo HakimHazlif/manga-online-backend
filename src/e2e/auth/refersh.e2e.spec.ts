@@ -13,7 +13,6 @@ import { userRepository } from '../../features/user/user.module'
 
 describe('GET /refresh', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

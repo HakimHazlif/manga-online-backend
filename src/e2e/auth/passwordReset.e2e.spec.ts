@@ -12,7 +12,6 @@ import { userRepository } from '../../features/user/user.module'
 
 describe('POST /password-forget', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
@@ -118,7 +117,6 @@ describe('POST /password-forget', () => {
 
 describe('PATCH /password-reset/:token', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

@@ -22,7 +22,6 @@ async function elapceCooldown(user: TestUser) {
 
 describe('PATCH /update-password', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
@@ -134,7 +133,6 @@ describe('PATCH /update-password', () => {
 
 describe('PATCH /update-username', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
@@ -256,7 +254,6 @@ describe('PATCH /update-username', () => {
 
 describe('PATCH /update-email + PATCH /confirm-update-email/:token', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 

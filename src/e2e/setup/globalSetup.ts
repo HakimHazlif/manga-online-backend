@@ -14,6 +14,8 @@ import {
  * DATABASE_URL available inside the actual test files; loadEnv.ts
  * handles that independently, in their process.
  */
+// TODO: remove this file after everything is working well
+
 export default async function globalSetup(): Promise<void> {
   dotenv.config({
     path: path.resolve(__dirname, '../../../.env.e2e'),

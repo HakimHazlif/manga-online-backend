@@ -7,7 +7,7 @@ export default {
   // ✅ longer timeout for DB operations
   testTimeout: 30000,
 
-  globalSetup: '<rootDir>/src/e2e/setup/globalSetup.ts',
+  // globalSetup: '<rootDir>/src/e2e/setup/globalSetup.ts',
 
   setupFiles: ['<rootDir>/src/e2e/setup/loadEnv.ts'],
 

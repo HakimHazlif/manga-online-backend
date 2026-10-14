@@ -23,6 +23,8 @@ import {
  * able to empty a development or production database.
  */
 
+// TODO: delete this file after everything is working well
+
 const PRESERVED_TABLES = [
   'roles',
   'permissions',

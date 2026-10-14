@@ -12,7 +12,6 @@ import { userRepository } from '../../features/user/user.module'
 
 describe('POST /signup', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
@@ -328,7 +327,6 @@ describe('POST /signup', () => {
 
 describe('PATCH /confirm-signup/:token', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
@@ -528,7 +526,6 @@ describe('PATCH /confirm-signup/:token', () => {
 
 describe('POST /resend-verification', () => {
   beforeEach(async () => {
-    await resetDatabase()
     await clearMailQueue()
   })
 
