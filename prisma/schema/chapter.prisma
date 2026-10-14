@@ -24,5 +24,6 @@ model Chapter {
   comments   ChapterComment[]
 
   @@index([number], map: "indx_chapter_number")
-  @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")  @@map("chapter")
+  @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")
+  @@map("chapter")
 }
