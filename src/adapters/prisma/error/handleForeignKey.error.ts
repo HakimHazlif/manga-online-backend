@@ -7,7 +7,8 @@ export const handleForeignKeyConstraintError = (err: HttpError) => {
   const [_, constraint] = matchRexegError(
     regex,
     err.message,
-    'مرجع غير صالح: لا يمكن الحذف لأنه مرجع لسجل آخر'
+    'مرجع غير صالح: لا يمكن كتابة السجل لأنه مرجع لسجل آخر',
+    409
   )
 
   // each foreign key constraint must be named in the format: fk_column_reference_table
@@ -15,10 +16,13 @@ export const handleForeignKeyConstraintError = (err: HttpError) => {
 
   if (fk === 'fk' && column && reference) {
     return new AppError(
-      `لا يمكن حذف السجل: ${column} في ${reference} مرجع لسجل آخر`,
+      `لا يمكن كتابة السجل: ${column} في ${reference} مرجع لسجل آخر`,
       409
     )
   }
 
-  return new AppError('مرجع غير صالح: لا يمكن الحذف لأنه مرجع لسجل آخر', 409)
+  return new AppError(
+    'مرجع غير صالح: لا يمكن كتابة السجل لأنه مرجع لسجل آخر',
+    409
+  )
 }
