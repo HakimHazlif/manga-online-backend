@@ -2,7 +2,6 @@ import { randomUUID } from 'crypto'
 import request from 'supertest'
 import { app } from '../../app'
 import { cacheService } from '../../config/cache'
-import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 import {
   loginAsSeedAdmin,
   loginAsSeedRegularUser
@@ -27,6 +26,8 @@ import {
   authorName,
   seedId
 } from '../../seed/e2e/seed.constants'
+import { AuthorMangaType } from '../../../prisma/generated/prisma'
+import { IManga } from '../../features/manga/manga.interface'
 
 /**
  * Runs against the seeded database (npm run e2e:prepare):
@@ -152,17 +153,18 @@ describe('Author endpoints', () => {
       expect(res.body.data[0].name).toBe(authorName(1))
     })
 
-    it('filters by name with the ilike operator, case-insensitively', async () => {
+    // Filters are plain equality conditions: there is no operator syntax.
+    it('matches the name exactly: a partial name finds nothing', async () => {
       const res = await request(app)
         .get(AUTHOR_BASE)
-        .query({ name: `[ilike]${authorName(7).toUpperCase()}` })
+        .query({ name: 'Seed Author' })
 
       expect(res.status).toBe(200)
-      expect(res.body.data).toHaveLength(1)
-      expect(res.body.data[0].name).toBe(authorName(7))
+      expect(res.body.data).toEqual([])
+      expect(res.body.metadata.total).toBe(0)
     })
 
-    it('filters by id with the in operator', async () => {
+    it('id query is sanitized from filters', async () => {
       const a = seedId('author', 1)
       const b = seedId('author', 2)
 
@@ -171,10 +173,10 @@ describe('Author endpoints', () => {
         .query({ id: `[in]${a},${b}` })
 
       expect(res.status).toBe(200)
-      expect(res.body.data.map((x: { id: string }) => x.id).sort()).toEqual(
-        [a, b].sort()
-      )
+      expect(res.body.data.length).toBeGreaterThan(2)
     })
+
+    it.todo('rejects a repeated filter (?name=a&name=b) with 400')
 
     it('ignores query parameters that the filter DTO does not declare', async () => {
       const res = await request(app).get(AUTHOR_BASE).query({ unknown: 'x' })
@@ -209,8 +211,8 @@ describe('Author endpoints', () => {
   })
 
   // ───────────────────────────── POST /authors ─────────────────────────────
-  // ASSUMPTION: the route uses restrictTo('add_author'); the seed grants the
-  // Admin role every add_/edit_/delete_ permission and the User role none.
+  // The route must use restrictTo('add_author'): the seed grants the Admin role
+  // the permissions listed in PERMISSION_ACTIONS (there is no create_author).
   describe('POST /authors', () => {
     it('rejects an unauthenticated request with 401', async () => {
       const before = await countRows(authorRepository())
@@ -456,7 +458,7 @@ describe('Author endpoints', () => {
       const res = await request(app).get(mangaUrl(author.id))
 
       expect(res.status).toBe(200)
-      expect(res.body.data.map((m: { title: string }) => m.title)).toEqual([
+      expect(res.body.data.map((m: IManga) => m.name)).toEqual([
         'Written Manga'
       ])
       expect(res.body.metadata.total).toBe(1)
@@ -475,9 +477,7 @@ describe('Author endpoints', () => {
       )
 
       expect(res.status).toBe(200)
-      expect(res.body.data.map((m: { title: string }) => m.title)).toEqual([
-        'Illustrated'
-      ])
+      expect(res.body.data.map((m: IManga) => m.name)).toEqual(['Illustrated'])
     })
 
     it('paginates the manga of the seeded author that has all of them', async () => {
@@ -667,8 +667,8 @@ describe('Author endpoints', () => {
         mangaUrl(author.id, AuthorMangaType.Artist)
       )
 
-      expect(asAuthor.body.data[0].title).toBe('Written')
-      expect(asArtist.body.data[0].title).toBe('Illustrated')
+      expect(asAuthor.body.data[0].name).toBe('Written')
+      expect(asArtist.body.data[0].name).toBe('Illustrated')
     })
 
     it('shows a manga linked through the API on the next read (invalidation)', async () => {
