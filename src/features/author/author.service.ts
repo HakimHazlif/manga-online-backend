@@ -44,8 +44,7 @@ export class AuthorService extends BaseService<IAuthor> {
   ): Promise<[IManga[], number]> {
     const where: WhereCondition<IAuthorManaga> = {
       authorId,
-      type,
-      mangaId: Op.isNotNull()
+      type
     }
 
     return this.cached(
@@ -57,8 +56,7 @@ export class AuthorService extends BaseService<IAuthor> {
             where,
             include: {
               manga: {
-                select: this.selectManga,
-                orderBy: { createdAt: 'DESC' }
+                select: this.selectManga
               }
             },
             skip: pagination.offset,
