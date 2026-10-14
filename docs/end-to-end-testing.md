@@ -259,7 +259,7 @@ The single source of truth of the seed. `seed.ts` writes the rows from it and th
 | `SEED_COUNTS`, `TOTAL_CHAPTERS`, `TOTAL_PAGES`                | How many rows of each entity exist                                                               |
 | `SEED_USERS`, `seedUser(n)`, `SEED_PASSWORD`                  | The named users, any generated user, and the plain-text password shared by all of them           |
 | `SEED_ROLES`                                                  | The ids, names and slugs of `Admin`, `User` and `Guest`                                          |
-| `PERMISSION_RESOURCES`, `PERMISSION_ACTIONS`                  | The permissions that are seeded (`<action>_<resource>`)                                          |
+| `PERMISSION_ACTIONS`                                          | The permissions that are seeded, as the routes spell them                                        |
 | `mangaName(n)`, `mangaSlug(n)`, `categoryName(n)`, ...        | The name, slug or title of row `n`                                                               |
 | `chapterIndex(manga, number)`, `chapterSeedId(manga, number)` | The global index and the id of chapter `number` of manga `manga`                                 |
 | `seedDate(n)`, `pad(n)`                                       | The `createdAt` of row `n` and zero-padding                                                      |
@@ -318,24 +318,24 @@ A small custom Jest reporter, added next to the default one. For every test case
 
 ### What Is Seeded
 
-| Entity                            | Rows          | Notes                                                                                                                                                                   |
-| --------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| roles                             | 3             | `Admin`, `User`, `Guest`                                                                                                                                                |
-| permissions                       | 24            | `add_`, `edit_` and `delete_` plus `author`, `category`, `chapter`, `comictype`, `manga`, `page`, `post`, `status`; **Admin has all of them**, User and Guest have none |
-| users                             | 55            | 3 named users plus 52 generated ones (see [Seeded Users](#seeded-users))                                                                                                |
-| statuses / comic types            | 4 / 5         | Reference data                                                                                                                                                          |
-| categories                        | 55            | `Seed Category 01`, `seed-category-01`, ...                                                                                                                             |
-| authors                           | 60            | `Seed Author 01`, ...                                                                                                                                                   |
-| mangas                            | 60            | `Seed Manga 01`, `seed-manga-01`, ...; status and type rotate over the reference data; every 10th is `hot`                                                              |
-| author-manga links                | 3 per manga   | Each manga has its own Author, author #1 as Author, and the next author as Artist                                                                                       |
-| category-manga links              | 1-2 per manga | Category #1 plus one own category                                                                                                                                       |
-| chapters                          | 178           | Manga #1 has 60, every other manga has 2                                                                                                                                |
-| pages                             | 534           | 3 per chapter                                                                                                                                                           |
-| posts                             | 55            | Written by the admin; the first 55 are linked to a manga; `status` alternates 0 and 1                                                                                   |
-| ratings                           | 10            | Users 1 to 10 rate manga #1 (scores 1 to 5), for aggregation tests                                                                                                      |
-| manga bookmarks / manga favorites | 5 / 3         | Belong to the regular user, on mangas 1 to 5 and 1 to 3                                                                                                                 |
+| Entity                            | Rows          | Notes                                                                                                                                   |
+| --------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| roles                             | 3             | `Admin`, `User`, `Guest`                                                                                                                |
+| permissions                       | 22            | The list `PERMISSION_ACTIONS` (`add_manga`, `edit_author`, `bind_permission`, ...); **Admin has all of them**, User and Guest have none |
+| users                             | 55            | 3 named users plus 52 generated ones (see [Seeded Users](#seeded-users))                                                                |
+| statuses / comic types            | 4 / 5         | Reference data                                                                                                                          |
+| categories                        | 55            | `Seed Category 01`, `seed-category-01`, ...                                                                                             |
+| authors                           | 60            | `Seed Author 01`, ...                                                                                                                   |
+| mangas                            | 60            | `Seed Manga 01`, `seed-manga-01`, ...; status and type rotate over the reference data; every 10th is `hot`                              |
+| author-manga links                | 3 per manga   | Each manga has its own Author, author #1 as Author, and the next author as Artist                                                       |
+| category-manga links              | 1-2 per manga | Category #1 plus one own category                                                                                                       |
+| chapters                          | 178           | Manga #1 has 60, every other manga has 2                                                                                                |
+| pages                             | 534           | 3 per chapter                                                                                                                           |
+| posts                             | 55            | Written by the admin; the first 55 are linked to a manga; `status` alternates 0 and 1                                                   |
+| ratings                           | 10            | Users 1 to 10 rate manga #1 (scores 1 to 5), for aggregation tests                                                                      |
+| manga bookmarks / manga favorites | 5 / 3         | Belong to the regular user, on mangas 1 to 5 and 1 to 3                                                                                 |
 
-The permission list is an assumption of the form `<action>_<resource>`, taken from `restrictTo('add_category')`. When a route uses `restrictTo` with a name that is not seeded, add its resource to `PERMISSION_RESOURCES`.
+The permissions are listed one by one in `PERMISSION_ACTIONS`, spelled exactly as the routes pass them to `restrictTo`. When a route uses a permission that is not listed, add it there (a missing one makes the admin fail with `403`).
 
 ### Deterministic Ids and Ordering
 

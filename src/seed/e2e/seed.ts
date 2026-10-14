@@ -7,7 +7,6 @@ import {
 } from '../../e2e/setup/assertE2eDatabase'
 import {
   PERMISSION_ACTIONS,
-  PERMISSION_RESOURCES,
   SEED_COMICTYPES,
   SEED_COUNTS,
   SEED_PASSWORD,
@@ -66,14 +65,10 @@ async function main() {
   )
 
   // ---------------------------------------------------------------- permissions
-  const permissionNames = PERMISSION_RESOURCES.flatMap((resource) =>
-    PERMISSION_ACTIONS.map((action) => `${action}_${resource}`)
-  )
-
-  const permissions = permissionNames.map((name, i) => ({
+  const permissions = PERMISSION_ACTIONS.map((name, i) => ({
     id: seedId('permission', i + 1),
     name,
-    displayName: name.replace('_', ' ')
+    displayName: name.replace(/_/g, ' ')
   }))
   log(
     'permissions',

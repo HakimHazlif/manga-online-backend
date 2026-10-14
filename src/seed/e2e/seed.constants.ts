@@ -82,22 +82,34 @@ export const SEED_ROLES = {
 // ---------------------------------------------------------------- permissions
 
 /**
- * ASSUMPTION: permission names follow `<action>_<resource>`, as in
- * `restrictTo('add_category')`. Add a resource here when a new route uses
- * `restrictTo` with it. The Admin role receives all of them.
+ * Every permission of the application, spelled exactly as the routes pass it
+ * to `restrictTo('...')`. The Admin role receives all of them; User and Guest
+ * receive none. When a route uses a new permission, add it here.
  */
-export const PERMISSION_RESOURCES = [
-  'author',
-  'category',
-  'chapter',
-  'comictype',
-  'manga',
-  'page',
-  'post',
-  'status'
+export const PERMISSION_ACTIONS = [
+  'add_manga',
+  'edit_manga',
+  'delete_manga',
+  'add_author',
+  'edit_author',
+  'add_category',
+  'edit_category',
+  'delete_category',
+  'add_chapter',
+  'edit_chapter',
+  'delete_chapter',
+  'add_comment',
+  'edit_comment',
+  'delete_comment',
+  'view_all_comments',
+  'view_all_pemissions',
+  'bind_permission',
+  'unbind_permission',
+  'add_post',
+  'view_all_users',
+  'edit_user',
+  'delete_user'
 ] as const
-
-export const PERMISSION_ACTIONS = ['add', 'edit', 'delete'] as const
 
 // ---------------------------------------------------------------- users
 
