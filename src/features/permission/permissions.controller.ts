@@ -51,7 +51,7 @@ export class PermissionController extends BaseController<
         permissionNames
       )
 
-      if (!permissionRows) {
+      if (!permissionRows || !permissionRows.length) {
         return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
       }
 
