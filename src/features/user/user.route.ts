@@ -29,7 +29,7 @@ router.patch(
 router.delete('/me/delete', userController.deleteOwnAccount)
 
 router.use(
-  permissionController.restrictTo('view_users', 'edit_users', 'delete_users')
+  permissionController.restrictTo('view_users', 'edit_user', 'delete_user')
 )
 
 router.get(

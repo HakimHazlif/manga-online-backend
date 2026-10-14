@@ -31,7 +31,7 @@ router.get(
 router.post(
   '/',
   authController.authProtect,
-  permissionController.restrictTo('manage_posts'),
+  permissionController.restrictTo('add_post'),
   validateBodyDto(CreatePostDto),
   postController.create
 )

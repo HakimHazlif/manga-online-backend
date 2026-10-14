@@ -6,7 +6,14 @@ import { authController } from '../user/auth/auth.module'
 
 const router = express.Router()
 
-router.use(authController.authProtect, permissionController.restrictTo())
+router.use(
+  authController.authProtect,
+  permissionController.restrictTo(
+    'read_pemissions',
+    'bind_permission',
+    'unbind_permission'
+  )
+)
 router
   .route('/role/:role')
   .get(
