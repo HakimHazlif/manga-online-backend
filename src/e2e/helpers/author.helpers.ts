@@ -1,72 +1,58 @@
-import { randomUUID } from 'crypto'
 import { composer } from '../../config/ormModule'
-import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
-import { signupAndVerify, signupVerifyAndLogin } from './auth.helpers'
 import { IAuthor } from '../../features/author/author.interface'
-import { userRepository } from '../../features/user/user.module'
-import { IStatus } from '../../features/manga/status.interface'
-import { comictypeRepository } from '../../features/comictype/comictype.module'
+import { IAuthorManaga } from '../../features/category/authorManga.interface'
 import { mangaRepository } from '../../features/manga/manga.module'
-import {
-  roleRepository,
-  roleService
-} from '../../features/permission/role/role.module'
+import { SEED_USERS, seedId } from '../../seed/e2e/seed.constants'
+import { onCleanup, uniq } from './db.helpers'
 
 export const AUTHOR_BASE = '/api/v4/authors'
 
-const statusRepository = composer.getRepository<IStatus>('Status')
+export const authorRepository = () => composer.getRepository<IAuthor>('Author')
 
-/**
- * A repository whose entity shape we do not care about. Used for the tables
- * that are only seeded here (status, comictype, manga, roles, users).
- */
-
-const uniq = () => randomUUID().slice(0, 8)
+export const authorMangaRepository = () =>
+  composer.getRepository<IAuthorManaga>('AuthorManga')
 
 // ───────────────────────────── Seeding ─────────────────────────────
+// The seeded data (60 authors, 60 manga, ...) comes from `npm run e2e:seed`.
+// The helpers below add ONE extra row for a test and register its removal;
+// run `afterEach(runCleanups)` in the test file.
 
+/** Creates an author (name does not start with `Seed `) and removes it after the test. */
 export async function createAuthor(
-  name = `Author ${uniq()}`
+  name = `Created Author ${uniq()}`
 ): Promise<IAuthor> {
-  return await composer
-    .getRepository<IAuthor>('Author')
-    .createOne({ data: { name } })
+  const author = await authorRepository().createOne({ data: { name } })
+
+  onCleanup(() => authorRepository().delete({ id: author.id }))
+
+  return author
 }
 
 /**
- * Creates the minimum a manga needs (status, comic type, owner) and the manga.
- *
- * ADJUST HERE if your Prisma schema uses other required columns or field names
- * (for example `comictypeId` instead of `comicTypeId`).
+ * Creates a manga owned by the seeded admin, with the first seeded status and
+ * comic type, and removes it after the test (its links go with it: cascade).
  */
-export async function createManga(title = `Manga ${uniq()}`) {
-  const suffix = uniq()
-  const owner = await signupAndVerify()
-  const ownerRow = await userRepository.findOneBy({
-    email: owner.email
-  })
-
-  const status = await statusRepository.createOne({
-    data: { label: `status-${suffix}` }
-  })
-  const comictype = await comictypeRepository.createOne({
-    data: { label: `type-${suffix}` }
-  })
-
+export async function createManga(title = `Created Manga ${uniq()}`) {
   const manga = await mangaRepository.createOne({
     data: {
       name: title,
-      slug: `manga-${suffix}`,
-      statusId: status.id,
-      typeId: comictype.id,
-      userId: ownerRow?.id
+      slug: `created-manga-${uniq()}`,
+      statusId: seedId('status', 1),
+      typeId: seedId('comictype', 1),
+      userId: SEED_USERS.admin.id
     }
   })
+
+  onCleanup(() => mangaRepository.delete({ id: manga.id as string }))
 
   return { id: manga.id as string, title: manga.name }
 }
 
+/**
+ * Links an author to a manga. No cleanup of its own: the link is deleted with
+ * the author or the manga it belongs to (onDelete: Cascade).
+ */
 export async function linkAuthorToManga(
   authorId: string,
   mangaId: string,
@@ -75,37 +61,4 @@ export async function linkAuthorToManga(
   return composer
     .getRepository('AuthorManga')
     .createOne({ data: { authorId, mangaId, type } })
-}
-
-// ───────────────────────── Authenticated sessions ─────────────────────────
-
-/** A verified, logged-in user with the default role (no author permissions). */
-export async function loginAsUser() {
-  return signupVerifyAndLogin()
-}
-
-/**
- * A verified, logged-in user promoted to the seeded `Admin` role, which is
- * expected to hold `create_author` and `edit_author` (seeded in globalSetup).
- */
-export async function loginAsAdmin() {
-  const session = await signupVerifyAndLogin()
-
-  const users = userRepository
-
-  const [user, adminRole] = await Promise.all([
-    userRepository.findOneBy({ email: session.user.email }),
-    roleRepository.findOneBy({ name: 'Admin' })
-  ])
-
-  if (!user || !adminRole)
-    throw new Error('Cannot promote the test user: user or Admin role missing')
-
-  // Setup shortcut only: the behavior under test still goes through HTTP.
-  await userRepository.update({
-    where: { id: user.id as string },
-    data: { roleId: adminRole.id }
-  })
-
-  return session
 }
