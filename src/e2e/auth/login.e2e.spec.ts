@@ -1,6 +1,5 @@
 import request from 'supertest'
 import { app } from '../../app'
-import { resetDatabase } from '../setup/resetDatabase'
 import { clearMailQueue } from '../setup/waitForMailJob'
 import {
   AUTH_BASE,
@@ -10,10 +9,30 @@ import {
 } from '../helpers/auth.helpers'
 import { userRepository } from '../../features/user/user.module'
 import jwt from 'jsonwebtoken'
+import { SEED_PASSWORD, SEED_USERS } from '../../seed/e2e/seed.constants'
 
 describe('POST /login', () => {
   beforeEach(async () => {
     await clearMailQueue()
+  })
+
+  // The tests below check that the SEED is usable. They log in as seeded users,
+  // which rewrites their refreshToken/lastLogin: that is fine here, but never
+  // use a seeded user in tests about refresh tokens, lockout or account changes.
+  it('logs in the seeded admin with the shared seed password', async () => {
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: SEED_USERS.admin.email, password: SEED_PASSWORD })
+
+    expect(res.status).toBe(200)
+  })
+
+  it('refuses the seeded unverified user with 403', async () => {
+    const res = await request(app)
+      .post(`${AUTH_BASE}/login`)
+      .send({ email: SEED_USERS.unverified.email, password: SEED_PASSWORD })
+
+    expect(res.status).toBe(403)
   })
 
   it('logs in a verified user and sets session cookies', async () => {
