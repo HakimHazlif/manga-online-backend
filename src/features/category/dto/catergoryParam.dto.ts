@@ -3,7 +3,7 @@ import { IsNotEmpty, IsUUID } from 'class-validator'
 
 export class FindMangaByCategoryId {
   @Expose()
-  @IsUUID()
   @IsNotEmpty()
+  @IsUUID()
   id: string
 }

@@ -1,11 +1,11 @@
 import { Expose } from 'class-transformer'
-import { IsEnum, IsNotEmpty, IsString, Length } from 'class-validator'
+import { IsEnum, IsNotEmpty, IsString, IsUUID, Length } from 'class-validator'
 import { AuthorMangaType } from '../../../../prisma/generated/prisma'
 
 export class LinkAuthorMangaDto {
   @Expose()
   @IsNotEmpty()
-  @IsString()
+  @IsUUID()
   mangaId: string
 
   @Expose()

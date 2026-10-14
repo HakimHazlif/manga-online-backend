@@ -1,10 +1,10 @@
-import { IsOptional, IsString } from 'class-validator'
+import { IsOptional, IsString, IsUUID, Matches } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 import { Expose } from 'class-transformer'
 export class FindChapterParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug?: string
 
   @Expose()
@@ -29,11 +29,11 @@ export class FindChapterParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   mangaId?: number
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   userId?: number
 }

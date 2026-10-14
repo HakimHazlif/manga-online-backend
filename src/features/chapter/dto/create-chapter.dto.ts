@@ -7,7 +7,9 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  IsUUID,
   Length,
+  Matches,
   ValidateNested
 } from 'class-validator'
 import { CreatePageDto } from '../page/dto/create-page.dto'
@@ -16,7 +18,7 @@ export class CreateChapterDto {
   @Expose()
   @IsOptional()
   @Length(3, 250)
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug: string | null
 
   @Expose()
@@ -26,9 +28,9 @@ export class CreateChapterDto {
   name: string | null
 
   @Expose()
+  @IsNotEmpty()
   @IsPositive()
   @IsInt()
-  @IsNotEmpty()
   number: number
 
   @Expose()
@@ -38,16 +40,14 @@ export class CreateChapterDto {
   volume: number | null
 
   @Expose()
-  @IsPositive()
-  @IsInt()
   @IsNotEmpty()
-  mangaId: number
+  @IsUUID()
+  mangaId: string
 
   @Expose()
-  @IsPositive()
-  @IsInt()
   @IsNotEmpty()
-  userId: number
+  @IsUUID()
+  userId: string
 
   @Expose()
   @IsOptional()
@@ -59,20 +59,20 @@ export class CreateChapterDto {
   static createUpdateDto() {
     class UpdateChapterDto extends CreateChapterDto {
       @Expose()
+      @IsOptional()
       @IsPositive()
       @IsInt()
-      @IsOptional()
       number: number
 
       @Expose()
-      @IsPositive()
-      @IsInt()
       @IsOptional()
-      mangaId: number
+      @IsUUID()
+      mangaId: string
 
       @Expose()
       @IsOptional()
-      userId: number
+      @IsUUID()
+      userId: string
 
       @Exclude()
       pages: CreatePageDto[]

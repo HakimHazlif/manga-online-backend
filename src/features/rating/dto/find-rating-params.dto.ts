@@ -1,5 +1,12 @@
 import { Expose, Type } from 'class-transformer'
-import { IsNumber, IsOptional, IsString, Max, Min } from 'class-validator'
+import {
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Max,
+  Min
+} from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 
 export class FindRatingParams extends FindParams {
@@ -10,6 +17,6 @@ export class FindRatingParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   mangaId: number | null
 }

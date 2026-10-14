@@ -1,13 +1,13 @@
 import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { validateDto } from './validateDto.helper'
-import { IsNotEmpty, IsString } from 'class-validator'
+import { IsNotEmpty, IsString, IsUUID } from 'class-validator'
 import { Expose } from 'class-transformer'
 
 class DefaultParams {
   @Expose()
   @IsNotEmpty()
-  @IsString()
+  @IsUUID()
   id: string
 }
 

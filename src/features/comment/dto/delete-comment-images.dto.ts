@@ -4,13 +4,14 @@ import {
   IsNotEmpty,
   IsNumber,
   IsString,
+  IsUUID,
   ValidateNested
 } from 'class-validator'
 
 export class CommentImageDto {
   @Expose()
   @IsNotEmpty()
-  @IsNumber()
+  @IsUUID()
   id: number
 
   @Expose()
@@ -20,7 +21,7 @@ export class CommentImageDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsNumber()
+  @IsUUID()
   commentId: number
 }
 

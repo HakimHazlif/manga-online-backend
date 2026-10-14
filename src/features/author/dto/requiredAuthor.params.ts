@@ -4,11 +4,12 @@ import { AuthorMangaType } from '../../../../prisma/generated/prisma'
 
 export class RequiredAuthorManga {
   @Expose()
-  @IsUUID()
   @IsNotEmpty()
+  @IsUUID()
   authorId: string
 
   @Expose()
+  @IsNotEmpty()
   @IsEnum(AuthorMangaType)
   type: string
 }

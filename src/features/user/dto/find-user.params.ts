@@ -1,4 +1,11 @@
-import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator'
+import {
+  IsEmail,
+  IsEnum,
+  IsOptional,
+  IsString,
+  IsUUID,
+  isUUID
+} from 'class-validator'
 import { Theme } from '../enums/Theme.enum'
 import { UserStatus } from '../enums/UserStatus.enum'
 import { Expose } from 'class-transformer'
@@ -17,7 +24,7 @@ export class FindUserParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   roleId?: number
 
   @Expose()

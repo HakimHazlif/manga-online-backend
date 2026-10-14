@@ -6,7 +6,9 @@ import {
   IsOptional,
   IsPositive,
   IsString,
-  Length
+  IsUUID,
+  Length,
+  Matches
 } from 'class-validator'
 
 export class CreatePageDto {
@@ -18,7 +20,7 @@ export class CreatePageDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug: string
 
   @Expose()
@@ -30,7 +32,7 @@ export class CreatePageDto {
     class UpdateDto extends CreatePageDto {
       @Expose()
       @IsOptional()
-      @IsString()
+      @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
       slug: string
 
       @Expose()
@@ -46,8 +48,7 @@ export class CreatePageDto {
 
 export class CreateSinglePageDto extends CreatePageDto {
   @Expose()
-  @IsPositive()
-  @IsInt()
   @IsNotEmpty()
+  @IsUUID()
   chapterId: number
 }

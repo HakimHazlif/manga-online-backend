@@ -6,31 +6,31 @@ import {
   IsOptional,
   IsPositive,
   IsString,
-  Length
+  IsUUID,
+  Length,
+  Matches
 } from 'class-validator'
 
 export class CreateMangaDto {
   @Expose()
-  @Length(2, 250)
   @IsNotEmpty()
+  @Length(2, 250)
   @IsString()
   name: string
 
   @Expose()
   @IsNotEmpty()
-  @IsString()
-  @Length(2, 250)
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug: string
 
   @Expose()
   @IsNotEmpty()
-  @IsInt()
-  @IsPositive()
+  @IsUUID()
   statusId: number
 
   @Expose()
   @IsOptional()
-  @Length(3, 250)
+  @Length(2, 250)
   author: string | null
 
   @Expose()
@@ -38,6 +38,7 @@ export class CreateMangaDto {
   @Length(2, 250)
   otherNames: string | null
 
+  // TODO: add a regex to accept the numbers
   @Expose()
   @IsOptional()
   @Length(4, 20)
@@ -70,44 +71,40 @@ export class CreateMangaDto {
 
   @Expose()
   @IsOptional()
-  @Length(3, 250)
+  @Length(2, 250)
   artist: string | null
 
   @Expose()
   @IsOptional()
-  @IsPositive()
-  @IsInt()
-  typeId: number | null
+  @IsUUID()
+  typeId: string | null
 
   @Expose()
   @IsNotEmpty()
-  @IsInt()
-  @IsPositive()
-  userId: number
+  @IsUUID()
+  userId: string
 
   static createUpdateDto() {
     class UpdateMangaDto extends CreateMangaDto {
       @Expose()
-      @Length(2, 250)
       @IsOptional()
+      @Length(2, 250)
       @IsString()
       name: string
 
       @Expose()
       @IsOptional()
-      @IsString()
-      @Length(2, 250)
+      @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
       slug: string
 
       @Expose()
       @IsOptional()
-      @IsInt()
-      @IsPositive()
+      @IsUUID()
       statusId: number
 
       @Exclude() // even when we added @Exclude, the validate function still check it
       @IsOptional() // that's why I added this optional decorator
-      userId: number
+      userId: string
     }
     return UpdateMangaDto
   }
