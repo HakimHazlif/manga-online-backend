@@ -13,8 +13,8 @@ import { IManga } from '../manga/manga.interface'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { IAuthorManaga } from '../category/authorManga.interface'
 import { Op } from '../../core/constants/Operators'
-import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 import { cachePolicy } from '../../core/cache/cachePolicy'
+import { AuthorMangaType } from '../../../prisma/generated/prisma'
 
 export class AuthorService extends BaseService<IAuthor> {
   protected readonly cachePolicy = cachePolicy({

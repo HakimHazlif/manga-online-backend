@@ -1,5 +1,5 @@
+import { AuthorMangaType } from '../../../prisma/generated/prisma'
 import { composer } from '../../config/ormModule'
-import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
 import { IAuthor } from '../../features/author/author.interface'
 import { IAuthorManaga } from '../../features/category/authorManga.interface'
 import { mangaRepository } from '../../features/manga/manga.module'
