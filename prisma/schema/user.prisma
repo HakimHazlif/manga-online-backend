@@ -70,7 +70,8 @@ model User {
   mangaFavorites        MangaFavorite[]
   chapterFavorites      ChapterFavorite[]
 
-  role                  Role?        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
+  // TODO: because the role now is required, make sure when you migrate data from MySQL to handle roles
+  role                  Role        @relation(fields: [roleId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_roleId_role_user")
 
   @@map("users")
 }
