@@ -46,7 +46,7 @@ router.get(
   validateFilterDto(FindBookmarkParams),
   applyPagination,
   applySortingParams(SortChapterParams),
-  bookmarkController.findOwnBookmarks
+  bookmarkController.getAllOwn
 )
 router.get(
   '/favorites',
@@ -54,7 +54,7 @@ router.get(
   validateFilterDto(FindFavoriteParams),
   applyPagination,
   applySortingParams(SortChapterParams),
-  favoriteController.findOwnFavorites
+  favoriteController.getAllOwn
 )
 
 router

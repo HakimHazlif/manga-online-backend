@@ -53,7 +53,7 @@ router.get(
   validateFilterDto(FindBookmarkParams),
   applyPagination,
   applySortingParams(SortMangaParams),
-  bookmarkController.findOwnBookmarks
+  bookmarkController.getAllOwn
 )
 router.get(
   '/favorites',
@@ -61,7 +61,7 @@ router.get(
   validateFilterDto(FindFavoriteParams),
   applyPagination,
   applySortingParams(SortMangaParams),
-  favoriteController.findOwnFavorites
+  favoriteController.getAllOwn
 )
 router.get(
   '/ratings',
@@ -69,7 +69,7 @@ router.get(
   validateFilterDto(FindRatingParams),
   applyPagination,
   applySortingParams(SortMangaParams),
-  ratingController.findOwnRatings
+  ratingController.findAllOwn
 )
 
 router.get(
