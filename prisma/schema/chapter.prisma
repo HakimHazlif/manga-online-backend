@@ -3,7 +3,7 @@ model Chapter {
 
   slug       String   @db.VarChar(250)
   name       String?  @db.VarChar(250)
-  number     Int
+  number     Float
 
   volume     Int?
   views      Int?     @default(0)
