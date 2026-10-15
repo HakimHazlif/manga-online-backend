@@ -4,7 +4,7 @@
 
 - [Overview](#overview)
 - [Filter](#filter)
-  - [Supported Operators](#supported-operators)
+  - [How Filters Work](#how-filters-work)
   - [Request Processing Pipeline](#request-processing-pipeline)
   - [Validation Example](#validation-example)
   - [Creating Filter DTOs](#creating-filter-dtos)
@@ -15,10 +15,7 @@
     - [1. Apply Middleware](#1-apply-middleware)
     - [2. Access Validated Filters](#2-access-validated-filters)
     - [3. Service Layer Implementation](#3-service-layer-implementation)
-      - [The `QueriesFilter` Class](#the-queriesfilter-class)
-      - [Using QueriesFilter Methods](#using-queriesfilter-methods)
-        - [Converting to WhereCondition signature](#converting-to-wherecondition-signature)
-        - [Generating Raw SQL](#generating-raw-sql)
+  - [Needing More Than Equality](#needing-more-than-equality)
 - [Pagination & Sorting](#pagination--sorting)
   - [Pagination and Sorting DTOs](#pagination-and-sorting-dtos)
   - [Using the Pagination and Sorting Middleware](#using-the-pagination-and-sorting-middleware)
@@ -28,38 +25,59 @@
 
 ## Overview
 
-This document describes the query parameter filtering system implemented across API endpoints. The system provides a flexible way to filter data using various operators while maintaining type safety through DTO validation.
+This document describes how a list endpoint receives its **filters**, **pagination** and **sorting** from the query string. The three are validated by route middleware before the controller runs, so the service only ever sees values of the right type.
+
+| Part       | Query parameters              | Middleware                    | Stored in                  |
+| ---------- | ----------------------------- | ----------------------------- | -------------------------- |
+| Filters    | any field declared in the DTO | `validateFilterDto(Dto)`      | `res.locals.filterQueries` |
+| Pagination | `page`, `limit`               | `applyPagination`             | `res.locals.pagination`    |
+| Sorting    | `sortBy`, `sortOrder`         | `applySortingParams(SortDto)` | `res.locals.sorting`       |
 
 ## Filter
 
-The API supports ten operators for query filtering. Operators are specified using bracket notation `[operator]` before the value.
+### How Filters Work
 
-### Supported Operators
+A filter is an ordinary query parameter, for example `GET /authors?name=Eiichiro Oda`. Each route declares **which** parameters it accepts in a **filter DTO**, and the DTO decides **what kind of value** each one must be (a string, a UUID, an integer, an enum value, a boolean...).
 
-| Operator | Description                         | Example                                                                |
-| -------- | ----------------------------------- | ---------------------------------------------------------------------- |
-| eq       | Equal (default)                     | `BASE_URL/feature?title=[eq]Nodejs` Or `BASE_URL/feature?title=Nodejs` |
-| ne       | Not Equal                           | `BASE_URL/feature?title=[ne]Nodejs`                                    |
-| gt       | Great Than                          | `BASE_URL/feature?year=[gt]2023`                                       |
-| gte      | Great Than or Equal                 | `BASE_URL/feature?year=[gte]2023`                                      |
-| lt       | Less Than                           | `BASE_URL/feature?year=[lt]2023`                                       |
-| lte      | Less Than or Equal                  | `BASE_URL/feature?year=[lte]2023`                                      |
-| like     | Pattern matching (case-sensitive)   | `BASE_URL/feature?title=[like]Node`                                    |
-| ilike    | Pattern matching (case-insensitive) | `BASE_URL/feature?title=[ilike]Node`                                   |
-| in       | Value in list                       | `BASE_URL/feature?title=[in]Node,JavaScript,Python`                    |
-| notIn    | Value not in list                   | `BASE_URL/feature?title=[notIn]Node,JavaScript,Python`                 |
+| Rule                             | Detail                                                                                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| One value per parameter          | `?name=Nodejs` means `name` equals `Nodejs`. Every filter is an **equality** condition                                                         |
+| Parameters are combined with AND | `?mangaId=...&volume=2` returns the rows that match both                                                                                       |
+| Only declared parameters count   | A parameter that the DTO does not declare is dropped, not rejected. This includes `id`: `?id=[in]a,b` is ignored and the full list is returned |
+| A wrong value is rejected        | A value that fails its decorator (`?volume=abc` for an integer, `?status=complete` for an enum) answers `400`                                  |
+| A repeated parameter is rejected | `?name=a&name=b` arrives as an array, which fails `@IsString()` with `400`                                                                     |
+| There are no operators           | The query string has no `[ne]`, `[in]`, `[like]`... syntax. A value such as `[ne]Nodejs` is an ordinary string and is compared literally       |
+
+Operators still exist **inside the application**: `FindOptions` accepts them (for example `Op.in(names)` in a service), see [FindOptions](./find-options-builder.md). They are just no longer exposed through the query string. For a filter that needs more than equality, see [Needing More Than Equality](#needing-more-than-equality).
 
 ### Request Processing Pipeline
 
-All query parameters (except reserved keywords: `search`, `sortBy`, `sortOrder`, `limit`, `page`) pass through the `validateFilterDto` middleware. This middleware:
+`validateFilterDto(DtoClass)` is the only middleware that handles filters:
 
-1. Validates parameters against the DTO's properties
+```ts
+export const validateFilterDto = <T extends FindParams>(
+  dtoClass: ClassConstructor<T>
+) =>
+  catchAsync(async (req, res, next) => {
+    const filters = req.query
 
-2. Enforces the `class-validator` decorator rules; an invalid value (for example an unknown enum value) is rejected with a validation error
+    const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
+    excludedFields.forEach((field) => delete filters[field])
 
-3. Ignores parameters that are not declared in the DTO (they are dropped, not rejected)
+    res.locals.filterQueries = await validateDto<T>(dtoClass, filters)
 
-4. Passes the validated filters to `res.locals.filterQueries`
+    next()
+  })
+```
+
+It:
+
+1. Removes the **reserved parameters** (`search`, `sortBy`, `sortOrder`, `limit`, `page`), which belong to pagination, sorting and search;
+2. Validates the rest against the DTO with `validateDto`, which builds the DTO with `plainToInstance(..., { excludeExtraneousValues: true })`: only properties marked `@Expose()` are read, so undeclared parameters are dropped;
+3. Enforces the `class-validator` decorators and applies the `class-transformer` ones (`@Type`, `@Transform`): an invalid value stops the request with a `400` `AppError` (see [Error Handling](./error-handling.md));
+4. Stores the validated object in `res.locals.filterQueries`.
+
+The route passes only the DTO it wants, so **each route decides which filters exist and what they accept**.
 
 ### Validation Example
 
@@ -67,7 +85,7 @@ Consider this DTO:
 
 ```ts
 import { Expose } from 'class-transformer'
-import { IsEnum, IsOptional, IsString } from 'class-validator'
+import { IsEnum, IsOptional, IsUUID } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 
 export enum BookmarkStatus {
@@ -80,13 +98,8 @@ export enum BookmarkStatus {
 export class FindBookmarkParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsString()
-  mangaId?: number | null
-
-  @Expose()
-  @IsOptional()
-  @IsString()
-  chapterId?: number | null
+  @IsUUID()
+  mangaId?: string
 
   @Expose()
   @IsOptional()
@@ -102,15 +115,16 @@ export class FindBookmarkParams extends FindParams {
 - `name` is ignored because `FindBookmarkParams` does not declare it
 - `status` fails validation because `complete` is not a `BookmarkStatus` value (the valid value is `completed`), so the request is rejected with a validation error
 
+**Request URL:** `/api/v4/bookmarks?mangaId=not-a-uuid` is rejected as well, because `@IsUUID()` refuses the value before it reaches the database.
+
 ### Creating Filter DTOs
 
 #### Base FindParams Class
 
-All filter DTOs must extend the base `FindParams` class, which provides common properties:
+All filter DTOs extend the base `FindParams` class (`src/common/filter.params.ts`), which declares the filters shared by every entity. It does **not** declare `id`: an `id` query parameter is not a filter and is dropped like any other undeclared parameter (to fetch one row by id use the `GET /:id` route). The same file defines the types that services and controllers use:
 
 ```ts
 export interface BaseFilterParams {
-  id?: string
   createdAt?: string
   updatedAt?: string
 }
@@ -118,40 +132,23 @@ export interface BaseFilterParams {
 export type FilterParams<T> = BaseFilterParams & {
   [K in keyof T]?: T[K]
 }
-
-export class FindParams implements BaseFilterParams {
-  @Expose()
-  @IsOptional()
-  @IsString()
-  id?: string
-
-  @Expose()
-  @IsOptional()
-  @IsString()
-  createdAt?: string
-
-  @Expose()
-  @IsOptional()
-  @IsString()
-  updatedAt?: string
-}
 ```
 
-`FindParams` gives every filter DTO three inherited filters: `id`, `createdAt` and `updatedAt`. All three are validated as strings: ids are UUIDs, and dates may carry an operator prefix such as `[gt]2024-01-01`. `FilterParams<T>` (used by services and controllers) combines `BaseFilterParams` with the optional properties of the entity `T`.
+`FilterParams<T>` combines `BaseFilterParams` with the optional properties of the entity `T`. The validation of the inherited filters is defined in `FindParams` itself; a feature DTO only adds its own.
 
 #### Creating Feature-Specific DTOs
 
-1. Create a DTO class that extends FindParams
+1. Create a DTO class that extends `FindParams`
 
 2. Place it in the feature's dto directory
 
-3. Apply appropriate validation decorators
+3. Declare only the filters the route should accept, each with the decorator that matches the kind of data it filters
 
 **Example: Chapter Filter DTO**
 
 ```ts
-import { IsOptional, IsString } from 'class-validator'
-import { Expose } from 'class-transformer'
+import { Expose, Type } from 'class-transformer'
+import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 
 export class FindChapterParams extends FindParams {
@@ -172,23 +169,25 @@ export class FindChapterParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
-  volume?: string
+  @Type(() => Number)
+  @IsInt()
+  volume?: number
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Type(() => Number)
+  @IsInt()
   views?: number
 
   @Expose()
   @IsOptional()
-  @IsString()
-  mangaId?: number
+  @IsUUID()
+  mangaId?: string
 
   @Expose()
   @IsOptional()
-  @IsString()
-  userId?: number
+  @IsUUID()
+  userId?: string
 }
 ```
 
@@ -196,19 +195,23 @@ export class FindChapterParams extends FindParams {
 
 1. **All properties are optional**: use the `@IsOptional()` decorator.
 
-2. **Expose properties**: always use `@Expose()` so the property is included in validation.
+2. **Expose properties**: always use `@Expose()`, otherwise the property is ignored.
 
-3. **Reserved names**: do not declare `search`, `sortBy`, `sortOrder`, `limit` or `page`.
+3. **Reserved names**: do not declare `search`, `sortBy`, `sortOrder`, `limit` or `page`; the middleware removes them before validation.
 
-4. **Numbers as strings**: do not use `@IsNumber()` for numeric fields; declare them with `@IsString()`, because a value may carry an operator prefix (for example `[gt]2023`).
+4. **Validate the kind of data the filter is meant to retrieve.** The query string only carries text, so convert where needed:
 
-5. **No type conversion**: avoid `@Type(() => Number)`, as it produces `NaN` for operator-prefixed values.
+| Kind of data | Decorators                                                                                                  | Notes                                                                                             |
+| ------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Text         | `@IsString()`                                                                                               | Exact match                                                                                       |
+| Foreign key  | `@IsUUID()`                                                                                                 | For ids of other entities (`mangaId`): a malformed id is a `400` instead of reaching the database |
+| Integer      | `@Type(() => Number)` and `@IsInt()`                                                                        | `?volume=abc` becomes `NaN` and fails `@IsInt()`                                                  |
+| Enum         | `@IsEnum(TheEnum)`                                                                                          | Use the **database** values of the enum (`on_hold`), as the example above                         |
+| Boolean      | `@Transform(({ value }) => value === 'true' ? true : value === 'false' ? false : value)` and `@IsBoolean()` | Do **not** use `@Type(() => Boolean)`: `Boolean('false')` is `true`                               |
 
-6. **Enums**: `@IsEnum()` can be used, but operator-prefixed values (for example `[ne]completed`) will fail validation.
+5. **Declare the property with the type the service needs** (`volume?: number`, not `string`): the DTO instance is what reaches the service.
 
-7. Use other `class-validator` decorators where they fit the property's expected format.
-
-8. **Ids**: in a **filter** DTO an id is declared with `@IsString()`, because it may carry an operator prefix (`[in]id1,id2`, `[ne]id`), which `@IsUUID()` would reject. In a **body or route-param** DTO a single id must be validated with `@IsUUID()` (see [How to Add a New Feature](./add-feature.md#wire-the-controller-to-a-router)).
+6. **Do not rely on the DTO for security of the query shape.** Anything that is not declared is dropped, so a filter that must never be used (a password, a token) is protected by simply not being declared.
 
 ### Using Filters in Business Logic
 
@@ -265,9 +268,9 @@ export abstract class BaseController<
 
 **Important Notes:**
 
-- Since you're using the validateFilterDto middleware, you can access its results in any request handler through res.locals.filterQueries.
+- Since you're using the `validateFilterDto` middleware, you can access its results in any request handler through `res.locals.filterQueries`.
 
-- `FilterParams<T>` combines `BaseFilterParams` with the optional properties of `T`. `FindParams` implements `BaseFilterParams`, so DTOs that extend `FindParams` inherit the **id**, **createdAt**, and **updatedAt** filter properties.
+- `FilterParams<T>` combines `BaseFilterParams` with the optional properties of `T`. `FindParams` implements `BaseFilterParams`, so DTOs that extend `FindParams` inherit its shared filter properties.
 
 A feature controller can add route-specific filters to the validated ones before calling the service. Here the chapters of a given manga are listed:
 
@@ -310,15 +313,9 @@ export class ChapterController extends BaseController<
 export abstract class BaseService<
   TEntity extends LiteralObject
 > implements AllService<TEntity> {
-  protected selectedUserProperties = {
-    id: true,
-    username: true,
-    avatar: true,
-    providerId: true
-  }
-
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
+    protected readonly defaultModelSelection: SelectConfig<TEntity>,
     public readonly table: string
   ) {}
 
@@ -331,7 +328,7 @@ export abstract class BaseService<
     if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
 
     const query = FindOptionsBuilder.create<TEntity>()
-      .where(new QueriesFilter().giveWhere(filters || {}))
+      .where(filters ?? {})
       .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
@@ -343,76 +340,29 @@ export abstract class BaseService<
 
 **Important Rules:**
 
-- Keep in mind that filters are used only for finding a group of rows (find many rows). Therefore, it's wise to use them only in methods that support finding multiple rows.
+- Filters are used only for finding a group of rows (find many rows). Therefore, use them only in methods that support finding multiple rows.
 
 `BaseService.findAll` turns these inputs into a `FindOptions` object:
 
-1. `QueriesFilter().giveWhere(filters)` converts operator strings such as `[ne]value` into a `WhereCondition`.
+1. The validated filters become the `where`: every provided field is an equality condition, combined with `AND`.
 
-2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given). The order object is built into a typed `OrderConfig<TEntity>`; `sortBy` was already whitelisted by `applySortingParams`, so the `keyof TEntity` assertion is safe.
+2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given). `sortBy` was already whitelisted by `applySortingParams`, so the `keyof TEntity` assertion is safe.
 
 3. `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`).
 
 4. `repository.findAndCount(query.build())` returns `[rows, total]`.
 
-##### The `QueriesFilter` Class
+### Needing More Than Equality
 
-The QueriesFilter class plays the main role here. It's responsible for converting a plain object that contains values such as:
+When a route needs a list, a range or a partial match, do not bring operators back into the query string. Declare a filter that says what it means and translate it in the feature's service:
 
-- [ne]value → Not equal
+| Need               | Query                          | How                                                                                                                 |
+| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Partial text match | `?search=naruto`               | `search` is a reserved parameter: the feature's `findAll` receives it as an extra argument and builds the condition |
+| Several values     | a dedicated route or DTO field | Validate it (`@IsUUID('all', { each: true })`) and build the `Op.in(...)` condition in the service                  |
+| A range            | `?minViews=100`                | Declare `minViews` in the DTO and build the `Op.gte(...)` condition in the service                                  |
 
-- [in]val1,val2 → In array
-
-- [like]value → Like pattern
-
-into a readable object with `WhereCondition` interface, or into raw SQL clauses.
-
-In the abstraction of this class, it uses `Op`, another object responsible for returning `OperatorValues` as a preliminary step before translating them to ORM-specific operators.
-
-##### Using QueriesFilter Methods
-
-The `QueriesFilter` class provides methods to transform filter objects:
-
-###### Converting to WhereCondition signature
-
-```ts
-const queryFilter = new QueriesFilter()
-
-const filteredObj = queryFilter.giveWhere({
-  age: ['[gt]19', '[lt]25'],
-  title: '[ne]Node.js',
-  id: '[in]19,20,21'
-})
-
-// Result:
-// {
-//   age: [{ gt: '19' }, { lt: '25' }],
-//   title: { ne: 'Node.js' },
-//   id: { in: ['19', '20', '21'] }
-// }
-```
-
-Values are passed through as strings (for example `'19'`), and a field repeated with several operators becomes an array of operator objects; those conditions are combined with `OR` (in `giveRawWhereClause` too, e.g. `(age > ? OR age < ?)`).
-
-###### Generating Raw SQL
-
-```ts
-const queryFilter = new QueriesFilter()
-
-const filteredObj = queryFilter.giveRawWhereClause({
-  age: ['[gt]19', '[lt]25'],
-  title: '[ne]Node.js',
-  id: '[in]19,20,21'
-})
-
-// Result:
-// {
-//   clause: '(age > ? OR age < ?) AND title != ? AND id IN (?)',
-//   parameters: ['19', '25', 'Node.js', ['19', '20', '21']]
-// }
-```
-
-`clause` uses positional `?` placeholders and `parameters` lists the values in the same order; an `in` filter produces one placeholder whose parameter is an array.
+The service then adds the condition to the `where` with `FindOptionsBuilder` (`.andWhere(...)`, see [FindOptions](./find-options-builder.md)).
 
 ## Pagination & Sorting
 
@@ -684,7 +634,7 @@ export abstract class BaseService<
     if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
 
     const query = FindOptionsBuilder.create<TEntity>()
-      .where(new QueriesFilter().giveWhere(filters || {}))
+      .where(filters ?? {})
       .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)

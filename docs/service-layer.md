@@ -188,7 +188,7 @@ The service layer relies on several utility types to standardize operations:
 
 | Type                | Purpose                                                                                                                       |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `FilterParams<T>`   | Filters accepted by `findAll`: the base `id`, `createdAt`, `updatedAt` plus the entity's own fields                           |
+| `FilterParams<T>`   | Filters accepted by `findAll`: the shared filters of `FindParams` plus the entity's own fields                                |
 | `PaginationParams`  | Controls page number, page size, and offset                                                                                   |
 | `SortingParams<T>`  | Sorting field (`sortBy`) and direction (`sortOrder`)                                                                          |
 | `WhereCondition`    | Represents custom query conditions                                                                                            |
@@ -364,7 +364,7 @@ export abstract class BaseService<
 
 - **Two families of read methods.** The `find*` methods (`findAll`, `findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`) **always read the database**: use them when the latest data is needed. Their `read*` twins (`readAll`, `readOneById`, `readOneBySlug`, `readOneBy`, `readManyBy`) build the same query but run it through the cache when the service opted in (see [Caching](#caching)); without a `cachePolicy` they behave like `find*`. The controller chooses between them (see [Controller Layer](./controller-layer.md)).
 
-- **`findAll` / `readAll`** build a `FindOptions` with the private `buildFindAllOptions` (filters through `QueriesFilter`, the default selection as `select`, `orderBy`, `skip`, `take`).
+- **`findAll` / `readAll`** build a `FindOptions` with the private `buildFindAllOptions` (the validated filters as the `where`, each one an equality condition, the default selection as `select`, `orderBy`, `skip`, `take`).
 
 - **`findOneById`, `findOneBySlug`** take the `id` or `slug` and an options object (`{ include?, select? }`; pass `{}` when there is none); the method builds the `where`. **`findOneBy`** takes a `FindOneOptions<TEntity>` (`where`, `select`, `include`) and **`findManyBy`** a `FindOptions<TEntity>` (which also allows `orderBy`, `skip` and `take`). When `include` is given it goes through `applyUserSelection`, and when no `select` is given the default model selection is used (see [Default Model Selection](#default-model-selection)). The single-entity reads call the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found and, for the `manga` and `chapter` tables, increments `views` (temporary: it will move to the manga and chapter services).
 

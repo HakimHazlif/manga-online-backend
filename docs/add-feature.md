@@ -423,7 +423,7 @@ router.get(
 )
 ```
 
-The same applies to ids in a request body (for example `mangaId` in `LinkAuthorMangaDto`). Filter DTOs are the exception: their ids stay `@IsString()` so an operator prefix is accepted (see [Query Parameters](./query-params.md#dto-creation-guidelines)).
+The same applies to ids in a request body (for example `mangaId` in `LinkAuthorMangaDto`) and to the foreign-key ids of a **filter** DTO (such as `mangaId`): filters are plain equality conditions, so they are validated with `@IsUUID()` too (see [Query Parameters](./query-params.md#dto-creation-guidelines)).
 
 ## Summary
 
