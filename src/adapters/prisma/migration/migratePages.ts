@@ -28,7 +28,8 @@ export async function migratePages({
       },
 
       slug: {
-        field: 'slug'
+        field: 'slug',
+        transform: (v) => String(v)
       },
 
       external: {

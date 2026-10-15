@@ -36,7 +36,8 @@ export async function migrateChapters({
       },
 
       number: {
-        field: 'number'
+        field: 'number',
+        transform: (v) => (isNaN(Number(v)) ? 0 : Number(v))
       },
 
       volume: {
