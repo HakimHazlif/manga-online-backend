@@ -30,10 +30,10 @@ export class FindChapterParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  mangaId?: number
+  mangaId?: string
 
   @Expose()
   @IsOptional()
   @IsUUID()
-  userId?: number
+  userId?: string
 }

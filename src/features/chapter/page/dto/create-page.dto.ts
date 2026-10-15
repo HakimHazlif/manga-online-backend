@@ -1,5 +1,6 @@
 import { Expose, Transform } from 'class-transformer'
 import {
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -20,13 +21,13 @@ export class CreatePageDto {
 
   @Expose()
   @IsNotEmpty()
-  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  @Matches(/^[0-9]+$/)
   slug: string
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  external: number
+  @IsBoolean()
+  external: boolean
 
   static createUpdateDto() {
     class UpdateDto extends CreatePageDto {
@@ -50,5 +51,5 @@ export class CreateSinglePageDto extends CreatePageDto {
   @Expose()
   @IsNotEmpty()
   @IsUUID()
-  chapterId: number
+  chapterId: string
 }
