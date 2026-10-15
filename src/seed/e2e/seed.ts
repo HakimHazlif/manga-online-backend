@@ -271,7 +271,7 @@ async function main() {
         id: seedId('chapter', index),
         slug: `chapter-${number}`,
         name: `Chapter ${number}`,
-        number: String(number),
+        number,
         volume: Math.ceil(number / 10),
         views: 0,
         mangaId: seedId('manga', mangaN),
@@ -293,7 +293,7 @@ async function main() {
       return {
         id: seedId('page', index),
         image: `seed/chapter-${pad(chapterN, 3)}/page-${slug}.jpg`,
-        slug,
+        slug: String(slug),
         external: false,
         chapterId: seedId('chapter', chapterN),
         createdAt: seedDate(index)

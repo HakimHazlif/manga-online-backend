@@ -11,7 +11,7 @@ export interface IChapter {
 
   name: string | null
 
-  number: string
+  number: number
 
   volume: number | null
 

@@ -3,6 +3,7 @@ import {
   IsArray,
   IsInt,
   IsNotEmpty,
+  IsNumber,
   IsNumberString,
   IsOptional,
   IsPositive,
@@ -10,6 +11,7 @@ import {
   IsUUID,
   Length,
   Matches,
+  Min,
   ValidateNested
 } from 'class-validator'
 import { CreatePageDto } from '../page/dto/create-page.dto'
@@ -29,8 +31,8 @@ export class CreateChapterDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsPositive()
-  @IsInt()
+  @IsNumber() // including decimal and integare
+  @Min(0)
   number: number
 
   @Expose()
@@ -59,9 +61,9 @@ export class CreateChapterDto {
   static createUpdateDto() {
     class UpdateChapterDto extends CreateChapterDto {
       @Expose()
-      @IsOptional()
-      @IsPositive()
-      @IsInt()
+      @IsNotEmpty()
+      @IsNumber()
+      @Min(0)
       number: number
 
       @Expose()
