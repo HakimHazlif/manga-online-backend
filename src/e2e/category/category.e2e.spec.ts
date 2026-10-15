@@ -154,13 +154,23 @@ describe('Category endpoints', () => {
 
   describe('GET /categories/:id/manga', () => {
     it('returns the seeded category with all of its manga', async () => {
-      const res = await request(app).get(
-        `${CATEGORY_BASE}/${SEED_HOT_SPOTS.categoryWithAllManga}/manga`
-      )
+      const res = await request(app)
+        .get(`${CATEGORY_BASE}/${SEED_HOT_SPOTS.categoryWithAllManga}/manga`)
+        .query({ limit: SEED_COUNTS.mangas + 20 })
 
       expect(res.status).toBe(200)
       expect(res.body.data.id).toBe(SEED_HOT_SPOTS.categoryWithAllManga)
       expect(res.body.data.manga).toHaveLength(SEED_COUNTS.mangas)
+    })
+
+    it('returns the seeded category with pagination of its manga', async () => {
+      const res = await request(app)
+        .get(`${CATEGORY_BASE}/${SEED_HOT_SPOTS.categoryWithAllManga}/manga`)
+        .query({ page: 1, limit: 10 })
+
+      expect(res.status).toBe(200)
+      expect(res.body.data.id).toBe(SEED_HOT_SPOTS.categoryWithAllManga)
+      expect(res.body.data.manga).toHaveLength(10)
     })
 
     it('returns the manga relation as an empty list for a category without manga', async () => {
@@ -444,10 +454,10 @@ describe('Category endpoints', () => {
       expect(res.status).toBe(204)
       expect(res.body).toEqual({})
 
-      const list = await request(app)
-        .get(CATEGORY_BASE)
-        .query({ id: category.id })
-      expect(list.body.data).toHaveLength(0)
+      const resList = await request(app).get(
+        `${CATEGORY_BASE}/${category.id}/manga`
+      )
+      expect(resList.status).toBe(404)
     })
 
     it('does not touch the seed: the total is back to the seeded count', async () => {
@@ -492,10 +502,10 @@ describe('Category endpoints', () => {
 
       expect(res.status).toBe(403)
 
-      const list = await request(app)
-        .get(CATEGORY_BASE)
-        .query({ id: category.id })
-      expect(list.body.data).toHaveLength(1)
+      const resList = await request(app).get(
+        `${CATEGORY_BASE}/${category.id}/manga`
+      )
+      expect(resList.status).toBe(200)
     })
 
     it('returns 404 for an unknown id', async () => {
