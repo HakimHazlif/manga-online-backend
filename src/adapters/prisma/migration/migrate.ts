@@ -147,10 +147,10 @@ async function migrate(): Promise<void> {
       foreignKeys: { userMap, mangaMap }
     })
 
-    await migrateBookmarks({
-      ...args,
-      foreignKeys: { mangaMap, userMap, chapterMap }
-    })
+    // await migrateBookmarks({
+    //   ...args,
+    //   foreignKeys: { mangaMap, userMap, chapterMap }
+    // })
 
     console.log('Migration completed')
   } finally {

@@ -42,7 +42,7 @@ export interface IChapter {
   id: string
   slug: string | null
   name: string | null
-  number: string
+  number: number
   volume: number | null
   views: number | null
   mangaId: number
@@ -164,7 +164,7 @@ export class Chapter implements IChapter {
   name: string | null
 
   @Column('varchar', { name: 'number', length: 250 })
-  number: string
+  number: number
 
   @Column('int', { name: 'volume', nullable: true })
   volume: number | null
