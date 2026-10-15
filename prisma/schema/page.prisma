@@ -2,7 +2,7 @@ model Page {
   id        String   @id @default(uuid())
 
   image     String?  @db.VarChar(250)
-  slug      Int
+  slug      String
   external  Boolean  @default(false)
 
   chapterId String   @map("chapter_id")
