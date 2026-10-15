@@ -157,9 +157,9 @@ model ChapterFavorite {
 model Chapter {
   id String @id @default(uuid())
 
-  slug   String? @db.VarChar(250)
+  slug   String  @db.VarChar(250)
   name   String? @db.VarChar(250)
-  number String  @db.VarChar(250)
+  number Int
 
   volume Int?
   views  Int? @default(0)
@@ -422,7 +422,7 @@ model Page {
   id String @id @default(uuid())
 
   image    String? @db.VarChar(250)
-  slug     Int
+  slug     String
   external Boolean @default(false)
 
   chapterId String @map("chapter_id")

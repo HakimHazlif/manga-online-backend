@@ -13152,11 +13152,13 @@ export namespace Prisma {
   }
 
   export type ChapterAvgAggregateOutputType = {
+    number: number | null
     volume: number | null
     views: number | null
   }
 
   export type ChapterSumAggregateOutputType = {
+    number: number | null
     volume: number | null
     views: number | null
   }
@@ -13165,7 +13167,7 @@ export namespace Prisma {
     id: string | null
     slug: string | null
     name: string | null
-    number: string | null
+    number: number | null
     volume: number | null
     views: number | null
     mangaId: string | null
@@ -13178,7 +13180,7 @@ export namespace Prisma {
     id: string | null
     slug: string | null
     name: string | null
-    number: string | null
+    number: number | null
     volume: number | null
     views: number | null
     mangaId: string | null
@@ -13203,11 +13205,13 @@ export namespace Prisma {
 
 
   export type ChapterAvgAggregateInputType = {
+    number?: true
     volume?: true
     views?: true
   }
 
   export type ChapterSumAggregateInputType = {
+    number?: true
     volume?: true
     views?: true
   }
@@ -13340,9 +13344,9 @@ export namespace Prisma {
 
   export type ChapterGroupByOutputType = {
     id: string
-    slug: string | null
+    slug: string
     name: string | null
-    number: string
+    number: number
     volume: number | null
     views: number | null
     mangaId: string
@@ -13464,9 +13468,9 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      slug: string | null
+      slug: string
       name: string | null
-      number: string
+      number: number
       volume: number | null
       views: number | null
       mangaId: string
@@ -13905,7 +13909,7 @@ export namespace Prisma {
     readonly id: FieldRef<"Chapter", 'String'>
     readonly slug: FieldRef<"Chapter", 'String'>
     readonly name: FieldRef<"Chapter", 'String'>
-    readonly number: FieldRef<"Chapter", 'String'>
+    readonly number: FieldRef<"Chapter", 'Int'>
     readonly volume: FieldRef<"Chapter", 'Int'>
     readonly views: FieldRef<"Chapter", 'Int'>
     readonly mangaId: FieldRef<"Chapter", 'String'>
@@ -25873,24 +25877,14 @@ export namespace Prisma {
 
   export type AggregatePage = {
     _count: PageCountAggregateOutputType | null
-    _avg: PageAvgAggregateOutputType | null
-    _sum: PageSumAggregateOutputType | null
     _min: PageMinAggregateOutputType | null
     _max: PageMaxAggregateOutputType | null
-  }
-
-  export type PageAvgAggregateOutputType = {
-    slug: number | null
-  }
-
-  export type PageSumAggregateOutputType = {
-    slug: number | null
   }
 
   export type PageMinAggregateOutputType = {
     id: string | null
     image: string | null
-    slug: number | null
+    slug: string | null
     external: boolean | null
     chapterId: string | null
     createdAt: Date | null
@@ -25900,7 +25894,7 @@ export namespace Prisma {
   export type PageMaxAggregateOutputType = {
     id: string | null
     image: string | null
-    slug: number | null
+    slug: string | null
     external: boolean | null
     chapterId: string | null
     createdAt: Date | null
@@ -25918,14 +25912,6 @@ export namespace Prisma {
     _all: number
   }
 
-
-  export type PageAvgAggregateInputType = {
-    slug?: true
-  }
-
-  export type PageSumAggregateInputType = {
-    slug?: true
-  }
 
   export type PageMinAggregateInputType = {
     id?: true
@@ -25996,18 +25982,6 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Select which fields to average
-    **/
-    _avg?: PageAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: PageSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
      * Select which fields to find the minimum value
     **/
     _min?: PageMinAggregateInputType
@@ -26038,8 +26012,6 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: PageCountAggregateInputType | true
-    _avg?: PageAvgAggregateInputType
-    _sum?: PageSumAggregateInputType
     _min?: PageMinAggregateInputType
     _max?: PageMaxAggregateInputType
   }
@@ -26047,14 +26019,12 @@ export namespace Prisma {
   export type PageGroupByOutputType = {
     id: string
     image: string | null
-    slug: number
+    slug: string
     external: boolean
     chapterId: string
     createdAt: Date
     updatedAt: Date
     _count: PageCountAggregateOutputType | null
-    _avg: PageAvgAggregateOutputType | null
-    _sum: PageSumAggregateOutputType | null
     _min: PageMinAggregateOutputType | null
     _max: PageMaxAggregateOutputType | null
   }
@@ -26135,7 +26105,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       image: string | null
-      slug: number
+      slug: string
       external: boolean
       chapterId: string
       createdAt: Date
@@ -26566,7 +26536,7 @@ export namespace Prisma {
   interface PageFieldRefs {
     readonly id: FieldRef<"Page", 'String'>
     readonly image: FieldRef<"Page", 'String'>
-    readonly slug: FieldRef<"Page", 'Int'>
+    readonly slug: FieldRef<"Page", 'String'>
     readonly external: FieldRef<"Page", 'Boolean'>
     readonly chapterId: FieldRef<"Page", 'String'>
     readonly createdAt: FieldRef<"Page", 'DateTime'>
@@ -41006,9 +40976,9 @@ export namespace Prisma {
     OR?: ChapterWhereInput[]
     NOT?: ChapterWhereInput | ChapterWhereInput[]
     id?: StringFilter<"Chapter"> | string
-    slug?: StringNullableFilter<"Chapter"> | string | null
+    slug?: StringFilter<"Chapter"> | string
     name?: StringNullableFilter<"Chapter"> | string | null
-    number?: StringFilter<"Chapter"> | string
+    number?: IntFilter<"Chapter"> | number
     volume?: IntNullableFilter<"Chapter"> | number | null
     views?: IntNullableFilter<"Chapter"> | number | null
     mangaId?: StringFilter<"Chapter"> | string
@@ -41025,7 +40995,7 @@ export namespace Prisma {
 
   export type ChapterOrderByWithRelationInput = {
     id?: SortOrder
-    slug?: SortOrderInput | SortOrder
+    slug?: SortOrder
     name?: SortOrderInput | SortOrder
     number?: SortOrder
     volume?: SortOrderInput | SortOrder
@@ -41047,9 +41017,9 @@ export namespace Prisma {
     AND?: ChapterWhereInput | ChapterWhereInput[]
     OR?: ChapterWhereInput[]
     NOT?: ChapterWhereInput | ChapterWhereInput[]
-    slug?: StringNullableFilter<"Chapter"> | string | null
+    slug?: StringFilter<"Chapter"> | string
     name?: StringNullableFilter<"Chapter"> | string | null
-    number?: StringFilter<"Chapter"> | string
+    number?: IntFilter<"Chapter"> | number
     volume?: IntNullableFilter<"Chapter"> | number | null
     views?: IntNullableFilter<"Chapter"> | number | null
     mangaId?: StringFilter<"Chapter"> | string
@@ -41066,7 +41036,7 @@ export namespace Prisma {
 
   export type ChapterOrderByWithAggregationInput = {
     id?: SortOrder
-    slug?: SortOrderInput | SortOrder
+    slug?: SortOrder
     name?: SortOrderInput | SortOrder
     number?: SortOrder
     volume?: SortOrderInput | SortOrder
@@ -41087,9 +41057,9 @@ export namespace Prisma {
     OR?: ChapterScalarWhereWithAggregatesInput[]
     NOT?: ChapterScalarWhereWithAggregatesInput | ChapterScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Chapter"> | string
-    slug?: StringNullableWithAggregatesFilter<"Chapter"> | string | null
+    slug?: StringWithAggregatesFilter<"Chapter"> | string
     name?: StringNullableWithAggregatesFilter<"Chapter"> | string | null
-    number?: StringWithAggregatesFilter<"Chapter"> | string
+    number?: IntWithAggregatesFilter<"Chapter"> | number
     volume?: IntNullableWithAggregatesFilter<"Chapter"> | number | null
     views?: IntNullableWithAggregatesFilter<"Chapter"> | number | null
     mangaId?: StringWithAggregatesFilter<"Chapter"> | string
@@ -41827,7 +41797,7 @@ export namespace Prisma {
     NOT?: PageWhereInput | PageWhereInput[]
     id?: StringFilter<"Page"> | string
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: IntFilter<"Page"> | number
+    slug?: StringFilter<"Page"> | string
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
@@ -41852,7 +41822,7 @@ export namespace Prisma {
     OR?: PageWhereInput[]
     NOT?: PageWhereInput | PageWhereInput[]
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: IntFilter<"Page"> | number
+    slug?: StringFilter<"Page"> | string
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
@@ -41869,10 +41839,8 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PageCountOrderByAggregateInput
-    _avg?: PageAvgOrderByAggregateInput
     _max?: PageMaxOrderByAggregateInput
     _min?: PageMinOrderByAggregateInput
-    _sum?: PageSumOrderByAggregateInput
   }
 
   export type PageScalarWhereWithAggregatesInput = {
@@ -41881,7 +41849,7 @@ export namespace Prisma {
     NOT?: PageScalarWhereWithAggregatesInput | PageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Page"> | string
     image?: StringNullableWithAggregatesFilter<"Page"> | string | null
-    slug?: IntWithAggregatesFilter<"Page"> | number
+    slug?: StringWithAggregatesFilter<"Page"> | string
     external?: BoolWithAggregatesFilter<"Page"> | boolean
     chapterId?: StringWithAggregatesFilter<"Page"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
@@ -43176,9 +43144,9 @@ export namespace Prisma {
 
   export type ChapterCreateInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -43193,9 +43161,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -43210,9 +43178,9 @@ export namespace Prisma {
 
   export type ChapterUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43227,9 +43195,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -43244,9 +43212,9 @@ export namespace Prisma {
 
   export type ChapterCreateManyInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -43257,9 +43225,9 @@ export namespace Prisma {
 
   export type ChapterUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -43268,9 +43236,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -44028,7 +43996,7 @@ export namespace Prisma {
   export type PageCreateInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -44038,7 +44006,7 @@ export namespace Prisma {
   export type PageUncheckedCreateInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     chapterId: string
     createdAt?: Date | string
@@ -44048,7 +44016,7 @@ export namespace Prisma {
   export type PageUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44058,7 +44026,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     chapterId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44068,7 +44036,7 @@ export namespace Prisma {
   export type PageCreateManyInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     chapterId: string
     createdAt?: Date | string
@@ -44078,7 +44046,7 @@ export namespace Prisma {
   export type PageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44087,7 +44055,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     chapterId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -45433,6 +45401,17 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
   export type IntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -45488,6 +45467,7 @@ export namespace Prisma {
   }
 
   export type ChapterAvgOrderByAggregateInput = {
+    number?: SortOrder
     volume?: SortOrder
     views?: SortOrder
   }
@@ -45519,8 +45499,25 @@ export namespace Prisma {
   }
 
   export type ChapterSumOrderByAggregateInput = {
+    number?: SortOrder
     volume?: SortOrder
     views?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -46065,17 +46062,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type PageCountOrderByAggregateInput = {
     id?: SortOrder
     image?: SortOrder
@@ -46084,10 +46070,6 @@ export namespace Prisma {
     chapterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type PageAvgOrderByAggregateInput = {
-    slug?: SortOrder
   }
 
   export type PageMaxOrderByAggregateInput = {
@@ -46108,26 +46090,6 @@ export namespace Prisma {
     chapterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-  }
-
-  export type PageSumOrderByAggregateInput = {
-    slug?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type PermissionRoleListRelationFilter = {
@@ -47187,6 +47149,14 @@ export namespace Prisma {
     connect?: ChapterCommentWhereUniqueInput | ChapterCommentWhereUniqueInput[]
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type NullableIntFieldUpdateOperationsInput = {
     set?: number | null
     increment?: number
@@ -48175,14 +48145,6 @@ export namespace Prisma {
     create?: XOR<ChapterCreateWithoutPagesInput, ChapterUncheckedCreateWithoutPagesInput>
     connectOrCreate?: ChapterCreateOrConnectWithoutPagesInput
     connect?: ChapterWhereUniqueInput
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type ChapterUpdateOneRequiredWithoutPagesNestedInput = {
@@ -49603,6 +49565,33 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -49688,33 +49677,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
-  }
-
-  export type NestedFloatFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatFilter<$PrismaModel> | number
   }
 
   export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -50341,9 +50303,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutBookmarksInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -50357,9 +50319,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutBookmarksInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -50490,9 +50452,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutBookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50506,9 +50468,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutBookmarksInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -50685,9 +50647,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutCommentsInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -50701,9 +50663,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutCommentsInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -50951,9 +50913,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutCommentsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50967,9 +50929,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutCommentsInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -51200,9 +51162,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutFavoritesInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -51216,9 +51178,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutFavoritesInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -51349,9 +51311,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutFavoritesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51365,9 +51327,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutFavoritesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -51538,7 +51500,7 @@ export namespace Prisma {
   export type PageCreateWithoutChapterInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51547,7 +51509,7 @@ export namespace Prisma {
   export type PageUncheckedCreateWithoutChapterInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51839,7 +51801,7 @@ export namespace Prisma {
     NOT?: PageScalarWhereInput | PageScalarWhereInput[]
     id?: StringFilter<"Page"> | string
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: IntFilter<"Page"> | number
+    slug?: StringFilter<"Page"> | string
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
@@ -54066,9 +54028,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutMangaInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -54082,9 +54044,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutMangaInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     userId: string
@@ -54462,9 +54424,9 @@ export namespace Prisma {
     OR?: ChapterScalarWhereInput[]
     NOT?: ChapterScalarWhereInput | ChapterScalarWhereInput[]
     id?: StringFilter<"Chapter"> | string
-    slug?: StringNullableFilter<"Chapter"> | string | null
+    slug?: StringFilter<"Chapter"> | string
     name?: StringNullableFilter<"Chapter"> | string | null
-    number?: StringFilter<"Chapter"> | string
+    number?: IntFilter<"Chapter"> | number
     volume?: IntNullableFilter<"Chapter"> | number | null
     views?: IntNullableFilter<"Chapter"> | number | null
     mangaId?: StringFilter<"Chapter"> | string
@@ -54901,9 +54863,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutPagesInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -54917,9 +54879,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutPagesInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -54949,9 +54911,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutPagesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -54965,9 +54927,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutPagesInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -57180,9 +57142,9 @@ export namespace Prisma {
 
   export type ChapterCreateWithoutUserInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     createdAt?: Date | string
@@ -57196,9 +57158,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedCreateWithoutUserInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -58159,7 +58121,7 @@ export namespace Prisma {
   export type PageCreateManyChapterInput = {
     id?: string
     image?: string | null
-    slug: number
+    slug: string
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58193,7 +58155,7 @@ export namespace Prisma {
   export type PageUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58202,7 +58164,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58211,7 +58173,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateManyWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: IntFieldUpdateOperationsInput | number
+    slug?: StringFieldUpdateOperationsInput | string
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58562,9 +58524,9 @@ export namespace Prisma {
 
   export type ChapterCreateManyMangaInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     userId: string
@@ -58627,9 +58589,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58643,9 +58605,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     userId?: StringFieldUpdateOperationsInput | string
@@ -58659,9 +58621,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateManyWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     userId?: StringFieldUpdateOperationsInput | string
@@ -59274,9 +59236,9 @@ export namespace Prisma {
 
   export type ChapterCreateManyUserInput = {
     id?: string
-    slug?: string | null
+    slug: string
     name?: string | null
-    number: string
+    number: number
     volume?: number | null
     views?: number | null
     mangaId: string
@@ -59427,9 +59389,9 @@ export namespace Prisma {
 
   export type ChapterUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59443,9 +59405,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
@@ -59459,9 +59421,9 @@ export namespace Prisma {
 
   export type ChapterUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: NullableStringFieldUpdateOperationsInput | string | null
+    slug?: StringFieldUpdateOperationsInput | string
     name?: NullableStringFieldUpdateOperationsInput | string | null
-    number?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     volume?: NullableIntFieldUpdateOperationsInput | number | null
     views?: NullableIntFieldUpdateOperationsInput | number | null
     mangaId?: StringFieldUpdateOperationsInput | string
