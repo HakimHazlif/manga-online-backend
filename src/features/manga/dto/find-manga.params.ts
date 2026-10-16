@@ -1,7 +1,5 @@
 import {
   IsBoolean,
-  IsEnum,
-  IsNumber,
   IsOptional,
   IsString,
   IsUUID,

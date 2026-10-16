@@ -4,7 +4,6 @@ import {
   IsInt,
   IsNotEmpty,
   IsNumber,
-  IsNumberString,
   IsOptional,
   IsPositive,
   IsString,
@@ -47,39 +46,9 @@ export class CreateChapterDto {
   mangaId: string
 
   @Expose()
-  @IsNotEmpty()
-  @IsUUID()
-  userId: string
-
-  @Expose()
   @IsOptional()
   @ValidateNested({ each: true })
   @Type(() => CreatePageDto)
   @IsArray()
   pages: CreatePageDto[]
-
-  static createUpdateDto() {
-    class UpdateChapterDto extends CreateChapterDto {
-      @Expose()
-      @IsNotEmpty()
-      @IsNumber()
-      @Min(0)
-      number: number
-
-      @Expose()
-      @IsOptional()
-      @IsUUID()
-      mangaId: string
-
-      @Expose()
-      @IsOptional()
-      @IsUUID()
-      userId: string
-
-      @Exclude()
-      pages: CreatePageDto[]
-    }
-
-    return UpdateChapterDto
-  }
 }
