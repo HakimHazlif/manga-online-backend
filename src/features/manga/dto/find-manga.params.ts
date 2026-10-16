@@ -1,5 +1,6 @@
 import {
   IsBoolean,
+  IsEnum,
   IsNumber,
   IsOptional,
   IsString,
@@ -43,18 +44,18 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
-  cover?: boolean | null
+  @IsBoolean()
+  cover?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
-  hot?: boolean | null
+  @IsBoolean()
+  hot?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
-  caution?: string
+  @IsBoolean()
+  caution?: boolean
 
   @Expose()
   @IsOptional()
@@ -63,7 +64,11 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @MinLength(3)
-  @IsString()
-  search?: string
+  @Matches(/^[0-9]+$/)
+  releaseBefore?: string
+
+  @Expose()
+  @IsOptional()
+  @Matches(/^[0-9]+$/)
+  releaseAfter?: string
 }

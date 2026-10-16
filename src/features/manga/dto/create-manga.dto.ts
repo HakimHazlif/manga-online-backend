@@ -79,11 +79,6 @@ export class CreateMangaDto {
   @IsUUID()
   typeId: string | null
 
-  @Expose()
-  @IsNotEmpty()
-  @IsUUID()
-  userId: string
-
   static createUpdateDto() {
     class UpdateMangaDto extends CreateMangaDto {
       @Expose()
@@ -101,10 +96,6 @@ export class CreateMangaDto {
       @IsOptional()
       @IsUUID()
       statusId: number
-
-      @Exclude() // even when we added @Exclude, the validate function still check it
-      @IsOptional() // that's why I added this optional decorator
-      userId: string
     }
     return UpdateMangaDto
   }
