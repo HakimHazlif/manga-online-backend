@@ -5,6 +5,10 @@ export interface BaseFilterParams {
   id?: string
   createdAt?: Date
   updatedAt?: Date
+  createdBefore?: Date
+  updatedBefore?: Date
+  createdAfter?: Date
+  updatedAfter?: Date
 }
 
 export type FilterParams<T> = BaseFilterParams & {
@@ -21,4 +25,24 @@ export class FindParams implements BaseFilterParams {
   @IsOptional()
   @Type(() => Date)
   updatedAt?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  createdBefore?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  updatedBefore?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  createdAfter?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  updatedAfter?: Date
 }
