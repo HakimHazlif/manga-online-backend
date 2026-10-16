@@ -4,6 +4,8 @@ import { WhereCondition } from '../core/ports/RepositoryOptions'
 import { toSnakeCase } from './helperFuns'
 import { FilterParams } from '../common/filter.params'
 
+// TODO: remove this class:
+// we will use strict queries instead of dynamic ones.
 export class QueriesFilter {
   // obj: { where: string; value: BaseFilterParams }[] = []
 
