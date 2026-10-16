@@ -43,7 +43,7 @@ export class FavoriteController implements IUserInteraction {
       return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
     }
 
-    const [bookmarks, total] = await this.specifyService(req).findAll(
+    const [bookmarks, total] = await this.specifyService(req).readAll(
       { userId },
       pagination,
       sorting
