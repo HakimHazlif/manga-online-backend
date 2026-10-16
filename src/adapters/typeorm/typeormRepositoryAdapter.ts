@@ -198,11 +198,11 @@ export class TypeOrmRepositoryAdapter<
 
   async increment({
     where,
-    propertyPath,
+    field,
     value
   }: {
     where: WhereCondition<TEntity>
-    propertyPath: string
+    field: string
     value: number | string
   }): Promise<AffectedRowsResult> {
     const translatedWhere =
@@ -210,7 +210,7 @@ export class TypeOrmRepositoryAdapter<
 
     const updatedItem = await this.typeormRepo.increment(
       translatedWhere,
-      propertyPath,
+      field,
       value
     )
 

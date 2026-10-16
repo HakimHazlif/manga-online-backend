@@ -46,7 +46,7 @@ import { AggregateResult, LiteralObject } from '../../core/ports/args'
  *    `findOneAndDelete` all rely on this to target Prisma's `update`/
  *    `delete` (which require a unique field, not an arbitrary
  *    WhereCondition — see notes below).
- * 2. `increment`'s `propertyPath` is a flat, top-level scalar field name
+ * 2. `increment`'s `field` is a flat, top-level scalar field name
  *    (e.g. `'views'`). Dot-notation into JSON fields is NOT handled —
  *    would need Prisma's JSON-specific update syntax, out of scope here.
  * 3. `createMany` uses Postgres's `createManyAndReturn` (Prisma 6.2+),
@@ -327,21 +327,21 @@ export class PrismaRepositoryAdapter<
     return { affected: result.count }
   }
 
-  /** See assumption 2 re: flat propertyPath only. */
+  /** See assumption 2 re: flat field only. */
   async increment({
     where,
-    propertyPath,
+    field,
     value
   }: {
     where: WhereCondition<TEntity>
-    propertyPath: string
+    field: keyof TEntity
     value: number | string
   }): Promise<AffectedRowsResult> {
     const whereClause = this.converter.convertWhere(where)
     const result = await this.delegate.updateMany({
       where: whereClause,
       data: {
-        [propertyPath]: { increment: value }
+        [field]: { increment: value }
       }
     })
     return { affected: result.count }

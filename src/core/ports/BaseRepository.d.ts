@@ -66,7 +66,7 @@ export interface IBaseRepository<TEntity> {
 
   increment(options: {
     where: WhereCondition<TEntity>
-    propertyPath: string
+    field: keyof TEntity
     value: number | string
   }): Promise<AffectedRowsResult>
 
