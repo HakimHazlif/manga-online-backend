@@ -1,3 +1,14 @@
-import { CreateChapterDto } from './create-chapter.dto'
+import { Exclude, Expose } from 'class-transformer'
+import { IsNotEmpty, IsNumber, Min } from 'class-validator'
+import { CreatePageDto } from '../page/dto/create-page.dto'
 
-export const UpdateChapterDto = CreateChapterDto.createUpdateDto()
+export class UpdateChapterDto {
+  @Expose()
+  @IsNotEmpty()
+  @IsNumber()
+  @Min(0)
+  number: number
+
+  @Exclude()
+  pages: CreatePageDto[]
+}
