@@ -1,6 +1,6 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
+import { BookmarkDto } from './dto/create-bookmark.dto'
 import { BookmarkStatus } from './enums/BookmarkStatus'
 import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
@@ -38,7 +38,7 @@ export class BookmarkController implements IUserInteraction {
   })
 
   getAllOwn = catchAsync(async (req, res, next) => {
-    const filters: CreateOrUpdateBookmarkDto = res.locals.filterQueries
+    const filters: BookmarkDto = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IBookmark> = res.locals.sorting
     const userId: string | undefined = req.user?.id
@@ -47,7 +47,7 @@ export class BookmarkController implements IUserInteraction {
       return next(new AppError('جلسة منتهية. يرجى تسجيل الدخول مجددا', 403))
     }
 
-    const [bookmarks, total] = await this.specifyService(req).findAll(
+    const [bookmarks, total] = await this.specifyService(req).readAll(
       { userId, ...filters },
       pagination,
       sorting

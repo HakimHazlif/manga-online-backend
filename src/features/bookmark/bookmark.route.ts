@@ -1,6 +1,6 @@
 import express from 'express'
 import { bookmarkController } from './bookmark.module'
-import { CreateOrUpdateBookmarkDto } from './dto/create-bookmark.dto'
+import { BookmarkDto } from './dto/create-bookmark.dto'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { authController } from '../user/auth/auth.module'
@@ -14,14 +14,8 @@ router.use(authController.authProtect, validRequiredParams())
 router
   .route('/')
   .get(bookmarkController.getOneOwn)
-  .post(
-    validateBodyDto(CreateOrUpdateBookmarkDto),
-    bookmarkController.addToList
-  )
+  .post(validateBodyDto(BookmarkDto), bookmarkController.addToList)
   .delete(bookmarkController.removeFromList)
-  .patch(
-    validateBodyDto(CreateOrUpdateBookmarkDto),
-    bookmarkController.updateStatus
-  )
+  .patch(validateBodyDto(BookmarkDto), bookmarkController.updateStatus)
 
 export default router
