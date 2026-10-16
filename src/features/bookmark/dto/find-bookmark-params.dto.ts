@@ -14,6 +14,7 @@ export class FindBookmarkParams extends FindParams {
   @IsUUID()
   chapterId?: number | null
 
+  // TODO: test this if the query is ?status=Reading&status=Completed
   @Expose()
   @IsOptional()
   @IsEnum(BookmarkStatus)
