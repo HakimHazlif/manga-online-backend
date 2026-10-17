@@ -4,6 +4,6 @@ import { IsString, Length } from 'class-validator'
 export class SearchQuery {
   @Expose()
   @IsString()
-  @Length(2, 250)
+  @Length(2, 200)
   q: string
 }
