@@ -293,7 +293,7 @@ async function main() {
       return {
         id: seedId('page', index),
         image: `seed/chapter-${pad(chapterN, 3)}/page-${slug}.jpg`,
-        slug: String(slug),
+        slug: slug,
         external: false,
         chapterId: seedId('chapter', chapterN),
         createdAt: seedDate(index)
