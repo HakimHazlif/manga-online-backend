@@ -1,50 +1,39 @@
-import { Expose, Transform } from 'class-transformer'
+import { Expose, Transform, Type } from 'class-transformer'
 import {
   IsBoolean,
-  IsIn,
-  IsInt,
   IsNotEmpty,
   IsOptional,
-  IsPositive,
   IsString,
   IsUUID,
   Length,
-  Matches
+  Matches,
+  registerDecorator,
+  ValidationOptions,
+  ValidationArguments,
+  IsInt,
+  Min
 } from 'class-validator'
+import { IsPageImage } from '../../../../utils/validators/isPageImage'
 
 export class CreatePageDto {
   @Expose()
   @Length(2, 250)
   @IsNotEmpty()
   @IsString()
+  @IsPageImage()
   image: string
 
   @Expose()
   @IsNotEmpty()
-  @Matches(/^[0-9]+$/)
-  slug: string
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  slug: number
 
   @Expose()
   @IsOptional()
   @IsBoolean()
   external: boolean
-
-  static createUpdateDto() {
-    class UpdateDto extends CreatePageDto {
-      @Expose()
-      @IsOptional()
-      @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-      slug: string
-
-      @Expose()
-      @Length(2, 250)
-      @IsOptional()
-      @IsString()
-      image: string
-    }
-
-    return UpdateDto
-  }
 }
 
 export class CreateSinglePageDto extends CreatePageDto {
