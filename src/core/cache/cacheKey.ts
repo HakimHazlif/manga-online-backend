@@ -1,4 +1,5 @@
 import { createHash } from 'crypto'
+import HttpRequest from '../../common/interfaces/HttpRequest'
 
 /**
  * JSON with sorted object keys and without `undefined` values, so two
@@ -28,3 +29,11 @@ export function hashParams(params: unknown): string {
     .digest('hex')
     .slice(0, 24)
 }
+
+/** The signed-in user, otherwise a hash of IP + user agent. */
+export const viewerKey = (req: HttpRequest): string =>
+  req.user?.id ??
+  createHash('sha256')
+    .update(`${req.ip}|${req.get('user-agent') ?? ''}`)
+    .digest('hex')
+    .slice(0, 32)
