@@ -40,14 +40,12 @@ export function addRange<P extends object, E>(
   const gt = inclusive ? Op.graetThanOrEqual : Op.greatThan
   const lt = inclusive ? Op.lessThanOrEqual : Op.lessThan
 
-  const conditions: WhereCondition<E>[] = []
-  if (hasLow) conditions.push({ [main]: gt(low) } as WhereCondition<E>)
-  if (hasHigh) conditions.push({ [main]: lt(high) } as WhereCondition<E>)
-
-  where.AND = [
-    ...((where.AND as WhereCondition<E>[] | undefined) ?? []),
-    ...conditions
-  ]
+  if (hasLow || hasHigh) {
+    where[main] = {
+      ...gt(low),
+      ...lt(high)
+    }
+  }
 }
 
 export const buildWhere = <
