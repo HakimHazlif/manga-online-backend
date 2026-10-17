@@ -4,6 +4,7 @@ import {
   PaginationParams
 } from '../../common/pagination.params'
 import { SortByParams, SortingParams } from '../../common/sorting.params'
+import { LiteralObject } from '../../core/ports/args'
 import catchAsync from '../../utils/catchAsync'
 import { getOffsetByPageParam } from '../../utils/helperFuns'
 import { validateDto } from '../requests/validateDto.helper'
@@ -24,11 +25,10 @@ export const applyPagination = catchAsync(async (req, res, next) => {
   next()
 })
 
-export const applySortingParams = <T extends SortByParams>(
-  DtoClass: new () => T
+export const applySortingParams = <T extends LiteralObject>(
+  allowed: Extract<keyof T, string>[]
 ) =>
   catchAsync(async (req, res, next) => {
-    const allowed = Object.keys(new DtoClass()) as Extract<keyof T, string>[]
     let requested: string = extractSortBy(req)
 
     const sortBy = allowed.find((key) => key === requested) ?? 'createdAt'
