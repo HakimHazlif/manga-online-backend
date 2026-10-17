@@ -1,6 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { BaseFilterParams, FilterParams } from '../../common/filter.params'
 import {
   FindOneOptions,
   FindOptions,
@@ -10,13 +9,13 @@ import {
 
 export interface IReadService<TEntity> {
   findAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
   readAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
