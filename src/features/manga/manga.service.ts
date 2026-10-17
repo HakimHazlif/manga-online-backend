@@ -17,7 +17,8 @@ import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import {
   FindOptions,
   OrderConfig,
-  SelectConfig
+  SelectConfig,
+  WhereCondition
 } from '../../core/ports/RepositoryOptions'
 import { IMangaBookmark } from '../bookmark/manga/mangaBookmark.interface'
 import { IMangaFavorite } from '../favorite/manga/mangaFavorite.interface'
@@ -200,7 +201,7 @@ export class MangaService extends BaseService<IManga> {
   }
 
   async findAll(
-    filters?: FilterParams<IManga>,
+    filters?: WhereCondition<IManga>,
     pagination?: PaginationParams,
     sorting?: SortingParams<IManga>,
     search?: string
