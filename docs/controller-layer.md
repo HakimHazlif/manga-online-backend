@@ -12,6 +12,7 @@
     - [Filter and Pagination Middleware](#filter-and-pagination-middleware)
     - [Relation Inclusion Middleware](#relation-inclusion-middleware)
 - [Creating Feature-Specific Controllers](#creating-feature-specific-controllers)
+  - [Ownership Checks](#ownership-checks)
   - [Three Ways to Use BaseController Methods](#three-ways-to-use-basecontroller-methods)
 - [Summary](#summary)
 
@@ -36,16 +37,16 @@ Controllers are created by `composer.createModule`, which injects the feature's 
 
 The `BaseController` abstract class provides a standardized implementation of common CRUD operations, reducing boilerplate code when creating new feature controllers.
 
-| Handler                     | Route (convention)   | Service call                                                                                             | Success response                                                 |
-| --------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `findAll`                   | `GET /`              | `readAll(...)` when `req.cache` is set (`applyCache`), otherwise `findAll(filters, pagination, sorting)` | `OkResponseWithMetadata` (offset, limit, total)                  |
-| `findOneById`               | `GET /:id`           | `readOneById(id, { include })` with `applyCache`, otherwise `findOneById(id, { include })`               | `OkResponse`; 404 `AppError` when nothing is found               |
-| `findOneBySlug`             | `GET /slug/:slug`    | `readOneBySlug(slug, { include })` with `applyCache`, otherwise `findOneBySlug(slug, { include })`       | `OkResponse`; 404 `AppError` when nothing is found               |
-| `create`                    | `POST /`             | `createOne(req.body)`                                                                                    | `CreatedResponse`                                                |
-| `update`                    | `PUT` / `PATCH /:id` | `update({ where: { id }, update: req.body })`                                                            | `OkResponse`                                                     |
-| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                                                                         | `204` without a body                                             |
-| `includeRelations(include)` | middleware           | stores the `IncludeConfig<TEntity>` in `res.locals.include`                                              | calls `next()`                                                   |
-| `applyCache`                | middleware           | sets `req.cache = true`                                                                                  | calls `next()`; the handlers then use the cached `read*` methods |
+| Handler                     | Route (convention)   | Service call                                                                                             | Success response                                   |
+| --------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `findAll`                   | `GET /`              | `readAll(...)` when `req.cache` is set (`applyCache`), otherwise `findAll(filters, pagination, sorting)` | `OkResponseWithMetadata` (offset, limit, total)    |
+| `findOneById`               | `GET /:id`           | `readOneById(id, { include })` with `applyCache`, otherwise `findOneById(id, { include })`               | `OkResponse`; 404 `AppError` when nothing is found |
+| `findOneBySlug`             | `GET /slug/:slug`    | `readOneBySlug(slug, { include })` with `applyCache`, otherwise `findOneBySlug(slug, { include })`       | `OkResponse`; 404 `AppError` when nothing is found |
+| `create`                    | `POST /`             | `createOne(req.body)`                                                                                    | `CreatedResponse`                                  |
+| `createAsOwner`             | `POST /`             | `createOne({ ...req.body, userId: req.user.id })`; `403` without a user                                  | `CreatedResponse`                                  |
+| `update`                    | `PUT` / `PATCH /:id` | `update({ where: { id }, update: req.body })`                                                            | `OkResponse`                                       |
+| `delete`                    | `DELETE /:id`        | `deleteById(id)`                                                                                         | `204` without a body                               |
+| `includeRelations(include)` | middleware           | stores the `IncludeConfig<TEntity>` in `res.locals.include`                                              | calls `next()`                                     |
 
 All handlers are arrow-function properties wrapped in `catchAsync`, so rejected promises reach the global error handler. `BaseController` exposes only a subset of the service API: there is no handler for `createMany`, `findOneBy`, `findManyBy`, `deleteBy` or `findOneAndUpdate`, so add custom handlers when you need them.
 
@@ -57,7 +58,7 @@ export abstract class BaseController<
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: FilterParams<TEntity> = res.locals.filterQueries
+    const filters: WhereCondition<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
@@ -117,6 +118,17 @@ export abstract class BaseController<
     new CreatedResponse(res, item).send()
   })
 
+  // Always needs authController.authProtect before it
+  createAsOwner = catchAsync(async (req, res, next) => {
+    const userId = req.user?.id
+    if (!userId) throw new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403)
+
+    const newItem: Partial<TEntity> = { ...req.body, userId }
+    const item = await this.service.createOne(newItem)
+
+    new CreatedResponse(res, item).send()
+  })
+
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
     const update = req.body
@@ -145,15 +157,6 @@ export abstract class BaseController<
 
       next()
     })
-
-  /**
-   * Middleware that makes the handlers read through the cache
-   * (the cached read* methods). Use it only on public GET routes.
-   */
-  applyCache = catchAsync(async (req, res, next) => {
-    req.cache = true
-    next()
-  })
 }
 ```
 
@@ -191,13 +194,13 @@ For detailed documentation, see [Error Handling](./error-handling.md).
 
 #### Filter and Pagination Middleware
 
-`validateFilterDto(Dto)` validates the query-string filters against a DTO and stores the result in `res.locals.filterQueries`. `applyPagination` stores `res.locals.pagination` (it validates `page` and `limit`, and answers `400` when they are out of range; see [Query Parameters](./query-params.md#applypagination)), and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
+`validateFilterDto(Dto, transform?)` validates the query-string filters against a DTO, builds a `WhereCondition<T>` with `buildWhere` (the optional `transform` adds the feature's range filters) and stores it in `res.locals.filterQueries`. `applyPagination` stores `res.locals.pagination` (it validates `page` and `limit`, and answers `400` when they are out of range; see [Query Parameters](./query-params.md#applypagination)), and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
 
 ```ts
 // In your routes file
 router.get(
   '/',
-  validateFilterDto(FindMangaParams), // Parses and validates ?filter=[op]value
+  validateFilterDto(FindMangaParams), // Validates the query string and builds a WhereCondition
   applyPagination, // Parses ?page=1&limit=10
   applySortingParams(SortMangaParams), // Parses ?sortBy=createdAt&sortOrder=DESC (sortBy limited to the sort DTO's fields)
   mangaController.findAll
@@ -225,14 +228,14 @@ router.get(
 
 #### Cache Middleware
 
-`applyCache` sets `req.cache = true`. When the flag is set, `findAll`, `findOneById` and `findOneBySlug` call the cached `readAll`, `readOneById` and `readOneBySlug` methods of the service; otherwise they call the plain `find*` methods that always read the database. A route therefore opts in to caching explicitly, and the service must opt in too (see [Caching](./cache.md)):
+`applyCache` is a standalone middleware (`src/middlewares/applyCache.ts`), not a `BaseController` member. It sets `req.cache = true`. When the flag is set, `findAll`, `findOneById` and `findOneBySlug` call the cached `readAll`, `readOneById` and `readOneBySlug` methods of the service; otherwise they call the plain `find*` methods that always read the database. A route therefore opts in to caching explicitly, and the service must opt in too (see [Caching](./cache.md)):
 
 ```ts
 router.get(
   '/:id',
   validRequiredParams(),
   mangaController.includeRelations({ categories: true, status: true }),
-  mangaController.applyCache,
+  applyCache,
   mangaController.findOneById
 )
 ```
@@ -259,6 +262,63 @@ export class MangaController extends BaseController<IManga, MangaService> {
 ```
 
 > `service` must be the first dependency. Extra dependencies come after it and are supplied through `injectIntoController` of `composer.createModule`.
+
+### Ownership Checks
+
+Permissions (`restrictTo('edit_chapter')`) say **what** a user may do; ownership says **on which rows**. `BaseController` has one helper and the convention for the rest:
+
+| Piece                            | Where                    | What it does                                                                                                                 |
+| -------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `createAsOwner`                  | `BaseController`         | Like `create`, but sets `userId` from `req.user` (never from the body). Needs `authController.authProtect` before it         |
+| `strictToOwner`                  | The feature's controller | Allows the request only if a row `{ id, userId: user.id }` exists (or the user is an Admin)                                  |
+| `strictToMangaOwner(getMangaId)` | `MangaController`        | Allows the request only if the manga's `userId` is the user's (or the user is an Admin); `404` when the manga does not exist |
+
+```ts
+// ChapterController: ownership of the chapter itself
+strictToOwner = catchAsync(async (req, res, next) => {
+  const user = req.user
+  const { id } = req.params
+
+  if (!user) return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
+  if (isAdmin(user)) return next()
+
+  const found = await this.service.findOne({ where: { id, userId: user.id } })
+
+  if (!found)
+    return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
+
+  next()
+})
+```
+
+Rules:
+
+- Use `service.findOne` (returns `null`), **not** `findOneBy` (throws a `404`), so a non-owner gets `403`.
+- The ownership of a **parent** is checked on the parent's controller. Creating a chapter depends on who owns the manga, so the chapter route uses `mangaController.strictToMangaOwner((req) => req.body.mangaId)`; checking for an existing chapter of the user would block the first chapter of every manga.
+- Order in the route: `authProtect`, `restrictTo(...)`, `validRequiredParams()` / `validateBodyDto(...)`, then the ownership check, then the handler. Validating first means a malformed id is a `400`, not a `404` or `403`.
+- `isAdmin(user)` (`src/utils/ownership.ts`) is the single place that knows the Admin role.
+- Do not make ids ownable through the update DTO: `mangaId` and `userId` are not part of `UpdateChapterDto`.
+
+```ts
+router.route('/').post(
+  authController.authProtect,
+  permissionController.restrictTo('add_chapter'),
+  validateBodyDto(CreateChapterDto),
+  mangaController.strictToMangaOwner((req) => req.body.mangaId),
+  chapterController.createAsOwner
+)
+
+router
+  .route('/:id')
+  .patch(
+    authController.authProtect,
+    permissionController.restrictTo('edit_chapter'),
+    validRequiredParams(),
+    chapterController.strictToOwner,
+    validateBodyDto(UpdateChapterDto),
+    chapterController.update
+  )
+```
 
 ### Three Ways to Use BaseController Methods
 

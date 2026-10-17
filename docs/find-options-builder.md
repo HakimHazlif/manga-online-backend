@@ -139,7 +139,7 @@ Each interface aims to determine its responsibility and achieve its purpose. Sev
 | `findOneAndUpdate`                    | `FindAndUpdateOptions<T>`                                              |
 | `findOneAndDelete`                    | `WhereCondition<T>`                                                    |
 | `delete`                              | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
-| `increment`                           | `WhereCondition<T>`, plus `propertyPath` and `value`                   |
+| `increment`                           | `WhereCondition<T>`, plus `field` and `value`                          |
 
 For more detailed information about `IBaseRepository`, see: **[Base Repository Interface](./repository-layer.md#base-repository-interface)**
 

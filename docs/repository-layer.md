@@ -75,7 +75,7 @@ export interface IBaseRepository<TEntity> {
 
   increment(options: {
     where: WhereCondition<TEntity>
-    propertyPath: string
+    field: keyof TEntity
     value: number | string
   }): Promise<AffectedRowsResult>
 
@@ -99,7 +99,7 @@ export interface IBaseRepository<TEntity> {
 | Create | `createMany`       | `{ data: Partial<T>[] }`                           | `T[]`                                                                  |
 | Update | `update`           | `UpdateOptions<T>` (`where` + `data`)              | `T \| T[]`                                                             |
 | Update | `findOneAndUpdate` | `FindAndUpdateOptions<T>` (`find` + `update`)      | `T \| null`                                                            |
-| Update | `increment`        | `{ where, propertyPath, value }`                   | `AffectedRowsResult`                                                   |
+| Update | `increment`        | `{ where, field, value }`                          | `AffectedRowsResult`                                                   |
 | Delete | `findOneAndDelete` | `WhereCondition<T>`                                | `AffectedRowsResult \| null`                                           |
 | Delete | `delete`           | `WhereCondition<T>` or `WhereCondition<T>[]`       | `AffectedRowsResult`                                                   |
 
@@ -187,13 +187,13 @@ The Prisma adapter is only one implementation of `IBaseRepository`; this is how 
 | `findOneAndUpdate`         | `findFirst` to resolve the row, then `update` by `id`; `null` when nothing matched. Only `find.where` is used        |
 | `findOneAndDelete`         | `findFirst`, then `delete` by `id`; `null` when nothing matched                                                      |
 | `delete`                   | `deleteMany`; returns the number of deleted rows                                                                     |
-| `increment`                | `updateMany` with `{ [propertyPath]: { increment: value } }`                                                         |
+| `increment`                | `updateMany` with `{ [field]: { increment: value } }`                                                         |
 
 Behavior shared by the methods:
 
 - **Unique violations.** `createOne` and `createMany` translate a Prisma unique-constraint error (`P2002`) into the core's `UniqueConstraintViolationError`, carrying the violated fields.
 - **Primary key.** Every model is expected to have an `id` primary key: `findOneById`, `findOneAndUpdate` and `findOneAndDelete` rely on it.
-- **Flat increments.** `propertyPath` is a top-level scalar field (`'views'`); paths into JSON fields are not supported.
+- **Flat increments.** `field` is a top-level scalar field (`'views'`); paths into JSON fields are not supported.
 - **PostgreSQL.** `createMany` uses `createManyAndReturn`, which is available for PostgreSQL.
 - **Model name.** The adapter is created with the camelCase Prisma model name (`'chapter'`, `'manga'`), the same string a service passes as its `table`.
 

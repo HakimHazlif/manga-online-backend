@@ -111,7 +111,7 @@ export class MangaService extends BaseService<IManga> {
 
 The controller layer handles HTTP requests and responses.
 
-Controllers extend `BaseController`, which provides ready-made handlers (`findAll`, `findOneById`, `findOneBySlug`, `create`, `update`, `delete`) and the `includeRelations` and `applyCache` middleware. The service is the first constructor argument. See [Controller Layer](./controller-layer.md).
+Controllers extend `BaseController`, which provides ready-made handlers (`findAll`, `findOneById`, `findOneBySlug`, `create`, `createAsOwner`, `update`, `delete`) and the `includeRelations` middleware. A route opts in to caching with the standalone `applyCache` middleware. The service is the first constructor argument. See [Controller Layer](./controller-layer.md).
 
 ```ts
 export class MangaController extends BaseController<IManga, MangaService> {

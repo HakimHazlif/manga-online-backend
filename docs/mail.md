@@ -297,7 +297,7 @@ block content
 - Tests read the jobs with `waitForMailJob(predicate)`. Only **completed** jobs are inspected, and the job data contains the raw `token`, which the test then uses (for example in `PATCH /confirm-signup/:token`).
 - A user can have several jobs (a verification mail, then a reset mail), so a predicate must check the `template` as well as the `email`.
 - `CLIENT_URL` must be set in `.env.e2e`: the template classes build their links with it even though nothing is sent.
-- `clearMailQueue()` empties the queue; call it in the `beforeEach` of every test that reads mail jobs. The database is not reset between tests (it is seeded once), so such a test also uses `randomUser()` and never relies on an empty `users` table.
+- `clearMailQueue()` empties the queue before every test.
 
 See [End-to-End Testing](./end-to-end-testing.md).
 

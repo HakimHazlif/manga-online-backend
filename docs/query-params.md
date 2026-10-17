@@ -4,18 +4,19 @@
 
 - [Overview](#overview)
 - [Filter](#filter)
-  - [How Filters Work](#how-filters-work)
+  - [How Filtering Works](#how-filtering-works)
   - [Request Processing Pipeline](#request-processing-pipeline)
   - [Validation Example](#validation-example)
   - [Creating Filter DTOs](#creating-filter-dtos)
     - [Base FindParams Class](#base-findparams-class)
     - [Creating Feature-Specific DTOs](#creating-feature-specific-dtos)
     - [DTO Creation Guidelines](#dto-creation-guidelines)
+  - [Range Filters: `buildWhere` and `addRange`](#range-filters-buildwhere-and-addrange)
   - [Using Filters in Business Logic](#using-filters-in-business-logic)
     - [1. Apply Middleware](#1-apply-middleware)
     - [2. Access Validated Filters](#2-access-validated-filters)
     - [3. Service Layer Implementation](#3-service-layer-implementation)
-  - [Needing More Than Equality](#needing-more-than-equality)
+  - [Search Endpoints](#search-endpoints)
 - [Pagination & Sorting](#pagination--sorting)
   - [Pagination and Sorting DTOs](#pagination-and-sorting-dtos)
   - [Using the Pagination and Sorting Middleware](#using-the-pagination-and-sorting-middleware)
@@ -25,38 +26,45 @@
 
 ## Overview
 
-This document describes how a list endpoint receives its **filters**, **pagination** and **sorting** from the query string. The three are validated by route middleware before the controller runs, so the service only ever sees values of the right type.
-
-| Part       | Query parameters              | Middleware                    | Stored in                  |
-| ---------- | ----------------------------- | ----------------------------- | -------------------------- |
-| Filters    | any field declared in the DTO | `validateFilterDto(Dto)`      | `res.locals.filterQueries` |
-| Pagination | `page`, `limit`               | `applyPagination`             | `res.locals.pagination`    |
-| Sorting    | `sortBy`, `sortOrder`         | `applySortingParams(SortDto)` | `res.locals.sorting`       |
+This document describes how list endpoints are filtered, paginated and sorted. Filters are plain query parameters validated by a DTO (type safety), and turned into a `WhereCondition<T>` that the service passes to the repository.
 
 ## Filter
 
-### How Filters Work
+### How Filtering Works
 
-A filter is an ordinary query parameter, for example `GET /authors?name=Eiichiro Oda`. Each route declares **which** parameters it accepts in a **filter DTO**, and the DTO decides **what kind of value** each one must be (a string, a UUID, an integer, an enum value, a boolean...).
+A filter is a plain `name=value` pair that must **equal** the column. There are no operator prefixes (`[gt]`, `[in]`, ...): anything beyond equality has a dedicated parameter declared in the feature's DTO.
 
-| Rule                             | Detail                                                                                                                                         |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| One value per parameter          | `?name=Nodejs` means `name` equals `Nodejs`. Every filter is an **equality** condition                                                         |
-| Parameters are combined with AND | `?mangaId=...&volume=2` returns the rows that match both                                                                                       |
-| Only declared parameters count   | A parameter that the DTO does not declare is dropped, not rejected. This includes `id`: `?id=[in]a,b` is ignored and the full list is returned |
-| A wrong value is rejected        | A value that fails its decorator (`?volume=abc` for an integer, `?status=complete` for an enum) answers `400`                                  |
-| A repeated parameter is rejected | `?name=a&name=b` arrives as an array, which fails `@IsString()` with `400`                                                                     |
-| There are no operators           | The query string has no `[ne]`, `[in]`, `[like]`... syntax. A value such as `[ne]Nodejs` is an ordinary string and is compared literally       |
+| Need                      | How                                                                                  | Example                                |
+| ------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------- |
+| Exact match               | A DTO property with the column's name                                                | `/chapters?mangaId=<uuid>&number=10.5` |
+| Date range on `createdAt` | `createdAfter` / `createdBefore` (inherited from `FindParams`)                       | `/chapters?createdAfter=2024-01-01`    |
+| Date range on `updatedAt` | `updatedAfter` / `updatedBefore` (inherited from `FindParams`)                       | `/chapters?updatedBefore=2025-01-01`   |
+| Range on another column   | A `<column>Min` / `<column>Max` pair, wired in the feature's `transform` (see below) | `/chapters?viewsMin=100&viewsMax=500`  |
+| Text search               | A dedicated endpoint (see [Search Endpoints](#search-endpoints))                     | `/chapters/search?q=dragon`            |
 
-Operators still exist **inside the application**: `FindOptions` accepts them (for example `Op.in(names)` in a service), see [FindOptions](./find-options-builder.md). They are just no longer exposed through the query string. For a filter that needs more than equality, see [Needing More Than Equality](#needing-more-than-equality).
+`FindParams` no longer has an `id` filter: fetch one entity with `GET /:id`.
 
 ### Request Processing Pipeline
 
-`validateFilterDto(DtoClass)` is the only middleware that handles filters:
+All query parameters pass through the `validateFilterDto(Dto, transform?)` middleware. It:
+
+1. Removes the reserved keywords (`search`, `sortBy`, `sortOrder`, `limit`, `page`)
+
+2. Validates the remaining parameters against the DTO with `validateDto` (`class-validator` rules, `@Type` conversions). An invalid value (an unknown enum value, `?number=abc`, an invalid date) is rejected with a `400`
+
+3. Ignores parameters that are not declared in the DTO (they are dropped, not rejected)
+
+4. Calls `buildWhere(params, transform)` to turn the validated object into a `WhereCondition<T>`
+
+5. Stores the result in `res.locals.filterQueries`
 
 ```ts
-export const validateFilterDto = <T extends FindParams>(
-  dtoClass: ClassConstructor<T>
+export const validateFilterDto = <
+  T extends FindParams,
+  E extends { createdAt: Date; updatedAt: Date }
+>(
+  dtoClass: ClassConstructor<T>,
+  transform?: (params: T, where: WhereCondition<E>) => WhereCondition<E>
 ) =>
   catchAsync(async (req, res, next) => {
     const filters = req.query
@@ -64,20 +72,13 @@ export const validateFilterDto = <T extends FindParams>(
     const excludedFields = ['search', 'sortBy', 'sortOrder', 'limit', 'page']
     excludedFields.forEach((field) => delete filters[field])
 
-    res.locals.filterQueries = await validateDto<T>(dtoClass, filters)
+    const fq = await validateDto<T>(dtoClass, filters)
+
+    res.locals.filterQueries = buildWhere(fq, transform)
 
     next()
   })
 ```
-
-It:
-
-1. Removes the **reserved parameters** (`search`, `sortBy`, `sortOrder`, `limit`, `page`), which belong to pagination, sorting and search;
-2. Validates the rest against the DTO with `validateDto`, which builds the DTO with `plainToInstance(..., { excludeExtraneousValues: true })`: only properties marked `@Expose()` are read, so undeclared parameters are dropped;
-3. Enforces the `class-validator` decorators and applies the `class-transformer` ones (`@Type`, `@Transform`): an invalid value stops the request with a `400` `AppError` (see [Error Handling](./error-handling.md));
-4. Stores the validated object in `res.locals.filterQueries`.
-
-The route passes only the DTO it wants, so **each route decides which filters exist and what they accept**.
 
 ### Validation Example
 
@@ -103,6 +104,11 @@ export class FindBookmarkParams extends FindParams {
 
   @Expose()
   @IsOptional()
+  @IsUUID()
+  chapterId?: string
+
+  @Expose()
+  @IsOptional()
   @IsEnum(BookmarkStatus)
   status?: BookmarkStatus
 }
@@ -113,48 +119,56 @@ export class FindBookmarkParams extends FindParams {
 **Result:**
 
 - `name` is ignored because `FindBookmarkParams` does not declare it
-- `status` fails validation because `complete` is not a `BookmarkStatus` value (the valid value is `completed`), so the request is rejected with a validation error
-
-**Request URL:** `/api/v4/bookmarks?mangaId=not-a-uuid` is rejected as well, because `@IsUUID()` refuses the value before it reaches the database.
+- `status` fails validation because `complete` is not a `BookmarkStatus` value (the valid value is `completed`), so the request is rejected with a `400`
 
 ### Creating Filter DTOs
 
 #### Base FindParams Class
 
-All filter DTOs extend the base `FindParams` class (`src/common/filter.params.ts`), which declares the filters shared by every entity. It does **not** declare `id`: an `id` query parameter is not a filter and is dropped like any other undeclared parameter (to fetch one row by id use the `GET /:id` route). The same file defines the types that services and controllers use:
+All filter DTOs must extend the base `FindParams` class, which provides the date filters:
 
 ```ts
 export interface BaseFilterParams {
-  createdAt?: string
-  updatedAt?: string
+  createdAt?: Date
+  updatedAt?: Date
+  createdBefore?: Date
+  updatedBefore?: Date
+  createdAfter?: Date
+  updatedAfter?: Date
 }
 
 export type FilterParams<T> = BaseFilterParams & {
   [K in keyof T]?: T[K]
 }
+
+export class FindParams implements BaseFilterParams {
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  createdAt?: Date
+
+  // updatedAt, createdBefore, updatedBefore, createdAfter, updatedAfter: same decorators
+}
 ```
 
-`FilterParams<T>` combines `BaseFilterParams` with the optional properties of the entity `T`. The validation of the inherited filters is defined in `FindParams` itself; a feature DTO only adds its own.
+`@IsDate()` is required next to `@Type(() => Date)`: without it, `?createdAfter=abc` becomes an `Invalid Date` that reaches the database as a `500`.
 
 #### Creating Feature-Specific DTOs
 
-1. Create a DTO class that extends `FindParams`
+1. Create a DTO class that extends FindParams
 
 2. Place it in the feature's dto directory
 
-3. Declare only the filters the route should accept, each with the decorator that matches the kind of data it filters
+3. Apply appropriate validation decorators
 
 **Example: Chapter Filter DTO**
 
 ```ts
-import { Expose, Type } from 'class-transformer'
-import { IsInt, IsOptional, IsString, IsUUID } from 'class-validator'
-import { FindParams } from '../../../common/filter.params'
-
 export class FindChapterParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug?: string
 
   @Expose()
@@ -164,30 +178,28 @@ export class FindChapterParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
-  number?: string
+  @Type(() => Number)
+  @IsNumber()
+  number?: number
 
   @Expose()
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  volume?: number
+  @Min(0)
+  viewsMin?: number
 
   @Expose()
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  views?: number
+  @Min(0)
+  viewsMax?: number
 
   @Expose()
   @IsOptional()
   @IsUUID()
   mangaId?: string
-
-  @Expose()
-  @IsOptional()
-  @IsUUID()
-  userId?: string
 }
 ```
 
@@ -195,34 +207,94 @@ export class FindChapterParams extends FindParams {
 
 1. **All properties are optional**: use the `@IsOptional()` decorator.
 
-2. **Expose properties**: always use `@Expose()`, otherwise the property is ignored.
+2. **Expose properties**: always use `@Expose()` so the property is included in validation.
 
-3. **Reserved names**: do not declare `search`, `sortBy`, `sortOrder`, `limit` or `page`; the middleware removes them before validation.
+3. **Reserved names**: do not declare `search`, `sortBy`, `sortOrder`, `limit` or `page`.
 
-4. **Validate the kind of data the filter is meant to retrieve.** The query string only carries text, so convert where needed:
+4. **Numbers**: a query string value is a string, so convert it first with `@Type(() => Number)` and then validate it with `@IsNumber()` or `@IsInt()`. `?number=abc` becomes `NaN` and is rejected with a `400`.
 
-| Kind of data | Decorators                                                                                                  | Notes                                                                                             |
-| ------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Text         | `@IsString()`                                                                                               | Exact match                                                                                       |
-| Foreign key  | `@IsUUID()`                                                                                                 | For ids of other entities (`mangaId`): a malformed id is a `400` instead of reaching the database |
-| Integer      | `@Type(() => Number)` and `@IsInt()`                                                                        | `?volume=abc` becomes `NaN` and fails `@IsInt()`                                                  |
-| Enum         | `@IsEnum(TheEnum)`                                                                                          | Use the **database** values of the enum (`on_hold`), as the example above                         |
-| Boolean      | `@Transform(({ value }) => value === 'true' ? true : value === 'false' ? false : value)` and `@IsBoolean()` | Do **not** use `@Type(() => Boolean)`: `Boolean('false')` is `true`                               |
+5. **Dates**: `@Type(() => Date)` plus `@IsDate()`.
 
-5. **Declare the property with the type the service needs** (`volume?: number`, not `string`): the DTO instance is what reaches the service.
+6. **Enums**: `@IsEnum()`.
 
-6. **Do not rely on the DTO for security of the query shape.** Anything that is not declared is dropped, so a filter that must never be used (a password, a token) is protected by simply not being declared.
+7. **Ids**: validate them with `@IsUUID()`, exactly as in body and route-param DTOs (there are no operator prefixes to accept anymore).
+
+8. **Range parameters** (`viewsMin`, `viewsMax`, ...) are not columns: declare them in the DTO and consume them in the feature's `transform` (see below), which removes them from the `where`.
+
+### Range Filters: `buildWhere` and `addRange`
+
+`buildWhere(params, transform?)` (`src/utils/buildWhere.ts`) builds the `WhereCondition<T>`:
+
+1. It starts from a copy of the validated params (so every equality filter is already in place).
+2. It applies the `createdAt` and `updatedAt` ranges with `addRange`.
+3. It runs the optional `transform(params, where)` of the feature, which may add more ranges or any other condition, and returns the final `where`.
+
+`addRange(params, where, { main, greatThan, lessThan, inclusive? })` turns a pair of bound parameters into a range on one field:
+
+| Option      | Meaning                                                    |
+| ----------- | ---------------------------------------------------------- |
+| `main`      | The entity field that is filtered (`'views'`)              |
+| `greatThan` | The query parameter holding the lower bound (`'viewsMin'`) |
+| `lessThan`  | The query parameter holding the upper bound (`'viewsMax'`) |
+| `inclusive` | `true`: `>=` and `<=`. `false` (default): `>` and `<`      |
+
+What it guarantees:
+
+- **A real range.** Both bounds are combined with `AND` (through the top-level `AND` key, so an existing `AND` and an exact filter on the same field are kept).
+- **The helper params never reach the repository.** `viewsMin`, `createdAfter`, ... are removed from the `where`.
+- **`0` is a valid bound.** A bound counts as given when it is not `undefined` or `null`.
+- **An inverted range is a `400`.** A lower bound greater than the upper bound throws an `AppError`, instead of silently returning an empty page.
+
+**Example: the chapter transform**
+
+```ts
+export function transformChapterFilter(
+  params: FindChapterParams,
+  where: WhereCondition<IChapter>
+): WhereCondition<IChapter> {
+  addRange(params, where, {
+    main: 'views',
+    greatThan: 'viewsMin',
+    lessThan: 'viewsMax',
+    inclusive: true
+  })
+
+  return where
+}
+```
+
+```ts
+router.get(
+  '/',
+  validateFilterDto(FindChapterParams, transformChapterFilter),
+  applyPagination,
+  applySortingParams(SortChapterParams),
+  chapterController.findAll
+)
+```
+
+`GET /chapters?viewsMin=100&viewsMax=500&createdAfter=2024-01-01` becomes:
+
+```ts
+{
+  AND: [
+    { createdAt: Op.greatThan(new Date('2024-01-01')) },
+    { views: Op.greatThanOrEqual(100) },
+    { views: Op.lessThanOrEqual(500) }
+  ]
+}
+```
 
 ### Using Filters in Business Logic
 
 #### 1. Apply Middleware
 
-Register `validateFilterDto(YourFindParams)` on the list route. `BaseController.findAll` also needs the pagination and sorting middleware (see [Pagination & Sorting](#pagination--sorting)).
+Register `validateFilterDto(YourFindParams, transform?)` on the list route. `BaseController.findAll` also needs the pagination and sorting middleware (see [Pagination & Sorting](#pagination--sorting)).
 
 ```ts
 router.get(
   '/',
-  validateFilterDto(FindChapterParams),
+  validateFilterDto(FindChapterParams, transformChapterFilter),
   applyPagination,
   applySortingParams(SortChapterParams),
   chapterController.findAll
@@ -239,14 +311,13 @@ export abstract class BaseController<
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
-    //  Store the filters in a variable
-    const filters: FilterParams<TEntity> = res.locals.filterQueries
+    // Already a WhereCondition: built by validateFilterDto
+    const filters: WhereCondition<TEntity> = res.locals.filterQueries
 
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
-    // Pass the variables into the service: readAll (cached) when the
-    // applyCache middleware ran, otherwise findAll
+    // readAll (cached) when the applyCache middleware ran, otherwise findAll
     const call = req.cache ? 'readAll' : 'findAll'
     const [results, total] = await this.service[call](
       filters,
@@ -254,7 +325,6 @@ export abstract class BaseController<
       sorting
     )
 
-    // Respone
     new OkResponseWithMetadata(
       res,
       results,
@@ -268,101 +338,114 @@ export abstract class BaseController<
 
 **Important Notes:**
 
-- Since you're using the `validateFilterDto` middleware, you can access its results in any request handler through `res.locals.filterQueries`.
+- Since you're using the validateFilterDto middleware, you can access its results in any request handler through `res.locals.filterQueries`.
 
-- `FilterParams<T>` combines `BaseFilterParams` with the optional properties of `T`. `FindParams` implements `BaseFilterParams`, so DTOs that extend `FindParams` inherit its shared filter properties.
+- `FilterParams<T>` (the validated DTO shape) is turned into a `WhereCondition<T>` by `buildWhere`; services receive the `WhereCondition<T>`.
 
-A feature controller can add route-specific filters to the validated ones before calling the service. Here the chapters of a given manga are listed:
+A feature controller can add route-specific conditions before calling the service. **Put the route's own value last**, so a client parameter can never override it:
 
 ```ts
-export class ChapterController extends BaseController<
-  IChapter,
-  ChapterService
-> {
-  constructor(chapterService: ChapterService) {
-    super(chapterService)
-  }
-
-  getMangaChapters = catchAsync(async (req, res, next) => {
-    const filters: FilterParams<IChapter> = res.locals.filterQueries
-    const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams<IChapter> = res.locals.sorting
-
-    filters.mangaId = res.locals.mangaId
-
-    const [results, total] = await this.service.findAll(
-      filters,
-      pagination,
-      sorting
-    )
-
-    new OkResponseWithMetadata(
-      res,
-      results,
-      pagination.offset,
-      pagination.limit,
-      total
-    ).send()
-  })
-}
+const where = { ...res.locals.filterQueries, mangaId: res.locals.mangaId }
+const [results, total] = await this.service.findAll(where, pagination, sorting)
 ```
 
 #### 3. Service Layer Implementation
 
 ```ts
 export abstract class BaseService<
-  TEntity extends LiteralObject
+  TEntity extends ObjectLiteral
 > implements AllService<TEntity> {
-  constructor(
-    protected readonly repository: IBaseRepository<TEntity>,
-    protected readonly defaultModelSelection: SelectConfig<TEntity>,
-    public readonly table: string
-  ) {}
-
   async findAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
-    const orderBy: OrderConfig<TEntity> = {}
-    if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
+    const options = this.buildFindAllOptions(filters, pagination, sorting)
 
-    const query = FindOptionsBuilder.create<TEntity>()
-      .where(filters ?? {})
-      .orderBy(orderBy)
-      .skip(pagination?.offset ?? 0)
-      .take(pagination?.limit ?? 20)
-
-    return this.repository.findAndCount(query.build())
+    return this.repository.findAndCount(options)
   }
 }
 ```
 
 **Important Rules:**
 
-- Filters are used only for finding a group of rows (find many rows). Therefore, use them only in methods that support finding multiple rows.
+- Keep in mind that filters are used only for finding a group of rows (find many rows). Therefore, it's wise to use them only in methods that support finding multiple rows.
 
 `BaseService.findAll` turns these inputs into a `FindOptions` object:
 
-1. The validated filters become the `where`: every provided field is an equality condition, combined with `AND`.
+1. `filters` is used as the `where` as is (it is already a `WhereCondition`).
 
 2. `sorting` becomes `orderBy` (`{ [sortBy]: sortOrder }`, or an empty object when no sorting is given). `sortBy` was already whitelisted by `applySortingParams`, so the `keyof TEntity` assertion is safe.
 
 3. `pagination` becomes `skip` / `take` (defaults: offset `0`, limit `20`).
 
-4. `repository.findAndCount(query.build())` returns `[rows, total]`.
+4. The default model selection is used as the `select`.
 
-### Needing More Than Equality
+5. `repository.findAndCount(options)` returns `[rows, total]`.
 
-When a route needs a list, a range or a partial match, do not bring operators back into the query string. Declare a filter that says what it means and translate it in the feature's service:
+### Search Endpoints
 
-| Need               | Query                          | How                                                                                                                 |
-| ------------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Partial text match | `?search=naruto`               | `search` is a reserved parameter: the feature's `findAll` receives it as an extra argument and builds the condition |
-| Several values     | a dedicated route or DTO field | Validate it (`@IsUUID('all', { each: true })`) and build the `Op.in(...)` condition in the service                  |
-| A range            | `?minViews=100`                | Declare `minViews` in the DTO and build the `Op.gte(...)` condition in the service                                  |
+Text search is **not** a filter. It has its own route, validation middleware and protection, because `ILIKE '%text%'` is an expensive query that cannot use a regular index. The chapter search is the reference implementation:
 
-The service then adds the condition to the `where` with `FindOptionsBuilder` (`.andWhere(...)`, see [FindOptions](./find-options-builder.md)).
+```ts
+router.get(
+  '/search',
+  searchRateLimit, // 30 requests per minute per IP (SEARCH_RATE_LIMIT)
+  validateSearchQuery, // 400 when the search text is invalid
+  applyPagination,
+  applySortingParams(SortChapterParams),
+  chapterController.findBySearch
+)
+```
+
+| Protection             | Where                                                                                                                                                                                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Input validation       | The `validateSearchQuery` middleware validates `q` with the `SearchQuery` DTO (`src/common/searchQuery.ts`, which limits the length) and stores the validated, trimmed text in `res.locals.search`: a missing or invalid text is a `400`. It is shared by every search endpoint |
+| Wildcards are literal  | The service wraps the input in `escapeLike(...)`, so `%`, `_` and `\` match themselves and `q=%` does not match everything                                                                                                                                                      |
+| Rate limit             | `searchRateLimit` (`express-rate-limit`); set `app.set('trust proxy', ...)` behind a reverse proxy                                                                                                                                                                              |
+| Index                  | A `pg_trgm` GIN index on `chapter.name` (see `prisma/migration-notes.md`)                                                                                                                                                                                                       |
+| Pagination and sorting | The same middleware as the list route: `limit` is capped at 100 and `sortBy` is whitelisted                                                                                                                                                                                     |
+
+```ts
+// The handler reads the validated text, never req.query.q
+findBySearch = catchAsync(async (req, res, next) => {
+  const search: string = res.locals.search
+  const pagination: PaginationParams = res.locals.pagination
+  const sorting: SortingParams<IChapter> = res.locals.sorting
+
+  const [results, total] = await this.service.search(
+    { name: search },
+    pagination,
+    sorting
+  )
+
+  new OkResponseWithMetadata(
+    res,
+    results,
+    pagination.offset,
+    pagination.limit,
+    total
+  ).send()
+})
+```
+
+```ts
+async search({ name }: { name: string }, pagination?: PaginationParams, sorting?: SortingParams<IChapter>) {
+  const where: WhereCondition<IChapter> = {
+    name: Op.ilike(`%${escapeLike(name)}%`)
+  }
+
+  return this.chapterRepository.findAndCount({
+    where,
+    select: this.selectChapter,
+    take: pagination?.limit || 20,
+    skip: pagination?.offset || 0,
+    ...(sorting && { orderBy: { [sorting.sortBy]: sorting.sortOrder } })
+  })
+}
+```
+
+Search results are not cached (the number of distinct queries is unbounded).
 
 ## Pagination & Sorting
 
@@ -568,7 +651,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
   }
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: FilterParams<IManga> = res.locals.filterQueries
+    const filters: WhereCondition<IManga> = res.locals.filterQueries
 
     // Access pagination and sorting from res.locals
     const pagination: PaginationParams = res.locals.pagination
@@ -611,35 +694,33 @@ The service layer receives the pagination and sorting parameters and applies the
 
 ```ts
 export abstract class BaseService<
-  TEntity extends LiteralObject
+  TEntity extends ObjectLiteral
 > implements AllService<TEntity> {
-  protected selectedUserProperties = {
-    id: true,
-    username: true,
-    avatar: true,
-    providerId: true
-  }
-
-  constructor(
-    protected readonly repository: IBaseRepository<TEntity>,
-    public readonly table: string
-  ) {}
-
-  async findAll(
-    filters?: FilterParams<TEntity>,
+  private buildFindAllOptions(
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
-  ): Promise<[TEntity[], number]> {
+  ): FindOptions<TEntity> {
     const orderBy: OrderConfig<TEntity> = {}
     if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
 
-    const query = FindOptionsBuilder.create<TEntity>()
+    return FindOptionsBuilder.create<TEntity>()
       .where(filters ?? {})
+      .select(this.defaultModelSelection)
       .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
+      .build()
+  }
 
-    return this.repository.findAndCount(query.build())
+  async findAll(
+    filters?: WhereCondition<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]> {
+    return this.repository.findAndCount(
+      this.buildFindAllOptions(filters, pagination, sorting)
+    )
   }
 }
 ```

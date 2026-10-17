@@ -47,16 +47,60 @@ graph LR
     D --> H[(PostgreSQL)]
 ```
 
-| Part              | File                                       | Responsibility                                                                            |
-| ----------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| `CacheStore`      | `src/core/ports/CacheStore.ts`             | The port: `get`, `mget`, `set`, `setIfAbsent`, `deleteByPrefix`, `close`                  |
-| `RedisCacheStore` | `src/adapters/redis/redisCacheStore.ts`    | The Redis adapter (ioredis). It **fails fast**: 250 ms command timeout, no offline queue  |
-| `CacheService`    | `src/core/cache/cache.service.ts`          | Keys, versions, TTL, single-flight, fail-open, `remember` / `invalidate` / `flush`        |
-| `cacheKey`        | `src/core/cache/cacheKey.ts`               | Stable stringify and hash of the query parameters                                         |
-| `CachePolicy`     | `src/core/cache/cache.policy.ts`           | `cachePolicy(...)`, `REFERENCE_DATA_POLICY`, `CACHE_DISABLED`                             |
-| `cacheService`    | `src/config/cache.ts`                      | The application's instance, built from the environment                                    |
-| `BaseService`     | `src/core/services/base.service.ts`        | Caches the read methods and invalidates on every write                                    |
-| `applyCache`      | `BaseController` (`src/core/controllers/`) | Route middleware that sets `req.cache = true`; the handlers then call the `read*` methods |
+| Part               | File                                    | Responsibility                                                                                                                                               |
+| ------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `CacheStore`       | `src/core/cache/cacheStore.ts`          | The port: `get`, `mget`, `set`, `setIfAbsent`, `deleteByPrefix`, `close`                                                                                     |
+| `RedisCacheStore`  | `src/adapters/redis/redisCacheStore.ts` | The Redis adapter (ioredis). It **fails fast**: 250 ms command timeout, no offline queue                                                                     |
+| `BaseCacheService` | `src/core/cache/base.cache.service.ts`  | Shared base: options, lazy store, `isEnabled` / `setEnabled`, `stats`, `flush`, `close`, fail-open error logging, JSON writes with size limit and TTL jitter |
+| `CacheService`     | `src/core/cache/cache.service.ts`       | Extends the base: keys, versions, single-flight, `remember` / `invalidate`                                                                                   |
+| `cacheKey`         | `src/core/cache/cacheKey.ts`            | Stable stringify and hash of the query parameters                                                                                                            |
+| `CachePolicy`      | `src/core/cache/cachePolicy.ts`         | `cachePolicy(...)`, `REFERENCE_DATA_POLICY`, `CACHE_DISABLED`                                                                                                |
+| `cacheService`     | `src/config/cache.ts`                   | The application's instance, built from the environment                                                                                                       |
+| `ViewCounter`      | `src/core/cache/viewCounter.ts`         | Extends `BaseCacheService`: one view per viewer and hour (`setIfAbsent`); exported as `viewCounter` from `src/config/cache.ts`                               |
+| `BaseService`      | `src/core/services/base.service.ts`     | Caches the read methods and invalidates on every write                                                                                                       |
+| `applyCache`       | `src/middlewares/applyCache.ts`         | Route middleware that sets `req.cache = true`; the handlers then call the `read*` methods                                                                    |
+
+### The `CacheStore` Port
+
+```ts
+export interface CacheStore {
+  get(key: string): Promise<string | null>
+
+  /** Reads several keys at once; a missing key is `null`. */
+  mget(keys: string[]): Promise<(string | null)[]>
+
+  /** Writes a value. Without `ttlSeconds` (or with 0) the key never expires. */
+  set(key: string, value: string, ttlSeconds?: number): Promise<'OK' | null>
+
+  /** Writes a value only when the key does not exist yet. */
+  setIfAbsent(
+    key: string,
+    value: string,
+    ttlSeconds?: number
+  ): Promise<'OK' | null>
+
+  /** Deletes every key that starts with `prefix`; returns how many were deleted. */
+  deleteByPrefix(prefix: string): Promise<number>
+
+  close(): Promise<void>
+}
+```
+
+`set` and `setIfAbsent` resolve `'OK'` when the value was written and `null` when it was not (for `setIfAbsent`: the key already existed). The Redis adapter maps them to `SET key value [EX ttl] [NX]`.
+
+### `CacheServiceOptions`
+
+`CacheService` and `ViewCounter` take the same options (`BaseCacheService`):
+
+| Option          | Default   | Meaning                                                                       |
+| --------------- | --------- | ----------------------------------------------------------------------------- |
+| `enabled`       | `true`    | Turns the cache off without removing the code; `isEnabled` also needs a store |
+| `prefix`        | `cache`   | Start of every key; `flush()` deletes only the keys of this prefix            |
+| `maxEntryBytes` | `1000000` | Entries larger than this are not cached                                       |
+| `ttlJitter`     | `0.1`     | `0.1` = the TTL varies by +-10 %, so entries do not all expire together       |
+| `logger`        | `console` | Receives the failures (one line per 10 seconds)                               |
+
+`isEnabled` is a property (`cacheService.isEnabled`), not a method. The store factory is called once, the first time the cache is really used.
 
 ## How a Read Works
 
@@ -121,7 +165,7 @@ A feature service declares a `cachePolicy`:
 import {
   cachePolicy,
   REFERENCE_DATA_POLICY
-} from '../../core/cache/cache.policy'
+} from '../../core/cache/cachePolicy'
 
 export class MangaService extends BaseService<IManga> {
   protected readonly cachePolicy = cachePolicy({
@@ -169,7 +213,7 @@ A table that is missing from `dependsOn` is the usual cause of stale data. The w
 
 ## Using the Cache in a Route
 
-The cache needs **two opt-ins**: the service declares a `cachePolicy`, and the route adds the `applyCache` middleware. `applyCache` sets `req.cache = true` (`HttpRequest` declares `cache?: boolean`); the `BaseController` handlers then call the cached methods instead of the plain ones:
+The cache needs **two opt-ins**: the service declares a `cachePolicy`, and the route adds the `applyCache` middleware. `applyCache` (a standalone middleware, imported from `middlewares/applyCache`) sets `req.cache = true` (`HttpRequest` declares `cache?: boolean`); the `BaseController` handlers then call the cached methods instead of the plain ones:
 
 | Handler         | Without `applyCache` | With `applyCache` |
 | --------------- | -------------------- | ----------------- |
@@ -182,7 +226,7 @@ router.get(
   '/:id',
   validRequiredParams(),
   mangaController.includeRelations({ categories: true, status: true }),
-  mangaController.applyCache,
+  applyCache,
   mangaController.findOneById
 )
 ```
@@ -224,12 +268,78 @@ The default model selection is part of the options, so it is part of the key.
   ```
 
 - **A custom write** that talks to the repository directly must call `await this.invalidateCache()` afterwards. Writes that go through `BaseService` do it already.
-- **A transaction** writes through transaction repositories, which bypass the service: call `await this.invalidateCache()` **after the transaction commits**, never before (see [Transactions](./transactions.md)).
+- **A transaction** writes through transaction repositories, which bypass the service: call `await this.invalidateCache()` **after the transaction commits**, never before (see [Transactions](./transaction.md)).
 - **Writes outside the services** (a repository used directly, SQL, `npm run migrate:uuid`, a manual change in the database) do **not** invalidate anything. Flush the cache afterwards (see [Operations](#operations)).
 
 ## The Views Counter
 
-`views` of a manga or chapter is incremented inside `findOneOrFail`, that is, when the entity is **read from the database**. A cached read (a `read*` hit) does not reach that code, so it is **not counted** until the entry expires or is invalidated. The increment does not invalidate the cache (otherwise every view would erase the entry), so the `views` you read can be as old as the TTL. This code is temporary and will move to the manga and chapter services, where the counting can be done independently of the cache.
+`BaseService` no longer counts views: `findOneOrFail` is a plain read. A feature that counts views does it in its own service method, with `incrementBy` (an atomic increment through `IBaseRepository.increment`). The chapter is the reference:
+
+```ts
+// ChapterController.findOneById
+const result = await this.service.readOneBy({ where: { id } /* ... */ })
+
+// Reached only when the chapter exists: readOneBy throws a 404 otherwise
+const counted = await this.service.countView(id, viewerKey(req))
+
+new OkResponse(
+  res,
+  counted ? { ...result, views: (result.views ?? 0) + 1 } : result
+).send()
+```
+
+```ts
+// ChapterService (viewCounter comes from injectIntoService: [viewCounter])
+async countView(id: string, viewer: string): Promise<boolean> {
+  if (!(await this.viewCounter.shouldCount(`chapter:${id}`, viewer)))
+    return false
+
+  try {
+    await this.incrementBy({ where: { id }, field: 'views', value: 1 })
+    return true
+  } catch (error) {
+    console.error('[views] could not increment the chapter views', error)
+    return false
+  }
+}
+```
+
+**Deduplication with `ViewCounter`.** A public `GET` that writes is easy to inflate (refresh loops, crawlers, prefetch). `ViewCounter` (`src/core/cache/viewCounter.ts`) lets one viewer count once per resource and hour. Like `CacheService`, it extends `BaseCacheService`, so it gets the same lazy store, `enabled` switch, `isEnabled`, `setEnabled`, `close` and `flush`. It uses `CacheStore.setIfAbsent(key, '1', ttlSeconds)`, which resolves `'OK'` when the key was stored (count the view) and `null` when it already existed (do not count it).
+
+It is built next to the `CacheService`, from the **same store factory and the same environment switch**, in `src/config/cache.ts`. The `prefix` keeps its keys apart from the entries of `CacheService`, so `viewCounter.flush()` only removes view keys:
+
+```ts
+export const cacheService = new CacheService(cacheStore, {
+  enabled: process.env.CACHE_ENABLED === 'true'
+})
+
+export const viewCounter = new ViewCounter(cacheStore, {
+  enabled: process.env.CACHE_ENABLED === 'true',
+  prefix: 'cache:views'
+})
+```
+
+| Aspect         | Detail                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Constructor    | `new ViewCounter(storeFactory \| null, options?, ttlSeconds = 3600)`; the options are the `CacheServiceOptions` of the base class                                                                      |
+| Key            | `<prefix>:<resource>:<viewer>`. The default prefix is `cache`, so always pass `prefix: 'cache:views'`; it still starts with `cache:`, so `cacheService.flush()` (and `resetDatabase()`) removes it too |
+| Viewer         | `viewerKey(req)`: the signed-in user's id, otherwise a hash of IP and user agent (behind a proxy, configure `trust proxy`)                                                                             |
+| TTL            | One hour                                                                                                                                                                                               |
+| Redis down     | Fails open: the view is counted                                                                                                                                                                        |
+| Disabled       | Every view is counted: `isEnabled` is `false` when `enabled` is `false` (`CACHE_ENABLED` is not `true`) or when there is no store (no `CACHE_REDIS_URL`)                                               |
+| Connection     | Its own store, created lazily on the first use (the factory is called once). Close it with `viewCounter.close()`                                                                                       |
+| Where it lives | The cache Redis (`allkeys-lru`), never the mail queue Redis (`noeviction`)                                                                                                                             |
+| Injection      | `composer.createModule('Chapter', ChapterService, ChapterController, { injectIntoService: [viewCounter] })`                                                                                            |
+
+It is a brake, not a security control: someone with many IPs can still inflate a counter.
+
+**Behavior to know**
+
+- The `views` returned by a cached read can be as old as the TTL; the handler adds `1` to the value it read when the view was counted.
+- Increments do not invalidate the cache (otherwise every view would erase the entry).
+- A view of a chapter that does not exist is never counted.
+- `views` is `Int @default(0)` (not nullable).
+- The counter has its **own** switch: `cacheService.setEnabled(...)` does not change it. In e2e (the cache is off) every view is counted; a test of the deduplication calls `viewCounter.setEnabled(true)`.
 
 ## Behavior Details
 
@@ -273,47 +383,45 @@ docker compose up -d redis-cache
 
 ## Operations
 
-| Task                                         | How                                                                                                                                                       |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Turn the cache off                           | `CACHE_ENABLED=false` and restart the application                                                                                                         |
-| See the hit rate                             | `cacheService.stats()` returns `{ hits, misses, errors }` for the process                                                                                 |
-| Flush everything                             | `await cacheService.flush()` (deletes only keys that start with `cache:`) or `docker compose exec redis-cache redis-cli -a $CACHE_REDIS_PASSWORD FLUSHDB` |
-| After a data migration or `npm run e2e:seed` | Flush the cache: both write through Prisma and bypass the services                                                                                        |
-| After a manual change in the database        | Flush the cache, or wait for the TTL                                                                                                                      |
+| Task                                  | How                                                                                                                                                       |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Turn the cache off                    | `CACHE_ENABLED=false` and restart the application                                                                                                         |
+| See the hit rate                      | `cacheService.stats()` returns `{ hits, misses, errors }` for the process                                                                                 |
+| Flush everything                      | `await cacheService.flush()` (deletes only keys that start with `cache:`) or `docker compose exec redis-cache redis-cli -a $CACHE_REDIS_PASSWORD FLUSHDB` |
+| After a data migration                | Flush the cache: the migration writes through Prisma and bypasses the services                                                                            |
+| After a manual change in the database | Flush the cache, or wait for the TTL                                                                                                                      |
 
 ## Testing
 
-**Unit tests.** `cache.service.spec.ts` tests the `CacheService` with an in-memory `CacheStore`, so it needs no Redis. It covers hits and misses, invalidation, `dependsOn`, single-flight, failing stores (fail-open), date revival, `null` results, entry size, TTL jitter, evicted version keys, a disabled cache and `flush`. To test a service, pass it a `cache` built on the same fake store, or leave the policy off.
+**Unit tests.** `cache.service.spec.ts` tests the `CacheService` with an in-memory `CacheStore`, so it needs no Redis. It covers hits and misses, invalidation, `dependsOn`, single-flight, failing stores (fail-open), date revival, `null` results, entry size, TTL jitter, evicted version keys, a disabled cache and `flush`. To test a service, pass it a `cache` built on the same fake store, or leave the policy off. `ViewCounter` is tested the same way: pass it a factory that returns the fake store.
 
-**E2E tests.** The cache is off by default, so existing tests are not affected. The e2e database is seeded once and never reset between tests, and the seed (like any write outside the services) does not touch the cache, so a test that covers caching **flushes the cache itself**. `testLifecycle.ts` closes its connection. A test that covers caching turns it on for itself (and the route under test must have `applyCache`):
+**E2E tests.** The cache is off by default, so existing tests are not affected. `resetDatabase()` also flushes the cache, and `testLifecycle.ts` closes its connection. A test that covers caching turns it on for itself (and the route under test must have `applyCache`):
 
 ```ts
 import { cacheService } from '../../config/cache'
 
 describe('GET /manga/:id with the cache on', () => {
   beforeAll(() => cacheService.setEnabled(true))
-  afterAll(async () => {
-    await cacheService.flush() // leave no entries for the next test file
-    cacheService.setEnabled(false)
-  })
+  afterAll(() => cacheService.setEnabled(false))
 
   beforeEach(async () => {
-    await cacheService.flush() // entries of an earlier test must not hide a change
+    await resetDatabase() // empties the tables and flushes the cache
   })
 
   it('shows the new name after an update', async () => {
-    // create a manga (do not change a seeded one), GET it twice (the second
-    // read is a hit), PATCH its name, GET it again and expect the new name,
-    // and delete the manga in afterEach (the seed must stay as it was)
+    // create a manga, GET it twice (the second read is a hit),
+    // PATCH its name, then GET it again and expect the new name
   })
 })
 ```
+
+A test of the views deduplication also calls `viewCounter.setEnabled(true)`: the counter has its own switch and its own store connection, so `testLifecycle.ts` closes it too (`viewCounter.close()`).
 
 ## Known Limitations
 
 - **A failed invalidation leaves stale entries** until their TTL expires (Redis was down during the write). The TTL bounds the damage.
 - **Writes outside the services are invisible to the cache** (see above).
-- **Views of cached reads are not counted**, and the `views` you read can be stale by up to the TTL.
+- **The `views` of a cached read can be stale** by up to the TTL (the handler adds `1` when it counts a view; see [The Views Counter](#the-views-counter)).
 - **`dependsOn` is manual.** Forgetting a table gives stale data when that table changes.
 - **Single-flight is per process.** With several instances, each one may run the same query once.
 - **An entry bigger than 1 MB is never cached.**
@@ -327,7 +435,7 @@ describe('GET /manga/:id with the cache on', () => {
 | `[cache] read failed, falling back to the database` | Redis is down, the password or URL is wrong, or a command took longer than 250 ms                                                          |
 | Hit rate is low                                     | The TTL is very short, the keys are too specific (many different filters), or `maxmemory` is too small and entries are evicted             |
 | Memory keeps growing                                | The `redis-cache` instance has no `maxmemory` / `allkeys-lru`                                                                              |
-| E2E test sees data from an earlier test or run      | The cache is on and holds entries written before a change made outside the services (a repository, the seed): call `cacheService.flush()`  |
+| E2E test sees data from an earlier test             | The test writes through a repository and the cache is on: call `resetDatabase()` or `cacheService.flush()`                                 |
 
 ## Summary
 

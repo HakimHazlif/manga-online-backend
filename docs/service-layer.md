@@ -30,14 +30,14 @@ export interface IReadService<TEntity> {
    * @returns Tuple of [entities array, total count]
    */
   findAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
   /** Same as `findAll`, served from the cache when the service opted in */
   readAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
@@ -188,7 +188,7 @@ The service layer relies on several utility types to standardize operations:
 
 | Type                | Purpose                                                                                                                       |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `FilterParams<T>`   | Filters accepted by `findAll`: the shared filters of `FindParams` plus the entity's own fields                                |
+| `WhereCondition<T>` | The filters accepted by `findAll`/`readAll`, built by `validateFilterDto` (see [Query Parameters](./query-params.md))         |
 | `PaginationParams`  | Controls page number, page size, and offset                                                                                   |
 | `SortingParams<T>`  | Sorting field (`sortBy`) and direction (`sortOrder`)                                                                          |
 | `WhereCondition`    | Represents custom query conditions                                                                                            |
@@ -238,7 +238,7 @@ export abstract class BaseService<
   // ============== Read Operations: find* (database) and read* (cached) ==============
 
   async findAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
@@ -246,7 +246,7 @@ export abstract class BaseService<
   }
 
   async readAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
@@ -269,6 +269,25 @@ export abstract class BaseService<
 
   // findOneBySlug / readOneBySlug, findOneBy / readOneBy and
   // findManyBy / readManyBy follow the same pattern
+
+  /**
+   * Like findOneBy, but returns null instead of throwing a 404. Not cached.
+   * Use it for existence and ownership checks.
+   */
+  async findOne(find: FindOneOptions<TEntity>): Promise<TEntity | null> {
+    // Implementation
+  }
+
+  /**
+   * Atomic increment of a numeric field (views counters). Does not invalidate the cache.
+   */
+  async incrementBy(options: {
+    where: WhereCondition<TEntity>
+    field: keyof TEntity
+    value: number
+  }): Promise<void> {
+    // Implementation
+  }
 
   // ============== Write Operations (each one bumps the cache version of the table) ==============
 
@@ -364,13 +383,17 @@ export abstract class BaseService<
 
 - **Two families of read methods.** The `find*` methods (`findAll`, `findOneById`, `findOneBySlug`, `findOneBy`, `findManyBy`) **always read the database**: use them when the latest data is needed. Their `read*` twins (`readAll`, `readOneById`, `readOneBySlug`, `readOneBy`, `readManyBy`) build the same query but run it through the cache when the service opted in (see [Caching](#caching)); without a `cachePolicy` they behave like `find*`. The controller chooses between them (see [Controller Layer](./controller-layer.md)).
 
-- **`findAll` / `readAll`** build a `FindOptions` with the private `buildFindAllOptions` (the validated filters as the `where`, each one an equality condition, the default selection as `select`, `orderBy`, `skip`, `take`).
+- **`findAll` / `readAll`** build a `FindOptions` with the private `buildFindAllOptions` (the filters as `where`, the default selection as `select`, `orderBy`, `skip`, `take`).
 
-- **`findOneById`, `findOneBySlug`** take the `id` or `slug` and an options object (`{ include?, select? }`; pass `{}` when there is none); the method builds the `where`. **`findOneBy`** takes a `FindOneOptions<TEntity>` (`where`, `select`, `include`) and **`findManyBy`** a `FindOptions<TEntity>` (which also allows `orderBy`, `skip` and `take`). When `include` is given it goes through `applyUserSelection`, and when no `select` is given the default model selection is used (see [Default Model Selection](#default-model-selection)). The single-entity reads call the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found and, for the `manga` and `chapter` tables, increments `views` (temporary: it will move to the manga and chapter services).
+- **`findOneById`, `findOneBySlug`** take the `id` or `slug` and an options object (`{ include?, select? }`; pass `{}` when there is none); the method builds the `where`. **`findOneBy`** takes a `FindOneOptions<TEntity>` (`where`, `select`, `include`) and **`findManyBy`** a `FindOptions<TEntity>` (which also allows `orderBy`, `skip` and `take`). When `include` is given it goes through `applyUserSelection`, and when no `select` is given the default model selection is used (see [Default Model Selection](#default-model-selection)). The single-entity reads call the protected helper `findOneOrFail`, which throws a 404 `AppError` when nothing is found.
 
 - **`update({ where, update })`** removes the properties of `update` that are `undefined` (so they cannot overwrite data), calls `repository.findOneAndUpdate({ find: { where, select }, update })`, and throws a 404 `AppError` when no entity matches.
 
 - **`findOneAndUpdate({ find, update })`** does the same cleaning, applies `applyUserSelection` and the default selection to `find`, throws a 404 `AppError` when nothing matches, and returns the updated entity.
+
+- **`findOne(find)`** is `findOneBy` without the 404: it returns `null` when nothing matches (the default selection is applied when `select` is missing). It is used by ownership checks, where "not found" must become a `403`, not a `404`.
+
+- **`incrementBy({ where, field, value })`** calls `repository.increment({ where, field, value })`: an atomic increment, with no read-modify-write race.
 
 - **`createOne`, `createMany`** delegate to the repository (`createOne({ data })`, `createMany({ data })`).
 
@@ -446,6 +469,10 @@ await mangaService.findManyBy({
   take: 10
 })
 ```
+
+### Counting Views
+
+`BaseService` does not count views. `incrementBy({ where, field, value })` is the generic building block: it calls `IBaseRepository.increment` (atomic, no read-modify-write) and does **not** invalidate the cache. A feature service wraps it in its own method, for example `ChapterService.countView(id, viewer)`, which deduplicates through a `ViewCounter` injected with `injectIntoService: [viewCounter]` and never throws. See [The Views Counter](./cache.md#the-views-counter).
 
 ### Caching
 
@@ -550,7 +577,7 @@ The repository is the first constructor parameter and is passed to `super` toget
 
 - Keep business logic only in services, never in controllers
 
-- Use transactions for operations affecting multiple entities (see [Transactions](./transactions.md))
+- Use transactions for operations affecting multiple entities (see [Transactions](./transaction.md))
 
 - Validate input before passing to repositories
 
