@@ -1,5 +1,6 @@
 import { Exclude, Expose, Transform, Type } from 'class-transformer'
 import {
+  ArrayMaxSize,
   IsArray,
   IsInt,
   IsNotEmpty,
@@ -17,10 +18,10 @@ import { CreatePageDto } from '../page/dto/create-page.dto'
 
 export class CreateChapterDto {
   @Expose()
-  @IsOptional()
+  @IsNotEmpty()
   @Length(3, 250)
   @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-  slug: string | null
+  slug: string
 
   @Expose()
   @IsOptional()
@@ -30,7 +31,7 @@ export class CreateChapterDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsNumber() // including decimal and integare
+  @IsNumber() // decimals allowed (10.5)
   @Min(0)
   number: number
 
@@ -50,5 +51,6 @@ export class CreateChapterDto {
   @ValidateNested({ each: true })
   @Type(() => CreatePageDto)
   @IsArray()
+  @ArrayMaxSize(500)
   pages: CreatePageDto[]
 }

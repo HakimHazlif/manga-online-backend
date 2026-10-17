@@ -1,6 +1,14 @@
-import { IsOptional, IsString, IsUUID, Matches } from 'class-validator'
+import {
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches,
+  Min
+} from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
-import { Expose } from 'class-transformer'
+import { Expose, Type } from 'class-transformer'
 export class FindChapterParams extends FindParams {
   @Expose()
   @IsOptional()
@@ -14,18 +22,29 @@ export class FindChapterParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
-  number?: string
+  @Type(() => Number)
+  @IsNumber()
+  number?: number
 
   @Expose()
   @IsOptional()
-  @IsString()
-  volume?: string
+  @Type(() => Number)
+  @IsInt()
+  volume?: number
 
   @Expose()
   @IsOptional()
-  @IsString()
-  views?: number
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  viewsMin?: number
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  viewsMax?: number
 
   @Expose()
   @IsOptional()
