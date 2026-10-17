@@ -8,8 +8,14 @@ import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { FilterParams } from '../../common/filter.params'
+import AppError from '../../utils/error/AppError'
+import { chapterSelector } from '../../adapters/prisma/selectors/chapter.selector'
+import { commentSelector } from '../../adapters/prisma/selectors/comment.selector'
+import { pageSelector } from '../../adapters/prisma/selectors/page.selector'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { tryCatch } from 'bullmq'
+import { viewerKey } from '../../core/cache/cacheKey'
 
-// TODO: add permission for write chapters. only the allowed ones can add, patch, or delete a chapter
 export class ChapterController extends BaseController<
   IChapter,
   ChapterService
@@ -18,15 +24,53 @@ export class ChapterController extends BaseController<
     super(chapterService)
   }
 
+  findBySearch = catchAsync(async (req, res, next) => {
+    const search = req.query.q as string // after middleware validation
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IChapter> = res.locals.sorting
+
+    const [results, total] = search
+      ? await this.service.search({ name: search }, pagination, sorting)
+      : [[], 0]
+
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  findOneById = catchAsync(async (req, res, next) => {
+    const { id } = req.params
+
+    let result = await this.service.readOneBy({
+      where: { id },
+      select: { ...chapterSelector, ...commonSelector },
+      include: {
+        pages: { select: pageSelector, orderBy: { slug: 'ASC' } }
+      }
+    })
+
+    const counted = await this.service.countView(id, viewerKey(req))
+
+    new OkResponse(
+      res,
+      counted ? { ...result, views: (result.views ?? 0) + 1 } : result
+    ).send()
+  })
+
+  // TODO: delete this method because it is pointless
   getMangaChapters = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IChapter> = res.locals.sorting
 
-    filters.mangaId = res.locals.mangaId
+    const mangaId = res.locals.mangaId
 
     const [results, total] = await this.service.findAll(
-      filters,
+      { mangaId, ...filters },
       pagination,
       sorting
     )
@@ -40,20 +84,52 @@ export class ChapterController extends BaseController<
     ).send()
   })
 
+  // This is required
   getAllMangaChapters = catchAsync(async (req, res, next) => {
     const chapters = await this.service.findAllChapters(res.locals.mangaId)
 
     new OkResponse(res, chapters).send()
   })
 
-  getChapterBySlug = catchAsync(async (req, res, next) => {
+  getBySlug = catchAsync(async (req, res, next) => {
     const { chapterSlug } = req.params
 
-    const chapter = await this.service.findChapterBySlug(
-      chapterSlug,
-      res.locals.mangaId
-    )
+    let chapter = await this.service.readOneBySlug(chapterSlug, {
+      select: { ...chapterSelector, ...commonSelector }
+    })
+
+    try {
+      await this.service.incrementBy({
+        where: { slug: chapterSlug },
+        field: 'views',
+        value: 1
+      })
+      chapter = { ...chapter, views: chapter.views! + 1 }
+    } catch {
+      // silent error
+    }
 
     new OkResponse(res, chapter).send()
+  })
+
+  // Use polymorphism principle to create this middleware in other controllers according to their needs.
+  // e.g: where: { mangaId, userId }, where: { name, date, userId }
+  strictToOwner = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id } = req.params
+
+    if (!user)
+      return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
+
+    if (user.role.name === 'Admin') return next()
+
+    const finded = await this.service.findOne({
+      where: { id, userId: user.id }
+    })
+
+    if (!finded)
+      return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
+
+    next()
   })
 }
