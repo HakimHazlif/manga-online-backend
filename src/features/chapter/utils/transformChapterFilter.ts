@@ -10,7 +10,8 @@ export function transformChapterFilter(
   addRange(params, where, {
     main: 'views',
     greatThan: 'viewsMin',
-    lessThan: 'viewsMax'
+    lessThan: 'viewsMax',
+    inclusive: true
   })
 
   return where
