@@ -3,7 +3,7 @@ export interface IPage {
 
   image: string | null
 
-  slug: string
+  slug: number
 
   external: boolean
 

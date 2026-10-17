@@ -3,11 +3,9 @@ import { CreatePageDto } from './create-page.dto'
 import {
   IsBoolean,
   IsInt,
-  IsNotEmpty,
   IsOptional,
   IsString,
   Length,
-  Matches,
   Min
 } from 'class-validator'
 import { IsPageImage } from '../../../../utils/validators/isPageImage'
