@@ -27,6 +27,12 @@ import {
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { SortMangaParams } from './dto/sortMangaParams.dto'
+import { transformMangaFilter } from './util/transformMangaFilter'
+import { applyCache } from '../../middlewares/applyCache'
+
+// TODO: for all query validation:
+// - Add @Type(() => Number) for number type
+// - Add @Type(() => Date) and @IsDate() for date type
 
 const router = express.Router()
 
@@ -35,16 +41,19 @@ const requiredParams = [{ param: 'slug', isNumric: false }]
 router
   .route('/')
   .get(
-    validateFilterDto(FindMangaParams),
+    // TODO: use the same pattern in validateFilterDto to all feature
+    // add transform callback if it is necessary
+    validateFilterDto(FindMangaParams, transformMangaFilter),
     applyPagination,
     applySortingParams(SortMangaParams),
+    applyCache,
     mangaController.findAll
   )
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
-    mangaController.create
+    mangaController.createAsOwner
   )
 
 router.get(
@@ -84,6 +93,8 @@ router.get(
   mangaController.includeRelations({ categories: true, status: true }),
   mangaController.findOneBySlug
 )
+
+// TODO: This route is not needed if there is a route (.../chapters?mangaId=d5d...)
 router.get(
   '/slug/:slug/chapters',
   validRequiredParams(requiredParams),
@@ -98,7 +109,7 @@ router.get(
   '/slug/:slug/chapters/:chapterSlug',
   validRequiredParams(requiredParams),
   mangaController.getMangaByItsSlug,
-  chapterController.getChapterBySlug
+  chapterController.getBySlug
 )
 
 router.get(
@@ -114,6 +125,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('edit_manga'),
     validRequiredParams(),
+    mangaController.strictToOwner,
     validateBodyDto(UpdateMangaDto),
     mangaController.update
   )
@@ -121,6 +133,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('delete_manga'),
     validRequiredParams(),
+    mangaController.strictToOwner,
     mangaController.delete
   )
 

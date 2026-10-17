@@ -22,22 +22,29 @@ import {
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { SortChapterParams } from './dto/sortChapterParams.dto'
+import { applyCache } from '../../middlewares/applyCache'
+import { transformChapterFilter } from './utils/transformChapterFilter'
+import { mangaController } from '../manga/manga.module'
+import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
+import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
 
 const router = express.Router()
 
 router
   .route('/')
   .get(
-    validateFilterDto(FindChapterParams),
+    validateFilterDto(FindChapterParams, transformChapterFilter),
     applyPagination,
     applySortingParams(SortChapterParams),
+    applyCache,
     chapterController.findAll
   )
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_chapter'),
     validateBodyDto(CreateChapterDto),
-    chapterController.create
+    mangaController.strictToMangaOwner,
+    chapterController.createAsOwner
   )
 
 router.get(
@@ -57,17 +64,23 @@ router.get(
   favoriteController.getAllOwn
 )
 
+router.get(
+  '/search',
+  searchRateLimit,
+  validateSearchQuery,
+  applyPagination,
+  applySortingParams(SortChapterParams),
+  chapterController.findBySearch
+)
+
 router
   .route('/:id')
-  .get(
-    validRequiredParams(),
-    chapterController.includeRelations({ pages: true }),
-    chapterController.findOneById
-  )
+  .get(validRequiredParams(), chapterController.findOneById)
   .patch(
     authController.authProtect,
     permissionController.restrictTo('edit_chapter'),
     validRequiredParams(),
+    chapterController.strictToOwner,
     validateBodyDto(UpdateChapterDto),
     chapterController.update
   )
@@ -75,6 +88,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('delete_chapter'),
     validRequiredParams(),
+    chapterController.strictToOwner,
     chapterController.delete
   )
 
