@@ -3,9 +3,9 @@ import catchAsync from '../../utils/catchAsync'
 import { validateDto } from '../requests/validateDto.helper'
 
 export const validateSearchQuery = catchAsync(async (req, res, next) => {
-  const search = req.query.q
+  const q = req.query.q
 
-  await validateDto<SearchQuery>(SearchQuery, { search })
+  res.locals.search = (await validateDto<SearchQuery>(SearchQuery, { q })).q
 
   next()
 })

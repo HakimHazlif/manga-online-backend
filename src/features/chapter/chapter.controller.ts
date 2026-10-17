@@ -25,13 +25,15 @@ export class ChapterController extends BaseController<
   }
 
   findBySearch = catchAsync(async (req, res, next) => {
-    const search = req.query.q as string // after middleware validation
+    const search: string = res.locals.search
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IChapter> = res.locals.sorting
 
-    const [results, total] = search
-      ? await this.service.search({ name: search }, pagination, sorting)
-      : [[], 0]
+    const [results, total] = await this.service.search(
+      { name: search },
+      pagination,
+      sorting
+    )
 
     new OkResponseWithMetadata(
       res,
