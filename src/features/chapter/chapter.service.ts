@@ -1,13 +1,9 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { FindChapterParams } from './dto/find-chapter.params'
-import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IChapter } from './chapter.interface'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { BaseService } from '../../core/services/base.service'
-import { camelizeSqlResult, toSnakeCase } from '../../utils/helperFuns'
-import { FilterParams } from '../../common/filter.params'
 import {
   OrderConfig,
   SelectConfig,
@@ -17,10 +13,15 @@ import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { chapterSelector } from '../../adapters/prisma/selectors/chapter.selector'
 import { pageSelector } from '../../adapters/prisma/selectors/page.selector'
 import { Op } from '../../core/constants/Operators'
+import { ViewCounter } from '../../core/cache/viewCounter'
+import { escapeLike } from '../../utils/escapeLike'
 
 export class ChapterService extends BaseService<IChapter> {
   selectChapter: SelectConfig<IChapter>
-  constructor(protected readonly chapterRepository: IBaseRepository<IChapter>) {
+  constructor(
+    protected readonly chapterRepository: IBaseRepository<IChapter>,
+    private readonly viewCounter: ViewCounter
+  ) {
     const selectChapter: SelectConfig<IChapter> = {
       ...commonSelector,
       ...chapterSelector
@@ -29,23 +30,35 @@ export class ChapterService extends BaseService<IChapter> {
     this.selectChapter = selectChapter
   }
 
-  // TODO: ensure that number property is CASTed correctly
-  async findAll(
-    filters?: FilterParams<IChapter>,
-    pagination?: PaginationParams,
-    sorting?: SortingParams<IChapter>,
-    search?: string
-  ): Promise<[IChapter[], number]> {
-    const where: WhereCondition<IChapter> = filters || {}
-    if (search?.trim()) {
-      where.name = Op.ilike(`%${search}%`)
+  async countView(id: string, viewer: string): Promise<Boolean> {
+    if (!(await this.viewCounter.shouldCount(`chapter:${id}`, viewer)))
+      return false
+
+    try {
+      await this.incrementBy({ where: { id }, field: 'views', value: 1 })
+      return true
+    } catch (error) {
+      console.error('[views] could not increment the chapter views', error)
+      return false
     }
+  }
+
+  async search(
+    { name }: { name: string },
+    pagination?: PaginationParams,
+    sorting?: SortingParams<IChapter>
+  ): Promise<[IChapter[], number]> {
+    const where: WhereCondition<IChapter> = { name: Op.ilike(escapeLike(name)) }
 
     return await this.chapterRepository.findAndCount({
       where,
-      ...(sorting || {}),
       take: pagination?.limit || 20,
-      skip: pagination?.offset || 0
+      skip: pagination?.offset || 0,
+      ...(sorting && {
+        orderBy: {
+          [sorting.sortBy]: sorting.sortOrder
+        }
+      })
     })
 
     // const filterObj = filters || {}
@@ -95,7 +108,7 @@ export class ChapterService extends BaseService<IChapter> {
     // // return this.repository.findAndCount(query.build())
   }
 
-  async findChapterBySlug(slug: string, mangaId: string) {
+  async findBySlug(slug: string, mangaId: string) {
     const selectChapterWithPages: SelectConfig<IChapter> = {
       ...this.selectChapter,
       pages: pageSelector
@@ -109,7 +122,7 @@ export class ChapterService extends BaseService<IChapter> {
     const item = await this.findOneOrFail(options)
 
     const { nextSlug, prevSlug } = await this.findPrevNextSlugs(
-      Number(item.number),
+      item.number,
       mangaId
     )
 
@@ -154,7 +167,7 @@ export class ChapterService extends BaseService<IChapter> {
     return [prev[0]?.slug || null, next[0]?.slug || null]
   }
 
-  async findAllChapters(mangaId: number): Promise<IChapter[]> {
+  async findAllChapters(mangaId: string): Promise<IChapter[]> {
     return await this.chapterRepository.find({
       select: this.selectChapter,
       where: { mangaId },
