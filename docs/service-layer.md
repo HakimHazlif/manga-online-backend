@@ -472,7 +472,7 @@ await mangaService.findManyBy({
 
 ### Counting Views
 
-`BaseService` does not count views. `incrementBy({ where, field, value })` is the generic building block: it calls `IBaseRepository.increment` (atomic, no read-modify-write) and does **not** invalidate the cache. A feature service wraps it in its own method, for example `ChapterService.countView(id, viewer)`, which deduplicates through a `ViewCounter` injected with `injectIntoService: [viewCounter]` and never throws. See [The Views Counter](./cache.md#the-views-counter).
+`incrementBy({ where, field, value })` calls `IBaseRepository.increment`: an atomic increment with no read-modify-write race. It does not invalidate the cache. A feature service wraps it in its own method, for example `ChapterService.countView(id, viewer)`, which deduplicates through a `ViewCounter` injected with `injectIntoService: [viewCounter]` and never throws. See [The Views Counter](./cache.md#the-views-counter).
 
 ### Caching
 

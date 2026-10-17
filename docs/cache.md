@@ -13,6 +13,7 @@
 - [What `BaseService` Does](#what-baseservice-does)
 - [Custom Methods and Outside Writes](#custom-methods-and-outside-writes)
 - [The Views Counter](#the-views-counter)
+- [Extending `BaseCacheService`](#extending-basecacheservice)
 - [Behavior Details](#behavior-details)
 - [Configuration](#configuration)
   - [Environment Variables](#environment-variables)
@@ -273,7 +274,7 @@ The default model selection is part of the options, so it is part of the key.
 
 ## The Views Counter
 
-`BaseService` no longer counts views: `findOneOrFail` is a plain read. A feature that counts views does it in its own service method, with `incrementBy` (an atomic increment through `IBaseRepository.increment`). The chapter is the reference:
+A feature that counts views does it in its own service method, with `incrementBy` (an atomic increment through `IBaseRepository.increment`). The chapter is the reference:
 
 ```ts
 // ChapterController.findOneById
@@ -339,7 +340,109 @@ It is a brake, not a security control: someone with many IPs can still inflate a
 - Increments do not invalidate the cache (otherwise every view would erase the entry).
 - A view of a chapter that does not exist is never counted.
 - `views` is `Int @default(0)` (not nullable).
-- The counter has its **own** switch: `cacheService.setEnabled(...)` does not change it. In e2e (the cache is off) every view is counted; a test of the deduplication calls `viewCounter.setEnabled(true)`.
+- The counter has its **own** switch, independent of `cacheService.setEnabled(...)`. In e2e (the cache is off) every view is counted; a test of the deduplication calls `viewCounter.setEnabled(true)`.
+
+## Extending `BaseCacheService`
+
+`BaseCacheService` (`src/core/cache/base.cache.service.ts`) holds everything a Redis-backed component needs and nothing about what is stored. `CacheService` (read-through entries) and `ViewCounter` (one count per viewer) are two subclasses; any other component with its own rules (a rate counter, a one-time token, ...) is another one. Each instance has its own prefix, options and connection, so several of them can live side by side.
+
+### What the Base Class Provides
+
+| Member                                                                   | Kind      | Purpose                                                                                                         |
+| ------------------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------------------------- |
+| `constructor(storeFactory \| null, options)`                             | public    | Takes the store factory (called once, lazily) and the [`CacheServiceOptions`](#cacheserviceoptions)             |
+| `isEnabled`                                                              | getter    | `true` when `enabled` is on **and** a store factory exists                                                      |
+| `setEnabled(enabled)`                                                    | public    | Switches this instance on or off (tests use it)                                                                 |
+| `stats()`                                                                | public    | `{ hits, misses, errors }` of this instance                                                                     |
+| `flush()`                                                                | public    | Deletes every key that starts with `<prefix>:`                                                                  |
+| `close()`                                                                | public    | Closes the store connection                                                                                     |
+| `getStore()`                                                             | protected | The store, created on the first call. Always use it; never keep your own reference                              |
+| `write(key, value, ttl)`                                                 | protected | Stores a JSON value: skips `null` and `undefined`, applies `maxEntryBytes` and the TTL jitter, reports failures |
+| `withJitter(ttl)`                                                        | protected | The TTL varied by `ttlJitter`                                                                                   |
+| `recordError(action, error)`                                             | protected | Counts the error and logs it (one line per 10 seconds)                                                          |
+| `prefix`, `maxEntryBytes`, `ttlJitter`, `logger`, `counters`, `inflight` | protected | The resolved options and the shared state                                                                       |
+
+### Writing a Subclass
+
+```ts
+import { CacheStore } from './cacheStore'
+import { BaseCacheService, CacheServiceOptions } from './base.cache.service'
+
+/** Answers true the first time a key is seen within the TTL. */
+export class OnceCache extends BaseCacheService {
+  constructor(
+    storeFactory: (() => CacheStore) | null,
+    options: CacheServiceOptions = {},
+    private readonly ttlSeconds: number = 60
+  ) {
+    super(storeFactory, options)
+  }
+
+  async first(key: string): Promise<boolean> {
+    if (!this.isEnabled) return true
+
+    try {
+      const stored = await this.getStore().setIfAbsent(
+        `${this.prefix}:${key}`,
+        '1',
+        this.ttlSeconds
+      )
+
+      return stored === 'OK'
+    } catch (error) {
+      this.recordError('first', error)
+      return true
+    }
+  }
+}
+```
+
+Rules every subclass follows:
+
+1. **Constructor.** Take the store factory and the options first and pass both to `super`; your own parameters come after them.
+2. **Guard.** Start every public method with `if (!this.isEnabled)` and return the outcome that does not need the cache.
+3. **Store.** Get it with `this.getStore()` only.
+4. **Fail open.** Wrap the store calls in `try/catch`, report the failure with `this.recordError('<action>', error)` and return the outcome that does not need the cache. The cache must never be the reason a request fails.
+5. **Keys.** Build them from `this.prefix`. Give each instance its own prefix, so `flush()` removes only its keys and instances never collide. A prefix that starts with `cache:` is also removed by `cacheService.flush()`, which is what `resetDatabase()` calls.
+6. **Writes.** Use `this.write(...)` for JSON values. Call `getStore().set(...)` or `setIfAbsent(...)` directly when the TTL must be exact (windows, version tokens).
+
+### Creating Instances
+
+Instances share the store factory and differ in options. All of them are created in `src/config/cache.ts`:
+
+```ts
+const cacheStore = url ? () => new RedisCacheStore(url) : null
+const enabled = process.env.CACHE_ENABLED === 'true'
+
+export const cacheService = new CacheService(cacheStore, { enabled })
+
+export const viewCounter = new ViewCounter(cacheStore, {
+  enabled,
+  prefix: 'cache:views'
+})
+
+// Another instance of an existing class, with its own options
+export const searchCache = new CacheService(cacheStore, {
+  enabled,
+  prefix: 'cache:search',
+  ttlJitter: 0.2,
+  maxEntryBytes: 200_000
+})
+```
+
+A feature service reads through a different instance by overriding the `cache` field of `BaseService`:
+
+```ts
+export class ChapterService extends BaseService<IChapter> {
+  protected readonly cache = searchCache
+}
+```
+
+For every new instance:
+
+- Close it in `testLifecycle.ts` (`await searchCache.close()`): each instance owns its connection.
+- A test that covers it turns it on with `setEnabled(true)`.
+- Unit-test it with an in-memory `CacheStore` that you pass as the factory, like `cache.service.spec.ts` does.
 
 ## Behavior Details
 
@@ -444,3 +547,4 @@ A test of the views deduplication also calls `viewCounter.setEnabled(true)`: the
 - Readers declare `dependsOn` for the tables included in their data.
 - The cache fails open, coalesces concurrent misses, and runs on its own Redis with `allkeys-lru`.
 - Writes outside the services need a manual flush.
+- New cache components extend `BaseCacheService`, which provides the lazy store, the `enabled` switch, fail-open error reporting, `flush` and `close`.

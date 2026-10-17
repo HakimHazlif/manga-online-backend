@@ -228,7 +228,7 @@ router.get(
 
 #### Cache Middleware
 
-`applyCache` is a standalone middleware (`src/middlewares/applyCache.ts`), not a `BaseController` member. It sets `req.cache = true`. When the flag is set, `findAll`, `findOneById` and `findOneBySlug` call the cached `readAll`, `readOneById` and `readOneBySlug` methods of the service; otherwise they call the plain `find*` methods that always read the database. A route therefore opts in to caching explicitly, and the service must opt in too (see [Caching](./cache.md)):
+`applyCache` is a middleware (`src/middlewares/applyCache.ts`). It sets `req.cache = true`. When the flag is set, `findAll`, `findOneById` and `findOneBySlug` call the cached `readAll`, `readOneById` and `readOneBySlug` methods of the service; otherwise they call the plain `find*` methods that always read the database. A route therefore opts in to caching explicitly, and the service must opt in too (see [Caching](./cache.md)):
 
 ```ts
 router.get(

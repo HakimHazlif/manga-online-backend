@@ -423,7 +423,7 @@ router.get(
 )
 ```
 
-The same applies to ids in a request body (for example `mangaId` in `LinkAuthorMangaDto`). Filter DTOs follow the same rule: ids are `@IsUUID()` too, because filters no longer accept operator prefixes (see [Query Parameters](./query-params.md#dto-creation-guidelines)).
+The same applies to ids in a request body (for example `mangaId` in `LinkAuthorMangaDto`). Filter DTOs follow the same rule: ids are `@IsUUID()` too (see [Query Parameters](./query-params.md#dto-creation-guidelines)).
 
 ## Summary
 

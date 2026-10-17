@@ -32,7 +32,7 @@ This document describes how list endpoints are filtered, paginated and sorted. F
 
 ### How Filtering Works
 
-A filter is a plain `name=value` pair that must **equal** the column. There are no operator prefixes (`[gt]`, `[in]`, ...): anything beyond equality has a dedicated parameter declared in the feature's DTO.
+A filter is a plain `name=value` pair that must **equal** the column. Anything beyond equality has a dedicated parameter declared in the feature's DTO.
 
 | Need                      | How                                                                                  | Example                                |
 | ------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------- |
@@ -42,7 +42,7 @@ A filter is a plain `name=value` pair that must **equal** the column. There are 
 | Range on another column   | A `<column>Min` / `<column>Max` pair, wired in the feature's `transform` (see below) | `/chapters?viewsMin=100&viewsMax=500`  |
 | Text search               | A dedicated endpoint (see [Search Endpoints](#search-endpoints))                     | `/chapters/search?q=dragon`            |
 
-`FindParams` no longer has an `id` filter: fetch one entity with `GET /:id`.
+`FindParams` has no `id` filter: fetch one entity with `GET /:id`.
 
 ### Request Processing Pipeline
 
@@ -217,7 +217,7 @@ export class FindChapterParams extends FindParams {
 
 6. **Enums**: `@IsEnum()`.
 
-7. **Ids**: validate them with `@IsUUID()`, exactly as in body and route-param DTOs (there are no operator prefixes to accept anymore).
+7. **Ids**: validate them with `@IsUUID()`, exactly as in body and route-param DTOs.
 
 8. **Range parameters** (`viewsMin`, `viewsMax`, ...) are not columns: declare them in the DTO and consume them in the feature's `transform` (see below), which removes them from the `where`.
 
@@ -243,7 +243,7 @@ What it guarantees:
 - **A real range.** Both bounds are combined with `AND` (through the top-level `AND` key, so an existing `AND` and an exact filter on the same field are kept).
 - **The helper params never reach the repository.** `viewsMin`, `createdAfter`, ... are removed from the `where`.
 - **`0` is a valid bound.** A bound counts as given when it is not `undefined` or `null`.
-- **An inverted range is a `400`.** A lower bound greater than the upper bound throws an `AppError`, instead of silently returning an empty page.
+- **An inverted range is a `400`.** A lower bound greater than the upper bound throws an `AppError`.
 
 **Example: the chapter transform**
 
