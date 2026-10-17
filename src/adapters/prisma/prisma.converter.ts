@@ -7,7 +7,11 @@ import {
   OrderConfig,
   CreateOptions
 } from '../../core/ports/RepositoryOptions'
-import { ModelSelectorConfig } from './prisma.selectors'
+import {
+  ModelSelectorConfig,
+  PrismaSelectShape,
+  RelationSelectorConfig
+} from './prisma.selectors'
 import { PrismaFindArgs } from './prisma.args'
 import { LiteralObject } from '../../core/ports/args'
 
@@ -191,23 +195,17 @@ export class PrismaConverter {
         continue
       }
 
-      const predefined = selectorConfig?.include[key as string]
-
-      if (predefined) {
-        result[key as string] = {
-          select: predefined.select
-        }
-        continue
-      }
-
       if (value === true) {
         result[key as string] = true
         continue
       }
 
+      const predefined = selectorConfig?.include[key as string]
+
       result[key as string] = this.convertIncludeConfigEntry(
         value as IncludeEntryConfig<T>,
-        mode
+        mode,
+        predefined?.select
       )
     }
 
@@ -216,12 +214,17 @@ export class PrismaConverter {
 
   private convertIncludeConfigEntry<T>(
     value: IncludeEntryConfig<T>,
-    mode: 'select' | 'include'
+    mode: 'select' | 'include',
+    defaultSelect?: PrismaSelectShape
   ): Record<string, any> {
     const entry: Record<string, any> = {}
 
     if (value.where) entry.where = this.convertWhere(value.where)
-    if (value.select) entry.select = this.convertSelect(value.select)
+    if (value.select)
+      entry.select = this.convertSelect(
+        value.select ??
+          defaultSelect ?? { id: true, createdAt: true, updatedAt: true }
+      )
     if (value.include) {
       // Once inside a relation's `select`, further nested include must
       // also live under that relation's own `select` (same Prisma rule

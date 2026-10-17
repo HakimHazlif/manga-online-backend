@@ -128,10 +128,15 @@ export class PrismaRepositoryAdapter<
     options: FindOptions<TEntity> = {}
   ): Promise<[TEntity[], number]> {
     const args = this.converter.convert(options, this.selectorConfig)
+    console.log('args:', args)
+
     const [results, total] = await Promise.all([
       this.delegate.findMany(args),
       this.delegate.count({ where: args.where || undefined })
     ])
+
+    console.log('results', results)
+
     const transforms = this.converter.resolveTransforms(
       options.include,
       this.selectorConfig
@@ -141,6 +146,8 @@ export class PrismaRepositoryAdapter<
 
   async findOne(options: FindOptions<TEntity>): Promise<TEntity | null> {
     const args = this.converter.convert(options, this.selectorConfig)
+    console.log('args:', args)
+
     const result = await this.delegate.findFirst(args)
 
     const transforms = this.converter.resolveTransforms(
