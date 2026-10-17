@@ -1,8 +1,7 @@
 import { Expose, Type } from 'class-transformer'
-import { IsOptional, IsUUID } from 'class-validator'
+import { IsDate, IsOptional, IsUUID } from 'class-validator'
 
 export interface BaseFilterParams {
-  id?: string
   createdAt?: Date
   updatedAt?: Date
   createdBefore?: Date
@@ -19,30 +18,36 @@ export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   createdAt?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   updatedAt?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   createdBefore?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   updatedBefore?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   createdAfter?: Date
 
   @Expose()
   @IsOptional()
   @Type(() => Date)
+  @IsDate()
   updatedAfter?: Date
 }
