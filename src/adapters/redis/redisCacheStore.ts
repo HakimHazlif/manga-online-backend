@@ -33,16 +33,28 @@ export class RedisCacheStore implements CacheStore {
     return keys.length ? this.client.mget(...keys) : Promise.resolve([])
   }
 
-  async set(key: string, value: string, ttlSeconds?: number): Promise<void> {
+  async set(
+    key: string,
+    value: string,
+    ttlSeconds?: number
+  ): Promise<'OK' | null> {
     if (ttlSeconds && ttlSeconds > 0) {
-      await this.client.set(key, value, 'EX', ttlSeconds)
+      return await this.client.set(key, value, 'EX', ttlSeconds)
     } else {
-      await this.client.set(key, value)
+      return await this.client.set(key, value)
     }
   }
 
-  async setIfAbsent(key: string, value: string): Promise<void> {
-    await this.client.set(key, value, 'NX')
+  async setIfAbsent(
+    key: string,
+    value: string,
+    ttlSeconds?: number
+  ): Promise<'OK' | null> {
+    if (ttlSeconds && ttlSeconds > 0) {
+      return await this.client.set(key, value, 'EX', ttlSeconds, 'NX')
+    } else {
+      return await this.client.set(key, value, 'NX')
+    }
   }
 
   async deleteByPrefix(prefix: string): Promise<number> {
