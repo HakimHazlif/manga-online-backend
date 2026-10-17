@@ -35,12 +35,14 @@ enum AuthorMangaType {
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+  output          = "../generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider   = "postgresql"
+  extensions = [pg_trgm]
 }
 
 model Category {
@@ -181,6 +183,8 @@ model Chapter {
 
   @@index([number], map: "indx_chapter_number")
   @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")
+  // Search: ILIKE '%x%' needs a trigram index
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_chapter_name_trgm")
   @@map("chapter")
 }
 
@@ -422,7 +426,7 @@ model Page {
   id String @id @default(uuid())
 
   image    String? @db.VarChar(250)
-  slug     String
+  slug     Int
   external Boolean @default(false)
 
   chapterId String @map("chapter_id")
@@ -432,7 +436,7 @@ model Page {
 
   chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-  @@index([slug], map: "indx_page_slug")
+  @@unique([chapterId, slug], map: "unique_page_chapter_slug")
   @@map("page")
 }
 

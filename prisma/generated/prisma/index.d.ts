@@ -25877,14 +25877,24 @@ export namespace Prisma {
 
   export type AggregatePage = {
     _count: PageCountAggregateOutputType | null
+    _avg: PageAvgAggregateOutputType | null
+    _sum: PageSumAggregateOutputType | null
     _min: PageMinAggregateOutputType | null
     _max: PageMaxAggregateOutputType | null
+  }
+
+  export type PageAvgAggregateOutputType = {
+    slug: number | null
+  }
+
+  export type PageSumAggregateOutputType = {
+    slug: number | null
   }
 
   export type PageMinAggregateOutputType = {
     id: string | null
     image: string | null
-    slug: string | null
+    slug: number | null
     external: boolean | null
     chapterId: string | null
     createdAt: Date | null
@@ -25894,7 +25904,7 @@ export namespace Prisma {
   export type PageMaxAggregateOutputType = {
     id: string | null
     image: string | null
-    slug: string | null
+    slug: number | null
     external: boolean | null
     chapterId: string | null
     createdAt: Date | null
@@ -25912,6 +25922,14 @@ export namespace Prisma {
     _all: number
   }
 
+
+  export type PageAvgAggregateInputType = {
+    slug?: true
+  }
+
+  export type PageSumAggregateInputType = {
+    slug?: true
+  }
 
   export type PageMinAggregateInputType = {
     id?: true
@@ -25982,6 +26000,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: PageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: PageMinAggregateInputType
@@ -26012,6 +26042,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: PageCountAggregateInputType | true
+    _avg?: PageAvgAggregateInputType
+    _sum?: PageSumAggregateInputType
     _min?: PageMinAggregateInputType
     _max?: PageMaxAggregateInputType
   }
@@ -26019,12 +26051,14 @@ export namespace Prisma {
   export type PageGroupByOutputType = {
     id: string
     image: string | null
-    slug: string
+    slug: number
     external: boolean
     chapterId: string
     createdAt: Date
     updatedAt: Date
     _count: PageCountAggregateOutputType | null
+    _avg: PageAvgAggregateOutputType | null
+    _sum: PageSumAggregateOutputType | null
     _min: PageMinAggregateOutputType | null
     _max: PageMaxAggregateOutputType | null
   }
@@ -26105,7 +26139,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       image: string | null
-      slug: string
+      slug: number
       external: boolean
       chapterId: string
       createdAt: Date
@@ -26536,7 +26570,7 @@ export namespace Prisma {
   interface PageFieldRefs {
     readonly id: FieldRef<"Page", 'String'>
     readonly image: FieldRef<"Page", 'String'>
-    readonly slug: FieldRef<"Page", 'String'>
+    readonly slug: FieldRef<"Page", 'Int'>
     readonly external: FieldRef<"Page", 'Boolean'>
     readonly chapterId: FieldRef<"Page", 'String'>
     readonly createdAt: FieldRef<"Page", 'DateTime'>
@@ -41797,7 +41831,7 @@ export namespace Prisma {
     NOT?: PageWhereInput | PageWhereInput[]
     id?: StringFilter<"Page"> | string
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: StringFilter<"Page"> | string
+    slug?: IntFilter<"Page"> | number
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
@@ -41818,17 +41852,18 @@ export namespace Prisma {
 
   export type PageWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    chapterId_slug?: PageChapterIdSlugCompoundUniqueInput
     AND?: PageWhereInput | PageWhereInput[]
     OR?: PageWhereInput[]
     NOT?: PageWhereInput | PageWhereInput[]
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: StringFilter<"Page"> | string
+    slug?: IntFilter<"Page"> | number
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
     chapter?: XOR<ChapterScalarRelationFilter, ChapterWhereInput>
-  }, "id">
+  }, "id" | "chapterId_slug">
 
   export type PageOrderByWithAggregationInput = {
     id?: SortOrder
@@ -41839,8 +41874,10 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PageCountOrderByAggregateInput
+    _avg?: PageAvgOrderByAggregateInput
     _max?: PageMaxOrderByAggregateInput
     _min?: PageMinOrderByAggregateInput
+    _sum?: PageSumOrderByAggregateInput
   }
 
   export type PageScalarWhereWithAggregatesInput = {
@@ -41849,7 +41886,7 @@ export namespace Prisma {
     NOT?: PageScalarWhereWithAggregatesInput | PageScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Page"> | string
     image?: StringNullableWithAggregatesFilter<"Page"> | string | null
-    slug?: StringWithAggregatesFilter<"Page"> | string
+    slug?: IntWithAggregatesFilter<"Page"> | number
     external?: BoolWithAggregatesFilter<"Page"> | boolean
     chapterId?: StringWithAggregatesFilter<"Page"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
@@ -43996,7 +44033,7 @@ export namespace Prisma {
   export type PageCreateInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -44006,7 +44043,7 @@ export namespace Prisma {
   export type PageUncheckedCreateInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     chapterId: string
     createdAt?: Date | string
@@ -44016,7 +44053,7 @@ export namespace Prisma {
   export type PageUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44026,7 +44063,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     chapterId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44036,7 +44073,7 @@ export namespace Prisma {
   export type PageCreateManyInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     chapterId: string
     createdAt?: Date | string
@@ -44046,7 +44083,7 @@ export namespace Prisma {
   export type PageUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -44055,7 +44092,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     chapterId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -46062,6 +46099,22 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type IntFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntFilter<$PrismaModel> | number
+  }
+
+  export type PageChapterIdSlugCompoundUniqueInput = {
+    chapterId: string
+    slug: number
+  }
+
   export type PageCountOrderByAggregateInput = {
     id?: SortOrder
     image?: SortOrder
@@ -46070,6 +46123,10 @@ export namespace Prisma {
     chapterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type PageAvgOrderByAggregateInput = {
+    slug?: SortOrder
   }
 
   export type PageMaxOrderByAggregateInput = {
@@ -46090,6 +46147,26 @@ export namespace Prisma {
     chapterId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type PageSumOrderByAggregateInput = {
+    slug?: SortOrder
+  }
+
+  export type IntWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel>
+    in?: number[] | ListIntFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedIntFilter<$PrismaModel>
+    _min?: NestedIntFilter<$PrismaModel>
+    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type PermissionRoleListRelationFilter = {
@@ -46261,17 +46338,6 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
-  export type IntFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntFilter<$PrismaModel> | number
-  }
-
   export type PostCountOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
@@ -46311,22 +46377,6 @@ export namespace Prisma {
 
   export type PostSumOrderByAggregateInput = {
     status?: SortOrder
-  }
-
-  export type IntWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntWithAggregatesFilter<$PrismaModel> | number
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedFloatFilter<$PrismaModel>
-    _sum?: NestedIntFilter<$PrismaModel>
-    _min?: NestedIntFilter<$PrismaModel>
-    _max?: NestedIntFilter<$PrismaModel>
   }
 
   export type PostReactionUserIdCommentIdCompoundUniqueInput = {
@@ -48147,6 +48197,14 @@ export namespace Prisma {
     connect?: ChapterWhereUniqueInput
   }
 
+  export type IntFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type ChapterUpdateOneRequiredWithoutPagesNestedInput = {
     create?: XOR<ChapterCreateWithoutPagesInput, ChapterUncheckedCreateWithoutPagesInput>
     connectOrCreate?: ChapterCreateOrConnectWithoutPagesInput
@@ -48435,14 +48493,6 @@ export namespace Prisma {
     connectOrCreate?: PostCommentCreateOrConnectWithoutReferenceInput | PostCommentCreateOrConnectWithoutReferenceInput[]
     createMany?: PostCommentCreateManyReferenceInputEnvelope
     connect?: PostCommentWhereUniqueInput | PostCommentWhereUniqueInput[]
-  }
-
-  export type IntFieldUpdateOperationsInput = {
-    set?: number
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
   }
 
   export type UserUpdateOneRequiredWithoutPostsNestedInput = {
@@ -51500,7 +51550,7 @@ export namespace Prisma {
   export type PageCreateWithoutChapterInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51509,7 +51559,7 @@ export namespace Prisma {
   export type PageUncheckedCreateWithoutChapterInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -51801,7 +51851,7 @@ export namespace Prisma {
     NOT?: PageScalarWhereInput | PageScalarWhereInput[]
     id?: StringFilter<"Page"> | string
     image?: StringNullableFilter<"Page"> | string | null
-    slug?: StringFilter<"Page"> | string
+    slug?: IntFilter<"Page"> | number
     external?: BoolFilter<"Page"> | boolean
     chapterId?: StringFilter<"Page"> | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
@@ -58121,7 +58171,7 @@ export namespace Prisma {
   export type PageCreateManyChapterInput = {
     id?: string
     image?: string | null
-    slug: string
+    slug: number
     external?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58155,7 +58205,7 @@ export namespace Prisma {
   export type PageUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58164,7 +58214,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58173,7 +58223,7 @@ export namespace Prisma {
   export type PageUncheckedUpdateManyWithoutChapterInput = {
     id?: StringFieldUpdateOperationsInput | string
     image?: NullableStringFieldUpdateOperationsInput | string | null
-    slug?: StringFieldUpdateOperationsInput | string
+    slug?: IntFieldUpdateOperationsInput | number
     external?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
