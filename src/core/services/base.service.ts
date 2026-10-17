@@ -1,9 +1,7 @@
 import { AllService } from '../ports/allService'
-import { BaseFilterParams, FilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
-import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
@@ -46,7 +44,7 @@ export abstract class BaseService<
   ) {}
 
   private buildFindAllOptions(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): FindOptions<TEntity> {
@@ -54,7 +52,7 @@ export abstract class BaseService<
     if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
 
     return FindOptionsBuilder.create<TEntity>()
-      .where(new QueriesFilter().giveWhere(filters || {}))
+      .where(filters ?? {})
       .select(this.defaultModelSelection)
       .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
@@ -63,7 +61,7 @@ export abstract class BaseService<
   }
 
   async findAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
@@ -72,7 +70,7 @@ export abstract class BaseService<
   }
 
   async readAll(
-    filters?: FilterParams<TEntity>,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
     sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]> {
@@ -81,6 +79,12 @@ export abstract class BaseService<
     return this.cached('list', options, () =>
       this.repository.findAndCount(options)
     )
+  }
+
+  async findOne(find: FindOneOptions<TEntity>): Promise<TEntity | null> {
+    if (!find.select) find.select = this.defaultModelSelection
+
+    return await this.repository.findOne(find)
   }
 
   async findOneById(
@@ -115,10 +119,12 @@ export abstract class BaseService<
 
   async readOneBySlug(
     slug: string,
-    find: Omit<FindOneOptions<TEntity>, 'where'>
+    find?: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
-    if (find.include) find.include = this.applyUserSelection(find.include)
-    const options: FindOneOptions<TEntity> = { where: { slug }, ...find }
+    const findOptions = { ...find }
+    if (findOptions.include)
+      findOptions.include = this.applyUserSelection(findOptions.include)
+    const options: FindOneOptions<TEntity> = { where: { slug }, ...findOptions }
 
     return await this.cached('one', options, () => this.findOneOrFail(options))
   }
@@ -181,7 +187,7 @@ export abstract class BaseService<
     if (!updatedItem)
       throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
 
-    this.invalidateCache()
+    await this.invalidateCache()
     return updatedItem
   }
 
@@ -205,7 +211,7 @@ export abstract class BaseService<
     if (!updatedItem)
       throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
 
-    this.invalidateCache()
+    await this.invalidateCache()
     return updatedItem
   }
 
@@ -236,19 +242,23 @@ export abstract class BaseService<
         404
       )
 
-    // TODO: after moving increaseViews method to manga service and chapter service, remove this line
-    this.increaseViews(item.id)
     return item
   }
 
-  // TODO: move this method to manga service and chapter service, because not all entities have views property
-  private async increaseViews(id: string): Promise<void> {
-    if (this.table === 'manga' || this.table === 'chapter')
-      await this.repository.increment({
-        where: { id },
-        propertyPath: 'views',
-        value: 1
-      })
+  async incrementBy({
+    where,
+    field,
+    value
+  }: {
+    where: WhereCondition<TEntity>
+    field: keyof TEntity
+    value: number
+  }) {
+    await this.repository.increment({
+      where,
+      field: field,
+      value
+    })
   }
 
   private applyUserSelection(
