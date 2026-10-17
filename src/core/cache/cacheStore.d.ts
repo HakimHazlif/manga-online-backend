@@ -9,10 +9,14 @@ export interface CacheStore {
   mget(keys: string[]): Promise<(string | null)[]>
 
   /** Writes a value. Without `ttlSeconds` (or with 0) the key never expires. */
-  set(key: string, value: string, ttlSeconds?: number): Promise<void>
+  set(key: string, value: string, ttlSeconds?: number): Promise<'OK' | null>
 
   /** Writes a value only when the key does not exist yet. */
-  setIfAbsent(key: string, value: string): Promise<void>
+  setIfAbsent(
+    key: string,
+    value: string,
+    ttlSeconds?: number
+  ): Promise<'OK' | null>
 
   /** Deletes every key that starts with `prefix`; returns how many were deleted. */
   deleteByPrefix(prefix: string): Promise<number>
