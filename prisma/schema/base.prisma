@@ -5,9 +5,11 @@
 
 generator client {
   provider = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
   output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  extensions = [pg_trgm]
 }
