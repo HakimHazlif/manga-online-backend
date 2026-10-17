@@ -92,6 +92,7 @@ export class OrmModuleFactory {
           'Comment',
           'CommentImage',
           'Manga',
+          'Status',
           'AuthorManga',
           'Page',
           'Permission',
