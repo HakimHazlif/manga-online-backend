@@ -7,7 +7,7 @@ import catchAsync from '../../utils/catchAsync'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { IncludeConfig } from '../ports/RepositoryOptions'
+import { IncludeConfig, WhereCondition } from '../ports/RepositoryOptions'
 
 export abstract class BaseController<
   TEntity,
@@ -16,7 +16,7 @@ export abstract class BaseController<
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: FilterParams<TEntity> = res.locals.filterQueries
+    const filters: WhereCondition<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<TEntity> = res.locals.sorting
 
@@ -71,6 +71,17 @@ export abstract class BaseController<
   create = catchAsync(async (req, res, next) => {
     const newItem = req.body
 
+    const item = await this.service.createOne(newItem)
+
+    new CreatedResponse(res, item).send()
+  })
+
+  // This method require always authController.authProtect middleware before
+  createAsOwner = catchAsync(async (req, res, next) => {
+    const userId = req.user?.id
+    if (!userId) throw new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403)
+
+    const newItem: Partial<TEntity> = { ...req.body, userId }
     const item = await this.service.createOne(newItem)
 
     new CreatedResponse(res, item).send()
