@@ -1,6 +1,5 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { FindMangaParams } from './dto/find-manga.params'
 import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { IManga, MangaStatics } from './manga.interface'
@@ -47,7 +46,7 @@ export class MangaService extends BaseService<IManga> {
   }
 
   private async getTotalCount(
-    filters?: FilterParams<IManga>,
+    filters?: WhereCondition<IManga>,
     search?: string
   ): Promise<number> {
     const query = FindOptionsBuilder.create<IManga>()
@@ -146,7 +145,7 @@ export class MangaService extends BaseService<IManga> {
   }
 
   private async getFilteredSortedAndPaginatedManga(
-    filters?: FilterParams<IManga>,
+    filters?: WhereCondition<IManga>,
     pagination?: PaginationParams,
     sorting?: SortingParams<IManga>,
     search?: string
@@ -159,10 +158,7 @@ export class MangaService extends BaseService<IManga> {
 
     if (search)
       query.andWhere({
-        OR: [
-          { name: Op.like(`%${search}%`) },
-          { otherNames: Op.like(`%${search}%`) }
-        ]
+        OR: [{ name: Op.ilike(search) }, { otherNames: Op.ilike(search) }]
       })
 
     // orderBy
