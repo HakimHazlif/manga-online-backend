@@ -2,9 +2,12 @@ import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 import { validateDto } from './validateDto.helper'
 
-export const validateBodyDto = (dtoClass: any) =>
+export const validateBodyDto = (
+  dtoClass: any,
+  { allowEmptyObject = false }: { allowEmptyObject?: boolean } = {}
+) =>
   catchAsync(async (req, res, next) => {
-    if (Object.keys(req.body).length === 0)
+    if (Object.keys(req.body).length === 0 && !allowEmptyObject)
       return next(
         new AppError('طلب سيء: طلبك فارغ. رجاء قدم الحقول المطلوبة', 400)
       )

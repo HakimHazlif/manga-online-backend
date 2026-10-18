@@ -84,7 +84,7 @@ router
     permissionController.restrictTo('edit_chapter'),
     validRequiredParams(),
     chapterController.strictToOwner,
-    validateBodyDto(UpdateChapterDto),
+    validateBodyDto(UpdateChapterDto, { allowEmptyObject: true }),
     chapterController.update
   )
   .delete(

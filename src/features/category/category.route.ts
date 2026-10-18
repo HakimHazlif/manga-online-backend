@@ -51,7 +51,7 @@ router
   .patch(
     permissionController.restrictTo('edit_category'),
     validRequiredParams(),
-    validateBodyDto(UpdateCategoryDto),
+    validateBodyDto(UpdateCategoryDto, { allowEmptyObject: true }),
     categoryController.update
   )
   .delete(

@@ -16,6 +16,9 @@ router
   .get(bookmarkController.getOneOwn)
   .post(validateBodyDto(BookmarkDto), bookmarkController.addToList)
   .delete(bookmarkController.removeFromList)
-  .patch(validateBodyDto(BookmarkDto), bookmarkController.updateStatus)
+  .patch(
+    validateBodyDto(BookmarkDto, { allowEmptyObject: true }),
+    bookmarkController.updateStatus
+  )
 
 export default router

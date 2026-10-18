@@ -116,7 +116,7 @@ export function createCommentRouter(
       authController.authProtect,
       permissionController.restrictTo('edit_comment'),
       validRequiredParams(requiredParams),
-      validateBodyDto(UpdateCommentDto),
+      validateBodyDto(UpdateCommentDto, { allowEmptyObject: true }),
       commentController.updateOwnComment
     )
     .delete(

@@ -23,7 +23,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('edit_chapter'),
     validRequiredParams(),
-    validateBodyDto(UpdatePageDto),
+    validateBodyDto(UpdatePageDto, { allowEmptyObject: true }),
     pageController.update
   )
   .delete(
