@@ -1,4 +1,5 @@
 import {
+  IsInt,
   IsNumber,
   IsOptional,
   IsString,
@@ -26,7 +27,8 @@ export class FindPostParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Type(() => Number)
+  @IsInt()
   status?: string
 
   @Expose()

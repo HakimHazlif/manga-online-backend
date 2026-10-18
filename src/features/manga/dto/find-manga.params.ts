@@ -7,7 +7,7 @@ import {
   MinLength
 } from 'class-validator'
 import { BaseFilterParams, FindParams } from '../../../common/filter.params'
-import { Expose, Type } from 'class-transformer'
+import { Expose, Transform, Type } from 'class-transformer'
 
 export class FindMangaParams extends FindParams {
   @Expose()
@@ -42,22 +42,37 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
   @IsBoolean()
   cover?: boolean
 
   @Expose()
   @IsOptional()
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
   @IsBoolean()
   hot?: boolean
 
   @Expose()
   @IsOptional()
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
   @IsBoolean()
   caution?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[0-9]+$/)
   releaseDate?: string
 
   @Expose()

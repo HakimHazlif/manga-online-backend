@@ -60,52 +60,6 @@ export class ChapterService extends BaseService<IChapter> {
         }
       })
     })
-
-    // const filterObj = filters || {}
-    // if (search?.trim()) {
-    //   filterObj.name = '[contains]' + search
-    // }
-    // const queryFilters = new QueriesFilter()
-    // const whereClause = queryFilters.giveRawWhereClause(filterObj, 'c')
-    // const subWhereClause = queryFilters.giveRawWhereClause(filterObj, 'cc')
-
-    // let rawSqlString: string = `
-    //     SELECT c.*,
-    //       (
-    //         SELECT COUNT(cc.id) FROM chapter cc
-    //         ${subWhereClause.clause ? `WHERE ${subWhereClause.clause}` : ''}
-    //       ) count
-    //     FROM chapter c
-    //     ${whereClause.clause ? `WHERE ${whereClause.clause}` : ''}
-    //     GROUP BY c.id
-    //   `
-    // let sqlParamters: any[] = [
-    //   ...whereClause.parameters,
-    //   ...subWhereClause.parameters
-    // ]
-
-    // // orderBy
-    // if (sorting) {
-    //   if (sorting.sortBy === 'number') {
-    //     rawSqlString += ` ORDER BY CAST(c.number AS UNSIGNED) ${sorting.sortOrder}`
-    //   } else {
-    //     rawSqlString += ` ORDER BY c.${toSnakeCase(sorting.sortBy)} ${sorting.sortOrder}`
-    //   }
-    // }
-
-    // // pagination
-
-    // rawSqlString += ' LIMIT ? OFFSET ?'
-    // sqlParamters = [
-    //   ...sqlParamters,
-    //   pagination?.limit ?? 20,
-    //   pagination?.offset ?? 0
-    // ]
-
-    // const result = await this.ormModule.sqlQuery(rawSqlString, sqlParamters)
-
-    // return [camelizeSqlResult(result), Number(result[0].count)]
-    // // return this.repository.findAndCount(query.build())
   }
 
   async findBySlug(slug: string, mangaId: string) {
