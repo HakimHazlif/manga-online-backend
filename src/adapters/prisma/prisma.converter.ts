@@ -13,7 +13,8 @@ import {
   RelationSelectorConfig
 } from './prisma.selectors'
 import { PrismaFindArgs } from './prisma.args'
-import { LiteralObject } from '../../core/ports/args'
+import { LiteralObject, Primitive } from '../../core/ports/args'
+import { PrismaCreateArgs } from './prisma.methodArgs'
 
 /**
  * PrismaConverter
@@ -329,5 +330,46 @@ export class PrismaConverter {
       transforms.reduce((acc, transform) => transform.refine(acc), row)
 
     return Array.isArray(data) ? data.map(applyToOne) : applyToOne(data)
+  }
+
+  convertCreate<T>({
+    data
+  }: {
+    data: Partial<T> | Partial<T>[]
+  }): PrismaCreateArgs {
+    return {
+      data: this.convertCreateData(data)
+    }
+  }
+
+  convertCreateData<T>(data: Partial<T>): LiteralObject | null
+  convertCreateData<T>(data: Partial<T>[]): LiteralObject[] | null
+  convertCreateData<T>(
+    data: Partial<T> | Partial<T>[]
+  ): LiteralObject | LiteralObject[] | null {
+    if (Array.isArray(data)) {
+      const converted = data.map((el) => this.convertCreateData(el))
+      return converted.filter((el) => el !== null)
+    }
+
+    const result: LiteralObject | LiteralObject[] = {}
+
+    Object.entries(data).forEach(([key, value]) => {
+      if (value === null || value === undefined) {
+        result[key] = value
+      } else if (Array.isArray(value)) {
+        result[key] = {
+          create: this.convertCreateData(value)
+        }
+      } else if (typeof value === 'object' && !(value instanceof Date)) {
+        result[key] = {
+          create: this.convertCreateData(value)
+        }
+      } else {
+        result[key] = value as Primitive
+      }
+    })
+
+    return result
   }
 }

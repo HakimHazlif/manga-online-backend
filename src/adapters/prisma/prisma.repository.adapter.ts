@@ -222,11 +222,10 @@ export class PrismaRepositoryAdapter<
   }
 
   async createOne(options: { data: Partial<TEntity> }): Promise<TEntity> {
-    const args: PrismaCreateArgs = {
-      data: options.data
-    }
+    const args: PrismaCreateArgs = this.converter.convertCreate(options)
+
     try {
-      console.log('Repository: create data:', args)
+      console.log('Repository: create one args:', args)
       return this.delegate.create(args)
     } catch (error) {
       console.log('Repository: create Error:', error)
@@ -235,11 +234,10 @@ export class PrismaRepositoryAdapter<
   }
 
   async createMany(options: { data: Partial<TEntity>[] }): Promise<TEntity[]> {
-    // See assumption 3.
+    const args: PrismaCreateArgs = this.converter.convertCreate(options)
     try {
-      const args: PrismaCreateArgs = {
-        data: options.data
-      }
+      console.log('Repository: create many args:', args)
+
       return this.delegate.createManyAndReturn(args)
     } catch (error) {
       console.log('Repository: createMany Error:', error)
