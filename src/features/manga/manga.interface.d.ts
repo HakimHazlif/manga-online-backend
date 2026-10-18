@@ -1,3 +1,5 @@
+import { ICategoryManga } from '../category/categoryManga.interface'
+
 export interface IManga {
   id: string
 
@@ -37,7 +39,7 @@ export interface IManga {
 
   authors: IAuthor[]
 
-  categories: ICategory[]
+  categoryManga: ICategoryManga[]
 
   chapters: IChapter[]
 
