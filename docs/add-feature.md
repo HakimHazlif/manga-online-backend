@@ -350,7 +350,7 @@ export { commentService, commentController }
 
 #### Wire the Controller to a Router
 
-Besides `FindChapterParams` and `SortChapterParams` (the sort DTO that whitelists `sortBy`, see [Query Parameters](./query-params.md#creating-a-sort-dto)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()` (or `validRequiredParams(SomeParamsDto)` when the route has several params), and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto` (pass a `transform` as the second argument to add range filters, see [Range Filters](./query-params.md#range-filters-buildwhere-and-addrange)), `applyPagination` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`. A route that creates a row owned by the user uses `createAsOwner` instead of `create`, and a route that changes a row owned by a user adds the ownership middleware after the validation (see [Ownership Checks](./controller-layer.md#ownership-checks)). `applyPagination` rejects a `page` below 1 and a `limit` outside 1 to 100 with a `400`. Add `applyCache` to a public GET route to read through the cache (see [Caching](./cache.md)).
+Besides `FindChapterParams` and `chapterSortingParams` (the list of fields `sortBy` accepts, see [Query Parameters](./query-params.md#declaring-the-allowed-fields)), the router uses `CreateChapterDto` and `UpdateChapterDto` (keep the DTOs in the feature's `dto/` folder), `validRequiredParams()` (or `validRequiredParams(SomeParamsDto)` when the route has several params), and `permissionController.restrictTo('...')` for permissions (placed right after `authProtect`, before any other middleware). The list route needs `validateFilterDto` (pass a `transform` as the second argument to add range filters, see [Range Filters](./query-params.md#range-filters-buildwhere-and-addrange)), `applyPagination` and `applySortingParams(...)` because `findAll` reads their results from `res.locals`. A route that creates a row owned by the user uses `createAsOwner` instead of `create`, and a route that changes a row owned by a user adds the ownership middleware after the validation (see [Ownership Checks](./controller-layer.md#ownership-checks)). `applyPagination` rejects a `page` below 1 and a `limit` outside 1 to 100 with a `400`. Add `applyCache` to a public GET route to read through the cache (see [Caching](./cache.md)).
 
 ```ts
 import express from 'express'
@@ -365,7 +365,7 @@ router
   .get(
     validateFilterDto(FindChapterParams),
     applyPagination(),
-    applySortingParams(SortChapterParams),
+    applySortingParams(chapterSortingParams),
     applyCache, // optional: read through the cache (import it from middlewares/applyCache)
     chapterController.findAll
   )
@@ -417,7 +417,7 @@ router.get(
   '/:authorId/type/:type/manga',
   validRequiredParams(RequiredAuthorManga),
   applyPagination,
-  applySortingParams(SortAuthorParams),
+  applySortingParams(authorSortingParams),
   applyCache,
   authorController.findAuthorManga
 )

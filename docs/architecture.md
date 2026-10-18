@@ -137,7 +137,7 @@ router
   .get(
     validateFilterDto(FindMangaParams),
     applyPagination,
-    applySortingParams(SortMangaParams),
+    applySortingParams(mangaSortingParams),
     mangaController.findAll
   )
   .post(

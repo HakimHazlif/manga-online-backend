@@ -268,7 +268,7 @@ router.get(
   '/',
   validateFilterDto(FindChapterParams, transformChapterFilter),
   applyPagination,
-  applySortingParams(SortChapterParams),
+  applySortingParams(chapterSortingParams),
   chapterController.findAll
 )
 ```
@@ -296,7 +296,7 @@ router.get(
   '/',
   validateFilterDto(FindChapterParams, transformChapterFilter),
   applyPagination,
-  applySortingParams(SortChapterParams),
+  applySortingParams(chapterSortingParams),
   chapterController.findAll
 )
 ```
@@ -393,7 +393,7 @@ router.get(
   searchRateLimit, // 30 requests per minute per IP (SEARCH_RATE_LIMIT)
   validateSearchQuery, // 400 when the search text is invalid
   applyPagination,
-  applySortingParams(SortChapterParams),
+  applySortingParams(chapterSortingParams),
   chapterController.findBySearch
 )
 ```
@@ -491,13 +491,6 @@ export class ClientPaginationParams {
 
 ```ts
 import { IsEnum, IsOptional } from 'class-validator'
-import { BaseFilterParams } from './filter.params'
-
-// Base class of every sort DTO: the fields any entity can be sorted by
-export class SortByParams implements BaseFilterParams {
-  createdAt?: string
-  updatedAt?: string
-}
 
 export class SortingParams<T = unknown> {
   @IsOptional()
@@ -509,7 +502,7 @@ export class SortingParams<T = unknown> {
 }
 ```
 
-`SortingParams<T>` has **no constraint on `T`**, so `SortingParams<TEntity>` compiles in `BaseController` and `BaseService` for any entity type. (A `T extends SortByParams` constraint would reject entities, because entity dates are `Date` while `SortByParams` uses strings.) The default `'createdAt'` stays assignable thanks to the `| 'createdAt'` union, and `Extract<keyof T, string>` keeps `sortBy` a string. The values that are actually allowed at runtime are decided by the sort DTO passed to `applySortingParams` (see below), not by the type parameter.
+`SortingParams<T>` has **no constraint on `T`**, so `SortingParams<TEntity>` compiles in `BaseController` and `BaseService` for any entity type. The default `'createdAt'` stays assignable thanks to the `| 'createdAt'` union, and `Extract<keyof T, string>` keeps `sortBy` a string. The values that are actually allowed at runtime are the ones in the list passed to `applySortingParams` (see below), not the type parameter.
 
 | Class                    | Property    | Default       | Rules                                       |
 | ------------------------ | ----------- | ------------- | ------------------------------------------- |
@@ -517,7 +510,7 @@ export class SortingParams<T = unknown> {
 | `ClientPaginationParams` | `page`      | `1`           | integer, minimum 1                          |
 | `PaginationParams`       | `limit`     | `20`          | the validated `limit` (internal)            |
 | `PaginationParams`       | `offset`    | `0`           | computed from `page` and `limit` (internal) |
-| `SortingParams<T>`       | `sortBy`    | `'createdAt'` | must be a property of the route's sort DTO  |
+| `SortingParams<T>`       | `sortBy`    | `'createdAt'` | must be in the route's allowed list         |
 | `SortingParams<T>`       | `sortOrder` | `'DESC'`      | `'ASC'` or `'DESC'`                         |
 
 The client never sends `offset`: it sends `page`, and the middleware computes the offset.
@@ -533,12 +526,12 @@ router.get(
   '/',
   validateFilterDto(FindMangaParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   mangaController.findAll
 )
 ```
 
-`applyPagination` is a ready-made middleware (use it **without** calling it), while `applySortingParams` is a factory that receives the sort DTO class of the feature.
+`applyPagination` is a ready-made middleware (use it **without** calling it), while `applySortingParams` is a factory that receives the list of fields the feature allows as `sortBy`.
 
 #### `applyPagination`
 
@@ -573,22 +566,20 @@ export const applyPagination = catchAsync(async (req, res, next) => {
 
 #### `applySortingParams`: whitelisting `sortBy`
 
-`sortBy` ends up in the database query, so it must never be passed through unchecked. `applySortingParams` accepts only the properties declared in a **sort DTO**; any other value falls back to `createdAt`. This prevents injection through the `sortBy` parameter.
+`sortBy` ends up in the database query, so it must never be passed through unchecked. `applySortingParams` is a factory that receives the **list of fields** the route allows; any other value falls back to `createdAt`. This prevents injection through the `sortBy` parameter.
 
 | Query param | Default     | Result                                                                      |
 | ----------- | ----------- | --------------------------------------------------------------------------- |
-| `sortBy`    | `createdAt` | `sorting.sortBy`, only if it is a property of the sort DTO                  |
+| `sortBy`    | `createdAt` | `sorting.sortBy`, only if it is in the allowed list                         |
 | `sortOrder` | `DESC`      | `sorting.sortOrder` (`ASC` or `DESC`; any other value falls back to `DESC`) |
 
 ```ts
-export const applySortingParams = <T extends SortByParams>(
-  DtoClass: new () => T
+export const applySortingParams = <T extends LiteralObject>(
+  allowed: Extract<keyof T, string>[]
 ) =>
   catchAsync(async (req, res, next) => {
-    const allowed = Object.keys(new DtoClass()) as Extract<keyof T, string>[]
-    const requested = extractSortBy(req)
+    let requested: string = extractSortBy(req)
 
-    // Only a key declared in the sort DTO is accepted; otherwise default to 'createdAt'
     const sortBy = allowed.find((key) => key === requested) ?? 'createdAt'
 
     const sortOrder = req.query.sortOrder
@@ -622,23 +613,41 @@ export const extractSortBy = (req: HttpRequest): string => {
 
 `extractSortBy` normalizes the different shapes Express can produce for `req.query.sortBy` (string, array, nested object) into a single string.
 
-The requested value is matched against the DTO's keys with `find`, so `sortBy` is typed as a valid key (`Extract<keyof T, string> | 'createdAt'`) without casting user input.
+The requested value is matched against the list with `find`, so `sortBy` is typed as a valid key (`Extract<keyof T, string> | 'createdAt'`) without casting user input.
 
-#### Creating a sort DTO
+#### Declaring the allowed fields
 
-Create a class that extends `SortByParams` (which already provides `createdAt` and `updatedAt`) and declare **only** the fields clients may sort by:
+Each feature exports one array, typed with its entity interface, that lists **only** the fields clients may sort by:
 
 ```ts
-export class SortChapterParams extends SortByParams {
-  slug?: string
-  name?: string
-  number?: string
-  volume?: string
-  views?: number
-}
+export const chapterSortingParams: Extract<keyof IChapter, string>[] = [
+  'slug',
+  'name',
+  'number',
+  'volume',
+  'views'
+  ...commonSortingParams
+]
 ```
 
-The whitelist is built from the keys of `new SortChapterParams()`, so the DTO properties must exist at runtime. This is the case when `useDefineForClassFields` is enabled (the default for an ES2022 or newer target); otherwise give the properties initial values.
+> `commonSortingParams` is a list contains **common fields**. they are basically `createdAt` and `updatedAt`
+
+The route passes it to the middleware:
+
+```ts
+router.get(
+  '/',
+  validateFilterDto(FindChapterParams, transformChapterFilter),
+  applyPagination,
+  applySortingParams(allowedChapterSortBy),
+  chapterController.findAll
+)
+```
+
+- The type annotation makes the compiler reject a name that is not a property of the entity.
+- `createdAt` is always sortable: it is the default used when `sortBy` is missing or not in the list.
+- Any other field, `updatedAt` included, must be listed to be sortable.
+- The same array can be shared by every route of the feature that sorts the same entity (list, search, ...).
 
 ### Accessing Pagination and Sorting in Controllers
 

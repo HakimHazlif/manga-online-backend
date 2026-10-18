@@ -194,7 +194,7 @@ For detailed documentation, see [Error Handling](./error-handling.md).
 
 #### Filter and Pagination Middleware
 
-`validateFilterDto(Dto, transform?)` validates the query-string filters against a DTO, builds a `WhereCondition<T>` with `buildWhere` (the optional `transform` adds the feature's range filters) and stores it in `res.locals.filterQueries`. `applyPagination` stores `res.locals.pagination` (it validates `page` and `limit`, and answers `400` when they are out of range; see [Query Parameters](./query-params.md#applypagination)), and `applySortingParams(SortDto)` stores `res.locals.sorting` with `sortBy` limited to the fields declared in the sort DTO. `findAll` reads all three.
+`validateFilterDto(Dto, transform?)` validates the query-string filters against a DTO, builds a `WhereCondition<T>` with `buildWhere` (the optional `transform` adds the feature's range filters) and stores it in `res.locals.filterQueries`. `applyPagination` stores `res.locals.pagination` (it validates `page` and `limit`, and answers `400` when they are out of range; see [Query Parameters](./query-params.md#applypagination)), and `applySortingParams(allowed)` stores `res.locals.sorting` with `sortBy` limited to the `allowed` list of fields. `findAll` reads all three.
 
 ```ts
 // In your routes file
@@ -202,7 +202,7 @@ router.get(
   '/',
   validateFilterDto(FindMangaParams), // Validates the query string and builds a WhereCondition
   applyPagination, // Parses ?page=1&limit=10
-  applySortingParams(SortMangaParams), // Parses ?sortBy=createdAt&sortOrder=DESC (sortBy limited to the sort DTO's fields)
+  applySortingParams(mangaSortingParams), // Parses ?sortBy=createdAt&sortOrder=DESC (sortBy limited to the allowed fields)
   mangaController.findAll
 )
 ```
@@ -332,7 +332,7 @@ router.get(
   '/',
   validateFilterDto(FindMangaParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   mangaController.findAll // ← Direct use of parent method
 )
 ```
