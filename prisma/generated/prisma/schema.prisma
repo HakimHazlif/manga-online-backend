@@ -53,7 +53,7 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga CategoryManga[]
+  categoryManga CategoryManga[]
 
   @@map("category")
 }
@@ -62,7 +62,8 @@ model CategoryManga {
   mangaId    String @map("manga_id")
   categoryId String @map("category_id")
 
-  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_categoryManga")
+  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_categoryManga")
+
   category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade, map: "fk_categoryId_category_categoryManga")
 
   @@id([mangaId, categoryId])
@@ -386,8 +387,8 @@ model Manga {
   posts     Post[]
   comments  MangaComment[]
 
-  categories CategoryManga[]
-  authors    AuthorManga[]
+  categoyManga CategoryManga[]
+  authors      AuthorManga[]
 
   @@index([name], map: "indx_name")
   @@index([otherNames], map: "indx_otherNames")
