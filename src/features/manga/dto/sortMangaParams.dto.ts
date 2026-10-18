@@ -1,4 +1,7 @@
-import { SortByParams } from '../../../common/sorting.params'
+import {
+  commonSortingParams,
+  SortByParams
+} from '../../../common/sorting.params'
 
 export class SortMangaParams extends SortByParams {
   name?: string
@@ -11,3 +14,12 @@ export class SortMangaParams extends SortByParams {
 
   releaseDate?: string
 }
+
+export const mangaSortingParams = [
+  'name',
+  'slug',
+  'author',
+  'artist',
+  'releaseDate',
+  ...commonSortingParams
+]

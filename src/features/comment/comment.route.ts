@@ -17,7 +17,7 @@ import {
   applyPagination,
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
-import { SortCommentParams } from './dto/sortComment.dto'
+import { commonSortingParams } from '../../common/sorting.params'
 
 /* 
 chapters/:id/comments (GET - POST)
@@ -66,7 +66,7 @@ export function createCommentRouter(
       // read comments of a manga, chapter, and post
       validRequiredParams(),
       applyPagination,
-      applySortingParams(SortCommentParams),
+      applySortingParams(commonSortingParams),
       authController.getCurrentUser,
       commentController.getUserScopedCommentsByResource
     )
@@ -89,7 +89,7 @@ export function createCommentRouter(
     restrictToUser,
     validRequiredParams(),
     applyPagination,
-    applySortingParams(SortCommentParams),
+    applySortingParams(commonSortingParams),
     commentController.getAllCommentsByResource
   )
 
@@ -154,7 +154,7 @@ export function createCommentRouter(
     '/:commentId/replies',
     validRequiredParams(requiredParams),
     applyPagination,
-    applySortingParams(SortCommentParams),
+    applySortingParams(commonSortingParams),
     authController.getCurrentUser,
     commentController.getUserScopedCommentsByResource
   )
@@ -167,7 +167,7 @@ export function createCommentRouter(
     restrictToUser,
     validRequiredParams(requiredParams),
     applyPagination,
-    applySortingParams(SortCommentParams),
+    applySortingParams(commonSortingParams),
     commentController.getAllCommentsByResource
   )
 

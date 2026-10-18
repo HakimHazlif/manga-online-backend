@@ -1,4 +1,7 @@
-import { SortByParams } from '../../../common/sorting.params'
+import {
+  commonSortingParams,
+  SortByParams
+} from '../../../common/sorting.params'
 import { IChapter } from '../chapter.interface'
 
 export class SortChapterParams extends SortByParams {
@@ -9,10 +12,11 @@ export class SortChapterParams extends SortByParams {
   views?: number
 }
 
-export const allowedChapterSortBy: Extract<keyof IChapter, string>[] = [
+export const chapterSortingParams = [
   'slug',
   'name',
   'number',
   'volume',
-  'views'
+  'views',
+  ...commonSortingParams
 ]

@@ -14,8 +14,11 @@ import {
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { mangaController } from '../manga/manga.module'
 import { FindMangaByCategoryId } from './dto/catergoryParam.dto'
-import { SortMangaParams } from '../manga/dto/sortMangaParams.dto'
-import { SortCategoryParams } from './dto/sortCategory.params'
+import {
+  mangaSortingParams,
+  SortMangaParams
+} from '../manga/dto/sortMangaParams.dto'
+import { categorySotringParams } from './dto/sortCategory.params'
 
 const router = express.Router()
 
@@ -24,7 +27,7 @@ router
   .get(
     validateFilterDto(FindCategoryParams),
     applyPagination,
-    applySortingParams(SortCategoryParams),
+    applySortingParams(categorySotringParams),
     categoryController.findAll
   )
   .post(
@@ -38,7 +41,7 @@ router.get(
   '/:id/manga',
   validRequiredParams(FindMangaByCategoryId),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   mangaController.getByCategoryId
 )
 

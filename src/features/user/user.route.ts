@@ -11,7 +11,7 @@ import {
   applyPagination,
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
-import { SortUserParams } from './dto/sortUserParams.dto'
+import { SortUserParams, userSortingParams } from './dto/sortUserParams.dto'
 
 const router = express.Router()
 
@@ -36,7 +36,7 @@ router.get(
   '/',
   setUserFilter,
   applyPagination,
-  applySortingParams(SortUserParams),
+  applySortingParams(userSortingParams),
   userController.findAllUser
 )
 

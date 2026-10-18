@@ -13,7 +13,7 @@ import { authController } from '../user/auth/auth.module'
 import { FindAuthorParams } from './dto/find-author.params'
 import { LinkAuthorMangaDto } from './dto/link-author-manga.dto'
 import { applyCache } from '../../middlewares/applyCache'
-import { SortAuthorParams } from './dto/sort-author-params.dto'
+import { authorSortingParams } from './dto/sort-author-params.dto'
 import { RequiredAuthorManga } from './dto/requiredAuthor.params'
 
 const router = express.Router()
@@ -23,7 +23,7 @@ router
   .get(
     validateFilterDto(FindAuthorParams),
     applyPagination,
-    applySortingParams(SortAuthorParams),
+    applySortingParams(authorSortingParams),
     applyCache,
     authorController.findAll
   )
@@ -46,7 +46,7 @@ router.get(
   '/:authorId/type/:type/manga',
   validRequiredParams(RequiredAuthorManga),
   applyPagination,
-  applySortingParams(FindAuthorParams),
+  applySortingParams(authorSortingParams),
   authorController.findAuthorManga
 )
 

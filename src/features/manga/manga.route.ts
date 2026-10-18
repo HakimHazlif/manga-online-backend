@@ -26,7 +26,7 @@ import {
   applyPagination,
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
-import { SortMangaParams } from './dto/sortMangaParams.dto'
+import { mangaSortingParams } from './dto/sortMangaParams.dto'
 import { transformMangaFilter } from './util/transformMangaFilter'
 import { applyCache } from '../../middlewares/applyCache'
 
@@ -45,7 +45,7 @@ router
     // add transform callback if it is necessary
     validateFilterDto(FindMangaParams, transformMangaFilter),
     applyPagination,
-    applySortingParams(SortMangaParams),
+    applySortingParams(mangaSortingParams),
     applyCache,
     mangaController.findAll
   )
@@ -61,7 +61,7 @@ router.get(
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   bookmarkController.getAllOwn
 )
 router.get(
@@ -69,7 +69,7 @@ router.get(
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   favoriteController.getAllOwn
 )
 router.get(
@@ -77,7 +77,7 @@ router.get(
   authController.authProtect,
   validateFilterDto(FindRatingParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   ratingController.findAllOwn
 )
 
@@ -100,7 +100,7 @@ router.get(
   validRequiredParams(requiredParams),
   validateFilterDto(FindChapterParams),
   applyPagination,
-  applySortingParams(SortMangaParams),
+  applySortingParams(mangaSortingParams),
   mangaController.getMangaByItsSlug,
   chapterController.getMangaChapters
 )

@@ -1,4 +1,6 @@
+import { commonSortingParams } from '../../../common/sorting.params'
 import { FindAuthorParams } from './find-author.params'
-import { IsOptional } from 'class-validator'
 
 export class SortAuthorParams extends FindAuthorParams {}
+
+export const authorSortingParams = ['name', ...commonSortingParams]

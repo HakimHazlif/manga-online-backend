@@ -22,7 +22,7 @@ import {
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import {
-  allowedChapterSortBy,
+  chapterSortingParams,
   SortChapterParams
 } from './dto/sortChapterParams.dto'
 import { applyCache } from '../../middlewares/applyCache'
@@ -38,7 +38,7 @@ router
   .get(
     validateFilterDto(FindChapterParams, transformChapterFilter),
     applyPagination,
-    applySortingParams(allowedChapterSortBy),
+    applySortingParams(chapterSortingParams),
     applyCache,
     chapterController.findAll
   )
@@ -55,7 +55,7 @@ router.get(
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
   applyPagination,
-  applySortingParams(allowedChapterSortBy),
+  applySortingParams(chapterSortingParams),
   bookmarkController.getAllOwn
 )
 router.get(
@@ -63,7 +63,7 @@ router.get(
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
   applyPagination,
-  applySortingParams(allowedChapterSortBy),
+  applySortingParams(chapterSortingParams),
   favoriteController.getAllOwn
 )
 
@@ -72,7 +72,7 @@ router.get(
   searchRateLimit,
   validateSearchQuery,
   applyPagination,
-  applySortingParams(allowedChapterSortBy),
+  applySortingParams(chapterSortingParams),
   chapterController.findBySearch
 )
 

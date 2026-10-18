@@ -15,3 +15,5 @@ export class SortingParams<T = unknown> {
   @IsEnum(['ASC', 'DESC'])
   sortOrder: 'ASC' | 'DESC' = 'DESC'
 }
+
+export const commonSortingParams = ['createdAt', 'updatedAt']

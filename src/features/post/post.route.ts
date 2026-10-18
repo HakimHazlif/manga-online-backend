@@ -11,7 +11,7 @@ import {
   applyPagination,
   applySortingParams
 } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
-import { SortPostParams } from './dto/sortPost.dto'
+import { postSortingParams } from './dto/sortPost.dto'
 
 const router = express.Router()
 
@@ -19,7 +19,7 @@ router.get(
   '/',
   validateFilterDto(FindPostParams),
   applyPagination,
-  applySortingParams(SortPostParams),
+  applySortingParams(postSortingParams),
   postController.findAll
 )
 router.get(
