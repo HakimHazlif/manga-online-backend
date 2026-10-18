@@ -37,7 +37,7 @@ model Manga {
   posts        Post[]
   comments     MangaComment[]
 
-  categories   CategoryManga[]
+  categoyManga   CategoryManga[]
   authors      AuthorManga[]
 
   @@index([name], map: "indx_name")
