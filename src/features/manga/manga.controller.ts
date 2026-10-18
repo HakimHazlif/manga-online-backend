@@ -40,18 +40,25 @@ export class MangaController extends BaseController<IManga, MangaService> {
     const { slug } = req.params
 
     const manga = await this.service.findOneBySlug(slug, {
-      include: { categories: true }
+      include: {
+        categoryManga: true
+      }
     })
 
-    const categoryIds: string[] = manga.categories.map((c) => c.id)
+    const categoryIds: string[] = manga.categoryManga.map((c) => c.category.id)
 
-    const similarMangas = await this.service.findSimilarManga(
+    const selected = await this.service.findSimilarManga(
       manga.id,
       manga.typeId,
       categoryIds
     )
 
-    new OkResponse(res, similarMangas).send()
+    const mangas = selected.map(({ categoryManga, ...manga }) => ({
+      ...manga,
+      categories: categoryManga.map((cm) => cm.category)
+    }))
+
+    new OkResponse(res, mangas).send()
   })
 
   getMangaByItsSlug = catchAsync(async (req, res, next) => {

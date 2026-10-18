@@ -24,6 +24,9 @@ import { IMangaFavorite } from '../favorite/manga/mangaFavorite.interface'
 import { ICategory } from '../category/category.interface'
 import { categorySelector } from '../../adapters/prisma/selectors/category.selector'
 import AppError from '../../utils/error/AppError'
+import { prisma } from '../../adapters/prisma/prisma'
+import { Prisma } from '@prisma/client/extension'
+import { Manga } from '../../../prisma/generated/prisma'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -151,7 +154,7 @@ export class MangaService extends BaseService<IManga> {
     search?: string
   ): Promise<IManga[]> {
     const query = FindOptionsBuilder.create<IManga>().include({
-      categories: true
+      categoryManga: true
     })
 
     if (filters) query.where(new QueriesFilter().giveWhere(filters))
@@ -227,36 +230,60 @@ export class MangaService extends BaseService<IManga> {
     typeId: string | null,
     categoryIds: string[]
   ): Promise<IManga[]> {
-    const mangas = await this.ormModule.sqlQuery(
-      `
-      SELECT m.* FROM manga m
-      LEFT JOIN category_manga cm ON cm.manga_id = m.id
-      LEFT JOIN category c ON c.id = cm.category_id
-      WHERE c.id IN (?)
-      AND m.id != ?
-      AND m.type_id = ? 
-      GROUP BY m.id
-      ORDER BY RAND() 
-      LIMIT 10;
-      `,
-      [categoryIds, mangaId, typeId === null ? 1 : typeId]
-    )
+    // const mangas = await findSimilarManga({ mangaId, typeId, categoryIds })
 
-    if (mangas.length === 0) {
+    const results = await this.repository.find({
+      where: {
+        id: Op.not(mangaId),
+        typeId,
+        categoryManga: {
+          some: {
+            categoryId: Op.in(categoryIds)
+          }
+        }
+      },
+      select: {
+        ...mangaSelector,
+        ...commonSelector,
+        categoryManga: {
+          category: true
+        }
+      },
+      take: 100
+    })
+
+    if (results.length === 0) {
       return []
     }
 
-    return await this.mergeMangaStats(mangas)
+    const selected = results.sort(() => Math.random() - 0.5).slice(0, 10)
+
+    // const mangas = await this.ormModule.sqlQuery(
+    //   `
+    //   SELECT m.* FROM manga m
+    //   LEFT JOIN category_manga cm ON cm.manga_id = m.id
+    //   LEFT JOIN category c ON c.id = cm.category_id
+    //   WHERE c.id IN (?)
+    //   AND m.id != ?
+    //   AND m.type_id = ?
+    //   GROUP BY m.id
+    //   ORDER BY RAND()
+    //   LIMIT 10;
+    //   `,
+    //   [categoryIds, mangaId, typeId === null ? 1 : typeId]
+    // )
+
+    return await this.mergeMangaStats(selected)
   }
 
   async findMangaByCategoryId(
     { categoryId }: { categoryId: string },
     pagination: PaginationParams,
     orderBy: OrderConfig<IManga>
-  ): Promise<[ICategory, number]> {
+  ): Promise<[ICategory & { manga: IManga[] }, number]> {
     const options: FindOptions<IManga> = {
       where: {
-        categories: {
+        categoryManga: {
           // TODO: some here is dedicted prisma property. find a way to handle many-to-one relationship in converter
           // make sure that tests are passed after update
           some: { categoryId }
@@ -264,7 +291,7 @@ export class MangaService extends BaseService<IManga> {
       },
       select: {
         ...this.selectManga,
-        categories: {
+        categoryManga: {
           category: true
         }
       },
@@ -283,6 +310,7 @@ export class MangaService extends BaseService<IManga> {
         throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
 
       const [manga, total] = await this.repository.findAndCount(options)
+
       return [{ ...category, manga }, total]
     })
   }
