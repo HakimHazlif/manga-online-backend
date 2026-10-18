@@ -1,3 +1,5 @@
+import { ICategoryManga } from './categoryManga.interface'
+
 export interface ICategory {
   id: string
 
@@ -9,5 +11,5 @@ export interface ICategory {
 
   updatedAt: Date
 
-  manga: IManga[]
+  categoryManga: ICategoryManga[]
 }
