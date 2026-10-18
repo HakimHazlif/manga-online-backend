@@ -1,6 +1,5 @@
 type RawClient = { $queryRawUnsafe<T>(sql: string): Promise<T> }
 
-/** Sync check on the environment: use in globalSetup and resetDatabase. */
 export function assertE2eEnvironment(): void {
   if (process.env.NODE_ENV !== 'e2e')
     throw new Error(
