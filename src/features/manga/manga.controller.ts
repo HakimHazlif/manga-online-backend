@@ -96,15 +96,16 @@ export class MangaController extends BaseController<IManga, MangaService> {
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
-    const manga = await this.service.findOneBy({
+    const manga = await this.service.findOne({
       where: { id: mangaId },
       select: { id: true, userId: true }
     })
 
     if (!manga) return next(new AppError('لم يتم العثور على المانغا', 404))
 
+    console.log({ manga, user })
     // TODO: add permission edit_any_chapter insead of isAdmin check
-    if (user.role.name === 'Admin' && manga.userId !== user.id)
+    if (user.role.name !== 'Admin' && manga.userId !== user.id)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
