@@ -332,24 +332,21 @@ export class PrismaConverter {
     return Array.isArray(data) ? data.map(applyToOne) : applyToOne(data)
   }
 
-  convertCreate<T>({
-    data
-  }: {
-    data: Partial<T> | Partial<T>[]
-  }): PrismaCreateArgs {
+  convertCreate<T>({ data }: { data: Partial<T> }): PrismaCreateArgs
+  convertCreate<T>({ data }: { data: Partial<T>[] }): PrismaCreateArgs
+  convertCreate<T>({ data }: { data: Partial<T> }): PrismaCreateArgs {
     return {
       data: this.convertCreateData(data)
     }
   }
 
-  convertCreateData<T>(data: Partial<T>): LiteralObject | null
-  convertCreateData<T>(data: Partial<T>[]): LiteralObject[] | null
+  convertCreateData<T>(data: Partial<T>): LiteralObject
+  convertCreateData<T>(data: Partial<T>[]): LiteralObject[]
   convertCreateData<T>(
     data: Partial<T> | Partial<T>[]
-  ): LiteralObject | LiteralObject[] | null {
+  ): LiteralObject | LiteralObject[] {
     if (Array.isArray(data)) {
-      const converted = data.map((el) => this.convertCreateData(el))
-      return converted.filter((el) => el !== null)
+      return data.map((el) => this.convertCreateData(el))
     }
 
     const result: LiteralObject | LiteralObject[] = {}
