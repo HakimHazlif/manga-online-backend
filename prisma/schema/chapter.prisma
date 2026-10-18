@@ -23,6 +23,7 @@ model Chapter {
   favorites  ChapterFavorite[]
   comments   ChapterComment[]
 
+  // @@unique([mangaId, slug], map: "unique_chapter_mangaId")
   @@index([number], map: "indx_chapter_number")
   @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")
   // Search: ILIKE '%x%' needs a trigram index
