@@ -11,5 +11,5 @@ export interface ICategory {
 
   updatedAt: Date
 
-  categoryManga: ICategoryManga[]
+  manga: ICategoryManga[]
 }

@@ -53,7 +53,7 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  categoryManga CategoryManga[]
+  manga CategoryManga[]
 
   @@map("category")
 }
@@ -182,6 +182,7 @@ model Chapter {
   favorites ChapterFavorite[]
   comments  ChapterComment[]
 
+  // @@unique([mangaId, slug], map: "unique_chapter_mangaId")
   @@index([number], map: "indx_chapter_number")
   @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")
   // Search: ILIKE '%x%' needs a trigram index
@@ -387,8 +388,8 @@ model Manga {
   posts     Post[]
   comments  MangaComment[]
 
-  categoyManga CategoryManga[]
-  authors      AuthorManga[]
+  categories CategoryManga[]
+  authors    AuthorManga[]
 
   @@index([name], map: "indx_name")
   @@index([otherNames], map: "indx_otherNames")

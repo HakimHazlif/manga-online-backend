@@ -760,8 +760,8 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 7.10.0
-   * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+   * Prisma Client JS version: 7.10.1
+   * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
    */
   export type PrismaVersion = {
     client: string
@@ -3766,11 +3766,11 @@ export namespace Prisma {
    */
 
   export type CategoryCountOutputType = {
-    categoryManga: number
+    manga: number
   }
 
   export type CategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    categoryManga?: boolean | CategoryCountOutputTypeCountCategoryMangaArgs
+    manga?: boolean | CategoryCountOutputTypeCountMangaArgs
   }
 
   // Custom InputTypes
@@ -3787,7 +3787,7 @@ export namespace Prisma {
   /**
    * CategoryCountOutputType without action
    */
-  export type CategoryCountOutputTypeCountCategoryMangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CategoryCountOutputTypeCountMangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CategoryMangaWhereInput
   }
 
@@ -4030,7 +4030,7 @@ export namespace Prisma {
     ratings: number
     posts: number
     comments: number
-    categoyManga: number
+    categories: number
     authors: number
   }
 
@@ -4041,7 +4041,7 @@ export namespace Prisma {
     ratings?: boolean | MangaCountOutputTypeCountRatingsArgs
     posts?: boolean | MangaCountOutputTypeCountPostsArgs
     comments?: boolean | MangaCountOutputTypeCountCommentsArgs
-    categoyManga?: boolean | MangaCountOutputTypeCountCategoyMangaArgs
+    categories?: boolean | MangaCountOutputTypeCountCategoriesArgs
     authors?: boolean | MangaCountOutputTypeCountAuthorsArgs
   }
 
@@ -4101,7 +4101,7 @@ export namespace Prisma {
   /**
    * MangaCountOutputType without action
    */
-  export type MangaCountOutputTypeCountCategoyMangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type MangaCountOutputTypeCountCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CategoryMangaWhereInput
   }
 
@@ -6736,7 +6736,7 @@ export namespace Prisma {
     slug?: boolean
     createdAt?: boolean
     updatedAt?: boolean
-    categoryManga?: boolean | Category$categoryMangaArgs<ExtArgs>
+    manga?: boolean | Category$mangaArgs<ExtArgs>
     _count?: boolean | CategoryCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["category"]>
 
@@ -6766,7 +6766,7 @@ export namespace Prisma {
 
   export type CategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
   export type CategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    categoryManga?: boolean | Category$categoryMangaArgs<ExtArgs>
+    manga?: boolean | Category$mangaArgs<ExtArgs>
     _count?: boolean | CategoryCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -6775,7 +6775,7 @@ export namespace Prisma {
   export type $CategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Category"
     objects: {
-      categoryManga: Prisma.$CategoryMangaPayload<ExtArgs>[]
+      manga: Prisma.$CategoryMangaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7177,7 +7177,7 @@ export namespace Prisma {
    */
   export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    categoryManga<T extends Category$categoryMangaArgs<ExtArgs> = {}>(args?: Subset<T, Category$categoryMangaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    manga<T extends Category$mangaArgs<ExtArgs> = {}>(args?: Subset<T, Category$mangaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7605,9 +7605,9 @@ export namespace Prisma {
   }
 
   /**
-   * Category.categoryManga
+   * Category.manga
    */
-  export type Category$categoryMangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Category$mangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the CategoryManga
      */
@@ -23571,7 +23571,7 @@ export namespace Prisma {
     ratings?: boolean | Manga$ratingsArgs<ExtArgs>
     posts?: boolean | Manga$postsArgs<ExtArgs>
     comments?: boolean | Manga$commentsArgs<ExtArgs>
-    categoyManga?: boolean | Manga$categoyMangaArgs<ExtArgs>
+    categories?: boolean | Manga$categoriesArgs<ExtArgs>
     authors?: boolean | Manga$authorsArgs<ExtArgs>
     _count?: boolean | MangaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["manga"]>
@@ -23656,7 +23656,7 @@ export namespace Prisma {
     ratings?: boolean | Manga$ratingsArgs<ExtArgs>
     posts?: boolean | Manga$postsArgs<ExtArgs>
     comments?: boolean | Manga$commentsArgs<ExtArgs>
-    categoyManga?: boolean | Manga$categoyMangaArgs<ExtArgs>
+    categories?: boolean | Manga$categoriesArgs<ExtArgs>
     authors?: boolean | Manga$authorsArgs<ExtArgs>
     _count?: boolean | MangaCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -23683,7 +23683,7 @@ export namespace Prisma {
       ratings: Prisma.$RatingPayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
       comments: Prisma.$MangaCommentPayload<ExtArgs>[]
-      categoyManga: Prisma.$CategoryMangaPayload<ExtArgs>[]
+      categories: Prisma.$CategoryMangaPayload<ExtArgs>[]
       authors: Prisma.$AuthorMangaPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -24108,7 +24108,7 @@ export namespace Prisma {
     ratings<T extends Manga$ratingsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends Manga$postsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends Manga$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MangaCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    categoyManga<T extends Manga$categoyMangaArgs<ExtArgs> = {}>(args?: Subset<T, Manga$categoyMangaArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    categories<T extends Manga$categoriesArgs<ExtArgs> = {}>(args?: Subset<T, Manga$categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CategoryMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     authors<T extends Manga$authorsArgs<ExtArgs> = {}>(args?: Subset<T, Manga$authorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthorMangaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -24721,9 +24721,9 @@ export namespace Prisma {
   }
 
   /**
-   * Manga.categoyManga
+   * Manga.categories
    */
-  export type Manga$categoyMangaArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Manga$categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the CategoryManga
      */
@@ -40653,7 +40653,7 @@ export namespace Prisma {
     slug?: StringFilter<"Category"> | string
     createdAt?: DateTimeFilter<"Category"> | Date | string
     updatedAt?: DateTimeFilter<"Category"> | Date | string
-    categoryManga?: CategoryMangaListRelationFilter
+    manga?: CategoryMangaListRelationFilter
   }
 
   export type CategoryOrderByWithRelationInput = {
@@ -40662,7 +40662,7 @@ export namespace Prisma {
     slug?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
-    categoryManga?: CategoryMangaOrderByRelationAggregateInput
+    manga?: CategoryMangaOrderByRelationAggregateInput
   }
 
   export type CategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -40674,7 +40674,7 @@ export namespace Prisma {
     NOT?: CategoryWhereInput | CategoryWhereInput[]
     createdAt?: DateTimeFilter<"Category"> | Date | string
     updatedAt?: DateTimeFilter<"Category"> | Date | string
-    categoryManga?: CategoryMangaListRelationFilter
+    manga?: CategoryMangaListRelationFilter
   }, "id" | "name" | "slug">
 
   export type CategoryOrderByWithAggregationInput = {
@@ -41640,7 +41640,7 @@ export namespace Prisma {
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     comments?: MangaCommentListRelationFilter
-    categoyManga?: CategoryMangaListRelationFilter
+    categories?: CategoryMangaListRelationFilter
     authors?: AuthorMangaListRelationFilter
   }
 
@@ -41672,7 +41672,7 @@ export namespace Prisma {
     ratings?: RatingOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
     comments?: MangaCommentOrderByRelationAggregateInput
-    categoyManga?: CategoryMangaOrderByRelationAggregateInput
+    categories?: CategoryMangaOrderByRelationAggregateInput
     authors?: AuthorMangaOrderByRelationAggregateInput
   }
 
@@ -41707,7 +41707,7 @@ export namespace Prisma {
     ratings?: RatingListRelationFilter
     posts?: PostListRelationFilter
     comments?: MangaCommentListRelationFilter
-    categoyManga?: CategoryMangaListRelationFilter
+    categories?: CategoryMangaListRelationFilter
     authors?: AuthorMangaListRelationFilter
   }, "id" | "slug">
 
@@ -42835,7 +42835,7 @@ export namespace Prisma {
     slug: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    categoryManga?: CategoryMangaCreateNestedManyWithoutCategoryInput
+    manga?: CategoryMangaCreateNestedManyWithoutCategoryInput
   }
 
   export type CategoryUncheckedCreateInput = {
@@ -42844,7 +42844,7 @@ export namespace Prisma {
     slug: string
     createdAt?: Date | string
     updatedAt?: Date | string
-    categoryManga?: CategoryMangaUncheckedCreateNestedManyWithoutCategoryInput
+    manga?: CategoryMangaUncheckedCreateNestedManyWithoutCategoryInput
   }
 
   export type CategoryUpdateInput = {
@@ -42853,7 +42853,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    categoryManga?: CategoryMangaUpdateManyWithoutCategoryNestedInput
+    manga?: CategoryMangaUpdateManyWithoutCategoryNestedInput
   }
 
   export type CategoryUncheckedUpdateInput = {
@@ -42862,7 +42862,7 @@ export namespace Prisma {
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    categoryManga?: CategoryMangaUncheckedUpdateManyWithoutCategoryNestedInput
+    manga?: CategoryMangaUncheckedUpdateManyWithoutCategoryNestedInput
   }
 
   export type CategoryCreateManyInput = {
@@ -42890,8 +42890,8 @@ export namespace Prisma {
   }
 
   export type CategoryMangaCreateInput = {
-    manga: MangaCreateNestedOneWithoutCategoyMangaInput
-    category: CategoryCreateNestedOneWithoutCategoryMangaInput
+    manga: MangaCreateNestedOneWithoutCategoriesInput
+    category: CategoryCreateNestedOneWithoutMangaInput
   }
 
   export type CategoryMangaUncheckedCreateInput = {
@@ -42900,8 +42900,8 @@ export namespace Prisma {
   }
 
   export type CategoryMangaUpdateInput = {
-    manga?: MangaUpdateOneRequiredWithoutCategoyMangaNestedInput
-    category?: CategoryUpdateOneRequiredWithoutCategoryMangaNestedInput
+    manga?: MangaUpdateOneRequiredWithoutCategoriesNestedInput
+    category?: CategoryUpdateOneRequiredWithoutMangaNestedInput
   }
 
   export type CategoryMangaUncheckedUpdateInput = {
@@ -43818,7 +43818,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -43847,7 +43847,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -43876,7 +43876,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -43905,7 +43905,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -46849,32 +46849,32 @@ export namespace Prisma {
     deleteMany?: CategoryMangaScalarWhereInput | CategoryMangaScalarWhereInput[]
   }
 
-  export type MangaCreateNestedOneWithoutCategoyMangaInput = {
-    create?: XOR<MangaCreateWithoutCategoyMangaInput, MangaUncheckedCreateWithoutCategoyMangaInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutCategoyMangaInput
+  export type MangaCreateNestedOneWithoutCategoriesInput = {
+    create?: XOR<MangaCreateWithoutCategoriesInput, MangaUncheckedCreateWithoutCategoriesInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutCategoriesInput
     connect?: MangaWhereUniqueInput
   }
 
-  export type CategoryCreateNestedOneWithoutCategoryMangaInput = {
-    create?: XOR<CategoryCreateWithoutCategoryMangaInput, CategoryUncheckedCreateWithoutCategoryMangaInput>
-    connectOrCreate?: CategoryCreateOrConnectWithoutCategoryMangaInput
+  export type CategoryCreateNestedOneWithoutMangaInput = {
+    create?: XOR<CategoryCreateWithoutMangaInput, CategoryUncheckedCreateWithoutMangaInput>
+    connectOrCreate?: CategoryCreateOrConnectWithoutMangaInput
     connect?: CategoryWhereUniqueInput
   }
 
-  export type MangaUpdateOneRequiredWithoutCategoyMangaNestedInput = {
-    create?: XOR<MangaCreateWithoutCategoyMangaInput, MangaUncheckedCreateWithoutCategoyMangaInput>
-    connectOrCreate?: MangaCreateOrConnectWithoutCategoyMangaInput
-    upsert?: MangaUpsertWithoutCategoyMangaInput
+  export type MangaUpdateOneRequiredWithoutCategoriesNestedInput = {
+    create?: XOR<MangaCreateWithoutCategoriesInput, MangaUncheckedCreateWithoutCategoriesInput>
+    connectOrCreate?: MangaCreateOrConnectWithoutCategoriesInput
+    upsert?: MangaUpsertWithoutCategoriesInput
     connect?: MangaWhereUniqueInput
-    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutCategoyMangaInput, MangaUpdateWithoutCategoyMangaInput>, MangaUncheckedUpdateWithoutCategoyMangaInput>
+    update?: XOR<XOR<MangaUpdateToOneWithWhereWithoutCategoriesInput, MangaUpdateWithoutCategoriesInput>, MangaUncheckedUpdateWithoutCategoriesInput>
   }
 
-  export type CategoryUpdateOneRequiredWithoutCategoryMangaNestedInput = {
-    create?: XOR<CategoryCreateWithoutCategoryMangaInput, CategoryUncheckedCreateWithoutCategoryMangaInput>
-    connectOrCreate?: CategoryCreateOrConnectWithoutCategoryMangaInput
-    upsert?: CategoryUpsertWithoutCategoryMangaInput
+  export type CategoryUpdateOneRequiredWithoutMangaNestedInput = {
+    create?: XOR<CategoryCreateWithoutMangaInput, CategoryUncheckedCreateWithoutMangaInput>
+    connectOrCreate?: CategoryCreateOrConnectWithoutMangaInput
+    upsert?: CategoryUpsertWithoutMangaInput
     connect?: CategoryWhereUniqueInput
-    update?: XOR<XOR<CategoryUpdateToOneWithWhereWithoutCategoryMangaInput, CategoryUpdateWithoutCategoryMangaInput>, CategoryUncheckedUpdateWithoutCategoryMangaInput>
+    update?: XOR<XOR<CategoryUpdateToOneWithWhereWithoutMangaInput, CategoryUpdateWithoutMangaInput>, CategoryUncheckedUpdateWithoutMangaInput>
   }
 
   export type UserCreateNestedOneWithoutChapterbookmarksInput = {
@@ -49891,7 +49891,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
   }
 
   export type MangaUncheckedCreateWithoutAuthorsInput = {
@@ -49919,7 +49919,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
   export type MangaCreateOrConnectWithoutAuthorsInput = {
@@ -49982,7 +49982,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
   }
 
   export type MangaUncheckedUpdateWithoutAuthorsInput = {
@@ -50010,7 +50010,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
   export type AuthorUpsertWithoutMangaInput = {
@@ -50039,7 +50039,7 @@ export namespace Prisma {
   }
 
   export type CategoryMangaCreateWithoutCategoryInput = {
-    manga: MangaCreateNestedOneWithoutCategoyMangaInput
+    manga: MangaCreateNestedOneWithoutCategoriesInput
   }
 
   export type CategoryMangaUncheckedCreateWithoutCategoryInput = {
@@ -50080,7 +50080,7 @@ export namespace Prisma {
     categoryId?: StringFilter<"CategoryManga"> | string
   }
 
-  export type MangaCreateWithoutCategoyMangaInput = {
+  export type MangaCreateWithoutCategoriesInput = {
     id?: string
     name: string
     slug: string
@@ -50108,7 +50108,7 @@ export namespace Prisma {
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
-  export type MangaUncheckedCreateWithoutCategoyMangaInput = {
+  export type MangaUncheckedCreateWithoutCategoriesInput = {
     id?: string
     name: string
     slug: string
@@ -50136,12 +50136,12 @@ export namespace Prisma {
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
-  export type MangaCreateOrConnectWithoutCategoyMangaInput = {
+  export type MangaCreateOrConnectWithoutCategoriesInput = {
     where: MangaWhereUniqueInput
-    create: XOR<MangaCreateWithoutCategoyMangaInput, MangaUncheckedCreateWithoutCategoyMangaInput>
+    create: XOR<MangaCreateWithoutCategoriesInput, MangaUncheckedCreateWithoutCategoriesInput>
   }
 
-  export type CategoryCreateWithoutCategoryMangaInput = {
+  export type CategoryCreateWithoutMangaInput = {
     id?: string
     name: string
     slug: string
@@ -50149,7 +50149,7 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type CategoryUncheckedCreateWithoutCategoryMangaInput = {
+  export type CategoryUncheckedCreateWithoutMangaInput = {
     id?: string
     name: string
     slug: string
@@ -50157,23 +50157,23 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
-  export type CategoryCreateOrConnectWithoutCategoryMangaInput = {
+  export type CategoryCreateOrConnectWithoutMangaInput = {
     where: CategoryWhereUniqueInput
-    create: XOR<CategoryCreateWithoutCategoryMangaInput, CategoryUncheckedCreateWithoutCategoryMangaInput>
+    create: XOR<CategoryCreateWithoutMangaInput, CategoryUncheckedCreateWithoutMangaInput>
   }
 
-  export type MangaUpsertWithoutCategoyMangaInput = {
-    update: XOR<MangaUpdateWithoutCategoyMangaInput, MangaUncheckedUpdateWithoutCategoyMangaInput>
-    create: XOR<MangaCreateWithoutCategoyMangaInput, MangaUncheckedCreateWithoutCategoyMangaInput>
+  export type MangaUpsertWithoutCategoriesInput = {
+    update: XOR<MangaUpdateWithoutCategoriesInput, MangaUncheckedUpdateWithoutCategoriesInput>
+    create: XOR<MangaCreateWithoutCategoriesInput, MangaUncheckedCreateWithoutCategoriesInput>
     where?: MangaWhereInput
   }
 
-  export type MangaUpdateToOneWithWhereWithoutCategoyMangaInput = {
+  export type MangaUpdateToOneWithWhereWithoutCategoriesInput = {
     where?: MangaWhereInput
-    data: XOR<MangaUpdateWithoutCategoyMangaInput, MangaUncheckedUpdateWithoutCategoyMangaInput>
+    data: XOR<MangaUpdateWithoutCategoriesInput, MangaUncheckedUpdateWithoutCategoriesInput>
   }
 
-  export type MangaUpdateWithoutCategoyMangaInput = {
+  export type MangaUpdateWithoutCategoriesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -50201,7 +50201,7 @@ export namespace Prisma {
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
-  export type MangaUncheckedUpdateWithoutCategoyMangaInput = {
+  export type MangaUncheckedUpdateWithoutCategoriesInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -50229,18 +50229,18 @@ export namespace Prisma {
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
-  export type CategoryUpsertWithoutCategoryMangaInput = {
-    update: XOR<CategoryUpdateWithoutCategoryMangaInput, CategoryUncheckedUpdateWithoutCategoryMangaInput>
-    create: XOR<CategoryCreateWithoutCategoryMangaInput, CategoryUncheckedCreateWithoutCategoryMangaInput>
+  export type CategoryUpsertWithoutMangaInput = {
+    update: XOR<CategoryUpdateWithoutMangaInput, CategoryUncheckedUpdateWithoutMangaInput>
+    create: XOR<CategoryCreateWithoutMangaInput, CategoryUncheckedCreateWithoutMangaInput>
     where?: CategoryWhereInput
   }
 
-  export type CategoryUpdateToOneWithWhereWithoutCategoryMangaInput = {
+  export type CategoryUpdateToOneWithWhereWithoutMangaInput = {
     where?: CategoryWhereInput
-    data: XOR<CategoryUpdateWithoutCategoryMangaInput, CategoryUncheckedUpdateWithoutCategoryMangaInput>
+    data: XOR<CategoryUpdateWithoutMangaInput, CategoryUncheckedUpdateWithoutMangaInput>
   }
 
-  export type CategoryUpdateWithoutCategoryMangaInput = {
+  export type CategoryUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -50248,7 +50248,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
-  export type CategoryUncheckedUpdateWithoutCategoryMangaInput = {
+  export type CategoryUncheckedUpdateWithoutMangaInput = {
     id?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -51415,7 +51415,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -51443,7 +51443,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -51696,7 +51696,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -51724,7 +51724,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -52217,7 +52217,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -52245,7 +52245,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -52783,7 +52783,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -52811,7 +52811,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -52956,7 +52956,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -52984,7 +52984,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -53175,7 +53175,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -53203,7 +53203,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -53465,7 +53465,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -53493,7 +53493,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -53738,7 +53738,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -53766,7 +53766,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -53911,7 +53911,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -53939,7 +53939,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -54265,7 +54265,7 @@ export namespace Prisma {
   }
 
   export type CategoryMangaCreateWithoutMangaInput = {
-    category: CategoryCreateNestedOneWithoutCategoryMangaInput
+    category: CategoryCreateNestedOneWithoutMangaInput
   }
 
   export type CategoryMangaUncheckedCreateWithoutMangaInput = {
@@ -55818,7 +55818,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     ratings?: RatingCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -55846,7 +55846,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -56027,7 +56027,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -56055,7 +56055,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -56363,7 +56363,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -56391,7 +56391,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -56530,7 +56530,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -56558,7 +56558,7 @@ export namespace Prisma {
     favorites?: MangaFavoriteUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -57132,7 +57132,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -57160,7 +57160,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -57256,7 +57256,7 @@ export namespace Prisma {
     ratings?: RatingCreateNestedManyWithoutMangaInput
     posts?: PostCreateNestedManyWithoutMangaInput
     comments?: MangaCommentCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaCreateNestedManyWithoutMangaInput
   }
 
@@ -57284,7 +57284,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedCreateNestedManyWithoutMangaInput
     posts?: PostUncheckedCreateNestedManyWithoutMangaInput
     comments?: MangaCommentUncheckedCreateNestedManyWithoutReferenceInput
-    categoyManga?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
+    categories?: CategoryMangaUncheckedCreateNestedManyWithoutMangaInput
     authors?: AuthorMangaUncheckedCreateNestedManyWithoutMangaInput
   }
 
@@ -58051,7 +58051,7 @@ export namespace Prisma {
   }
 
   export type CategoryMangaUpdateWithoutCategoryInput = {
-    manga?: MangaUpdateOneRequiredWithoutCategoyMangaNestedInput
+    manga?: MangaUpdateOneRequiredWithoutCategoriesNestedInput
   }
 
   export type CategoryMangaUncheckedUpdateWithoutCategoryInput = {
@@ -58354,7 +58354,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -58382,7 +58382,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -58822,7 +58822,7 @@ export namespace Prisma {
   }
 
   export type CategoryMangaUpdateWithoutMangaInput = {
-    category?: CategoryUpdateOneRequiredWithoutCategoryMangaNestedInput
+    category?: CategoryUpdateOneRequiredWithoutMangaNestedInput
   }
 
   export type CategoryMangaUncheckedUpdateWithoutMangaInput = {
@@ -59232,7 +59232,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -59260,7 +59260,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 
@@ -59505,7 +59505,7 @@ export namespace Prisma {
     ratings?: RatingUpdateManyWithoutMangaNestedInput
     posts?: PostUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUpdateManyWithoutMangaNestedInput
   }
 
@@ -59533,7 +59533,7 @@ export namespace Prisma {
     ratings?: RatingUncheckedUpdateManyWithoutMangaNestedInput
     posts?: PostUncheckedUpdateManyWithoutMangaNestedInput
     comments?: MangaCommentUncheckedUpdateManyWithoutReferenceNestedInput
-    categoyManga?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
+    categories?: CategoryMangaUncheckedUpdateManyWithoutMangaNestedInput
     authors?: AuthorMangaUncheckedUpdateManyWithoutMangaNestedInput
   }
 

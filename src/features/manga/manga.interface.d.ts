@@ -39,7 +39,7 @@ export interface IManga {
 
   authors: IAuthor[]
 
-  categoryManga: ICategoryManga[]
+  categories: ICategoryManga[]
 
   chapters: IChapter[]
 

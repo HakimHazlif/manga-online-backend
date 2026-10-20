@@ -6,7 +6,7 @@ model Category {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  categoryManga     CategoryManga[]
+  manga     CategoryManga[]
 
   @@map("category")
 }
