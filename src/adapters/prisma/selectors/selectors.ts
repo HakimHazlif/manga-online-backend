@@ -83,7 +83,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       include: {
         categories: {
           select: { category: { select: categorySelector } },
-          refine: (data: IManga) => ({
+          refine: (data: IManga & { categories: ICategoryManga[] }) => ({
             ...data,
             categories: data.categories.map((el: ICategoryManga) => el.category)
           })
@@ -138,7 +138,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       include: {
         manga: {
           select: { manga: { select: mangaSelector } },
-          refine: (data: ICategory) => ({
+          refine: (data: ICategory & { manga: ICategoryManga[] }) => ({
             ...data,
             manga: data.manga.map((el: ICategoryManga) => el.manga)
           })
