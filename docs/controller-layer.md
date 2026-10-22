@@ -10,6 +10,7 @@
   - [Error Responses](#error-responses)
   - [Middleware Integration](#middleware-integration)
     - [Filter and Pagination Middleware](#filter-and-pagination-middleware)
+    - [Route Param Validation](#route-param-validation)
     - [Relation Inclusion Middleware](#relation-inclusion-middleware)
 - [Creating Feature-Specific Controllers](#creating-feature-specific-controllers)
   - [Ownership Checks](#ownership-checks)
@@ -209,6 +210,42 @@ router.get(
 
 For detailed documentation, see: **[Query Parameters](./query-params.md)**
 
+#### Route Param Validation
+
+`validRequiredParams(dtoClass?)` validates `req.params` with a DTO **class**. Without an argument it validates a single `:id` (a UUID). A route with another param, or with several, passes its own DTO:
+
+```ts
+// src/features/manga/dto/manga-slug.params.ts
+export class MangaSlugParams {
+  @Expose()
+  @IsNotEmpty()
+  @MaxLength(255)
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  slug: string
+}
+
+export class MangaChapterSlugParams extends MangaSlugParams {
+  @Expose()
+  @IsNotEmpty()
+  @IsString()
+  chapterSlug: string
+}
+
+router.get(
+  '/slug/:slug',
+  validRequiredParams(MangaSlugParams),
+  mangaController.findOneBySlug
+)
+router.get(
+  '/slug/:slug/chapters/:chapterSlug',
+  validRequiredParams(MangaChapterSlugParams),
+  mangaController.getMangaByItsSlug,
+  chapterController.getBySlug
+)
+```
+
+Never pass an array or a plain object: `validateDto` calls `plainToInstance(dtoClass, ...)`, which needs a class, so anything else ends in a `500`. Every param the handler reads must be declared with `@Expose()`, because the validated object **replaces** `req.params` and undeclared params are dropped.
+
 #### Relation Inclusion Middleware
 
 `includeRelations(include)` stores a typed `IncludeConfig<TEntity>` in `res.locals.include`, the same channel used by the filter, pagination and sorting middleware. `findOneById` and `findOneBySlug` read it (defaulting to `{}`) and pass it to the service as `{ include }`, which loads those relations together with the entity. Because the parameter is typed with the controller's own `TEntity`, a wrong relation name is rejected at compile time without any explicit generic.
@@ -265,26 +302,31 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
 ### Ownership Checks
 
-Permissions (`restrictTo('edit_chapter')`) say **what** a user may do; ownership says **on which rows**. `BaseController` has one helper and the convention for the rest:
+Permissions (`restrictTo('edit_manga')`) say **what** a user may do; ownership says **on which rows**. There is no Admin check in the ownership code: "may act on anybody's rows" is a permission of its own, named `<action>_any_<entity>` (`edit_any_manga`, `delete_any_manga`, ...), and the Admin role holds all of them.
 
-| Piece                            | Where                    | What it does                                                                                                                 |
-| -------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| `createAsOwner`                  | `BaseController`         | Like `create`, but sets `userId` from `req.user` (never from the body). Needs `authController.authProtect` before it         |
-| `strictToOwner`                  | The feature's controller | Allows the request only if a row `{ id, userId: user.id }` exists (or the user is an Admin)                                  |
-| `strictToMangaOwner(getMangaId)` | `MangaController`        | Allows the request only if the manga's `userId` is the user's (or the user is an Admin); `404` when the manga does not exist |
+`restrictTo(...names)` accepts a user whose role holds **at least one** of the names, and stores the permissions the role holds among those names in `req.permissions` (an array of permission rows). The ownership middleware reads them, so the route passes **both** the plain and the "any" name:
+
+| Piece                | Where             | What it does                                                                                                                                                                                                                                        |
+| -------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createAsOwner`      | `BaseController`  | Like `create`, but sets `userId` from `req.user` (never from the body). Needs `authController.authProtect` before it                                                                                                                                |
+| `strictToOwner`      | `MangaController` | Allows the request when `req.permissions` holds `edit_any_manga` or `delete_any_manga`; otherwise only if a row `{ id, userId: user.id }` exists. Everything else is a `403`                                                                        |
+| `strictToMangaOwner` | `MangaController` | Reads `mangaId` from the body. Allows the request when `req.permissions` holds `add_chapter_to_any_manga`, `edit_any_chapter` or `delete_any_chapter`; otherwise only if the manga's `userId` is the user's. A manga that does not exist is a `404` |
 
 ```ts
-// ChapterController: ownership of the chapter itself
+// MangaController: ownership of the manga itself
 strictToOwner = catchAsync(async (req, res, next) => {
   const user = req.user
   const { id } = req.params
+  const permissions = new Set(req?.permissions?.map((p) => p.name) ?? [])
 
   if (!user) return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
-  if (isAdmin(user)) return next()
 
-  const found = await this.service.findOne({ where: { id, userId: user.id } })
+  if (permissions.has('edit_any_manga')) return next()
+  if (permissions.has('delete_any_manga')) return next()
 
-  if (!found)
+  const owned = await this.service.findOne({ where: { id, userId: user.id } })
+
+  if (!owned)
     return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
   next()
@@ -293,30 +335,31 @@ strictToOwner = catchAsync(async (req, res, next) => {
 
 Rules:
 
-- Use `service.findOne` (returns `null`), **not** `findOneBy` (throws a `404`), so a non-owner gets `403`.
-- The ownership of a **parent** is checked on the parent's controller. Creating a chapter depends on who owns the manga, so the chapter route uses `mangaController.strictToMangaOwner((req) => req.body.mangaId)`; checking for an existing chapter of the user would block the first chapter of every manga.
+- **Pass both names to `restrictTo`.** `req.permissions` only holds the names the route asked for, so `delete_any_manga` can never unlock a `PATCH`: that route asks for `edit_manga` and `edit_any_manga` only.
+- **`restrictTo` must run before the ownership middleware**, and the ownership middleware must not be used on a route without it: without `req.permissions` it falls back to the plain owner check.
+- Use `service.findOne` (returns `null`), **not** `findOneBy` (throws a `404`), so a non-owner gets `403`. A user without the "any" permission who targets an id that does not exist gets the same `403`: the check does not reveal whether the row exists.
+- The ownership of a **parent** is checked on the parent's controller. Creating a chapter depends on who owns the manga, so the chapter route uses `mangaController.strictToMangaOwner`; checking for an existing chapter of the user would block the first chapter of every manga.
 - Order in the route: `authProtect`, `restrictTo(...)`, `validRequiredParams()` / `validateBodyDto(...)`, then the ownership check, then the handler. Validating first means a malformed id is a `400`, not a `404` or `403`.
-- `isAdmin(user)` (`src/utils/ownership.ts`) is the single place that knows the Admin role.
-- Do not make ids ownable through the update DTO: `mangaId` and `userId` are not part of `UpdateChapterDto`.
+- Do not make ids ownable through the update DTO: `mangaId` and `userId` are not part of the update DTOs.
+- Every permission name must also be in `PERMISSION_ACTIONS` of the e2e seed (see [End-to-End Testing](./e2e-testing.md#the-seeded-data)).
 
 ```ts
-router.route('/').post(
-  authController.authProtect,
-  permissionController.restrictTo('add_chapter'),
-  validateBodyDto(CreateChapterDto),
-  mangaController.strictToMangaOwner((req) => req.body.mangaId),
-  chapterController.createAsOwner
-)
-
 router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_chapter'),
+    permissionController.restrictTo('edit_manga', 'edit_any_manga'),
     validRequiredParams(),
-    chapterController.strictToOwner,
-    validateBodyDto(UpdateChapterDto),
-    chapterController.update
+    mangaController.strictToOwner,
+    validateBodyDto(UpdateMangaDto),
+    mangaController.update
+  )
+  .delete(
+    authController.authProtect,
+    permissionController.restrictTo('delete_manga', 'delete_any_manga'),
+    validRequiredParams(),
+    mangaController.strictToOwner,
+    mangaController.delete
   )
 ```
 
@@ -355,6 +398,8 @@ export class MangaController extends BaseController<...> {
   })
 }
 ```
+
+> **Override the handler when the service overrides `findAll`.** `BaseController.findAll` calls `readAll` (not `findAll`) when the route uses `applyCache`, and a service that only overrides `findAll` does not change `readAll`. `MangaService.findAll` adds the categories and the statistics (`rating`, `bookmarksCount`, `favoritesCount`), so `MangaController` overrides `findAll` to always call it, and the manga list route does not use `applyCache`. Without the override, `GET /manga` returned the plain rows.
 
 **Option 3: Add Feature-Specific Methods**
 

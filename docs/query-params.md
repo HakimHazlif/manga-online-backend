@@ -651,7 +651,7 @@ router.get(
 
 ### Accessing Pagination and Sorting in Controllers
 
-The two middleware store the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods:
+The two middleware store the parsed pagination and sorting objects in `res.locals`, making them available in your controller methods. `MangaController` overrides `findAll` this way, because its service adds the categories and the statistics to the list:
 
 ```ts
 export class MangaController extends BaseController<IManga, MangaService> {
@@ -670,8 +670,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
     const [results, total] = await this.service.findAll(
       filters,
       pagination,
-      sorting,
-      search
+      sorting
     )
 
     // Response
@@ -686,7 +685,9 @@ export class MangaController extends BaseController<IManga, MangaService> {
 }
 ```
 
-The base `findAll` takes three parameters. The `search` argument in the snippet above is an extra parameter that a feature service can add by overloading `findAll`:
+> **Overriding `findAll` in a service?** `BaseController.findAll` calls `readAll` instead of `findAll` when the route uses `applyCache`, and `readAll` does not know about your override: the route would silently return the plain rows. Either override `readAll` in the service too, or override `findAll` in the controller (as above) and leave `applyCache` off that route. See [Controller Layer](./controller-layer.md#three-ways-to-use-basecontroller-methods).
+
+A feature service can add extra parameters by overloading `findAll`:
 
 ```ts
 async findAll(
