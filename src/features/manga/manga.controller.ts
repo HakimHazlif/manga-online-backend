@@ -16,6 +16,26 @@ export class MangaController extends BaseController<IManga, MangaService> {
     super(mangaService)
   }
 
+  findBySearch = catchAsync(async (req, res, next) => {
+    const search: string = res.locals.search
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IManga> = res.locals.sorting
+
+    const [results, total] = await this.service.search(
+      { name: search },
+      pagination,
+      sorting
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
   getByCategoryId = catchAsync(async (req, res, next) => {
     const categoryId = req.params.id
     const pagination: PaginationParams = res.locals.pagination
@@ -40,25 +60,18 @@ export class MangaController extends BaseController<IManga, MangaService> {
     const { slug } = req.params
 
     const manga = await this.service.findOneBySlug(slug, {
-      include: {
-        categoryManga: true
-      }
+      include: { categories: true }
     })
 
-    const categoryIds: string[] = manga.categoryManga.map((c) => c.category.id)
+    const categoryIds: string[] = manga.categories.map((c) => c.id)
 
-    const selected = await this.service.findSimilarManga(
+    const similarMangas = await this.service.findSimilarManga(
       manga.id,
       manga.typeId,
       categoryIds
     )
 
-    const mangas = selected.map(({ categoryManga, ...manga }) => ({
-      ...manga,
-      categories: categoryManga.map((cm) => cm.category)
-    }))
-
-    new OkResponse(res, mangas).send()
+    new OkResponse(res, similarMangas).send()
   })
 
   getMangaByItsSlug = catchAsync(async (req, res, next) => {
@@ -73,17 +86,19 @@ export class MangaController extends BaseController<IManga, MangaService> {
   strictToOwner = catchAsync(async (req, res, next) => {
     const user = req.user
     const { id } = req.params
+    const permissions = new Set(req?.permissions?.map((p) => p.name) ?? [])
 
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
-    if (user.role.name === 'Admin') return next()
+    if (permissions.has('edit_any_manga')) return next()
+    if (permissions.has('delete_any_manga')) return next()
 
-    const finded = await this.service.findOneBy({
+    const owned = await this.service.findOne({
       where: { id, userId: user.id }
     })
 
-    if (!finded)
+    if (!owned)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
@@ -92,20 +107,22 @@ export class MangaController extends BaseController<IManga, MangaService> {
   strictToMangaOwner = catchAsync(async (req, res, next) => {
     const user = req.user
     const { mangaId } = req.body
+    const permissions = new Set(req?.permissions?.map((p) => p.name) ?? [])
 
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
-    const manga = await this.service.findOne({
+    // TODO (chapter:test): add test for these new conditions
+    if (permissions.has('add_chapter_to_any_manga')) return next()
+    if (permissions.has('edit_any_chapter')) return next()
+    if (permissions.has('delete_any_chapter')) return next()
+
+    const manga = await this.service.findOneBy({
       where: { id: mangaId },
       select: { id: true, userId: true }
     })
 
-    if (!manga) return next(new AppError('لم يتم العثور على المانغا', 404))
-
-    console.log({ manga, user })
-    // TODO: add permission edit_any_chapter insead of isAdmin check
-    if (user.role.name !== 'Admin' && manga.userId !== user.id)
+    if (manga.userId !== user.id)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
