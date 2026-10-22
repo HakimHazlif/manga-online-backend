@@ -3,9 +3,11 @@ import { RequestBody } from '../../types/filter'
 import { UserResponseDto } from '../../features/user/dto/user-response.dto'
 import { IUser } from '../../features/user/user.interface'
 import { LiteralObject } from '../../core/ports/args'
+import { IPermission } from '../../features/permission/permission.interface'
 
 export default interface HttpRequest extends Request {
   user?: IUser
+  permissions?: IPermission[]
   ipAddress?: string
   sanitizedBody?: RequestBody
   file?: Express.Multer.File

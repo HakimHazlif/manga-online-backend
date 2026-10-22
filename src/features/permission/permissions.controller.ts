@@ -46,7 +46,7 @@ export class PermissionController extends BaseController<
       if (roleName === 'GUEST' || permissionNames.length === 0)
         return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 
-      const permissionRows = await this.service.findPermissionByRoleId(
+      const permissionRows = await this.service.isRoleHasPermissions(
         roleId,
         permissionNames
       )
@@ -55,6 +55,7 @@ export class PermissionController extends BaseController<
         return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
       }
 
+      req.permissions = permissionRows
       next()
     })
 }

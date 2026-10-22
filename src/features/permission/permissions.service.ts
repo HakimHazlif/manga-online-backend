@@ -19,7 +19,7 @@ export class PermissionsService extends BaseService<IPermission> {
     super(permissionRepository, selectPermission, 'permissions')
   }
 
-  async findPermissionByRoleId(
+  async isRoleHasPermissions(
     roleId: string,
     names: string[]
   ): Promise<IPermission[] | null> {
