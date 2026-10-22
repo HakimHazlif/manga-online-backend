@@ -24,9 +24,7 @@ import { IMangaFavorite } from '../favorite/manga/mangaFavorite.interface'
 import { ICategory } from '../category/category.interface'
 import { categorySelector } from '../../adapters/prisma/selectors/category.selector'
 import AppError from '../../utils/error/AppError'
-import { prisma } from '../../adapters/prisma/prisma'
-import { Prisma } from '@prisma/client/extension'
-import { Manga } from '../../../prisma/generated/prisma'
+import { escapeLike } from '../../utils/escapeLike'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -35,7 +33,6 @@ export class MangaService extends BaseService<IManga> {
   constructor(
     protected readonly mangaRepository: IBaseRepository<IManga>,
     private readonly categoryRepository: IBaseRepository<ICategory>,
-    private readonly ormModule: OrmModule,
     private readonly ratingRepository: IBaseRepository<IRating>,
     private readonly bookmarkRepository: IBaseRepository<IMangaBookmark>,
     private readonly favoriteRepository: IBaseRepository<IMangaFavorite>
@@ -59,10 +56,7 @@ export class MangaService extends BaseService<IManga> {
     if (search?.trim())
       if (search)
         query.andWhere({
-          OR: [
-            { name: Op.like(`%${search}%`) },
-            { otherNames: Op.like(`%${search}%`) }
-          ]
+          OR: [{ name: Op.ilike(search) }, { otherNames: Op.ilike(search) }]
         })
 
     return await this.repository.getCount(query.build())
@@ -154,7 +148,7 @@ export class MangaService extends BaseService<IManga> {
     search?: string
   ): Promise<IManga[]> {
     const query = FindOptionsBuilder.create<IManga>().include({
-      categoryManga: true
+      categories: true
     })
 
     if (filters) query.where(new QueriesFilter().giveWhere(filters))
@@ -236,7 +230,7 @@ export class MangaService extends BaseService<IManga> {
       where: {
         id: Op.not(mangaId),
         typeId,
-        categoryManga: {
+        categories: {
           some: {
             categoryId: Op.in(categoryIds)
           }
@@ -245,9 +239,7 @@ export class MangaService extends BaseService<IManga> {
       select: {
         ...mangaSelector,
         ...commonSelector,
-        categoryManga: {
-          category: true
-        }
+        categories: true // converter handle this to return category data instead of categoryManga data
       },
       take: 100
     })
@@ -280,20 +272,17 @@ export class MangaService extends BaseService<IManga> {
     { categoryId }: { categoryId: string },
     pagination: PaginationParams,
     orderBy: OrderConfig<IManga>
-  ): Promise<[ICategory & { manga: IManga[] }, number]> {
+  ): Promise<[ICategory, number]> {
     const options: FindOptions<IManga> = {
       where: {
-        categoryManga: {
+        categories: {
           // TODO: some here is dedicted prisma property. find a way to handle many-to-one relationship in converter
           // make sure that tests are passed after update
           some: { categoryId }
         }
       },
       select: {
-        ...this.selectManga,
-        categoryManga: {
-          category: true
-        }
+        ...this.selectManga
       },
       skip: pagination.offset,
       take: pagination.limit,
@@ -312,6 +301,25 @@ export class MangaService extends BaseService<IManga> {
       const [manga, total] = await this.repository.findAndCount(options)
 
       return [{ ...category, manga }, total]
+    })
+  }
+
+  async search(
+    { name }: { name: string },
+    pagination?: PaginationParams,
+    sorting?: SortingParams<IManga>
+  ): Promise<[IManga[], number]> {
+    const where: WhereCondition<IManga> = { name: Op.ilike(escapeLike(name)) }
+
+    return await this.mangaRepository.findAndCount({
+      where,
+      take: pagination?.limit || 20,
+      skip: pagination?.offset || 0,
+      ...(sorting && {
+        orderBy: {
+          [sorting.sortBy]: sorting.sortOrder
+        }
+      })
     })
   }
 }
