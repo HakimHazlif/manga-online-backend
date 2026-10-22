@@ -44,7 +44,7 @@ router
   )
   .post(
     authController.authProtect,
-    permissionController.restrictTo('add_chapter'),
+    permissionController.restrictTo('add_chapter', 'add_chapter_to_any_manga'),
     validateBodyDto(CreateChapterDto),
     mangaController.strictToMangaOwner,
     chapterController.createAsOwner
@@ -81,7 +81,7 @@ router
   .get(validRequiredParams(), chapterController.findOneById)
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_chapter'),
+    permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
     validRequiredParams(),
     chapterController.strictToOwner,
     validateBodyDto(UpdateChapterDto, { allowEmptyObject: true }),
@@ -89,7 +89,7 @@ router
   )
   .delete(
     authController.authProtect,
-    permissionController.restrictTo('delete_chapter'),
+    permissionController.restrictTo('delete_chapter', 'delete_any_chapter'),
     validRequiredParams(),
     chapterController.strictToOwner,
     chapterController.delete

@@ -12,7 +12,7 @@ const router = express.Router()
 router.post(
   '/',
   authController.authProtect,
-  permissionController.restrictTo('edit_chapter'),
+  permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
   validateBodyDto(CreateSinglePageDto),
   pageController.create
 )
@@ -21,14 +21,14 @@ router
   .get(validRequiredParams(), pageController.findOneById)
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_chapter'),
+    permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
     validRequiredParams(),
     validateBodyDto(UpdatePageDto, { allowEmptyObject: true }),
     pageController.update
   )
   .delete(
     authController.authProtect,
-    permissionController.restrictTo('edit_chapter'),
+    permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
     validRequiredParams(),
     pageController.delete
   )
