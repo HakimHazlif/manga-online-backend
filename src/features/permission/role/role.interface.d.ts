@@ -1,4 +1,5 @@
 import { IUser } from '../../user/user.interface'
+import { IPermissionRole } from '../permissionRole/permissionRole.interface'
 
 export interface IRole {
   id: string
