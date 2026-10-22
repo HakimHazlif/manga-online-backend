@@ -29,6 +29,9 @@ import {
 import { mangaSortingParams } from './dto/sortMangaParams.dto'
 import { transformMangaFilter } from './util/transformMangaFilter'
 import { applyCache } from '../../middlewares/applyCache'
+import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
+import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
+import { MangaSlugParam } from './dto/mangaSlug'
 
 // TODO: for all query validation:
 // - Add @Type(() => Number) for number type
@@ -36,13 +39,9 @@ import { applyCache } from '../../middlewares/applyCache'
 
 const router = express.Router()
 
-const requiredParams = [{ param: 'slug', isNumric: false }]
-
 router
   .route('/')
   .get(
-    // TODO: use the same pattern in validateFilterDto to all feature
-    // add transform callback if it is necessary
     validateFilterDto(FindMangaParams, transformMangaFilter),
     applyPagination,
     applySortingParams(mangaSortingParams),
@@ -82,6 +81,15 @@ router.get(
 )
 
 router.get(
+  '/search',
+  searchRateLimit,
+  validateSearchQuery,
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  mangaController.findBySearch
+)
+
+router.get(
   '/id/:id',
   validRequiredParams(),
   mangaController.includeRelations({ categories: true, status: true }),
@@ -89,7 +97,7 @@ router.get(
 )
 router.get(
   '/slug/:slug',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.includeRelations({ categories: true, status: true }),
   mangaController.findOneBySlug
 )
@@ -97,7 +105,7 @@ router.get(
 // TODO: This route is not needed if there is a route (.../chapters?mangaId=d5d...)
 router.get(
   '/slug/:slug/chapters',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   validateFilterDto(FindChapterParams),
   applyPagination,
   applySortingParams(mangaSortingParams),
@@ -107,14 +115,14 @@ router.get(
 
 router.get(
   '/slug/:slug/chapters/:chapterSlug',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getMangaByItsSlug,
   chapterController.getBySlug
 )
 
 router.get(
   '/slug/:slug/all-chapters',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getMangaByItsSlug,
   chapterController.getAllMangaChapters
 )
@@ -123,7 +131,7 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_manga'),
+    permissionController.restrictTo('edit_manga', 'edit_any_manga'),
     validRequiredParams(),
     mangaController.strictToOwner,
     validateBodyDto(UpdateMangaDto),
@@ -131,7 +139,7 @@ router
   )
   .delete(
     authController.authProtect,
-    permissionController.restrictTo('delete_manga'),
+    permissionController.restrictTo('delete_manga', 'delete_any_manga'),
     validRequiredParams(),
     mangaController.strictToOwner,
     mangaController.delete
@@ -139,7 +147,7 @@ router
 
 router.get(
   '/slug/:slug/similar',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getSimilarManga
 )
 

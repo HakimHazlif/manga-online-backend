@@ -13,7 +13,6 @@ const {
 } = composer.createModule('Manga', MangaService, MangaController, {
   injectIntoService: [
     categoryRepository,
-    ormModule,
     ratingRepository,
     mangaBookmarkRepository,
     mangaFavoriteRepository
