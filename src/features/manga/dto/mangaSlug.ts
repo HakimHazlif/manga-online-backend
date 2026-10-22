@@ -1,6 +1,6 @@
 import { Expose } from 'class-transformer'
 import { IsNotEmpty, Matches, MaxLength } from 'class-validator'
-import { SLUG_PATTERN } from '../../../utils/constants'
+import { SLUG_PATTERN } from '../../../utils/regex'
 
 export class MangaSlugParam {
   @Expose()

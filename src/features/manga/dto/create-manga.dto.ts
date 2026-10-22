@@ -1,5 +1,6 @@
 import { Exclude, Expose } from 'class-transformer'
 import {
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
@@ -10,6 +11,7 @@ import {
   Length,
   Matches
 } from 'class-validator'
+import { NUMERIC_STRING, SLUG_PATTERN } from '../../../utils/regex'
 
 export class CreateMangaDto {
   @Expose()
@@ -20,7 +22,7 @@ export class CreateMangaDto {
 
   @Expose()
   @IsNotEmpty()
-  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+  @Matches(SLUG_PATTERN)
   slug: string
 
   @Expose()
@@ -38,10 +40,9 @@ export class CreateMangaDto {
   @Length(2, 250)
   otherNames: string | null
 
-  // TODO: add a regex to accept the numbers
   @Expose()
   @IsOptional()
-  @Length(4, 20)
+  @Matches(NUMERIC_STRING)
   releaseDate: string | null
 
   @Expose()
@@ -51,18 +52,18 @@ export class CreateMangaDto {
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  cover: number
+  @IsBoolean()
+  cover: boolean
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  hot: number
+  @IsBoolean()
+  hot: boolean
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  caution: number
+  @IsBoolean()
+  caution: boolean
 
   @Expose()
   @IsOptional()
@@ -78,25 +79,4 @@ export class CreateMangaDto {
   @IsOptional()
   @IsUUID()
   typeId: string | null
-
-  static createUpdateDto() {
-    class UpdateMangaDto extends CreateMangaDto {
-      @Expose()
-      @IsOptional()
-      @Length(2, 250)
-      @IsString()
-      name: string
-
-      @Expose()
-      @IsOptional()
-      @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-      slug: string
-
-      @Expose()
-      @IsOptional()
-      @IsUUID()
-      statusId: number
-    }
-    return UpdateMangaDto
-  }
 }
