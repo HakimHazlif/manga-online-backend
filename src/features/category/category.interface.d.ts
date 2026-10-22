@@ -1,3 +1,4 @@
+import { IManga } from '../manga/manga.interface'
 import { ICategoryManga } from './categoryManga.interface'
 
 export interface ICategory {
@@ -11,5 +12,5 @@ export interface ICategory {
 
   updatedAt: Date
 
-  manga: ICategoryManga[]
+  manga: IManga[]
 }
