@@ -118,18 +118,21 @@ export class ChapterController extends BaseController<
   // e.g: where: { mangaId, userId }, where: { name, date, userId }
   strictToOwner = catchAsync(async (req, res, next) => {
     const user = req.user
+    const permissions = new Set(req?.permissions?.map((p) => p.name) ?? [])
     const { id } = req.params
 
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
-    if (user.role.name === 'Admin') return next()
+    // DOTO (chapter:test): Update the chapter tests for this last change
+    if (permissions.has('edit_any_chapter')) return next()
+    if (permissions.has('delete_any_chapter')) return next()
 
-    const finded = await this.service.findOne({
+    const owned = await this.service.findOne({
       where: { id, userId: user.id }
     })
 
-    if (!finded)
+    if (!owned)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
