@@ -20,11 +20,18 @@ import {
 export const CHAPTER_BASE = '/api/v4/chapters'
 export const PAGE_BASE = '/api/v4/pages'
 
-/** The permissions the chapter and page routes ask for (seeded by the seed script). */
+/** The permissions that only work on the user's own rows (seeded by the seed script). */
 export const CHAPTER_PERMISSIONS = [
   'add_chapter',
   'edit_chapter',
   'delete_chapter'
+]
+
+/** The permissions that work on rows of any user (seeded by the seed script). */
+export const ANY_CHAPTER_PERMISSIONS = [
+  'add_chapter_to_any_manga',
+  'edit_any_chapter',
+  'delete_any_chapter'
 ]
 
 export const uniq = () => randomUUID().slice(0, 8)
@@ -101,6 +108,10 @@ export async function loginAsEditor(permissionNames = CHAPTER_PERMISSIONS) {
 
   return { ...session, userId, roleId: role.id as string }
 }
+
+/** A logged-in non-Admin user whose role holds exactly these permissions. */
+export const loginWithPermissions = (...permissionNames: string[]) =>
+  loginAsEditor(permissionNames)
 
 // ───────────────────────────── Seeding ─────────────────────────────
 

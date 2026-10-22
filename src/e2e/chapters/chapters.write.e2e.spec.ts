@@ -12,11 +12,14 @@ import {
   loginAsAdminWithId,
   loginAsEditor,
   loginAsPlainUser,
+  loginWithPermissions,
   pageRepository,
   validChapterBody
 } from '../helpers/chapter.helpers'
 
 type Row = Record<string, unknown>
+
+// TODO: the test of unique slug still fails. I should to ensure if it does not lead to conflict between the old data
 
 /** The editor owns the manga and the chapter; `other` has the same permissions but owns nothing. */
 async function ownerSetup() {
@@ -70,15 +73,99 @@ describe('Chapter write endpoints', () => {
       ).toBeNull()
     })
 
+    describe('permissions (add_chapter or add_chapter_to_any_manga)', () => {
+      it('rejects a user that only has the edit_any_chapter and delete_any_chapter permissions with 403', async () => {
+        const user = await loginWithPermissions(
+          'edit_any_chapter',
+          'delete_any_chapter'
+        )
+        const manga = await createMangaFor(user.userId)
+        const body = validChapterBody(manga.id)
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', user.cookieHeader)
+          .send(body)
+
+        expect(res.status).toBe(403)
+        expect(
+          await chapterRepository().findOneBy({ slug: body.slug })
+        ).toBeNull()
+      })
+
+      it('lets add_chapter_to_any_manga add a chapter to a manga owned by someone else', async () => {
+        const mangaOwner = await createUserId()
+        const manga = await createMangaFor(mangaOwner)
+        const user = await loginWithPermissions('add_chapter_to_any_manga')
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', user.cookieHeader)
+          .send(validChapterBody(manga.id))
+
+        expect(res.status).toBe(201)
+        expect(res.body.data.mangaId).toBe(manga.id)
+        expect(res.body.data.userId).toBe(user.userId)
+      })
+
+      it('lets add_chapter_to_any_manga add a chapter to the own manga too', async () => {
+        const user = await loginWithPermissions('add_chapter_to_any_manga')
+        const manga = await createMangaFor(user.userId)
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', user.cookieHeader)
+          .send(validChapterBody(manga.id))
+
+        expect(res.status).toBe(201)
+      })
+
+      // add_chapter alone only works on the user's own manga: the "any" permissions
+      // of the other routes must not widen it
+      it('does not let add_chapter plus edit_any_chapter and delete_any_chapter add a chapter to the manga of someone else', async () => {
+        const mangaOwner = await createUserId()
+        const manga = await createMangaFor(mangaOwner)
+        const user = await loginWithPermissions(
+          'add_chapter',
+          'edit_any_chapter',
+          'delete_any_chapter'
+        )
+        const body = validChapterBody(manga.id)
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', user.cookieHeader)
+          .send(body)
+
+        expect(res.status).toBe(403)
+        expect(
+          await chapterRepository().findOneBy({ slug: body.slug })
+        ).toBeNull()
+      })
+
+      it('returns 409 for a manga that does not exist when the user can add to any manga (foreign key)', async () => {
+        const user = await loginWithPermissions('add_chapter_to_any_manga')
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', user.cookieHeader)
+          .send(validChapterBody(randomUUID()))
+
+        expect(res.status).toBe(409)
+      })
+    })
+
     describe('ownership of the manga', () => {
       it('lets the owner of the manga create a chapter, owned by them', async () => {
         const owner = await loginAsEditor()
         const manga = await createMangaFor(owner.userId)
         const body = validChapterBody(manga.id, { number: 7 })
+
         const res = await request(app)
           .post(CHAPTER_BASE)
           .set('Cookie', owner.cookieHeader)
           .send(body)
+
         expect(res.status).toBe(201)
         expect(res.body.status).toBe('success')
         expect(res.body.data).toEqual(
@@ -91,65 +178,90 @@ describe('Chapter write endpoints', () => {
             userId: owner.userId
           })
         )
+
         const saved = await stored(res.body.data.id)
         expect(saved?.userId).toBe(owner.userId)
       })
+
       it('creates the first chapter of a manga (the owner has no chapter yet)', async () => {
         const owner = await loginAsEditor()
         const manga = await createMangaFor(owner.userId)
+
         expect(
           await chapterRepository().findOneBy({ mangaId: manga.id })
         ).toBeNull()
+
         const res = await request(app)
           .post(CHAPTER_BASE)
           .set('Cookie', owner.cookieHeader)
           .send(validChapterBody(manga.id))
+
         expect(res.status).toBe(201)
       })
+
       it('rejects a user who has the permission but does not own the manga with 403', async () => {
         const owner = await createUserId()
         const manga = await createMangaFor(owner)
         const other = await loginAsEditor()
         const body = validChapterBody(manga.id)
+
         const res = await request(app)
           .post(CHAPTER_BASE)
           .set('Cookie', other.cookieHeader)
           .send(body)
+
         expect(res.status).toBe(403)
         expect(
           await chapterRepository().findOneBy({ slug: body.slug })
         ).toBeNull()
       })
+
       it('lets an Admin create a chapter in any manga, owned by the Admin', async () => {
         const mangaOwner = await createUserId()
         const manga = await createMangaFor(mangaOwner)
         const admin = await loginAsAdminWithId()
+
         const res = await request(app)
           .post(CHAPTER_BASE)
           .set('Cookie', admin.cookieHeader)
           .send(validChapterBody(manga.id))
+
         expect(res.status).toBe(201)
         expect(res.body.data.userId).toBe(admin.userId)
       })
-      it('returns 404 for a manga that does not exist (editor and Admin)', async () => {
+
+      it('returns 404 for a manga that does not exist when the user can only add to the own manga', async () => {
         const editor = await loginAsEditor()
-        const admin = await loginAsAdminWithId()
-        for (const session of [editor, admin]) {
-          const res = await request(app)
-            .post(CHAPTER_BASE)
-            .set('Cookie', session.cookieHeader)
-            .send(validChapterBody(randomUUID()))
-          expect(res.status).toBe(404)
-        }
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', editor.cookieHeader)
+          .send(validChapterBody(randomUUID()))
+
+        expect(res.status).toBe(404)
       })
+
+      it('returns 409 for a manga that does not exist as an Admin (foreign key)', async () => {
+        const admin = await loginAsAdminWithId()
+
+        const res = await request(app)
+          .post(CHAPTER_BASE)
+          .set('Cookie', admin.cookieHeader)
+          .send(validChapterBody(randomUUID()))
+
+        expect(res.status).toBe(409)
+      })
+
       it('does not let the client choose the owner of the chapter', async () => {
         const owner = await loginAsEditor()
         const manga = await createMangaFor(owner.userId)
         const stranger = await createUserId()
+
         const res = await request(app)
           .post(CHAPTER_BASE)
           .set('Cookie', owner.cookieHeader)
           .send({ ...validChapterBody(manga.id), userId: stranger })
+
         expect(res.status).toBe(201)
         expect(res.body.data.userId).toBe(owner.userId)
       })
@@ -201,15 +313,53 @@ describe('Chapter write endpoints', () => {
       })
 
       it('rejects an empty body with 400', async () => {
-        const owner = await loginAsEditor()
+        const user = await loginWithPermissions('add_chapter_to_any_manga')
 
         const res = await request(app)
           .post(CHAPTER_BASE)
-          .set('Cookie', owner.cookieHeader)
+          .set('Cookie', user.cookieHeader)
           .send({})
 
         expect(res.status).toBe(400)
       })
+
+      // The ownership check reads mangaId from the body, so it must not run on an
+      // unvalidated body: a missing or malformed id is a 400, not a 403 or a 404.
+      it.each([
+        ['a missing mangaId', { mangaId: undefined }],
+        ['a mangaId that is not a UUID', { mangaId: 'not-a-uuid' }],
+        ['a mangaId that is an object', { mangaId: { not: 'x' } }]
+      ])(
+        'rejects %s with 400 for a user that can add only to the own manga',
+        async (_label, override) => {
+          const owner = await loginAsEditor()
+          const manga = await createMangaFor(owner.userId)
+
+          const res = await request(app)
+            .post(CHAPTER_BASE)
+            .set('Cookie', owner.cookieHeader)
+            .send(validChapterBody(manga.id, override))
+
+          expect(res.status).toBe(400)
+        }
+      )
+
+      it.each([
+        ['a missing mangaId', { mangaId: undefined }],
+        ['a mangaId that is not a UUID', { mangaId: 'not-a-uuid' }]
+      ])(
+        'rejects %s with 400 for a user that can add to any manga',
+        async (_label, override) => {
+          const user = await loginWithPermissions('add_chapter_to_any_manga')
+
+          const res = await request(app)
+            .post(CHAPTER_BASE)
+            .set('Cookie', user.cookieHeader)
+            .send(validChapterBody(randomUUID(), override))
+
+          expect(res.status).toBe(400)
+        }
+      )
 
       it.each([
         ['a slug of exactly 3 characters', { slug: 'abc' }],
@@ -472,6 +622,60 @@ describe('Chapter write endpoints', () => {
       expect((await stored(chapter.id))?.name).toBe('Original name')
     })
 
+    describe('permission to edit any chapter (edit_any_chapter)', () => {
+      it('lets a user with only edit_any_chapter update the chapter of another user', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions('edit_any_chapter')
+
+        const res = await patch(chapter.id, user.cookieHeader, {
+          name: 'Edited by any'
+        })
+
+        expect(res.status).toBe(200)
+        expect((await stored(chapter.id))?.name).toBe('Edited by any')
+      })
+
+      it('returns 404 for an unknown id when the user can edit any chapter', async () => {
+        const user = await loginWithPermissions('edit_any_chapter')
+
+        const res = await patch(randomUUID(), user.cookieHeader, {
+          name: 'Renamed'
+        })
+
+        expect(res.status).toBe(404)
+      })
+
+      it('rejects a user with only delete_any_chapter with 403 (the permission of another route)', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions('delete_any_chapter')
+
+        const res = await patch(chapter.id, user.cookieHeader, {
+          name: 'Hijacked'
+        })
+
+        expect(res.status).toBe(403)
+        expect((await stored(chapter.id))?.name).toBe('Original name')
+      })
+
+      // edit_chapter alone only works on the user's own chapters: the "any"
+      // permissions of the other routes must not widen it
+      it('does not let edit_chapter plus delete_any_chapter and add_chapter_to_any_manga edit the chapter of another user', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions(
+          'edit_chapter',
+          'delete_any_chapter',
+          'add_chapter_to_any_manga'
+        )
+
+        const res = await patch(chapter.id, user.cookieHeader, {
+          name: 'Hijacked'
+        })
+
+        expect(res.status).toBe(403)
+        expect((await stored(chapter.id))?.name).toBe('Original name')
+      })
+    })
+
     describe('ownership of the chapter', () => {
       it('lets the owner update the chapter', async () => {
         const { owner, chapter } = await ownerSetup()
@@ -581,8 +785,6 @@ describe('Chapter write endpoints', () => {
       })
 
       it('accepts an empty body and changes nothing', async () => {
-        // TODO: this test still fails, because I did not apply the database uniqueness in chapter model.
-        // I must to check the old data before making any dicision forward.
         const { owner, chapter } = await ownerSetup()
 
         const res = await patch(chapter.id, owner.cookieHeader, {})
@@ -760,6 +962,52 @@ describe('Chapter write endpoints', () => {
 
       expect(res.status).toBe(403)
       expect(await stored(chapter.id)).not.toBeNull()
+    })
+
+    describe('permission to delete any chapter (delete_any_chapter)', () => {
+      it('lets a user with only delete_any_chapter delete the chapter of another user', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions('delete_any_chapter')
+
+        const res = await remove(chapter.id, user.cookieHeader)
+
+        expect(res.status).toBe(204)
+        expect(await stored(chapter.id)).toBeNull()
+      })
+
+      it('returns 404 for an unknown id when the user can delete any chapter', async () => {
+        const user = await loginWithPermissions('delete_any_chapter')
+
+        const res = await remove(randomUUID(), user.cookieHeader)
+
+        expect(res.status).toBe(404)
+      })
+
+      it('rejects a user with only edit_any_chapter with 403 (the permission of another route)', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions('edit_any_chapter')
+
+        const res = await remove(chapter.id, user.cookieHeader)
+
+        expect(res.status).toBe(403)
+        expect(await stored(chapter.id)).not.toBeNull()
+      })
+
+      // delete_chapter alone only works on the user's own chapters: the "any"
+      // permissions of the other routes must not widen it
+      it('does not let delete_chapter plus edit_any_chapter and add_chapter_to_any_manga delete the chapter of another user', async () => {
+        const { chapter } = await ownerSetup()
+        const user = await loginWithPermissions(
+          'delete_chapter',
+          'edit_any_chapter',
+          'add_chapter_to_any_manga'
+        )
+
+        const res = await remove(chapter.id, user.cookieHeader)
+
+        expect(res.status).toBe(403)
+        expect(await stored(chapter.id)).not.toBeNull()
+      })
     })
 
     it('deletes the chapter for its owner and returns 204 without a body', async () => {
