@@ -63,14 +63,14 @@ export class ChapterController extends BaseController<
     ).send()
   })
 
-  // TODO: delete this method because it is pointless
-  getMangaChapters = catchAsync(async (req, res, next) => {
+  getChaptersByMangaId = catchAsync(async (req, res, next) => {
     const filters: FilterParams<IChapter> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IChapter> = res.locals.sorting
 
     const mangaId = res.locals.mangaId
 
+    // Override the mangaId.. it is specified for /api/v4/manga/slug/:slug/chapters
     const [results, total] = await this.service.findAll(
       { mangaId, ...filters },
       pagination,

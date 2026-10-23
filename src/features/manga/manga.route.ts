@@ -102,7 +102,6 @@ router.get(
   mangaController.findOneBySlug
 )
 
-// TODO: This route is not needed if there is a route (.../chapters?mangaId=d5d...)
 router.get(
   '/slug/:slug/chapters',
   validRequiredParams(MangaSlugParam),
@@ -110,7 +109,7 @@ router.get(
   applyPagination,
   applySortingParams(mangaSortingParams),
   mangaController.getMangaByItsSlug,
-  chapterController.getMangaChapters
+  chapterController.getChaptersByMangaId
 )
 
 router.get(
