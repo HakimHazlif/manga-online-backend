@@ -7,12 +7,12 @@ export class FindBookmarkParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  mangaId?: number | null
+  mangaId?: string | null
 
   @Expose()
   @IsOptional()
   @IsUUID()
-  chapterId?: number | null
+  chapterId?: string | null
 
   // TODO: test this if the query is ?status=Reading&status=Completed
   @Expose()

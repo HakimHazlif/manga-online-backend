@@ -14,7 +14,7 @@ export class UpdateCommentImageDto {
   @Expose()
   @IsOptional()
   @IsUUID()
-  id?: number
+  id?: string
 
   @Expose()
   @IsNotEmpty()

@@ -13,7 +13,7 @@ export class FindPostParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  userId?: number
+  userId?: string
 
   @Expose()
   @IsOptional()
