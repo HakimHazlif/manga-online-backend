@@ -18,5 +18,5 @@ export class FindRatingParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  mangaId: number | null
+  mangaId: string | null
 }

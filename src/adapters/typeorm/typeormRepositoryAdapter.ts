@@ -73,7 +73,7 @@ export class TypeOrmRepositoryAdapter<
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  async findOneById(id: number | string | symbol): Promise<TEntity | null> {
+  async findOneById(id: string | string | symbol): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>({ id })
 

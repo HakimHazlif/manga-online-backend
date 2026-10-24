@@ -12,7 +12,7 @@ export class CommentImageDto {
   @Expose()
   @IsNotEmpty()
   @IsUUID()
-  id: number
+  id: string
 
   @Expose()
   @IsNotEmpty()
@@ -22,7 +22,7 @@ export class CommentImageDto {
   @Expose()
   @IsNotEmpty()
   @IsUUID()
-  commentId: number
+  commentId: string
 }
 
 export class DeleteCommentImagesDto {

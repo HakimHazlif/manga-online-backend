@@ -45,8 +45,8 @@ export interface IChapter {
   number: string
   volume: number | null
   views: number | null
-  mangaId: number
-  userId: number
+  mangaId: string
+  userId: string
   createdAt: Date
   updatedAt: Date
   manga: IManga
@@ -173,10 +173,10 @@ export class Chapter implements IChapter {
   views: number | null
 
   @Column('int', { name: 'manga_id', unsigned: true })
-  mangaId: number
+  mangaId: string
 
   @Column('int', { name: 'user_id', unsigned: true, default: () => "'1'" })
-  userId: number
+  userId: string
 
   @CreateDateColumn({
     type: 'timestamp',

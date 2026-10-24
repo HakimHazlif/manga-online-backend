@@ -28,7 +28,7 @@ export class CreateMangaDto {
   @Expose()
   @IsNotEmpty()
   @IsUUID()
-  statusId: number
+  statusId: string
 
   @Expose()
   @IsOptional()

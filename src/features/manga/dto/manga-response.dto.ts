@@ -24,7 +24,7 @@ export class MnagaResponseDto {
 
   @IsNotEmpty()
   @IsUUID()
-  statusId: number
+  statusId: string
 
   @IsOptional()
   @IsString()
@@ -62,11 +62,11 @@ export class MnagaResponseDto {
   bulkStatus: string | null
 
   @IsUUID()
-  typeId: number | null
+  typeId: string | null
 
   @IsNotEmpty()
   @IsUUID()
-  userId: number
+  userId: string
 
   // TODO: add @IsDateString for all Date field, with testing
   @IsDateString()

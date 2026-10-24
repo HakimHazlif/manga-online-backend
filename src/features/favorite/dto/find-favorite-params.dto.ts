@@ -8,10 +8,10 @@ export class FindFavoriteParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  mangaId: number | null
+  mangaId: string | null
 
   @Expose()
   @IsOptional()
   @IsUUID()
-  chapterId: number | null
+  chapterId: string | null
 }

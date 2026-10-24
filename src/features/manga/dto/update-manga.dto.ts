@@ -16,5 +16,5 @@ export class UpdateMangaDto {
   @Expose()
   @IsOptional()
   @IsUUID()
-  statusId: number
+  statusId: string
 }

@@ -283,7 +283,7 @@ export class CommentController<
     await this.commentImageService.insertImages(
       newImages.map((img: string) => ({
         imageUrl: img,
-        commentId: Number(commentId)
+        commentId
       }))
     )
 

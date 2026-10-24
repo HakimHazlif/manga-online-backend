@@ -34,7 +34,7 @@ export class FindPostParams extends FindParams {
   @Expose()
   @IsOptional()
   @IsUUID()
-  mangaId: number
+  mangaId: string
 
   @Expose()
   @IsOptional()
