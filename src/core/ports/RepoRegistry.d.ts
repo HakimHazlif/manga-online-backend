@@ -46,7 +46,7 @@ export interface RepoRegistry {
   Status: IBaseRepository<IStatus>
   Comment: IBaseRepository<IComment>
   Reaction: IBaseRepository<IReaction>
-  CommentImage: IBaseRepository<ICommentImage>
+  // CommentImage: IBaseRepository<ICommentImage>
   Post: IBaseRepository<IPost>
   MangaBookmark: IBaseRepository<IMangaBookmark>
   ChapterBookmark: IBaseRepository<IChapterBookmark>
