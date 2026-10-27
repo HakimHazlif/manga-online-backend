@@ -27,7 +27,7 @@ export class CommentImageService<
     protected readonly commentImageRepository: IBaseRepository<
       CommentImageModel<TModel>
     >,
-    table: 'mangaComment' | 'chapterComment' | 'postComment'
+    table: 'mangaCommentImage' | 'chapterCommentImage' | 'postCommentImage'
   ) {
     const selectCommentImage: SelectConfig<CommentImageModel<TModel>> = {
       ...commentImageSelector

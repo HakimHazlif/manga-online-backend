@@ -6,6 +6,6 @@ export class PostCommentImageService extends CommentImageService<'postComment'> 
   constructor(
     protected readonly commentImageRepository: IBaseRepository<IPostCommentImage>
   ) {
-    super(commentImageRepository, 'chapterComment')
+    super(commentImageRepository, 'postCommentImage')
   }
 }
