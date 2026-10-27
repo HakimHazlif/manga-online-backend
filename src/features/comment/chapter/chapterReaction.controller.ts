@@ -3,7 +3,7 @@ import { MangaReactionService } from '../manga/mangaReaction.service'
 import { ReactionController } from '../reaction/reaction.controller'
 
 export class ChapterReactionController extends ReactionController<
-  'mangaReaction',
+  'chapterReaction',
   ChapterReactionService
 > {
   constructor(reactionService: ChapterReactionService) {
