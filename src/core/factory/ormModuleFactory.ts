@@ -90,7 +90,7 @@ export class OrmModuleFactory {
           'Chapter',
           'Comictype',
           'Comment',
-          'CommentImage',
+          // 'CommentImage',
           'Manga',
           'Status',
           'AuthorManga',
