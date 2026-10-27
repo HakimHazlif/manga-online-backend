@@ -44,15 +44,12 @@ posts/:id/comments/admin (GET)
 posts/:id/comments/:commentId/admin (GET, PATCH, DELETE)
 */
 
-export function createCommentRouter(
-  commentController: CommentController<
-    CommentModelName,
-    CommentService<CommentModelName>
-  >,
-  reactionController: ReactionController<
-    ReactionModelName,
-    ReactionService<ReactionModelName>
-  >
+export function createCommentRouter<
+  TComment extends CommentModelName,
+  TReaction extends ReactionModelName
+>(
+  commentController: CommentController<TComment, CommentService<TComment>>,
+  reactionController: ReactionController<TReaction, ReactionService<TReaction>>
 ) {
   const router = express.Router({ mergeParams: true })
   const requiredParams = [
