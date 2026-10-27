@@ -8,15 +8,12 @@ import { CommentModelName, CommentService } from '../comment.service'
 import { ReactionController } from './reaction.controller'
 import { ReactionModelName, ReactionService } from './reaction.service'
 
-export function createReactionRouter(
-  commentController: CommentController<
-    CommentModelName,
-    CommentService<CommentModelName>
-  >,
-  reactionController: ReactionController<
-    ReactionModelName,
-    ReactionService<ReactionModelName>
-  >
+export function createReactionRouter<
+  TComment extends CommentModelName,
+  TReaction extends ReactionModelName
+>(
+  commentController: CommentController<TComment, CommentService<TComment>>,
+  reactionController: ReactionController<TReaction, ReactionService<TReaction>>
 ) {
   const router = express.Router({ mergeParams: true })
 
