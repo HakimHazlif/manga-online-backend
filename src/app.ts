@@ -118,14 +118,14 @@ io.on('connection', (socket: Socket) => {
     })
   })
 
-  socket.on(`join_comment_replies_room`, (commentId: string) => {
-    socket.join(`comments_${commentId}`)
-    console.log(`User ${socket.id} joined comment ${commentId}`)
+  socket.on(`join_comment_replies_room`, (parentId: string) => {
+    socket.join(`comments_${parentId}`)
+    console.log(`User ${socket.id} joined comment ${parentId}`)
   })
 
-  socket.on(`leave_comment_replies_room`, (comementId: string) => {
-    socket.leave(`comments_${comementId}`)
-    console.log(`User ${socket.id} left comment ${comementId}`)
+  socket.on(`leave_comment_replies_room`, (parentId: string) => {
+    socket.leave(`comments_${parentId}`)
+    console.log(`User ${socket.id} left comment ${parentId}`)
   })
 
   socket.on('disconnect', () => {
