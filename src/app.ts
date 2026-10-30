@@ -104,14 +104,28 @@ app.use(express.static(publicPath))
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
-  socket.on(`join_comments_room`, (itemId: string) => {
-    socket.join(`comments_${itemId}`)
-    console.log(`User ${socket.id} joined comment ${itemId}`)
+  const routes = ['manga', 'chapter', 'post']
+
+  routes.forEach((route) => {
+    socket.on(`join_${route}_comments_room`, (referneceId: string) => {
+      socket.join(`comments_${referneceId}`)
+      console.log(`User ${socket.id} joined comment ${referneceId}`)
+    })
+
+    socket.on(`leave_${route}_comments_room`, (referenceId: string) => {
+      socket.leave(`comments_${referenceId}`)
+      console.log(`User ${socket.id} left comment ${referenceId}`)
+    })
   })
 
-  socket.on(`leave_comments_room`, (itemId: string) => {
-    socket.leave(`comments_${itemId}`)
-    console.log(`User ${socket.id} left comment ${itemId}`)
+  socket.on(`join_comment_replies_room`, (commentId: string) => {
+    socket.join(`comments_${commentId}`)
+    console.log(`User ${socket.id} joined comment ${commentId}`)
+  })
+
+  socket.on(`leave_comment_replies_room`, (comementId: string) => {
+    socket.leave(`comments_${comementId}`)
+    console.log(`User ${socket.id} left comment ${comementId}`)
   })
 
   socket.on('disconnect', () => {
