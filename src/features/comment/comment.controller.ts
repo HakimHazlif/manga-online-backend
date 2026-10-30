@@ -313,37 +313,13 @@ export class CommentController<
     comment: CommentModel<TModelName>,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'
   ) => {
-    const commentId = comment.parentId || comment.referenceId
-    const parentComment = await this.service.findCommentById(commentId)
-    const parentCommentId =
-      parentComment?.parentId || parentComment?.referenceId
-
-    // TODO: Update frontend side to recieve this new version of data
-    const modifiedComment =
-      eventName === 'comment_delete'
-        ? {
-            commentId,
-            parentComment: parentCommentId
-              ? {
-                  parentCommentId
-                }
-              : null
-          }
-        : {
-            ...comment,
-            parentComment: parentCommentId
-              ? {
-                  parentCommentId
-                }
-              : null
-          }
+    const containerId = comment.parentId || comment.referenceId
 
     const io = req.app.get('io')
-    io.to(`comments_${commentId}`).emit(eventName, modifiedComment)
+    io.to(`comments_${containerId}`).emit(eventName, comment)
 
-    if (eventName === 'new_comment')
-      new CreatedResponse(res, modifiedComment).send()
+    if (eventName === 'new_comment') new CreatedResponse(res, comment).send()
     else if (eventName === 'comment_delete') res.sendStatus(204)
-    else new OkResponse(res, modifiedComment).send()
+    else new OkResponse(res, comment).send()
   }
 }
