@@ -180,31 +180,6 @@ export class PrismaConverter {
 
   // ---------------- RELATIONS ----------------
   /**
-{
-  where: { slug: 'sakamoto-days' },
-  include: { categories: true, status: true },
-  select: {
-    name: true,
-    slug: true,
-    statusId: true,
-    typeId: true,
-    otherNames: true,
-    releaseDate: true,
-    summary: true,
-    cover: true,
-    hot: true,
-    caution: true,
-    views: true,
-    bulkStatus: true,
-    artist: true,
-    id: true,
-    createdAt: true,
-    updatedAt: true
-  }
-}
-
- */
-  /**
    * Converts IncludeConfig into either Prisma's `include` or `select`
    * shape, depending on the mode the caller is operating in (Prisma
    * disallows mixing the two at the same query level — see `convert()`).
