@@ -1,4 +1,4 @@
-# Manga Online Frontend — Project Instructions
+# Manga Online Backend — Project Instructions
 
 ## 1. General Rules
 
