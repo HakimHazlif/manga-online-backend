@@ -100,7 +100,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
   getMangaByItsSlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const manga = await this.service.findOneBySlug(slug, {})
+    const manga = await this.service.readOneBySlug(slug, {})
 
     res.locals.mangaId = manga.id
     next()
