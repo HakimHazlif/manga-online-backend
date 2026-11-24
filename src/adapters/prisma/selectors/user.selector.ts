@@ -1,4 +1,5 @@
 export const userSelector = {
+  id: true,
   username: true,
   email: true,
   bio: true,
@@ -11,6 +12,7 @@ export const userSelector = {
 }
 
 export const joinedUserSelector = {
+  id: true,
   username: true,
   email: true,
   avatar: true

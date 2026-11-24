@@ -1,4 +1,5 @@
 export const chapterSelector = {
+  id: true,
   slug: true,
   name: true,
   number: true,

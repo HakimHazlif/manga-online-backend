@@ -1,4 +1,5 @@
 export const mangaSelector = {
+  id: true,
   name: true,
   slug: true,
   statusId: true,

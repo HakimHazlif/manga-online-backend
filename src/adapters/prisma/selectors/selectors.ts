@@ -83,7 +83,7 @@ export const prismaSelectors: PrismaSelectorsMap = new Map<
       include: {
         categories: {
           select: {
-            category: { select: { ...categorySelector, id: true } }
+            category: { select: categorySelector }
           },
           refine: (data: IManga & { categories: ICategoryManga[] }) => ({
             ...data,

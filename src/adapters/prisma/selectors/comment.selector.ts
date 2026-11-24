@@ -6,6 +6,7 @@ export const commentImageSelector = {
 }
 
 export const commentSelector = {
+  id: true,
   content: true,
   parentId: true,
   referenceId: true,

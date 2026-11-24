@@ -1,4 +1,5 @@
 export const bookmarkSelector = {
+  id: true,
   userId: true,
   status: true
 }
