@@ -10,9 +10,13 @@ import { OkResponse } from '../../utils/response/OkResponse'
 import { FilterParams } from '../../common/filter.params'
 import AppError from '../../utils/error/AppError'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import { RatingService } from '../rating/rating.service'
 
 export class MangaController extends BaseController<IManga, MangaService> {
-  constructor(mangaService: MangaService) {
+  constructor(
+    mangaService: MangaService,
+    private readonly ratingService: RatingService
+  ) {
     super(mangaService)
   }
 
@@ -56,6 +60,23 @@ export class MangaController extends BaseController<IManga, MangaService> {
     ).send()
   })
 
+  findOneBySlug = catchAsync(async (req, res, next) => {
+    const { slug } = req.params
+
+    const result = await this.service.readOneBySlug(slug, {
+      include: { categories: true, status: true }
+    })
+
+    if (!result)
+      return next(
+        new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
+      )
+
+    const rating = await this.ratingService.getAverage(result.id)
+
+    new OkResponse(res, { ...result, rating }).send()
+  })
+
   getSimilarManga = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
@@ -74,6 +95,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
     new OkResponse(res, similarMangas).send()
   })
 
+  // middleware
   getMangaByItsSlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
