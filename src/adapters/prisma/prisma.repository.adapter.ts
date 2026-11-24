@@ -143,7 +143,7 @@ export class PrismaRepositoryAdapter<
 
   async findOne(options: FindOptions<TEntity>): Promise<TEntity | null> {
     const args = this.converter.convert(options, this.selectorConfig)
-    // console.log('args:', args)
+    console.log('args:', args)
 
     const result = await this.delegate.findFirst(args)
 

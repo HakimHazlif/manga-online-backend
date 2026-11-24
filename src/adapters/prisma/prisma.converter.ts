@@ -50,8 +50,8 @@ export class PrismaConverter {
   ): PrismaFindArgs {
     const args: PrismaFindArgs = {}
 
-    console.log('Converter: convert options:', options)
-    console.log('Converter: selectorConfig:', selectorConfig)
+    // console.log('Converter: convert options:', options)
+    // console.log('Converter: selectorConfig:', selectorConfig)
 
     if (options.where) {
       args.where = this.convertWhere(options.where)

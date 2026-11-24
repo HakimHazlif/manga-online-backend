@@ -65,7 +65,7 @@ export class ChapterService extends BaseService<IChapter> {
   async findBySlug(slug: string, mangaId: string) {
     const selectChapterWithPages: SelectConfig<IChapter> = {
       ...this.selectChapter,
-      pages: pageSelector
+      pages: { ...pageSelector, ...commonSelector }
     }
 
     const options = FindOptionsBuilder.create<IChapter>()

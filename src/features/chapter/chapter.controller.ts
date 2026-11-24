@@ -94,11 +94,10 @@ export class ChapterController extends BaseController<
   })
 
   getBySlug = catchAsync(async (req, res, next) => {
+    const { mangaId } = res.locals
     const { chapterSlug } = req.params
 
-    let chapter = await this.service.readOneBySlug(chapterSlug, {
-      select: { ...chapterSelector, ...commonSelector }
-    })
+    let chapter = await this.service.findBySlug(chapterSlug, mangaId)
 
     try {
       await this.service.incrementBy({
