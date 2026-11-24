@@ -60,6 +60,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
     ).send()
   })
 
+  // Override the findOneBySlug method to include rating in the response
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
