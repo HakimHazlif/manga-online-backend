@@ -73,9 +73,7 @@ export class MangaController extends BaseController<IManga, MangaService> {
         new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
       )
 
-    const rating = await this.ratingService.getAverage(result.id)
-
-    new OkResponse(res, { ...result, rating }).send()
+    new OkResponse(res, result).send()
   })
 
   getSimilarManga = catchAsync(async (req, res, next) => {

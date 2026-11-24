@@ -261,7 +261,7 @@ export abstract class BaseService<
     })
   }
 
-  private applyUserSelection(
+  protected applyUserSelection(
     include: IncludeConfig<TEntity>
   ): IncludeConfig<TEntity> {
     const relations: Record<string, unknown> = { ...include }

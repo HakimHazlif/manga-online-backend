@@ -14,6 +14,7 @@ import { FilterParams } from '../../common/filter.params'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import {
+  FindOneOptions,
   FindOptions,
   OrderConfig,
   SelectConfig,
@@ -217,6 +218,22 @@ export class MangaService extends BaseService<IManga> {
     const result = await this.mergeMangaStats(mangas)
 
     return [result, totalCount]
+  }
+
+  async readOneBySlug(
+    slug: string,
+    find?: Omit<FindOneOptions<IManga>, 'where'>
+  ): Promise<IManga> {
+    const findOptions = { ...find }
+    if (findOptions.include)
+      findOptions.include = this.applyUserSelection(findOptions.include)
+    const options: FindOneOptions<IManga> = { where: { slug }, ...findOptions }
+
+    return await this.cached('one', options, async () => {
+      const manga = await this.findOneOrFail(options)
+      const [aggregatedData] = await this.mergeMangaStats([manga])
+      return aggregatedData
+    })
   }
 
   async findSimilarManga(
