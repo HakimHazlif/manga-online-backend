@@ -62,9 +62,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
       mangaId: req.params.id
     }
 
-    const bookmark = await this.service.findOneBy({ where })
+    const rating = await this.service.findOneBy({ where })
 
-    new OkResponse(res, bookmark).send()
+    new OkResponse(res, rating).send()
   })
 
   findAllOwn = catchAsync(async (req, res, next) => {
@@ -75,22 +75,22 @@ export class RatingController extends BaseController<IRating, RatingService> {
     if (!req.user)
       return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
 
-    let bookmarkWere: {
+    let ratingWhere: {
       userId: string
     } & RatingBodyDto = {
       userId: req.user.id,
       ...filters
     }
 
-    const [bookmarks, total] = await this.service.findAll(
-      bookmarkWere,
+    const [ratings, total] = await this.service.findAll(
+      ratingWhere,
       pagination,
       sorting
     )
 
     new OkResponseWithMetadata(
       res,
-      bookmarks,
+      ratings,
       pagination.offset,
       pagination.limit,
       total
@@ -108,14 +108,14 @@ export class RatingController extends BaseController<IRating, RatingService> {
 
     const rating = await this.service.findOneBy({ where })
 
-    const updatedBookmark = await this.service.update({
+    const updatedRating = await this.service.update({
       where: { id: rating.id },
       update: {
         score: req.body.score
       }
     })
 
-    new OkResponse(res, updatedBookmark).send()
+    new OkResponse(res, updatedRating).send()
   })
 
   updateByGuest = catchAsync(async (req, res, next) => {
@@ -126,14 +126,14 @@ export class RatingController extends BaseController<IRating, RatingService> {
 
     const rating = await this.service.findOneBy({ where })
 
-    const updatedBookmark = await this.service.update({
+    const updatedRating = await this.service.update({
       where: { id: rating.id },
       update: {
         score: req.body.score
       }
     })
 
-    new OkResponse(res, updatedBookmark).send()
+    new OkResponse(res, updatedRating).send()
   })
 
   removeOwn = catchAsync(async (req, res, next) => {
