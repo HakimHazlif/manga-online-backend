@@ -68,8 +68,10 @@ export abstract class BaseController<
 
     if (!result)
       return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ ID: ${slug}`, 404)
+        new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
       )
+
+    console.log('result:', result)
 
     new OkResponse(res, result).send()
   })
