@@ -3,7 +3,7 @@ export interface IRating {
 
   score: number
 
-  userId: string
+  userId: string | null
 
   mangaId: string
 
