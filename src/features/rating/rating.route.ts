@@ -29,7 +29,7 @@ router
     ratingController.updateByGuest
   )
 
-router.get('/avrage', ratingController.findAverage)
+router.get('/average', validRequiredParams(), ratingController.findAverage)
 
 router.use(authController.authProtect)
 
