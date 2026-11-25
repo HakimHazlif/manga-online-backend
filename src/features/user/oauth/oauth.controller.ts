@@ -15,6 +15,8 @@ import { Op } from '../../../core/constants/Operators'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { IUser } from '../user.interface'
 import { UserResponseDto } from '../dto/user-response.dto'
+import { RatingService } from '../../rating/rating.service'
+import { ratingService } from '../../rating/rating.module'
 
 export class OAuthController extends AuthController {
   constructor(
@@ -101,6 +103,14 @@ export class OAuthController extends AuthController {
       })
     }
 
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
+
     this.startSession(user, 200, res)
   })
 
@@ -172,6 +182,14 @@ export class OAuthController extends AuthController {
         authProvider: OAuthProviders.X
       })
     }
+
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
 
     this.startSession(user, 200, res)
   })

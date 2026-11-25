@@ -37,7 +37,7 @@ export const buildFindUserById = (user: IUser) => ({
 })
 
 export class AuthController {
-  private readonly ratingService: RatingService = ratingService
+  protected readonly ratingService: RatingService = ratingService
   constructor(
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
