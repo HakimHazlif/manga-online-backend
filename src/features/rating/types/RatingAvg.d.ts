@@ -1,4 +1,4 @@
 export type RatingsAvg = {
   ratingsCount: number
-  ratingAvrage: number
+  ratingAverage: number
 }

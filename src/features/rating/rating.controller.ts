@@ -151,9 +151,9 @@ export class RatingController extends BaseController<IRating, RatingService> {
   })
 
   findAverage = catchAsync(async (req, res, next) => {
-    const ratingAvrage = await this.service.getAverage(req.params.id)
+    const ratingAverage = await this.service.getAverage(req.params.id)
 
-    new OkResponse(res, ratingAvrage).send()
+    new OkResponse(res, ratingAverage).send()
   })
 
   // GET /api/v1/manga/[id]/rating/count
