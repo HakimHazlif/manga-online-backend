@@ -28,6 +28,8 @@ import {
 } from '../../../utils/error/errors.helper'
 import { UpdateUserDto } from '../dto/update-user.dto'
 import { mailQueue } from '../../../queue/mail.queue'
+import { RatingService } from '../../rating/rating.service'
+import { ratingService } from '../../rating/rating.module'
 
 export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
@@ -35,6 +37,7 @@ export const buildFindUserById = (user: IUser) => ({
 })
 
 export class AuthController {
+  private readonly ratingService: RatingService = ratingService
   constructor(
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
@@ -227,6 +230,14 @@ export class AuthController {
       }
     })
 
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
+
     new OkResponse(res, {
       message: 'تم التحقق من البريد الإلكتروني بنجاح. يمكنك الآن تسجيل الدخول.'
     }).send()
@@ -254,6 +265,14 @@ export class AuthController {
           401
         )
       )
+
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
 
     await this.startSession(user, 200, res)
   })
