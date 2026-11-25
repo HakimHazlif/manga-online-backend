@@ -60,21 +60,29 @@ export class MangaController extends BaseController<IManga, MangaService> {
     ).send()
   })
 
-  // Override the findOneBySlug method to include rating in the response
-  findOneBySlug = catchAsync(async (req, res, next) => {
-    const { slug } = req.params
+  getStats = catchAsync(async (req, res, next) => {
+    const { id } = req.params
 
-    const result = await this.service.readOneBySlug(slug, {
-      include: { categories: true, status: true }
-    })
-
-    if (!result)
-      return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
-      )
+    const result = await this.service.findStats(id)
 
     new OkResponse(res, result).send()
   })
+
+  // // Override the findOneBySlug method to include rating in the response
+  // findOneBySlug = catchAsync(async (req, res, next) => {
+  //   const { slug } = req.params
+
+  //   const result = await this.service.readOneBySlug(slug, {
+  //     include: { categories: true, status: true }
+  //   })
+
+  //   if (!result)
+  //     return next(
+  //       new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
+  //     )
+
+  //   new OkResponse(res, result).send()
+  // })
 
   getSimilarManga = catchAsync(async (req, res, next) => {
     const { slug } = req.params

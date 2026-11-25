@@ -93,12 +93,15 @@ router.get(
   '/id/:id',
   validRequiredParams(),
   mangaController.includeRelations({ categories: true, status: true }),
+  applyCache,
   mangaController.findOneById
 )
+router.get('/id/:id/stats', validRequiredParams(), mangaController.getStats)
 router.get(
   '/slug/:slug',
   validRequiredParams(MangaSlugParam),
   mangaController.includeRelations({ categories: true, status: true }),
+  applyCache,
   mangaController.findOneBySlug
 )
 

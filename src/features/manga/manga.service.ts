@@ -180,18 +180,20 @@ export class MangaService extends BaseService<IManga> {
     const aggregatedMap = new Map(aggregatedData.map((row) => [row.id, row]))
 
     // Merge the data
-    return mangas.map((manga) => {
-      const stats = aggregatedMap.get(manga.id)
-      return {
-        ...manga,
-        rating: {
-          ratingScore: parseFloat(stats?.rating_score || '0'),
-          ratingsCount: parseInt(stats?.ratings_count || '0')
-        },
-        bookmarksCount: parseInt(stats?.bookmarks_count || '0'),
-        favoritesCount: parseInt(stats?.favorites_count || '0')
-      }
-    })
+    return Promise.all(
+      mangas.map((manga) => {
+        const stats = aggregatedMap.get(manga.id)
+        return {
+          ...manga,
+          rating: {
+            ratingScore: parseFloat(stats?.rating_score || '0'),
+            ratingsCount: parseInt(stats?.ratings_count || '0')
+          },
+          bookmarksCount: parseInt(stats?.bookmarks_count || '0'),
+          favoritesCount: parseInt(stats?.favorites_count || '0')
+        }
+      })
+    )
   }
 
   async findAll(
@@ -220,21 +222,31 @@ export class MangaService extends BaseService<IManga> {
     return [result, totalCount]
   }
 
-  async readOneBySlug(
-    slug: string,
-    find?: Omit<FindOneOptions<IManga>, 'where'>
-  ): Promise<IManga> {
-    const findOptions = { ...find }
-    if (findOptions.include)
-      findOptions.include = this.applyUserSelection(findOptions.include)
-    const options: FindOneOptions<IManga> = { where: { slug }, ...findOptions }
+  async findStats(
+    id: string
+  ): Promise<MangaStatics & { views: number | null }> {
+    const manga = await this.findOneOrFail({ where: { id } })
 
-    return await this.cached('one', options, async () => {
-      const manga = await this.findOneOrFail(options)
-      const [aggregatedData] = await this.mergeMangaStats([manga])
-      return aggregatedData
-    })
+    const [aggregatedData] = await this.mergeMangaStats([manga])
+    const { rating, bookmarksCount, favoritesCount, views } = aggregatedData
+    return { rating, bookmarksCount, favoritesCount, views }
   }
+
+  // async readOneBySlug(
+  //   slug: string,
+  //   find?: Omit<FindOneOptions<IManga>, 'where'>
+  // ): Promise<IManga> {
+  //   const findOptions = { ...find }
+  //   if (findOptions.include)
+  //     findOptions.include = this.applyUserSelection(findOptions.include)
+  //   const options: FindOneOptions<IManga> = { where: { slug }, ...findOptions }
+
+  //   return await this.cached('one', options, async () => {
+  //     const manga = await this.findOneOrFail(options)
+  //     const [aggregatedData] = await this.mergeMangaStats([manga])
+  //     return aggregatedData
+  //   })
+  // }
 
   async findSimilarManga(
     mangaId: string,
