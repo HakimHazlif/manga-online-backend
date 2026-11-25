@@ -18,7 +18,26 @@ export class RatingService extends BaseService<IRating> {
     super(ratingRepository, selectRating, 'ratings')
   }
 
-  // async mergeRating(apAdr) {}
+  async mergeRating({
+    ipAddress,
+    userId
+  }: {
+    ipAddress: string | undefined
+    userId: string
+  }): Promise<void> {
+    if (!ipAddress) return
+
+    try {
+      await this.repository.update({
+        where: { ipAddress },
+        data: { userId }
+      })
+      console.log('Rating merged')
+    } catch {
+      // silent error
+      // to prevent sign up/log in processes to fail, it must be silent.
+    }
+  }
 
   async getAverage(mangaId: string): Promise<RatingsAvg> {
     const ratings = (await this.repository.aggregate({
