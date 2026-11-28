@@ -169,4 +169,16 @@ export class RatingController extends BaseController<IRating, RatingService> {
 
     new OkResponse(res, { count }).send()
   })
+
+  // mergeRating = catchAsync(async (req, res, next) => {
+  //   if (!req.user)
+  //     return next(new AppError('جلسة منتهية. يرجى إعادة تسجيل الدخول', 403))
+
+  //   await this.service.mergeRating({
+  //     ipAddress: req.ipAddress,
+  //     userId: req.user.id
+  //   })
+
+  //   new OkResponse(res, { message: 'تم دمج التقييمات بنجاح' }).send()
+  // })
 }

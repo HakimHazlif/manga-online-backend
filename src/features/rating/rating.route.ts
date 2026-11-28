@@ -48,4 +48,11 @@ router
   )
   .delete(validRequiredParams(), ratingController.removeOwn)
 
+// router.get(
+//   '/merge',
+//   validRequiredParams(),
+//   getGuestIpAddress,
+//   ratingController.mergeRating
+// )
+
 export default router
