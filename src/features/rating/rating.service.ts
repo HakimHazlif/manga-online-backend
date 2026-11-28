@@ -25,12 +25,32 @@ export class RatingService extends BaseService<IRating> {
     ipAddress: string | undefined
     userId: string
   }): Promise<void> {
-    if (!ipAddress) return
-
+    // Let's assume that the user has already rated the manga as a guest, and now they are logged in. We want to merge the guest rating with the user's account.
+    // What if a authorized user has already rated the manga and logged out, and then rated the manga as a guest? In this case, we will have two ratings for the same manga by the same user. Then if this user logged in again, we will give the proirity to the authorized user's rating by find the user's rating and delete the guest rating. This is because the authorized user's rating is more reliable than the guest rating.
+    // That will prevent the user from having two ratings for the same manga if he/she rated the manga as a guest via two devices, and then logged in via one of the devices.
     try {
+      const ratings = await this.repository.find({
+        where: { userId }
+      })
+
+      const mangaIds = ratings.map((r) => r.mangaId)
+
+      // Delete any potential conflict and redundant ratings of a user first
+      await Promise.all(
+        mangaIds.map((mangaId) =>
+          this.repository.update({
+            where: { mangaId },
+            data: { userId, ipAddress: null }
+          })
+        )
+      )
+
+      if (!ipAddress) return
+
+      // Then update the guest ratings to be associated with the user.
       await this.repository.update({
         where: { ipAddress },
-        data: { userId }
+        data: { userId, ipAddress: null }
       })
       console.log('Rating merged')
     } catch {
