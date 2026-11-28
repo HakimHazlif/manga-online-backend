@@ -13,12 +13,26 @@ export class PermissionController extends BaseController<
     super(permissionsService)
   }
 
+  findOwnPermissions = catchAsync(async (req, res, next) => {
+    if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
+
+    const roleId = req.user.roleId
+
+    const permissions = await this.service.readManyBy({
+      where: { permissionRoles: { roleId } },
+      select: { name: true, displayName: true, id: true }
+    })
+
+    new OkResponse(res, permissions).send()
+  })
+
   findPermissionsByRole = catchAsync(async (req, res, next) => {
     const { roleId } = res.locals
     const { role } = req.params
 
-    const permissions = await this.service.findManyBy({
-      where: { permissionRoles: { roleId } }
+    const permissions = await this.service.readManyBy({
+      where: { permissionRoles: { roleId } },
+      select: { name: true, displayName: true, id: true }
     })
 
     if (
