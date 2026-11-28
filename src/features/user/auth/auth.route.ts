@@ -10,6 +10,7 @@ import { authController } from './auth.module'
 import { roleController } from '../../permission/role/role.module'
 import { RateLimiter } from '../../../utils/rateLimiter'
 import { invokeRateLimiter } from '../../../middlewares/protect/invokeRateLimiter.middleware'
+import { getGuestIpAddress } from '../../../middlewares/queries/getGuestIpAddress.middleware'
 
 const router = express.Router()
 
@@ -19,7 +20,12 @@ const signupLimiter = rateLimiter.rateLimit({ window: 60 * 60, max: 5 })
 const loginLimiter = rateLimiter.rateLimit({ window: 15 * 60, max: 10 })
 const passwordResetLimiter = rateLimiter.rateLimit({ window: 60 * 60, max: 3 })
 
-router.post('/login', invokeRateLimiter(loginLimiter), authController.login)
+router.post(
+  '/login',
+  getGuestIpAddress,
+  invokeRateLimiter(loginLimiter),
+  authController.login
+)
 
 router.get('/refresh', authController.refreshToken)
 
