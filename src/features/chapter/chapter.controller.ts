@@ -15,6 +15,7 @@ import { pageSelector } from '../../adapters/prisma/selectors/page.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { tryCatch } from 'bullmq'
 import { viewerKey } from '../../core/cache/cacheKey'
+import { pipeline } from 'stream/promises'
 
 export class ChapterController extends BaseController<
   IChapter,
@@ -135,5 +136,23 @@ export class ChapterController extends BaseController<
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
+  })
+
+  downloadPages = catchAsync(async (req, res, next) => {
+    const { fileName, stream } = await this.service.createPagesArchive(
+      req.params.id as string
+    )
+
+    res.attachment(fileName)
+
+    try {
+      await pipeline(stream, res)
+    } catch (error) {
+      // The headers are already sent: pipeline has destroyed the response,
+      // so the client sees a failed download. Only log real faults.
+      const { code } = error as NodeJS.ErrnoException
+      if (code !== 'ERR_STREAM_PREMATURE_CLOSE')
+        console.error('[download] could not send the chapter archive', error)
+    }
   })
 }
