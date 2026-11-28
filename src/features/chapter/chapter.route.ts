@@ -30,6 +30,7 @@ import { transformChapterFilter } from './utils/transformChapterFilter'
 import { mangaController } from '../manga/manga.module'
 import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
 import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
+import { downloadRateLimit } from '../../middlewares/rateLimits/downloadRateLimit'
 
 const router = express.Router()
 
@@ -94,6 +95,13 @@ router
     chapterController.strictToOwner,
     chapterController.delete
   )
+
+router.get(
+  '/:id/download',
+  downloadRateLimit,
+  validRequiredParams(),
+  chapterController.downloadPages
+)
 
 router.use(
   '/:id/comments',
