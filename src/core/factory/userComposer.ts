@@ -1,3 +1,5 @@
+import { IRating } from '../../features/rating/rating.interface'
+import { RatingService } from '../../features/rating/rating.service'
 import { AuthController } from '../../features/user/auth/auth.controller'
 import { AuthService } from '../../features/user/auth/auth.service'
 import { Password } from '../../features/user/auth/utils/Password'
@@ -32,6 +34,7 @@ export interface IUserComposer {
 
 export class UserComposer implements IUserComposer {
   private userService: UserService
+  private ratingService: RatingService
   private userController: UserController
   private authService: AuthService
   private authController: AuthController
@@ -39,17 +42,20 @@ export class UserComposer implements IUserComposer {
   constructor(
     private readonly userRepository: IBaseRepository<IUser>,
     private readonly password: Password,
-    private readonly token: Token
+    private readonly token: Token,
+    private readonly ratingRepository: IBaseRepository<IRating>
   ) {
     this.userService = new UserService(this.userRepository, this.password)
     this.userController = new UserController(this.userService)
+    this.ratingService = new RatingService(this.ratingRepository)
 
     this.authService = new AuthService(this.userRepository, this.password)
     this.authController = new AuthController(
       this.authService,
       this.userService,
       this.password,
-      this.token
+      this.token,
+      this.ratingService
     )
   }
 
@@ -85,6 +91,7 @@ export class UserComposer implements IUserComposer {
       oauthSecurity,
       this.authService,
       this.userService,
+      this.ratingService,
       this.password,
       this.token,
       ...oauthProviders

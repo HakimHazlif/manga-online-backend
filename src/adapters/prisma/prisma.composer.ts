@@ -11,6 +11,7 @@ import { IUser } from '../../features/user/user.interface'
 import { PrismaRepositoryAdapter } from './prisma.repository.adapter'
 import { PrismaManager } from './prisma.manager'
 import { prismaSelectors } from './selectors/selectors'
+import { IRating } from '../../features/rating/rating.interface'
 
 /**
  * PrismaComposer
@@ -141,7 +142,8 @@ export class PrismaComposer implements LayerComposer {
    */
   createUserComposer(password: Password, token: Token): IUserComposer {
     const userRepository = this.getRepository<IUser>('User')
-    return new UserComposer(userRepository, password, token)
+    const ratingRepository = this.getRepository<IRating>('Rating')
+    return new UserComposer(userRepository, password, token, ratingRepository)
   }
 
   /**
