@@ -15,6 +15,7 @@ import { Op } from '../../../core/constants/Operators'
 import { OkResponse } from '../../../utils/response/OkResponse'
 import { IUser } from '../user.interface'
 import { UserResponseDto } from '../dto/user-response.dto'
+import { RatingService } from '../../rating/rating.service'
 
 export class OAuthController extends AuthController {
   constructor(
@@ -22,12 +23,19 @@ export class OAuthController extends AuthController {
     private readonly oauthSecurityService: OAuthSecurityService,
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
+    protected readonly ratingService: RatingService,
     protected readonly passwordController: Password,
     protected readonly tokenController: Token,
     private readonly googleOAuth: GoogleOAuthProvider,
     private readonly xOAuth: XOAuthProvider
   ) {
-    super(authService, userService, passwordController, tokenController)
+    super(
+      authService,
+      userService,
+      passwordController,
+      tokenController,
+      ratingService
+    )
   }
 
   private async generateUser(oauthUser: {
@@ -101,6 +109,14 @@ export class OAuthController extends AuthController {
       })
     }
 
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
+
     this.startSession(user, 200, res)
   })
 
@@ -172,6 +188,14 @@ export class OAuthController extends AuthController {
         authProvider: OAuthProviders.X
       })
     }
+
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
 
     this.startSession(user, 200, res)
   })

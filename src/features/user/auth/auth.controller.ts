@@ -29,7 +29,6 @@ import {
 import { UpdateUserDto } from '../dto/update-user.dto'
 import { mailQueue } from '../../../queue/mail.queue'
 import { RatingService } from '../../rating/rating.service'
-import { ratingService } from '../../rating/rating.module'
 
 export const buildFindUserById = (user: IUser) => ({
   where: { id: user.id },
@@ -41,7 +40,8 @@ export class AuthController {
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
     protected readonly password: Password,
-    protected readonly token: Token
+    protected readonly token: Token,
+    protected readonly ratingService: RatingService
   ) {}
 
   singup = catchAsync(async (req, res, next) => {
@@ -256,6 +256,14 @@ export class AuthController {
           401
         )
       )
+
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
 
     await this.startSession(user, 200, res)
   })
