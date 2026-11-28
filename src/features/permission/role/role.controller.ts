@@ -18,7 +18,7 @@ export class RolesController extends BaseController<IRole, RolesService> {
     if (!roles.includes(role))
       return next(
         new AppError(
-          `الدور يجب أن يكون واحدا من القيم (${roles.join(', ')})`,
+          `يجب أن يكون الدور واحدا من القيم (${roles.join(', ')})`,
           400
         )
       )
