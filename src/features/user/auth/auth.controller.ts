@@ -37,7 +37,6 @@ export const buildFindUserById = (user: IUser) => ({
 })
 
 export class AuthController {
-  protected readonly ratingService: RatingService = ratingService
   constructor(
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
@@ -230,14 +229,6 @@ export class AuthController {
       }
     })
 
-    // I want e2e enviroment to trigger this query
-    // only the side effect of this query in unit test must be preveted
-    if (process.env.NODE_ENV !== 'test')
-      await this.ratingService.mergeRating({
-        ipAddress: req.ipAddress,
-        userId: user.id
-      })
-
     new OkResponse(res, {
       message: 'تم التحقق من البريد الإلكتروني بنجاح. يمكنك الآن تسجيل الدخول.'
     }).send()
@@ -265,14 +256,6 @@ export class AuthController {
           401
         )
       )
-
-    // I want e2e enviroment to trigger this query
-    // only the side effect of this query in unit test must be preveted
-    if (process.env.NODE_ENV !== 'test')
-      await this.ratingService.mergeRating({
-        ipAddress: req.ipAddress,
-        userId: user.id
-      })
 
     await this.startSession(user, 200, res)
   })
