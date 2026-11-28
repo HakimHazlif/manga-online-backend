@@ -15,6 +15,18 @@ import { pageSelector } from '../../adapters/prisma/selectors/page.selector'
 import { Op } from '../../core/constants/Operators'
 import { ViewCounter } from '../../core/cache/viewCounter'
 import { escapeLike } from '../../utils/escapeLike'
+import path from 'path'
+import { Readable } from 'stream'
+import AppError from '../../utils/error/AppError'
+import archiver, { Archiver } from 'archiver'
+import { once } from 'events'
+import { IPage } from './page/page.interface'
+import { readFile } from 'fs/promises'
+import sharp from 'sharp'
+import { MANGA_IMAGES_ROOT, MISSING_FILE_CODES } from './utils/pages.file'
+import { ChapterArchive } from './types/chapterArchive'
+import { JpegPage } from './types/jpegPage'
+import { isPathSegment } from '../../utils/isPathSegment'
 
 export class ChapterService extends BaseService<IChapter> {
   selectChapter: SelectConfig<IChapter>
@@ -138,5 +150,116 @@ export class ChapterService extends BaseService<IChapter> {
     // )
 
     // return camelizeSqlResult(result)
+  }
+
+  async createPagesArchive(id: string): Promise<ChapterArchive> {
+    const chapter = await this.findOneBy({
+      where: { id },
+      select: { slug: true },
+      include: {
+        manga: { select: { slug: true } },
+        pages: {
+          select: { slug: true, image: true, external: true },
+          orderBy: { slug: 'ASC' }
+        }
+      }
+    })
+
+    const noPages = new AppError(
+      'لا توجد صفحات قابلة للتحميل في هذا الفصل',
+      404
+    )
+    const mangaSlug = chapter.manga.slug
+
+    if (!isPathSegment(mangaSlug) || !isPathSegment(chapter.slug)) throw noPages
+
+    const pages = this.readJpegPages(
+      path.join(MANGA_IMAGES_ROOT, mangaSlug, chapter.slug),
+      chapter.pages
+    )
+
+    // Read the first page now: an error can only be reported before streaming.
+    const first = await pages.next()
+    if (first.done) throw noPages
+
+    // JPEG data is already compressed, so the entries are only stored.
+    const archive = archiver('zip', { store: true })
+
+    this.writeArchive(archive, chapter.slug, first.value, pages).catch(
+      (error) => archive.destroy(error)
+    )
+
+    return {
+      fileName: `${mangaSlug}-${chapter.slug}.zip`,
+      stream: archive
+    }
+  }
+
+  /** Appends one page at a time, so only one page is held in memory. */
+  private async writeArchive(
+    archive: Archiver,
+    folder: string,
+    first: JpegPage,
+    rest: AsyncGenerator<JpegPage>
+  ): Promise<void> {
+    const append = async ({ name, data }: JpegPage) => {
+      const written = once(archive, 'entry')
+      archive.append(data, { name: `${folder}/${name}` })
+      await written
+    }
+
+    await append(first)
+
+    for await (const page of rest) {
+      if (archive.destroyed) return
+      await append(page)
+    }
+
+    await archive.finalize()
+  }
+
+  private async *readJpegPages(
+    directory: string,
+    pages: IPage[]
+  ): AsyncGenerator<JpegPage> {
+    for (const page of pages) {
+      if (page.external || !page.image) continue
+
+      // Only the file name is used: a stored path cannot leave the chapter folder.
+      const file = path.join(directory, path.basename(page.image))
+      const data = await this.readAsJpeg(file)
+
+      if (data)
+        yield { name: `${String(page.slug).padStart(3, '0')}.jpg`, data }
+    }
+  }
+
+  private async readAsJpeg(file: string): Promise<Buffer | null> {
+    let source: Buffer
+
+    try {
+      source = await readFile(file)
+    } catch (error) {
+      const { code } = error as NodeJS.ErrnoException
+      if (code && MISSING_FILE_CODES.has(code)) return null
+      throw error
+    }
+
+    try {
+      const image = sharp(source)
+      const { format } = await image.metadata()
+
+      // A JPEG is added as it is, to avoid losing quality.
+      if (format === 'jpeg') return source
+
+      return await image
+        .rotate()
+        .flatten({ background: '#ffffff' })
+        .jpeg({ quality: 90 })
+        .toBuffer()
+    } catch (error) {
+      console.warn(`[download] skipped an unreadable image: ${file}`, error)
+      return null
+    }
   }
 }
