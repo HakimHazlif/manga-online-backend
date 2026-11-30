@@ -41,6 +41,9 @@ router
     applyPagination,
     applySortingParams(chapterSortingParams),
     applyCache,
+    chapterController.includeRelations({
+      manga: { select: { id: true, slug: true, name: true } }
+    }),
     chapterController.findAll
   )
   .post(
