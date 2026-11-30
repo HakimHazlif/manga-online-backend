@@ -18,8 +18,9 @@ export class PermissionController extends BaseController<
 
     const roleId = req.user.roleId
 
+    // `some` property is a prisma option
     const permissions = await this.service.readManyBy({
-      where: { permissionRoles: { roleId } },
+      where: { permissionRoles: { some: { roleId } } },
       select: { name: true, displayName: true, id: true }
     })
 
