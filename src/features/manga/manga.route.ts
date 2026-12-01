@@ -2,6 +2,7 @@ import express from 'express'
 import { createCommentRouter } from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
+import statusRouter from '../status/status.route'
 import ratingRouter from '../rating/rating.route'
 import { CreateMangaDto } from './dto/create-manga.dto'
 import { UpdateMangaDto } from './dto/update-manga.dto'
@@ -160,5 +161,6 @@ router.use(
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
 router.use('/:id/ratings', ratingRouter)
+router.use('/statuses', statusRouter)
 
 export default router
