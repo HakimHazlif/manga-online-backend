@@ -36,4 +36,16 @@ router.get(
   dashboardController.findGrowth
 )
 
+router.get(
+  '/recent-comments',
+  permissionController.restrictTo('read_recent_comments'),
+  dashboardController.findRecentComments
+)
+
+router.get(
+  '/recent-comments/refresh',
+  permissionController.restrictTo('read_recent_comments'),
+  dashboardController.refreshRecentComments
+)
+
 export default router

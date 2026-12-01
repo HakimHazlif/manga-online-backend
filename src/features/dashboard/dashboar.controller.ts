@@ -33,4 +33,16 @@ export class DashboardController {
     const growth = await this.dashboardService.refreshGrowth(months)
     new OkResponse(res, growth).send()
   })
+
+  findRecentComments = catchAsync(async (req, res, next) => {
+    const recentComments = await this.dashboardService.getCachedRecentComments()
+
+    new OkResponse(res, recentComments).send()
+  })
+
+  refreshRecentComments = catchAsync(async (req, res, next) => {
+    const recentComments = await this.dashboardService.refreshRecentComments()
+
+    new OkResponse(res, recentComments).send()
+  })
 }
