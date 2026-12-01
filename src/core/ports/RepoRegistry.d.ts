@@ -30,7 +30,7 @@ import { IMangaBookmark } from '../../features/bookmark/manga/mangaBookmark.inte
 import { IChapterBookmark } from '../../features/bookmark/chapter/chapterBookmark.interface'
 import { IMangaFavorite } from '../../features/favorite/manga/mangaFavorite.interface'
 import { IChapterFavorite } from '../../features/favorite/chapter/chapterFavorite.interface'
-import { IStatus } from '../../features/manga/status.interface'
+import { IStatus } from '../../features/status/status.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>

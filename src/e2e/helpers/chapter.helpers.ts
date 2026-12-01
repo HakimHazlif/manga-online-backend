@@ -2,7 +2,6 @@ import { randomUUID } from 'crypto'
 import { composer } from '../../config/ormModule'
 import { IChapter } from '../../features/chapter/chapter.interface'
 import { IPage } from '../../features/chapter/page/page.interface'
-import { IStatus } from '../../features/manga/status.interface'
 import { IPermission } from '../../features/permission/permission.interface'
 import { IPermissionRole } from '../../features/permission/permissionRole/permissionRole.interface'
 import { userRepository } from '../../features/user/user.module'
@@ -15,6 +14,7 @@ import {
   signupAndVerify,
   signupVerifyAndLogin
 } from './auth.helpers'
+import { IStatus } from '../../features/status/status.interface'
 
 // ASSUMPTION: confirm the mount paths of the chapter and page routers in your app
 export const CHAPTER_BASE = '/api/v4/chapters'
