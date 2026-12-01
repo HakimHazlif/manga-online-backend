@@ -1,9 +1,17 @@
 import { PrismaClient } from '../../../prisma/generated/prisma'
+import { commentSelector } from '../../adapters/prisma/selectors/comment.selector'
+import {
+  joinedUserSelector,
+  safeUserSelector
+} from '../../adapters/prisma/selectors/user.selector'
 import { cacheService } from '../../config/cache'
 import { CacheService } from '../../core/cache/cache.service'
 import { CACHE_DISABLED, CachePolicy } from '../../core/cache/cachePolicy'
+import { IComment } from '../comment/comment.interface'
 import { CountStat } from './types/countStat'
 import { DashboardStats, MonthlyGrowth } from './types/dashboard'
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { RecentComment } from './types/recentComment'
 
 export class DashboardService {
   protected readonly cachePolicy: CachePolicy = CACHE_DISABLED
@@ -205,6 +213,55 @@ export class DashboardService {
         }
       })
     )
+  }
+
+  async getCachedRecentComments(): Promise<RecentComment[]> {
+    return this.cached('list', {}, () => {
+      return this.getRecentComments()
+    })
+  }
+
+  async refreshRecentComments(): Promise<RecentComment[]> {
+    this.invalidateCache()
+    return this.getCachedRecentComments()
+  }
+
+  private async getRecentComments(): Promise<RecentComment[]> {
+    const [mangaComments, chapterComments, postComments] = await Promise.all([
+      this.prisma.mangaComment.findMany({
+        select: {
+          ...commentSelector,
+          ...commonSelector,
+          user: { select: joinedUserSelector }
+        },
+        take: 5,
+        orderBy: { createdAt: 'desc' }
+      }),
+      this.prisma.chapterComment.findMany({
+        select: {
+          ...commentSelector,
+          ...commonSelector,
+          user: { select: joinedUserSelector }
+        },
+        take: 5,
+        orderBy: { createdAt: 'desc' }
+      }),
+      this.prisma.postComment.findMany({
+        select: {
+          ...commentSelector,
+          ...commonSelector,
+          user: { select: joinedUserSelector }
+        },
+        take: 5,
+        orderBy: { createdAt: 'desc' }
+      })
+    ])
+
+    const sorted = [...mangaComments, ...chapterComments, ...postComments].sort(
+      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
+    )
+
+    return Promise.resolve(sorted.slice(5))
   }
 
   protected cached<T>(
