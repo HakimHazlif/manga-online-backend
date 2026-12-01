@@ -12,6 +12,7 @@
     "start:prod": "cross-env NODE_ENV=production nodemon src/server.ts",
     "start:e2e": "cross-env NODE_ENV=e2e nodemon src/server.ts",
     "build": "tsc",
+    "create:module": "./scripts/create-module.sh $1",
     "seed:mysql": "tsc database/uploadToDatabase.ts && node database/uploadToDatabase.js",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down -v",
