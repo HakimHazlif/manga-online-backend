@@ -41,9 +41,6 @@ router
     applyPagination,
     applySortingParams(chapterSortingParams),
     applyCache,
-    chapterController.includeRelations({
-      manga: { select: { id: true, slug: true, name: true } }
-    }),
     chapterController.findAll
   )
   .post(
@@ -53,6 +50,13 @@ router
     mangaController.strictToMangaOwner,
     chapterController.createAsOwner
   )
+
+router.get(
+  '/recent',
+  authController.authProtect,
+  permissionController.restrictTo('read_recent_chapters'),
+  chapterController.findRecent
+)
 
 router.get(
   '/bookmarks',

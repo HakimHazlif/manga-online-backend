@@ -25,6 +25,20 @@ export class ChapterController extends BaseController<
     super(chapterService)
   }
 
+  findRecent = catchAsync(async (req, res, next) => {
+    const chapters = await this.service.readManyBy({
+      select: {
+        ...chapterSelector,
+        ...commonSelector,
+        manga: { id: true, slug: true, name: true }
+      },
+      take: 5,
+      orderBy: { createdAt: 'DESC' }
+    })
+
+    new OkResponse(res, chapters).send()
+  })
+
   findBySearch = catchAsync(async (req, res, next) => {
     const search: string = res.locals.search
     const pagination: PaginationParams = res.locals.pagination
