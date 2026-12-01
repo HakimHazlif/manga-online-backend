@@ -15,6 +15,7 @@ import bookmarkRouter from './features/bookmark/bookmark.route'
 import favoriteRouter from './features/favorite/favorite.route'
 import ratingRouter from './features/rating/rating.route'
 import dashboardRouter from './features/dashboard/dashboard.route'
+import statusRouter from './features/status/status.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/error/AppError'
 import cors from 'cors'
@@ -158,6 +159,7 @@ app.use('/api/v4/favorites', favoriteRouter)
 app.use('/api/v4/ratings', ratingRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
 app.use('/api/v4/dashboard', dashboardRouter)
+app.use('/api/v4/statuses', statusRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
