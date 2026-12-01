@@ -5,6 +5,7 @@ model Post {
 
   title     String   @db.VarChar(255)
 
+// TODO: use enum for status instead of number
   status    Int      @default(0)
 
   content   String   @db.Text
