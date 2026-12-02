@@ -1,17 +1,12 @@
 import { PrismaClient } from '../../../prisma/generated/prisma'
 import { commentSelector } from '../../adapters/prisma/selectors/comment.selector'
-import {
-  joinedUserSelector,
-  safeUserSelector
-} from '../../adapters/prisma/selectors/user.selector'
+import { joinedUserSelector } from '../../adapters/prisma/selectors/user.selector'
 import { cacheService } from '../../config/cache'
 import { CacheService } from '../../core/cache/cache.service'
 import { CACHE_DISABLED, CachePolicy } from '../../core/cache/cachePolicy'
-import { IComment } from '../comment/comment.interface'
-import { CountStat } from './types/countStat'
 import { DashboardStats, MonthlyGrowth } from './types/dashboard'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
-import { RecentComment } from './types/recentComment'
+import { CommentSource, RecentComment } from './types/recentComment'
 
 export class DashboardService {
   protected readonly cachePolicy: CachePolicy = CACHE_DISABLED
@@ -257,9 +252,11 @@ export class DashboardService {
       })
     ])
 
-    const sorted = [...mangaComments, ...chapterComments, ...postComments].sort(
-      (a, b) => b.createdAt.getTime() - a.createdAt.getTime()
-    )
+    const sorted = [
+      ...mangaComments.map((c) => ({ ...c, source: CommentSource.MANGA })),
+      ...chapterComments.map((c) => ({ ...c, source: CommentSource.CHAPTER })),
+      ...postComments.map((c) => ({ ...c, source: CommentSource.POST }))
+    ].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
 
     return Promise.resolve(sorted.slice(5))
   }
