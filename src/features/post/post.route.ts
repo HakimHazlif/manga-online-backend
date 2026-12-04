@@ -36,6 +36,12 @@ router.post(
   postController.create
 )
 
+router.get(
+  '/recent',
+  permissionController.restrictTo('read_recent_posts'),
+  postController.findRecent
+)
+
 // TODO: add comment here
 // router.use('/:id/comments', createCommentRouter(postCommentController, postReactionController))
 
