@@ -1,3 +1,5 @@
+import { IManga } from "../manga/manga.interface"
+
 export interface IStatus {
   id: string
 
