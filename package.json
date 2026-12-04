@@ -14,6 +14,7 @@
     "build": "tsc",
     "create:module": "./scripts/create-module.sh $1",
     "seed:mysql": "tsc database/uploadToDatabase.ts && node database/uploadToDatabase.js",
+    "seed:dev": "npm run seed:mysql && prisma migrate reset && npm run migrate:uuid",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down -v",
     "prisma:migrate": "prisma migrate dev --name",
