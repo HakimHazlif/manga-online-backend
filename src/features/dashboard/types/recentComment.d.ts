@@ -1,11 +1,5 @@
 import { CommentStatus } from '../../../../prisma/generated/prisma'
 
-export enum CommentSource {
-  MANGA = 'manga',
-  CHAPTER = 'chapter',
-  POST = 'post'
-}
-
 export interface RecentComment {
   id: string
   content: string

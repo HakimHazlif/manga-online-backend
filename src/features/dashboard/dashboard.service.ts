@@ -6,7 +6,8 @@ import { CacheService } from '../../core/cache/cache.service'
 import { CACHE_DISABLED, CachePolicy } from '../../core/cache/cachePolicy'
 import { DashboardStats, MonthlyGrowth } from './types/dashboard'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
-import { CommentSource, RecentComment } from './types/recentComment'
+import { RecentComment } from './types/recentComment'
+import { CommentSource } from './enum/commentSource'
 
 export class DashboardService {
   protected readonly cachePolicy: CachePolicy = CACHE_DISABLED
