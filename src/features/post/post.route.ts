@@ -28,9 +28,11 @@ router.get(
   postController.includeRelations({ user: true }),
   postController.findOneById
 )
+
+router.use(authController.authProtect)
+
 router.post(
   '/',
-  authController.authProtect,
   permissionController.restrictTo('add_post'),
   validateBodyDto(CreatePostDto),
   postController.create
