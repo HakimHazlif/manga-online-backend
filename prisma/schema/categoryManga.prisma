@@ -2,9 +2,11 @@ model CategoryManga {
   mangaId    String @map("manga_id")
   categoryId String @map("category_id")
 
-  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade)
-  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  manga    Manga    @relation(fields: [mangaId], references: [id], onDelete: Cascade, map: "fk_mangaId_manga_categoryManga")
+  
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade, map: "fk_categoryId_category_categoryManga")
 
   @@id([mangaId, categoryId])
   @@unique([mangaId, categoryId], map: "unique_manga_category")
+  @@map("category_manga")
 }

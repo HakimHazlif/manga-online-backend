@@ -1,17 +1,7 @@
+import { IManga } from '../manga/manga.interface'
+import { ICategoryManga } from './categoryManga.interface'
+
 export interface ICategory {
-  id: number
-
-  name: string
-
-  slug: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  manga: IManga[]
-}
-export interface TCategory {
   id: string
 
   name: string
@@ -22,5 +12,5 @@ export interface TCategory {
 
   updatedAt: Date
 
-  manga: TManga[]
+  manga: IManga[]
 }

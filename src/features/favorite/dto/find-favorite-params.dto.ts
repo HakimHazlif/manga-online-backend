@@ -1,15 +1,17 @@
 import { Expose } from 'class-transformer'
-import { IsOptional, IsString } from 'class-validator'
+import { IsOptional, IsString, IsUUID } from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 
+// TODO: split this DTO to diticted manga DTO and diticted chapter DTO
+// Same for bookmark
 export class FindFavoriteParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsString()
-  mangaId: number | null
+  @IsUUID()
+  mangaId: string | null
 
   @Expose()
   @IsOptional()
-  @IsString()
-  chapterId: number | null
+  @IsUUID()
+  chapterId: string | null
 }

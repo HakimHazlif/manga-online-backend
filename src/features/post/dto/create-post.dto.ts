@@ -6,6 +6,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
   Length
 } from 'class-validator'
 
@@ -13,7 +14,7 @@ export class CreatePostDto {
   @Expose()
   @IsNotEmpty()
   @IsString()
-  @Length(5, 255)
+  @Length(2, 255)
   title: string
 
   @Expose()
@@ -30,12 +31,13 @@ export class CreatePostDto {
 
   @Expose()
   @IsNotEmpty()
-  @IsInt()
-  userId: number
+  @IsUUID()
+  userId: string
 
   @Expose()
   @IsOptional()
-  mangaId: number | null
+  @IsUUID()
+  mangaId: string | null
 
   @Expose()
   @IsOptional()

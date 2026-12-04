@@ -8,7 +8,7 @@
 - [Using a Plain Object](#using-a-plain-object)
   - [`WhereCondition`](#wherecondition)
   - [`SelectConfig`](#selectconfig)
-  - [`RelationConfig`](#relationconfig)
+  - [`IncludeConfig`](#includeconfig)
   - [`OrderConfig`](#orderconfig)
   - [Pagination](#pagination)
   - [All Properties Combined](#all-properties-combined)
@@ -22,8 +22,8 @@
   - [Select Methods](#select-method)
     - [Basic SELECT](#select-method)
     - [AND SELECT](#andselect-method)
-  - [Relations Methods](#relations-method)
-    - [Basic Relations](#relations-method)
+  - [Include Methods](#include-method)
+    - [Basic Include](#include-method)
     - [Add Relation](#addrelation-method)
   - [Order Methods](#orderby-method)
     - [Basic ORDER BY](#orderby-method)
@@ -37,85 +37,138 @@
 
 ## Overview
 
-To provide a kind of find object that implicitly contains `where`, `select`, `relations`, `orderBy`, `skip`, and `take` clauses, we aim to pass this object as `FindOptions` signature to **ORM-specific modules'** find methods. This abstraction ensures consistency across different database implementations and simplifies query construction.
+`FindOptions<T>` is an ORM-agnostic object that describes a query through the `where`, `select`, `include`, `orderBy`, `skip` and `take` clauses. Services build it (preferably with `FindOptionsBuilder`) and pass it to the `IBaseRepository` methods; each ORM adapter then translates it into its own query format. This keeps query construction consistent across database implementations.
 
 ## Core Abstraction of `FindOptions`
 
 ```ts
-import { ObjectLiteral } from './Objectliteral'
+import { Primitive } from './Primitive'
+import { OperatorValue } from '../constants/OperatorValue.type'
+import { LiteralObject } from './Objectliteral'
 
-export interface WhereCondition {
-  [field: string]: any | WherCondition | WherCondition[]
+export type WhereFieldValue<T> =
+  Primitive | OperatorValue | WhereCondition<T> | WhereCondition<T>[]
+
+export type WhereCondition<T> = {
+  [K in keyof T]?: WhereFieldValue<T[K]> | OperatorValue
+} & {
+  id?: WhereFieldValue<T>
+  AND?: (OperatorValue | WhereFieldValue<T>)[]
+  OR?: (OperatorValue | WhereFieldValue<T>)[]
 }
 
-export interface SelectConfig {
-  [field: string]: boolean | SelectConfig
+type Unwrap<T> = NonNullable<T> extends (infer U)[] ? U : NonNullable<T>
+
+type SelectValue<T> =
+  NonNullable<T> extends Date
+    ? boolean
+    : NonNullable<T> extends object
+      ? boolean | SelectConfig<NonNullable<T>>
+      : boolean
+
+export type SelectConfig<T> = {
+  [K in keyof T]?: SelectValue<T[K]>
 }
 
-export interface RelationConfig {
-  [field: string]:
-    | boolean
-    | {
-        where?: WhereCondition
-        select?: SelectConfig
-        relations?: RelationConfig
-        orderBy?: OrderConfig
-      }
+export type IncludeConfig<TEntity> = {
+  [K in keyof TEntity]?: Unwrap<TEntity[K]> extends Date
+    ? boolean
+    : Unwrap<TEntity[K]> extends object
+      ? | boolean
+        | {
+            where?: WhereCondition<Unwrap<TEntity[K]>>
+            select?: SelectConfig<Unwrap<TEntity[K]>>
+            include?: IncludeConfig<Unwrap<TEntity[K]>>
+            orderBy?: OrderConfig<Unwrap<TEntity[K]>>
+          }
+      : boolean
 }
 
-export interface OrderConfig {
-  [field: string]: 'ASC' | 'DESC'
+export type OrderConfig<T> = {
+  [K in keyof T]?: 'ASC' | 'DESC'
 }
 
-export interface FindOptions {
-  where?: WherCondition | WherCondition[]
-  select?: SelectConfig
-  relations?: RelationConfig
-  orderBy?: OrderConfig
+export interface FindOptions<T> {
+  where?: WhereCondition<T> | WhereCondition<T>[]
+  select?: SelectConfig<T>
+  include?: IncludeConfig<T>
+  orderBy?: OrderConfig<T>
   skip?: number
   take?: number
 }
+
+export type FindOneOptions<T> = Omit<
+  FindOptions<T>,
+  'skip' | 'take' | 'orderBy'
+>
+
+export type CreateOptions<TEntity> =
+  | {
+      data: Partial<TEntity>
+    }
+  | {
+      data: Partial<TEntity>[]
+    }
+
+export interface UpdateOptions<T> {
+  where: WhereCondition<T> | WhereCondition<T>[]
+  data: Partial<T>
+}
+
+export interface FindAndUpdateOptions<T> {
+  find: FindOptions<T>
+  update: Partial<T>
+}
 ```
+
+`IncludeConfig<T>` unwraps array and nullable relations (`ICategory[]`, `IStatus | null`), so interface-based entities accept per-relation options such as `where` or `select`; `Date` fields are never treated as relations. `FindOneOptions<T>` is `FindOptions<T>` without `skip`, `take` and `orderBy`: the options of a single-entity read. `WhereCondition<T>` always accepts an `id`, even when `T` does not declare one, so `{ id }` works in generic code such as `BaseService`. The service layer uses `IncludeConfig` as the `include` option of its read methods (see [Service Layer](./service-layer.md#loading-relations)).
 
 Each interface aims to determine its responsibility and achieve its purpose. Several `IBaseRepository` methods receive `WhereCondition` and `FindOptions`:
 
-| `IBaseRepository` method | interface                              |
-| ------------------------ | -------------------------------------- |
-| `find`                   | `FindOptions`                          |
-| `findAndCount`           | `FindOptions`                          |
-| `findOne`                | `FindOptions`                          |
-| `findOneBy`              | `WhereCondition` or `WhereCondition[]` |
-| `update`                 | `WhereCondition`                       |
-| `findOneAndUpdate`       | `FindOptions`                          |
-| `findOneAndDelete`       | `WhereCondition`                       |
-| `delete`                 | `WhereCondition` or `WhereCondition[]` |
-| `getCount`               | `FindOptions`                          |
-| `increment`              | `WhereCondition`                       |
+| `IBaseRepository` method              | Argument type                                                          |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| `find`                                | `FindOptions<T>` (optional)                                            |
+| `findAndCount`                        | `FindOptions<T>` (optional)                                            |
+| `findOne`                             | `FindOptions<T>`                                                       |
+| `findOneBy`                           | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
+| `findOneById`                         | the `id` only (no options object)                                      |
+| `getCount`                            | `FindOptions<T>`                                                       |
+| `aggregate`                           | `AggregateOptions<T>` (see [Aggregation](./aggregation.md))            |
+| `create` / `createOne` / `createMany` | `CreateOptions<T>`: `{ data: Partial<T> }` or `{ data: Partial<T>[] }` |
+| `update`                              | `UpdateOptions<T>`                                                     |
+| `findOneAndUpdate`                    | `FindAndUpdateOptions<T>`                                              |
+| `findOneAndDelete`                    | `WhereCondition<T>`                                                    |
+| `delete`                              | `WhereCondition<T>` or `WhereCondition<T>[]`                           |
+| `increment`                           | `WhereCondition<T>`, plus `field` and `value`                          |
 
 For more detailed information about `IBaseRepository`, see: **[Base Repository Interface](./repository-layer.md#base-repository-interface)**
 
 ## Two Approaches
 
-You have two options for creating FindOptions:
+You have two options for creating `FindOptions`:
 
-Using a Plain Object - Simple and straightforward for basic queries
+- **Plain object**: simple and straightforward for basic queries.
 
-Using `FindOptionsBuilder` - Fluent API with better readability for complex queries
+- **`FindOptionsBuilder`**: a fluent API with better readability for complex queries.
 
 ## Using a Plain Object
+
+`FindOptions` is generic (`FindOptions<T>`, where `T` is the entity interface, e.g. `IManga`).
 
 ### `WhereCondition`
 
 **AND Operation**
 
+Fields inside one condition object are combined with `AND`. The explicit `AND` key gives the same result.
+
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: { title: 'Node.js', type: 'A' }
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
     AND: [{ title: 'Node.js', type: 'A' }]
   }
@@ -124,38 +177,36 @@ const findOptions: FindOptions = {
 
 **OR Operation**
 
+An array of conditions (or the explicit `OR` key) combines them with `OR`.
+
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: [{ id: 1 }, { id: 2 }]
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: { OR: [{ id: 1 }, { id: 2 }] }
 }
 ```
 
 **Nested OR with AND**
 
+Combine the `AND` and `OR` keys to nest logic. Each entry inside `AND` / `OR` must be a condition object.
+
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
-    AND: [
-      { title: "Node.js" },
-      OR: [{type: 'A'}, {type: 'B'} ]
-    ]
+    AND: [{ title: 'Node.js' }, { OR: [{ type: 'A' }, { type: 'B' }] }]
   }
 }
 ```
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: {
-    OR: [
-      {type: 'B'},
-      AND: [{type: 'A'}, { title: "Node.js" } ]
-    ]
+    OR: [{ type: 'B' }, { AND: [{ type: 'A' }, { title: 'Node.js' }] }]
   }
 }
 ```
@@ -164,8 +215,10 @@ const findOptions: FindOptions = {
 
 **Include Specific Fields**
 
+`true` includes a field; use a nested object to pick the fields of a relation.
+
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   select: {
     id: true,
     username: true,
@@ -179,8 +232,10 @@ const findOptions: FindOptions = {
 
 **Exclude Fields**
 
+`false` excludes a field; every other field is included by default.
+
 ```ts
-const userOptions: FindOptions = {
+const userOptions: FindOptions<T> = {
   select: {
     password: false,
     token: false
@@ -188,13 +243,13 @@ const userOptions: FindOptions = {
 }
 ```
 
-### `RelationConfig`
+### `IncludeConfig`
 
 **Simple Relations**
 
 ```ts
-const findOptions: FindOptions = {
-  relations: {
+const findOptions: FindOptions<T> = {
+  include: {
     posts: true
   }
 }
@@ -202,13 +257,15 @@ const findOptions: FindOptions = {
 
 **Complex Relations with Configuration**
 
+A relation can take its own `where`, `select`, `include` and `orderBy`.
+
 ```ts
-const findOptions: FindOptions = {
-  relations: {
+const findOptions: FindOptions<T> = {
+  include: {
     posts: {
       select: { id: true, title: true },
       where: { title: 'Node.js' },
-      relations: {
+      include: {
         user: { select: { password: false } }
       },
       orderBy: {
@@ -222,7 +279,7 @@ const findOptions: FindOptions = {
 ### `OrderConfig`
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   orderBy: {
     id: 'DESC',
     title: 'ASC'
@@ -233,7 +290,7 @@ const findOptions: FindOptions = {
 ### Pagination
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   skip: 20,
   take: 5
 }
@@ -242,14 +299,14 @@ const findOptions: FindOptions = {
 ### All Properties Combined
 
 ```ts
-const findOptions: FindOptions = {
+const findOptions: FindOptions<T> = {
   where: [{ id: 1 }, { id: 2 }],
   select: {
     id: true,
     username: true,
     user: { password: false }
   },
-  relations: { user: true },
+  include: { user: true },
   skip: 20,
   take: 5
 }
@@ -258,11 +315,12 @@ const findOptions: FindOptions = {
 ## Using `FindOptionsBuilder`
 
 The best practice is to use `FindOptionsBuilder` in business logic within the service layer for better readability and maintainability.
+Pass the entity/model interface as the generic type (for example `FindOptionsBuilder.create<IManga>()`); otherwise the builder treats the entity as `unknown`.
 
 ### Create an Instance
 
 ```ts
-const findBuilder = FindOptionsBuilder.create()
+const findBuilder = FindOptionsBuilder.create<IManga>()
 ```
 
 ### Build the `FindOptions`
@@ -280,7 +338,7 @@ The `build` method returns the final constructed `FindOptions` object.
 **Example**
 
 ```ts
-const options = findOptions
+const options = findBuilder
   .where({ title: 'GraphQL' })
   .addOrderBy('createdAt', 'DESC')
   .take(10)
@@ -302,7 +360,7 @@ const options = findOptions
 **Typical Usage Pattern**
 
 ```ts
-const options = FindOptionsBuilder.create()
+const options = FindOptionsBuilder.create<IPost>()
   .where({ isPublished: true })
   .take(20)
   .build()
@@ -335,10 +393,7 @@ Equivalent SQL:
 To use OR, pass an array of conditions:
 
 ```ts
-findOptions.where([
-  title: 'GraphQL',
-  title: 'RESTfull API'
-])
+findOptions.where([{ title: 'GraphQL' }, { title: 'RESTfull API' }])
 ```
 
 Equivalent SQL:
@@ -356,12 +411,9 @@ You can combine logical operators using `AND` and `OR` keys.
 ```ts
 findOptions.where({
   AND: [
-    name: 'Published author!',
-    OR: [
-      title: 'GraphQL',
-      title: 'RESTfull API'
-    ]
-  ],
+    { name: 'Published author!' },
+    { OR: [{ title: 'GraphQL' }, { title: 'RESTfull API' }] }
+  ]
 })
 ```
 
@@ -377,12 +429,9 @@ Equivalent SQL:
 ```ts
 findOptions.where({
   OR: [
-    title: 'RESTfull API'
-    AND: [
-      title: 'GraphQL',
-      name: 'Published author!',
-    ]
-  ],
+    { title: 'RESTfull API' },
+    { AND: [{ title: 'GraphQL' }, { name: 'Published author!' }] }
+  ]
 })
 ```
 
@@ -427,10 +476,7 @@ Equivalent SQL:
 
 ```ts
 findOptions.andWhere({
-  OR: [
-    title: 'RESTfull API'
-    title: 'GraphQL',
-  ],
+  OR: [{ title: 'RESTfull API' }, { title: 'GraphQL' }]
 })
 ```
 
@@ -549,7 +595,7 @@ findOptions.select({
 
 - Use nested objects to control inclusion/exclusion for sub-objects
 
-` Ideal for optimizing queries and avoiding unnecessary data
+- Ideal for optimizing queries and avoiding unnecessary data
 
 ### `andSelect` Method:
 
@@ -584,14 +630,14 @@ findOptions
   })
 ```
 
-### `relations` Method:
+### `include` Method:
 
-The `relations` method defines all relations to be loaded in the query.
+The `include` method defines all relations to be loaded in the query.
 
 #### Basic Example
 
 ```ts
-findOptions.relations({
+findOptions.include({
   user: true,
   comments: true
 })
@@ -602,7 +648,7 @@ This loads the `user` and `comments` relations.
 #### Example with Configuration
 
 ```ts
-findOptions.relations({
+findOptions.include({
   comments: {
     where: { isPublished: true },
     select: { id: true, content: true }
@@ -615,9 +661,9 @@ This loads comments with filtering and field selection.
 #### Nested Relations Example
 
 ```ts
-findOptions.relations({
+findOptions.include({
   comments: {
-    relations: {
+    include: {
       author: true
     }
   }
@@ -628,7 +674,7 @@ This loads `comments` and `comments.author`
 
 ### `addRelation` Method
 
-The addRelation method adds a single relation to the existing relations configuration.
+The `addRelation` method adds a single relation to the existing `include` configuration.
 
 #### Example: Simple Relation
 
@@ -639,7 +685,7 @@ findOptions.addRelation('user')
 Equivalent to:
 
 ```ts
-relations({
+include({
   user: true
 })
 ```
@@ -657,7 +703,7 @@ findOptions.addRelation('comments', {
 
 ```ts
 findOptions.addRelation('user').addRelation('comments', {
-  relations: {
+  include: {
     author: true
   }
 })
@@ -734,7 +780,7 @@ Equivalent SQL:
 ### Complete Example
 
 ```ts
-const options = FindOptionsBuilder.create()
+const options = FindOptionsBuilder.create<IPost>()
   .where({
     AND: [
       { isPublished: true },
@@ -751,7 +797,7 @@ const options = FindOptionsBuilder.create()
       email: true
     }
   })
-  .relations({
+  .include({
     comments: {
       where: { isApproved: true },
       select: { content: true }

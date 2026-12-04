@@ -1,0 +1,15 @@
+model ChapterFavorite {
+  id        String   @id @default(uuid())
+
+  userId    String   @map("user_id")
+  chapterId String  @map("chapter_id")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user      User     @relation(fields: [userId],references: [id],onDelete: Cascade, map: "fk_userId_user_favorite")
+
+  chapter   Chapter  @relation(fields: [chapterId],references: [id],onDelete: Cascade, map: "fk_chapterId_chapter_favorite")
+
+  @@map("chapter_favorite")
+}

@@ -1,38 +1,60 @@
-import jwt, { JwtPayload } from 'jsonwebtoken'
+import jwt, { JwtPayload, SignOptions } from 'jsonwebtoken'
 import crypto from 'crypto'
-import { UserResponseDto } from '../../dto/user-response.dto'
 import { configController } from '../../../../config/instances'
+import { IUser } from '../../user.interface'
 
 export class Token {
-  signToken(user: UserResponseDto, isRefresh: boolean) {
-    const secret = isRefresh
-      ? (configController.jwtRefreshSecret as string)
-      : (configController.jwtAccessSecret as string)
-
-    const expiresIn = isRefresh
-      ? configController.jwtRefreshExpiration
-      : configController.jwtAccessExpiration
-
-    const unit = isRefresh ? 'd' : 'm'
-
-    const userJWT = isRefresh
-      ? { id: user.id }
-      : { id: user.id, username: user.username, email: user.email }
-
-    return jwt.sign(userJWT, secret, {
-      expiresIn: `${expiresIn}${unit}`
-    })
+  sign(
+    payload:
+      | { id: string; family: string }
+      | { id: string; username: string; email: string },
+    secretKey: string,
+    options: SignOptions
+  ): string {
+    return jwt.sign(payload, secretKey, options)
   }
 
-  verifyToken = async (
+  generateAccessToken(user: IUser): string {
+    return this.sign(
+      { id: user.id, username: user.username, email: user.email },
+      configController.jwtAccessSecret,
+      {
+        expiresIn: configController.jwtAccessExpiration * 60
+      }
+    )
+  }
+
+  generateRefreshToken(user: IUser): { token: string; family: string } {
+    const family = crypto.randomUUID()
+
+    const token = this.sign(
+      { id: user.id, family },
+      configController.jwtRefreshSecret,
+      {
+        expiresIn: configController.jwtRefreshExpiration * 60 * 60 * 24
+      }
+    )
+
+    return { token, family }
+  }
+
+  generateVerificationToken(user: IUser): string {
+    return this.sign(
+      { id: user.id, username: user.username, email: user.email },
+      configController.jwtVerificationSecret,
+      { expiresIn: configController.jwtVerificationExpiration * 60 }
+    )
+  }
+
+  verify = async (
     token: string,
-    jwtSecret: string = configController.jwtRefreshSecret
-  ): Promise<JwtPayload | null> => {
+    jwtSecret: string = configController.jwtAccessSecret
+  ): Promise<string | JwtPayload | null> => {
     try {
       return await new Promise((resolve, reject) => {
         jwt.verify(token, jwtSecret, (err, decoded) => {
           if (err) return reject(err)
-          resolve(decoded as JwtPayload)
+          resolve(decoded ?? null)
         })
       })
     } catch (err) {
@@ -47,10 +69,7 @@ export class Token {
   }> {
     const resetToken = crypto.randomBytes(32).toString('hex')
 
-    const hashedResetToken = crypto
-      .createHash('sha256')
-      .update(resetToken)
-      .digest('hex')
+    const hashedResetToken = this.tokenHash(resetToken)
 
     const passwordResetExpires = new Date(
       Date.now() + configController.jwtResetPasswordExpiration * 60 * 1000
@@ -59,7 +78,20 @@ export class Token {
     return { resetToken, hashedResetToken, passwordResetExpires }
   }
 
-  tokenHash(token: string) {
+  tokenHash(token: string): string {
     return crypto.createHash('sha256').update(token).digest('hex')
+  }
+
+  compareTokens(rawToken: string, hashedToken: string): boolean {
+    const tokenAfterHash = this.tokenHash(rawToken)
+
+    return crypto.timingSafeEqual(
+      Buffer.from(tokenAfterHash, 'hex'),
+      Buffer.from(hashedToken, 'hex')
+    )
+  }
+
+  decode(token: string): string | JwtPayload | null {
+    return jwt.decode(token)
   }
 }

@@ -66,6 +66,18 @@ export class TypeOrmComposer implements LayerComposer {
     return { repository, service, controller }
   }
 
+  public getRepository<T>(key: keyof RepoRegistry): IBaseRepository<T> {
+    const repository = this.validateRepository<T>(key)
+
+    if (!repository) {
+      throw new Error(
+        `PrismaComposer: no repository registered for "${String(key)}". ` +
+          `Did you forget to add it to initializeRepoRegistry(...)?`
+      )
+    }
+    return repository
+  }
+
   public createService = <T extends ObjectLiteral, S extends BaseService<T>>(
     entityName: keyof RepoRegistry,
     ServiceClass: new (repo: IBaseRepository<T>, ...deps: any[]) => S,
@@ -85,20 +97,14 @@ export class TypeOrmComposer implements LayerComposer {
   createUserComposer(password: Password, token: Token): IUserComposer {
     const repository = this.validateRepository<User>('User')
 
-    return new UserComposer(
-      repository as IBaseRepository<User>,
-      password,
-      token
-    )
+    return new UserComposer(repository, password, token)
   }
 
   private validateRepository<T>(
     entityName: keyof RepoRegistry
   ): IBaseRepository<T> {
     const repository = this.repoRegistry.get(entityName) as
-      | IBaseRepository<T>
-      | null
-      | undefined
+      IBaseRepository<T> | null | undefined
     const repositoryId = this.repoIdentifiers.get(entityName)
 
     if (!repository)

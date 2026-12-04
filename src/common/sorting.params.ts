@@ -1,10 +1,18 @@
-import { IsEnum, IsIn, IsOptional } from 'class-validator'
+import { IsEnum, IsOptional } from 'class-validator'
+import { BaseFilterParams } from './filter.params'
 
-export class SortingParams {
+export class SortByParams implements BaseFilterParams {
+  createdAt?: Date
+  updatedAt?: Date
+}
+
+export class SortingParams<T = unknown> {
   @IsOptional()
-  sortBy: string = 'createdAt'
+  sortBy: Extract<keyof T, string> | 'createdAt' = 'createdAt'
 
   @IsOptional()
   @IsEnum(['ASC', 'DESC'])
   sortOrder: 'ASC' | 'DESC' = 'DESC'
 }
+
+export const commonSortingParams = ['createdAt', 'updatedAt']

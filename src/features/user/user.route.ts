@@ -2,12 +2,16 @@ import express from 'express'
 import { avatarUploader } from '../../config/instances'
 import { UpdateProfileDto } from './dto/update-profile.dto'
 import { permissionController } from '../permission/permission.module'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { setUserFilter } from '../../middlewares/queries/setUserFilter.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
 import { userController } from './user.module'
 import { authController } from './auth/auth.module'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { SortUserParams, userSortingParams } from './dto/sortUserParams.dto'
 
 const router = express.Router()
 
@@ -25,13 +29,14 @@ router.patch(
 router.delete('/me/delete', userController.deleteOwnAccount)
 
 router.use(
-  permissionController.restrictTo('view_users', 'edit_users', 'delete_users')
+  permissionController.restrictTo('view_users', 'edit_user', 'delete_user')
 )
 
 router.get(
   '/',
   setUserFilter,
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(userSortingParams),
   userController.findAllUser
 )
 

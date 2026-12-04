@@ -30,12 +30,10 @@ import { IRating } from '../../../features/rating/rating.interface'
 })
 // @Unique('user_manga_rating_unique', ['userId', 'mangaId', 'score', 'ipAddress'])
 export class Rating implements IRating {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column({
     type: 'float',
@@ -46,11 +44,11 @@ export class Rating implements IRating {
   })
   score: number
 
-  @Column('int', { name: 'user_id', unsigned: true, nullable: true })
-  userId: number
+  @Column('uuid', { name: 'user_id', nullable: true })
+  userId: string
 
-  @Column('int', { name: 'manga_id', unsigned: true })
-  mangaId: number
+  @Column('uuid', { name: 'manga_id' })
+  mangaId: string
 
   @Column('varchar', {
     name: 'ip_address',

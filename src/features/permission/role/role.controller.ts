@@ -18,7 +18,7 @@ export class RolesController extends BaseController<IRole, RolesService> {
     if (!roles.includes(role))
       return next(
         new AppError(
-          `الدور يجب أن يكون واحدا من القيم (${roles.join(', ')})`,
+          `يجب أن يكون الدور واحدا من القيم (${roles.join(', ')})`,
           400
         )
       )
@@ -28,4 +28,16 @@ export class RolesController extends BaseController<IRole, RolesService> {
     res.locals.roleId = roleId
     next()
   })
+
+  getRoleIdOf = (roleName: 'Admin' | 'User' | 'Guest') =>
+    catchAsync(async (req, res, next) => {
+      const role: IRole = await this.service.findOneBy({
+        where: { name: roleName }
+      })
+
+      if (!role) return next(new AppError(`The ${roleName} was not found`, 404))
+
+      res.locals.roleId = role.id
+      next()
+    })
 }

@@ -1,11 +1,11 @@
 export interface IRating {
-  id: number
+  id: string
 
   score: number
 
-  userId: number
+  userId: string | null
 
-  mangaId: number
+  mangaId: string
 
   ipAddress: string | null
 
@@ -16,23 +16,4 @@ export interface IRating {
   manga: IManga
 
   user: IUser
-}
-export interface TRating {
-  id: string
-
-  score: number
-
-  userId: string
-
-  mangaId: string
-
-  ipAddress: string | null
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  manga: TManga
-
-  user: TUser
 }

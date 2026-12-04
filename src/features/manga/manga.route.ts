@@ -1,7 +1,8 @@
 import express from 'express'
-import commentRouter from '../../features/comment/comment.route'
+import { createCommentRouter } from '../../features/comment/comment.route'
 import bookmarkRouter from '../../features/bookmark/bookmark.route'
 import favoriteRouter from '../favorite/favorite.route'
+import statusRouter from '../status/status.route'
 import ratingRouter from '../rating/rating.route'
 import { CreateMangaDto } from './dto/create-manga.dto'
 import { UpdateMangaDto } from './dto/update-manga.dto'
@@ -10,7 +11,6 @@ import { permissionController } from '../permission/permission.module'
 import { bookmarkController } from '../bookmark/bookmark.module'
 import { favoriteController } from '../favorite/favorite.module'
 import { ratingController } from '../rating/rating.module'
-import { applyPaginationAndSorting } from '../../middlewares/queries/applyPaginationAndSorting.middleware'
 import { validateFilterDto } from '../../middlewares/queries/validateFilterDto.middleware'
 import { validRequiredParams } from '../../middlewares/requests/validateRequestParams'
 import { validateBodyDto } from '../../middlewares/requests/validateBodyDto.middleware'
@@ -21,78 +21,111 @@ import { FindBookmarkParams } from '../bookmark/dto/find-bookmark-params.dto'
 import { FindFavoriteParams } from '../favorite/dto/find-favorite-params.dto'
 import { FindRatingParams } from '../rating/dto/find-rating-params.dto'
 import { FindChapterParams } from '../chapter/dto/find-chapter.params'
+import { mangaCommentController } from '../comment/manga/mangaComment.module'
+import { mangaReactionController } from '../comment/manga/mangaReaction.module'
+import {
+  applyPagination,
+  applySortingParams
+} from '../../middlewares/queries/applyPaginationAndSorting.middleware'
+import { mangaSortingParams } from './dto/sortMangaParams.dto'
+import { transformMangaFilter } from './util/transformMangaFilter'
+import { applyCache } from '../../middlewares/applyCache'
+import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
+import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
+import { MangaSlugParam } from './dto/mangaSlug'
+
+// TODO: for all query validation:
+// - Add @Type(() => Number) for number type
+// - Add @Type(() => Date) and @IsDate() for date type
 
 const router = express.Router()
-
-const requiredParams = [{ param: 'slug', isNumric: false }]
 
 router
   .route('/')
   .get(
-    validateFilterDto(FindMangaParams),
-    applyPaginationAndSorting,
+    validateFilterDto(FindMangaParams, transformMangaFilter),
+    applyPagination,
+    applySortingParams(mangaSortingParams),
+    applyCache,
     mangaController.findAll
   )
   .post(
     authController.authProtect,
     permissionController.restrictTo('add_manga'),
     validateBodyDto(CreateMangaDto),
-    mangaController.create
+    mangaController.createAsOwner
   )
 
 router.get(
   '/bookmarks',
   authController.authProtect,
   validateFilterDto(FindBookmarkParams),
-  applyPaginationAndSorting,
-  bookmarkController.findOwnBookmarks
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  bookmarkController.getAllOwn
 )
 router.get(
   '/favorites',
   authController.authProtect,
   validateFilterDto(FindFavoriteParams),
-  applyPaginationAndSorting,
-  favoriteController.findOwnFavorites
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  favoriteController.getAllOwn
 )
 router.get(
   '/ratings',
   authController.authProtect,
   validateFilterDto(FindRatingParams),
-  applyPaginationAndSorting,
-  ratingController.findOwnRatings
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  ratingController.findAllOwn
+)
+
+router.get(
+  '/search',
+  searchRateLimit,
+  validateSearchQuery,
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  mangaController.findBySearch
 )
 
 router.get(
   '/id/:id',
   validRequiredParams(),
-  mangaController.includeRelations('categories', 'status'),
+  mangaController.includeRelations({ categories: true, status: true }),
+  applyCache,
   mangaController.findOneById
 )
+router.get('/id/:id/stats', validRequiredParams(), mangaController.getStats)
 router.get(
   '/slug/:slug',
-  validRequiredParams(requiredParams),
-  mangaController.includeRelations('categories', 'status'),
+  validRequiredParams(MangaSlugParam),
+  mangaController.includeRelations({ categories: true, status: true }),
+  applyCache,
   mangaController.findOneBySlug
 )
+
 router.get(
   '/slug/:slug/chapters',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   validateFilterDto(FindChapterParams),
-  applyPaginationAndSorting,
+  applyPagination,
+  applySortingParams(mangaSortingParams),
   mangaController.getMangaByItsSlug,
-  chapterController.getMangaChapters
+  chapterController.getChaptersByMangaId
 )
 
 router.get(
   '/slug/:slug/chapters/:chapterSlug',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getMangaByItsSlug,
-  chapterController.getChapterBySlug
+  chapterController.getBySlug
 )
 
 router.get(
   '/slug/:slug/all-chapters',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getMangaByItsSlug,
   chapterController.getAllMangaChapters
 )
@@ -101,27 +134,33 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_manga'),
+    permissionController.restrictTo('edit_manga', 'edit_any_manga'),
     validRequiredParams(),
+    mangaController.strictToOwner,
     validateBodyDto(UpdateMangaDto),
     mangaController.update
   )
   .delete(
     authController.authProtect,
-    permissionController.restrictTo('delete_manga'),
+    permissionController.restrictTo('delete_manga', 'delete_any_manga'),
     validRequiredParams(),
+    mangaController.strictToOwner,
     mangaController.delete
   )
 
 router.get(
   '/slug/:slug/similar',
-  validRequiredParams(requiredParams),
+  validRequiredParams(MangaSlugParam),
   mangaController.getSimilarManga
 )
 
-router.use('/:id/comments', commentRouter)
+router.use(
+  '/:id/comments',
+  createCommentRouter(mangaCommentController, mangaReactionController)
+)
 router.use('/:id/bookmarks', bookmarkRouter)
 router.use('/:id/favorites', favoriteRouter)
 router.use('/:id/ratings', ratingRouter)
+router.use('/statuses', statusRouter)
 
 export default router

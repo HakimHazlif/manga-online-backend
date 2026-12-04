@@ -1,10 +1,8 @@
-import { composer, ormModule } from '../../config/ormModule'
+import { chapterFavoriteService } from './chapter/chapterFavorite.module'
 import { FavoriteController } from './favorite.controller'
-import { FavoriteService } from './favorite.service'
+import { mangaFavoriteService } from './manga/mangaFavorite.module'
 
-const { service: favoriteService, controller: favoriteController } =
-  composer.createModule('Favorite', FavoriteService, FavoriteController, {
-    injectIntoService: [ormModule]
-  })
-
-export { favoriteService, favoriteController }
+export const favoriteController = new FavoriteController(
+  mangaFavoriteService,
+  chapterFavoriteService
+)

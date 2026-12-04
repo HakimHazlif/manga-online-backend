@@ -1,0 +1,14 @@
+model ChapterCommentImage {
+  id           String     @id @default(uuid())
+
+  commentId    String     @map("comment_id")
+  imageUrl     String     @map("image_url") @db.VarChar(255)
+
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  comment      ChapterComment    @relation(fields: [commentId], references: [id], onDelete: Cascade, map: "fk_commentId_chapterComment_chapterCommentImange")
+
+  @@index([commentId])
+  @@map("chapter_comment_image")
+}

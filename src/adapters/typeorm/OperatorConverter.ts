@@ -98,7 +98,7 @@ export class OperatorConverter implements IOperatorConverter {
     return obj
   }
 
-  convertDeepPartial<T>(data: any): any {
+  convertDeepPartial(data: any): any {
     if (data === null || data === undefined) {
       return data
     }

@@ -1,18 +1,4 @@
 export interface IPermission {
-  id: number
-
-  name: string
-
-  displayName: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  permissionRoles: IPermissionRole[]
-}
-
-export interface TPermission {
   id: string
 
   name: string
@@ -23,5 +9,5 @@ export interface TPermission {
 
   updatedAt: Date
 
-  permissionRoles: TPermissionRole[]
+  permissionRoles: IPermissionRole[]
 }

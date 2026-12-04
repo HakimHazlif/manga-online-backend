@@ -1,26 +1,32 @@
 model Chapter {
-  id        String   @id @default(uuid())
+  id         String   @id @default(uuid())
 
-  slug      String?  @db.VarChar(250)
-  name      String?  @db.VarChar(250)
-  number    String   @db.VarChar(250)
+  slug       String   @db.VarChar(250)
+  name       String?  @db.VarChar(250)
+  number     Float
 
-  volume    Int?
-  views     Int?     @default(0)
+  volume     Int?
+  views      Int?     @default(0)
 
-  mangaId   String   @map("manga_id")
-  userId    String   @map("user_id")
+  mangaId    String   @map("manga_id")
+  userId     String   @map("user_id")
 
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
-  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamp(0)
 
-  manga Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  manga      Manga @relation(fields: [mangaId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_mangaId_manga_chapter")
 
-  user User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user       User @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_userId_user_chapter")
 
   pages      Page[]
-  bookmarks  Bookmark[]
-  favorites  Favorite[]
+  bookmarks  ChapterBookmark[]
+  favorites  ChapterFavorite[]
+  comments   ChapterComment[]
 
+  // @@unique([mangaId, slug], map: "unique_chapter_mangaId")
+  @@index([number], map: "indx_chapter_number")
+  @@index([mangaId, number(sort: Asc)], map: "idx_chapter_manga_number")
+  // Search: ILIKE '%x%' needs a trigram index
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin, map: "idx_chapter_name_trgm")
   @@map("chapter")
 }

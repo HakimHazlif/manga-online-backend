@@ -41,37 +41,37 @@ export class OrmModuleFactory {
     environment: EnvironmentNames = 'production'
   ): { ormModule: OrmModule<OrmEquivalent<T>>; composer: LayerComposer } {
     switch (ormName) {
-      case 'TypeORM':
-        const ormModule = TypeOrmModule.create(environment)
-        const composer = new TypeOrmComposer()
+      // case 'TypeORM':
+      //   const ormModule = TypeOrmModule.create(environment)
+      //   const composer = new TypeOrmComposer()
 
-        composer.initializeRepoRegistry([
-          Author,
-          Bookmark,
-          Category,
-          Chapter,
-          Comictype,
-          Comment,
-          CommentImage,
-          Favorite,
-          Manga,
-          Page,
-          Permission,
-          PermissionRole,
-          Post,
-          Rating,
-          Reaction,
-          Role,
-          User
-        ])
+      //   composer.initializeRepoRegistry([
+      //     Author,
+      //     Bookmark,
+      //     Category,
+      //     Chapter,
+      //     Comictype,
+      //     Comment,
+      //     CommentImage,
+      //     Favorite,
+      //     Manga,
+      //     Page,
+      //     Permission,
+      //     PermissionRole,
+      //     Post,
+      //     Rating,
+      //     Reaction,
+      //     Role,
+      //     User
+      //   ])
 
-        return {
-          ormModule,
-          composer
-        } as unknown as {
-          ormModule: OrmModule<OrmEquivalent<T>>
-          composer: LayerComposer
-        }
+      //   return {
+      //     ormModule,
+      //     composer
+      //   } as unknown as {
+      //     ormModule: OrmModule<OrmEquivalent<T>>
+      //     composer: LayerComposer
+      //   }
 
       case 'Prisma':
         const prismaOrmModule = PrismaModule.create(environment)
@@ -86,14 +86,14 @@ export class OrmModuleFactory {
         // and need adding for this to type-check.
         prismaComposer.initializeRepoRegistry([
           'Author',
-          'Bookmark',
           'Category',
           'Chapter',
           'Comictype',
           'Comment',
-          'CommentImage',
-          'Favorite',
+          // 'CommentImage',
           'Manga',
+          'Status',
+          'AuthorManga',
           'Page',
           'Permission',
           'PermissionRole',
@@ -101,7 +101,20 @@ export class OrmModuleFactory {
           'Rating',
           'Reaction',
           'Role',
-          'User'
+          'User',
+          'MangaComment',
+          'ChapterComment',
+          'PostComment',
+          'MangaCommentImage',
+          'ChapterCommentImage',
+          'PostCommentImage',
+          'MangaReaction',
+          'ChapterReaction',
+          'PostReaction',
+          'MangaBookmark',
+          'ChapterBookmark',
+          'MangaFavorite',
+          'ChapterFavorite'
         ])
 
         return {

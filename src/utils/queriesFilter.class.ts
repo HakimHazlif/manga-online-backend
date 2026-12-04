@@ -1,11 +1,13 @@
 import { OperatorValue } from '../core/constants/OperatorValue.type'
 import { Op } from '../core/constants/Operators'
-import { WhereCondition } from '../core/ports/FindOptions'
+import { WhereCondition } from '../core/ports/RepositoryOptions'
 import { toSnakeCase } from './helperFuns'
-import { BaseFilterParams } from '../common/filter.params'
+import { FilterParams } from '../common/filter.params'
 
+// TODO: remove this class:
+// we will use strict queries instead of dynamic ones.
 export class QueriesFilter {
-  obj: { where: string; value: BaseFilterParams }[] = []
+  // obj: { where: string; value: BaseFilterParams }[] = []
 
   private readonly squareBracketsRegex = /^\[([^\]]+)\]([^\[]+)$/
 
@@ -25,14 +27,14 @@ export class QueriesFilter {
 
   constructor() {}
 
-  private parseValue(rawValue: string): {
+  private parseValue(rawValue: unknown): {
     opKey: string | null
     actualValue: string
   } {
     if (typeof rawValue !== 'string')
       return {
         opKey: null,
-        actualValue: rawValue
+        actualValue: String(rawValue)
       }
 
     const match = rawValue.match(this.squareBracketsRegex)
@@ -51,29 +53,34 @@ export class QueriesFilter {
     return this.operatorMap[opKey](actaulValue)
   }
 
-  giveWhere(filters: BaseFilterParams): WhereCondition {
-    const result: WhereCondition = {}
+  giveWhere<T>(filters: FilterParams<T>): WhereCondition<T> {
+    return Object.keys(filters).reduce((result, key) => {
+      const value = filters[key as keyof T]
 
-    Object.entries(filters).forEach(([key, value]) => {
       if (Array.isArray(value)) {
-        // ✅ split array into individual clauses e.g. ["[lt]2020", "[gt]2010"]
         const condition = value.map((v: string) => {
           const { opKey, actualValue } = this.parseValue(v)
+
           return this.buildOperatorValue(opKey, actualValue)
         })
 
-        result[key] = condition.length === 1 ? condition[0] : { AND: condition }
-      } else {
-        const { opKey, actualValue } = this.parseValue(value)
-        result[key] = this.buildOperatorValue(opKey, actualValue)
+        return {
+          ...result,
+          [key]: condition.length === 1 ? condition[0] : { AND: condition }
+        }
       }
-    })
 
-    return result
+      const { opKey, actualValue } = this.parseValue(value)
+
+      return {
+        ...result,
+        [key]: this.buildOperatorValue(opKey, actualValue)
+      }
+    }, {})
   }
 
-  giveRawWhereClause(
-    filters: BaseFilterParams,
+  giveRawWhereClause<T>(
+    filters: FilterParams<T>,
     alias: string = ''
   ): {
     clause: string

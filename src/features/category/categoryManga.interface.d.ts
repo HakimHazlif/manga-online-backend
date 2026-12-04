@@ -1,7 +1,7 @@
 export interface ICategoryManga {
-  mangaId: number
+  mangaId: string
 
-  categoryId: number
+  categoryId: string
 
   manga: IManga
 
@@ -9,9 +9,9 @@ export interface ICategoryManga {
 }
 
 export interface TCategoryManga {
-  mangaId: number
+  mangaId: string
 
-  categoryId: number
+  categoryId: string
 
   manga: TManga
 

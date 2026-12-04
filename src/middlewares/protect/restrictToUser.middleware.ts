@@ -2,9 +2,13 @@ import AppError from '../../utils/error/AppError'
 import catchAsync from '../../utils/catchAsync'
 
 export const restrictToUser = catchAsync(async (req, res, next) => {
-  const roleId = Number(req?.user?.roleId) || 4
+  if (!req.user) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
-  if (roleId === 3 || roleId === 4)
+  const roleName = req.user.role.name
+
+  // TODO: add Role enum that contain unchanged roles like 'ADMIN', 'USER', and 'GUEST',
+  // TODO: add other methods to not allow to remove or update these roles
+  if (roleName === 'USER' || roleName === 'GUEST')
     return next(new AppError('ليس لديك الصلاحية للقيام بهذا الإجراء', 403))
 
   next()

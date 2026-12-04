@@ -1,0 +1,36 @@
+model MangaComment {
+  id              String          @id @default(uuid())
+
+  content         String          @db.Text
+
+  status          CommentStatus   @default(active)
+
+  userId           String          @map("user_id")
+
+  parentId         String?         @map("parent_id")
+  referenceId      String?         @map("manga_id")
+
+  createdAt        DateTime        @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt        DateTime        @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  user             User            @relation(fields: [userId],references: [id],onDelete: Cascade, onUpdate: NoAction, map: "fk_userId_user_mangaComment")
+
+  reference        Manga?          @relation(fields: [referenceId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_mangaId_manga_mangaComment")
+
+  parent           MangaComment?    @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_parentId_mangaComment")
+  replies          MangaComment[]   @relation("CommentReplies")
+
+  reactions        MangaReaction[]
+  images           MangaCommentImage[]
+
+  @@index([parentId])
+  @@index([referenceId])
+  @@map("manga_comment")
+}
+
+
+enum CommentStatus {
+  active
+  deleted
+  hidden
+}

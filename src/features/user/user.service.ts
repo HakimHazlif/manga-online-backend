@@ -1,6 +1,5 @@
 import 'dotenv/config'
 import { CreateUserDto } from './dto/create-user.dto'
-import { UserResponseDto } from './dto/user-response.dto'
 import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
@@ -14,47 +13,96 @@ import {
 import { IUser } from './user.interface'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
 import { UserStatus } from './enums/UserStatus.enum'
-import { WhereCondition } from '../../core/ports/FindOptions'
+import {
+  SelectConfig,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
+import { FilterParams } from '../../common/filter.params'
+import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
+import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
+import { Password } from './auth/utils/Password'
 
+// TODO: this class should be refactored to meet the security standards.
+// - Use widely select property.
+// - Create a specific method that carefuly exposes sensetive data for limited purposes (sign up, log in, etc)
 export class UserService {
-  constructor(protected readonly userRepository: IBaseRepository<IUser>) {}
+  constructor(
+    protected readonly userRepository: IBaseRepository<IUser>,
+    private readonly password: Password
+  ) {}
 
-  async createUser(createUserDto: CreateUserDto): Promise<UserResponseDto> {
+  async checkTakenAccount(
+    createUserDto: CreateUserDto
+  ): Promise<'username' | 'email' | ''> {
     const existingUser = await this.userRepository.findOne({
       where: [
         { email: createUserDto.email },
         { username: createUserDto.username }
-      ]
+      ],
+      select: safeUserSelector
     })
 
-    // I was using MySql unique index for this handling, but now the TypeORM only returns table.IDX_444..., even when I tried to use custom index by decoration, so I had to create this check here
-    if (existingUser) {
-      if (createUserDto.username === existingUser.username) {
-        throw new AppError(
-          'اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر',
-          400
-        )
-      } else
+    if (!existingUser) return ''
+
+    if (createUserDto.username === existingUser.username) {
+      return 'username'
+    } else return 'email'
+  }
+
+  async createUser(
+    createUserDto: CreateUserDto & { roleId: string }
+  ): Promise<IUser> {
+    const hashedPassword: string = await this.password.hashPassword(
+      createUserDto.password
+    )
+
+    let created: IUser
+    try {
+      created = await this.userRepository.createOne({
+        data: { ...createUserDto, password: hashedPassword }
+      })
+    } catch (error) {
+      // #9: closes the race the pre-check above can't fully close on
+      // its own — if two signups for the same email/username land
+      // concurrently, both can pass the findOne check before either
+      // commits. This catches the DB's actual unique-constraint
+      // violation (translated to an ORM-agnostic error by the adapter)
+      // for that window.
+      console.log('UserService: createUser error:', error)
+      if (error instanceof UniqueConstraintViolationError) {
+        if (error.fields.includes('username')) {
+          throw new AppError(
+            'اسم المستخدم مستعمل بالفعل. يرجى استعمال اسم آخر',
+            400
+          )
+        }
         throw new AppError(
           'البريد الالكتروني مستعمل بالفعل. يرجى استعمال بريد الكتروني آخر',
           400
         )
+      }
+      throw error
     }
 
-    const user = await this.userRepository.create(createUserDto)
+    const user = await this.userRepository.findOne({
+      where: { id: created.id },
+      include: { role: true }
+    })
 
-    return new UserResponseDto(user)
+    if (!user) throw new AppError('تسجيل حسابك فشل. يرجى المحاولة لاحقا', 400)
+
+    return user
   }
 
   async findAll(
-    userFilters?: FindUserParams,
+    userFilters?: FilterParams<IUser>,
     pagination?: PaginationParams,
-    sorting?: SortingParams,
-    searcherId?: number
+    sorting?: SortingParams<IUser>,
+    searcherId?: string
     // byAdmin: boolean = fasle
   ): Promise<[IUser[], number]> {
-    const query = FindOptionsBuilder.create()
+    const query = FindOptionsBuilder.create<IUser>()
       .select({
         id: true,
         username: true,
@@ -84,99 +132,100 @@ export class UserService {
     return await this.userRepository.findAndCount(query.build())
   }
 
-  async findUserById(
-    id: number,
-    {
-      addPassword = false
-    }: {
-      isSignup?: boolean
-      addPassword?: boolean
-    } = {}
-  ): Promise<UserResponseDto> {
+  async findUserById(id: string): Promise<IUser> {
     const user = await this.findUserOrFail({ id })
 
-    return new UserResponseDto(user, addPassword)
+    return user
   }
 
-  async findUser(
-    where: WhereCondition | WhereCondition[]
-  ): Promise<UserResponseDto> {
-    const user = await this.findUserOrFail(where)
+  async findUser({
+    where,
+    select
+  }: {
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
+    select?: SelectConfig<IUser>
+  }): Promise<IUser> {
+    const user = await this.findUserOrFail(where, select)
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findActiveVerifiedUser(
-    where: WhereCondition | WhereCondition[]
-  ): Promise<UserResponseDto> {
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
+  ): Promise<IUser> {
     const user = await this.findUserOrFail(where)
 
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findPotentialUser(
-    where: WhereCondition | WhereCondition[]
-  ): Promise<UserResponseDto | null> {
+    where: WhereCondition<IUser> | WhereCondition<IUser>[]
+  ): Promise<IUser | null> {
     const user = await this.userRepository.findOne({
-      where
+      where,
+      select: safeUserSelector,
+      include: { role: true }
     })
 
     if (!user) return null
 
-    return new UserResponseDto(user)
+    return user
   }
 
   async findUserAndUpdate(
-    id: number,
+    id: string,
     updateUserDto: UpdateUserDto
-  ): Promise<UserResponseDto> {
-    const user = await this.findUser({ id })
+  ): Promise<IUser> {
+    const user = await this.findUser({ where: { id } })
 
     return this.updateUser(user, updateUserDto)
   }
 
-  async updateUser(
-    user: UserResponseDto,
-    updateUserDto: UpdateUserDto
-  ): Promise<UserResponseDto> {
+  async updateUser(user: IUser, updateUserDto: UpdateUserDto): Promise<IUser> {
     for (let key in updateUserDto) {
       if (updateUserDto[key as keyof UpdateUserDto] === undefined)
         delete updateUserDto[key as keyof UpdateUserDto]
     }
 
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id: user.id }).build(),
-      updateUserDto
-    )
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      find: FindOptionsBuilder.create<IUser>()
+        .where({ id: user.id })
+        .include({ role: true })
+        .build(),
+      update: updateUserDto
+    })
 
     if (!updatedUser) throw new AppError('لم يتم العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
   }
 
-  async deleteUser(user: UserResponseDto): Promise<void> {
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id: user.id }).build(),
-      { status: UserStatus.inactive }
-    )
+  async deleteUser(user: IUser): Promise<void> {
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      find: FindOptionsBuilder.create<IUser>().where({ id: user.id }).build(),
+      update: { status: UserStatus.inactive }
+    })
 
     if (!updatedUser) throw new AppError('فشل حذف المستخدم', 404)
 
     return
   }
 
-  async deleteUserFromDatabase(id: number): Promise<void> {
+  async deleteUserFromDatabase(id: string): Promise<void> {
     await this.userRepository.delete({ id })
   }
 
   private async findUserOrFail(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<IUser> | WhereCondition<IUser>[],
+    select: SelectConfig<IUser> = safeUserSelector
   ): Promise<IUser> {
     const user = await this.userRepository.findOne({
-      where
+      where,
+      select,
+      include: select.role ? { role: true } : {}
     })
 
     if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)

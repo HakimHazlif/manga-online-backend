@@ -31,8 +31,8 @@ export interface ModelSelectorConfig {
   /** This model's own canonical field selection — used when THIS model is embedded as a relation of another model. */
   select: PrismaSelectShape
 
-  /** Keyed by the relation name as it appears in the generic `RelationConfig` the service layer passes (e.g. `'categories'`). */
-  relations: Record<string, RelationSelectorConfig>
+  /** Keyed by the relation name as it appears in the generic `IncludeConfig` the service layer passes (e.g. `'categories'`). */
+  include: Record<string, RelationSelectorConfig>
 }
 
 export type PrismaSelectorsMap = Map<string, ModelSelectorConfig>

@@ -1,35 +1,11 @@
-export interface IComment {
-  id: number
-
-  content: string
-
-  commentableType: CommentableTypes
-
-  commentableId: number
-
-  status: CommentStatus
-
-  userId: number
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  user: IUser
-
-  reactions: IReaction[]
-
-  images: ICommentImage[]
-}
-
-export interface TComment {
+export interface IComment<M, R, I> {
   id: string
 
   content: string
 
-  commentableType: CommentableTypes
+  parentId: string
 
-  commentableId: string
+  referenceId: string
 
   status: CommentStatus
 
@@ -39,9 +15,15 @@ export interface TComment {
 
   updatedAt: Date
 
-  user: TUser
+  user: IUser
 
-  reactions: TReaction[]
+  reference: M
 
-  images: TCommentImage[]
+  parent?: IComment<M, R, I>
+
+  replies: IComment<M, R, I>[]
+
+  reactions: R[]
+
+  images: I[]
 }

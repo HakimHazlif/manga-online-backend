@@ -1,14 +1,17 @@
 import {
   IsBoolean,
+  IsDateString,
   IsNotEmpty,
   IsNumber,
   IsOptional,
-  IsString
+  IsString,
+  IsUUID,
+  Matches
 } from 'class-validator'
 
 export class MnagaResponseDto {
   @IsNotEmpty()
-  @IsString()
+  @IsUUID()
   id: string
 
   @IsNotEmpty()
@@ -16,12 +19,12 @@ export class MnagaResponseDto {
   name: string
 
   @IsNotEmpty()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug: string
 
   @IsNotEmpty()
-  @IsNumber()
-  statusId: number
+  @IsUUID()
+  statusId: string
 
   @IsOptional()
   @IsString()
@@ -58,16 +61,17 @@ export class MnagaResponseDto {
   @IsString()
   bulkStatus: string | null
 
-  @IsNumber()
-  typeId: number | null
+  @IsUUID()
+  typeId: string | null
 
   @IsNotEmpty()
-  @IsNumber()
-  userId: number
+  @IsUUID()
+  userId: string
 
-  @IsString()
-  createAt: Date
+  // TODO: add @IsDateString for all Date field, with testing
+  @IsDateString()
+  createdAt: Date
 
-  @IsString()
+  @IsDateString()
   updatedAt: Date
 }

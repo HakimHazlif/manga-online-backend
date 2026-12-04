@@ -1,36 +1,38 @@
 import { Exclude, Expose } from 'class-transformer'
 import {
+  IsBoolean,
   IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsPositive,
   IsString,
-  Length
+  IsUUID,
+  Length,
+  Matches
 } from 'class-validator'
+import { NUMERIC_STRING, SLUG_PATTERN } from '../../../utils/regex'
 
 export class CreateMangaDto {
   @Expose()
-  @Length(2, 250)
   @IsNotEmpty()
+  @Length(2, 250)
   @IsString()
   name: string
 
   @Expose()
   @IsNotEmpty()
-  @IsString()
-  @Length(2, 250)
+  @Matches(SLUG_PATTERN)
   slug: string
 
   @Expose()
   @IsNotEmpty()
-  @IsInt()
-  @IsPositive()
-  statusId: number
+  @IsUUID()
+  statusId: string
 
   @Expose()
   @IsOptional()
-  @Length(3, 250)
+  @Length(2, 250)
   author: string | null
 
   @Expose()
@@ -40,7 +42,7 @@ export class CreateMangaDto {
 
   @Expose()
   @IsOptional()
-  @Length(4, 20)
+  @Matches(NUMERIC_STRING)
   releaseDate: string | null
 
   @Expose()
@@ -50,18 +52,18 @@ export class CreateMangaDto {
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  cover: number
+  @IsBoolean()
+  cover: boolean
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  hot: number
+  @IsBoolean()
+  hot: boolean
 
   @Expose()
   @IsOptional()
-  @IsIn([0, 1])
-  caution: number
+  @IsBoolean()
+  caution: boolean
 
   @Expose()
   @IsOptional()
@@ -70,45 +72,11 @@ export class CreateMangaDto {
 
   @Expose()
   @IsOptional()
-  @Length(3, 250)
+  @Length(2, 250)
   artist: string | null
 
   @Expose()
   @IsOptional()
-  @IsPositive()
-  @IsInt()
-  typeId: number | null
-
-  @Expose()
-  @IsNotEmpty()
-  @IsInt()
-  @IsPositive()
-  userId: number
-
-  static createUpdateDto() {
-    class UpdateMangaDto extends CreateMangaDto {
-      @Expose()
-      @Length(2, 250)
-      @IsOptional()
-      @IsString()
-      name: string
-
-      @Expose()
-      @IsOptional()
-      @IsString()
-      @Length(2, 250)
-      slug: string
-
-      @Expose()
-      @IsOptional()
-      @IsInt()
-      @IsPositive()
-      statusId: number
-
-      @Exclude() // even when we added @Exclude, the validate function still check it
-      @IsOptional() // that's why I added this optional decorator
-      userId: number
-    }
-    return UpdateMangaDto
-  }
+  @IsUUID()
+  typeId: string | null
 }

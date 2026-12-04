@@ -14,6 +14,19 @@ export class UpdateAuthDto {
   @IsString()
   refreshToken?: string | null
 
+  @IsString()
+  refreshTokenFamily?: string | null
+
+  @IsDateString()
+  refreshTokenIssuedAt?: Date | null
+
+  @IsString()
+  verificationToken?: string | null
+
+  pendingEmail?: string | null
+
+  emailChangeToken?: string | null
+
   @Expose()
   @IsString()
   passwordResetToken?: string | null
@@ -33,4 +46,10 @@ export class UpdateAuthDto {
   @Expose()
   @IsDateString()
   lastLogin?: Date
+
+  @IsDateString()
+  lockedUntil?: Date | null
+
+  @IsNumber()
+  loginAttempts?: number
 }

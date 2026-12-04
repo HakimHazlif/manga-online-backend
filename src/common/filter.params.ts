@@ -1,21 +1,20 @@
 import { Expose, Type } from 'class-transformer'
-import { IsDate, IsNumber, IsOptional, IsString } from 'class-validator'
+import { IsDate, IsOptional, IsUUID } from 'class-validator'
 
 export interface BaseFilterParams {
-  id?: number
   createdAt?: Date
   updatedAt?: Date
-
-  [key: string]: any // Index Signature
+  createdBefore?: Date
+  updatedBefore?: Date
+  createdAfter?: Date
+  updatedAfter?: Date
 }
 
-export class FindParams implements Partial<BaseFilterParams> {
-  @Expose()
-  @IsOptional()
-  @Type(() => Number)
-  @IsNumber()
-  id?: number
+export type FilterParams<T> = BaseFilterParams & {
+  [K in keyof T]?: T[K]
+}
 
+export class FindParams implements BaseFilterParams {
   @Expose()
   @IsOptional()
   @Type(() => Date)
@@ -27,4 +26,28 @@ export class FindParams implements Partial<BaseFilterParams> {
   @Type(() => Date)
   @IsDate()
   updatedAt?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  createdBefore?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  updatedBefore?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  createdAfter?: Date
+
+  @Expose()
+  @IsOptional()
+  @Type(() => Date)
+  @IsDate()
+  updatedAfter?: Date
 }

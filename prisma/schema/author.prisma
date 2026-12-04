@@ -7,5 +7,6 @@ model Author {
 
   manga     AuthorManga[]
 
+  @@index([name], map: "indx_author_name")
   @@map("author")
 }

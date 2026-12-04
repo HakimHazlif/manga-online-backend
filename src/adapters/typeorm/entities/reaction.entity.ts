@@ -9,7 +9,7 @@ import {
   UpdateDateColumn
 } from 'typeorm'
 import { User } from './users.entity'
-import { ReactionTypes } from '../../../features/reaction/enums/ReactionType'
+import { ReactionTypes } from '../../../features/comment/reaction/enums/ReactionType'
 import { Comment } from './comment.entity'
 
 @Entity('reaction', { schema: 'manga_online' })
@@ -17,18 +17,16 @@ import { Comment } from './comment.entity'
   unique: true
 })
 export class Reaction implements Reaction {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
-  @Column('int', { name: 'user_id', unsigned: true })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
-  @Column('int', { name: 'comment_id', unsigned: true })
-  commentId: number
+  @Column('int', { name: 'comment_id' })
+  commentId: string
 
   @Column('enum', {
     name: 'reaction_type',

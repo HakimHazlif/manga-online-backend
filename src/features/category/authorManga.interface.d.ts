@@ -1,12 +1,12 @@
-import { AuthorMangaType } from '../../../prisma/generated/prisma/enums'
-import { TAuthor } from '../author/author.interface'
-import { TManga } from '../manga/manga.interface'
+import { AuthorMangaType } from '../../../prisma/generated/prisma'
+import { IAuthor } from '../author/author.interface'
+import { IManga } from '../manga/manga.interface'
 
-export interface TAuthorManaga {
-  mangaId: String
-  authorId: String
+export interface IAuthorManaga {
+  mangaId: string
+  authorId: string
   type: AuthorMangaType
 
-  manga: TManga
-  author: TAuthor
+  manga: IManga
+  author: IAuthor
 }

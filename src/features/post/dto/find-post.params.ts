@@ -1,12 +1,19 @@
-import { IsNumber, IsOptional, IsString } from 'class-validator'
+import {
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches
+} from 'class-validator'
 import { FindParams } from '../../../common/filter.params'
 import { Expose, Type } from 'class-transformer'
 
 export class FindPostParams extends FindParams {
   @Expose()
   @IsOptional()
-  @IsString()
-  userId?: number
+  @IsUUID()
+  userId?: string
 
   @Expose()
   @IsOptional()
@@ -15,18 +22,19 @@ export class FindPostParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug?: string
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Type(() => Number)
+  @IsInt()
   status?: string
 
   @Expose()
   @IsOptional()
-  @IsString()
-  mangaId: number
+  @IsUUID()
+  mangaId: string
 
   @Expose()
   @IsOptional()

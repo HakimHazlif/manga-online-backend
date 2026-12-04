@@ -2,11 +2,18 @@ import { composer } from '../../../config/ormModule'
 import { PermissionRoleController } from './permissionRole.controller'
 import { PermissionRoleService } from './permissionRole.service'
 
-const { service: permissionRoleService, controller: permissionRoleController } =
-  composer.createModule(
-    'PermissionRole',
-    PermissionRoleService,
-    PermissionRoleController
-  )
+const {
+  service: permissionRoleService,
+  controller: permissionRoleController,
+  repository: permissionRoleRepository
+} = composer.createModule(
+  'PermissionRole',
+  PermissionRoleService,
+  PermissionRoleController
+)
 
-export { permissionRoleService, permissionRoleController }
+export {
+  permissionRoleService,
+  permissionRoleController,
+  permissionRoleRepository
+}

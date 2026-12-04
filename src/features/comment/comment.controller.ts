@@ -1,51 +1,55 @@
 import fs from 'fs'
-import { CommentService } from './comment.service'
+import {
+  CommentModel,
+  CommentModelName,
+  CommentService
+} from './comment.service'
 import catchAsync from '../../utils/catchAsync'
 import { PaginationParams } from '../../common/pagination.params'
 import AppError from '../../utils/error/AppError'
-import { CommentImageService } from './commentImage.service'
+import { CommentImageModel, CommentImageService } from './commentImage.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { Response } from 'express'
 import { CommentStatus } from './enums/CommentStatus'
-import { IComment } from './comment.interface'
 import { Op } from '../../core/constants/Operators'
 import { BaseController } from '../../core/controllers/base.controller'
-import { CommentableTypes } from './enums/CommentableTypes'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
-import { WhereCondition } from '../../core/ports/FindOptions'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
 
-export class CommentController extends BaseController<
-  IComment,
-  CommentService
-> {
+export class CommentController<
+  TModelName extends CommentModelName,
+  TService extends CommentService<TModelName>
+> extends BaseController<CommentModel<TModelName>, TService> {
   constructor(
-    commentService: CommentService,
-    private readonly commentImageService: CommentImageService
+    commentService: TService,
+    private readonly commentImageService: CommentImageService<TModelName>
   ) {
     super(commentService)
   }
 
   create = catchAsync(async (req, res, next) => {
     const { id, commentId } = req.params
-    const userId = Number(req.user?.id)
-    const type = req.originalUrl.split('/')[3]
+    const userId = req.user?.id
     const { content, newImages } = req.body
 
-    const newComment = await this.service.createOne({
+    const data: Partial<CommentModel<TModelName>> = {
       content,
-      commentableType: commentId
-        ? CommentableTypes.replies
-        : (type as CommentableTypes),
-      commentableId: commentId ? Number(commentId) : Number(id),
       userId,
       images:
         newImages?.map((image: string) => ({
           imageUrl: image,
-          commentId: commentId ? Number(commentId) : Number(id)
-        })) || []
-    })
+          commentId: commentId ? commentId : id
+        })) || [],
+      referenceId: id
+    }
+
+    if (commentId) {
+      data.parentId = commentId
+    }
+
+    const newComment = await this.service.createOne(data)
 
     await this.respondAndEmitSocket(req, res, newComment, 'new_comment')
   })
@@ -53,7 +57,9 @@ export class CommentController extends BaseController<
   doesTheCommentExist = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
 
-    const comment = await this.service.findOneById(Number(commentId), 'images')
+    const comment = await this.service.findOneById(commentId, {
+      include: { images: true }
+    })
 
     if (!comment) return next(new AppError('التعليق غير موجود', 404))
 
@@ -61,69 +67,102 @@ export class CommentController extends BaseController<
     next()
   })
 
-  getComment = catchAsync(async (req, res, next) => {
+  getUserScopedComment = catchAsync(async (req, res, next) => {
     const user = req.user
     const { commentId } = req.params
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl?.[7] ?? false
 
-    let where: WhereCondition | WhereCondition[]
+    let where:
+      | WhereCondition<CommentModel<TModelName>>
+      | WhereCondition<CommentModel<TModelName>>[]
 
-    if (isAdmin)
+    if (!user?.id)
       where = {
-        id: Number(commentId)
-      }
-    else if (!user?.id)
-      where = {
-        id: Number(commentId),
+        id: commentId,
         status: CommentStatus.active
       }
     else
       where = [
         {
-          id: Number(commentId),
+          id: commentId,
           userId: user.id,
           status: Op.not(CommentStatus.deleted)
         },
         {
-          id: Number(commentId),
+          id: commentId,
           userId: Op.not(user.id),
           status: CommentStatus.active
         }
       ]
 
-    const comment = await this.service.findOneBy(
+    const comment = await this.service.findOneBy({
       where,
-      'user',
-      'images',
-      'reactions'
-    )
+      include: { user: true, images: true, reactions: true }
+    })
 
     new OkResponse(res, comment).send()
   })
 
-  getCommentsByEntityId = catchAsync(async (req, res, next) => {
+  getComment = catchAsync(async (req, res, next) => {
+    const { commentId } = req.params
+
+    let where: WhereCondition<CommentModel<TModelName>> = {
+      id: commentId
+    }
+
+    const comment = await this.service.findOneBy({
+      where,
+      include: { user: true, images: true, reactions: true }
+    })
+
+    new OkResponse(res, comment).send()
+  })
+
+  getUserScopedCommentsByResource = catchAsync(async (req, res, next) => {
     const user = req.user
     const { id, commentId } = req.params
-    const splitedUrl = req.originalUrl.split('/')
-    const type = splitedUrl[3]
-    const isAdmin = splitedUrl?.[splitedUrl.length - 1]
     const pagination: PaginationParams = res.locals.pagination
 
-    const [comments, total] = await this.service.findCommentsByEntityId(
-      commentId ? Number(commentId) : Number(id),
-      user?.id,
-      commentId ? CommentableTypes.replies : (type as CommentableTypes),
-      pagination,
-      isAdmin === 'admin'
-    )
+    const commentQueryProps = {
+      where: {
+        referenceId: id,
+        parentId: commentId ?? null,
+        userId: user?.id
+      },
+      pagination
+    }
 
-    if (!comments)
-      return next(new AppError(`ID: ${id} لا وجود لتعليق مرتبط بـ`, 404))
+    const [comments, total] =
+      await this.service.findUserScopedComments(commentQueryProps)
 
     new OkResponseWithMetadata(
       res,
-      comments,
+      comments || [],
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  getAllCommentsByResource = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id, commentId } = req.params
+    const pagination: PaginationParams = res.locals.pagination
+
+    const commentQueryProps = {
+      where: {
+        referenceId: id,
+        parentId: commentId ?? null,
+        userId: user?.id
+      },
+      pagination
+    }
+
+    const [comments, total] =
+      await this.service.findAllComments(commentQueryProps)
+
+    new OkResponseWithMetadata(
+      res,
+      comments || [],
       pagination.offset,
       pagination.limit,
       total
@@ -131,29 +170,34 @@ export class CommentController extends BaseController<
   })
 
   updateOwnComment = catchAsync(async (req, res, next) => {
-    const commentId = Number(req.params.commentId)
-    const userId = Number(req.user?.id)
+    const commentId = req.params.commentId
+    const userId = req.user?.id
 
-    const updatedComment = await this.service.findOneAndUpdate(
-      {
-        id: commentId,
-        userId,
-        status: Op.not(CommentStatus.deleted)
+    const updatedComment = await this.service.findOneAndUpdate({
+      find: {
+        where: {
+          id: commentId,
+          userId,
+          status: Op.not(CommentStatus.deleted)
+        },
+        include: { images: true, reactions: true }
       },
-      req.body,
-      'images',
-      'reactions'
-    )
+      update: req.body
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
 
   deleteOwnComment = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
-    const userId = Number(req.user?.id)
 
+    if (!req.user) {
+      return next(new AppError('ليس لديك الإذن بالوصول إلى هذه البيانات', 403))
+    }
+
+    const userId = req.user.id
     const deletedComment = await this.service.deleteCommentAndReplies(
-      Number(commentId),
+      commentId,
       userId
     )
 
@@ -161,8 +205,6 @@ export class CommentController extends BaseController<
   })
 
   updateCommentStatusByAdmin = catchAsync(async (req, res, next) => {
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl[7]
     const { commentId } = req.params
     const { status } = req.body
 
@@ -175,12 +217,8 @@ export class CommentController extends BaseController<
         )
       )
 
-    if (!isAdmin)
-      // aditional layer of security
-      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
-
     const updatedComment = await this.service.updateCommentStatusByAdmin(
-      Number(commentId),
+      commentId,
       status
     )
 
@@ -205,18 +243,14 @@ export class CommentController extends BaseController<
   })
 
   deleteCommentByAdmin = catchAsync(async (req, res, next) => {
-    const splitedUrl = req.originalUrl.split('/')
-    const isAdmin = splitedUrl[7]
     const { commentId } = req.params
 
-    if (!isAdmin)
-      // aditional layer of security
-      return next(new AppError(`ليس لديك الصلاحية للقيام بهذا الإجراء`, 403))
+    const item = await this.service.findOneBy({
+      where: { id: commentId },
+      include: { images: true }
+    })
 
-    const item = await this.service.findOneBy(
-      { id: Number(commentId) },
-      'images'
-    )
+    await this.service.deleteById(commentId)
 
     if (item.images.length)
       item.images.forEach((img) =>
@@ -225,15 +259,13 @@ export class CommentController extends BaseController<
         })
       )
 
-    await this.service.deleteById(Number(commentId))
-
     await this.respondAndEmitSocket(req, res, item, 'comment_delete')
   })
 
   updateCommentBycreateImages = catchAsync(async (req, res, next) => {
     const { commentId } = req.params
     const { newImages } = req.body
-    const comment = res.locals.comment as IComment
+    const comment = res.locals.comment as CommentModel<TModelName>
 
     const allImages = [...comment.images, ...newImages]
 
@@ -251,16 +283,13 @@ export class CommentController extends BaseController<
     await this.commentImageService.insertImages(
       newImages.map((img: string) => ({
         imageUrl: img,
-        commentId: Number(commentId)
+        commentId
       }))
     )
 
-    const updatedComment = await this.service.findOneById(
-      Number(commentId),
-      'user',
-      'images',
-      'reactions'
-    )
+    const updatedComment = await this.service.findOneById(commentId, {
+      include: { user: true, images: true, reactions: true }
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
@@ -271,12 +300,9 @@ export class CommentController extends BaseController<
 
     if (images) await this.commentImageService.deleteImages(images)
 
-    const updatedComment = await this.service.findOneById(
-      Number(commentId),
-      'user',
-      'images',
-      'reactions'
-    )
+    const updatedComment = await this.service.findOneById(commentId, {
+      include: { user: true, images: true, reactions: true }
+    })
 
     await this.respondAndEmitSocket(req, res, updatedComment, 'comment_update')
   })
@@ -284,46 +310,16 @@ export class CommentController extends BaseController<
   private respondAndEmitSocket = async (
     req: HttpRequest,
     res: Response,
-    comment: IComment,
+    comment: CommentModel<TModelName>,
     eventName: 'new_comment' | 'comment_update' | 'comment_delete'
   ) => {
-    // if null that means it's not a reply.
-    // if reply, the container will be invalidated by react query.
-    const containerComment = await this.service.findCommentById(
-      comment.commentableId
-    )
-
-    const modifiedComment =
-      eventName === 'comment_delete'
-        ? {
-            commentableId: comment.commentableId,
-            commentableType: comment.commentableType,
-            containerComment: containerComment
-              ? {
-                  commentableId: containerComment.commentableId,
-                  commentableType: containerComment.commentableType
-                }
-              : null
-          }
-        : {
-            ...comment,
-            containerComment: containerComment
-              ? {
-                  commentableId: containerComment.commentableId,
-                  commentableType: containerComment.commentableType
-                }
-              : null
-          }
+    const containerId = comment.parentId || comment.referenceId
 
     const io = req.app.get('io')
-    io.to(`${comment.commentableType}_${comment.commentableId}`).emit(
-      eventName,
-      modifiedComment
-    )
+    io.to(`comments_${containerId}`).emit(eventName, comment)
 
-    if (eventName === 'new_comment')
-      new CreatedResponse(res, modifiedComment).send()
+    if (eventName === 'new_comment') new CreatedResponse(res, comment).send()
     else if (eventName === 'comment_delete') res.sendStatus(204)
-    else new OkResponse(res, modifiedComment).send()
+    else new OkResponse(res, comment).send()
   }
 }

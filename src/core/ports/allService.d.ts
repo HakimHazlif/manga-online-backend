@@ -1,31 +1,52 @@
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { BaseFilterParams } from '../../common/filter.params'
-import { WhereCondition } from './FindOptions'
+import {
+  FindOneOptions,
+  FindOptions,
+  IncludeConfig,
+  WhereCondition
+} from './RepositoryOptions'
 
-export interface IReadService<
-  TEntity,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> {
+export interface IReadService<TEntity> {
   findAll(
-    filters?: TFilterParams,
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
+    sorting?: SortingParams<TEntity>
   ): Promise<[TEntity[], number]>
 
-  findOneById(id: number, joinedTable?: string): Promise<TEntity>
+  readAll(
+    filters?: WhereCondition<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]>
 
-  findOneBySlug(slug: string, joinedTable?: string): Promise<TEntity>
-
-  findOneBy(
-    where: WhereCondition | WhereCondition[],
-    joinedTable: string | null
+  findOneById(
+    id: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity>
 
-  findManyBy(
-    where: WhereCondition,
-    joinedTable: string | null
-  ): Promise<TEntity[]>
+  readOneById(
+    id: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  findOneBySlug(
+    slug: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  readOneBySlug(
+    slug: string,
+    findOptions: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity>
+
+  findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
+
+  readOneBy(find: FindOneOptions<TEntity>): Promise<TEntity>
+
+  findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
+
+  readManyBy(find: FindOptions<TEntity>): Promise<TEntity[]>
 }
 
 export interface IWriteService<TEntity> {
@@ -33,21 +54,25 @@ export interface IWriteService<TEntity> {
 
   createMany(createItemDto: Partial<TEntity>[]): Promise<TEntity[]>
 
-  update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity>
+  update(updateOptions: {
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 
-  findOneAndUpdate(
-    where: WhereCondition,
-    updateItemDto: Partial<TEntity>
-  ): Promise<TEntity>
+  findOneAndUpdate(updateOptions: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity>
 }
 
-export interface IDeleteService {
-  deleteById(id: number): Promise<void>
+export interface IDeleteService<TEntity> {
+  deleteById(id: string): Promise<void>
 
-  deleteBy(where: WhereCondition): Promise<void>
+  deleteBy(where: WhereCondition<TEntity>): Promise<void>
 }
 
 export interface AllService<TEntity>
-  extends IReadService<TEntity>,
+  extends
+    IReadService<TEntity>,
     IWriteService<TEntity>,
-    IDeleteService {}
+    IDeleteService<TEntity> {}

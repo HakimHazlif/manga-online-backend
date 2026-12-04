@@ -1,4 +1,5 @@
 import { UserResponseDto } from '../../features/user/dto/user-response.dto'
+import { buildMailUrl } from './buildMailUrl'
 import { MailProcessor } from './MailProcessor'
 
 export enum TemplateNames {
@@ -15,42 +16,42 @@ export class PasswordResetTemplate implements MailTemplate {
   private readonly template = 'passwordReset'
   private readonly subject =
     'Your password reset token (valid for only 10 minutes)'
-  private url = 'http://localhost:3000/password-reset/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
   public async send(user: UserResponseDto): Promise<void> {
-    this.url = `${this.url}?email=${user.email}`
-    await this.messageProccesor.send(this.template, this.subject, this.url)
+    const url = buildMailUrl('password-reset/TOKEN', { email: user.email })
+    await this.messageProccesor.send(this.template, this.subject, url)
   }
 }
 
 export class ConfirmSignupTemplate implements MailTemplate {
   private readonly template = 'confirmSignup'
   private readonly subject = 'Please confirm your account'
-  private url = 'http://localhost:3000/email-verification/confirm-signup/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
   public async send(user: UserResponseDto): Promise<void> {
-    this.url = `${this.url}?email=${user.email}`
-    await this.messageProccesor.send(this.template, this.subject, this.url)
+    const url = buildMailUrl('email-verification/confirm-signup/TOKEN', {
+      email: user.email
+    })
+
+    await this.messageProccesor.send(this.template, this.subject, url)
   }
 }
 
 export class ConfirmUpdateEmailTemplate implements MailTemplate {
   private readonly template = 'confirmUpdateEmail'
   private readonly subject = 'Please confirm your new email'
-  private url =
-    'http://localhost:3000/email-verification/confirm-update-email/TOKEN'
 
   constructor(private readonly messageProccesor: MailProcessor) {}
 
-  public async send(
-    user: UserResponseDto,
-    currentEmail: string
-  ): Promise<void> {
-    this.url = `${this.url}?email=${user.email}&currentEmail=${currentEmail}`
-    await this.messageProccesor.send(this.template, this.subject, this.url)
+  public async send(user: UserResponseDto): Promise<void> {
+    const url = buildMailUrl('email-verification/confirm-update-email/TOKEN', {
+      email: user.pendingEmail,
+      currentEmail: user.email
+    })
+
+    await this.messageProccesor.send(this.template, this.subject, url)
   }
 }

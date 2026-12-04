@@ -1,5 +1,5 @@
 import { AllService } from '../ports/allService'
-import { BaseFilterParams } from '../../common/filter.params'
+import { FilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
@@ -7,27 +7,31 @@ import catchAsync from '../../utils/catchAsync'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { IncludeConfig, WhereCondition } from '../ports/RepositoryOptions'
 
 export abstract class BaseController<
   TEntity,
-  TService extends AllService<TEntity>,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
+  TService extends AllService<TEntity>
 > {
   constructor(protected readonly service: TService) {}
 
   findAll = catchAsync(async (req, res, next) => {
-    const filters: TFilterParams = res.locals.filterQueries
+    const filters: WhereCondition<TEntity> = res.locals.filterQueries
     const pagination: PaginationParams = res.locals.pagination
-    const sorting: SortingParams = res.locals.sorting
+    const sorting: SortingParams<TEntity> = res.locals.sorting
 
-    // TODO: Consider implementing Redis caching here
-    // This would require discussion with project owner
-
-    const [results, total] = await this.service.findAll(
+    const call = req.cache ? 'readAll' : 'findAll'
+    const [results, total] = await this.service[call](
       filters,
       pagination,
       sorting
     )
+
+    // console.log('results:', {
+    //   results,
+    //   filters: JSON.stringify(filters),
+    //   sorting: JSON.stringify(sorting)
+    // })
 
     new OkResponseWithMetadata(
       res,
@@ -41,9 +45,10 @@ export abstract class BaseController<
   findOneById = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    const relations = req.relations || []
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneById(Number(id), ...relations)
+    const call = req.cache ? 'readOneById' : 'findOneById'
+    const result = await this.service[call](id, { include })
 
     if (!result)
       return next(
@@ -56,14 +61,17 @@ export abstract class BaseController<
   findOneBySlug = catchAsync(async (req, res, next) => {
     const { slug } = req.params
 
-    const relations = req.relations || []
+    const include: IncludeConfig<TEntity> = res.locals.include ?? {}
 
-    const result = await this.service.findOneBySlug(slug, ...relations)
+    const call = req.cache ? 'readOneBySlug' : 'findOneBySlug'
+    const result = await this.service[call](slug, { include })
 
     if (!result)
       return next(
-        new AppError(`لم يتم العثور على العنصر المرتبط بـ ID: ${slug}`, 404)
+        new AppError(`لم يتم العثور على العنصر المرتبط بـslug: ${slug}`, 404)
       )
+
+    console.log('result:', result)
 
     new OkResponse(res, result).send()
   })
@@ -76,10 +84,21 @@ export abstract class BaseController<
     new CreatedResponse(res, item).send()
   })
 
+  // This method require always authController.authProtect middleware before
+  createAsOwner = catchAsync(async (req, res, next) => {
+    const userId = req.user?.id
+    if (!userId) throw new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403)
+
+    const newItem: Partial<TEntity> = { ...req.body, userId }
+    const item = await this.service.createOne(newItem)
+
+    new CreatedResponse(res, item).send()
+  })
+
   update = catchAsync(async (req, res, next) => {
     const { id } = req.params
-    const updatedItem = req.body
-    const item = await this.service.update(Number(id), updatedItem)
+    const update = req.body
+    const item = await this.service.update({ where: { id }, update })
 
     new OkResponse(res, item).send()
   })
@@ -87,15 +106,15 @@ export abstract class BaseController<
   delete = catchAsync(async (req, res, next) => {
     const { id } = req.params
 
-    await this.service.deleteById(Number(id))
+    await this.service.deleteById(id)
 
     res.sendStatus(204)
   })
 
   // middleware
-  includeRelations = (...relations: string[]) =>
+  includeRelations = (include: IncludeConfig<TEntity>) =>
     catchAsync(async (req, res, next) => {
-      req.relations = relations
+      res.locals.include = include
 
       next()
     })

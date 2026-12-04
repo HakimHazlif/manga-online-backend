@@ -41,4 +41,6 @@ export interface LayerComposer {
   ): S
 
   createUserComposer(password: Password, token: Token): IUserComposer
+
+  getRepository<T>(key: keyof RepoRegistry): IBaseRepository<T>
 }

@@ -3,10 +3,18 @@ import {
   FindOptions,
   WhereCondition,
   SelectConfig,
-  RelationConfig,
-  OrderConfig
-} from '../../core/ports/FindOptions'
-import { ModelSelectorConfig } from './prisma.selectors'
+  IncludeConfig,
+  OrderConfig,
+  CreateOptions
+} from '../../core/ports/RepositoryOptions'
+import {
+  ModelSelectorConfig,
+  PrismaSelectShape,
+  RelationSelectorConfig
+} from './prisma.selectors'
+import { PrismaFindArgs } from './prisma.args'
+import { LiteralObject, Primitive } from '../../core/ports/args'
+import { PrismaCreateArgs } from './prisma.methodArgs'
 
 /**
  * PrismaConverter
@@ -22,31 +30,28 @@ import { ModelSelectorConfig } from './prisma.selectors'
  * AND/OR nesting, select vs include, and orderBy/pagination shape.
  */
 
-export interface PrismaFindArgs {
-  where?: Record<string, any>
-  select?: Record<string, any>
-  include?: Record<string, any>
-  orderBy?: Record<string, any> | Record<string, any>[]
-  skip?: number
-  take?: number
-}
-
-export interface RelationTransform {
+export interface IncludeTransform {
   refine: (data: any) => any
 }
 
-type RelationEntryConfig = Exclude<RelationConfig[string], boolean>
+type IncludeEntryConfig<T> = {
+  where?: WhereCondition<T>
+  select?: SelectConfig<T>
+  include?: IncludeConfig<T>
+  orderBy?: OrderConfig<T>
+}
 
 export class PrismaConverter {
-  private translator = new PrismaTranslator()
+  protected translator = new PrismaTranslator()
 
-  convert(
-    options: FindOptions,
+  convert<T>(
+    options: FindOptions<T>,
     selectorConfig?: ModelSelectorConfig
   ): PrismaFindArgs {
     const args: PrismaFindArgs = {}
 
-    console.log('options:', options)
+    // console.log('Converter: convert options:', options)
+    // console.log('Converter: selectorConfig:', selectorConfig)
 
     if (options.where) {
       args.where = this.convertWhere(options.where)
@@ -55,16 +60,16 @@ export class PrismaConverter {
     // Prisma cannot mix `select` and `include` at the same query level.
     // If both select and relations are provided, relations are folded
     // INTO select (as Prisma requires for relation fields under select).
-    if (options.select && options.relations) {
+    if (options.select && options.include) {
       args.select = {
         ...this.convertSelect(options.select),
-        ...this.convertRelations(options.relations, 'select', selectorConfig)
+        ...this.convertInclude(options.include, 'select', selectorConfig)
       }
     } else if (options.select) {
       args.select = this.convertSelect(options.select)
-    } else if (options.relations) {
-      args.include = this.convertRelations(
-        options.relations,
+    } else if (options.include) {
+      args.include = this.convertInclude(
+        options.include,
         'include',
         selectorConfig
       )
@@ -89,30 +94,38 @@ export class PrismaConverter {
    *  - an array         -> OR between its elements
    *  - explicit `AND` / `OR` keys -> nested logical grouping
    */
-  convertWhere(where: WhereCondition | WhereCondition[]): Record<string, any> {
+  convertWhere<T>(
+    where: WhereCondition<T> | WhereCondition<T>[]
+  ): Record<string, any> {
     if (Array.isArray(where)) {
       return { OR: where.map((cond) => this.convertWhereObject(cond)) }
     }
     return this.convertWhereObject(where)
   }
 
-  private convertWhereObject(condition: WhereCondition): Record<string, any> {
+  private convertWhereObject<T>(
+    condition: WhereCondition<T>
+  ): Record<string, any> {
     const result: Record<string, any> = {}
     const andGroups: Record<string, any>[] = []
     const orGroups: Record<string, any>[] = []
 
-    for (const [key, value] of Object.entries(condition)) {
+    for (const key of Object.keys(condition) as Array<keyof T>) {
+      const value = condition[key]
+
       if (key === 'AND') {
         andGroups.push(...this.normalizeLogicalGroup(value))
         continue
       }
+
       if (key === 'OR') {
         orGroups.push(...this.normalizeLogicalGroup(value))
         continue
       }
 
-      // Regular field -> delegate operator-shape translation
-      result[key] = this.translator.translateFieldValue(value as FieldValue)
+      result[key as string] = this.translator.translateFieldValue(
+        value as FieldValue
+      )
     }
 
     if (andGroups.length) result.AND = andGroups
@@ -127,9 +140,7 @@ export class PrismaConverter {
    */
   private normalizeLogicalGroup(value: unknown): Record<string, any>[] {
     const entries = Array.isArray(value) ? value : [value]
-    return entries.map((entry) =>
-      this.convertWhereObject(entry as WhereCondition)
-    )
+    return entries.map((entry) => this.convertWhereObject(entry))
   }
 
   // ---------------- SELECT ----------------
@@ -146,81 +157,90 @@ export class PrismaConverter {
    * versions) layered in separately — not implemented here yet, flagged
    * for follow-up rather than silently mishandled.
    */
-  convertSelect(select: SelectConfig): Record<string, any> {
+  convertSelect<T>(select: SelectConfig<T>): Record<string, any> {
     const result: Record<string, any> = {}
 
-    for (const [key, value] of Object.entries(select)) {
-      if (value === false) continue // see NOTE above
+    for (const key of Object.keys(select) as Array<keyof T>) {
+      const value = select[key]
+
+      if (value === undefined || value === false) continue
+
       if (value === true) {
-        result[key] = true
+        result[key as string] = true
         continue
       }
-      // Nested SelectConfig (relation field with its own sub-selection)
-      result[key] = { select: this.convertSelect(value as SelectConfig) }
+
+      result[key as string] = {
+        select: this.convertSelect(value)
+      }
     }
 
     return result
   }
 
   // ---------------- RELATIONS ----------------
-
   /**
-   * Converts RelationConfig into either Prisma's `include` or `select`
+   * Converts IncludeConfig into either Prisma's `include` or `select`
    * shape, depending on the mode the caller is operating in (Prisma
    * disallows mixing the two at the same query level — see `convert()`).
    */
-  convertRelations(
-    relations: RelationConfig,
+  convertInclude<T>(
+    include: IncludeConfig<T>,
     mode: 'select' | 'include',
     selectorConfig?: ModelSelectorConfig
   ): Record<string, any> {
     const result: Record<string, any> = {}
 
-    for (const [key, value] of Object.entries(relations)) {
-      if (value === false) {
-        // Explicitly excluded relation — nothing to include, skip it
-        // rather than emitting `key: false`, which Prisma doesn't accept
-        // for relation fields under `include`/`select`.
+    for (const key of Object.keys(include) as Array<keyof T>) {
+      const value = include[key]
+
+      if (value === undefined || value === false) {
         continue
       }
 
-      const predefined = selectorConfig?.relations[key]
-      console.log('key', key)
-      console.log('selectorConfig', selectorConfig)
-      if (predefined) {
-        // `{ select: {...} }` is valid Prisma syntax for a relation
-        // field under both `include` and `select` — no mode branching
-        // needed here.
-        result[key] = { select: predefined.select }
+      const predefined = selectorConfig?.include[key as string]
+
+      if (value === true && predefined?.select) {
+        result[key as string] = { select: predefined?.select }
         continue
       }
-      if (value === true) {
-        result[key] = true
+      if (value === true && !predefined?.select) {
+        result[key as string] = true
         continue
       }
-      result[key] = this.convertRelationConfigEntry(value, mode)
+
+      result[key as string] = this.convertIncludeConfigEntry(
+        value as IncludeEntryConfig<T>,
+        mode,
+        predefined?.select
+      )
     }
 
     return result
   }
 
-  private convertRelationConfigEntry(
-    value: RelationEntryConfig,
-    mode: 'select' | 'include'
+  private convertIncludeConfigEntry<T>(
+    value: IncludeEntryConfig<T>,
+    mode: 'select' | 'include',
+    defaultSelect?: PrismaSelectShape
   ): Record<string, any> {
     const entry: Record<string, any> = {}
 
     if (value.where) entry.where = this.convertWhere(value.where)
-    if (value.select) entry.select = this.convertSelect(value.select)
-    if (value.relations) {
-      // Once inside a relation's `select`, further nested relations must
+    if (value.select)
+      entry.select = this.convertSelect(
+        value.select ??
+          defaultSelect ?? { id: true, createdAt: true, updatedAt: true }
+      )
+    if (value.include) {
+      // Once inside a relation's `select`, further nested include must
       // also live under that relation's own `select` (same Prisma rule
       // applied recursively).
       const nestedMode = value.select ? 'select' : mode
       console.log('nested mode', nestedMode)
       entry[nestedMode === 'select' ? 'select' : 'include'] = {
         ...entry[nestedMode === 'select' ? 'select' : 'include'],
-        ...this.convertRelations(value.relations, nestedMode)
+        ...this.convertInclude(value.include, nestedMode)
       }
     }
     if (value.orderBy) entry.orderBy = this.convertOrderBy(value.orderBy)
@@ -236,10 +256,39 @@ export class PrismaConverter {
    * precedence. We always emit an array so field order is never left
    * ambiguous, regardless of how many fields are being sorted.
    */
-  convertOrderBy(orderBy: OrderConfig): Record<string, any>[] {
-    return Object.entries(orderBy).map(([field, direction]) => ({
-      [field]: direction.toLowerCase()
-    }))
+  convertOrderBy<T>(orderBy: OrderConfig<T>): Record<string, any>[] {
+    const result: Record<string, any>[] = []
+
+    for (const field of Object.keys(orderBy) as Array<keyof T>) {
+      const direction = orderBy[field]
+
+      if (direction === undefined) continue
+
+      result.push({
+        [field as string]: direction.toLowerCase()
+      })
+    }
+
+    return result
+  }
+
+  convertCreateQuery<T>(createQuery: CreateOptions<T>) {
+    return Object.entries(createQuery.data).reduce<LiteralObject>(
+      (obj, [key, value]) => {
+        if (typeof value === 'object' || Array.isArray(value)) {
+          return {
+            ...obj,
+            [key]: {
+              create: value
+            }
+          }
+        }
+
+        obj[key] = value
+        return obj
+      },
+      {}
+    )
   }
 
   // ---------------- POST-QUERY TRANSFORMS ----------------
@@ -250,18 +299,18 @@ export class PrismaConverter {
    * the Repository Adapter AFTER the query args were built (this class
    * never executes queries or sees result rows itself).
    */
-  resolveTransforms(
-    relations: RelationConfig | undefined,
+  resolveTransforms<T>(
+    include: IncludeConfig<T> | undefined,
     selectorConfig?: ModelSelectorConfig
-  ): RelationTransform[] {
-    if (!relations || !selectorConfig) return []
+  ): IncludeTransform[] {
+    if (!include || !selectorConfig) return []
 
-    const transforms: RelationTransform[] = []
+    const transforms: IncludeTransform[] = []
 
-    for (const [key, value] of Object.entries(relations)) {
+    for (const [key, value] of Object.entries(include)) {
       if (value === false) continue
 
-      const predefined = selectorConfig.relations[key]
+      const predefined = selectorConfig.include[key]
       if (predefined?.refine) {
         transforms.push({ refine: predefined.refine })
       }
@@ -274,9 +323,12 @@ export class PrismaConverter {
    * Applies collected `refine` transforms, in order, to one row or an
    * array of rows.
    */
+  applyTransforms<T>(data: T, transforms: IncludeTransform[]): T
+  applyTransforms<T>(data: T[], transforms: IncludeTransform[]): T[]
+  applyTransforms<T>(data: null, transforms: IncludeTransform[]): null
   applyTransforms<T>(
     data: T | T[] | null,
-    transforms: RelationTransform[]
+    transforms: IncludeTransform[]
   ): T | T[] | null {
     if (!data || transforms.length === 0) return data
 
@@ -284,5 +336,43 @@ export class PrismaConverter {
       transforms.reduce((acc, transform) => transform.refine(acc), row)
 
     return Array.isArray(data) ? data.map(applyToOne) : applyToOne(data)
+  }
+
+  convertCreate<T>({ data }: { data: Partial<T> }): PrismaCreateArgs
+  convertCreate<T>({ data }: { data: Partial<T>[] }): PrismaCreateArgs
+  convertCreate<T>({ data }: { data: Partial<T> }): PrismaCreateArgs {
+    return {
+      data: this.convertCreateData(data)
+    }
+  }
+
+  convertCreateData<T>(data: Partial<T>): LiteralObject
+  convertCreateData<T>(data: Partial<T>[]): LiteralObject[]
+  convertCreateData<T>(
+    data: Partial<T> | Partial<T>[]
+  ): LiteralObject | LiteralObject[] {
+    if (Array.isArray(data)) {
+      return data.map((el) => this.convertCreateData(el))
+    }
+
+    const result: LiteralObject | LiteralObject[] = {}
+
+    Object.entries(data).forEach(([key, value]) => {
+      if (value === null || value === undefined) {
+        result[key] = value
+      } else if (Array.isArray(value)) {
+        result[key] = {
+          create: this.convertCreateData(value)
+        }
+      } else if (typeof value === 'object' && !(value instanceof Date)) {
+        result[key] = {
+          create: this.convertCreateData(value)
+        }
+      } else {
+        result[key] = value as Primitive
+      }
+    })
+
+    return result
   }
 }

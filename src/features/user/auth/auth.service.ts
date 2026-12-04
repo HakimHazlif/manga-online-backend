@@ -1,7 +1,5 @@
-import { UserResponseDto } from '../dto/user-response.dto'
 import { Password } from './utils/Password'
 import AppError from '../../../utils/error/AppError'
-import { CreateUserViaOAuthDto } from '../dto/create-user.dto'
 import { UpdateAuthDto } from '../dto/update-auth.dto'
 import {
   throwUnverifiedUserError,
@@ -10,7 +8,17 @@ import {
 import { IBaseRepository } from '../../../core/ports/BaseRepository'
 import { IUser } from '../user.interface'
 import { Op } from '../../../core/constants/Operators'
-import { WhereCondition } from '../../../core/ports/FindOptions'
+import {
+  FindOptions,
+  WhereCondition
+} from '../../../core/ports/RepositoryOptions'
+import { safeUserSelector } from '../../../adapters/prisma/selectors/user.selector'
+import {
+  buildFailedAttemptUpdate,
+  isLockedOut,
+  lockoutMinutesRemaining
+} from '../../../utils/lockout'
+import { buildFindUserById } from './auth.controller'
 
 export class AuthService {
   constructor(
@@ -18,61 +26,76 @@ export class AuthService {
     private readonly password: Password
   ) {}
 
-  async findUserByResetToken(token: string): Promise<UserResponseDto | null> {
+  async findUserByResetToken(token: string): Promise<IUser | null> {
     const where = {
       passwordResetToken: token,
       passwordResetExpires: Op.greatThan(new Date(Date.now() - 1000))
     }
 
-    const user = await this.userRepository.findOne({ where })
+    const user = await this.userRepository.findOne({
+      where,
+      select: safeUserSelector,
+      include: { role: true }
+    })
 
     if (!user) return null
 
-    throwInactiveUserError(user)
-    throwUnverifiedUserError(user)
-
-    return new UserResponseDto(user)
+    return user
   }
 
-  async updatePassword(
-    user: UserResponseDto,
-    newPassword: string
-  ): Promise<UserResponseDto> {
+  async updatePassword(user: IUser, newPassword: string): Promise<IUser> {
     const hashedPassword = await this.password.hashPassword(newPassword)
 
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      { where: { id: user.id } },
-      {
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      find: { where: { id: user.id }, include: { role: true } },
+      update: {
         password: hashedPassword,
         passwordResetToken: null,
         passwordResetExpires: null,
+        refreshToken: null, // Invalidate any active refresh token so all sessions are logged out
         passwordChangedAt: new Date(Date.now() - 1000)
       }
-    )
+    })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
   }
 
   async validateLogin(
     // Auth class
     email: string,
     password: string
-  ): Promise<UserResponseDto | null> {
-    const where: WhereCondition[] = [
+  ): Promise<IUser | null> {
+    const where: WhereCondition<IUser>[] = [
       { email },
       { username: email }
       // user can input their email or username only in one field input called email by defaul
     ]
 
-    const user = await this.userRepository.findOne({ where })
+    const user = await this.userRepository.findOne({
+      where,
+      select: {
+        ...safeUserSelector,
+        password: true,
+        loginAttempts: true,
+        lockedUntil: true
+      },
+      include: { role: true }
+    })
 
-    if (!user || !user.password) return null
+    if (!user || !user.password)
+      throw new AppError('لم يتم العثور على هذا الحساب', 404)
 
-    const prevUpdatedAt = user.updatedAt
+    if (isLockedOut(user)) {
+      const minutes = lockoutMinutesRemaining(user)
 
-    if (!user) throw new AppError('لم يتم العثور على هذا الحساب', 404)
+      throw new AppError(
+        `تم حظر الحساب مؤقتًا. يرجى المحاولة مرة أخرى بعد ${minutes} ${minutes > 10 ? 'دقيقة' : 'دقائق'}.`,
+        429
+      )
+    }
+
     throwInactiveUserError(user)
     throwUnverifiedUserError(user)
 
@@ -81,39 +104,76 @@ export class AuthService {
       user.password
     )
 
-    if (!isPasswordCorrect) return null
+    if (!isPasswordCorrect) {
+      const failedAttempt = buildFailedAttemptUpdate(user.loginAttempts)
+      await this.updateAuth({
+        where: { id: user.id },
+        include: { role: true },
+        update: failedAttempt
+      })
 
-    return await this.updateAuth(new UserResponseDto(user), {
-      updatedAt: prevUpdatedAt, // pervious date
-      lastLogin: new Date(Date.now())
+      if (failedAttempt.lockedUntil) {
+        console.log('expected status: 429')
+        throw new AppError(
+          'عدد المحاولات الخاطئة كبير جدًا. تم حظر الحساب لمدة 15 دقيقة.',
+          429
+        )
+      }
+
+      return null
+    }
+
+    const prevUpdatedAt = user.updatedAt
+    return await this.updateAuth({
+      ...buildFindUserById(user),
+      update: {
+        updatedAt: prevUpdatedAt, // pervious date
+        lastLogin: new Date(Date.now()),
+        loginAttempts: 0,
+        lockedUntil: null
+      }
     })
   }
 
   async updateAuth(
-    user: UserResponseDto,
-    updatedAuthDto: UpdateAuthDto
-  ): Promise<UserResponseDto> {
-    const updatedUser = await this.userRepository.findOneAndUpdate(
-      { where: { id: user.id } },
-      updatedAuthDto
-    )
+    options: FindOptions<IUser> & { update: UpdateAuthDto }
+  ): Promise<IUser> {
+    const { update, ...find } = options
+    const updatedUser = await this.userRepository.findOneAndUpdate({
+      find,
+      update
+    })
 
     if (!updatedUser) throw new AppError('فشل العثور على المستخدم', 404)
 
-    return new UserResponseDto(updatedUser)
+    return updatedUser
+  }
+
+  async clearRefreshTokensFromDB(userId: string) {
+    await this.updateAuth({
+      where: { id: userId },
+      update: {
+        refreshToken: null,
+        refreshTokenFamily: null,
+        refreshTokenIssuedAt: null
+      }
+    })
   }
 
   async verifyRefreshToken(
-    userId: number,
-    refreshToken: string
-  ): Promise<UserResponseDto> {
-    const user = await this.userRepository.findOneBy({ id: userId })
+    userId: string,
+    hashedrefreshToken: string
+  ): Promise<IUser> {
+    const user = await this.userRepository.findOne({
+      where: { id: userId },
+      include: { role: true }
+    })
 
     if (!user) throw new AppError('مستخدم غير موجود', 401)
 
-    if (!user.refreshToken || user.refreshToken !== refreshToken)
+    if (!user.refreshToken || user.refreshToken !== hashedrefreshToken)
       throw new AppError('يرجى إعادة تسجيل الدخول مجددا', 403)
 
-    return new UserResponseDto(user)
+    return user
   }
 }

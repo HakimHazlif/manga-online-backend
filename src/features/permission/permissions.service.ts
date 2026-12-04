@@ -1,32 +1,48 @@
+import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
+import { permissionSelector } from '../../adapters/prisma/selectors/permission.selector'
+import { Op } from '../../core/constants/Operators'
 import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { OrmModule } from '../../core/ports/OrmModule'
+import { SelectConfig } from '../../core/ports/RepositoryOptions'
 import { BaseService } from '../../core/services/base.service'
-import { camelizeSqlResult } from '../../utils/helperFuns'
 import { IPermission } from './permission.interface'
+import { IPermissionRole } from './permissionRole/permissionRole.interface'
 
 export class PermissionsService extends BaseService<IPermission> {
   constructor(
     protected readonly permissionRepository: IBaseRepository<IPermission>,
-    private readonly ormModule: OrmModule
+    protected readonly permissionRoleRepository: IBaseRepository<IPermissionRole>
   ) {
-    super(permissionRepository, 'permissions')
+    const selectPermission: SelectConfig<IPermission> = {
+      ...permissionSelector,
+      ...commonSelector
+    }
+    super(permissionRepository, selectPermission, 'permissions')
   }
 
-  async findPermissionByRoleId(
-    roleId: number,
+  async isRoleHasPermissions(
+    roleId: string,
     names: string[]
   ): Promise<IPermission[] | null> {
-    const query = await this.ormModule.sqlQuery(
-      `
-        SELECT * FROM permissions p
-        INNER JOIN permission_role pr ON p.id = pr.permission_id
-        WHERE pr.role_id = ? AND p.name IN (?)
-      `,
-      [roleId, names]
-    )
+    const candidates = await this.permissionRepository.find({
+      where: { name: Op.in(names) },
+      select: {
+        id: true,
+        name: true,
+        displayName: true,
+        createdAt: true,
+        updatedAt: true
+      }
+    })
 
-    if (!query || !query.length) return null
+    if (candidates.length === 0) return []
 
-    return camelizeSqlResult(query)
+    const links = await this.permissionRoleRepository.find({
+      where: { roleId, permissionId: Op.in(candidates.map((p) => p.id)) },
+      select: { permissionId: true }
+    })
+
+    const granted = new Set(links.map((link) => link.permissionId))
+
+    return candidates.filter((permission) => granted.has(permission.id))
   }
 }

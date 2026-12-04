@@ -3,8 +3,8 @@ import { IsEmail, IsNotEmpty, IsString } from 'class-validator'
 
 export class UpdateEmailDto {
   @Expose()
-  @IsEmail()
   @IsNotEmpty()
+  @IsEmail()
   email: string
 
   @Expose()

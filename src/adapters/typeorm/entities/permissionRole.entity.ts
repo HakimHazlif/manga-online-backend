@@ -14,18 +14,16 @@ import { Permission } from './permissions.entity'
 @Unique(['permissionId', 'roleId'])
 @Entity('permission_role', { schema: 'manga_online' })
 export class PermissionRole implements IPermissionRole {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
-  @Column('int', { name: 'permission_id', unsigned: true })
-  permissionId: number
+  @Column('uuid', { name: 'permission_id' })
+  permissionId: string
 
-  @Column('int', { name: 'role_id', unsigned: true })
-  roleId: number
+  @Column('uuid', { name: 'role_id' })
+  roleId: string
 
   @ManyToOne(() => Permission, (permissions) => permissions.permissionRoles, {
     onDelete: 'CASCADE',

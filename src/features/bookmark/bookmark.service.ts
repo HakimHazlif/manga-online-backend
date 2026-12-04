@@ -1,13 +1,11 @@
-import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { OrmModule } from '../../core/ports/OrmModule'
-import { UserInteractionService } from '../../core/services/userInteraction.service'
-import { IBookmark } from './bookmark.interface'
+import { BaseService } from '../../core/services/base.service'
+import { IChapterBookmark } from './chapter/chapterBookmark.interface'
+import { IMangaBookmark } from './manga/mangaBookmark.interface'
 
-export class BookmarkService extends UserInteractionService<IBookmark> {
+// This class is reservoir. I may in future use it for comment method
+export class BookmarkService {
   constructor(
-    protected readonly bookmarkRepository: IBaseRepository<IBookmark>,
-    protected readonly ormModule: OrmModule
-  ) {
-    super(bookmarkRepository, 'bookmarks', ormModule)
-  }
+    private readonly mangaBookmarkService: BaseService<IMangaBookmark>,
+    private readonly chapterBookmarkService: BaseService<IChapterBookmark>
+  ) {}
 }

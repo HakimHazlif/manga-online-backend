@@ -14,38 +14,45 @@ router
   .get(
     getGuestIpAddress,
     validRequiredParams(),
-    ratingController.findGuestRating
+    ratingController.findOneByGuest
   )
   .post(
     getGuestIpAddress,
     validRequiredParams(),
     validateBodyDto(RatingBodyDto),
-    ratingController.addRatingByGuest
+    ratingController.addByGuest
   )
   .patch(
     getGuestIpAddress,
     validRequiredParams(),
     validateBodyDto(RatingBodyDto),
-    ratingController.updateGuestRating
+    ratingController.updateByGuest
   )
 
-router.get('/avrage', ratingController.findMangaRatingAvrage)
+router.get('/average', validRequiredParams(), ratingController.findAverage)
 
 router.use(authController.authProtect)
 
 router
   .route('/')
-  .get(validRequiredParams(), ratingController.findOwnRating)
+  .get(validRequiredParams(), ratingController.findOneOwn)
   .post(
     validRequiredParams(),
     validateBodyDto(RatingBodyDto),
-    ratingController.addRatingByUser
+    ratingController.add
   )
   .patch(
     validRequiredParams(),
     validateBodyDto(RatingBodyDto),
-    ratingController.updateOwnRating
+    ratingController.updateOwn
   )
-  .delete(validRequiredParams(), ratingController.removeOwnRating)
+  .delete(validRequiredParams(), ratingController.removeOwn)
+
+// router.get(
+//   '/merge',
+//   validRequiredParams(),
+//   getGuestIpAddress,
+//   ratingController.mergeRating
+// )
 
 export default router

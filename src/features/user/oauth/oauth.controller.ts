@@ -1,18 +1,21 @@
 import catchAsync from '../../../utils/catchAsync'
-import { configController } from '../../../config/instances'
 import AppError from '../../../utils/error/AppError'
-import { AuthController } from '../auth/auth.controller'
-import { OkResponse } from '../../../utils/response/OkResponse'
-import { OAuthProviders } from './enums/OAuthProviders.enum'
 import { AuthService } from '../auth/auth.service'
 import { UserService } from '../user.service'
+import { OAuthSecurityService } from './OauthSecurity.service'
+import { OAuthService } from './OAuth.service'
+import { configController } from '../../../config/instances'
+import { AuthController } from '../auth/auth.controller'
+import { OAuthProviders } from './enums/OAuthProviders.enum'
+import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
+import { XOAuthProvider } from './providers/XOAuthProvider'
 import { Password } from '../auth/utils/Password'
 import { Token } from '../auth/utils/Token'
 import { Op } from '../../../core/constants/Operators'
-import { OAuthService } from './OAuth.service'
-import { OAuthSecurityService } from './OauthSecurity.service'
-import { GoogleOAuthProvider } from './providers/GoogleOAuthProvider'
-import { XOAuthProvider } from './providers/XOAuthProvider'
+import { OkResponse } from '../../../utils/response/OkResponse'
+import { IUser } from '../user.interface'
+import { UserResponseDto } from '../dto/user-response.dto'
+import { RatingService } from '../../rating/rating.service'
 
 export class OAuthController extends AuthController {
   constructor(
@@ -20,12 +23,19 @@ export class OAuthController extends AuthController {
     private readonly oauthSecurityService: OAuthSecurityService,
     protected readonly authService: AuthService,
     protected readonly userService: UserService,
+    protected readonly ratingService: RatingService,
     protected readonly passwordController: Password,
     protected readonly tokenController: Token,
     private readonly googleOAuth: GoogleOAuthProvider,
     private readonly xOAuth: XOAuthProvider
   ) {
-    super(authService, userService, passwordController, tokenController)
+    super(
+      authService,
+      userService,
+      passwordController,
+      tokenController,
+      ratingService
+    )
   }
 
   private async generateUser(oauthUser: {
@@ -34,7 +44,7 @@ export class OAuthController extends AuthController {
     providerId: string
     avatar: string
     authProvider: OAuthProviders
-  }) {
+  }): Promise<IUser> {
     return await this.oAuthService.createUser({
       ...oauthUser,
       isVerified: true
@@ -99,7 +109,15 @@ export class OAuthController extends AuthController {
       })
     }
 
-    this.createSendToken(user, 200, res)
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
+
+    this.startSession(user, 200, res)
   })
 
   getXAuthUrl = catchAsync(async (req, res, next) => {
@@ -171,7 +189,15 @@ export class OAuthController extends AuthController {
       })
     }
 
-    this.createSendToken(user, 200, res)
+    // I want e2e enviroment to trigger this query
+    // only the side effect of this query in unit test must be preveted
+    if (process.env.NODE_ENV !== 'test')
+      await this.ratingService.mergeRating({
+        ipAddress: req.ipAddress,
+        userId: user.id
+      })
+
+    this.startSession(user, 200, res)
   })
 
   linkGoogleAccount = catchAsync(async (req, res, next) => {
@@ -185,9 +211,11 @@ export class OAuthController extends AuthController {
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
-      providerId: googleUser.id,
-      authProvider: OAuthProviders.GOOGLE,
-      id: Op.not(userId)
+      where: {
+        providerId: googleUser.id as string,
+        authProvider: OAuthProviders.GOOGLE,
+        id: Op.not(userId)
+      }
     })
 
     if (existingUser)
@@ -198,7 +226,7 @@ export class OAuthController extends AuthController {
       avatar: googleUser.picture
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   linkXAccount = catchAsync(async (req, res, next) => {
@@ -215,9 +243,11 @@ export class OAuthController extends AuthController {
 
     // verify if the provider id doesn't used from another user
     const existingUser = await this.userService.findUser({
-      providerId: xUser.id,
-      authProvider: OAuthProviders.X,
-      id: Op.not(userId)
+      where: {
+        providerId: xUser.id,
+        authProvider: OAuthProviders.X,
+        id: Op.not(userId)
+      }
     })
 
     if (existingUser)
@@ -228,7 +258,7 @@ export class OAuthController extends AuthController {
       avatar: xUser.profile_image_url
     })
 
-    new OkResponse(res, user).send()
+    new OkResponse(res, new UserResponseDto(user)).send()
   })
 
   unlinkOAuthAccount = catchAsync(async (req, res, next) => {
@@ -251,6 +281,6 @@ export class OAuthController extends AuthController {
       providerId: undefined
     })
 
-    new OkResponse(res, updatedUser).send()
+    new OkResponse(res, new UserResponseDto(updatedUser)).send()
   })
 }

@@ -1,22 +1,22 @@
 import {
   FindOptions,
   OrderConfig,
-  RelationConfig,
   SelectConfig,
-  WhereCondition
-} from '../ports/FindOptions'
+  WhereCondition,
+  IncludeConfig
+} from '../ports/RepositoryOptions'
 
-export class FindOptionsBuilder {
-  private options: FindOptions = {}
+export class FindOptionsBuilder<T> {
+  private options: FindOptions<T> = {}
 
   private constructor() {}
 
-  where(conditions: WhereCondition | WhereCondition[]): this {
+  where(conditions: WhereCondition<T> | WhereCondition<T>[]): this {
     this.options.where = conditions
     return this
   }
 
-  andWhere(condition: WhereCondition): this {
+  andWhere(condition: WhereCondition<T>): this {
     if (!this.options.where) {
       this.options.where = condition
     } else if (Array.isArray(this.options.where)) {
@@ -38,7 +38,7 @@ export class FindOptionsBuilder {
     return this
   }
 
-  orWhere(condition: WhereCondition): this {
+  orWhere(condition: WhereCondition<T>): this {
     if (!this.options.where) {
       this.options.where = condition
     } else if (Array.isArray(this.options.where)) {
@@ -50,12 +50,12 @@ export class FindOptionsBuilder {
     return this
   }
 
-  select(fields: SelectConfig): this {
+  select(fields: SelectConfig<T>): this {
     this.options.select = fields
     return this
   }
 
-  addSelect(fields: SelectConfig): this {
+  addSelect(fields: SelectConfig<T>): this {
     if (!this.options.select) {
       this.options.select = fields
     } else {
@@ -65,27 +65,33 @@ export class FindOptionsBuilder {
     return this
   }
 
-  relations(relations: RelationConfig): this {
-    this.options.relations = relations
+  include(include: IncludeConfig<T>): this {
+    this.options.include = include
     return this
   }
 
-  addRelation(relationName: string, config?: RelationConfig[string]): this {
-    if (!this.options.relations) {
-      this.options.relations = {}
+  addRelation<K extends keyof IncludeConfig<T>>(
+    include: K,
+    config?: IncludeConfig<T>[K]
+  ): this {
+    if (!this.options.include) {
+      this.options.include = {}
     }
 
-    this.options.relations[relationName] = config ?? true
+    this.options.include[include] = config ?? true
     return this
   }
 
-  orderBy(order: OrderConfig): this {
+  orderBy(order: OrderConfig<T>): this {
     this.options.orderBy = order
 
     return this
   }
 
-  addOrderBy(field: string, direction: 'ASC' | 'DESC'): this {
+  addOrderBy<K extends keyof OrderConfig<T>>(
+    field: K,
+    direction: 'ASC' | 'DESC'
+  ): this {
     if (!this.options.orderBy) {
       this.options.orderBy = {}
     }
@@ -105,7 +111,7 @@ export class FindOptionsBuilder {
     return this
   }
 
-  build(): FindOptions {
+  build(): FindOptions<T> {
     return { ...this.options }
   }
 
@@ -114,7 +120,7 @@ export class FindOptionsBuilder {
     return this
   }
 
-  static create(): FindOptionsBuilder {
+  static create<T>(): FindOptionsBuilder<T> {
     return new FindOptionsBuilder()
   }
 }

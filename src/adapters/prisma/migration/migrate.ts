@@ -49,118 +49,120 @@ export const mapsRegistry: Record<string, ModelMap> = [
   {}
 )
 
-async function migrate() {
+async function migrate(): Promise<void> {
+  const {
+    userMap,
+    authorMap,
+    mangaMap,
+    chapterMap,
+    categoryMap,
+    comicTypeMap,
+    statusMap,
+    permissionMap,
+    roleMap
+  } = mapsRegistry
+
+  let mysqlDB: Connection | undefined
+
   try {
-    const {
-      userMap,
-      authorMap,
-      mangaMap,
-      chapterMap,
-      categoryMap,
-      comicTypeMap,
-      statusMap,
-      permissionMap,
-      roleMap
-    } = mapsRegistry
-    const mysqlDB: Connection = await initializeDB()
+    mysqlDB = await initializeDB()
 
     const args = { mysql: mysqlDB, prisma }
 
-    try {
-      await migrateAuthors({
-        ...args,
-        authorMap
-      })
+    await migrateAuthors({
+      ...args,
+      authorMap
+    })
 
-      await migrateStatus({
-        ...args,
-        statusMap
-      })
+    await migrateStatus({
+      ...args,
+      statusMap
+    })
 
-      await migrateComicTypes({
-        ...args,
-        comicTypeMap
-      })
+    await migrateComicTypes({
+      ...args,
+      comicTypeMap
+    })
 
-      await migrateCategories({
-        ...args,
-        categoryMap
-      })
+    await migrateCategories({
+      ...args,
+      categoryMap
+    })
 
-      await migratePermissions({
-        ...args,
-        permissionMap
-      })
+    await migratePermissions({
+      ...args,
+      permissionMap
+    })
 
-      await migrateRoles({
-        ...args,
-        roleMap
-      })
+    await migrateRoles({
+      ...args,
+      roleMap
+    })
 
-      await migratePermissionRoles({
-        ...args,
-        foreignKeys: { roleMap, permissionMap }
-      })
+    await migratePermissionRoles({
+      ...args,
+      foreignKeys: { roleMap, permissionMap }
+    })
 
-      await migrateUsers({
-        ...args,
-        userMap,
-        foreignKeys: { roleMap }
-      })
+    await migrateUsers({
+      ...args,
+      userMap,
+      foreignKeys: { roleMap }
+    })
 
-      await migrateMangas({
-        ...args,
-        mangaMap,
-        foreignKeys: { statusMap, comicTypeMap, userMap }
-      })
+    await migrateMangas({
+      ...args,
+      mangaMap,
+      foreignKeys: { statusMap, comicTypeMap, userMap }
+    })
 
-      await migrateAuthorMangas({
-        ...args,
-        foreignKeys: { mangaMap, authorMap }
-      })
+    await migrateAuthorMangas({
+      ...args,
+      foreignKeys: { mangaMap, authorMap }
+    })
 
-      await migrateCategoryMangas({
-        ...args,
-        foreignKeys: { mangaMap, categoryMap }
-      })
+    await migrateCategoryMangas({
+      ...args,
+      foreignKeys: { mangaMap, categoryMap }
+    })
 
-      await migratePosts({
-        ...args,
-        foreignKeys: { userMap, mangaMap }
-      })
+    await migratePosts({
+      ...args,
+      foreignKeys: { userMap, mangaMap }
+    })
 
-      await migrateChapters({
-        ...args,
-        chapterMap,
-        foreignKeys: { mangaMap, userMap }
-      })
+    await migrateChapters({
+      ...args,
+      chapterMap,
+      foreignKeys: { mangaMap, userMap }
+    })
 
-      await migratePages({
-        ...args,
-        foreignKeys: { chapterMap }
-      })
+    await migratePages({
+      ...args,
+      foreignKeys: { chapterMap }
+    })
 
-      await migrateRatings({
-        ...args,
-        foreignKeys: { userMap, mangaMap }
-      })
+    await migrateRatings({
+      ...args,
+      foreignKeys: { userMap, mangaMap }
+    })
 
-      await migrateBookmarks({
-        ...args,
-        foreignKeys: { mangaMap, userMap, chapterMap }
-      })
+    // await migrateBookmarks({
+    //   ...args,
+    //   foreignKeys: { mangaMap, userMap, chapterMap }
+    // })
 
-      console.log('Migration completed')
-    } catch (err) {
-      throw new Error(err as unknown as string | undefined)
-    } finally {
-      await prisma.$disconnect()
-
-      await mysqlDB.end()
-    }
-  } catch (error) {
-    console.log(error)
+    console.log('Migration completed')
+  } finally {
+    await prisma.$disconnect()
+    await mysqlDB?.end()
   }
 }
 
-migrate()
+migrate().catch((error) => {
+  console.error(
+    '❌ Migration failed. PostgreSQL may contain partial data: clear it before running the migration again.'
+  )
+  console.error(error)
+  process.exitCode = 1
+})

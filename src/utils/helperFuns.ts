@@ -50,12 +50,13 @@ export function camelizeSqlResult<TEntity extends Record<string, any>>(
 export function matchRexegError(
   regex: RegExp,
   originMsg: string | undefined,
-  defaultErr: string
+  defaultErr: string,
+  defaultCode: number = 400
 ): string[] {
   const match = originMsg?.match(regex)
 
   if (!match) {
-    throw new AppError(defaultErr, 400)
+    throw new AppError(defaultErr, defaultCode)
   }
 
   return match

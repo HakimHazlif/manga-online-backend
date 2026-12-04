@@ -2,6 +2,7 @@ import { Connection } from 'mysql2/promise'
 import { PrismaClient } from '../../../../prisma/generated/prisma/client'
 import { ModelMap } from './migrate'
 import { migrateModel } from './common'
+import { enumTransform } from './enumTransform'
 
 export async function migrateBookmarks({
   mysql,
@@ -16,6 +17,17 @@ export async function migrateBookmarks({
     chapterMap: ModelMap
   }
 }) {
+  const status = enumTransform(
+    {
+      reading: 'Reading',
+      completed: 'Completed',
+      on_hold: 'OnHold',
+      planned: 'Planned'
+    },
+    'OnHold',
+    'bookmarks.status'
+  )
+
   return await migrateModel({
     mysql,
     create: (args) => prisma.bookmark.createMany(args),
@@ -42,20 +54,7 @@ export async function migrateBookmarks({
 
       status: {
         field: 'status',
-        transform: (v) => {
-          switch (v) {
-            case 'reading':
-              return 'Reading'
-            case 'completed':
-              return 'Completed'
-            case 'on_hold':
-              return 'OnHold'
-            case 'planned':
-              return 'Planned'
-            default:
-              return 'OnHold'
-          }
-        }
+        transform: status.transform
       },
 
       created_at: {

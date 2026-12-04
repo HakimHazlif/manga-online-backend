@@ -1,151 +1,240 @@
 import { AllService } from '../ports/allService'
-import { BaseFilterParams } from '../../common/filter.params'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
 import AppError from '../../utils/error/AppError'
-import { QueriesFilter } from '../../utils/queriesFilter.class'
 import { FindOptionsBuilder } from '../builders/FindOptionsBuilder'
 import { IBaseRepository } from '../ports/BaseRepository'
 import { ObjectLiteral } from '../ports/Objectliteral'
-import { FindOptions, WhereCondition } from '../ports/FindOptions'
+import {
+  FindOneOptions,
+  FindOptions,
+  OrderConfig,
+  IncludeConfig,
+  SelectConfig,
+  WhereCondition
+} from '../ports/RepositoryOptions'
+import { IUser } from '../../features/user/user.interface'
+import { CACHE_DISABLED, CachePolicy } from '../cache/cachePolicy'
+import { cacheService } from '../../config/cache'
+import { CacheService } from '../cache/cache.service'
 
 export abstract class BaseService<
-  TEntity extends ObjectLiteral,
-  TFilterParams extends BaseFilterParams = BaseFilterParams
-> implements AllService<TEntity>
-{
-  protected selectedUserProperties = {
+  TEntity extends ObjectLiteral
+> implements AllService<TEntity> {
+  protected selectedUserProperties: SelectConfig<IUser> = {
     id: true,
     username: true,
     avatar: true,
     providerId: true
   }
 
+  /**
+   * Caching rules of this service. OFF by default: a feature service opts in
+   * (see cachePolicy), and only for public, read-heavy data.
+   */
+  protected readonly cachePolicy: CachePolicy = CACHE_DISABLED
+
+  /** A field, so a unit test can replace it. */
+  protected readonly cache: CacheService = cacheService
+
   constructor(
     protected readonly repository: IBaseRepository<TEntity>,
+    protected readonly defaultModelSelection: SelectConfig<TEntity>,
     public table: string
   ) {}
 
-  async findAll(
-    filters?: TFilterParams,
+  private buildFindAllOptions(
+    filters?: WhereCondition<TEntity>,
     pagination?: PaginationParams,
-    sorting?: SortingParams
-  ): Promise<[TEntity[], number]> {
-    const query = FindOptionsBuilder.create()
-      .where(new QueriesFilter().giveWhere(filters || {}))
-      .orderBy(
-        sorting
-          ? {
-              [sorting.sortBy]: sorting.sortOrder
-            }
-          : {}
-      )
+    sorting?: SortingParams<TEntity>
+  ): FindOptions<TEntity> {
+    const orderBy: OrderConfig<TEntity> = {}
+    if (sorting) orderBy[sorting.sortBy as keyof TEntity] = sorting.sortOrder
+
+    return FindOptionsBuilder.create<TEntity>()
+      .where(filters ?? {})
+      .select(this.defaultModelSelection)
+      .orderBy(orderBy)
       .skip(pagination?.offset ?? 0)
       .take(pagination?.limit ?? 20)
-
-    return this.repository.findAndCount(query.build())
+      .build()
   }
 
-  async findOneById(id: number, ...joinedTables: string[]): Promise<TEntity> {
-    let options = this.refactorFindOptions({ id }, joinedTables)
+  async findAll(
+    filters?: WhereCondition<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]> {
+    const options = this.buildFindAllOptions(filters, pagination, sorting)
+    return this.repository.findAndCount(options)
+  }
 
-    return await this.findOneOrFail(options)
+  async readAll(
+    filters?: WhereCondition<TEntity>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<TEntity>
+  ): Promise<[TEntity[], number]> {
+    const options = this.buildFindAllOptions(filters, pagination, sorting)
+
+    return this.cached('list', options, () =>
+      this.repository.findAndCount(options)
+    )
+  }
+
+  async findOne(find: FindOneOptions<TEntity>): Promise<TEntity | null> {
+    if (!find.select) find.select = this.defaultModelSelection
+
+    return await this.repository.findOne(find)
+  }
+
+  async findOneById(
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    const findOptions: FindOneOptions<TEntity> = { where: { id }, ...find }
+
+    return await this.findOneOrFail(findOptions)
+  }
+
+  async readOneById(
+    id: string,
+    find: Omit<FindOneOptions<TEntity>, 'where'>
+  ): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    const options: FindOneOptions<TEntity> = { where: { id }, ...find }
+
+    return await this.cached('one', options, () => this.findOneOrFail(options))
   }
 
   async findOneBySlug(
     slug: string,
-    ...joinedTables: string[]
+    find: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
-    let options = this.refactorFindOptions(
-      { slug } as unknown as WhereCondition,
-      joinedTables
-    )
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    const findOptions: FindOneOptions<TEntity> = { where: { slug }, ...find }
 
-    return await this.findOneOrFail(options)
+    return await this.findOneOrFail(findOptions)
   }
 
-  async findOneBy(
-    where: WhereCondition | WhereCondition[],
-    ...joinedTables: string[]
+  async readOneBySlug(
+    slug: string,
+    find?: Omit<FindOneOptions<TEntity>, 'where'>
   ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, joinedTables)
+    const findOptions = { ...find }
+    if (findOptions.include)
+      findOptions.include = this.applyUserSelection(findOptions.include)
+    const options: FindOneOptions<TEntity> = { where: { slug }, ...findOptions }
 
-    const item = await this.findOneOrFail(options)
-
-    return item
+    return await this.cached('one', options, () => this.findOneOrFail(options))
   }
 
-  async findManyBy(
-    where: WhereCondition,
-    ...joinedTables: string[]
-  ): Promise<TEntity[]> {
-    const options = this.refactorFindOptions(where, joinedTables)
+  async findOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
 
-    const item = await this.repository.find(options)
+    return await this.findOneOrFail(find)
+  }
 
-    return item
+  async readOneBy(find: FindOneOptions<TEntity>): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+
+    return await this.cached('one', find, () => this.findOneOrFail(find))
+  }
+
+  async findManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    if (!find.select) find.select = this.defaultModelSelection
+
+    return await this.repository.find(find)
+  }
+
+  async readManyBy(find: FindOptions<TEntity>): Promise<TEntity[]> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    if (!find.select) find.select = this.defaultModelSelection
+
+    return await this.cached('list', find, () => this.repository.find(find))
   }
 
   async createOne(createItemDto: Partial<TEntity>): Promise<TEntity> {
-    return (await this.repository.create(createItemDto)) as TEntity
+    const item = await this.repository.createOne({ data: createItemDto })
+
+    await this.invalidateCache()
+    return item
   }
 
   async createMany(createItemsDto: Partial<TEntity>[]): Promise<TEntity[]> {
-    return await this.repository.create(createItemsDto)
+    const items = await this.repository.createMany({ data: createItemsDto })
+
+    await this.invalidateCache()
+    return items
   }
 
-  async update(id: number, updateItemDto: Partial<TEntity>): Promise<TEntity> {
+  async update({
+    where,
+    update
+  }: {
+    where: WhereCondition<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
     // clean the updateItemDto from undefineds to protect our data
-    for (const key in updateItemDto) {
-      if (updateItemDto[key] === undefined) {
-        delete updateItemDto[key]
-      }
-    }
+    this.removeUndefined(update)
 
-    const updatedItem = await this.repository.findOneAndUpdate(
-      FindOptionsBuilder.create().where({ id }).build(),
-      updateItemDto
-    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
-    return updatedItem as TEntity
+    const updatedItem = await this.repository.findOneAndUpdate({
+      find: { where, select: this.defaultModelSelection },
+      update
+    })
+
+    if (!updatedItem)
+      throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
+
+    await this.invalidateCache()
+    return updatedItem
   }
 
-  async findOneAndUpdate(
-    where: WhereCondition,
-    updateItemDto: Partial<TEntity>,
-    ...joinedTables: string[]
-  ): Promise<TEntity> {
-    const options = this.refactorFindOptions(where, joinedTables)
+  async findOneAndUpdate({
+    find,
+    update
+  }: {
+    find: FindOneOptions<TEntity>
+    update: Partial<TEntity>
+  }): Promise<TEntity> {
+    if (find.include) find.include = this.applyUserSelection(find.include)
+    if (!find.select) find.select = this.defaultModelSelection
 
-    // clean the updateItemDto of undefineds to protect our data
-    for (const key in updateItemDto) {
-      if (updateItemDto[key] === undefined) {
-        delete updateItemDto[key]
-      }
-    }
+    this.removeUndefined(update)
 
-    const updatedItem = await this.repository.findOneAndUpdate(
-      options,
-      updateItemDto
-    ) // that doesn't prevent to change unwanted fields, regardless that could create other item/update unwanted item if you pass new ID/past ID
-    return updatedItem as TEntity
+    const updatedItem = await this.repository.findOneAndUpdate({
+      find,
+      update
+    })
+
+    if (!updatedItem)
+      throw new AppError('لم يتم العثور على العنصر المراد تحديثه', 404)
+
+    await this.invalidateCache()
+    return updatedItem
   }
 
-  async deleteById(id: number): Promise<void> {
-    // await this.findOneOrFail({
-    //   where: {id}
-    // })
+  async deleteById(id: string): Promise<void> {
+    await this.findOneOrFail({
+      where: { id }
+    })
 
     await this.repository.delete({ id })
+    await this.invalidateCache()
   }
 
-  async deleteBy(where: WhereCondition) {
+  async deleteBy(where: WhereCondition<TEntity>): Promise<void> {
     await this.findOneOrFail({ where })
 
     await this.repository.delete(where)
+    await this.invalidateCache()
   }
 
-  protected async findOneOrFail(where: FindOptions): Promise<TEntity> {
-    const item = await this.repository.findOne(where)
+  protected async findOneOrFail(find: FindOptions<TEntity>): Promise<TEntity> {
+    if (!find.select) find.select = this.defaultModelSelection
+
+    const item = await this.repository.findOne(find)
 
     if (!item)
       throw new AppError(
@@ -153,59 +242,72 @@ export abstract class BaseService<
         404
       )
 
-    // Task: after moving increaseViews method to manga service and chapter service, remove this line
-    this.increaseViews(item.id)
     return item
   }
 
-  // Task: move this method to manga service and chapter service, because not all entities have views property
-  private async increaseViews(id: number): Promise<void> {
-    if (this.table === 'manga' || this.table === 'chapter')
-      await this.repository.increment({ id } as WhereCondition, 'views', 1)
+  async incrementBy({
+    where,
+    field,
+    value
+  }: {
+    where: WhereCondition<TEntity>
+    field: keyof TEntity
+    value: number
+  }) {
+    await this.repository.increment({
+      where,
+      field: field,
+      value
+    })
   }
 
-  private refactorFindOptions(
-    where: WhereCondition | WhereCondition[],
-    joinedTables: string[]
-  ): FindOptions {
-    // const whereOptions = {
-    //   where,
-    //   relations: joinedTables.length ? joinedTables : []
-    // } as FindOptions
-
-    const whereOptions = FindOptionsBuilder.create()
-      .where(where)
-      .relations(
-        joinedTables.reduce((map, table) => {
-          if (table)
-            return {
-              ...map,
-              [table]: true
-            }
-
-          return map
-        }, {})
-      )
-
-    if (joinedTables.includes('user')) {
-      whereOptions.select({
-        user: this.selectedUserProperties
-      })
-
-      // whereOptions.select = {
-      //   ...whereOptions.select,
-      //   user: this.selectedUserProperties
-      // } as SelectConfig
-    } else if (joinedTables.includes('users')) {
-      whereOptions.select({
-        users: this.selectedUserProperties
-      })
-      // whereOptions.select = {
-      //   ...whereOptions.select,
-      //   users: this.selectedUserProperties
-      // } as SelectConfig
+  protected applyUserSelection(
+    include: IncludeConfig<TEntity>
+  ): IncludeConfig<TEntity> {
+    const relations: Record<string, unknown> = { ...include }
+    for (const key of ['user', 'users']) {
+      if (relations[key] === true) {
+        relations[key] = { select: this.selectedUserProperties }
+      }
     }
+    return relations as IncludeConfig<TEntity>
+  }
 
-    return whereOptions.build()
+  private removeUndefined(update: Partial<TEntity>): void {
+    // clean the update object of undefineds to protect our data
+    for (const key in update) {
+      if (update[key] === undefined) {
+        delete update[key]
+      }
+    }
+  }
+
+  protected cached<T>(
+    kind: 'one' | 'list',
+    params: unknown,
+    loader: () => Promise<T>
+  ): Promise<T> {
+    const policy = this.cachePolicy
+
+    if (!policy.enabled) return loader()
+
+    return this.cache.remember(
+      {
+        table: this.table,
+        dependsOn: policy.dependsOn,
+        kind,
+        params,
+        ttl: kind === 'list' ? policy.listTtl : policy.oneTtl
+      },
+      loader
+    )
+  }
+
+  /**
+   * Marks the cached reads of this table as stale. Call it from any
+   * feature-specific method that writes to the repository directly.
+   */
+  protected async invalidateCache(): Promise<void> {
+    await this.cache.invalidate(this.table)
   }
 }

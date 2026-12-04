@@ -8,7 +8,7 @@ export const mockConfig = {
 } as any
 
 export class TestEntity {
-  id: number
+  id: string
   title: string
   age: number
 }

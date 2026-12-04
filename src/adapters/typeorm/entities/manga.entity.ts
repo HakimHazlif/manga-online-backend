@@ -27,12 +27,10 @@ import { IManga } from '../../../features/manga/manga.interface'
 @Index('indx_otherNames', ['otherNames'], {})
 @Entity('manga', { schema: 'manga_online' })
 export class Manga implements IManga {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'name', length: 250 })
   name: string
@@ -40,8 +38,8 @@ export class Manga implements IManga {
   @Column('varchar', { name: 'slug', unique: true, length: 255 })
   slug: string
 
-  @Column('int', { name: 'status_id' })
-  statusId: number
+  @Column('uuid', { name: 'status_id' })
+  statusId: string
 
   @Column('varchar', { name: 'author', nullable: true, length: 250 })
   author: string | null
@@ -73,11 +71,11 @@ export class Manga implements IManga {
   @Column('varchar', { name: 'artist', nullable: true, length: 255 })
   artist: string | null
 
-  @Column('int', { name: 'type_id', nullable: true, unsigned: true })
-  typeId: number | null
+  @Column('uuid', { name: 'type_id', nullable: true })
+  typeId: string | null
 
-  @Column('int', { name: 'user_id', unsigned: true })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
   @CreateDateColumn({
     type: 'timestamp',

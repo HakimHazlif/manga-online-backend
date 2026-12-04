@@ -27,7 +27,7 @@ export class MailProcessor {
     await emailController.send(html, this.user.email, subject)
   }
 
-  async sendMail(template: TemplateNames, currentEmail?: string) {
+  async sendMail(template: TemplateNames) {
     const mailProcessor = new MailProcessor(this.user, this.token)
 
     switch (template) {
@@ -38,10 +38,7 @@ export class MailProcessor {
         await new ConfirmSignupTemplate(mailProcessor).send(this.user)
         break
       case TemplateNames.confirmUpdateEmail:
-        await new ConfirmUpdateEmailTemplate(mailProcessor).send(
-          this.user,
-          currentEmail as string
-        )
+        await new ConfirmUpdateEmailTemplate(mailProcessor).send(this.user)
         break
     }
   }

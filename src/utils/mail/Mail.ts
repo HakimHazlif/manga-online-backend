@@ -18,6 +18,9 @@ export class Mail {
           pass: process.env.BREVO_PASSWORD
         }
       })
+    } else if (process.env.NODE_ENV === 'e2e') {
+      // ADDED: no-op transport for e2e tests. jsonTransport accepts the message and resolves immediately — no network call, no real SMTP relay involved at all. This is nodemailer's own built-in mechanism for exactly this case (see their docs on testing transports), not a custom mock. Bonus: e2e tests that trigger signup/password-reset no longer wait on real SMTP round trips either, so this also makes those tests faster and more deterministic, not just side-effect-free.
+      this.transporter = nodemailer.createTransport({ jsonTransport: true })
     } else {
       this.transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST,

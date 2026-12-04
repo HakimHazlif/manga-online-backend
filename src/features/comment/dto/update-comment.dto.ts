@@ -4,6 +4,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
   Length
 } from 'class-validator'
 import { Expose } from 'class-transformer'
@@ -12,8 +13,8 @@ import { CommentStatus } from '../enums/CommentStatus'
 export class UpdateCommentImageDto {
   @Expose()
   @IsOptional()
-  @IsNumber()
-  id?: number
+  @IsUUID()
+  id?: string
 
   @Expose()
   @IsNotEmpty()

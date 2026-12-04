@@ -2,6 +2,7 @@ import { Response } from 'express'
 import { CustomResponse } from './CustomResponse'
 import { configController } from '../../config/instances'
 
+// DOTO: remove this class before production, because it is not safe to send
 export class ResponseWithToken implements CustomResponse {
   constructor(
     private readonly res: Response,

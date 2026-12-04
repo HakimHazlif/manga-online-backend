@@ -17,12 +17,10 @@ import { CommentableTypes } from '../../../features/comment/enums/CommentableTyp
 
 @Entity('comment', { schema: 'manga_online' })
 export class Comment implements IComment {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('longtext', { name: 'content' })
   content: string
@@ -34,8 +32,8 @@ export class Comment implements IComment {
   })
   commentableType: CommentableTypes
 
-  @Column('int', { name: 'commentable_id' })
-  commentableId: number
+  @Column('uuid', { name: 'commentable_id' })
+  commentableId: string
 
   @Column('enum', {
     name: 'status',
@@ -44,8 +42,8 @@ export class Comment implements IComment {
   })
   status: CommentStatus
 
-  @Column('int', { name: 'user_id', unsigned: true })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
   @CreateDateColumn({
     type: 'timestamp',

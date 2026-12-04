@@ -1,12 +1,13 @@
 import {
   IsBoolean,
-  IsNumber,
   IsOptional,
   IsString,
+  IsUUID,
+  Matches,
   MinLength
 } from 'class-validator'
 import { BaseFilterParams, FindParams } from '../../../common/filter.params'
-import { Expose, Type } from 'class-transformer'
+import { Expose, Transform, Type } from 'class-transformer'
 
 export class FindMangaParams extends FindParams {
   @Expose()
@@ -16,12 +17,12 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/)
   slug?: string
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   statusId?: string
 
   @Expose()
@@ -36,32 +37,51 @@ export class FindMangaParams extends FindParams {
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @IsUUID()
   userId?: string
 
   @Expose()
   @IsOptional()
-  @IsString()
-  cover?: boolean | null
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
+  @IsBoolean()
+  cover?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
-  hot?: boolean | null
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
+  @IsBoolean()
+  hot?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
-  caution?: string
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
+  @IsBoolean()
+  caution?: boolean
 
   @Expose()
   @IsOptional()
-  @IsString()
+  @Matches(/^[0-9]+$/)
   releaseDate?: string
 
   @Expose()
   @IsOptional()
-  @MinLength(3)
-  @IsString()
-  search?: string
+  @Matches(/^[0-9]+$/)
+  releaseBefore?: string
+
+  @Expose()
+  @IsOptional()
+  @Matches(/^[0-9]+$/)
+  releaseAfter?: string
 }

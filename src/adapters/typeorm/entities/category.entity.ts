@@ -15,12 +15,10 @@ import { ICategory } from '../../../features/category/category.interface'
 @Unique(['slug'])
 @Entity('category', { schema: 'manga_online' })
 export class Category implements ICategory {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'name', length: 50 })
   name: string

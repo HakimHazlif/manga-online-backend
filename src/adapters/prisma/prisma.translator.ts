@@ -1,37 +1,13 @@
 /**
  * PrismaTranslator
  * -----------------
- * Mirrors the role `Op` plays for raw SQL generation (see query-params.md):
- * it takes the generic operator shapes already produced by `QueriesFilter`
- * (e.g. `{ gt: '19' }`, `{ ne: 'Node.js' }`, `{ in: ['19','20'] }`, or an
- * array of such objects for a single field) and converts them into the
- * shape Prisma's `where` clause expects.
- *
  * Scope: field-level operator translation ONLY.
  * AND/OR nesting, select/relations/orderBy/skip/take are handled by the
  * PrismaConverter (next layer up), which calls this class per field.
- *
- * ASSUMPTION: Target datasource provider is PostgreSQL.
- * `ilike` therefore always emits `mode: 'insensitive'` unconditionally —
- * Prisma's Postgres connector supports this natively. If the ORM adapter
- * is ever pointed at a provider without case-insensitive filter support
- * (e.g. SQLite, MySQL), this translator will need a provider-aware branch.
- * Not handled yet: `between`, `isNull` — no operator keys emit these
- * currently, by agreement, and can be added later if QueriesFilter grows
- * to support them.
  */
 
 export type GenericOperatorKey =
-  | 'eq'
-  | 'ne'
-  | 'gt'
-  | 'gte'
-  | 'lt'
-  | 'lte'
-  | 'like'
-  | 'ilike'
-  | 'in'
-  | 'notIn'
+  'eq' | 'ne' | 'gt' | 'gte' | 'lt' | 'lte' | 'like' | 'ilike' | 'in' | 'notIn'
 
 export type OperatorValue = Partial<Record<GenericOperatorKey, any>>
 
@@ -59,16 +35,6 @@ const KNOWN_OPERATORS: readonly GenericOperatorKey[] = [
 ]
 
 export class PrismaTranslator {
-  /**
-   * Entry point. Converts a single field's value (as produced by
-   * QueriesFilter.giveWhere) into a Prisma-ready filter value.
-   *
-   * Examples:
-   *   translateFieldValue('Node.js')            -> 'Node.js'
-   *   translateFieldValue({ ne: 'Node.js' })     -> { not: 'Node.js' }
-   *   translateFieldValue({ in: ['1','2'] })     -> { in: ['1','2'] }
-   *   translateFieldValue([{gt:'19'},{lt:'25'}]) -> { gt: '19', lt: '25' }
-   */
   translateFieldValue(value: FieldValue): unknown {
     if (value === null || value === undefined) return value
 

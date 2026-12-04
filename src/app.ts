@@ -7,8 +7,6 @@ import authorRouter from './features/author/author.route'
 import userRouter from './features/user/user.route'
 import categoryRouter from './features/category/category.route'
 import permissionRouter from './features/permission/permission.route'
-import commentRouter from './features/comment/comment.route'
-import reactionRouter from './features/reaction/reaction.route'
 import authRouter from './features/user/auth/auth.route'
 import oauthRouter from './features/user/oauth/oauth.route'
 import comictypeRouter from './features/comictype/comictype.route'
@@ -16,6 +14,7 @@ import postRouter from './features/post/post.route'
 import bookmarkRouter from './features/bookmark/bookmark.route'
 import favoriteRouter from './features/favorite/favorite.route'
 import ratingRouter from './features/rating/rating.route'
+import dashboardRouter from './features/dashboard/dashboard.route'
 import globalErrorHandler from './controllers/error.controller'
 import AppError from './utils/error/AppError'
 import cors from 'cors'
@@ -29,7 +28,8 @@ import path from 'path'
 import http from 'http'
 import { Socket, Server } from 'socket.io'
 import rateLimit from 'express-rate-limit'
-import { CommentableTypes } from './features/comment/enums/CommentableTypes'
+import { callFailedEvent } from './queue/failedEvent'
+import { mailWorker } from './queue/mail.worker'
 
 const app = express()
 
@@ -105,24 +105,41 @@ app.use(express.static(publicPath))
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
-  const rooms = Object.values(CommentableTypes)
+  const routes = ['manga', 'chapter', 'post']
 
-  for (let room of rooms) {
-    socket.on(`join_${room}_room`, (itemId: number) => {
-      socket.join(`${room}_${itemId}`)
-      console.log(`User ${socket.id} joined ${room} ${itemId}`)
+  routes.forEach((route) => {
+    socket.on(`join_${route}_comments_room`, (referneceId: string) => {
+      socket.join(`comments_${referneceId}`)
+      console.log(`User ${socket.id} joined comment ${referneceId}`)
     })
 
-    socket.on(`leave_${room}_room`, (itemId: number) => {
-      socket.leave(`${room}_${itemId}`)
-      console.log(`User ${socket.id} left ${room} ${itemId}`)
+    socket.on(`leave_${route}_comments_room`, (referenceId: string) => {
+      socket.leave(`comments_${referenceId}`)
+      console.log(`User ${socket.id} left comment ${referenceId}`)
     })
-  }
+  })
+
+  socket.on(`join_comment_replies_room`, (parentId: string) => {
+    socket.join(`comments_${parentId}`)
+    console.log(`User ${socket.id} joined comment ${parentId}`)
+  })
+
+  socket.on(`leave_comment_replies_room`, (parentId: string) => {
+    socket.leave(`comments_${parentId}`)
+    console.log(`User ${socket.id} left comment ${parentId}`)
+  })
 
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id)
   })
 })
+
+// message queue
+mailWorker.on('completed', (job) => {
+  console.log(`Mail job ${job.id} completed (${job.data.template})`)
+})
+
+mailWorker.on('failed', callFailedEvent)
 
 app.set('io', io)
 
@@ -139,9 +156,8 @@ app.use('/api/v4/posts', postRouter)
 app.use('/api/v4/bookmarks', bookmarkRouter)
 app.use('/api/v4/favorites', favoriteRouter)
 app.use('/api/v4/ratings', ratingRouter)
-app.use('/api/v4/comments', commentRouter)
-app.use('/api/v4/reactions', reactionRouter)
 app.use('/api/v4/comictypes', comictypeRouter)
+app.use('/api/v4/dashboard', dashboardRouter)
 
 app.use((req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404))
@@ -149,4 +165,4 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 
 app.use(globalErrorHandler)
 
-export { app, server }
+export { app, server, io }

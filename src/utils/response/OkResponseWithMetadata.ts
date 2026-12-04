@@ -7,7 +7,7 @@ export class OkResponseWithMetadata implements CustomResponse {
   private readonly total: number | undefined
   constructor(
     private readonly res: Response,
-    private readonly data: any[],
+    private readonly data: any,
     offset: number = 0,
     limit: number = 20,
     total: number | undefined = undefined

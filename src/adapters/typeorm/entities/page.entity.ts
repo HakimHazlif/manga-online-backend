@@ -14,12 +14,10 @@ import { IPage } from '../../../features/chapter/page/page.interface'
 // @Index('fk_page_chapter', ['chapterId'], {})
 @Entity('page', { schema: 'manga_online' })
 export class Page implements IPage {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
   @Column('varchar', { name: 'image', nullable: true, length: 250 })
   image: string | null
@@ -30,8 +28,8 @@ export class Page implements IPage {
   @Column('tinyint', { name: 'external', width: 1, default: () => "'0'" })
   external: boolean
 
-  @Column('int', { name: 'chapter_id', unsigned: true })
-  chapterId: number
+  @Column('uuid', { name: 'chapter_id' })
+  chapterId: string
 
   @CreateDateColumn({
     type: 'timestamp',

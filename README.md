@@ -1,27 +1,445 @@
-# Production Build:
+# Manga Online: Backend API
 
-1. In `package.json`, specify main file where the server will start
+A REST API for a manga reading website: manga, chapters and pages, authors and categories, ratings, bookmarks, comments, posts, users with authentication (JWT and OAuth) and roles with permissions. The project is a **refactoring of an older website**, so it also contains the tools to migrate the old MySQL data to PostgreSQL.
 
-```json package.json
-{
-  "name": "backend",
-  "version": "1.0.0",
-  "description": "",
-  "main": "dist/server.ts"
-  /* ... other properties */
-}
+**Tech stack**
+
+| Area            | Technology                                                                                                                    |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Runtime         | Node.js 24, TypeScript 5.9, Express 5                                                                                         |
+| Database access | Prisma 7 with the `@prisma/adapter-pg` driver adapter (PostgreSQL); a TypeORM 0.3 adapter; `mysql2` for the legacy MySQL data |
+| Cache and queue | Redis (a dedicated instance for the cache), and BullMQ for the mail queue                                                     |
+| Real time       | Socket.IO                                                                                                                     |
+| Authentication  | JWT (`jsonwebtoken`), `bcrypt`, OAuth (Google and X)                                                                          |
+| Validation      | `class-validator`, `class-transformer`, `reflect-metadata`                                                                    |
+| Security        | `helmet`, `cors`, `hpp`, `express-rate-limit`, `cookie-parser`, DOMPurify with jsdom for sanitizing HTML                      |
+| Uploads         | `multer` and `sharp`                                                                                                          |
+| Mail            | `nodemailer`, Pug templates, `html-to-text`; SMTP providers (Brevo in production)                                             |
+| HTTP client     | `axios`                                                                                                                       |
+| Tests           | Jest 30, ts-jest, supertest                                                                                                   |
+| Tooling         | Docker Compose, ESLint 10 with typescript-eslint, Prettier, nodemon, tsx, cross-env                                           |
+
+**Architecture in one paragraph.** The application is layered (routes → controllers → services → repositories) and depends on ORM-agnostic contracts, so the ORM can be changed without touching the business logic. New features follow a fixed recipe built on base classes. Start with [Architecture](./docs/architecture.md) and [How to Add a New Feature](./docs/add-feature.md).
+
+## Table of Contents
+
+- [Documentation](#documentation)
+- [Prerequisites](#prerequisites)
+- [Quick Start](#quick-start)
+- [Project Structure](#project-structure)
+- [Databases](#databases)
+- [Environment Variables](#environment-variables)
+  - [`.env`](#env)
+  - [`.env.e2e`](#enve2e)
+- [Docker Setup](#docker-setup)
+- [Scripts](#scripts)
+- [Testing](#testing)
+- [Production Build](#production-build)
+- [Mail](#mail)
+
+## Documentation
+
+All documents are in the [`docs/`](./docs) directory.
+
+| Document                                                             | What it covers                                                                     |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Architecture](./docs/architecture.md)                               | ORM ports and adapters, the layered request lifecycle                              |
+| [Repository Layer](./docs/repository-layer.md)                       | The `IBaseRepository` contract and the ORM adapters                                |
+| [Service Layer](./docs/service-layer.md)                             | `BaseService`, business logic, loading relations                                   |
+| [Controller Layer](./docs/controller-layer.md)                       | `BaseController`, handlers and middleware                                          |
+| [FindOptions and FindOptionsBuilder](./docs/find-options-builder.md) | The ORM-agnostic query objects                                                     |
+| [Query Parameters](./docs/query-params.md)                           | Filters, pagination and sorting                                                    |
+| [How to Add a New Feature](./docs/add-feature.md)                    | Step-by-step guide for a new feature                                               |
+| [Error Handling](./docs/error-handling.md)                           | `AppError`, `catchAsync` and the global error handler                              |
+| [Response Handling](./docs/response-handling.md)                     | The response classes and the response format                                       |
+| [Mail System](./docs/mail.md)                                        | The mail queue, worker, templates and how to add a new mail                        |
+| [Caching](./docs/cache.md)                                           | The Redis cache: policies, versioned keys, invalidation, configuration and testing |
+| [Aggregation](./docs/aggregation.md)                                 | Counts, sums, averages, minimums and maximums with `IBaseRepository.aggregate`     |
+| [Transactions](./docs/transactions.md)                               | Running several writes atomically with `OrmModule.getTransactionManager()`         |
+| [Testing Guide](./docs/testing.md)                                   | Unit tests, Jest configuration and the test scripts                                |
+| [End-to-End Testing](./docs/e2e-testing.md)                          | The e2e test flow and lifecycle                                                    |
+| [Data Migration](./docs/data-migration.md)                           | Migrating the legacy MySQL data to PostgreSQL with UUIDs                           |
+
+Planned documents: the user feature (authentication and OAuth), the comment feature and the image uploaders.
+
+## Prerequisites
+
+| Tool    | Version                                      | Used for                                    |
+| ------- | -------------------------------------------- | ------------------------------------------- |
+| Node.js | 24 (enforced by `engines` in `package.json`) | Running the application and the scripts     |
+| npm     | The version that ships with Node.js          | Installing packages and running the scripts |
+| Docker  | Docker Engine with Compose v2                | PostgreSQL, MySQL and Redis containers      |
+| Git     | any recent version                           | Cloning the repository                      |
+
+## Quick Start
+
+```bash
+# 1. Get the code and the packages
+git clone <repository-url>
+cd <project-folder>
+npm install
+
+# 2. Create your environment file, then edit the values (see "Environment Variables")
+cp .env.example .env
+
+# 3. Start the databases and Redis
+npm run docker:up
+docker compose ps              # wait until the services are "healthy"
+
+# 4. Generate the Prisma client and create the tables
+npx prisma generate
+npx prisma migrate deploy
+
+# 5. Start the development server
+npm run dev
 ```
 
-- The main file should point to the compiled JavaScript output (usually in `dist/`), not the TypeScript source.
+On Windows without Git Bash, use `copy .env.example .env` for step 2.
 
-2. Ensure there a `"start": "node server",` and `"build": "tsc"` scripts in `package.json`
+Optional steps:
+
+- Import the legacy data of the old website: see [Data Migration](./docs/data-migration.md).
+- Run the tests: see [Testing](#testing).
+
+## Project Structure
+
+```
+.
+├── prisma/
+│   ├── generated/            # the generated Prisma client
+│   ├── migrations/           # Prisma migrations
+│   └── schema/               # Prisma schema files
+├── docs/                     # project documentation
+├── database/                 # legacy MySQL data: SQL files and the seed script
+└── src/
+    ├── adapters/
+    │   ├── prisma/           # Prisma repository adapter, PrismaManager, error handlers, data migration
+    │   ├── redis/            # Redis cache store
+    │   └── typeorm/          # TypeORM repository adapter and entities
+    ├── common/               # shared base classes: filter.params.ts, pagination.params.ts, sorting.params.ts
+    │   └── interfaces/       # HttpError.d.ts, HttpRequest.d.ts
+    ├── config/               # configuration and instances (ormModule, ...)
+    ├── core/
+    │   ├── builders/         # FindOptionsBuilder
+    │   ├── cache/            # CacheService, cache policies and key hashing
+    │   ├── constants/
+    │   ├── factory/          # OrmModuleFactory
+    │   ├── ports/            # ORM contracts: IBaseRepository, OrmModule, RepoRegistry
+    │   ├── controllers/      # BaseController
+    │   └── services/         # BaseService
+    ├── e2e/                  # end-to-end tests, their setup files and helpers
+    ├── features/             # one directory per feature (see below)
+    ├── middlewares/
+    ├── queue/                # message queue (mail jobs)
+    ├── utils/
+    │   ├── error/            # AppError.ts, error.helper.ts
+    │   ├── imageUploaders/
+    │   ├── mail/             # SMTP providers and templates
+    │   ├── response/         # OkResponse.ts, CreatedResponse.ts, ...
+    │   └── ...               # other helper files
+    ├── view/                 # Pug templates
+    ├── app.ts                # the Express application
+    └── server.ts             # starts the server
+```
+
+### Feature Directories
+
+Every feature lives in its own directory under `src/features/` and follows the same rules:
+
+```
+src/features/<feature>/
+├── dto/                      # DTOs
+├── enums/                    # enums
+├── utils/                    # utilities, only if the feature needs them
+├── <feature>.controller.ts
+├── <feature>.interface.d.ts
+├── <feature>.module.ts
+├── <feature>.route.ts
+└── <feature>.service.ts
+```
+
+This structure is flexible: add any directory a feature needs, as long as it has a clear meaning (for example `providers/` inside `oauth`).
+
+A feature can contain **sub-features**: the `user` directory has its own files plus the `auth` and `oauth` features, and `chapter` can contain `page`.
+
+The `comment` feature is more special than the others, because it is more a structure than a simple feature. It will have its own document. The image uploaders in `src/utils/imageUploaders` will be documented separately as well.
+
+To create a feature, follow [How to Add a New Feature](./docs/add-feature.md).
+
+## Databases
+
+The application uses **PostgreSQL** (through Prisma) with UUID primary keys. **MySQL** only holds the legacy data of the old website and is the source of the one-time data migration. See [Data Migration](./docs/data-migration.md) and [Docker Setup](#docker-setup).
+
+## Environment Variables
+
+The application needs a `.env` file; the end-to-end tests need a `.env.e2e` file. Both are read from the root directory.
+
+### `.env`
+
+1. Copy the committed template and edit it:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Replace every placeholder with your own value. Never commit real secrets.
+3. Make sure Git ignores your real file but still tracks the templates:
+
+   ```.gitignore
+   node_modules/
+   .env*
+   !.env.example
+   !.env.e2e.example
+   *.log
+   ```
+
+4. Each time you change an environment variable, restart the application.
+
+Notes:
+
+- The ports in `DATABASE_URL` (`5433`) and `REDIS_URL` (`6380`) are the **host** ports published by Docker (see [Docker Setup](#docker-setup)), not the default `5432` and `6379`.
+- Set `JWT_ACCESS_EXPIRATION` and `JWT_REFRESH_EXPIRATION` as **numbers**, because they are parsed with `parseInt` and the unit is appended by the application: minutes for the access token and days for the refresh token. For example, **15** becomes `15m` and `15d`.
+
+| Variable                                                                     | Required             | Description                                                                                         | Development vs production                                                                                                                                  |
+| ---------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                                                   | Yes                  | Environment mode: `development`, `production` or `e2e`                                              | `start:prod` sets `production` and the e2e scripts set `e2e`. In production (and `e2e`) the error handler hides unexpected errors behind a generic message |
+| `PORT`                                                                       | Yes                  | The port the server listens on                                                                      | Any free port locally; the port your server or proxy expects in production                                                                                 |
+| `CLIENT_URL`                                                                 | Yes                  | The address of the front end; used to build the links in e-mails (confirmation, password reset)     | `http://localhost:3000` locally; the public front-end address in production                                                                                |
+| `DOCKER_IP`                                                                  | Docker               | The address the PostgreSQL and MySQL ports are bound to                                             | Keep `127.0.0.1`; never expose the databases publicly                                                                                                      |
+| `REDIS_PASSWORD`                                                             | Docker               | Password of the Redis container                                                                     | Use a strong, different password in production                                                                                                             |
+| `REDIS_URL`                                                                  | Yes                  | Redis connection URL (the mail queue)                                                               | Local: host port `6380`. Production: the URL of the production Redis                                                                                       |
+| `CACHE_ENABLED`                                                              | No                   | `true` turns the cache on; anything else (or unset) leaves it off                                   | `true` in development and production; `false` in the e2e tests by default                                                                                  |
+| `CACHE_REDIS_URL`                                                            | When the cache is on | URL of the Redis dedicated to the cache (see [Caching](./docs/cache.md))                            | Local: host port `6382`. Production: a separate Redis with `allkeys-lru`                                                                                   |
+| `CACHE_REDIS_PASSWORD`                                                       | Docker               | Password of the `redis-cache` container                                                             | Use a strong password in production                                                                                                                        |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`                          | Docker               | Credentials and name of the PostgreSQL container                                                    | Strong credentials in production                                                                                                                           |
+| `DATABASE_URL`                                                               | Yes                  | PostgreSQL connection URL used by Prisma (`connection_limit` and `pool_timeout` tune the pool)      | Local: host port `5433`. Production: the production database URL                                                                                           |
+| `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE` | Legacy data only     | The MySQL container and the connection used by the seed and migration scripts                       | Local only; MySQL is not used in production                                                                                                                |
+| `MYSQL_DATABASE_URL`                                                         | Legacy data only     | MySQL connection URL                                                                                | Local only                                                                                                                                                 |
+| `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `JWT_VERIFICATION_SECRET`         | Yes                  | Secrets that sign the access, refresh and e-mail verification tokens                                | Use long random values, **different** for every environment                                                                                                |
+| `JWT_ACCESS_EXPIRATION`                                                      | Yes                  | Access token lifetime, a number of **minutes**                                                      | Short in production                                                                                                                                        |
+| `JWT_REFRESH_EXPIRATION`                                                     | Yes                  | Refresh token lifetime, a number of **days**                                                        |                                                                                                                                                            |
+| `JWT_VERIFICATION_EXPIRATION`, `JWT_RESET_PASSWORD_EXPIRATION`               | Yes                  | Lifetime of the tokens sent in the verification and password-reset e-mails (the template uses `20`) |                                                                                                                                                            |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`            | OAuth only           | Google OAuth credentials and callback URL                                                           | The redirect URI must match the one registered with the provider: `localhost` locally, your domain in production                                           |
+| `X_CLIENT_ID`, `X_CLIENT_SECRET`, `X_REDIRECT_URI`                           | OAuth only           | X OAuth credentials and callback URL                                                                | Same as Google                                                                                                                                             |
+| `X_API_KEY`, `X_KEY_SECRET`, `X_BEARER_TOKEN`, `X_ACCESS_TOKEN_SECRET`       | X API only           | Credentials of the X API                                                                            |                                                                                                                                                            |
+| `EMAIL_FROM`                                                                 | Yes                  | The sender address of the application's e-mails                                                     |                                                                                                                                                            |
+| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USERNAME`, `EMAIL_PASSWORD`               | Development          | SMTP provider used in development mode                                                              | Not used in production or in the e2e tests                                                                                                                 |
+| `BREVO_HOST`, `BREVO_PORT`, `BREVO_USERNAME`, `BREVO_PASSWORD`               | Production           | Brevo SMTP provider used in production mode                                                         | Not used in development or in the e2e tests                                                                                                                |
+
+### `.env.e2e`
+
+The end-to-end tests read their own file, `.env.e2e`, which points to the **dedicated e2e containers** and uses throwaway secrets. Create it from the committed template:
+
+```bash
+cp .env.e2e.example .env.e2e
+```
+
+```env
+NODE_ENV=e2e
+
+# Dedicated e2e services (see "Docker Setup"). NEVER point these at dev or prod.
+DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5434/app_e2e"
+REDIS_URL="redis://:redis_e2e@127.0.0.1:6381"
+
+# Front-end address used to build the links in e-mails (nothing is sent in e2e mode)
+CLIENT_URL=http://localhost:3000
+
+# Cache: off by default in the e2e tests (the cache tests turn it on).
+# It uses database 1 of the e2e Redis, away from the mail queue (database 0).
+CACHE_ENABLED=false
+CACHE_REDIS_URL="redis://:redis_e2e@127.0.0.1:6381/1"
+
+# Throwaway secrets: never reuse real dev or prod secrets here.
+JWT_ACCESS_SECRET=e2e-access-secret
+JWT_ACCESS_EXPIRATION=1
+JWT_REFRESH_SECRET=e2e-refresh-secret
+JWT_REFRESH_EXPIRATION=1
+JWT_VERIFICATION_SECRET=e2e-verification-secret
+JWT_VERIFICATION_EXPIRATION=1
+JWT_RESET_PASSWORD_EXPIRATION=1
+```
+
+| Variable                           | Value in the template                                     | Why                                                                                                            |
+| ---------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                         | `e2e`                                                     | Enables the e2e mode (the npm scripts set it as well)                                                          |
+| `DATABASE_URL`                     | `postgres-e2e` container, port `5434`, database `app_e2e` | The tests **truncate tables**. The database name must contain `e2e`: the safety guards refuse to run otherwise |
+| `REDIS_URL`                        | `redis-e2e` container, port `6381`, password `redis_e2e`  | The tests empty the mail queue before every test, so they must never share the development Redis (port `6380`) |
+| `CLIENT_URL`                       | `http://localhost:3000`                                   | The mail templates build their links with it, even though nothing is sent                                      |
+| `CACHE_ENABLED`, `CACHE_REDIS_URL` | `false`, database 1 of `redis-e2e`                        | The cache is off unless a test turns it on; it never shares a database with the mail queue                     |
+| `JWT_*_SECRET`                     | made-up values                                            | Test-only secrets                                                                                              |
+| `JWT_*_EXPIRATION`                 | `1`                                                       | Short lifetimes: 1 minute for the access token, 1 day for the refresh token (see the units above)              |
+
+No SMTP settings are needed: e-mails are not sent in e2e mode, and the tests read the tokens from the mail queue.
+
+Start the e2e containers (`docker compose up -d postgres-e2e redis-e2e`) before running the tests. How the file is loaded, and the full test lifecycle, are described in [End-to-End Testing](./docs/e2e-testing.md).
+
+## Docker Setup
+
+The backing services (databases and Redis) run in Docker containers defined in `docker-compose.yml`, so the only thing you have to install on your machine is Docker.
+
+### Requirements
+
+- Docker Engine with Docker Compose v2 (the `docker compose` command)
+- A `.env` file in the root directory (see [Environment Variables](#environment-variables)). Compose reads it automatically.
+
+### Services
+
+| Service        | Container                  | Host address        | Purpose                                                              | Data volume                                       |
+| -------------- | -------------------------- | ------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| `postgres`     | `manga_online`             | `${DOCKER_IP}:5433` | Main PostgreSQL database (used through Prisma)                       | `postgres_data`                                   |
+| `mysql`        | `manga_online_mysql`       | `${DOCKER_IP}:3306` | MySQL database                                                       | none (data is lost when the container is removed) |
+| `redis`        | `manga_online_redis`       | `127.0.0.1:6380`    | Redis: cache and mail queue                                          | `redis_data`                                      |
+| `redis-cache`  | `manga_online_redis_cache` | `127.0.0.1:6382`    | Redis dedicated to the cache (`allkeys-lru`, 128 MB, no persistence) | none                                              |
+| `postgres-e2e` | `manga_online_e2e`         | `127.0.0.1:5434`    | Isolated PostgreSQL database for e2e tests                           | `postgres_e2e_data`                               |
+| `redis-e2e`    | `manga_online_redis_e2e`   | `127.0.0.1:6381`    | Isolated Redis for e2e tests                                         | none (persistence is disabled)                    |
+
+> **Host ports and container ports.** Inside their containers PostgreSQL and Redis listen on their default ports (`5432`, `6379`). On your machine they are published on `5433` and `6380`, so they do not clash with a PostgreSQL or Redis already installed locally. Always use the **host** ports in connection URLs.
+
+All published ports are bound to `127.0.0.1` (or to `DOCKER_IP`, which must be `127.0.0.1` unless you know what you are doing), so the services are reachable from your machine only. Never expose them publicly.
+
+### Variables Used by Compose
+
+| Variable                                            | Used by             | Notes                                                                                |
+| --------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------------ |
+| `DOCKER_IP`                                         | `postgres`, `mysql` | The address the ports are bound to; use `127.0.0.1`                                  |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | `postgres`          | Credentials of the main database (also used by the health check)                     |
+| `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`    | `mysql`             | `MYSQL_PASSWORD` is also used as the root password                                   |
+| `REDIS_PASSWORD`                                    | `redis`             | The name must be exactly `REDIS_PASSWORD`; Redis refuses to start without a password |
+
+The e2e services (`postgres-e2e`, `redis-e2e`) do **not** read `.env`: their credentials are fixed in `docker-compose.yml` (`postgres` / `postgres` / `app_e2e`, and the Redis password `redis_e2e`) because they only contain disposable test data and are reachable from your machine only. Never reuse these credentials anywhere else.
+
+### Start the Services
+
+```bash
+npm run docker:up                      # start every service (docker compose up -d)
+docker compose up -d postgres redis    # or start only what you need
+docker compose ps                      # check the state of the services
+```
+
+`postgres`, `redis` and the e2e services have health checks: wait until `docker compose ps` shows them as `healthy` before starting the application. `mysql` has no health check, so give it a few seconds on the first start.
+
+Typical first run:
+
+1. Create the `.env` file.
+2. `npm run docker:up`
+3. Wait until the services are healthy.
+4. Apply the database migrations (see below).
+5. `npm run dev`
+
+### Stop the Services
+
+```bash
+docker compose stop      # stop the containers, keep everything
+docker compose down      # remove the containers, keep the data volumes
+npm run docker:down      # docker compose down -v: removes the containers AND the data volumes
+```
+
+> **Warning:** `npm run docker:down` runs `docker compose down -v`, which **deletes the data volumes** (`postgres_data`, `redis_data`, `postgres_e2e_data`). Use `docker compose down` when you want to keep your data.
+
+### Open a Database Shell
+
+```bash
+npm run docker:postgres:exec    # psql inside the manga_online container
+npm run docker:mysql:exec       # mysql client inside the manga_online_mysql container
+```
+
+Both scripts read the credentials from `.env`, so they need a Bash-compatible shell (Linux, macOS, WSL or Git Bash).
+
+### Database Scripts
+
+| Script                          | What it does                                                                                                                                                                     |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run migrate:dev -- <name>` | Creates and applies a Prisma migration (`prisma migrate dev --name <name>`); the name is required                                                                                |
+| `npm run migrate:uuid`          | Runs the data migration script `src/adapters/prisma/migration/migrate.ts`                                                                                                        |
+| `npm run seed:mysql`            | Compiles and runs `database/uploadToDatabase.ts` to load the legacy data into MySQL. Add `-- --clean` to drop every table first (see [Data Migration](./docs/data-migration.md)) |
+
+### Containers for E2E Tests
+
+The end-to-end tests use their own database and Redis, so they never touch development data:
+
+```bash
+docker compose up -d postgres-e2e redis-e2e
+npm run test:e2e
+```
+
+`npm run start:e2e` starts the server with `NODE_ENV=e2e`, which is useful to try the application manually against the e2e services. See [End-to-End Testing](./docs/e2e-testing.md) for the details.
+
+### Troubleshooting
+
+| Problem                                         | Cause and fix                                                                                                                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `port is already allocated`                     | Another program uses the host port (`5433`, `3306`, `6380`, `5434`, `6381`). Stop it or change the published port in `docker-compose.yml`                        |
+| Redis container exits right after starting      | `REDIS_PASSWORD` is missing or misspelled in `.env`                                                                                                              |
+| `Connection refused` from the application       | The service is not running or not healthy yet (`docker compose ps`), or the URL uses a container port (`5432`, `6379`) instead of the host port (`5433`, `6380`) |
+| All data disappeared                            | `npm run docker:down` removes the volumes. MySQL has no volume at all, so its data is also lost when the container is removed                                    |
+| `ERR unknown command 'FLUSHALL'` (or `FLUSHDB`) | Intended: both commands are disabled in the `redis` service to protect data                                                                                      |
+
+## Scripts
+
+| Group    | Script                                | What it does                                                                                             |
+| -------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Run      | `npm run dev`                         | Starts the development server with automatic reload (`nodemon src/server.ts`)                            |
+| Run      | `npm start`                           | Runs the compiled build (`node dist/server.js`); run `npm run build` first                               |
+| Run      | `npm run start:prod`                  | Starts the server with `NODE_ENV=production` (from the TypeScript source)                                |
+| Run      | `npm run start:e2e`                   | Starts the server with `NODE_ENV=e2e`, for trying the application manually against the e2e services      |
+| Build    | `npm run build`                       | Compiles TypeScript to JavaScript in `dist/` (`tsc`)                                                     |
+| Quality  | `npm run lint`                        | Checks the code with ESLint                                                                              |
+| Quality  | `npm run lint:fix`                    | Checks the code and fixes what can be fixed automatically                                                |
+| Quality  | `npm run format`                      | Formats the whole project with Prettier                                                                  |
+| Test     | `npm test`                            | Runs the unit tests                                                                                      |
+| Test     | `npm run test:e2e`                    | Runs all end-to-end tests with `NODE_ENV=e2e`, one file at a time                                        |
+| Test     | `npm run test:e2e:auth`               | Runs only the e2e tests in `src/e2e/auth`                                                                |
+| Test     | `npm run test:e2e:argument -- <args>` | Runs the e2e tests and forwards extra Jest arguments (a path, `-t "name"`, ...)                          |
+| Docker   | `npm run docker:up`                   | Starts every container (`docker compose up -d`)                                                          |
+| Docker   | `npm run docker:down`                 | Stops the containers **and deletes their data volumes** (`docker compose down -v`)                       |
+| Docker   | `npm run docker:postgres:exec`        | Opens a `psql` shell in the PostgreSQL container                                                         |
+| Docker   | `npm run docker:mysql:exec`           | Opens a `mysql` shell in the MySQL container                                                             |
+| Database | `npm run migrate:dev -- <name>`       | Creates and applies a Prisma migration; the migration name is required                                   |
+| Database | `npm run migrate:uuid`                | Migrates the legacy MySQL data to PostgreSQL with UUIDs (see [Data Migration](./docs/data-migration.md)) |
+| Database | `npm run seed:mysql`                  | Loads the legacy SQL files into MySQL; add `-- --clean` to drop every table first                        |
+
+## Testing
+
+| Command                                   | What it runs                                          | Needs                                              |
+| ----------------------------------------- | ----------------------------------------------------- | -------------------------------------------------- |
+| `npm test`                                | Unit tests (`*.spec.ts`, next to the files they test) | Nothing                                            |
+| `npm run test:e2e`                        | End-to-end tests (`src/e2e/**/*.e2e.spec.ts`)         | `.env.e2e`, `postgres-e2e` and `redis-e2e` running |
+| `npm run test:e2e:auth`                   | The e2e tests of one feature folder                   | The same as above                                  |
+| `npm run test:e2e:argument -- -t "reset"` | E2E tests filtered by a Jest argument                 | The same as above                                  |
+
+```bash
+# run the e2e tests
+docker compose up -d postgres-e2e redis-e2e
+cp .env.e2e.example .env.e2e      # first time only
+npm run test:e2e
+```
+
+Details: [Testing Guide](./docs/testing.md) for the unit tests and the Jest configuration, and [End-to-End Testing](./docs/e2e-testing.md) for the e2e flow, helpers and how to write a test.
+
+## Production Build
+
+1. In `package.json`, specify the main file where the server will start:
 
 ```json
 {
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "src/server.ts",
+  "main": "dist/server.js"
+  /* ... other properties */
+}
+```
+
+- The main file should point to the compiled JavaScript output (usually in `dist/`), not the TypeScript source.
+
+2. Ensure there are `"start": "node dist/server.js"` and `"build": "tsc"` scripts in `package.json`:
+
+```json
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/server.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/server.js" /* start compiled JS */,
@@ -33,1225 +451,41 @@
 }
 ```
 
-3. In terminal, compile `TypeScript` to `JavaScript`
+3. In the terminal, compile `TypeScript` to `JavaScript`:
 
 ```bash
 npm run build
 ```
 
-- This will generate the `dist/` folder containing `JavaScript` files.
+- This will generate the `dist/` folder containing the `JavaScript` files.
 
-5.  To run the server:
+4. To run the server:
 
 ```bash
 npm start
 ```
 
-Also, you could run `development` environment:
+Also, you could run the `development` environment:
 
 ```bash
 npm run dev
 ```
 
-Or `production` environment:
+Or the `production` environment:
 
 ```bash
 npm run start:prod
 ```
 
-# Set Environment Variables:
+## Mail
 
-1. Create `.env` file in root directory
-2. Set your own env variables
+E-mails (account confirmation, password reset, e-mail change) are sent **asynchronously**: a request handler adds a job to the mail queue (BullMQ on Redis) and a worker renders a Pug template and sends the message, so sending an e-mail never blocks a request. The worker runs inside the API process: `app.ts` starts it and `server.ts` closes it during the graceful shutdown.
 
-```.env
-NODE_ENV=your_env_mode
-PORT=your_port
+| Part             | Location          | Notes                                                                                                               |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Mail module      | `src/utils/mail/` | `Mail.ts` (nodemailer), `MailProcessor.ts` (renders and sends), `MailTemplate.ts` (templates)                       |
+| Queue and worker | `src/queue/`      | `mail.queue.ts` and `mail.worker.ts`                                                                                |
+| Pug templates    | `src/view/email/` | One Pug file per mail                                                                                               |
+| SMTP provider    | `.env`            | `EMAIL_*` variables in development, `BREVO_*` variables in production; the e2e tests send nothing (`jsonTransport`) |
 
-MYSQL_HOST=your_mysql_host
-MYSQL_PORT=your_mysql_port
-MYSQL_USER=your_mysql_username
-MYSQL_PASSWORD=your_mysql_password
-MYSQL_DATABASE=your_mysql_database
-
-JWT_ACCESS_SECRET=your_access_secret
-JWT_ACCESS_EXPIRATION=your_access_expiration
-JWT_REFRESH_SECRET=your_refresh_secret
-JWT_REFRESH_EXPIRATION=your_refresh_expiration
-
-EMAIL_FROM=your_email_address
-
-// SMTP providers
-// development mode
-EMAIL_HOST=your_stmp_host
-EMAIL_PORT=your_stmp_port
-EMAIL_USERNAME=your_stmp_username
-EMAIL_PASSWORD=your_stmp_password
-
-// production mode
-BREVO_HOST=your_stmp_host
-BREVO_PORT=your_stmp_port
-BREVO_USERNAME=your_stmp_username
-BREVO_PASSWORD=your_stmp_password
-```
-
-- It's important to set your `JWT_ACCESS_EXPIRATION` and `JWT_REFRESH_EXPIRATION` as numric values, because they are parsed using `parseInt`. In some point, we append the units: minutes for `JWT_ACCESS_EXPIRATION` and days for `JWT_REFRESH_EXPIRATION`. So, for example, if you set **15** , it will interpreted as `15m` and `15d` respectively
-
-3. Add .`env` to .`gitignore` before committing (skip in production)
-
-```.gitignore
-node_modules/
-.env*
-*.log
-```
-
-4. Commit to Git (skip in production)
-5. Each time you change your environment variables, you need to restart the application
-
-For development
-
-```bash
-npm run dev
-```
-
-For production
-
-```bash
-npm run start:prod
-```
-
-# ORM handling:
-
-To decouple this application's architecture from direct dependency on a specific ORM or low-level database module, we have created a set of intermediaries that allow us to navigate seamlessly between different ORM implementations. This approach makes our application more **reliable**, **maintainable**, and **extensible**.
-
-Therefore, we take responsibility for explaining how to implement and extend these intermediaries, along with some best-practice recommendations.
-
-## Create an ORM-Specific directory
-
-1. **Name the directory after your current ORM module**:
-   - Inside the `adapters` directory, create a new folder named after the ORM you are using.
-
-   - This folder will contain all classes and interfaces that **implement or extend the ORM's entities** and repositories.
-
-## Create Your ORM-Specific Entity Classes
-
-- The application defines a set of entity signatures:  
-  `IManga`, `IChapter`, `IPage`, `ICategory`, `ICategoryManga`, `IAuthor`, `IComictype`, `IPost`, `IStatus`, `IUser`, `IBookmarks`, `IFavorite`, `IRating`, `IComment`, `ICommentImage`, `IReaction`, `IPermission`, `IPermissionRole`, `IRole`.
-
-- Inside the `adapters/[ORM name]` directory, create a new folder called `entities`.
-
-- For each entity signature, create an ORM-specific class that **implements or maps to the corresponding interface**.  
-  These classes will define the ORM-specific structure, relationships, and metadata needed for the repository layer.
-
-### Example
-
-```ts
-import { IAuthor } from '../../../features/author/author.interface'
-import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm'
-
-@Entity('author', { schema: 'manga_online' })
-export class Author implements IAuthor {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
-  })
-  id: number
-
-  @Column('varchar', { name: 'name', length: 255 })
-  name: string
-
-  // Define additional properties and relationships here
-}
-```
-
-## Implement `IBaseRepository`:
-
-1. **Create a configuration interface that extends `RepositoryConfig`:**
-
-```ts
-export interface TypeOrmConfig<TEntity> extends RepositoryConfig {
-  findManyOptions: FindManyOptions<TEntity>
-  findOneOptions: FindOneOptions<TEntity>
-  whereOptions: FindOptionsWhere<TEntity>
-  deleteResult: DeleteResult
-  updateResult: UpdateResult
-  deepPartial: DeepPartial<TEntity>
-  objectId: ObjectId
-  findOptionsSelect: FindOptionsSelect<TEntity>
-}
-```
-
-2. **Create an adapter for your current ORM repository that implements `IBaseRepository`:**
-
-- Pass the generic entity type (`TEntity`) and the configuration interface you just extended from `RepositoryConfig`.
-
-```ts
-export class RepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity, TypeOrmConfig<TEntity>> {
-  // implement the IBaseRepository methods
-}
-```
-
-3. **Translate method arguments to your ORM-specific types:**
-
-Many repository methods require `FindOptions`, `WhereCondition`, or `Partial<TEntity>`. To handle this cleanly, create a **Translator** class whose sole responsibility is to convert generic inputs into ORM-specific query options, including:
-
-- `where` conditions
-- `select` fields
-- `relations`
-- `order`
-- `take` & `skip` (pagination)
-
-See the next subsection **How to Generate a Translator** for implementation details and examples.
-
-## How to Generate a Translator
-
-The **Translator** is a critical class responsible for converting the generic `FindOptions` type into ORM-specific query options.  
-`FindOptions` is the input type used by abstract service methods such as `find`, `findOne`, and `findOneBy`.
-
-The **Translator** is intended to be used within your **ORM-specific Repository Adapter**, where it acts as the translation layer between the domain-level abstractions and the underlying ORM implementation.
-
-Your responsibility is to map the generic `FindOptions` properties to ORM-specific query options, including:
-
-- `where`
-- `select`
-- `relations`
-- `order`
-- `take`
-- `skip`
-
-To achieve this, follow the recommendations below.
-
-### 1. Create a Translator Class
-
-```ts
-export class TypeOrmOptionsTranslator {}
-```
-
-### 2. Define Static Translation Methods:
-
-Generate the following static methods inside the Translator:
-
-- `translateToFindMany`
-  Takes `options: FindOptions` and returns ORM-specific find-many options.
-
-- `translateToFindOne`
-  Takes `options: FindOptions` and returns ORM-specific find-one options.
-
-- `translateToFindOptionsWhere`
-  Takes `options: WhereCondition | WhereCondition[]` and converts them to ORM-specific where clauses.
-
-- `translateForDeepPartial`
-  Takes `data: Partial<T> | Partial<T>[]` and converts it to the ORM’s supported deep-partial format.
-
-- You may add additional helper or utility methods as needed to support your translation logic.
-
-### 3. Create an `OperatorConverter`:
-
-Some query operators (such as NOT, IS NULL, and other SQL operators) are ORM-specific. To handle this cleanly, the Translator should depend on an `OperatorConverter`.
-
-1. Create an `OperatorConverter` class that implements `IOperatorConverter`.
-
-2. For each supported operator, return the corresponding ORM-specific operator implementation.
-
-This design keeps operator logic isolated and allows the Translator to remain extensible and ORM-agnostic.
-
-## Implement the Repository Adapter
-
-`IBaseRepository` acts as an intermediary that decouples the application’s architectural layers from the underlying ORM or low-level data access module.
-
-1. Create an ORM-specific repository adapter that implements `IBaseRepository`.
-
-2. Pass the entity type to the constructor in order to obtain the corresponding ORM repository instance.
-
-3. Use the previously created **OptionsTranslator** within the required methods to convert:
-
-- Generic `FindOptions` into ORM-specific query options
-- Partial entities into ORM-compatible partial representations
-
-## Implement OrmModule interface:
-
-- Pass the data source equivalent as generic type, so you can return this data source in getDataSource method
-- It's better to add
-
-Set `synchronize: true` in _/src/config/db.ts_ if you want to apply entity changes, or add a new one, synchronously.
-
-```ts /src/config/db.ts
-const AppDataSource = new DataSource({
-  ...,
-  synchronize: true,
-})
-```
-
-- Be aware that this should be set to `true` only in the development environment, and once you finish, turn it back to `false`
-
-# How to use FindOptionsBuilder
-
-## create the builder instance:
-
-```ts
-const findOptions = FindOptionsBuilder.create()
-```
-
-## Build the FindOptions
-
-The `build` method returns the final constructed `FindOptions` object.
-
-**What it does return**
-
-- Returns a shallow copy of the internal options object.
-
-- Prevents direct mutation of the internal builder state.
-
-- Produces the final configuration ready to be passed to the repository or ORM.
-
-### Example
-
-```ts
-const options = findOptions
-  .where({ title: 'GraphQL' })
-  .addOrderBy('createdAt', 'DESC')
-  .take(10)
-  .skip(0)
-  .build()
-```
-
-`options` will be:
-
-```ts
-{
-  where: { title: 'GraphQL' },
-  orderBy: { createdAt: 'DESC' },
-  take: 10,
-  skip: 0
-}
-```
-
-### Typical Usage Pattern
-
-```ts
-const options = FindOptionsBuilder.create()
-  .where({ isPublished: true })
-  .take(20)
-  .build()
-
-// Pass to repository
-repository.find(options)
-```
-
-## `where` Method:
-
-### Using AND Operator (Default Behavior)
-
-Passing an object applies the AND operator between fields:
-
-```ts
-findOptions.where({
-  title: 'GraphQL',
-  name: 'Published author!'
-})
-```
-
-Equivalent SQL:
-
-```sql
-  WHERE title = 'GraphQL' AND name = 'Published author!';
-```
-
-### Using OR Operator
-
-To use OR, pass an array of conditions:
-
-```ts
-findOptions.where([
-  title: 'GraphQL',
-  title: 'RESTfull API'
-])
-```
-
-Equivalent SQL:
-
-```sql
-  WHERE title = 'GraphQL' OR title = 'RESTfull API';
-```
-
-### Nested AND / OR Conditions
-
-You can combine logical operators using `AND` and `OR` keys.
-
-✅ Example 1:
-
-```ts
-findOptions.where({
-  AND: [
-    name: 'Published author!',
-    OR: [
-      title: 'GraphQL',
-      title: 'RESTfull API'
-    ]
-  ],
-})
-```
-
-Equivalent SQL:
-
-```sql
-  WHERE name = 'Published author!'
-  AND (title = 'GraphQL' OR title = 'RESTfull API');
-```
-
-✅ Example 2:
-
-```ts
-findOptions.where({
-  OR: [
-    title: 'RESTfull API'
-    AND: [
-      title: 'GraphQL',
-      name: 'Published author!',
-    ]
-  ],
-})
-```
-
-Equivalent SQL:
-
-```sql
-  WHERE title = 'RESTfull API'
-  OR (name = 'Published author!' AND title = 'GraphQL');
-```
-
-### Important Notes
-
-- Passing an object → uses `AND`
-
-- Passing an array → uses `OR`
-
-- Use explicit `AND` and `OR` keys for nested logic
-
-- Each condition inside `AND` or `OR` must be an object
-
-## `andWhere` Method:
-
-This method accepts only an object.
-It always appends conditions using the AND operator to the existing query.
-
-### Basic AND condition
-
-```ts
-findOptions.andWhere({
-  title: 'GraphQL',
-  name: 'Published author!'
-})
-```
-
-Equivalent SQL:
-
-```sql
-  AND title = 'GraphQL' AND name = 'Published author!';
-```
-
-### Using Nested OR inside `andWhere`
-
-```ts
-findOptions.andWhere({
-  OR: [
-    title: 'RESTfull API'
-    title: 'GraphQL',
-  ],
-})
-```
-
-Equivalent SQL:
-
-```sql
-  AND (title = 'RESTful API' OR title = 'GraphQL');
-```
-
-## `orWhere` Method:
-
-This method also accepts only an object.
-It appends conditions using the OR operator to the existing query.
-
-### Basic OR condition
-
-```ts
-findOptions.orWhere({
-  title: 'GraphQL',
-  name: 'Published author!'
-})
-```
-
-Equivalent SQL:
-
-```sql
-  OR (title = 'GraphQL' AND name = 'Published author!');
-```
-
-#### Important Notes
-
-- Both andWhere and orWhere accept only an object
-
-- Inside the object:
-  - Multiple fields → combined with AND
-  - Use OR: [] or AND: [] for nested logic
-
-- Each nested condition inside AND or OR must be an object
-
-## `select` Method:
-
-The `select` method allows you to **specify which fields to include or exclude** in the query result.
-You can select **top-level fields** or **nested fields**.
-
-### Basic Example: Select Top-Level Fields
-
-```ts
-findOptions.select({
-  id: true,
-  firstName: true,
-  lastName: true
-})
-```
-
-**Result:**
-
-- Only `id`, `firstName`, and `lastName` will be returned.
-
-- All other fields are ignored.
-
-### Example: Nested Selection
-
-```ts
-findOptions.select({
-  id: true,
-  title: true,
-  comment: {
-    id: true,
-    content: true,
-    createdAt: true
-  }
-})
-```
-
-- Top-level fields: `id`, `title`
-
-- Nested object `comment` includes only `id`, `content`, and `createdAt`.
-
-### Example: Exclude Field
-
-```ts
-findOptions.select({
-  id: false,
-  updatedAt: false
-})
-```
-
-- Top-level fields `id` and `updatedAt` are excluded from the result.
-
-- All other fields are included by default.
-
-### Example: Exclude nested Field
-
-```ts
-findOptions.select({
-  id: true,
-  firstName: true,
-  lastName: true,
-  user: {
-    password: false
-  }
-})
-```
-
-- Top-level fields `id` `firstName` and `lastName` are included.
-
-- nested field `user.password` is excluded.
-
-- Other nested fields inside `user` are included by default.
-
-#### Notes
-
-- `true` → include the field
-
-- `false` → exclude the field
-
-- Use nested objects to control inclusion/exclusion for sub-objects
-
-` Ideal for optimizing queries and avoiding unnecessary data
-
-## `andSelect` Method:
-
-The `andSelect` method works the same way as the `select` method.
-
-It allows you to add additional fields to the existing selection instead of replacing it.
-
-### Example
-
-```ts
-findOptions
-  .select({
-    id: true,
-    firstName: true
-  })
-  .andSelect({
-    lastName: true
-  })
-```
-
-### Nested Example
-
-```ts
-findOptions
-  .select({
-    id: true
-  })
-  .andSelect({
-    user: {
-      email: true
-    }
-  })
-```
-
-## `relations` Method:
-
-The `relations` method defines all relations to be loaded in the query.
-
-### Basic Example
-
-```ts
-findOptions.relations({
-  user: true,
-  comments: true
-})
-```
-
-This loads the `user` and `comments` relations.
-
-### Example with Configuration
-
-```ts
-findOptions.relations({
-  comments: {
-    where: { isPublished: true },
-    select: { id: true, content: true }
-  }
-})
-```
-
-This loads comments with filtering and field selection.
-
-### Nested Relations Example
-
-```ts
-findOptions.relations({
-  comments: {
-    relations: {
-      author: true
-    }
-  }
-})
-```
-
-This loads `comments` and `comments.author`
-
-## `addRelation` Method
-
-The addRelation method adds a single relation to the existing relations configuration.
-
-### Example: Simple Relation
-
-```ts
-findOptions.addRelation('user')
-```
-
-Equivalent to:
-
-```ts
-relations({
-  user: true
-})
-```
-
-### Example: Relation with Configuration
-
-```ts
-findOptions.addRelation('comments', {
-  where: { isPublished: true },
-  select: { id: true, content: true }
-})
-```
-
-### Example: Add Multiple Relations Step by Step
-
-```ts
-findOptions.addRelation('user').addRelation('comments', {
-  relations: {
-    author: true
-  }
-})
-```
-
-## `orderBy` Method
-
-The orderBy method defines the sorting configuration for the query.
-It accepts an `OrderConfig` object where:
-
-- The key is the field name
-
-- The value is the sorting direction: `'ASC'` or `'DESC'`
-
-### Example
-
-```ts
-findOptions.orderBy({
-  createdAt: 'DESC',
-  title: 'ASC'
-})
-```
-
-Equivalent SQL:
-
-```sql
-  ORDER BY createdAt DESC, title ASC;
-```
-
-## `addOrderBy` Method
-
-The `addOrderBy` method adds a single field to the existing order configuration.
-
-### Example
-
-```ts
-findOptions.addOrderBy('createdAt', 'DESC').addOrderBy('title', 'ASC')
-```
-
-Equivalent SQL:
-
-```sql
-ORDER BY createdAt DESC, title ASC;
-```
-
-## Pagination Methods
-
-### `skip` Method
-
-The `skip` method defines how many records to skip (offset).
-
-#### Example
-
-```ts
-findOptions.skip(10)
-```
-
-Equivalent SQL:
-
-```sql
-  OFFSET 10;
-```
-
-### `take` Method
-
-The `take` method defines the maximum number of records to return (limit).
-
-#### Example
-
-```ts
-findOptions.take(20)
-```
-
-Equivalent SQL:
-
-```sql
-  LIMIT 20;
-```
-
-# Layered Architecture
-
-**How to create a new layer in the architecture**
-
-1. Create a new entity in the _/src/entities/_ directory
-
-```ts /src/entities/category.entity.ts
-@Entity('category', { schema: 'manga_online' })
-export class Category {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
-  })
-  id: number
-
-  @Column('varchar', { name: 'name', length: 50 })
-  name: string
-
-  ... rest Columns
-}
-```
-
-2. Create an instance of repository in the _/src/config/instances_ file using **AppDataSource.getRepository()** method, and pass your new Entity as an argument
-
-```ts /src/config/instances.ts
-import { Category } from '../entities/category.entity'
-
-export const categoryRepository = AppDataSource.getRepository(Category)
-```
-
-3. Create a new service that extends **BaseService** class in the _/src/services/_ directory
-
-```ts /src/services/category.service.ts
-import { FindCategoryParams } from '../dtos/category/find-category.params'
-import { Category } from '../entities/category.entity'
-import { BaseService } from '../core/base.service'
-import { Repository } from 'typeorm'
-
-export class CategoryService extends BaseService<Category, FindCategoryParams> {
-  constructor(categoryRepository: Repository<Category>) {
-    super(categoryRepository, 'category')
-  }
-}
-```
-
-- Use dependency injection to inject your new repository into **BaseService**
-- The second argument in `super` function refers to the table name in the database.
-- Generic type argument `Category` is the entity of the category table in the database
-- Generic type **FindCategoryParams** is an optional argument, but as long as you are using the `findAll()` method directly from `BaseService`, pass it. You can create one by generating a new folder has the same table name in the _/src/dtos/_ directory, and then create a new file in it:
-
-```ts /src/dtos/category/find-category.params.ts
-import { IsOptional, IsString } from 'class-validator'
-import { BaseFilterParams } from '../../common/filter.params'
-
-export class FindCategoryParams implements Partial<BaseFilterParams> {
-  @IsOptional()
-  @IsString()
-  name?: string
-}
-```
-
-- Of course, you have choice to implement your new class using **Partial<BaseFilterParams>**
-- Use, if you want, the decorators from the `class-validator` package.
-
-4. Create an instance of the service class in _/src/config/instances_ and pass your entity's repository into it
-
-```ts /src/config/instances.ts
-import { Category } from '../entities/category.entity'
-import { CategoryService } from '../services/category.service' // a new line
-
-export const categoryRepository = AppDataSource.getRepository(Category)
-export const categoryService = new CategoryService(categoryRepository) // a new line
-```
-
-5. Generate a new contoller layer in the _/src/controllers/_ directory
-
-```ts /src/controllers/category.controller.ts
-import { BaseController } from '../core/base.controller'
-import { FindCategoryParams } from '../dtos/category/find-category.params'
-import { Category } from '../entities/category.entity'
-import { CategoryService } from '../services/category.service'
-
-export class CategoryController extends BaseController<
-  Category,
-  CategoryService,
-  FindCategoryParams
-> {
-  constructor(categoryService: CategoryService) {
-    super(categoryService, 'manga')
-  }
-}
-```
-
-- Again, inject the service dependency into **BaseController**
-- Pass _Category entity_, _CategoryService_, and _FindCategoryParams_ as **Generic type arguments**
-- Again, as long as you use the `findAll()` method from `BaseService`, you need to pass _FindCategoryParams_
-
-6. Generate an instance of the contoller class in _/src/config/instances.ts_ and pass your entity's repository into it
-
-```ts /src/config/instances.ts
-import { Category } from '../entities/category.entity'
-import { CategoryService } from '../services/category.service'
-import { CategoryController } from '../controllers/category.controller' // a new line
-
-export const categoryRepository = AppDataSource.getRepository(Category)
-export const categoryService = new CategoryService(categoryRepository)
-export const categoryController = new CategoryController(categoryService) // a new line
-```
-
-7. Now, you are ready to use the new contoller's methods for your routes
-
-```ts /backend/src/routers/category.route.ts
-const router = express.Router()
-
-router
-  .route('/')
-  .get(setFilter, setPaginationSorting, categoryController.findAll)
-  .post(
-    authController.authProtect,
-    validateBodyDto(CreateCategoryDto),
-    permissionsController.restrictTo('add_category'),
-    categoryController.creat
-  )
-```
-
-To know how to use different middlewares, see **The middlewares section**
-
-# Middlewares
-
-**How to you use different middleware in routes?**
-
-### Auth Protect
-
-To restrict accessibility and actions to registered users.
-
-```ts
-router.post('/', authController.authProtect, mangaController.creat)
-```
-
-### Restrict Roles
-
-To restrict to performing certain actions in HTTP requests to certain roles.
-
-```ts
-router.post(
-  '/',
-  authController.authProtect,
-  permissionsController.restrictTo('add_manga'),
-  mangaController.creat
-)
-```
-
-#### Considerations:
-
-1. the argument of restrictTo middleware must be literally exist in database's permissions table within name column
-2. if the permission not there, and you want to restrict to a new action, you must create manually a new permission with the admin aggreement in the table itself
-3. if you want this middleware to work well, you must ensure whether a specific role has the required permission before adding or removing it from the permission_role table. The admin has the full control over this, but as a developer, once you have the admin’s permission, you should take that into account.
-4. make sure to add authProtect middleware first; otherwise, the restrictTo middleware will be useless
-5. If yu want admin-only you haven't to add any argument. and so, nothing to insert into permissions table
-
-### Sanitize Body Fields
-
-Every time you would use request body (usually for create or update actions), you must first generate a DTO class for each specific action in _/src/dtos/[tableName]/_.
-
-```ts
-import { IsNotEmpty, IsString, Length } from 'class-validator'
-
-export class CreateCategoryDto {
-  @Expose()
-  @Length(2, 50)
-  @IsNotEmpty()
-  @IsString()
-  name: string
-
-  @Expose()
-  @Length(2, 50)
-  @IsNotEmpty()
-  @IsString()
-  slug: string
-}
-```
-
-use **class-validator** package to add some decorators.
-
-- You can add as many decorators as you need, but most one is the **@Expose**. If you forget it, the middleware is going to sanitize it.
-- You can create other DTO class for update request, or use `Factory Pattern` to create a static method that returns class. this class inherits all parent class properties with its decorators
-
-```ts
-export class CreateCategoryDto {
-  @Expose()
-  @Length(2, 50)
-  @IsNotEmpty()
-  @IsString()
-  name: string
-
-  @Expose()
-  @Length(2, 50)
-  @IsOptional()
-  @IsString()
-  slug: string
-
-  static createUpdateDto() {
-    class UpdateCategoryDto extends CreateCategoryDto {
-      @Expose()
-      @Length(2, 50)
-      @IsOptional()
-      @IsString()
-      name: string
-    }
-  }
-}
-```
-
-- That would be enough if all properties are having **@IsOptional()**, but because some property have **@IsNotEmpty()** decorator you must change it to **@IsOptional()**.
-- If you want to exclude a property from DTO update class, you have two cases:
-
-1. if this property has **@IsNotEmpty()**: modify it to **@IsOptional()** first, and then add **@Exclude()**.
-
-```ts
-  static createUpdateDto() {
-    class UpdateCategoryDto extends CreateCategoryDto {
-        @Exclude()
-        @IsOptional()
-        name: string
-    }
-  }
-```
-
-2. if the property already has **@IsOptional()** decorator, just add **@Exclude()**
-
-```ts
-  static createUpdateDto() {
-    class UpdateCategoryDto extends CreateCategoryDto {
-        @Exclude()
-        slug: string
-    }
-  }
-```
-
-Now, you are ready to create a new file for DTO update class in _/src/dtos/[tableName]/_ directory
-
-```ts
-import { CreateCategoryDto } from './create-category.dto'
-
-export const UpdateCategoryDto = CreateCategoryDto.createUpdateDto()
-```
-
-Next, add **validateBodyDto** middleware to check if body fields meet requirements and drop down unessencial ones to protect your database.
-
-```ts
-router.post(
-  '/',
-  authController.authProtect,
-  permissionsController.restrictTo('add_category'),
-  validateBodyDto(CreateCategoryDto),
-  categoryController.creat
-)
-router.patch(
-  '/:id',
-  authController.authProtect,
-  permissionsController.restrictTo('edit_category'),
-  validateBodyDto(UpdateCategoryDto),
-  categoryController.update
-)
-```
-
-### Valid Required Params
-
-As long as you use params within your URL, add this middleware to check if they are valid.
-
-```ts
-router.get(
-  '/:authorId/type/:type/manga',
-  validRequiredParams([
-    { param: 'authorId', isNumric: true },
-    { param: 'type', isNumric: true }
-  ]),
-  authorController.findOwnManga
-)
-```
-
-Pass an array contains objects, where each has two properties:
-
-- param: defines the parameter name (string)
-- isNumric: set to true if you want to ensure the parameter is numeric
-
-Otherwise, if you only need to check :id parameter, you don't need to pass any array.
-But if you have additional parameters along with :id, you must pass something like:
-`[{ param: 'id', isNumric: true }, { param: 'slug', isNumric: false }]`
-
-### Filter + Pagination + Sorting
-
-every time you would use findAll method like `categoryController.findAll` you must first pass **setFilter** and **setPaginationSorting** middlewares.
-
-```ts
-router
-  .route('/')
-  .get(setFilter, setPaginationSorting, mangaController.findAll)
-```
-
-- every time you use update or create methods
-
-## User Middlewares
-
-### Prevent Users and Guests
-
-At the very least, prevent users and guests from performing admin-only actions. I said 'at least' because the admin can grant permissions to any role, but for security reasons this middleware must still block users and guests, even if the admin assigns such permissions to them.
-
-```ts
-.delete(
-  authController.authProtect,
-  validRequiredParams([
-    { param: 'id', isNumric: true },
-    { param: 'commentId', isNumric: true }
-  ]),
-  permissionsController.restrictTo('delete_comment'),
-  restrictToUser,
-  commentController.deleteCommentByAdmin
-)
-```
-
-### Set User Filter
-
-this middleware is more specialized than regular `setFilter`. It's more advanced and essentially sanitizes queries to prevent exposing sensitive data.
-(I thought about adding another table, `profiles`, to seperate sensetive data from the regular data. But that needs more study-case)
-
-```ts
-router.get(
-  '/',
-  setUserFilter,
-  setPaginationSorting,
-  userController.findAllUser
-)
-```
-
-# STMP server
-
-How to add a new mail template:
-
-1. Go to the _/src/view/email/_ directory, create a new `pug file`, and put this template in it
-
-```pug
-extends baseEmail
-
-block content
-  p مرحبا #{firstName},
-  p ضع عنوانا فرعيا:
-  table.btn.btn-primary(role='presentation', border='0', cellpadding='0', cellspacing='0')
-    tbody
-      tr
-        td(align='right')
-          table(role='presentation', border='0', cellpadding='0', cellspacing='0')
-            tbody
-              tr
-                td
-                  a(href=`${url}`, target='_blank') ضع هنا صيغة مناسبة للإجراء
-  p توصية بتجاهل الرسالة إن لم تكن من المستخدم نفسه
-```
-
-2. save a `pug file` name, and open _/src/utils/sendTemplate.class.ts/_. in the bottom, generate a new class like this:
-
-```ts
-export class SendCustomTemplate implements SendTemplate {
-  template = 'pugFileName' // change it to the new pug file name
-  subject = 'Mail subject' // change it to mail subject
-
-  constructor(
-    private readonly emailInstance: Email,
-    private readonly user: UserResponseDto,
-    private readonly url: string
-  ) {}
-
-  public async send() {
-    const html = pug.renderFile(
-      `${__dirname}/../view/email/${this.template}.pug`,
-      {
-        firstName: this.user.username.split(' ')[0],
-        url: this.url,
-        subject: this.subject
-      }
-    )
-
-    await this.emailInstance.send(html, this.user.email, this.subject)
-  }
-}
-```
-
-The only changes you have to do:
-
-- A class's appropriate name
-- Its template propety that must have the same `pug file` name
-- An alignment subject for mail in subject property.
-
-3. Now, You are ready to use the `class` in your request handlers
-
-```ts
-import { emailController } from '../config/instances'
-
-requestHanlder = catchAsync((req, res, next) => {
-  const user = await this.userService.findUserByEmailOrUsername(req.body.email)
-
-  const url = `${req.protocol}://${req.get('host')}/users/custom-route`
-
-  await new SendPasswordReset(emailController, user, url).send()
-
-  // ... response
-})
-```
-
-you must import emailController as shown above
-
-# Response Classes
-
-There already usefull response classes you can use:
-
-### OkResponse:
-
-for `200` responses, it is essencial to pass `res` argument and optionally either `data` or a `message`
-
-```ts
-new OkResponse(res, data).send()
-```
-
-If there is no data to return, you can send a `message` instead
-
-```ts
-new OkResponse(res, undefined, 'Logout is succeeded').send()
-```
-
-### OkResponseWithMetadata
-
-It is `200` response that used along with `pagination`. So, it needs more optional arguments such as `offset`, `limit`, and the `count` of corresponding rows.
-
-```ts
-new OkResponseWithMetadata(
-  res,
-  manga,
-  pagination.offset,
-  pagination.limit,
-  total
-).send()
-```
-
-- There is no `message` argument
-- The `offset`, `limit`, and `count` arguments are optional, with defaul values of `0`, `20`, and `data.lengeth`, respectively
-
-### CreatedResponse
-
-It's for `201` response. It accepts `res` and `new data` arguments
-
-```ts
-new CreatedResponse(res, newComment).send()
-```
-
-### AcceptedResponse
-
-It's for `202`. It accespts `res` and `message` arguments
-
-```ts
-new AcceptedResponse(res, 'Check your email to confirm your account').send()
-```
-
-**Important:** must to invoke `send()` method to be able to send the response
-
-## How to create other response class
-
-1. If the response is for a `2**`, go to the _/src/utils/successfulResponse.class.ts_ file
-2. create a new class that implements **CustomResponse** interface
-
-```ts
-export class DeleteResponse implements CustomResponse {
-  constructor(private readonly res: Response) {}
-
-  send(): void {
-    this.res.sendStatus(204)
-  }
-}
-```
-
-3. If you want to add another group of responses such as `3**`, `4**`, or `5**`, create a new file in the _/src/utils/_ directory and follow the same approach as in step 2
-
-### Why don't you need to generate a `DeleteResponse` class?
-
-The current `204` response is simple; It doesn't warrant creating a class for it. However, if you later need to send a JSON body, you could create one
-
-### Why isn't it worth to generate `Error  Repsonse` classes?
-
-The responsibility of error responses is currently lies with the global error handler with the `AppError` class.
+To add a new mail template: create the Pug file, add its name to `TemplateNames`, write the template class, add a `case` in `MailProcessor.sendMail`, and queue the job from your handler. The full guide, with code, is in [Mail System](./docs/mail.md).

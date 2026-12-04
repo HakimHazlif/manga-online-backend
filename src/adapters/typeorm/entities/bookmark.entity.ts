@@ -29,21 +29,19 @@ import { IBookmark } from '../../../features/bookmark/bookmark.interface'
   OR (manga_id IS NULL AND chapter_id IS NOT NULL)
 `)
 export class Bookmark implements IBookmark {
-  @PrimaryGeneratedColumn('increment', {
-    type: 'int',
-    name: 'id',
-    unsigned: true
+  @PrimaryGeneratedColumn('uuid', {
+    name: 'id'
   })
-  id: number
+  id: string
 
-  @Column('int', { name: 'user_id', unsigned: true })
-  userId: number
+  @Column('uuid', { name: 'user_id' })
+  userId: string
 
-  @Column('int', { name: 'manga_id', unsigned: true, nullable: true })
-  mangaId: number | null
+  @Column('uuid', { name: 'manga_id', nullable: true })
+  mangaId: string | null
 
-  @Column('int', { name: 'chapter_id', unsigned: true, nullable: true })
-  chapterId: number | null
+  @Column('uuid', { name: 'chapter_id', nullable: true })
+  chapterId: string | null
 
   @Column('enum', { enum: BookmarkStatus, default: BookmarkStatus.OnHold })
   status: BookmarkStatus

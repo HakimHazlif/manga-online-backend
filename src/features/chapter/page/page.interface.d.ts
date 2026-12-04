@@ -1,5 +1,5 @@
 export interface IPage {
-  id: number
+  id: string
 
   image: string | null
 
@@ -7,7 +7,7 @@ export interface IPage {
 
   external: boolean
 
-  chapterId: number
+  chapterId: string
 
   createdAt: Date
 

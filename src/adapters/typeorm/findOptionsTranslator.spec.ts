@@ -67,7 +67,7 @@ describe('FindOptionsTranslator', () => {
 
     it('should translate simple relations', () => {
       const result = FindOptionsTranslator.translateToFindMany({
-        relations: { author: true, category: true }
+        include: { author: true, category: true }
       })
 
       expect(result.relations).toEqual(['author', 'category'])
@@ -75,9 +75,9 @@ describe('FindOptionsTranslator', () => {
 
     it('should translate nested relations', () => {
       const result = FindOptionsTranslator.translateToFindMany({
-        relations: {
+        include: {
           posts: {
-            relations: { comments: true }
+            include: { comments: true }
           }
         }
       })
@@ -88,7 +88,7 @@ describe('FindOptionsTranslator', () => {
 
     it('should extract relation selects', () => {
       const result = FindOptionsTranslator.translateToFindMany({
-        relations: {
+        include: {
           posts: {
             select: { id: true, title: true }
           }
@@ -123,7 +123,7 @@ describe('FindOptionsTranslator', () => {
       const result = FindOptionsTranslator.translateToFindMany({
         where: { title: { [Operator.LIKE]: '%one%' } },
         select: { id: true, title: true },
-        relations: { author: true },
+        include: { author: true },
         orderBy: { title: 'ASC' },
         skip: 0,
         take: 10
@@ -154,7 +154,7 @@ describe('FindOptionsTranslator', () => {
       const result = FindOptionsTranslator.translateToFindOne({
         where: { id: 1 },
         select: { id: true },
-        relations: { author: true },
+        include: { author: true },
         orderBy: { title: 'ASC' }
       }) as any
 
@@ -332,11 +332,11 @@ describe('FindOptionsTranslator', () => {
   describe('translateRelations', () => {
     it('should handle mixed true and object relations', () => {
       const result = FindOptionsTranslator.translateToFindMany({
-        relations: {
+        include: {
           author: true,
           posts: {
             select: { id: true, title: true },
-            relations: { comments: true }
+            include: { comments: true }
           }
         }
       })
@@ -349,11 +349,11 @@ describe('FindOptionsTranslator', () => {
 
     it('should handle deeply nested relations', () => {
       const result = FindOptionsTranslator.translateToFindMany({
-        relations: {
+        include: {
           posts: {
-            relations: {
+            include: {
               comments: {
-                relations: { author: true }
+                include: { author: true }
               }
             }
           }

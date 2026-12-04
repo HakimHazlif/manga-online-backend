@@ -1,13 +1,11 @@
-import { IBaseRepository } from '../../core/ports/BaseRepository'
-import { OrmModule } from '../../core/ports/OrmModule'
-import { UserInteractionService } from '../../core/services/userInteraction.service'
-import { IFavorite } from './favorite.interface'
+import { BaseService } from '../../core/services/base.service'
+import { IChapterFavorite } from './chapter/chapterFavorite.interface'
+import { IMangaFavorite } from './manga/mangaFavorite.interface'
 
-export class FavoriteService extends UserInteractionService<IFavorite> {
+// This class is reservoir. I may in future use it for comment method
+export class FavoriteService {
   constructor(
-    protected readonly favoriteRepository: IBaseRepository<IFavorite>,
-    protected readonly ormModule: OrmModule
-  ) {
-    super(favoriteRepository, 'favorites', ormModule)
-  }
+    private readonly mangaFavoriteService: BaseService<IMangaFavorite>,
+    private readonly chapterFavoriteService: BaseService<IChapterFavorite>
+  ) {}
 }

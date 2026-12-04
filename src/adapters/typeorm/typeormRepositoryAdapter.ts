@@ -9,13 +9,21 @@ import {
   IBaseRepository
 } from '../../core/ports/BaseRepository'
 import { ObjectLiteral } from '../../core/ports/Objectliteral'
-import { FindOptions, WhereCondition } from '../../core/ports/FindOptions'
+import {
+  CreateOptions,
+  FindAndUpdateOptions,
+  FindOptions,
+  UpdateOptions,
+  WhereCondition
+} from '../../core/ports/RepositoryOptions'
 import { FindOptionsTranslator } from './findOptionsTranslator'
 import { TypeOrmDataSourceManager } from './typeOrmDataSourceManager'
+import { AggregateOptions } from '../../core/ports/AggregateOptions'
+import { AggregateResult } from '../../core/ports/args'
 
-export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
-  implements IBaseRepository<TEntity>
-{
+export class TypeOrmRepositoryAdapter<
+  TEntity extends ObjectLiteral
+> implements IBaseRepository<TEntity> {
   readonly REPOSITORY_ID: symbol
   private typeormRepo: Repository<TEntity>
   private dataSourceManger: TypeOrmDataSourceManager
@@ -33,21 +41,23 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
       .getRepository(entity)
   }
 
-  async find(options?: FindOptions): Promise<TEntity[]> {
+  async find(options?: FindOptions<TEntity>): Promise<TEntity[]> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.find(typeormFindOptions)
   }
 
-  async findAndCount(options?: FindOptions): Promise<[TEntity[], number]> {
+  async findAndCount(
+    options?: FindOptions<TEntity>
+  ): Promise<[TEntity[], number]> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
     return await this.typeormRepo.findAndCount(typeormFindOptions)
   }
 
-  async findOne(options: FindOptions): Promise<TEntity | null> {
+  async findOne(options: FindOptions<TEntity>): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOne<TEntity>(options || {})
 
@@ -55,7 +65,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async findOneBy(
-    where: WhereCondition | WhereCondition[]
+    where: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
@@ -63,14 +73,14 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  async findOneById(id: number | string | symbol): Promise<TEntity | null> {
+  async findOneById(id: string | string | symbol): Promise<TEntity | null> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>({ id })
 
     return await this.typeormRepo.findOneBy(typeormFindOptions)
   }
 
-  async getCount(options: FindOptions): Promise<number> {
+  async getCount(options: FindOptions<TEntity>): Promise<number> {
     const typeormFindOptions =
       FindOptionsTranslator.translateToFindMany<TEntity>(options || {})
 
@@ -80,14 +90,12 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return count
   }
 
-  create(entityLike: Partial<TEntity>): Promise<TEntity>
-  create(entityLike: Partial<TEntity>[]): Promise<TEntity[]>
+  create(options: { data: Partial<TEntity> }): Promise<TEntity>
+  create(options: { data: Partial<TEntity>[] }): Promise<TEntity[]>
 
-  async create(
-    data: Partial<TEntity> | Partial<TEntity>[]
-  ): Promise<TEntity | TEntity[]> {
+  async create(options: CreateOptions<TEntity>): Promise<TEntity | TEntity[]> {
     const translatedData: DeepPartial<TEntity> | DeepPartial<TEntity>[] =
-      FindOptionsTranslator.translateForDeepPartial(data)
+      FindOptionsTranslator.translateForDeepPartial(options.data)
 
     if (Array.isArray(translatedData)) {
       const createdItems = this.typeormRepo.create(translatedData)
@@ -98,7 +106,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.save(createdItem)
   }
 
-  async createOne(data: Partial<TEntity>): Promise<TEntity> {
+  async createOne({ data }: { data: Partial<TEntity> }): Promise<TEntity> {
     const translatedData: DeepPartial<TEntity> =
       FindOptionsTranslator.translateForDeepPartial(
         data
@@ -108,7 +116,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.save(createdItem)
   }
 
-  async createMany(data: Partial<TEntity>[]): Promise<TEntity[]> {
+  async createMany({ data }: { data: Partial<TEntity>[] }): Promise<TEntity[]> {
     const translatedData: DeepPartial<TEntity>[] =
       FindOptionsTranslator.translateForDeepPartial(
         data
@@ -118,10 +126,10 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return await this.typeormRepo.save(createdItem)
   }
 
-  async update(
-    where: WhereCondition | WhereCondition[],
-    data: Partial<TEntity>
-  ): Promise<TEntity | TEntity[]> {
+  async update({
+    data,
+    where
+  }: UpdateOptions<TEntity>): Promise<TEntity | TEntity[]> {
     const translatedWhere =
       FindOptionsTranslator.translateToFindOptionsWhere<TEntity>(where)
     const translatedData: DeepPartial<TEntity> =
@@ -145,17 +153,17 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     else return items
   }
 
-  async findOneAndUpdate(
-    findOptions: FindOptions,
-    entityLike: Partial<TEntity>
-  ): Promise<TEntity | null> {
-    const one = await this.findOne(findOptions)
+  async findOneAndUpdate({
+    find,
+    update
+  }: FindAndUpdateOptions<TEntity>): Promise<TEntity | null> {
+    const one = await this.findOne(find)
 
     if (!one) return null
 
     const translatedData: DeepPartial<TEntity> =
       FindOptionsTranslator.translateForDeepPartial(
-        entityLike
+        update
       ) as DeepPartial<TEntity>
 
     Object.assign(one, translatedData)
@@ -166,7 +174,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   // const updatedItem = this.typeormRepo.update(translatedWhere, translatedData)
 
   async findOneAndDelete(
-    where: FindOptionsWhere<TEntity>
+    where: WhereCondition<TEntity>
   ): Promise<AffectedRowsResult | null> {
     const one = await this.findOne({ where })
 
@@ -178,7 +186,7 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
   }
 
   async delete(
-    criteria: WhereCondition | WhereCondition[]
+    criteria: WhereCondition<TEntity> | WhereCondition<TEntity>[]
   ): Promise<AffectedRowsResult> {
     const translatedWhere =
       FindOptionsTranslator.translateToFindOptionsWhere(criteria)
@@ -188,17 +196,21 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
     return { affected: result?.affected ?? 0 }
   }
 
-  async increment(
-    conditions: WhereCondition,
-    propertyPath: string,
+  async increment({
+    where,
+    field,
+    value
+  }: {
+    where: WhereCondition<TEntity>
+    field: string
     value: number | string
-  ): Promise<AffectedRowsResult> {
+  }): Promise<AffectedRowsResult> {
     const translatedWhere =
-      FindOptionsTranslator.translateToFindOptionsWhere(conditions)
+      FindOptionsTranslator.translateToFindOptionsWhere(where)
 
     const updatedItem = await this.typeormRepo.increment(
       translatedWhere,
-      propertyPath,
+      field,
       value
     )
 
@@ -209,5 +221,20 @@ export class TypeOrmRepositoryAdapter<TEntity extends ObjectLiteral>
 
   getTypeOrmRepository(): Repository<TEntity> {
     return this.typeormRepo
+  }
+
+  aggregate(
+    options: AggregateOptions<TEntity> & { groupBy: string | string[] }
+  ): Promise<AggregateResult[]>
+  aggregate(
+    options: AggregateOptions<TEntity> & { groupBy?: undefined }
+  ): Promise<AggregateResult>
+  aggregate(
+    options: AggregateOptions<TEntity>
+  ): Promise<AggregateResult | AggregateResult[]>
+  aggregate(
+    options: AggregateOptions<TEntity>
+  ): Promise<AggregateResult | AggregateResult[]> {
+    return Promise.resolve([] as AggregateResult[])
   }
 }

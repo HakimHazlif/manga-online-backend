@@ -229,7 +229,7 @@ describe('FindOptionsBuilder', () => {
 
       expect(result).toEqual({
         where: { title: Op.like('one') },
-        relations: { author: true },
+        include: { author: true },
         select: { id: true, title: true },
         orderBy: { title: 'ASC' },
         skip: 0,

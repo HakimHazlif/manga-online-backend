@@ -2,6 +2,11 @@ import { PrismaManager, PrismaManagerOptions } from './prisma.manager'
 import { EnvironmentNames } from '../../core/ports/environmentNames'
 import { OrmModule } from '../../core/ports/OrmModule'
 import { PrismaClient } from '../../../prisma/generated/prisma/client'
+import { PrismaTransactionManager } from './prisma.transaction'
+import { prismaSelectors } from './selectors/selectors'
+import { TransactionManager } from '../../core/ports/transaction'
+
+type Paramater = number | string | boolean | null | undefined | Paramater[]
 
 /**
  * PrismaModule
@@ -71,8 +76,75 @@ export class PrismaModule implements OrmModule<PrismaClient> {
    * property of the port's signature (a plain string), not something
    * this adapter can enforce further.
    */
-  async sqlQuery(query: string, parameters: any[] = []): Promise<any> {
-    return this.manager.getClient().$queryRawUnsafe(query, ...parameters)
+  async sqlQuery(
+    query: string,
+    parameters: Paramater[] = []
+  ): Promise<unknown> {
+    const result = await this.manager
+      .getClient()
+      .$queryRawUnsafe(query, ...parameters)
+
+    return this.normalizeRawResult(result)
+  }
+
+  /**
+   * Recursively converts `bigint` and Prisma `Decimal` values to plain
+   * `number`. `bigint` values beyond `Number.MAX_SAFE_INTEGER` fall back
+   * to a string instead of a possibly-imprecise number — extremely
+   * unlikely for typical COUNT results, but silent precision loss on a
+   * real count would be a worse failure mode than an unexpected string.
+   */
+  private normalizeRawResult(value: unknown): unknown {
+    if (Array.isArray(value)) {
+      return value.map((item) => this.normalizeRawResult(item))
+    }
+
+    if (typeof value === 'bigint') {
+      const withinSafeRange =
+        value <= BigInt(Number.MAX_SAFE_INTEGER) &&
+        value >= BigInt(Number.MIN_SAFE_INTEGER)
+      return withinSafeRange ? Number(value) : value.toString()
+    }
+
+    if (value !== null && typeof value === 'object') {
+      if (value instanceof Date) return value
+
+      if (this.isDecimalLike(value)) {
+        return value.toNumber()
+      }
+
+      const normalized: Record<string, any> = {}
+      for (const [key, val] of Object.entries(
+        value as Record<string, unknown>
+      )) {
+        normalized[key] = this.normalizeRawResult(val)
+      }
+      return normalized
+    }
+
+    return value
+  }
+
+  /**
+   * Type guard, not just a runtime check: after `typeof value === 'object'`
+   * narrows to the bare `object` type, TypeScript has no basis to allow
+   * `.toNumber()`/`.toFixed()` access — `object` guarantees nothing about
+   * shape. This predicate narrows `value` to a minimal Decimal-like
+   * interface so the call site is fully type-checked, rather than
+   * reaching for `as any` at the point of use.
+   */
+  private isDecimalLike(
+    value: object
+  ): value is { toNumber(): number; toFixed(...args: any[]): string } {
+    const candidate = value as Record<string, unknown>
+    return (
+      typeof candidate.toNumber === 'function' &&
+      typeof candidate.toFixed === 'function'
+    )
+  }
+
+  getTransactionManager(): TransactionManager {
+    return new PrismaTransactionManager(this.manager, prismaSelectors)
   }
 
   /**

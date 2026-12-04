@@ -5,21 +5,21 @@ import { IUser } from '../user/user.interface'
 import { IPage } from './page/page.interface'
 
 export interface IChapter {
-  id: number
+  id: string
 
-  slug: string | null
+  slug: string
 
   name: string | null
 
-  number: string
+  number: number
 
   volume: number | null
 
-  views: number | null
+  views: number
 
-  mangaId: number
+  mangaId: string
 
-  userId: number
+  userId: string
 
   createdAt: Date
 
@@ -34,35 +34,4 @@ export interface IChapter {
   bookmarks: IBookmark[]
 
   favorites: IFavorite[]
-}
-export interface TChapter {
-  id: string
-
-  slug: string | null
-
-  name: string | null
-
-  number: string
-
-  volume: number | null
-
-  views: number | null
-
-  mangaId: string
-
-  userId: string
-
-  createdAt: Date
-
-  updatedAt: Date
-
-  manga: TManga
-
-  user: TUser
-
-  pages: TPage[]
-
-  bookmarks: TBookmark[]
-
-  favorites: TFavorite[]
 }
