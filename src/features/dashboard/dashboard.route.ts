@@ -23,14 +23,14 @@ router.get(
 )
 
 router.get(
-  'growth',
+  '/growth',
   permissionController.restrictTo('read_dashboard_growth'),
   validateFilterDto(FindGrowthParams),
   dashboardController.findGrowth
 )
 
 router.get(
-  'growth/refresh',
+  '/growth/refresh',
   permissionController.restrictTo('read_dashboard_growth'),
   validateFilterDto(FindGrowthParams),
   dashboardController.findGrowth
