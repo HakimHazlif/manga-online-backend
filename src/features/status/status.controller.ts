@@ -1,8 +1,8 @@
-import { StatusService } from './status.service.js'
+import { StatusService } from './status.service'
 import { IStatus } from './status.interface'
 import { BaseController } from '../../core/controllers/base.controller'
-import catchAsync from '../../utils/catchAsync.js'
-import { OkResponse } from '../../utils/response/OkResponse.js'
+import { OkResponse } from '../../utils/response/OkResponse'
+import catchAsync from '../../utils/catchAsync'
 
 export class StatusController extends BaseController<IStatus, StatusService> {
   constructor(statusService: StatusService) {
