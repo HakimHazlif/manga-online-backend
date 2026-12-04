@@ -22,8 +22,15 @@ export class StatusService extends BaseService<IStatus> {
     return this.cached('list', {}, async () => {
       const statuses = await this.prisma.status.findMany({
         select: {
-          ...this.defaultModelSelection,
-          _count: { select: { manga: true } }
+          id: true,
+          label: true,
+          createdAt: true,
+          updatedAt: true,
+          _count: {
+            select: {
+              manga: true
+            }
+          }
         }
       })
 
