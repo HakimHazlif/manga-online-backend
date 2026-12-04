@@ -1,3 +1,4 @@
+import { prisma } from '../../adapters/prisma/prisma'
 import { composer } from '../../config/ormModule'
 import { StatusController } from './status.controller'
 import { StatusService } from './status.service'
@@ -9,8 +10,7 @@ const {
   service: statusService,
   controller: statusController
 } = composer.createModule('Status', StatusService, StatusController, {
-  injectIntoService: [], // Add additional dependencies injected into StatusService
-  injectIntoController: [] // Add additional dependencies injected into StatusController
+  injectIntoService: [prisma]
 })
 
 export { statusRepository, statusService, statusController }
