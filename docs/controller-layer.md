@@ -306,11 +306,13 @@ Permissions (`restrictTo('edit_manga')`) say **what** a user may do; ownership s
 
 `restrictTo(...names)` accepts a user whose role holds **at least one** of the names, and stores the permissions the role holds among those names in `req.permissions` (an array of permission rows). The ownership middleware reads them, so the route passes **both** the plain and the "any" name:
 
-| Piece                | Where             | What it does                                                                                                                                                                                                                                        |
-| -------------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createAsOwner`      | `BaseController`  | Like `create`, but sets `userId` from `req.user` (never from the body). Needs `authController.authProtect` before it                                                                                                                                |
-| `strictToOwner`      | `MangaController` | Allows the request when `req.permissions` holds `edit_any_manga` or `delete_any_manga`; otherwise only if a row `{ id, userId: user.id }` exists. Everything else is a `403`                                                                        |
-| `strictToMangaOwner` | `MangaController` | Reads `mangaId` from the body. Allows the request when `req.permissions` holds `add_chapter_to_any_manga`, `edit_any_chapter` or `delete_any_chapter`; otherwise only if the manga's `userId` is the user's. A manga that does not exist is a `404` |
+| Piece                | Where             | What it does                                                                                                                                                                                                                                                                         |
+| -------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `createAsOwner`      | `BaseController`  | Like `create`, but sets `userId` from `req.user` (never from the body). Needs `authController.authProtect` before it                                                                                                                                                                 |
+| `strictToOwner`      | `MangaController` | Allows the request when `req.permissions` holds `edit_any_manga` or `delete_any_manga`; otherwise only if a row `{ id, userId: user.id }` exists. Everything else is a `403`                                                                                                         |
+| `authorizeUpdate`    | `MangaController` | Used by `PATCH /manga/:id`, after the body is validated. A `hot` field needs `manage_hot_manga`, on any manga. Any other field needs `edit_any_manga`, or `edit_manga` and a row `{ id, userId: user.id }`. A body with only `hot` skips the owner check. Everything else is a `403` |
+| `scopeToManageable`  | `MangaController` | Used by `GET /manga/mine`. Adds `userId: user.id` to `res.locals.filterQueries` unless `req.permissions` holds `edit_any_manga` or `delete_any_manga`, so a `userId` sent in the query cannot widen the list                                                                         |
+| `strictToMangaOwner` | `MangaController` | Reads `mangaId` from the body. Allows the request when `req.permissions` holds `add_chapter_to_any_manga`, `edit_any_chapter` or `delete_any_chapter`; otherwise only if the manga's `userId` is the user's. A manga that does not exist is a `404`                                  |
 
 ```ts
 // MangaController: ownership of the manga itself
@@ -348,10 +350,14 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_manga', 'edit_any_manga'),
+    permissionController.restrictTo(
+      'edit_manga',
+      'edit_any_manga',
+      'manage_hot_manga'
+    ),
     validRequiredParams(),
-    mangaController.strictToOwner,
     validateBodyDto(UpdateMangaDto),
+    mangaController.authorizeUpdate,
     mangaController.update
   )
   .delete(
