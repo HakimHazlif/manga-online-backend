@@ -92,6 +92,7 @@ export const PERMISSION_ACTIONS = [
   'edit_any_manga',
   'delete_manga',
   'delete_any_manga',
+  'manage_hot_manga',
   'add_author',
   'edit_author',
   'edit_any_author',
