@@ -82,6 +82,17 @@ router.get(
 )
 
 router.get(
+  '/mine',
+  authController.authProtect,
+  permissionController.restrictTo('manage_manga'),
+  validateFilterDto(FindMangaParams, transformMangaFilter),
+  applyPagination,
+  applySortingParams(mangaSortingParams),
+  mangaController.scopeToManageable,
+  mangaController.findAll
+)
+
+router.get(
   '/search',
   searchRateLimit,
   validateSearchQuery,
@@ -134,10 +145,14 @@ router
   .route('/:id')
   .patch(
     authController.authProtect,
-    permissionController.restrictTo('edit_manga', 'edit_any_manga'),
+    permissionController.restrictTo(
+      'edit_manga',
+      'edit_any_manga',
+      'manage_hot_manga'
+    ),
     validRequiredParams(),
-    mangaController.strictToOwner,
     validateBodyDto(UpdateMangaDto),
+    mangaController.authorizeUpdate,
     mangaController.update
   )
   .delete(
