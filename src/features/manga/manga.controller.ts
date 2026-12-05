@@ -11,6 +11,14 @@ import { FilterParams } from '../../common/filter.params'
 import AppError from '../../utils/error/AppError'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { RatingService } from '../rating/rating.service'
+import HttpRequest from '../../common/interfaces/HttpRequest'
+import { UpdateMangaDto } from './dto/update-manga.dto'
+
+const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
+
+/** Whether the role holds `name` among the permissions the route asked for. */
+const hasPermission = (req: HttpRequest, name: string): boolean =>
+  (req.permissions ?? []).some((permission) => permission.name === name)
 
 export class MangaController extends BaseController<IManga, MangaService> {
   constructor(
@@ -129,6 +137,61 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
     if (!owned)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
+
+    next()
+  })
+
+  /**
+   * Middleware for `GET /manga/mine`: limits the list to the manga of the
+   * logged-in user, unless they may edit or delete any manga.
+   */
+  scopeToManageable = catchAsync(async (req, res, next) => {
+    const user = req.user
+
+    if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const canManageAny =
+      hasPermission(req, 'edit_any_manga') ||
+      hasPermission(req, 'delete_any_manga')
+
+    const filters: WhereCondition<IManga> = res.locals.filterQueries ?? {}
+
+    res.locals.filterQueries = canManageAny
+      ? filters
+      : { ...filters, userId: user.id }
+
+    next()
+  })
+
+  /**
+   * Middleware for `PATCH /manga/:id`, after the body is validated.
+   * - `hot` needs `manage_hot_manga`, on any manga.
+   * - Other fields need `edit_manga` on the own manga, or `edit_any_manga`.
+   */
+  authorizeUpdate = catchAsync(async (req, res, next) => {
+    const user = req.user
+    const { id } = req.params
+    const { hot, ...fields }: UpdateMangaDto = req.body
+
+    if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    if (hot !== undefined && !hasPermission(req, 'manage_hot_manga'))
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const editsFields = Object.values(fields).some(
+      (value) => value !== undefined
+    )
+
+    if (!editsFields || hasPermission(req, 'edit_any_manga')) return next()
+
+    if (!hasPermission(req, 'edit_manga'))
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const owned = await this.service.findOne({
+      where: { id, userId: user.id }
+    })
+
+    if (!owned) return next(new AppError(FORBIDDEN_MESSAGE, 403))
 
     next()
   })
