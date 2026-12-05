@@ -1,5 +1,12 @@
-import { Expose } from 'class-transformer'
-import { IsOptional, IsString, IsUUID, Length, Matches } from 'class-validator'
+import { Expose, Transform } from 'class-transformer'
+import {
+  IsBoolean,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Length,
+  Matches
+} from 'class-validator'
 import { SLUG_PATTERN } from '../../../utils/regex'
 export class UpdateMangaDto {
   @Expose()
@@ -17,4 +24,14 @@ export class UpdateMangaDto {
   @IsOptional()
   @IsUUID()
   statusId: string
+
+  @Expose()
+  @IsOptional()
+  @Transform(({ value }) => {
+    if (value === 'true') return true
+    if (value === 'false') return false
+    return value
+  })
+  @IsBoolean()
+  hot?: boolean
 }
