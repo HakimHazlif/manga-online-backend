@@ -29,9 +29,7 @@ export interface TransactionManager {
    * either way). Returns whatever `work` returns.
    */
   run<T>(
-    work: (
-      ctx: TransactionContext,
-      options?: TransactionRunOptions
-    ) => Promise<T>
+    work: (ctx: TransactionContext) => Promise<T>,
+    options?: TransactionRunOptions
   ): Promise<T>
 }
