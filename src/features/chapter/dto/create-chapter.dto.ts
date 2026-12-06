@@ -31,12 +31,14 @@ export class CreateChapterDto {
 
   @Expose()
   @IsNotEmpty()
+  @Type(() => Number) // multipart/form-data sends strings
   @IsNumber() // decimals allowed (10.5)
   @Min(0)
   number: number
 
   @Expose()
   @IsOptional()
+  @Type(() => Number) // multipart/form-data sends strings
   @IsPositive()
   @IsInt()
   volume: number | null
