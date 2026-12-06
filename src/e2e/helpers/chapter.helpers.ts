@@ -136,7 +136,11 @@ export async function createMangaFor(userId: string, name = `Manga ${uniq()}`) {
     }
   })
 
-  return { id: manga.id as string, name: manga.name as string }
+  return {
+    id: manga.id as string,
+    name: manga.name as string,
+    slug: manga.slug as string
+  }
 }
 
 export async function createChapter(
