@@ -23,16 +23,42 @@ import { once } from 'events'
 import { IPage } from './page/page.interface'
 import { readFile } from 'fs/promises'
 import sharp from 'sharp'
-import { MANGA_IMAGES_ROOT, MISSING_FILE_CODES } from './utils/pages.file'
+import {
+  chapterDirectory,
+  MANGA_IMAGES_ROOT,
+  MISSING_FILE_CODES,
+  moveChapterDirectory,
+  removeChapterDirectory,
+  removePageFiles,
+  writePageImages
+} from './utils/pages.file'
+import { OrmModule } from '../../core/ports/OrmModule'
+import { TransactionRunOptions } from '../../core/ports/transaction'
+import { IManga } from '../manga/manga.interface'
+import { PageOrderEntryDto } from './page/dto/sync-pages.dto'
+import { planPageSync } from './utils/pageSync'
+
 import { ChapterArchive } from './types/chapterArchive'
 import { JpegPage } from './types/jpegPage'
 import { isPathSegment } from '../../utils/isPathSegment'
+
+// Page writes touch up to 500 rows; the Prisma default timeout is 5 s.
+const PAGES_TRANSACTION: TransactionRunOptions = {
+  maxWait: 5000,
+  timeout: 30000
+}
+
+// Moves renumbered pages out of 1..n first, so `@@unique([chapterId, slug])`
+// never sees two pages with the same slug inside the transaction.
+const SLUG_SHIFT = 1_000_000
 
 export class ChapterService extends BaseService<IChapter> {
   selectChapter: SelectConfig<IChapter>
   constructor(
     protected readonly chapterRepository: IBaseRepository<IChapter>,
-    private readonly viewCounter: ViewCounter
+    private readonly viewCounter: ViewCounter,
+    private readonly ormModule: OrmModule,
+    private readonly mangaRepository: IBaseRepository<IManga>
   ) {
     const selectChapter: SelectConfig<IChapter> = {
       ...commonSelector,
@@ -261,5 +287,260 @@ export class ChapterService extends BaseService<IChapter> {
       console.warn(`[download] skipped an unreadable image: ${file}`, error)
       return null
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Dashboard management
+  // ---------------------------------------------------------------------------
+
+  /** Chapters for the dashboard list, with the manga they belong to. */
+  async findManageable(
+    filters?: WhereCondition<IChapter>,
+    pagination?: PaginationParams,
+    sorting?: SortingParams<IChapter>
+  ): Promise<[IChapter[], number]> {
+    return await this.chapterRepository.findAndCount({
+      where: filters,
+      select: {
+        ...this.selectChapter,
+        manga: { id: true, slug: true, name: true }
+      },
+      take: pagination?.limit || 20,
+      skip: pagination?.offset || 0,
+      ...(sorting && {
+        orderBy: {
+          [sorting.sortBy]: sorting.sortOrder
+        }
+      })
+    })
+  }
+
+  /** The chapter's pages ordered by slug, without counting a view. */
+  async findPages(id: string): Promise<IPage[]> {
+    const chapter = await this.findOneBy({
+      where: { id },
+      select: { id: true },
+      include: {
+        pages: { select: pageSelector, orderBy: { slug: 'ASC' } }
+      }
+    })
+
+    return chapter.pages
+  }
+
+  /**
+   * Creates a chapter and its pages from uploaded images, in order.
+   * The files are written before the transaction and removed if it fails.
+   */
+  async createWithImages(
+    data: Partial<IChapter>,
+    images: Express.Multer.File[]
+  ): Promise<IChapter> {
+    // `pages` belongs to the JSON form of this endpoint, not to uploads.
+    const { pages: _pages, ...fields } = data
+    const { mangaId, slug } = fields
+
+    if (!mangaId || !slug)
+      throw new AppError('المانجا ومعرّف الفصل مطلوبان', 400)
+    if (images.length === 0)
+      throw new AppError('أضف صورة صفحة واحدة على الأقل', 400)
+
+    const mangaSlug = await this.findMangaSlug(mangaId)
+    await this.assertSlugAvailable(mangaId, slug)
+
+    const directory = chapterDirectory(mangaSlug, slug)
+    const fileNames = await writePageImages(directory, images)
+
+    let chapter: IChapter
+
+    try {
+      chapter = await this.ormModule
+        .getTransactionManager()
+        .run(async (ctx) => {
+          const created = await ctx
+            .getRepository<IChapter>('chapter')
+            .createOne({ data: fields })
+
+          await ctx.getRepository<IPage>('page').createMany({
+            data: fileNames.map((image, index) => ({
+              chapterId: created.id,
+              image,
+              slug: index + 1,
+              external: false
+            }))
+          })
+
+          return created
+        }, PAGES_TRANSACTION)
+    } catch (error) {
+      await removePageFiles(directory, fileNames)
+      throw error
+    }
+
+    await this.invalidateChapterAndPages()
+
+    return chapter
+  }
+
+  /**
+   * Updates a chapter. A new slug also renames its image folder: the folder
+   * moves first, and moves back if the update fails.
+   */
+  async updateChapter(
+    id: string,
+    update: Partial<IChapter>
+  ): Promise<IChapter> {
+    const { slug } = update
+    if (slug === undefined) return await this.update({ where: { id }, update })
+
+    const current = await this.findOneBy({
+      where: { id },
+      select: { id: true, slug: true, mangaId: true },
+      include: { manga: { select: { slug: true } } }
+    })
+
+    if (slug === current.slug)
+      return await this.update({ where: { id }, update })
+
+    await this.assertSlugAvailable(current.mangaId, slug, id)
+
+    const from = chapterDirectory(current.manga.slug, current.slug)
+    const to = chapterDirectory(current.manga.slug, slug)
+
+    await moveChapterDirectory(from, to)
+
+    try {
+      return await this.update({ where: { id }, update })
+    } catch (error) {
+      await moveChapterDirectory(to, from).catch((moveError) =>
+        console.error('[pages] could not restore the chapter folder', moveError)
+      )
+      throw error
+    }
+  }
+
+  /** Deletes a chapter (its pages cascade), then its image folder. */
+  async deleteChapter(id: string): Promise<void> {
+    const chapter = await this.findOneBy({
+      where: { id },
+      select: { id: true, slug: true },
+      include: { manga: { select: { slug: true } } }
+    })
+
+    await this.deleteById(id)
+    // The cascade removed page rows without going through PageService.
+    await this.cache.invalidate('page')
+
+    let directory: string
+    try {
+      directory = chapterDirectory(chapter.manga.slug, chapter.slug)
+    } catch {
+      return // a slug that is not a folder name never had a folder
+    }
+
+    await removeChapterDirectory(directory)
+  }
+
+  /**
+   * Applies a full page order in one transaction: keeps, reorders, removes
+   * and adds pages. The result always has slugs `1..n`.
+   */
+  async syncPages(
+    id: string,
+    order: PageOrderEntryDto[],
+    images: Express.Multer.File[]
+  ): Promise<IPage[]> {
+    const chapter = await this.findOneBy({
+      where: { id },
+      select: { id: true, slug: true },
+      include: {
+        manga: { select: { slug: true } },
+        pages: { select: { id: true, slug: true, image: true, external: true } }
+      }
+    })
+
+    const plan = planPageSync(chapter.pages, order, images.length)
+    const directory = chapterDirectory(chapter.manga.slug, chapter.slug)
+    const fileNames = await writePageImages(directory, images)
+
+    try {
+      await this.ormModule.getTransactionManager().run(async (ctx) => {
+        const pages = ctx.getRepository<IPage>('page')
+
+        if (plan.removed.length > 0)
+          await pages.delete({
+            chapterId: id,
+            id: Op.in(plan.removed.map((page) => page.id))
+          })
+
+        if (plan.moved.length > 0) {
+          await pages.increment({
+            where: {
+              chapterId: id,
+              id: Op.in(plan.moved.map((page) => page.id))
+            },
+            field: 'slug',
+            value: -SLUG_SHIFT
+          })
+
+          for (const { id: pageId, slug } of plan.moved)
+            await pages.update({ where: { id: pageId }, data: { slug } })
+        }
+
+        if (plan.added.length > 0)
+          await pages.createMany({
+            data: plan.added.map(({ upload, slug }) => ({
+              chapterId: id,
+              image: fileNames[upload],
+              slug,
+              external: false
+            }))
+          })
+      }, PAGES_TRANSACTION)
+    } catch (error) {
+      await removePageFiles(directory, fileNames)
+      throw error
+    }
+
+    // Only after the commit: a rollback must still find its files.
+    await removePageFiles(
+      directory,
+      plan.removed.flatMap((page) =>
+        !page.external && page.image ? [page.image] : []
+      )
+    )
+    await this.invalidateChapterAndPages()
+
+    return await this.findPages(id)
+  }
+
+  private async findMangaSlug(mangaId: string): Promise<string> {
+    const manga = await this.mangaRepository.findOne({
+      where: { id: mangaId },
+      select: { id: true, slug: true }
+    })
+
+    if (!manga) throw new AppError('لم يتم العثور على المانجا', 404)
+
+    return manga.slug
+  }
+
+  /** A chapter slug is unique inside its manga: it names the image folder. */
+  private async assertSlugAvailable(
+    mangaId: string,
+    slug: string,
+    exceptId?: string
+  ): Promise<void> {
+    const existing = await this.chapterRepository.findOne({
+      where: { mangaId, slug },
+      select: { id: true }
+    })
+
+    if (existing && existing.id !== exceptId)
+      throw new AppError('يوجد فصل بهذا المعرّف في هذه المانجا', 409)
+  }
+
+  private async invalidateChapterAndPages(): Promise<void> {
+    await this.cache.invalidate(this.table, 'page')
   }
 }
