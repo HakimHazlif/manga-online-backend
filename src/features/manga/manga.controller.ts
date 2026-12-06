@@ -204,10 +204,10 @@ export class MangaController extends BaseController<IManga, MangaService> {
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
-    // TODO (chapter:test): add test for these new conditions
+    // `restrictTo` lets ADMIN through without filling `req.permissions`.
+    if (user.role?.name === 'ADMIN') return next()
+    // Only this permission lets a user add chapters to manga they don't own.
     if (permissions.has('add_chapter_to_any_manga')) return next()
-    if (permissions.has('edit_any_chapter')) return next()
-    if (permissions.has('delete_any_chapter')) return next()
 
     const manga = await this.service.findOneBy({
       where: { id: mangaId },
