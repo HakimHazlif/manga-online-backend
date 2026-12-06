@@ -14,6 +14,7 @@ router.post(
   authController.authProtect,
   permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
   validateBodyDto(CreateSinglePageDto),
+  pageController.strictToChapterOwner,
   pageController.create
 )
 router
@@ -23,6 +24,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
     validRequiredParams(),
+    pageController.strictToChapterOwner,
     validateBodyDto(UpdatePageDto, { allowEmptyObject: true }),
     pageController.update
   )
@@ -30,6 +32,7 @@ router
     authController.authProtect,
     permissionController.restrictTo('edit_chapter', 'edit_any_chapter'),
     validRequiredParams(),
+    pageController.strictToChapterOwner,
     pageController.delete
   )
 
