@@ -7,6 +7,7 @@ import { handlePrismaLongEntryError } from '../adapters/prisma/error/handleLongE
 import { handleWhereConditionNotFoundError } from '../adapters/prisma/error/handleNotFound.error'
 import { handleForeignKeyConstraintError } from '../adapters/prisma/error/handleForeignKey.error'
 import { handleInvalidValueError } from '../adapters/prisma/error/handleInvalidValue.error'
+import { handleMulterError } from '../utils/error/handleMulter.error'
 
 const handleJWTError = () =>
   new AppError('الرمز المميز غير صالح: رجاء سجل دخولك مجددا', 401)
@@ -82,6 +83,7 @@ export default (
   }
   if (error.name === 'JsonWebTokenError') error = handleJWTError()
   if (error.name === 'TokenExpiredError') error = handleJWTExpiredError()
+  if (err.name === 'MulterError') error = handleMulterError(err.code)
 
   if (
     configController.nodeEnv === 'production' ||
