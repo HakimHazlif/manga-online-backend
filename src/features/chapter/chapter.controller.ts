@@ -16,12 +16,33 @@ import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import { tryCatch } from 'bullmq'
 import { viewerKey } from '../../core/cache/cacheKey'
 import { pipeline } from 'stream/promises'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
+import { PermissionsService } from '../permission/permissions.service'
+import HttpRequest from '../../common/interfaces/HttpRequest'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
+import { SyncPagesDto } from './page/dto/sync-pages.dto'
+import { isAdmin } from '../../utils/permissions/requestPermissions'
+
+const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
+
+/** Any of these lets a user see every chapter in the dashboard. */
+const MANAGE_ANY_CHAPTER = [
+  'add_chapter_to_any_manga',
+  'edit_any_chapter',
+  'delete_any_chapter'
+]
+
+const uploadedImages = (req: HttpRequest): Express.Multer.File[] =>
+  Array.isArray(req.files) ? req.files : []
 
 export class ChapterController extends BaseController<
   IChapter,
   ChapterService
 > {
-  constructor(chapterService: ChapterService) {
+  constructor(
+    chapterService: ChapterService,
+    private readonly permissionService: PermissionsService
+  ) {
     super(chapterService)
   }
 
@@ -138,6 +159,9 @@ export class ChapterController extends BaseController<
     if (!user)
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
+    // `restrictTo` lets ADMIN through without `req.permissions`.
+    if (isAdmin(req)) return next()
+
     // DOTO (chapter:test): Update the chapter tests for this last change
     if (permissions.has('edit_any_chapter')) return next()
     if (permissions.has('delete_any_chapter')) return next()
@@ -150,6 +174,100 @@ export class ChapterController extends BaseController<
       return next(new AppError('غير مسموح لك بالقيام بهذا الإجراء', 403))
 
     next()
+  })
+
+  /**
+   * For `GET /chapters/mine`: every chapter for users who may act on any
+   * chapter, otherwise only their own. `req.permissions` holds only what
+   * `restrictTo('manage_chapters')` asked for, so the role is checked here.
+   */
+  scopeToManageable = catchAsync(async (req, res, next) => {
+    const user = req.user
+
+    if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const filters: WhereCondition<IChapter> = res.locals.filterQueries ?? {}
+    const canManageAny =
+      isAdmin(req) ||
+      (
+        (await this.permissionService.isRoleHasPermissions(
+          user.roleId,
+          MANAGE_ANY_CHAPTER
+        )) ?? []
+      ).length > 0
+
+    res.locals.filterQueries = canManageAny
+      ? filters
+      : { ...filters, userId: user.id }
+
+    next()
+  })
+
+  findManageable = catchAsync(async (req, res, next) => {
+    const filters: WhereCondition<IChapter> = res.locals.filterQueries
+    const pagination: PaginationParams = res.locals.pagination
+    const sorting: SortingParams<IChapter> = res.locals.sorting
+
+    const [results, total] = await this.service.findManageable(
+      filters,
+      pagination,
+      sorting
+    )
+
+    new OkResponseWithMetadata(
+      res,
+      results,
+      pagination.offset,
+      pagination.limit,
+      total
+    ).send()
+  })
+
+  findPages = catchAsync(async (req, res, next) => {
+    const pages = await this.service.findPages(req.params.id)
+
+    new OkResponse(res, pages).send()
+  })
+
+  /**
+   * `POST /chapters`. JSON keeps its former behaviour; multipart/form-data
+   * creates the pages from the `images` files, in order.
+   */
+  createChapter = catchAsync(async (req, res, next) => {
+    const userId = req.user?.id
+    if (!userId) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const data: Partial<IChapter> = { ...req.body, userId }
+
+    const chapter = req.is('multipart/form-data')
+      ? await this.service.createWithImages(data, uploadedImages(req))
+      : await this.service.createOne(data)
+
+    new CreatedResponse(res, chapter).send()
+  })
+
+  updateChapter = catchAsync(async (req, res, next) => {
+    const chapter = await this.service.updateChapter(req.params.id, req.body)
+
+    new OkResponse(res, chapter).send()
+  })
+
+  deleteChapter = catchAsync(async (req, res, next) => {
+    await this.service.deleteChapter(req.params.id)
+
+    res.sendStatus(204)
+  })
+
+  syncPages = catchAsync(async (req, res, next) => {
+    const { order }: SyncPagesDto = req.body
+
+    const pages = await this.service.syncPages(
+      req.params.id,
+      order,
+      uploadedImages(req)
+    )
+
+    new OkResponse(res, pages).send()
   })
 
   downloadPages = catchAsync(async (req, res, next) => {
