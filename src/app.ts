@@ -102,6 +102,18 @@ app.use(compression())
 const publicPath = path.join(process.cwd(), 'public')
 app.use(express.static(publicPath))
 
+// Covers uploaded before WebP covers live on the legacy host. `express.static`
+// above already served every cover that exists here.
+app.get('/img/manga/:slug/cover.webp', (req, res) => {
+  const legacyBase = process.env.LEGACY_ASSETS_URL ?? 'https://www.onma.me'
+  const slug = encodeURIComponent(req.params.slug)
+
+  res.redirect(
+    302,
+    `${legacyBase}/uploads/manga/${slug}/cover/cover_250x350.jpg`
+  )
+})
+
 io.on('connection', (socket: Socket) => {
   console.log('User connected:', socket.id)
 
