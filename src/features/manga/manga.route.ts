@@ -33,6 +33,7 @@ import { applyCache } from '../../middlewares/applyCache'
 import { searchRateLimit } from '../../middlewares/rateLimits/searchRateLimit'
 import { validateSearchQuery } from '../../middlewares/queries/validateSearchQuery'
 import { MangaSlugParam } from './dto/mangaSlug'
+import { coverImageUploader } from '../../config/instances'
 
 // TODO: for all query validation:
 // - Add @Type(() => Number) for number type
@@ -51,9 +52,11 @@ router
   )
   .post(
     authController.authProtect,
-    permissionController.restrictTo('add_manga'),
+    permissionController.restrictTo('add_manga', 'manage_hot_manga'),
+    coverImageUploader.uploadCover, // multipart only; JSON passes through
     validateBodyDto(CreateMangaDto),
-    mangaController.createAsOwner
+    mangaController.authorizeCreate,
+    mangaController.createManga
   )
 
 router.get(
@@ -151,9 +154,11 @@ router
       'manage_hot_manga'
     ),
     validRequiredParams(),
-    validateBodyDto(UpdateMangaDto),
+    coverImageUploader.uploadCover, // multipart only; JSON passes through
+    // A cover alone is a valid update; authorizeUpdate rejects empty ones.
+    validateBodyDto(UpdateMangaDto, { allowEmptyObject: true }),
     mangaController.authorizeUpdate,
-    mangaController.update
+    mangaController.updateManga
   )
   .delete(
     authController.authProtect,
