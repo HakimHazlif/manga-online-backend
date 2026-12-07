@@ -16,7 +16,8 @@ const {
     categoryRepository,
     ratingRepository,
     mangaBookmarkRepository,
-    mangaFavoriteRepository
+    mangaFavoriteRepository,
+    ormModule
   ]
 })
 

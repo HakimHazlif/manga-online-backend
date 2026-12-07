@@ -7,14 +7,11 @@ import { BaseService } from '../../core/services/base.service'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
 import { Op } from '../../core/constants/Operators'
 import { OrmModule } from '../../core/ports/OrmModule'
+import { TransactionContext } from '../../core/ports/transaction'
 import { IRating } from '../rating/rating.interface'
-import { IBookmark } from '../bookmark/bookmark.interface'
-import { IFavorite } from '../favorite/favorite.interface'
-import { FilterParams } from '../../common/filter.params'
 import { mangaSelector } from '../../adapters/prisma/selectors/manga.selector'
 import { commonSelector } from '../../adapters/prisma/selectors/common.selector'
 import {
-  FindOneOptions,
   FindOptions,
   OrderConfig,
   SelectConfig,
@@ -26,6 +23,15 @@ import { ICategory } from '../category/category.interface'
 import { categorySelector } from '../../adapters/prisma/selectors/category.selector'
 import AppError from '../../utils/error/AppError'
 import { escapeLike } from '../../utils/escapeLike'
+import { IComictype } from '../comictype/comictype.interface'
+import { ICategoryManga } from '../category/categoryManga.interface'
+import {
+  coverPath,
+  moveCover,
+  publishCover,
+  removeFile,
+  writeTempCover
+} from './util/cover.file'
 
 // TODO: imporve filter of query parameters, pass a callback. use explicity instead of implicity
 
@@ -36,7 +42,8 @@ export class MangaService extends BaseService<IManga> {
     private readonly categoryRepository: IBaseRepository<ICategory>,
     private readonly ratingRepository: IBaseRepository<IRating>,
     private readonly bookmarkRepository: IBaseRepository<IMangaBookmark>,
-    private readonly favoriteRepository: IBaseRepository<IMangaFavorite>
+    private readonly favoriteRepository: IBaseRepository<IMangaFavorite>,
+    private readonly ormModule: OrmModule
   ) {
     const selectManga: SelectConfig<IManga> = {
       ...mangaSelector,
@@ -350,5 +357,182 @@ export class MangaService extends BaseService<IManga> {
         }
       })
     })
+  }
+
+  /**
+   * Creates a manga with its category links and optional cover.
+   * The cover is written to a temporary file first, moved into place after
+   * the commit, and removed if the transaction fails.
+   */
+  async createWithRelations(
+    data: Partial<IManga> & { categoryIds?: string[] },
+    cover?: Express.Multer.File
+  ): Promise<IManga> {
+    const { categoryIds, ...fields } = data
+    const slug = fields.slug as string
+
+    await this.assertSlugAvailable(slug)
+
+    const tempCover = cover ? await writeTempCover(slug, cover) : undefined
+
+    let created: IManga
+
+    try {
+      created = await this.ormModule
+        .getTransactionManager()
+        .run(async (ctx) => {
+          await this.assertReferences(ctx, fields.typeId, categoryIds)
+
+          const manga = await ctx
+            .getRepository<IManga>('manga')
+            .createOne({ data: { ...fields, cover: Boolean(cover) } })
+
+          if (categoryIds?.length)
+            await ctx
+              .getRepository<ICategoryManga>('categoryManga')
+              .createMany({
+                data: categoryIds.map((categoryId) => ({
+                  mangaId: manga.id,
+                  categoryId
+                }))
+              })
+
+          return manga
+        })
+    } catch (error) {
+      if (tempCover) await removeFile(tempCover)
+      throw error
+    }
+
+    if (tempCover) await this.publishOrDropCover(tempCover, created)
+
+    await this.invalidateCache()
+
+    return await this.findOneById(created.id, { include: { categories: true } })
+  }
+
+  /**
+   * Updates a manga, replaces its categories when `categoryIds` is given, and
+   * replaces or removes its cover (`cover: false`). A new slug also moves the
+   * cover file.
+   */
+  async updateWithRelations(
+    id: string,
+    data: Partial<IManga> & { categoryIds?: string[] },
+    cover?: Express.Multer.File
+  ): Promise<IManga> {
+    const { categoryIds, ...fields } = data
+
+    const current = await this.findOneOrFail({
+      where: { id },
+      select: { id: true, slug: true, cover: true }
+    })
+    const slugChanged =
+      fields.slug !== undefined && fields.slug !== current.slug
+    const slug = slugChanged ? (fields.slug as string) : current.slug
+
+    if (slugChanged) await this.assertSlugAvailable(slug)
+
+    const removeCover = !cover && fields.cover === false
+    if (cover) fields.cover = true
+
+    const tempCover = cover ? await writeTempCover(slug, cover) : undefined
+
+    try {
+      await this.ormModule.getTransactionManager().run(async (ctx) => {
+        await this.assertReferences(ctx, fields.typeId, categoryIds)
+
+        if (Object.keys(fields).length > 0)
+          await ctx.getRepository<IManga>('manga').update({
+            where: { id },
+            data: fields
+          })
+
+        if (categoryIds !== undefined) {
+          const links = ctx.getRepository<ICategoryManga>('categoryManga')
+
+          await links.delete({ mangaId: id })
+
+          if (categoryIds.length > 0)
+            await links.createMany({
+              data: categoryIds.map((categoryId) => ({
+                mangaId: id,
+                categoryId
+              }))
+            })
+        }
+      })
+    } catch (error) {
+      if (tempCover) await removeFile(tempCover)
+      throw error
+    }
+
+    // Files change only after the commit: a rollback must keep the old cover.
+    if (tempCover) {
+      await this.publishOrDropCover(tempCover, { id, slug })
+      if (slugChanged) await removeFile(coverPath(current.slug))
+    } else if (removeCover) {
+      await removeFile(coverPath(current.slug))
+    } else if (slugChanged) {
+      await moveCover(current.slug, slug)
+    }
+
+    await this.invalidateCache()
+
+    return await this.findOneById(id, { include: { categories: true } })
+  }
+
+  private async assertSlugAvailable(slug: string): Promise<void> {
+    const existing = await this.repository.findOne({
+      where: { slug },
+      select: { id: true }
+    })
+
+    if (existing) throw new AppError('يوجد مانجا بهذا المعرّف مسبقا', 409)
+  }
+
+  /** The type and every category must already exist. */
+  private async assertReferences(
+    ctx: TransactionContext,
+    typeId?: string | null,
+    categoryIds?: string[]
+  ): Promise<void> {
+    if (typeId) {
+      const type = await ctx
+        .getRepository<IComictype>('comictype')
+        .findOne({ where: { id: typeId }, select: { id: true } })
+
+      if (!type) throw new AppError('نوع المانجا غير موجود', 400)
+    }
+
+    if (categoryIds?.length) {
+      const found = await ctx.getRepository<ICategory>('category').find({
+        where: { id: Op.in(categoryIds) },
+        select: { id: true }
+      })
+
+      if (found.length !== new Set(categoryIds).size)
+        throw new AppError('أحد التصنيفات المحددة غير موجود', 400)
+    }
+  }
+
+  /**
+   * Moves the converted cover into place. If that fails after the commit,
+   * the manga no longer claims a cover it does not have.
+   */
+  private async publishOrDropCover(
+    tempCover: string,
+    manga: Pick<IManga, 'id' | 'slug'>
+  ): Promise<void> {
+    try {
+      await publishCover(tempCover, manga.slug)
+    } catch (error) {
+      console.warn(`[cover] could not publish cover of ${manga.slug}`, error)
+      await removeFile(tempCover)
+      await this.repository.update({
+        where: { id: manga.id },
+        data: { cover: false }
+      })
+    }
   }
 }
