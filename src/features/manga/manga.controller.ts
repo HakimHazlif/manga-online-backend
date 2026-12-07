@@ -7,17 +7,23 @@ import { IManga } from './manga.interface'
 import { BaseController } from '../../core/controllers/base.controller'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
 import { OkResponse } from '../../utils/response/OkResponse'
+import { CreatedResponse } from '../../utils/response/CreateResponse'
 import { FilterParams } from '../../common/filter.params'
 import AppError from '../../utils/error/AppError'
 import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { RatingService } from '../rating/rating.service'
 import HttpRequest from '../../common/interfaces/HttpRequest'
 import { UpdateMangaDto } from './dto/update-manga.dto'
+import { CreateMangaDto } from './dto/create-manga.dto'
 
 const FORBIDDEN_MESSAGE = 'غير مسموح لك بالقيام بهذا الإجراء'
 
-/** Whether the role holds `name` among the permissions the route asked for. */
+/**
+ * Whether the role holds `name` among the permissions the route asked for.
+ * `restrictTo` lets ADMIN through without filling `req.permissions`.
+ */
 const hasPermission = (req: HttpRequest, name: string): boolean =>
+  req.user?.role?.name === 'ADMIN' ||
   (req.permissions ?? []).some((permission) => permission.name === name)
 
 export class MangaController extends BaseController<IManga, MangaService> {
@@ -164,9 +170,49 @@ export class MangaController extends BaseController<IManga, MangaService> {
   })
 
   /**
+   * Middleware for `POST /manga`, after the body is validated.
+   * Needs `add_manga`; `hot` also needs `manage_hot_manga`.
+   * Existing categories and types need no extra permission.
+   */
+  authorizeCreate = catchAsync(async (req, res, next) => {
+    const { hot }: CreateMangaDto = req.body
+
+    if (!req.user || !hasPermission(req, 'add_manga'))
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    if (hot === true && !hasPermission(req, 'manage_hot_manga'))
+      return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    next()
+  })
+
+  createManga = catchAsync(async (req, res, next) => {
+    const userId = req.user?.id
+    if (!userId) return next(new AppError(FORBIDDEN_MESSAGE, 403))
+
+    const manga = await this.service.createWithRelations(
+      { ...req.body, userId },
+      req.file
+    )
+
+    new CreatedResponse(res, manga).send()
+  })
+
+  updateManga = catchAsync(async (req, res, next) => {
+    const manga = await this.service.updateWithRelations(
+      req.params.id,
+      req.body,
+      req.file
+    )
+
+    new OkResponse(res, manga).send()
+  })
+
+  /**
    * Middleware for `PATCH /manga/:id`, after the body is validated.
    * - `hot` needs `manage_hot_manga`, on any manga.
-   * - Other fields need `edit_manga` on the own manga, or `edit_any_manga`.
+   * - Other fields, a cover, a type or categories need `edit_manga` on the
+   *   own manga, or `edit_any_manga`.
    */
   authorizeUpdate = catchAsync(async (req, res, next) => {
     const user = req.user
@@ -175,12 +221,17 @@ export class MangaController extends BaseController<IManga, MangaService> {
 
     if (!user) return next(new AppError(FORBIDDEN_MESSAGE, 403))
 
+    const editsFields =
+      Boolean(req.file) ||
+      Object.values(fields).some((value) => value !== undefined)
+
+    if (hot === undefined && !editsFields)
+      return next(
+        new AppError('طلب سيء: طلبك فارغ. رجاء قدم الحقول المطلوبة', 400)
+      )
+
     if (hot !== undefined && !hasPermission(req, 'manage_hot_manga'))
       return next(new AppError(FORBIDDEN_MESSAGE, 403))
-
-    const editsFields = Object.values(fields).some(
-      (value) => value !== undefined
-    )
 
     if (!editsFields || hasPermission(req, 'edit_any_manga')) return next()
 
