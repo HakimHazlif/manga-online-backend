@@ -1,11 +1,11 @@
 import 'dotenv/config'
+import fs from 'fs/promises'
+import path from 'path'
 import { CreateUserDto } from './dto/create-user.dto'
 import { UpdateUserDto } from './dto/update-user.dto'
 import AppError from '../../utils/error/AppError'
 import { PaginationParams } from '../../common/pagination.params'
 import { SortingParams } from '../../common/sorting.params'
-import { QueriesFilter } from '../../utils/queriesFilter.class'
-import { FindUserParams } from './dto/find-user.params'
 import {
   throwInactiveUserError,
   throwUnverifiedUserError
@@ -18,8 +18,11 @@ import {
   WhereCondition
 } from '../../core/ports/RepositoryOptions'
 import { FindOptionsBuilder } from '../../core/builders/FindOptionsBuilder'
-import { FilterParams } from '../../common/filter.params'
-import { safeUserSelector } from '../../adapters/prisma/selectors/user.selector'
+import {
+  dashboardUserSelector,
+  safeUserSelector
+} from '../../adapters/prisma/selectors/user.selector'
+import { assertCanModerate } from './utils/userProtection'
 import { UniqueConstraintViolationError } from '../../core/uniqueConstraintViolationError'
 import { Password } from './auth/utils/Password'
 
@@ -95,41 +98,113 @@ export class UserService {
     return user
   }
 
-  async findAll(
-    userFilters?: FilterParams<IUser>,
+  /**
+   * The dashboard list. Only safe fields are selected: never the password,
+   * tokens or reset/verification secrets.
+   */
+  async findManageable(
+    filters?: WhereCondition<IUser>,
     pagination?: PaginationParams,
-    sorting?: SortingParams<IUser>,
-    searcherId?: string
-    // byAdmin: boolean = fasle
+    sorting?: SortingParams<IUser>
   ): Promise<[IUser[], number]> {
-    const query = FindOptionsBuilder.create<IUser>()
-      .select({
-        id: true,
-        username: true,
-        email: true,
-        avatar: true,
-        roleId: true,
-        status: true,
-        isVerified: true,
-        createdAt: true,
-        updatedAt: true,
-        lastLogin: true
-      })
-      .where(new QueriesFilter().giveWhere(userFilters || {}))
-      .andWhere({
-        id: searcherId
-      })
-      .orderBy(
-        sorting
-          ? {
-              [sorting.sortBy]: sorting.sortOrder
-            }
-          : {}
-      )
-      .skip(pagination?.offset ?? 0)
-      .take(pagination?.limit ?? 20)
+    return await this.userRepository.findAndCount({
+      where: filters,
+      select: dashboardUserSelector,
+      orderBy: sorting ? { [sorting.sortBy]: sorting.sortOrder } : {},
+      skip: pagination?.offset ?? 0,
+      take: pagination?.limit ?? 20
+    })
+  }
 
-    return await this.userRepository.findAndCount(query.build())
+  async findManageableById(id: string): Promise<IUser> {
+    const user = await this.userRepository.findOne({
+      where: { id },
+      select: dashboardUserSelector
+    })
+
+    if (!user) throw new AppError('لم يتم العثور على هذا المستخدم', 404)
+
+    return user
+  }
+
+  /**
+   * Changes the status of another user (`edit_users`).
+   *
+   * The target is read fresh and its role checked here, in the service, so
+   * the ADMIN protection holds whichever route or permission led to this call.
+   * The write is pinned to the role that was checked: if the user's role
+   * changed in between, nothing is written and the caller gets a 409.
+   */
+  async changeStatus(
+    actor: Pick<IUser, 'id'>,
+    targetId: string,
+    status: UserStatus
+  ): Promise<IUser> {
+    const target = await this.findModerationTarget(targetId)
+
+    assertCanModerate(actor, target)
+
+    if (target.status !== status) {
+      // one atomic UPDATE ... WHERE id AND role_id. The returned rows hold
+      // every column, so they are only used to tell whether one matched.
+      const updated = await this.userRepository.update({
+        where: { id: target.id, roleId: target.roleId },
+        data: {
+          status,
+          // a banned or deactivated account must not be able to refresh its session
+          ...(status !== UserStatus.active && {
+            refreshToken: null,
+            refreshTokenFamily: null,
+            refreshTokenIssuedAt: null
+          })
+        }
+      })
+
+      if (Array.isArray(updated) && updated.length === 0)
+        throw new AppError(
+          'تغيّر هذا المستخدم أثناء العملية. يرجى إعادة المحاولة',
+          409
+        )
+
+      console.info(
+        `[audit] user ${actor.id} changed status of ${target.id} (${target.username}): ${target.status} -> ${status}`
+      )
+    }
+
+    return await this.findManageableById(target.id)
+  }
+
+  /**
+   * Removes a user from the database for good (`delete_users`). Same ADMIN
+   * and self protection as `changeStatus`. A user who still owns manga,
+   * chapters, comments... is refused by the database (409): ban or
+   * deactivate that user instead.
+   */
+  async deleteCompletely(
+    actor: Pick<IUser, 'id'>,
+    targetId: string
+  ): Promise<void> {
+    const target = await this.findModerationTarget(targetId)
+
+    assertCanModerate(actor, target)
+
+    // the role is part of the condition: an ADMIN can never match this delete
+    const { affected } = await this.userRepository.delete({
+      id: target.id,
+      roleId: target.roleId
+    })
+
+    if (!affected)
+      throw new AppError(
+        'تغيّر هذا المستخدم أثناء العملية. يرجى إعادة المحاولة',
+        409
+      )
+
+    console.info(
+      `[audit] user ${actor.id} deleted user ${target.id} (${target.username})`
+    )
+
+    await this.removeAvatarFile(target.avatar)
   }
 
   async findUserById(id: string): Promise<IUser> {
@@ -214,8 +289,43 @@ export class UserService {
     return
   }
 
-  async deleteUserFromDatabase(id: string): Promise<void> {
-    await this.userRepository.delete({ id })
+  /**
+   * Unlike `findUserOrFail`, a banned or inactive user is a valid target:
+   * a moderator must be able to reactivate or remove them.
+   */
+  private async findModerationTarget(id: string): Promise<IUser> {
+    const target = await this.userRepository.findOne({
+      where: { id },
+      select: {
+        id: true,
+        username: true,
+        avatar: true,
+        roleId: true,
+        status: true,
+        role: { id: true, name: true }
+      }
+    })
+
+    if (!target) throw new AppError('لم يتم العثور على هذا المستخدم', 404)
+
+    return target
+  }
+
+  private async removeAvatarFile(avatar: string | null): Promise<void> {
+    if (!avatar) return
+
+    try {
+      const root = path.resolve(process.cwd(), 'public')
+      const file = path.resolve(root, avatar.replace(/^\//, ''))
+
+      // never delete outside the public folder
+      if (!file.startsWith(root + path.sep)) return
+
+      await fs.unlink(file)
+    } catch (error) {
+      // the user is already deleted: a leftover file is not worth failing for
+      console.error('UserService: could not remove the avatar file', error)
+    }
   }
 
   private async findUserOrFail(
