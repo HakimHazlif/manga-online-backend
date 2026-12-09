@@ -8,23 +8,22 @@ import AppError from '../../utils/error/AppError'
 import { UserResponseDto } from './dto/user-response.dto'
 import { OkResponse } from '../../utils/response/OkResponse'
 import { OkResponseWithMetadata } from '../../utils/response/OkResponseWithMetadata'
-import { FilterParams } from '../../common/filter.params'
+import { WhereCondition } from '../../core/ports/RepositoryOptions'
 import { IUser } from './user.interface'
 
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  findAllUser = catchAsync(async (req, res, next) => {
-    const userId = req.user?.id
-    const filters: FilterParams<IUser> = res.locals.filterQueries
+  /** `GET /users`: the dashboard list (`view_users`). */
+  findManageable = catchAsync(async (req, res, next) => {
+    const filters: WhereCondition<IUser> = res.locals.filterQueries ?? {}
     const pagination: PaginationParams = res.locals.pagination
     const sorting: SortingParams<IUser> = res.locals.sorting
 
-    const [results, total] = await this.userService.findAll(
+    const [results, total] = await this.userService.findManageable(
       filters,
       pagination,
-      sorting,
-      userId
+      sorting
     )
 
     new OkResponseWithMetadata(
@@ -36,34 +35,35 @@ export class UserController {
     ).send()
   })
 
-  findUser = catchAsync(async (req, res, next) => {
-    const { id } = req.params
+  /** `GET /users/:id` (`view_users`). */
+  findManageableUser = catchAsync(async (req, res, next) => {
+    const user = await this.userService.findManageableById(req.params.id)
 
-    const user = await this.userService.findUserById(id)
-
-    new OkResponse(res, new UserResponseDto(user)).send()
+    new OkResponse(res, user).send()
   })
 
-  deleteUser = catchAsync(async (req, res, next) => {
-    const { id } = req.params
+  /** `PATCH /users/:id/status` (`edit_users`). */
+  updateStatus = catchAsync(async (req, res, next) => {
+    const actor = req.user
 
-    const user = await this.userService.findUserById(id)
+    if (!actor) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
-    if (!user) return next(new AppError('لم يتم العثور على هذا المستخدم', 404))
+    const user = await this.userService.changeStatus(
+      actor,
+      req.params.id,
+      req.body.status
+    )
 
-    await this.userService.deleteUser(user)
-
-    res.sendStatus(204)
+    new OkResponse(res, user).send()
   })
 
+  /** `DELETE /users/:id` (`delete_users`): removes the row for good. */
   deleteUserCompletely = catchAsync(async (req, res, next) => {
-    const { id } = req.params
+    const actor = req.user
 
-    const user = await this.userService.findUser({ where: { id } })
+    if (!actor) return next(new AppError('لم يتم العثور على أي حساب', 404))
 
-    if (!user) return next(new AppError('لم يتم العثور على هذا المستخدم', 404))
-
-    await this.userService.deleteUserFromDatabase(user.id)
+    await this.userService.deleteCompletely(actor, req.params.id)
 
     res.sendStatus(204)
   })
