@@ -115,9 +115,10 @@ export const PERMISSION_ACTIONS = [
   'bind_permission',
   'unbind_permission',
   'add_post',
-  'view_all_users',
-  'edit_user',
-  'delete_user'
+  'manage_users',
+  'view_users',
+  'edit_users',
+  'delete_users'
 ] as const
 
 // ---------------------------------------------------------------- users
