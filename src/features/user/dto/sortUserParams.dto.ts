@@ -7,6 +7,16 @@ export class SortUserParams extends SortByParams {
   username?: string
 
   email?: string
+
+  status?: string
+
+  lastLogin?: Date
 }
 
-export const userSortingParams = ['username', 'email', ...commonSortingParams]
+export const userSortingParams = [
+  'username',
+  'email',
+  'status',
+  'lastLogin',
+  ...commonSortingParams
+]
