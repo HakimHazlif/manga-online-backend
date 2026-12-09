@@ -28,3 +28,18 @@ export const safeUserSelector = {
   lastLogin: true,
   passwordChangedAt: true
 }
+
+export const dashboardUserSelector = {
+  id: true,
+  username: true,
+  email: true,
+  avatar: true,
+  authProvider: true,
+  roleId: true,
+  status: true,
+  isVerified: true,
+  createdAt: true,
+  updatedAt: true,
+  lastLogin: true,
+  role: { id: true, name: true }
+}
