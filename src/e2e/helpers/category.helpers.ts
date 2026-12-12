@@ -1,11 +1,15 @@
 import { composer } from '../../config/ormModule'
 import { ICategory } from '../../features/category/category.interface'
+import { ICategoryManga } from '../../features/category/categoryManga.interface'
 import { onCleanup, uniq } from './db.helpers'
 
 // ASSUMPTION: confirm the mount path of the category router in your app
 export const CATEGORY_BASE = '/api/v4/categories'
 
 export const categoryRepository = composer.getRepository<ICategory>('Category')
+
+export const categoryMangaRepository =
+  composer.getRepository<ICategoryManga>('CategoryManga')
 
 /**
  * A valid, unique category body (name and slug are unique columns).

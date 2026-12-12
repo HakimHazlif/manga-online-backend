@@ -7,10 +7,13 @@ import {
 } from '../helpers/auth.helpers'
 import {
   CATEGORY_BASE,
+  categoryMangaRepository,
   categoryRepository,
   seedCategory,
   validCategoryBody
 } from '../helpers/category.helpers'
+import { createOwnedManga } from '../helpers/manga.helpers'
+import { loginWithPermissions } from '../helpers/chapter.helpers'
 import {
   countRows,
   runCleanups,
@@ -20,6 +23,7 @@ import {
 import {
   SEED_COUNTS,
   SEED_HOT_SPOTS,
+  SEED_USERS,
   categoryName,
   categorySlug,
   seedId
@@ -522,6 +526,133 @@ describe('Category endpoints', () => {
         .set('Cookie', adminCookie)
 
       expect(res.status).toBe(400)
+    })
+  })
+
+  describe('DELETE /categories/:id with bound manga', () => {
+    /** A category bound to one manga; both are removed after the test. */
+    const seedBoundCategory = async () => {
+      const category = await seedCategory()
+      const manga = await createOwnedManga(SEED_USERS.admin.id)
+      await categoryMangaRepository.createOne({
+        data: { categoryId: category.id, mangaId: manga.id }
+      })
+
+      return { category, manga }
+    }
+
+    const linksOf = (categoryId: string) =>
+      categoryMangaRepository.getCount({ where: { categoryId } })
+
+    it('returns 409 and keeps the category and its link', async () => {
+      const { category } = await seedBoundCategory()
+
+      const res = await request(app)
+        .delete(`${CATEGORY_BASE}/${category.id}`)
+        .set('Cookie', adminCookie)
+
+      expect(res.status).toBe(409)
+      expect(res.body.status).toBe('fail')
+      expect(await categoryRepository.findOneById(category.id)).not.toBeNull()
+      expect(await linksOf(category.id)).toBe(1)
+    })
+
+    it('deletes the category once the manga is unbound', async () => {
+      const { category } = await seedBoundCategory()
+      await categoryMangaRepository.delete({ categoryId: category.id })
+
+      const res = await request(app)
+        .delete(`${CATEGORY_BASE}/${category.id}`)
+        .set('Cookie', adminCookie)
+
+      expect(res.status).toBe(204)
+    })
+
+    it('is also refused by the database, without the service check', async () => {
+      const { category } = await seedBoundCategory()
+
+      await expect(
+        categoryRepository.delete({ id: category.id })
+      ).rejects.toMatchObject({ code: 'P2003' })
+      expect(await linksOf(category.id)).toBe(1)
+    })
+  })
+
+  describe('GET /categories/manage', () => {
+    const url = `${CATEGORY_BASE}/manage`
+
+    it('returns each category with its manga count', async () => {
+      const unbound = await seedCategory()
+
+      const all = await request(app)
+        .get(url)
+        .set('Cookie', adminCookie)
+        .query({ name: categoryName(1) })
+      const none = await request(app)
+        .get(url)
+        .set('Cookie', adminCookie)
+        .query({ slug: unbound.slug })
+
+      expect(all.status).toBe(200)
+      expect(all.body.data[0].mangaCount).toBe(SEED_COUNTS.mangas)
+      expect(none.body.data[0]).toMatchObject({
+        id: unbound.id,
+        mangaCount: 0
+      })
+    })
+
+    it('paginates and sorts', async () => {
+      const res = await request(app)
+        .get(url)
+        .set('Cookie', adminCookie)
+        .query({ sortBy: 'name', sortOrder: 'ASC', limit: 3 })
+
+      expect(names(res)).toEqual(range(1, 3).map(categoryName))
+      expect(res.body.metadata).toMatchObject({
+        total: TOTAL,
+        pages: pagesOf(TOTAL, 3)
+      })
+    })
+
+    it('returns 401 without authentication', async () => {
+      const res = await request(app).get(url)
+
+      expect(res.status).toBe(401)
+    })
+
+    it('returns 403 without the manage_categories permission', async () => {
+      const res = await request(app).get(url).set('Cookie', userCookie)
+
+      expect(res.status).toBe(403)
+    })
+  })
+
+  describe('non-admin users with a category permission', () => {
+    it('can create, edit and delete with only the matching permissions', async () => {
+      const { cookieHeader } = await loginWithPermissions(
+        'add_category',
+        'edit_category',
+        'delete_category'
+      )
+
+      const created = await request(app)
+        .post(CATEGORY_BASE)
+        .set('Cookie', cookieHeader)
+        .send(validCategoryBody())
+      trackCreated(categoryRepository, created)
+      const itemUrl = `${CATEGORY_BASE}/${created.body.data?.id}`
+
+      const edited = await request(app)
+        .patch(itemUrl)
+        .set('Cookie', cookieHeader)
+        .send({ name: `Renamed ${uniq()}` })
+      const deleted = await request(app)
+        .delete(itemUrl)
+        .set('Cookie', cookieHeader)
+
+      expect(created.status).toBe(201)
+      expect(edited.status).toBe(200)
+      expect(deleted.status).toBe(204)
     })
   })
 })
