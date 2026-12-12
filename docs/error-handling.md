@@ -245,7 +245,9 @@ As soon as you add a new unique key, add its own error message here.
 
 #### Foreign keys (`P2003`)
 
-`handleForeignKeyConstraintError` expects every foreign key constraint to be named `fk_column_reference_table`. When the name follows that format, the message names the column and the referencing table; otherwise the generic message is used.
+`handleForeignKeyConstraintError` expects every foreign key constraint to be named `fk_column_reference_table`. When the name follows that format, the message names the column and the referencing table; otherwise the generic message is used. Both Prisma wordings (`on the field` and, with a driver adapter, `on the constraint`) are read.
+
+`fk_categoryId_category_categoryManga` has its own message: the key is `ON DELETE RESTRICT`, so it is raised when a category that is bound to a manga is deleted. `CategoryService.deleteById` checks this first and answers 409 with the number of bound manga.
 
 ```ts
 // each foreign key constraint must be named in the format: fk_column_reference_table
