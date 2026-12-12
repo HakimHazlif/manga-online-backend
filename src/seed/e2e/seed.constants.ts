@@ -96,6 +96,7 @@ export const PERMISSION_ACTIONS = [
   'add_author',
   'edit_author',
   'edit_any_author',
+  'manage_categories',
   'add_category',
   'edit_category',
   'edit_any_category',
@@ -115,10 +116,9 @@ export const PERMISSION_ACTIONS = [
   'bind_permission',
   'unbind_permission',
   'add_post',
-  'manage_users',
-  'view_users',
-  'edit_users',
-  'delete_users'
+  'view_all_users',
+  'edit_user',
+  'delete_user'
 ] as const
 
 // ---------------------------------------------------------------- users
