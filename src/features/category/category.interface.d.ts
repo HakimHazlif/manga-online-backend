@@ -14,3 +14,5 @@ export interface ICategory {
 
   manga: IManga[]
 }
+
+export type ICategoryWithMangaCount = ICategory & { mangaCount: number }
