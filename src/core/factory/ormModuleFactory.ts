@@ -87,6 +87,7 @@ export class OrmModuleFactory {
         prismaComposer.initializeRepoRegistry([
           'Author',
           'Category',
+          'CategoryManga',
           'Chapter',
           'Comictype',
           'Comment',

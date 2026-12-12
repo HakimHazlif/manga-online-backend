@@ -31,6 +31,7 @@ import { IChapterBookmark } from '../../features/bookmark/chapter/chapterBookmar
 import { IMangaFavorite } from '../../features/favorite/manga/mangaFavorite.interface'
 import { IChapterFavorite } from '../../features/favorite/chapter/chapterFavorite.interface'
 import { IStatus } from '../../features/status/status.interface'
+import { ICategoryManga } from '../../features/category/categoryManga.interface'
 
 export interface RepoRegistry {
   Author: IBaseRepository<IAuthor>
@@ -39,6 +40,7 @@ export interface RepoRegistry {
   Chapter: IBaseRepository<IChapter>
   Page: IBaseRepository<IPage>
   Category: IBaseRepository<ICategory>
+  CategoryManga: IBaseRepository<ICategoryManga>
   Permission: IBaseRepository<IPermission>
   Role: IBaseRepository<IRole>
   PermissionRole: IBaseRepository<IPermissionRole>
