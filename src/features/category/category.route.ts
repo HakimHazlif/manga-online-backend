@@ -37,6 +37,17 @@ router
     categoryController.create
   )
 
+// The dashboard list: every category with the number of manga bound to it
+router.get(
+  '/manage',
+  authController.authProtect,
+  permissionController.restrictTo('manage_categories'),
+  validateFilterDto(FindCategoryParams),
+  applyPagination,
+  applySortingParams(categorySotringParams),
+  categoryController.findAllForManagement
+)
+
 router.get(
   '/:id/manga',
   validRequiredParams(FindMangaByCategoryId),
